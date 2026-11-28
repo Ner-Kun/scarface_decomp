@@ -253,4 +253,11 @@ I87. `Vector g = G; g.Scale(-1.0f);` copies the global as three dwords and scale
      to another vector, needs `Vector g(G.x, G.y, G.z)` instead.]
 I88. `-v` on a float is `fchs` (`fld; fchs; fstp`), never `fmul -1`: a game function with `fchs` was written
      with unary minus. [0x2A14D0, 0x2A1570.]
+I89. The grey level's three shapes, by how green is read: plain accessors (`(c >> 8) & 0xFF`) give (B + G) + R
+     [0x26A220, 0x2A1570]; green written `((int)c >> 8) & 0xFF` (a signed shift) gives `movzx ah` and
+     (G + B) + R with red read last [0x2C3040, 0x2C3EB0, 0x2C57C0, 0x2C24C0, all MATCH]; (G + R) + B
+     [0x29F810, 0x2C3530] is still open (I85).
+I90. A `push` hoisted above a branch can be the first argument of a call in ONE arm and of a different call
+     in the other: count each arm's pushes against its call. [0x2A0EA0: `push 1` is ctx->slot71(1) in one
+     arm, the last colour-write argument in the other.]
 ```
