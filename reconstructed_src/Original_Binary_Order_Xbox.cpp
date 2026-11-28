@@ -42362,7 +42362,7 @@ void ConditionalExprNode::vfunc_05()
 
 // [TODO] 0x0006C500 FloatBinaryExprNode::vfunc_03 (43 B)
 // [TODO] 0x0006C530 FloatBinaryExprNode::vfunc_04 (224 B)
-// [TODO] 0x0006C610 sub_0006C610 (507 B)
+// [TODO] 0x0006C610 sub_0006C610 (532 B)
 // [TODO] 0x0006C830 IntBinaryExprNode::vfunc_03 (70 B)
 // [TODO] 0x0006C880 IntBinaryExprNode::vfunc_04 (244 B)
 // [TODO] 0x0006C980 StreqExprNode::vfunc_03 (55 B)
@@ -55510,7 +55510,7 @@ Class_00092860* Class_00092860::sub_00092860()
 // [TODO] 0x00092CA0 sub_00092CA0 (219 B)
 // [TODO] 0x00092D80 sub_00092D80 (93 B)
 // [TODO] 0x00092DE0 StreamPackageLoader::vfunc_06 (192 B)
-// [TODO] 0x00092EA0 sub_00092EA0 (168 B)
+// [TODO] 0x00092EA0 sub_00092EA0 (395 B)
 // [TODO] 0x00093030 sub_00093030 (122 B)
 // ============================================================================
 // [VERIFIED] sub_000930B0 (0x000930B0, 11 B)
@@ -106087,7 +106087,7 @@ AITask_ChallengeTony* AITask_ChallengeTony::vfunc_01(unsigned int flags)
 // [TODO] 0x00105EC0 sub_00105EC0 (402 B)
 // [TODO] 0x00106060 sub_00106060 (402 B)
 // [TODO] 0x00106200 sub_00106200 (333 B)
-// [TODO] 0x00106350 AITask_Chicken::vfunc_41 (474 B)
+// [TODO] 0x00106350 AITask_Chicken::vfunc_41 (492 B)
 // ============================================================================
 // [VERIFIED] sub_00106540 (0x00106540, 64 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 /arch:SSE
@@ -215325,7 +215325,7 @@ void __cdecl sub_001D12D0(void)
 }
 
 // [TODO] 0x001D12E0 sub_001D12E0 (172 B)
-// [TODO] 0x001D1390 sub_001D1390 (2371 B)
+// [TODO] 0x001D1390 sub_001D1390 (2463 B)
 // ============================================================================
 // [VERIFIED] sub_001D1D30 (0x001D1D30, 45 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -303249,7 +303249,7 @@ Class_0026EB50* Class_0026EB50::sub_0026EB50(unsigned int flags)
 
 // [TODO] 0x0026EB80 sub_0026EB80 (128 B)
 // [TODO] 0x0026EC00 sub_0026EC00 (169 B)
-// [TODO] 0x0026ECB0 pure3d::prop::StatePropDataLoader::vfunc_06 (2606 B)
+// [TODO] 0x0026ECB0 pure3d::prop::StatePropDataLoader::vfunc_06 (2648 B)
 // [TODO] 0x0026F710 pure3d::ExpressionLoader::vfunc_06 (332 B)
 // ============================================================================
 // [VERIFIED] pure3d::Expression::vfunc_03 (0x0026F860, 62 B)
@@ -385132,7 +385132,7 @@ void __cdecl sub_00301471(void)
     sub_0030139C(1);
 }
 
-// [TODO] 0x00301503 sub_00301503 (1009 B)
+// [TODO] 0x00301503 sub_00301503 (1045 B)
 // ============================================================================
 // [VERIFIED] sub_00305686 (0x00305686, 9 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4

@@ -34,9 +34,9 @@
     },
     "named": {
       "pc": 1,
-      "xb": 2468,
+      "xb": 2469,
       "proto": 2265,
-      "total": 2469
+      "total": 2470
     }
   },
   "described": {
@@ -78,7 +78,7 @@
       "TIER_3_MEDIUM": 2337,
       "TIER_4_LARGE": 7592
     },
-    "bytes": 2604295,
+    "bytes": 2604735,
     "stubs": 105
   },
   "good_first": [

@@ -376,7 +376,13 @@ _PLAIN = re.compile(r"[A-Za-z_]\w*$")
 def qualified_name(name: str) -> Optional[str]:
     """The C++ name a compiled symbol stands for, when it can be read off without guessing:
     ?Reload@Weapon@game@@QAEXXZ -> game::Weapon::Reload, _Tick -> Tick. None for constructors,
-    operators, templates and anything else whose decorated name needs more than splitting."""
+    operators, templates and anything else whose decorated name needs more than splitting. A constructor,
+    ??0Topology@pure3d@@QAE@II@Z, reads as pure3d::Topology::Topology, the name names.json gives one."""
+    if name.startswith("??0"):
+        parts = name[3:].split("@@", 1)[0].split("@")
+        if parts and all(_PLAIN.match(p) for p in parts):
+            return "::".join(list(reversed(parts)) + [parts[0]])
+        return None
     if name.startswith("?") and not name.startswith("??"):
         parts = name[1:].split("@@", 1)[0].split("@")
         return "::".join(reversed(parts)) if parts and all(_PLAIN.match(p) for p in parts) else None

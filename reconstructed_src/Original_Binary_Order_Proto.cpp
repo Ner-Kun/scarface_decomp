@@ -37579,7 +37579,7 @@ void ConditionalExprNode::vfunc_05()
 
 // [TODO] 0x00062220 FloatBinaryExprNode::vfunc_03 (43 B)
 // [TODO] 0x00062250 FloatBinaryExprNode::vfunc_04 (224 B)
-// [TODO] 0x00062330 sub_00062330 (332 B)
+// [TODO] 0x00062330 sub_00062330 (532 B)
 // [TODO] 0x00062550 IntBinaryExprNode::vfunc_03 (70 B)
 // [TODO] 0x000625A0 IntBinaryExprNode::vfunc_04 (244 B)
 // [TODO] 0x000626A0 StreqExprNode::vfunc_03 (55 B)
@@ -194328,7 +194328,7 @@ InstanceObject* InstanceObject::vfunc_01(int a1)
 
 // [TODO] 0x001996B0 sub_001996B0 (603 B)
 // [TODO] 0x00199910 sub_00199910 (172 B)
-// [TODO] 0x001999C0 sub_001999C0 (2147 B)
+// [TODO] 0x001999C0 sub_001999C0 (2239 B)
 // ============================================================================
 // [VERIFIED] sub_0019A280 (0x0019A280, 45 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -273209,7 +273209,7 @@ Class_0021FC90* Class_0021FC90::sub_0021FC90(int a1, int a2, int a3, int a4)
     return this;
 }
 
-// [TODO] 0x0021FD30 pure3d::prop::StatePropDataLoader::vfunc_06 (2898 B)
+// [TODO] 0x0021FD30 pure3d::prop::StatePropDataLoader::vfunc_06 (2940 B)
 // [TODO] 0x002208B0 pure3d::ExpressionLoader::vfunc_06 (358 B)
 // [TODO] 0x00220A20 pure3d::Expression::vfunc_03 (59 B)
 // [TODO] 0x00220A60 sub_00220A60 (82 B)
@@ -356194,7 +356194,7 @@ void __cdecl sub_002CECC2(void)
 }
 
 // [TODO] 0x002CECF1 sub_002CECF1 (99 B)
-// [TODO] 0x002CED54 sub_002CED54 (1009 B)
+// [TODO] 0x002CED54 sub_002CED54 (1045 B)
 // [TODO] 0x002CF169 sub_002CF169 (25 B)
 // [TODO] 0x002CF3B4 sub_002CF3B4 (32 B)
 // [TODO] 0x002CF43B sub_002CF43B (85 B)

@@ -142,7 +142,10 @@ def test_names_are_read_off_compiled_symbols_only_when_that_takes_no_guessing():
     assert q("?Reload@Weapon@game@@QAEXXZ") == "game::Weapon::Reload"
     assert q("?Tick@@YAXXZ") == "Tick" and q("_Tick") == "Tick" and q("_Tick@8") == "Tick"
     assert q("@Tick@12") == "Tick" and q("@@Tick") is None   # extern "C" __fastcall
-    assert q("??0Weapon@@QAE@XZ") is None                 # a constructor
+    assert q("??0Weapon@@QAE@XZ") == "Weapon::Weapon"     # a constructor, as names.json writes one
+    assert q("??0ShadowMeshTopology@pure3d@@QAE@II@Z") == "pure3d::ShadowMeshTopology::ShadowMeshTopology"
+    assert q("??0?$List@H@@QAE@XZ") is None               # a template's constructor
+    assert q("??1Weapon@@QAE@XZ") is None and q("??2@YAPAXI@Z") is None   # destructor, operator new
     assert q("?Get@?$List@H@@QAEHXZ") is None             # a template
     assert q("?Fire@Weapon@1@QAEXXZ") is None             # a back-reference in the scope
     assert q("__imp__Sleep@4") is None and q("sub_00011000") is None
