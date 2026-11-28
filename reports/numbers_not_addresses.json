@@ -223,6 +223,30 @@
    "va": "0x002A0280",
    "value": "0x00040340",
    "why": "An Xbox graphics push-buffer method word, not an address: one value (count 1 in bits 18 and up) for the GPU's method 0x340 (SET_ALPHA_REF in the public NV2A method lists), passed in ECX to the Xbox SDK's simple render-state write (`mov ecx, 0x40340` then `call 0x32C850`) by the simple shader's fade of its alpha reference."
+  },
+  {
+   "file": "default.xbe",
+   "va": "0x0027E2F0",
+   "value": "0x00019000",
+   "why": "A chunk id, the texture chunk's: `push 0x19000` asks the loader list for that chunk's loader (then dynamic_cast to pure3d::TextureLoader), and `cmp eax, 0x19000` is the case that loads a texture, in the switch on the sub-chunk id."
+  },
+  {
+   "file": "default.xbe",
+   "va": "0x0027E2F0",
+   "value": "0x00022001",
+   "why": "A chunk id: `cmp eax, 0x22001` in the switch on the sub-chunk id, the case that reads the font's glyph table."
+  },
+  {
+   "file": "default.xbe",
+   "va": "0x0027E2F0",
+   "value": "0x00022006",
+   "why": "A chunk id: `cmp eax, 0x22006` in the switch on the sub-chunk id, the case that reads (code, advance) pairs."
+  },
+  {
+   "file": "default.xbe",
+   "va": "0x0027E2F0",
+   "value": "0x00022007",
+   "why": "A chunk id: `cmp eax, 0x22007` in the switch on the sub-chunk id, the case that reads the kerning pairs."
   }
  ]
 }
