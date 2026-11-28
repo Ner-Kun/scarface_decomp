@@ -45406,6 +45406,16 @@
       "name": "pure3d::Shader::Shader",
       "by": "the game's run-time type information, read by the examiner and checked in the code",
       "why": "It stores the vtable 0x3D5808 whose type information names pure3d::Shader, and TextureFontLoader (0x27E2F0) calls it on a fresh block right after operator new: the class's constructor."
+    },
+    "xb:0x0027D590": {
+      "name": "pure3d::Glyph::Glyph",
+      "by": "what the code does",
+      "why": "Careful guess: no RTTI for this record. It is the constructor of the 0x30-byte records of TextureFont's glyph table: TextureFontLoader (0x27E2F0) builds the table with new[] and the vector constructor iterator, which is handed this function; it fills the first 0x14 bytes through 0x2A9270 (a quad, the character code at +0x10 the loader binary-searches, the advance at +0x12), zeroes +0x14..+0x1C, sets +0x20/+0x24 to 1.0 and zeroes the kerning count and start at +0x28/+0x2C."
+    },
+    "xb:0x0027D6F0": {
+      "name": "pure3d::TextureFont::FindGlyph",
+      "by": "what the code does",
+      "why": "A binary search of the font's sorted character codes (+0x3C, count at +0x34) for one code, giving the glyph's index or -1. TextureFontLoader (0x27E2F0) inlines the same search twice and calls this copy once."
     }
   },
   "members": {
