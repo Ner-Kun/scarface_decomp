@@ -166,8 +166,12 @@ void Weapon::sub_00011000() { m_ammo = 0; Reload(); }      // Reload is checked 
 A name nobody has tied to an address is not checked, so the portal won't keep a cleaned-up version that
 calls one; add the name to `reports/names.json` first. A constructor is checked the same way once
 names.json names it `Class::Class` (`pure3d::ShadowMeshTopology::ShadowMeshTopology`), so `new T(...)`
-can be written where the game calls one right after operator new; operators and templates keep their
-address names for now.
+can be written where the game calls one right after operator new, and a destructor once it is named
+`Class::~Class`. Two calls are checked by the registry instead of a name: one to the compiler's own
+array helper (`??_H`, the vector constructor iterator) where the game's call goes to the registry entry
+matched as that helper, and one to an argument-less destructor where the game's call goes to a one-byte
+`ret` (the linker folds every empty function into one copy, so that address keeps another function's name).
+`check` prints each one it accepts this way. Other operators and templates keep their address names for now.
 
 In the portal, a matched function shows how many things are left to name. **Ask the AI to name them**
 sends the matched code to your own AI with the names known for what it calls; a version is kept only if
