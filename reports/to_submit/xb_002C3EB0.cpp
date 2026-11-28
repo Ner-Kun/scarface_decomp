@@ -232,7 +232,7 @@ public:
     void sub_002660C0(int* pick, int kind);  // picks up to four lights of a kind
 };
 
-class Class_002C3EB0
+class d3dSimpleCBVLitShader
 {
 public:
     void sub_002C3EB0();
@@ -240,7 +240,7 @@ public:
     d3dContext* m_Context;   // +0x10
 };
 
-void Class_002C3EB0::sub_002C3EB0()
+void d3dSimpleCBVLitShader::sub_002C3EB0()
 {
     int pick[4];
     m_Context->sub_002660C0(pick, 0);
