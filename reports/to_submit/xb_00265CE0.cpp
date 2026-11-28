@@ -1,6 +1,6 @@
 // bin: xb
 // va: 0x00265CE0
-// what: Sets which colour channels are written: the base context keeps the four switches, then the device gets the mask (red 0x10000, green 0x100, blue 1, alpha 0x1000000).
+// what: Sets which colour channels are written: the base context keeps the four switches, then the device gets them as one mask.
 // tool: Claude Opus 5.5 (from the bytes and the examiner's slot roles)
 
 // This function keeps a frame pointer (push ebp; mov ebp, esp), so it is built with them on.

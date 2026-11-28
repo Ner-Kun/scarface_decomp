@@ -1,6 +1,6 @@
 // bin: xb
 // va: 0x001C64D0
-// what: Reads a package name (a length byte, then the text) from its chunk, looks it up as a type-5 entry, and tells the package manager about the object it holds (or none).
+// what: Reads a package name from its chunk, looks it up as a type-5 entry, and tells the package manager about the object it holds (or none).
 // tool: Claude Opus 5.5 (from the bytes)
 
 class DataStream

@@ -1,6 +1,6 @@
 // bin: xb
 // va: 0x00265650
-// what: Sets the viewport (x, y, width, height, as floats) unless the context's lock byte at +0x20C is set: reads the device viewport, puts in the four values as whole numbers, and sets it back.
+// what: Sets the viewport (x, y, width, height) as whole numbers unless the context's lock byte at +0x20C is set.
 // tool: Claude Opus 5.5 (from the bytes and the examiner's shape)
 
 // This function keeps a frame pointer (push ebp; mov ebp, esp), so it is built with them on.

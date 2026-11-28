@@ -1,6 +1,6 @@
 // bin: xb
 // va: 0x00273A20
-// what: Loads a frame controller: reads a version, the name (a length byte, then the text) and a type, offers the type to each of the loader's sub-loaders and lets every one that accepts it make the object (noting a failure), then hands back the object and the name's id.
+// what: Loads a frame controller: reads its version, name and type, lets every sub-loader that accepts the type make the object, and hands back it and the name's id.
 // tool: Claude Opus 5.5 (from the bytes)
 
 // This function keeps a frame pointer (push ebp; mov ebp, esp), so it is built with them on.

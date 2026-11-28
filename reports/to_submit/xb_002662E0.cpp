@@ -1,6 +1,6 @@
 // bin: xb
 // va: 0x002662E0
-// what: Says whether the context has an extension: true for eight ids (0x101..0x103, 0x106, 0x200200, 0x500001, 0x500002, 0x500004); any other id is asked of the base context.
+// what: Says whether the context has an extension: true for eight ids; any other id is asked of the base context.
 // tool: Claude Opus 5.5 (from the bytes and the examiner's slot roles)
 
 // This function keeps a frame pointer (push ebp; mov ebp, esp), so it is built with them on.

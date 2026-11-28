@@ -1,6 +1,6 @@
 // bin: xb
 // va: 0x001E88B0
-// what: Loads a subzone traffic trigger in heap 9: makes the 12-byte trigger, reads its name and stores the name's id, reads a value and two 16-bit values, and adds it to the global trigger list if there is room.
+// what: Loads a subzone traffic trigger: reads its name's id, a value and two 16-bit values, and adds it to the global trigger list if there is room.
 // tool: Claude Opus 5.5 (from the bytes)
 
 #include <new>

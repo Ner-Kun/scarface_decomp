@@ -194,4 +194,18 @@ I64. A `new` with an inlined constructor: `T* made = alloc(n); T* p = 0; if (mad
      gives `xor esi, esi; cmp eax, esi; je; ...; mov esi, eax`. Where the game reuses that zero for stores in
      the failed-allocation branch, the statements must follow the game's order exactly; a for-loop over the
      result instead of `it`/`last` read once before a do/while changes the registers. [0x29360, 0xCE430.]
+I65. `while (x > 0)` on an unsigned count compiles to `test; jbe` at the top and reuses the flags of the last
+     `x -= n` (`jne`) or a `test; ja` at the bottom. [0x2BE790.]
+I66. A 16-bit header field read into an `unsigned short` local stays 16-bit: `xor esi, esi; mov si, [..]`,
+     `test si, si`, `movzx` where it is used; an `unsigned int` local gives one `movzx`. [0x2BE790.]
+I67. A colour passed by value as a one-word struct (`struct C { unsigned long c; };`) loads the value before
+     the destination pointer; a plain `unsigned long` parameter of the same inline loads the pointer first.
+     [0x2656B0: 678 -> 759/759.]
+I68. A derived context calling its base's setters: the base class must hold the vtable in the source
+     (virtuals declared in the base), or the qualified base call compiles `add ecx, 4`. [0x265CE0..0x265F30.]
+I69. A loop over a member object's array written as an inline member of that object (`m_State->Clear()`)
+     loads the member pointer once before the loop; the same loop in the caller reloads it each pass.
+     [0x265300: 14 -> 62/62.]
+I70. The order of statements in a branch decides the order of the stores even when the values are computed
+     first: `delivered = 0; block = ...;` against `block = ...; delivered = 0;` [0x2BE790: 672 -> 683/683.]
 ```

@@ -1,6 +1,6 @@
 // bin: xb
 // va: 0x00265300
-// what: Ends a frame: clears the current shader, takes every texture and palette off the four texture stages (and out of the state's record), then ends the frame in the base context.
+// what: Ends a frame: clears the current shader, takes every texture and palette off the four texture stages, then ends the frame in the base context.
 // tool: Claude Opus 5.5 (from the bytes and the examiner's shape)
 
 extern "C" void __cdecl sub_0029A8E0(); // clears the current shader

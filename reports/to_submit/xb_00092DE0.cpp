@@ -1,6 +1,6 @@
 // bin: xb
 // va: 0x00092DE0
-// what: Loads a stream package: reads its name (a length byte, then the text), makes the package in the current heap, adds it to the package list if there is room, then reads a value and keeps its low 16 bits at +0x1A.
+// what: Loads a stream package: reads its name, makes the package, adds it to the package list if there is room, and keeps the low 16 bits of a value read at +0x1A.
 // tool: Claude Opus 5.5 (from the bytes)
 
 #include <new>

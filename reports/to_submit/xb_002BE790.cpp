@@ -1,6 +1,6 @@
 // bin: xb
 // va: 0x002BE790
-// what: Reads from a compressed file through its read cache: refills the cache from the drive a sector-aligned window at a time, walks the blocks in it (a 16-bit stored size and a 16-bit decoded size each, stored size 0 for a plain block), copies or decodes what the request needs, and keeps the place in the stream for the next read. Gives back the requested size and 1, or the drive's status if a read fails.
+// what: Reads from a compressed file through its read cache, refilling it from the drive and copying or decoding blocks, and keeps its place for the next read.
 // tool: Claude Opus 5.5 (from the bytes and the examiner's card and field notes)
 
 #include <string.h>

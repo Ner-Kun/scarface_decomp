@@ -1,6 +1,6 @@
 // bin: xb
 // va: 0x002656B0
-// what: Clears the frame. With the context's polygon-clear switch on it draws a quad over the whole viewport at the view's far depth in the clear colour (identity model-view, three states pushed, device projection, depth test always); otherwise it asks the device to clear colour, depth and stencil as the mask and the display's buffers allow.
+// what: Clears the frame: either draws a quad over the whole viewport in the clear colour, or asks the device to clear colour, depth and stencil as asked.
 // tool: Claude Opus 5.5 (from the bytes and the examiner's 2003 shape)
 
 // This function keeps a frame pointer (push ebp; mov ebp, esp), so it is built with them on.
