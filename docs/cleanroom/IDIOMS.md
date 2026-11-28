@@ -208,4 +208,18 @@ I69. A loop over a member object's array written as an inline member of that obj
      [0x265300: 14 -> 62/62.]
 I70. The order of statements in a branch decides the order of the stores even when the values are computed
      first: `delivered = 0; block = ...;` against `block = ...; delivered = 0;` [0x2BE790: 672 -> 683/683.]
+I71. A `static inline` helper that cl keeps out of line becomes a file-local copy with a convention cl picks
+     itself (pointer in ECX, the rest on the stack, the caller pops, ECX reused after the call); the linker's
+     identical-code folding merges every file's copy into one body. Not /GL. Write the helper in the file as
+     `static inline`; the checker accepts the call when the copy's bytes equal the folded body.
+     [0x2C5730 from 0x265390: 617/617.]
+I72. Before suspecting /GL, look for a header `static` helper folded by the linker (I71).
+I73. A loader's result declared `T* light = 0;` right after the header reads, `switch` with every case
+     `{ ...; light = p; } break;` (no default, no shared statements after it), then one `*out = light;`,
+     gives the game's layout: the last case falls through after the tests, a case can jump into another's
+     identical tail. [0x27EA40: 801 -> 1259/1260.]
+I74. A value read and copied with integer moves can still be a float in the source: declaring it `float`
+     (0.0f default) changes which zero register initialises it. [0x27EA40: 1259 -> 1260/1260.]
+I75. A channel conversion `(float)(int)((c >> 16) & 0xFF)`: without the (int) cast the unsigned conversion adds
+     `test; jge; fadd 2^32` for each channel. [0x2C5730.]
 ```
