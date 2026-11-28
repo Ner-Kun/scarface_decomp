@@ -231,4 +231,10 @@ I79. `a += b * c` loads b first: when the game multiplies in the other order, sw
      [0x26A220: 723 -> 755.]
 I80. Two locals built one after the other are scheduled differently depending on which is built first, even
      when their uses come later. [0x26A220: building the second constant first, 755 -> 766/766.]
+I81. A block repeated byte for byte in two functions (own jump tables, same globals and member offsets) is a
+     shared inline helper: write it once and use it in both. [The fade block: 0x29F810's tail, 0x2A0280.]
+I82. `fild [m]; test r, r; jge; fadd [2^32]` is (float) of an UNSIGNED int member. [0x29F810, this+0x38.]
+I83. `pick == -1 ? 0.0f : L.Diffuse.r` on floats compiles to dword moves (`mov [x], 0` / `mov edx, [L+4]`).
+I84. cl shares stack slots between locals of sibling blocks: a local the game keeps in a slot of its own is
+     declared in the enclosing block. [0x29F810: the ambient colour, frame 0x28C -> 0x298.]
 ```
