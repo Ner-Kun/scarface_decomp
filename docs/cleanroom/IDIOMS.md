@@ -268,4 +268,18 @@ I91. The store's search object (a stack object that is only a vtable pointer, `m
 I92. A function with two switches ends code, dword table, byte index table, dword table; the size walker
      (sf_binaries.function_extent) took only the first two until 12-12, so such a function's last table
      counted as outside it ("relocation outside the original function"). [0x26ECB0: 2606 -> 2648 bytes]
+I93. A struct copy through a temporary (`Box box = impl->box; mesh->box = box;`) keeps the temporary in
+     memory (load all, then store all) only when Vector has a user-declared `operator=`. With a plain POD
+     Vector, cl moves the temporary's fields through registers, and that can change which variables get
+     EBX/ESI/EDI in the whole function. A user default ctor or copy ctor does not do it. [0x258340: 222 -> 959;
+     the POD copy put `file` in EDI where the game has EBX.]
+I94. Vector arithmetic written as inline members (`u.Sub(b, a); v.Sub(c, b); n.CrossProduct(u, v);`) ends
+     u's and v's x87 lives where the game's do. The same maths written field by field keeps a value one step
+     too long (`fld; fmul st(2)` for `fxch; fmul [m]`, and an extra `fstp st(0)`). Inside the products,
+     operand order makes no difference. [0x258340: 959 -> 1617, size exact.]
+I95. `new T(...)` whose result goes straight into an inline `Assign(T*& slot, T* p)` (AddRef p, Release
+     slot, store) keeps the game's new-or-null join (`call ctor; mov reg, eax; jmp; xor reg, reg; test reg`).
+     Written out by hand, cl threads the null path differently. With a class-level `static operator new`
+     calling the game's allocator, `new T` calls only the constructor (named in names.json; the checker reads
+     its `??0` name). [0x259C80, 0x258340]
 ```
