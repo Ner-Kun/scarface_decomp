@@ -164,7 +164,9 @@ void Weapon::sub_00011000() { m_ammo = 0; Reload(); }      // Reload is checked 
 ```
 
 A name nobody has tied to an address is not checked, so the portal won't keep a cleaned-up version that
-calls one; add the name to `reports/names.json` first. Constructors, operators and templates keep their
+calls one; add the name to `reports/names.json` first. A constructor is checked the same way once
+names.json names it `Class::Class` (`pure3d::ShadowMeshTopology::ShadowMeshTopology`), so `new T(...)`
+can be written where the game calls one right after operator new; operators and templates keep their
 address names for now.
 
 In the portal, a matched function shows how many things are left to name. **Ask the AI to name them**
