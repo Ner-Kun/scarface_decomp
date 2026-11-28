@@ -183,3 +183,22 @@ def test_a_function_may_be_written_under_its_real_name():
     # a thunk named after the method is not the method
     thunk = [_fn("?Reload@Weapon@game@@W3AEXXZ"), _fn("??0Weapon@game@@QAE@XZ")]
     assert MV.select_function(thunk, "", "game::Weapon::Reload")[0] is thunk[0]        # (the thunk rule, as before)
+
+
+def test_function_extent_takes_every_table_of_two_switches():
+    """MSVC lays out a function with two switches as code, dword table, byte index table, dword table: the size
+    takes all three (0x26ECB0's second table was left out, so its last 42 bytes looked like another function's)."""
+    import struct
+    from types import SimpleNamespace as NS
+    from sf_binaries import function_extent
+    base = 0x11000
+    T1, IDX, T2, A, B = base + 0x1C, base + 0x24, base + 0x28, base + 0x19, base + 0x1A
+    code = (bytes.fromhex("85C0" "740E") + b"\x0F\xB6\x88" + struct.pack("<I", IDX)
+            + b"\xFF\x24\x8D" + struct.pack("<I", T1) + b"\xFF\x24\x85" + struct.pack("<I", T2)
+            + b"\xC3\xC3\xCC" + struct.pack("<II", A, B) + b"\x00\x01\xCC\xCC" + struct.pack("<II", A, B)
+            + b"\xCC" * 16)
+    sec = NS(va=base, raw_size=len(code), vsize=len(code))
+    img = NS(section_of=lambda va: sec if base <= va < base + len(code) else None,
+             read=lambda va, n: code[va - base:va - base + n] if base <= va < base + len(code) else None)
+    e = function_extent(img, base, set())
+    assert e.ok and e.has_jump_table and e.size == 0x30

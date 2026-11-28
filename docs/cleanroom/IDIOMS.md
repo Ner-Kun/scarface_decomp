@@ -260,4 +260,12 @@ I89. The grey level's three shapes, by how green is read: plain accessors (`(c >
 I90. A `push` hoisted above a branch can be the first argument of a call in ONE arm and of a different call
      in the other: count each arm's pushes against its call. [0x2A0EA0: `push 1` is ctx->slot71(1) in one
      arm, the last colour-write argument in the other.]
+I91. The store's search object (a stack object that is only a vtable pointer, `mov [slot], offset vtable`
+     right before the call) is a TEMPORARY passed by const reference: `store->Find(Visitor(DAT_x), key)`.
+     cl puts it in a dead parameter's home ([ebp+0x10]). A named local is set up early and gets its own
+     slot. For the second search to reuse that home too, read its key into a local first
+     (`unsigned int uid = prop->m_Uid;`): 2405 -> 2648/2648. [0x26ECB0]
+I92. A function with two switches ends code, dword table, byte index table, dword table; the size walker
+     (sf_binaries.function_extent) took only the first two until 12-12, so such a function's last table
+     counted as outside it ("relocation outside the original function"). [0x26ECB0: 2606 -> 2648 bytes]
 ```

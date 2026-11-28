@@ -415,18 +415,24 @@ def function_extent(img: BinaryImage, start: int, known_starts: Optional[Set[int
     # MSVC emits the dword jump table, then the optional byte index table, right after the code.
     has_table = bool(tables)
     n_cases = max((te - tv) // 4 for tv, te in tables) if tables else 0
-    for tva, tend in sorted(tables):
-        if end <= tva <= end + 3:              # alignment padding before the table
-            end = max(end, tend)
-    for itv in sorted(set(idx_tables)):
-        if end <= itv <= end + 3 and n_cases:
-            k = 0
-            while itv + k < limit and (itv + k) not in known_starts:
-                b = img.read(itv + k, 1)
-                if not b or b[0] >= n_cases:
-                    break
-                k += 1
-            end = max(end, itv + k)
+    # A function with two switches can have dword table, byte index table, dword table in a row: take each one
+    # that starts where the last one ended until none is left.
+    grew = True
+    while grew:
+        grew = False
+        for tva, tend in sorted(tables):
+            if end <= tva <= end + 3 and tend > end:    # alignment padding before the table
+                end, grew = tend, True
+        for itv in sorted(set(idx_tables)):
+            if end <= itv <= end + 3 and n_cases:
+                k = 0
+                while itv + k < limit and (itv + k) not in known_starts:
+                    b = img.read(itv + k, 1)
+                    if not b or b[0] >= n_cases:
+                        break
+                    k += 1
+                if itv + k > end:
+                    end, grew = itv + k, True
     size = end - start
     if size <= 0:
         return Extent(start, 0, False, "no instructions decoded")
