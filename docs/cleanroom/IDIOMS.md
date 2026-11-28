@@ -83,6 +83,12 @@ I50. Row access is `*(Vector*)m[i]` in the class body; Vector has no user copy a
      [0x2431F0, 0x2434D0.]
 I51. Scarface extends 2003 routines with "partial" modes driven by an extra size argument compared for
      equality with the full size, keeping 2003's loop verbatim in the equal branch. [0x2CBE60.]
+I54. In 2003 math, a negative term is written with the unary minus on its FIRST factor inside the
+     parenthesised triple: (-a * b * c). [0x243D60 determinant.]
+I55. 2003's matrix code writes deliberate dead stores into a temp (row 3 copied, then recomputed); keep them,
+     they move the x87 schedule. [0x243D60.]
+I56. A projection or identity reset written as a chained assignment stores right to left. [0x243D60 tail:
+     m23, m13, m03, then m33.]
 ```
 
 ## Added by the implementer
@@ -166,4 +172,7 @@ I53. Measured against I49 and I50: three Swap(upper, lower) calls (both bodies, 
      negation before or after) compile to three separate swaps, 5..9/123 for 0x243450; `Row(i) = v` with the
      in-class cast accessor costs an extra register (push ebx, mov eax, edi) in 0x2431F0 (193/277) and gives
      13/250 in 0x2434D0, where element copies give 273 and 170-171.
+I57. Measured on 0x243D60 with I54..I56 applied together: 409 -> 422 (the determinant now multiplies, then
+     fchs, then faddp, as in the game); the translation then also needs an explicit left grouping
+     `-(((p0) + (p1)) + (p2))` (this element first in each product) for 440/473. Not measured one by one.
 ```
