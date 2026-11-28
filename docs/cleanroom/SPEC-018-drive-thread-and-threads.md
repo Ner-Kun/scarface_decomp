@@ -103,8 +103,11 @@ direct call to the system function.
 
 1. If `f` is not the address 0x4BDCD8 and `f` is not `&f->owner->firstFiber` (owner + 8): call
    `DeleteFiber` with `f`'s system fiber.
-2. `owner`, `next`, `previous` are read once each. If `previous` is null: owner's head = `next`;
-   otherwise `previous->next = next`.
+2. `owner` is read once; `next` and `previous` are read again at each use (`f->next`, `f->previous`: step 2
+   reads previous at 0x283B30 and next at 0x283B38, step 3 reads next again at 0x283B45 and previous at
+   0x283B4C / 0x283B54). If `previous` is null: owner's head = `next`; otherwise `previous->next = next`.
+   *Corrected by second review, 2026-11-27: this item first said all three are read once; source with three
+   locals does not match.*
 3. If `next` is null: owner's tail = `previous`; otherwise `next->previous = previous`.
 
 Two endings, one per arm of step 3; the "tail" arm is first.
@@ -155,7 +158,10 @@ duplicated in both endings. The verified 0x283DB0 calls it.
 argument slot (`mov dword ptr [esp + 4], 0x4BDCD0; jmp 0x283C90`). So the function has at least one
 parameter, which it does not read.
 
-### A.4.7 0x283F50: start a new thread (128 bytes padded)
+### A.4.7 0x283F50: start a new thread (144 bytes padded)
+
+*Corrected by second review, 2026-11-27: the heading first said 128 bytes padded; the next function starts at
+0x283FE0 (144 padded) and the code ends with the `ret` at 0x283FD0 (129 bytes).*
 
 (Thread* t, entry, argument, int priority, unsigned stack size).
 
@@ -429,4 +435,4 @@ cleared by §B.4.8, which also deletes it.
 
 ## B.5 Status
 
-Nothing here has been compiled. No second reviewer has read the page.
+Nothing here has been compiled. Second review: 2026-11-27, by an independent reviewer who did not write this page, against `default.xbe`: 2 wrong items (§A.4.2, §A.4.7), corrected above.

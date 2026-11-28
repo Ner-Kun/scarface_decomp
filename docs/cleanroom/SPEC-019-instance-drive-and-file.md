@@ -4,7 +4,7 @@
 **Outside material read:** no leaked file was opened for this page; bytes and run-time type information of
 `default.xbe` only. The examiner had already read the 2003 drive base class's source for SPEC-016 to
 SPEC-018 and is therefore not a clean reader.
-**Status:** nothing compiled; no second reviewer. Class-card format: patterns first, then one line per slot.
+**Status:** nothing compiled. Second review: 2026-11-27, by an independent reviewer who did not write this page, against `default.xbe`: every checked claim confirmed. Class-card format: patterns first, then one line per slot.
 
 ## 1. Shared pieces
 

@@ -14,7 +14,9 @@ and no name from the leaked tree is here. The compiler notes that need no outsid
 I1. OUT-PARAMETER FLAG GETTER. A loop or test on a `bool` member that must not be rotated / hoisted is
     written through `inline void Get(const T*, bool* out)` into an address-taken local. Byte signature:
     loop top = `mov r8,[obj+d]; test r8,r8; jcc exit`, closed by `jmp top`, no guard copy of the test.
-    [0x283AF0 +0x38; 0x2C18B0 +0x64. Scarface-era.]
+    [0x283AF0 +0x38. Scarface-era.] (Second review, 2026-11-27: 0x2C18B0 was also given as an example, but
+    its loop top is a Wait call (0x2C18C0), the +0x64 test follows it and the loop is re-entered by `je`
+    as well as `jmp`; it does not fit the signature as stated.)
 I2. INLINE TWIN OF A MEMBER. A helper exists both as an inline function and as an out-of-line member with
     identical statements; the linker folds them. Signature: one function is both called and expanded in
     the same caller, and calls that should cross-jump do not. [0x2C1850.]
@@ -38,9 +40,12 @@ I11. `new T(args)` THROUGH A CLASS ALLOCATOR: `p = Alloc(sizeof T); r = p ? ctor
 I12. DATA-ONLY STARTS: entry stubs are reached by `push imm32`; scan found 128. [yours, section 6.]
 I19. (pending J2) VA order inside an object = compile order, callees before callers; a lower-VA same-file
      callee is "already compiled" for I13. [drive-thread file vs 2003 text order; save-drive file.]
-I20. Every core constructor level ends with a call to the module-name accessor 0x250EB0 (returns "core"),
-     result dropped. [0x2AA580, 0x2AA650, 0x2AC7E0, 0x2AB470, 0x2C1B00.] Other libraries will have their
-     own accessor: look for a `mov eax, imm; ret` called from constructors.
+I20. Every core constructor level calls the module-name accessor 0x250EB0 (returns "core") right after its
+     member stores, result dropped; the base-construct call comes first in the level and level-specific
+     work can follow the accessor call (0x2AA810, 0x2AA650, 0x2AA580, 0x2AB470, 0x2C1B00 and 0x2BFB50 do
+     more after it; only 0x2AC7E0 ends with it). Other libraries will have their own accessor: look for a
+     `mov eax, imm; ret` called from constructors. [Reworded by second review, 2026-11-27: it first said
+     the call ends the level.]
 I21. Strings: Scarface's engine wraps the C string routines (bounded copy 0x2A9520 with C-library
      fallback in 0x2AB470; null-checked forwards 0x283AA0 / 0x283AC0). Expect a wrapper wherever 2003
      has a bare C call. [H4; pending X1..X5 for the copy.]

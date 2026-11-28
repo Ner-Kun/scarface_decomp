@@ -273,9 +273,13 @@ Suggested names in this part are the examiner's own wording; rename freely.
 
 * **Signature:** member, two arguments (pointers to 16-bit characters), returns bool. `ret 8`. `this` is
   not used.
-* **Steps:** walk both strings together. While the first string's character is not zero: if the second's
-  is zero or differs, return false; advance both. Return true when the first string ends. So it answers
-  "does the second string start with the first".
+* **Steps:** walk both strings together. While the SECOND string's character is not zero: if the first's
+  is zero or differs, return false; advance both. Return true when the second string ends. So it answers
+  "does the first string start with the second" (the caller at 0x2C070E passes the found name as the first
+  argument and the prefix as the second).
+  *Corrected by second review, 2026-11-27: this item first had the two roles the other way round; the bytes
+  load the loop's string from the second argument (`mov ecx, [esp+8]` before `push esi`). The recorded match
+  already has them right.*
 
 ### 7.10 0x2C0090: create the drive (64 bytes)
 
@@ -938,4 +942,4 @@ same way, and step 11's open-failed block shares their last statement.
 
 ## 16. Status
 
-Every function of the class is now specified. Still open: no second reviewer has read the page.
+Every function of the class is now specified. Second review: 2026-11-27, by an independent reviewer who did not write this page, against `default.xbe`: 1 wrong item (§7.9), corrected above.
