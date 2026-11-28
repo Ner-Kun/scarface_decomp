@@ -1,58 +1,48 @@
-// PARKED 464/1375 bytes. Not a match: recording it is not possible until it prints MATCH.
+// PARKED 622/1375 bytes. Not a match: recording it is not possible until it prints MATCH.
 // Function: d3dSimpleShader::sub_0029F810, the simple shader's vertex-shader constant loader (light directions, light colours, fade colour).
-// Tried: Written from the examiner's full reading of the bytes. The frame is right (0x298) once the ambient colour is declared in the outer block (inside the block it shares a slot with o0: 0x28C, 509 bytes). Locals at the top of the function, the vectors or the colour arrays in the outer block (310-389), the negated global as three products or through a Vector operator* (320-329), the fade colour declared at the top (464), the direction copies in another order (446).
-// Facts: The instructions are the game's; what differs is which stack slot cl gives each local (the game: pick -0x60, fade colour -0x50, w -0x40, blue -0x34 / o1 -0x30, red -0x24 / o3 -0x20, green -0x14 / o2 -0x10, d0 -0x78, d1 -0x84, d3 -0x90, d2 -0x9C, o0 -0xA8, ambient -0xB8) and the order of the direction copies that follows from it. The negated global: the game reads x and y as floats straight from 0x4BD4F4/F8 and moves z as a dword first. 0x4034C needs a reviewed-number entry once it matches.
-// Instruction difference (game -, this file +; the first 50 lines), from portal/agent.py check and the disassembly:
-//   @@ -15,6 +15,6 @@
-//    push 0
-//   -lea eax,[ebp-0x60]
-//   -push eax
-//   -call X
-//   -mov eax,[ebp-0x60]
-//   +lea eax,[ebp-0x5c]
-//   +push eax
-//   +call X
-//   +mov eax,[ebp-0x5c]
-//    xor edx,edx
-//   @@ -30,3 +30,3 @@
+// Tried: Round 12-07 got the frame (ambient colour in the enclosing block: 0x28C -> 0x298) and 464. Round 12-08: the negated global built as `Vector g(G.x, G.y, G.z); g.Scale(-1.0f);` (an inline in-place scale), or as three member copies then three `*= -1.0f`, gives the game's g code and puts every local in the game's slot: 622. `g = G; g *= -1` / `g.Scale(-1)` after a struct copy stay at 464; a two-operand scale or a by-value `operator*` give 339. `DAT_004BD4B0 != blend` (global first) fixes the blend compare. The grey level in all six term orders, through a Grey() member, or from three channel locals: no change.
+// Facts: What is left is the grey level of 0x4BD500: the game takes red as a byte from memory, green from AH, then blue with `and eax, 0xFF` (EAX itself); this compile copies EAX to EDX for blue before taking green, one instruction more, so everything after it shifts. 0x4034C needs a reviewed-number entry once it matches.
+// Instruction difference (game -, this file +; the first 40 lines), from portal/agent.py check and the disassembly:
+//   @@ -131,4 +131,4 @@
+//    fld[ADDR]
+//   -mov edx,[ADDR]
+//   -fld[ADDR]
+//   +mov edx,[8]
+//   +fld[4]
+//    mov[ebp-0x64],edx
+//   @@ -149,16 +149,17 @@
+//    mov eax,[ADDR]
+//   -movzx ecx,[ADDR]
+//   -movzx edx,ah
+//   +movzx ecx,[2]
+//   +mov edx,eax
+//    imul ecx,ecx,0x4c
+//   -imul edx,edx,0x95
+//   -and eax,0xff
+//   -imul eax,eax,0x1d
+//   +and edx,0xff
+//   +movzx eax,ah
+//   +imul edx,edx,0x1d
+//   +imul eax,eax,0x95
+//    sar edx,8
+//   +sar eax,8
+//   +add edx,eax
+//    sar ecx,8
+//    add edx,ecx
+//   -sar eax,8
+//   -add edx,eax
+//   -mov[ebp-0x4],edx
+//   +mov[ebp-4],edx
+//    lea edx,[ebp-0x40]
+//   -fild[ebp-0x4]
+//   +fild[ebp-4]
+//    mov ecx,0x8a
+//   @@ -194,3 +195,3 @@
+//    mov edx,[ecx]
+//   -lea eax,[ebp-0x4]
+//   +lea eax,[ebp-4]
 //    push eax
-//   -mov eax,[ebp-0x5c]
-//   +mov eax,[ebp-0x58]
-//    xor ecx,ecx
-//   @@ -38,3 +38,3 @@
-//    call X
-//   -mov eax,[ebp-0x58]
-//   +mov eax,[ebp-0x54]
-//    xor ecx,ecx
-//   @@ -48,3 +48,3 @@
-//    call X
-//   -mov eax,[ebp-0x54]
-//   +mov eax,[ebp-0x50]
-//    xor ecx,ecx
-//   @@ -77,5 +77,5 @@
-//    mov ecx,[ebp-0x11c]
-//   -mov[ebp-0x84],eax
-//   +mov[ebp-0x90],eax
-//    mov eax,[ebp-0x188]
-//   -mov[ebp-0x80],ecx
-//   +mov[ebp-0x8c],ecx
-//    mov ecx,[ebp-0x184]
-//   @@ -83,34 +83,34 @@
-//    mov edx,[ebp-0x118]
-//   +mov[ebp-0x84],eax
-//   +mov eax,[ebp-0x258]
-//   +mov[ebp-0x80],ecx
-//   +mov ecx,[ebp-0x254]
-//   +mov[ebp-0x88],edx
-//   +mov edx,[ebp-0x180]
-//    mov[ebp-0x9c],eax
-//   -mov eax,[ebp-0x258]
-//    mov[ebp-0x98],ecx
-//   -mov ecx,[ebp-0x254]
-//   +lea eax,[ebp-0xa8]
-//   +push eax
-//   +lea ecx,[ebp-0x78]
-//    mov[ebp-0x7c],edx
+//   @@ -250,6 +251,6 @@
 
 // bin: xb
 // va: 0x0029F810
@@ -133,6 +123,9 @@ namespace math {
 class Vector
 {
 public:
+    Vector() {}
+    Vector(float a, float b, float c) : x(a), y(b), z(c) {}
+    void Scale(float f) { x *= f; y *= f; z *= f; }
     float sub_00244100(); // normalises it, giving back the old length
     float x;
     float y;
@@ -339,14 +332,12 @@ void d3dSimpleShader::sub_0029F810()
             o2.sub_00244100();
             o3.sub_00244100();
 
-            math::Vector g = DAT_004BD4F4;
-            g.x *= -1.0f;
-            g.y *= -1.0f;
-            g.z *= -1.0f;
+            math::Vector g(DAT_004BD4F4.x, DAT_004BD4F4.y, DAT_004BD4F4.z);
+            g.Scale(-1.0f);
             math::Vector w;
             m.sub_00243740(&g, &w);
 
-            int grey = ((DAT_004BD500.Green() * 149) >> 8) + ((DAT_004BD500.Red() * 76) >> 8) + ((DAT_004BD500.Blue() * 29) >> 8);
+            int grey = ((DAT_004BD500.Red() * 76) >> 8) + ((DAT_004BD500.Green() * 149) >> 8) + ((DAT_004BD500.Blue() * 29) >> 8);
             float scale = (float)grey * DAT_0045C34C * (1.0f / 255.0f);
             w.x *= scale;
             w.y *= scale;
@@ -406,7 +397,7 @@ void d3dSimpleShader::sub_0029F810()
     if (m_Field48 && fade > 0.0f)
     {
         unsigned int blend = ((unsigned int)(255.0f - fade) << 24) | 0x00FFFFFF;
-        if (blend != DAT_004BD4B0)
+        if (DAT_004BD4B0 != blend)
         {
             sub_0032C850(0x4034C, blend);
             DAT_0033A9AC = blend;
