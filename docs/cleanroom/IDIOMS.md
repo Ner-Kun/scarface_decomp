@@ -67,6 +67,14 @@ I37. A library's VA run is the library's object list in link order, not one subj
      before ordering work. [0x242F60..0x245C3C.]
 I38. In 2003-derived code, Scarface often adds one statement at the top of a registration routine (call
      the matching unregister first) and drops early "already done" returns. [0x2446A0, 0x244390.]
+I42. 2003 math texts are column-major in statement order for the reflection and the inverse's cofactors,
+     row-major for products and fills. Statement order decides x87 schedule; copy it before permuting
+     operands. [Q2, N2 0x243D60.]
+I43. Radical writes hand-unrolled byte copies (4-at-a-time do / while with a quarter count, 15 written-out
+     copies). MSVC 7.1 does not unroll byte loops: unrolled bytes in the target = unrolled source.
+     [0x2CBE60; png_default_error is the compiler's x5, a counted loop of 15.]
+I44. Pointer locals initialised at declaration, in declaration order, fix which one gets the first
+     callee-saved register; Radical declares the object being changed before its context. [Q5.]
 ```
 
 ## Added by the implementer
@@ -130,4 +138,17 @@ I40. A loop over a global array of structs that the game addresses as `[ecx + ta
 I41. A same-file callee defined earlier also tells the caller which registers it leaves alone: after
      `call` the game goes on using ecx and edx. Put the callee first in the same file. (Extends I13.)
      [0x2447D0 after 0x244750.]
+I45. Parentheses change MSVC 7.1's code even where they change nothing in the arithmetic: a parenthesised
+     product keeps its operand order and its place in the sum. `-2.0f * (a * b)` loads a, then b (the
+     unparenthesised `-2.0f * a * b` is reordered); 2003's `(a * b) + (c * d) + (e * f)` into a temp matches
+     where the bare sum does not; `((p0 + p1) + p2) + p3` compiles differently from `p0 + p1 + p2 + p3`.
+     [0x243310, 0x2439B0, 0x243B30 101 -> 110.]
+I46. A copy cut short at the output size, `while (n) { *out++ = *src++; count++; n--; }`, compiles to
+     `count += n` before a loop on a separate counter; `count += n; do ... while (--n)` uses n itself.
+     [0x2CBE60, both paths.]
+I47. A float's size taken by clearing its sign bit through memory (`int i = *(int*)&f; i &= 0x7FFFFFFF;`)
+     shows as `and eax, 0x7FFFFFFF` between two stores to the same stack slot; `x <= eps` compiles to
+     `test ah, 0x41` and `x < eps` to `test ah, 5`. [0x243BB0, 0x2431F0.]
+I48. Measured against I42: 0x243310's stores are row-major in the game; the column-major text gives 55/195
+     and the row-major one with I45's parentheses matches. [Q2.]
 ```
