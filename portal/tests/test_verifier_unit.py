@@ -12,6 +12,7 @@ def test_address_named_symbols():
     assert MV.address_named("_DAT_00439DA4") == 0x00439DA4
     assert MV.address_named("?DAT_00439DA4@@3DA") == 0x00439DA4        # C++ decorated
     assert MV.address_named("?sub_00412340@@YAXXZ") == 0x00412340
+    assert MV.address_named("@sub_0032C850@8") == 0x0032C850             # extern "C" __fastcall
     assert MV.address_named("?g_007F5A70@core@@3PAXA") == 0x007F5A70
     assert MV.address_named("_g_pCoreMemoryPool") is None
     assert MV.address_named("_DAT_0043") is None                       # needs all 8 digits

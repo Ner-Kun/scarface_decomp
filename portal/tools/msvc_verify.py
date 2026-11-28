@@ -350,19 +350,20 @@ class CoffObject:
         return out
 
 
-_ADDR_NAME_RE = re.compile(r"^(?:_|\?)?(?:DAT|PTR|FUN|sub|off|unk|g)_([0-9A-Fa-f]{8})(?:$|@)")
+_ADDR_NAME_RE = re.compile(r"^(?:_|\?|@)?(?:DAT|PTR|FUN|sub|off|unk|g)_([0-9A-Fa-f]{8})(?:$|@)")
 
 
 def address_named(name: str) -> Optional[int]:
     """Symbols named for their address (DAT_0043A0C0, sub_00412340, ...) are checked against that address.
-    Works for extern "C" names (_DAT_0043A0C0) and C++ decorated ones (?DAT_0043A0C0@@3HA)."""
+    Works for extern "C" names (_DAT_0043A0C0), extern "C" __fastcall ones (@sub_0032C850@8) and C++
+    decorated ones (?DAT_0043A0C0@@3HA)."""
     m = _ADDR_NAME_RE.match(name)
     return int(m.group(1), 16) if m else None
 
 
 def source_name(name: str) -> str:
     """The name as written in the C++: _DAT_0043A0C0 -> DAT_0043A0C0, ?DAT_0043A0C0@@3HA -> DAT_0043A0C0."""
-    if name.startswith("?"):
+    if name.startswith("?") or name.startswith("@"):
         return name[1:].split("@", 1)[0] or name
     if name.startswith("_") and not name.startswith("__"):
         return name[1:]
