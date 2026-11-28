@@ -141,6 +141,7 @@ def test_names_are_read_off_compiled_symbols_only_when_that_takes_no_guessing():
     q = MV.qualified_name
     assert q("?Reload@Weapon@game@@QAEXXZ") == "game::Weapon::Reload"
     assert q("?Tick@@YAXXZ") == "Tick" and q("_Tick") == "Tick" and q("_Tick@8") == "Tick"
+    assert q("@Tick@12") == "Tick" and q("@@Tick") is None   # extern "C" __fastcall
     assert q("??0Weapon@@QAE@XZ") is None                 # a constructor
     assert q("?Get@?$List@H@@QAEHXZ") is None             # a template
     assert q("?Fire@Weapon@1@QAEXXZ") is None             # a back-reference in the scope

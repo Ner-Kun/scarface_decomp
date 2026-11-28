@@ -222,4 +222,13 @@ I74. A value read and copied with integer moves can still be a float in the sour
      (0.0f default) changes which zero register initialises it. [0x27EA40: 1259 -> 1260/1260.]
 I75. A channel conversion `(float)(int)((c >> 16) & 0xFF)`: without the (int) cast the unsigned conversion adds
      `test; jge; fadd 2^32` for each channel. [0x2C5730.]
+I76. `(pick == -1) ? 0 : pick` passed on (to GetLight) compiles to `cmp -1; sete; dec; and`. [0x26A220.]
+I77. A family of functions with one skeleton: match one, then vary its registers, counts and constants.
+I78. Channels of a global colour read through small `int` accessors (`Red() { return (c >> 16) & 0xFF; }`)
+     let cl read the red byte straight from memory (`movzx eax, byte ptr [global+2]`) and keep the sums signed
+     (`sar`); a local copy of the word with `unsigned` arithmetic does neither. [0x26A220: 654 -> 723.]
+I79. `a += b * c` loads b first: when the game multiplies in the other order, swap the factors in the source.
+     [0x26A220: 723 -> 755.]
+I80. Two locals built one after the other are scheduled differently depending on which is built first, even
+     when their uses come later. [0x26A220: building the second constant first, 755 -> 766/766.]
 ```

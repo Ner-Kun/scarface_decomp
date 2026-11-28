@@ -380,8 +380,8 @@ def qualified_name(name: str) -> Optional[str]:
     if name.startswith("?") and not name.startswith("??"):
         parts = name[1:].split("@@", 1)[0].split("@")
         return "::".join(reversed(parts)) if parts and all(_PLAIN.match(p) for p in parts) else None
-    if name.startswith("_") and not name.startswith("__"):
-        plain = name[1:].split("@", 1)[0]
+    if (name.startswith("_") and not name.startswith("__")) or (name.startswith("@") and not name.startswith("@@")):
+        plain = name[1:].split("@", 1)[0]     # _Name, _Name@8 (stdcall), @Name@8 (fastcall)
         return plain if _PLAIN.match(plain) else None
     return None
 
