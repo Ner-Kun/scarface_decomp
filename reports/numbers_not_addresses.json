@@ -205,6 +205,12 @@
    "va": "0x002662E0",
    "value": "0x00200200",
    "why": "An extension id, not an address: `cmp eax, 0x200200` in d3dContext's verify-extension switch, which returns true for the ids 0x101..0x103, 0x106, 0x200200, 0x500001, 0x500002 and 0x500004."
+  },
+  {
+   "file": "default.xbe",
+   "va": "0x0027EA40",
+   "value": "0x00013007",
+   "why": "A chunk id, not an address: `cmp eax, 0x13007` in the light loader's inner sub-chunk loop, beside the outer switch on the ids 0x13001..0x13008 (written there as `add eax, -0x13001`)."
   }
  ]
 }
