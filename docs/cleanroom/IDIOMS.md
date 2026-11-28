@@ -75,6 +75,14 @@ I43. Radical writes hand-unrolled byte copies (4-at-a-time do / while with a qua
      [0x2CBE60; png_default_error is the compiler's x5, a counted loop of 15.]
 I44. Pointer locals initialised at declaration, in declaration order, fix which one gets the first
      callee-saved register; Radical declares the object being changed before its context. [Q5.]
+I49. The math library's generic inline Swap(T& x, T& y) copies y to the temp first. A transpose or reorder
+     built from swaps shows "load lower, store lower from upper, store upper from temp" per pair.
+     [0x243450.]
+I50. Row access is `*(Vector*)m[i]` in the class body; Vector has no user copy assignment, so `Row(i) = v`
+     is three integer moves through one base register. Element-wise copies re-evaluate the accessor.
+     [0x2431F0, 0x2434D0.]
+I51. Scarface extends 2003 routines with "partial" modes driven by an extra size argument compared for
+     equality with the full size, keeping 2003's loop verbatim in the equal branch. [0x2CBE60.]
 ```
 
 ## Added by the implementer
@@ -151,4 +159,11 @@ I47. A float's size taken by clearing its sign bit through memory (`int i = *(in
      `test ah, 0x41` and `x < eps` to `test ah, 5`. [0x243BB0, 0x2431F0.]
 I48. Measured against I42: 0x243310's stores are row-major in the game; the column-major text gives 55/195
      and the row-major one with I45's parentheses matches. [Q2.]
+I52. `x += -(y * z)` is folded into a subtraction (fsubp); `x += a * (-(b * c))` keeps fchs + faddp but negates
+     before the multiply. The game's 0x243D60 multiplies first, negates, then adds: neither form, and
+     `(-a) * (b * c)`, `-a * b * c`, `-(a * b * c)` give it either. [0x243D60, 409/473.]
+I53. Measured against I49 and I50: three Swap(upper, lower) calls (both bodies, all argument orders, the
+     negation before or after) compile to three separate swaps, 5..9/123 for 0x243450; `Row(i) = v` with the
+     in-class cast accessor costs an extra register (push ebx, mov eax, edi) in 0x2431F0 (193/277) and gives
+     13/250 in 0x2434D0, where element copies give 273 and 170-171.
 ```
