@@ -377,11 +377,27 @@ def _post_json(url: str, body: dict, timeout: int = 90) -> Tuple[int, dict, str]
             return e.code, {}, raw
 
 
+# decomp.me presets for the PS2 lane, one per build (the Xbox and PC preset, 266, is for msvc7.1 and must not
+# hold PS2 scratches). Neither exists yet: the founder makes them on decomp.me and sets their numbers here.
+PRESET_PS2 = os.environ.get("SCARFACE_DECOMPME_PRESET_PS2", "").strip()
+PRESET_PS2_SECOND = os.environ.get("SCARFACE_DECOMPME_PRESET_PS2_B52", "").strip()
+
+
+def preset_for(compiler: str) -> str:
+    """The decomp.me preset a PS2 scratch built with this compiler is filed under ("" for none)."""
+    return PRESET_PS2_SECOND if compiler == SECOND_COMPILER else PRESET_PS2
+
+
 def scratch_fields(name: str, target_asm: str, source: str, context: str = "", diff_label: str = "",
-                   preset: str = "") -> dict:
-    fields = {"platform": PLATFORM, "compiler": COMPILER, "compiler_flags": FLAGS, "name": name[:100],
+                   preset: str = "", compiler: str = "", flags: str = "") -> dict:
+    """The fields of a new decomp.me scratch. compiler: the build to make it with (the lane's by default;
+    the second build for a function only that build matches). preset: a preset number to file it under; by
+    default the one for that build, when it is set."""
+    compiler = compiler or COMPILER
+    fields = {"platform": PLATFORM, "compiler": compiler, "compiler_flags": flags or FLAGS, "name": name[:100],
               "target_asm": target_asm, "source_code": source.replace("\r\n", "\n"),
               "context": context.replace("\r\n", "\n"), "diff_label": diff_label}
+    preset = preset or preset_for(compiler)
     if preset.isdigit():
         fields["preset"] = int(preset)
     return fields
