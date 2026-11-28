@@ -175,4 +175,23 @@ I53. Measured against I49 and I50: three Swap(upper, lower) calls (both bodies, 
 I57. Measured on 0x243D60 with I54..I56 applied together: 409 -> 422 (the determinant now multiplies, then
      fchs, then faddp, as in the game); the translation then also needs an explicit left grouping
      `-(((p0) + (p1)) + (p2))` (this element first in each product) for 440/473. Not measured one by one.
+I58. Chunk reads through small inline reader members on the chunk file (`unsigned int GetUInt() { unsigned int v;
+     stream->Read(&v, 1, 4, 1); return v; }`, the same for one byte, and `GetData(buffer, count, size)`) let the
+     compiler pack each read's 4-byte buffer and the loop's spilled pointer into a dead argument's stack slot,
+     as the game does. Plain locals get their own slots. [0x273A20: 231 -> 252/252.]
+I59. A bool virtual tested as `if (f() == true)` compiles to `cmp al, 1; jne`; `if (f())` gives `test al, al; je`.
+     [0x273A20.]
+I60. Read a length byte, then `int size = length;` and use `size` for the read count and `name[size] = 0`: the
+     widened length stays in a register across the second read (`movzx esi, byte ptr [..]`). Reading `length`
+     again after the call gives a second movzx. [0x624E0, 0x1C64D0, 0x92DE0.]
+I61. "Add if there is room" is a placement new into the list's end: `if (last < end) ::new (last++) T*(x);`
+     gives `cmp; jae; test ecx, ecx; lea edx, [ecx+4]; mov [..+4], edx; je; mov [ecx], esi`. [0x92DE0, 0x1E88B0.]
+I62. A function-level static written out with the game's guard and value globals matches MSVC 7.1's own
+     static-init shape: `if (!(guard & 1)) { guard |= 1; value = strlen(text); }`. [0xCD850.]
+I63. `static_cast<Derived*>(basePointer)` to a second base at +0x40 gives the null test and two copies of the
+     call tail (with `add eax, -0x40`, and with 0). [0x1C64D0.]
+I64. A `new` with an inlined constructor: `T* made = alloc(n); T* p = 0; if (made) { fields...; p = made; }`
+     gives `xor esi, esi; cmp eax, esi; je; ...; mov esi, eax`. Where the game reuses that zero for stores in
+     the failed-allocation branch, the statements must follow the game's order exactly; a for-loop over the
+     result instead of `it`/`last` read once before a do/while changes the registers. [0x29360, 0xCE430.]
 ```
