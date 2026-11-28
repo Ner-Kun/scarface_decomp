@@ -11,7 +11,6 @@ repeat. If you close one, keep it with `agent.py keep` and say so in the Discord
 
 | Function | Best | What is left |
 |---|---:|---|
-| [0x002C09C0](near_misses/xb_002C09C0.cpp) core::XboxSaveDrive::vfunc_11 (opens a save's data file) | 1277/1279 | two bytes: `mov [eax+edx], cl` against `mov [edx+eax], cl`, likely the compiler build |
 | [0x002431F0](near_misses/xb_002431F0.cpp) Matrix: face a direction with an up vector | 273/277 | row 2's y and z stored through ECX instead of EDI |
 | [0x00243D60](near_misses/xb_00243D60.cpp) Matrix: general inverse | 440/473 | the copy's set-up scheduled into the last cofactor |
 | [0x002446A0](near_misses/xb_002446A0.cpp) memory manager: register a heap id under a parent | 80/109 | node and parent pointers in each other's registers |
@@ -24,3 +23,7 @@ repeat. If you close one, keep it with `agent.py keep` and say so in the Discord
 The project works on the largest open code first now, so these wait for someone who enjoys a puzzle. Older
 parked files (byte-exact functions the checker cannot select, and the `/GL` ones) are listed in
 `reports/campaign_status.md`.
+
+Settled another way: `reports/special_matches.json` lists functions the founder decided are done without a
+byte-exact match of one file (0x002C09C0, two bytes the compiler build decides; 0x002C5730, proven through the
+files that contain it). They do not count toward the verified totals.
