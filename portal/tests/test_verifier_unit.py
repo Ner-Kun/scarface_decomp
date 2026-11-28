@@ -202,3 +202,22 @@ def test_function_extent_takes_every_table_of_two_switches():
              read=lambda va, n: code[va - base:va - base + n] if base <= va < base + len(code) else None)
     e = function_extent(img, base, set())
     assert e.ok and e.has_jump_table and e.size == 0x30
+
+
+def test_a_long_index_table_is_bounded_by_the_switch_not_by_a_false_start():
+    """0x92EA0 tests `cmp eax, 0xFE` and indexes 255 bytes; a call found by byte scan lands 28 bytes into that
+    table. The switch's own bound decides the table's length, so the false start does not cut it short."""
+    import struct
+    from types import SimpleNamespace as NS
+    from sf_binaries import function_extent
+    base = 0x11000
+    T, IDX, A, B = base + 0x20, base + 0x28, base + 0x1C, base + 0x1D
+    code = (bytes.fromhex("3DFE000000" "7712") + b"\x0F\xB6\x80" + struct.pack("<I", IDX)
+            + b"\xFF\x24\x85" + struct.pack("<I", T) + b"\xC3" * 9 + b"\xCC\xCC"
+            + struct.pack("<II", A, B) + bytes([0, 1] + [1] * 253) + b"\xCC" * 16)
+    assert len(code) > IDX - base + 255
+    sec = NS(va=base, raw_size=len(code), vsize=len(code))
+    img = NS(section_of=lambda va: sec if base <= va < base + len(code) else None,
+             read=lambda va, n: code[va - base:va - base + n] if base <= va < base + len(code) else None)
+    false_start = IDX + 28
+    assert function_extent(img, base, {false_start}).size == IDX - base + 255

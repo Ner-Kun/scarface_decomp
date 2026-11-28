@@ -47,15 +47,26 @@ public:
     }
 };
 
-// A small object that is nothing but its vtable, made on the stack and handed to the store's search.
-struct Visitor
-{
-    Visitor(void* type) : vtable(type) {}
-    void* vtable;
-};
+namespace pure3d { class CompositeDrawable; }
+namespace ravenphysics { class CollisionObject; }
 
-extern "C" char DAT_003A0468[];
-extern "C" char DAT_0039D654[];
+namespace content {
+class LoadInventory
+{
+public:
+    // What the store's search is handed: it says whether a found object is a T.
+    class Caster
+    {
+    public:
+        virtual void* Cast(void* object) = 0;
+    };
+    template <class T> class DynamicCaster : public Caster
+    {
+    public:
+        virtual void* Cast(void* object);
+    };
+};
+}
 
 class EntityStore
 {
@@ -64,7 +75,7 @@ public:
     virtual void vfunc_01();
     virtual void vfunc_02();
     virtual void vfunc_03();
-    virtual void* vfunc_04(const Visitor& visitor, unsigned int key); // +0x10: finds an object
+    virtual void* vfunc_04(const content::LoadInventory::Caster& caster, unsigned int key); // +0x10: finds an object
     int sub_001DE0E0();
 };
 
@@ -83,12 +94,12 @@ public:
     int m_Value;
 };
 
-// A name and a second text, eight bytes.
+// A name and the text it stands for, eight bytes.
 struct NamePair
 {
     Name name;
-    int m_Field04;
-    void sub_0026E6A0(const char* text);
+    char* value;                            // +0x04, owned
+    void sub_0026E6A0(const char* text);    // frees the old value and keeps a copy of text
 };
 
 struct NameFlag
@@ -140,7 +151,25 @@ struct StateInfo
     unsigned int b;     // +0x08
 };
 
-class State
+class Counted
+{
+public:
+    virtual void vfunc_00();   // keeps a reference
+    virtual void vfunc_01();   // drops one
+};
+
+struct Found
+{
+    int m_Field00;
+    int m_Field04;
+    unsigned int m_Uid;      // +0x08
+};
+
+extern "C" void* __cdecl OperatorNew_Lib(unsigned int size);
+
+namespace prop {
+
+class StateData
 {
 public:
     virtual void vfunc_00();
@@ -150,7 +179,7 @@ public:
     virtual void vfunc_04();
     virtual void vfunc_05();
     virtual void vfunc_06(const char* name);   // +0x18
-    State* sub_0026E700(unsigned int a, unsigned int b, unsigned int c, unsigned int d, unsigned int e, unsigned int f);
+    StateData* sub_0026E700(unsigned int a, unsigned int b, unsigned int c, unsigned int d, unsigned int e, unsigned int f);
     int m_Field04;
     int m_Field08;
     StateInfo* m_Info;      // +0x0C
@@ -168,13 +197,6 @@ public:
     Part* m_Parts;          // +0x3C
 };
 
-class Counted
-{
-public:
-    virtual void vfunc_00();   // keeps a reference
-    virtual void vfunc_01();   // drops one
-};
-
 class StatePropData
 {
 public:
@@ -190,22 +212,12 @@ public:
     unsigned int m_Uid;      // +0x08
     int m_Field0C;
     int m_Field10;
-    State** m_States;        // +0x14
+    StateData** m_States;        // +0x14
     int m_Field18;
     int m_Field1C;
     NamePair* m_Values;      // +0x20
 };
 
-struct Found
-{
-    int m_Field00;
-    int m_Field04;
-    unsigned int m_Uid;      // +0x08
-};
-
-extern "C" void* __cdecl OperatorNew_Lib(unsigned int size);
-
-namespace prop {
 
 class StatePropDataLoader
 {
@@ -228,13 +240,13 @@ void StatePropDataLoader::vfunc_06(StatePropData** object, unsigned int* uid, Ch
     file->GetString(text);
 
     unsigned int key = sub_0028E510(text);
-    Found* prop = (Found*)store->vfunc_04(Visitor(DAT_003A0468), key);
+    Found* prop = (Found*)store->vfunc_04(content::LoadInventory::DynamicCaster<CompositeDrawable>(), key);
     if (!prop)
     {
         return;
     }
     unsigned int propUid = prop->m_Uid;
-    void* found = store->vfunc_04(Visitor(DAT_0039D654), propUid);
+    void* found = store->vfunc_04(content::LoadInventory::DynamicCaster<ravenphysics::CollisionObject>(), propUid);
     unsigned int a = file->GetUInt();
     unsigned int b = 0;
     if (version >= 3)
@@ -289,7 +301,7 @@ void StatePropDataLoader::vfunc_06(StatePropData** object, unsigned int* uid, Ch
                 s6 = file->GetUInt();
             }
             void* m = OperatorNew_Lib(0x44);
-            State* state = m ? ((State*)m)->sub_0026E700(s1, s2, s3, s4, s5, s6) : 0;
+            StateData* state = m ? ((StateData*)m)->sub_0026E700(s1, s2, s3, s4, s5, s6) : 0;
             state->vfunc_06(text);
             state->m_Info->flag = infoFlag;
             state->m_Info->b = infoB;
@@ -385,7 +397,7 @@ void StatePropDataLoader::vfunc_06(StatePropData** object, unsigned int* uid, Ch
                 }
                 file->sub_00240820();
             }
-            State** slot = &data->m_States[states];
+            StateData** slot = &data->m_States[states];
             ((Counted*)state)->vfunc_00();
             if (*slot)
             {
