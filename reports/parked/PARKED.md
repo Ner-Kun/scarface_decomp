@@ -18,7 +18,7 @@ repeat. If you close one, keep it with `agent.py keep` and say so in the Discord
 | [0x00243450](near_misses/xb_00243450.cpp) Matrix: orthonormal inverse in place | 18/123 | the transpose's loads and stores interleaved differently |
 | [0x000CE430](near_misses/xb_000CE430.cpp) NISStreamPartitionInfoLoader::vfunc_06 (makes a partition info, reads six values) | 239/248 | the shared id global loaded one instruction early |
 | [0x0027CD00](near_misses/xb_0027CD00.cpp) pure3d::BillboardObjectLoader::vfunc_06 (makes a billboard object) | 34/118 | the file argument kept in EBX instead of read again from the frame |
-| [0x0029F810](near_misses/xb_0029F810.cpp) d3dSimpleShader: load the vertex-shader constants | 622/1375 | one register choice in the grey level of a global colour |
+| [0x0029F810](near_misses/xb_0029F810.cpp) d3dSimpleShader: load the vertex-shader constants | 1374/1375 | one shift: the grey level's red term is `shr` here, `sar` in the game (an unsigned red accessor gives the game's term order) |
 
 The project works on the largest open code first now, so these wait for someone who enjoys a puzzle. Older
 parked files (byte-exact functions the checker cannot select, and the `/GL` ones) are listed in

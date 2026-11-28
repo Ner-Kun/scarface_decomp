@@ -457,8 +457,9 @@ def test_the_probes_round_is_one_the_portal_takes():
     P = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(P)
     tries = [x for _, _, _, ts in P.ROUND for x in ts]
-    assert len(tries) == 33 and all(x["compiler"] in server.PV.BUILDS and x["flags"] == server.PV.FLAGS for x in tries)
-    assert {va for va, _, _, _ in P.ROUND} == {0x00392940, 0x0066DFF0, 0x0038EC30}
+    assert len(tries) == 28 and all(x["compiler"] in server.PV.BUILDS and server.PV.probe_flags_ok(x["flags"]) for x in tries)
+    assert {va for va, _, _, _ in P.ROUND} == {0x00392940, 0x0066DFF0, 0x0038EC30, 0x003EB610}
+    assert sum(x["flags"] != server.PV.FLAGS for x in tries) == 9           # the 3.0 line at other levels
     assert len(P.NEW_LINE) == 13 and P.LANE_COMPILER in P.NEW_LINE and not set(P.NEW_LINE) & set(P.OLD_LINE)
     for _, what, code, _ in P.ROUND:
         assert not server.check_genuine_cpp(code), what           # a #pragma that sets an optimisation is allowed

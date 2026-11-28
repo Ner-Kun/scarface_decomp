@@ -211,6 +211,18 @@
    "va": "0x0027EA40",
    "value": "0x00013007",
    "why": "A chunk id, not an address: `cmp eax, 0x13007` in the light loader's inner sub-chunk loop, beside the outer switch on the ids 0x13001..0x13008 (written there as `add eax, -0x13001`)."
+  },
+  {
+   "file": "default.xbe",
+   "va": "0x002A0280",
+   "value": "0x0004034C",
+   "why": "An Xbox graphics push-buffer method word, not an address: one value (count 1 in bits 18 and up) for the GPU's method 0x34C (SET_BLEND_COLOR in the public NV2A method lists), passed in ECX to the Xbox SDK's simple render-state write (`mov ecx, 0x4034c` then `call 0x32C850`) by the simple shader's fade."
+  },
+  {
+   "file": "default.xbe",
+   "va": "0x002A0280",
+   "value": "0x00040340",
+   "why": "An Xbox graphics push-buffer method word, not an address: one value (count 1 in bits 18 and up) for the GPU's method 0x340 (SET_ALPHA_REF in the public NV2A method lists), passed in ECX to the Xbox SDK's simple render-state write (`mov ecx, 0x40340` then `call 0x32C850`) by the simple shader's fade of its alpha reference."
   }
  ]
 }

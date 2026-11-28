@@ -1,7 +1,8 @@
-// PARKED 622/1375 bytes. Not a match: recording it is not possible until it prints MATCH.
+// PARKED 1374/1375 bytes. Not a match: recording it is not possible until it prints MATCH.
 // Function: d3dSimpleShader::sub_0029F810, the simple shader's vertex-shader constant loader (light directions, light colours, fade colour).
 // Tried: Round 12-07 got the frame (ambient colour in the enclosing block: 0x28C -> 0x298) and 464. Round 12-08: the negated global built as `Vector g(G.x, G.y, G.z); g.Scale(-1.0f);` (an inline in-place scale), or as three member copies then three `*= -1.0f`, gives the game's g code and puts every local in the game's slot: 622. `g = G; g *= -1` / `g.Scale(-1)` after a struct copy stay at 464; a two-operand scale or a by-value `operator*` give 339. `DAT_004BD4B0 != blend` (global first) fixes the blend compare. The grey level in all six term orders, through a Grey() member, or from three channel locals: no change.
 // Facts: What is left is the grey level of 0x4BD500: the game takes red as a byte from memory, green from AH, then blue with `and eax, 0xFF` (EAX itself); this compile copies EAX to EDX for blue before taking green, one instruction more, so everything after it shifts. 0x4034C needs a reviewed-number entry once it matches.
+// Round 12-09: the grey level. cl re-associates the three-term sum by the terms' types, not by the source order (all six orders and statement-by-statement sums give one result). Green written `((int)c >> 8) & 0xFF` gives the game's `movzx edx, ah` and blue in EAX in place (622 -> 23 diff lines). The game's (G + R) + B order then needs the red term unsigned: `unsigned int Red()` gives 1374/1375, the one byte left is `shr ecx, 8` where the game has `sar ecx, 8` (+0x240). A byte-typed blue (`(unsigned char)c`, byte members, unsigned-char bitfields) also gives the game's order, with `movzx eax, al` for `and eax, 0xFF`; signed `int b:8` bitfields give it with movsx. Every way of making the red term signed again ((int) casts on Red(), the product or the term; an unsigned term in the sum; factor orders; a by-value, by-reference or member Grey()) goes back to (G + B) + R. Caution: 0x263D40 and 0x26A220 match with `int Red() { return (c >> 16) & 0xFF; }` and `int Green() { return (c >> 8) & 0xFF; }`, so these accessors are not the class's; the real spelling is still unknown. 0x2C3040 has the same grey: try it there with this file's accessors.
 // Instruction difference (game -, this file +; the first 40 lines), from portal/agent.py check and the disassembly:
 //   @@ -131,4 +131,4 @@
 //    fld[ADDR]
@@ -96,8 +97,8 @@ struct pddiColour
 {
     unsigned long c;
 
-    int Red() const { return (c >> 16) & 0xFF; }
-    int Green() const { return (c >> 8) & 0xFF; }
+    unsigned int Red() const { return (c >> 16) & 0xFF; }
+    int Green() const { return ((int)c >> 8) & 0xFF; }
     int Blue() const { return c & 0xFF; }
 };
 

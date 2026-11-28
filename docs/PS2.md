@@ -191,6 +191,15 @@ What that adds up to:
 | A jump after reading a global (`0x0038EC30`) on 3.0.3 and 3.0 builds 38, 50, 52 | **All four match**: they use `$at` for the address, as the game does. |
 | That jump on builds 87, 95, 103 with the scheduler off, or with the global as a member of a larger object | `$v0` for the address every time. |
 
+### The sixth round (not run yet)
+
+`python portal/scripts/ps2_flag_probe.py` now runs 28 compiles aimed at the one question left, the float
+accumulator chain: the scheduler off with the peephole pass on by name, and off for one function only
+(`#pragma push` / `#pragma pop`), on the float store, the dot product and the global-then-jump; 3.0 builds 52
+and 50 at `-O4`, `-O4,p` and `-O3,p` on the dot product, and build 52 at those levels on the tail jump; the dot
+product written five other ways on builds 103 and 52; and the float store and the tail jump with the lane's
+flags as controls.
+
 ### Where the compiler question stands
 
 No build decomp.me has makes all of what the game has:
@@ -206,7 +215,7 @@ No build decomp.me has makes all of what the game has:
 The first three rows are how the 3.0 line orders instructions and picks registers; the fourth is float code
 that first appears in the 3.0.1 line between build 75 (September 2003) and build 87 (December 2003). The
 game was built in 2006. The likeliest reading is a build decomp.me does not have: one that orders and
-allocates like the 3.0 line and has the later float code. That is a reading of five test functions, not a
+allocates like the 3.0 line and has the later float code. It is not one of the founder's own CodeWarrior for PS2 kits: the two CDs (CodeWarrior 1.5 and 3) and the R3.01, R3.03J and R3.04 installers hold builds 2.3 (December 1999), 3.0 (November 2001), 3.0.1 (January 2002), 3.0.3 (July 2002) and 3.0 build 22, and the loose copy is 3.0.1 build 103, each byte for byte decomp.me's copy (November 2026). That is a reading of five test functions, not a
 census, and the examiner's round (Q55 to Q67) is checking it against the whole program.
 
 What this means for the lane today: build 103 with exceptions off gives the game's bytes for the small

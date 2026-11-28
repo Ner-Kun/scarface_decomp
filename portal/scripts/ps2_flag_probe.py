@@ -82,15 +82,8 @@ BUILT_IN = [
     (0x00392940, "a float stored, then 1 returned (the game stores first)", FLOAT_STORE),
 ]
 
-# The round that follows the one of 25 November 2026 (docs/PS2.md has what that one showed). Three things the
-# lane's build gets wrong all look like one cause, the instruction scheduler: the game keeps the order the
-# source has (float store before the return value; each pair of float loads next to its multiply) and still
-# fills its delay slots. On build 103, `#pragma schedule off` keeps the order but leaves the delay slot empty.
-# So: which 3.0.1 build keeps the order AND fills the slot with the scheduler off? One compile a line.
-#   1. the float store with `#pragma schedule off`, on every other 3.0.1 build;
-#   2. the dot product (0x0066DFF0) with `#pragma schedule off`, on every 3.0.1 build;
-#   3. a jump after reading a global (0x0038EC30: the game uses $at for the address, build 103 uses $v0), on the
-#      3.0-line builds, with the scheduler off, and with the global as a member of a larger object.
+# Round 5 (the one after 25 November 2026; docs/PS2.md has what it showed) asked which 3.0.1 build keeps the
+# source's order with `#pragma schedule off` and still fills the delay slot. It has been run.
 OLD_LINE = ["mwcps2-3.0.3-020716", "mwcps2-3.0b38-030307", "mwcps2-3.0b50-030527", "mwcps2-3.0b52-030722"]
 NEW_LINE = [b for b in BUILDS if "-3.0.1b" in b]                # 3.0.1 builds 44 to 210
 SCHEDULE_OFF = "#pragma schedule off\n\n"
@@ -98,22 +91,56 @@ READ_GLOBAL = ('extern int D_0081DFE8[];\nextern "C" void func_0047EEF0(int);\n\
                "void Forward()\n{\n    func_0047EEF0(D_0081DFE8[0]);\n}\n")
 
 
-def on(builds: list) -> list:
-    return [{"compiler": b, "flags": LANE_FLAGS} for b in builds]
+def on(builds: list, flags: str = "") -> list:
+    return [{"compiler": b, "flags": flags or LANE_FLAGS} for b in builds]
 
+
+# Round 6 (November 2026). What is left of the compiler question is the float accumulator: the game pairs each
+# two float loads with its multiply into a mula/madda/madd chain (the dot product 0x0066DFF0), which build 103
+# does not, and the 3.0-line builds (3.0b52's line) do not either at the lane's level. The float store before a
+# return is settled in practice (3.0b52 matches it; the portal tries 3.0b52 when 103 misses), so it stays as one
+# control compile per build here, beside the tail jump. No owned build is missing from decomp.me (ask 1), and
+# the compiler's help text could not be read, so no new -opt word is tried. One compile a line, 28 in all.
+#   b. the scheduler off with the peephole pass on by name, and off for the one function only (push/pop);
+#   c. 3.0b52 and 3.0b50 at other levels, on the dot product and the tail jump;
+#   e. the dot product written five other ways, on 103 and on 3.0b52;
+#   controls: the float store and the tail jump with the lane's flags.
+B52 = "mwcps2-3.0b52-030722"
+PEEPHOLE_ON = "#pragma schedule off\n#pragma peephole on\n\n"
+def scoped(code: str) -> str:
+    return "#pragma push\n#pragma schedule off\n\n" + code + "\n#pragma pop\n"
+VECTOR3 = "struct Vector3\n{\n    float x, y, z;\n};\n\n"
+DOT_WAYS = [
+    ("added up one product at a time", VECTOR3 + "float Dot(const Vector3* a, const Vector3* b)\n{\n"
+     "    float r = a->x * b->x;\n    r += a->y * b->y;\n    r += a->z * b->z;\n    return r;\n}\n"),
+    ("the last two products added first", VECTOR3 + "float Dot(const Vector3* a, const Vector3* b)\n{\n"
+     "    return a->x * b->x + (a->y * b->y + a->z * b->z);\n}\n"),
+    ("every number read into a local first", VECTOR3 + "float Dot(const Vector3* a, const Vector3* b)\n{\n"
+     "    float ax = a->x, ay = a->y, az = a->z;\n    float bx = b->x, by = b->y, bz = b->z;\n"
+     "    return ax * bx + ay * by + az * bz;\n}\n"),
+    ("the vectors passed by reference", VECTOR3 + "float Dot(const Vector3& a, const Vector3& b)\n{\n"
+     "    return a.x * b.x + a.y * b.y + a.z * b.z;\n}\n"),
+    ("through an inline member", "struct Vector3\n{\n    float x, y, z;\n"
+     "    float Dot(const Vector3& b) const { return x * b.x + y * b.y + z * b.z; }\n};\n\n"
+     "float Dot(const Vector3* a, const Vector3* b)\n{\n    return a->Dot(*b);\n}\n"),
+]
+LEVELS = [o + TAIL for o in ("-O4", "-O4,p", "-O3,p")]
 
 ROUND = [
-    (0x00392940, "the float store with #pragma schedule off", SCHEDULE_OFF + FLOAT_STORE,
-     on([b for b in NEW_LINE if b != LANE_COMPILER])),
-    (0x0066DFF0, "the dot product with #pragma schedule off", SCHEDULE_OFF + DOT, on(NEW_LINE)),
-    (0x0038EC30, "a jump after reading a global, on the 3.0-line builds", READ_GLOBAL, on(OLD_LINE)),
-    (0x0038EC30, "that jump with #pragma schedule off", SCHEDULE_OFF + READ_GLOBAL,
-     on([LANE_COMPILER, "mwcps2-3.0.1b87-031208", "mwcps2-3.0.1b95-040309"])),
-    (0x0038EC30, "that jump, with the global as the first member of a larger object",
-     'struct Manager\n{\n    int m_Field0;\n    int m_Rest[3];\n};\n\nextern Manager D_0081DFE8;\n'
-     'extern "C" void func_0047EEF0(int);\n\nvoid Forward()\n{\n    func_0047EEF0(D_0081DFE8.m_Field0);\n}\n',
+    (0x00392940, "the float store (control)", FLOAT_STORE, on([LANE_COMPILER, B52])),
+    (0x003EB610, "the tail jump (control)", TAIL_CALL, on([LANE_COMPILER])),
+    (0x00392940, "the float store, scheduler off and peephole on", PEEPHOLE_ON + FLOAT_STORE, on([LANE_COMPILER])),
+    (0x00392940, "the float store, scheduler off for the function only", scoped(FLOAT_STORE), on([LANE_COMPILER])),
+    (0x0066DFF0, "the dot product, scheduler off and peephole on", PEEPHOLE_ON + DOT, on([LANE_COMPILER])),
+    (0x0066DFF0, "the dot product, scheduler off for the function only", scoped(DOT), on([LANE_COMPILER])),
+    (0x0038EC30, "the jump after reading a global, scheduler off and peephole on", PEEPHOLE_ON + READ_GLOBAL,
      on([LANE_COMPILER])),
-]
+    (0x0038EC30, "the jump after reading a global, scheduler off for the function only", scoped(READ_GLOBAL),
+     on([LANE_COMPILER])),
+    (0x0066DFF0, "the dot product on the 3.0 line at other levels", DOT,
+     [t for b in (B52, "mwcps2-3.0b50-030527") for t in [{"compiler": b, "flags": f} for f in LEVELS]]),
+    (0x003EB610, "the tail jump on 3.0b52 at other levels", TAIL_CALL, [{"compiler": B52, "flags": f} for f in LEVELS]),
+] + [(0x0066DFF0, "the dot product " + what, code, on([LANE_COMPILER, B52])) for what, code in DOT_WAYS]
 
 
 REGISTRY = Path(__file__).resolve().parents[2] / "reports" / "verified_registry.json"

@@ -242,4 +242,15 @@ I82. `fild [m]; test r, r; jge; fadd [2^32]` is (float) of an UNSIGNED int membe
 I83. `pick == -1 ? 0.0f : L.Diffuse.r` on floats compiles to dword moves (`mov [x], 0` / `mov edx, [L+4]`).
 I84. cl shares stack slots between locals of sibling blocks: a local the game keeps in a slot of its own is
      declared in the enclosing block. [0x29F810: the ambient colour, frame 0x28C -> 0x298.]
+I85. cl orders a sum of several terms by the terms' types, not by the source: all six orders, and the sum
+     built statement by statement, give the same code. A term's type (an unsigned term, a byte-typed operand)
+     moves it. [0x29F810's grey level: an `unsigned` red accessor gives the game's (G + R) + B, with `shr`
+     where the game has `sar`; 0x2A1570's (B + G) + R comes from the plain int accessors.]
+I86. `x = g1 * g2` with two float globals loads the SECOND first (`fld g2; fmul g1`); to get the game's
+     `fld A; fmul B`, write `B * A`. [0x2A0280: `G314 * G328` for `fld G328; fmul G314`.]
+I87. `Vector g = G; g.Scale(-1.0f);` copies the global as three dwords and scales in place; when the result
+     is turned in place (`m.Turn(&g, &g)`) that is the game's code. [0x2A0A80; 0x29F810, where the result goes
+     to another vector, needs `Vector g(G.x, G.y, G.z)` instead.]
+I88. `-v` on a float is `fchs` (`fld; fchs; fstp`), never `fmul -1`: a game function with `fchs` was written
+     with unary minus. [0x2A14D0, 0x2A1570.]
 ```
