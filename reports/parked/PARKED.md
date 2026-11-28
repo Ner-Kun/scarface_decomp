@@ -1,0 +1,25 @@
+# Parked near-misses
+
+Functions that compile to almost the same bytes as the game, where two rounds of work (and in most cases the
+examiner's notes from older source) did not close the gap. Each file in `reports/parked/near_misses/` is
+the best source found, with what was tried, what is known and the exact instruction difference at the top.
+None of them is recorded: a function counts only when `portal/agent.py check` prints `MATCH`.
+
+Pick one up the usual way: copy the file to `work/`, run `python portal/agent.py check work/xb_XXXXXXXX.cpp`,
+change one thing at a time. A fresh idea is worth more here than more of the same; the notes say what not to
+repeat. If you close one, keep it with `agent.py keep` and say so in the Discord.
+
+| Function | Best | What is left |
+|---|---:|---|
+| [0x002C09C0](near_misses/xb_002C09C0.cpp) core::XboxSaveDrive::vfunc_11 (opens a save's data file) | 1277/1279 | two bytes: `mov [eax+edx], cl` against `mov [edx+eax], cl`, likely the compiler build |
+| [0x002431F0](near_misses/xb_002431F0.cpp) Matrix: face a direction with an up vector | 273/277 | row 2's y and z stored through ECX instead of EDI |
+| [0x00243D60](near_misses/xb_00243D60.cpp) Matrix: general inverse | 440/473 | the copy's set-up scheduled into the last cofactor |
+| [0x002446A0](near_misses/xb_002446A0.cpp) memory manager: register a heap id under a parent | 80/109 | node and parent pointers in each other's registers |
+| [0x002434D0](near_misses/xb_002434D0.cpp) Matrix: orthonormalise | 171/250 | operand order in two cross-product terms, and the store schedule at the end |
+| [0x00243450](near_misses/xb_00243450.cpp) Matrix: orthonormal inverse in place | 18/123 | the transpose's loads and stores interleaved differently |
+| [0x000CE430](near_misses/xb_000CE430.cpp) NISStreamPartitionInfoLoader::vfunc_06 (makes a partition info, reads six values) | 239/248 | the shared id global loaded one instruction early |
+| [0x0027CD00](near_misses/xb_0027CD00.cpp) pure3d::BillboardObjectLoader::vfunc_06 (makes a billboard object) | 34/118 | the file argument kept in EBX instead of read again from the frame |
+
+The project works on the largest open code first now, so these wait for someone who enjoys a puzzle. Older
+parked files (byte-exact functions the checker cannot select, and the `/GL` ones) are listed in
+`reports/campaign_status.md`.
