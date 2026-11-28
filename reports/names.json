@@ -45391,6 +45391,21 @@
       "name": "pure3d::ShadowMeshVertices::ShadowMeshVertices",
       "by": "the game's run-time type information, read by the examiner and checked in the code",
       "why": "It stores the vtable 0x3D58FC whose type information names pure3d::ShadowMeshVertices, and ShadowSkinLoader (0x259C80) calls it on a fresh 0x18-byte block right after operator new and before using the result: the class's constructor."
+    },
+    "xb:0x00055E10": {
+      "name": "renderer::WorldGeoRenderable::WorldGeoRenderable",
+      "by": "the game's run-time type information, read by the examiner and checked in the code",
+      "why": "It stores the vtable 0x3A0E24 whose type information names renderer::WorldGeoRenderable, and WorldGeoLoader (0x56720) calls it on a fresh block right after operator new: the class's constructor."
+    },
+    "xb:0x0027DEF0": {
+      "name": "pure3d::TextureFont::TextureFont",
+      "by": "the game's run-time type information, read by the examiner and checked in the code",
+      "why": "It stores the vtable 0x3D7ADC whose type information names pure3d::TextureFont, and TextureFontLoader (0x27E2F0) calls it on a fresh block right after operator new: the class's constructor."
+    },
+    "xb:0x00255CD0": {
+      "name": "pure3d::Shader::Shader",
+      "by": "the game's run-time type information, read by the examiner and checked in the code",
+      "why": "It stores the vtable 0x3D5808 whose type information names pure3d::Shader, and TextureFontLoader (0x27E2F0) calls it on a fresh block right after operator new: the class's constructor."
     }
   },
   "members": {
