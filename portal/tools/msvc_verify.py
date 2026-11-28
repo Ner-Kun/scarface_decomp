@@ -377,11 +377,13 @@ def qualified_name(name: str) -> Optional[str]:
     """The C++ name a compiled symbol stands for, when it can be read off without guessing:
     ?Reload@Weapon@game@@QAEXXZ -> game::Weapon::Reload, _Tick -> Tick. None for constructors,
     operators, templates and anything else whose decorated name needs more than splitting. A constructor,
-    ??0Topology@pure3d@@QAE@II@Z, reads as pure3d::Topology::Topology, the name names.json gives one."""
-    if name.startswith("??0"):
+    ??0Topology@pure3d@@QAE@II@Z, reads as pure3d::Topology::Topology, the name names.json gives one, and a
+    destructor, ??1Glyph@pure3d@@QAE@XZ, as pure3d::Glyph::~Glyph."""
+    if name.startswith("??0") or name.startswith("??1"):
         parts = name[3:].split("@@", 1)[0].split("@")
         if parts and all(_PLAIN.match(p) for p in parts):
-            return "::".join(list(reversed(parts)) + [parts[0]])
+            own = parts[0] if name.startswith("??0") else "~" + parts[0]
+            return "::".join(list(reversed(parts)) + [own])
         return None
     if name.startswith("?") and not name.startswith("??"):
         parts = name[1:].split("@@", 1)[0].split("@")
@@ -543,6 +545,62 @@ class CompareResult:
         }
 
 
+REGISTRY_FILE = ROOT / "reports" / "verified_registry.json"
+_REGISTRY_BY_FILE: Dict[str, Dict[int, dict]] = {}
+
+
+def _registry_entries(image) -> Dict[int, dict]:
+    """The verified registry's entries for the game file `image` is (by its file name, as the registry's
+    `binaries` list names them; numbers_not_addresses.json is read the same way), by address, with only
+    what registry_vouches needs. Read once per run: the file is large."""
+    path = getattr(image, "path", None)
+    if not path:
+        return {}
+    if not _REGISTRY_BY_FILE:
+        _REGISTRY_BY_FILE[""] = {}
+        try:
+            reg = json.loads(REGISTRY_FILE.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            return {}
+        files = {b: str((info or {}).get("file", "")).lower() for b, info in (reg.get("binaries") or {}).items()}
+        for f in files.values():
+            _REGISTRY_BY_FILE.setdefault(f, {})
+        for e in (reg.get("entries") or {}).values():
+            f = files.get(e.get("bin"))
+            if not f:
+                continue
+            try:
+                va = int(str(e["va"]), 16)
+            except (KeyError, ValueError):
+                continue
+            _REGISTRY_BY_FILE[f][va] = {"match": e.get("match") or "", "size": e.get("size")}
+    return _REGISTRY_BY_FILE.get(Path(path).name.lower(), {})
+
+
+def registry_vouches(name: str, image, va: int) -> str:
+    """Why a call to `name` may go to `va` when nothing else can say so, or "" when it may not. Two cases,
+    both proved by a verified registry entry of the same game file at exactly that address:
+    * a compiler-made helper (`??_H@YGXPAXIHP6EPAX0@Z@Z`, the vector constructor iterator) whose entry was
+      matched as that same helper (`match` is the symbol's first token, `??_H`, exactly). The helper our
+      object file carries may be built differently (with a frame pointer, say), so its bytes are no proof;
+      the registry entry is.
+    * a destructor without arguments (`??1X@ns@@QAE@XZ`) when the entry is one byte, `ret`: the game calls
+      an empty function there (the linker folds every empty one into one copy), so the destructor is empty."""
+    if image is None or not name.startswith("??"):
+        return ""
+    entry = _registry_entries(image).get(va)
+    if entry is None:
+        return ""
+    token = name.split("@", 1)[0]
+    if token.startswith("??_") and entry["match"] == token:
+        return token
+    if name.startswith("??1") and name.endswith("@@QAE@XZ") and entry["size"] == 1:
+        byte = image.read(va, 1)
+        if byte == b"\xC3":
+            return "(an empty destructor: one byte, ret)"
+    return ""
+
+
 def same_code_there(coff: "CoffObject", sym, image, va: int) -> bool:
     """True when sym is a function this same object file defines in a section of its own (a template
     instantiation, or a member the compiler writes itself such as operator=), and the original has the
@@ -684,6 +742,10 @@ def compare_function(target: bytes, fn: ObjFunction, coff: CoffObject, fn_va: Op
                                                f"the original uses 0x{sym_va_in_orig:08X} here")
                 elif same_code_there(coff, sym, image, sym_va_in_orig):
                     verdict = "ok"          # a compiler-made or template function compiled here: same bytes there
+                elif registry_vouches(sym.name, image, sym_va_in_orig):
+                    verdict = "ok"
+                    notes.append(f"+0x{off:X}: '{sym.name}' accepted via registry helper 0x{sym_va_in_orig:08X} "
+                                 f"{registry_vouches(sym.name, image, sym_va_in_orig)}")
                 else:
                     verdict = "unverified"
                 ext_seen.setdefault(sym.name, sym_va_in_orig)

@@ -145,10 +145,57 @@ def test_names_are_read_off_compiled_symbols_only_when_that_takes_no_guessing():
     assert q("??0Weapon@@QAE@XZ") == "Weapon::Weapon"     # a constructor, as names.json writes one
     assert q("??0ShadowMeshTopology@pure3d@@QAE@II@Z") == "pure3d::ShadowMeshTopology::ShadowMeshTopology"
     assert q("??0?$List@H@@QAE@XZ") is None               # a template's constructor
-    assert q("??1Weapon@@QAE@XZ") is None and q("??2@YAPAXI@Z") is None   # destructor, operator new
+    assert q("??1Weapon@@QAE@XZ") == "Weapon::~Weapon"    # a destructor, read the same way
+    assert q("??1Glyph@pure3d@@QAE@XZ") == "pure3d::Glyph::~Glyph"
+    assert q("??1?$List@H@@QAE@XZ") is None and q("??2@YAPAXI@Z") is None   # a template's, operator new
     assert q("?Get@?$List@H@@QAEHXZ") is None             # a template
     assert q("?Fire@Weapon@1@QAEXXZ") is None             # a back-reference in the scope
     assert q("__imp__Sleep@4") is None and q("sub_00011000") is None
+
+
+class _FakeImage:
+    """Just what registry_vouches reads: the file's name and bytes at addresses."""
+    def __init__(self, name, mem):
+        from pathlib import Path
+        self.path, self.mem = Path(name), mem
+
+    def read(self, va, n):
+        return self.mem.get(va, b"")[:n] or None
+
+
+def test_the_registry_vouches_for_a_compiler_helper_only_as_itself(monkeypatch):
+    """A call to cl's own helper (the vector constructor iterator) is checked by the registry entry that
+    was matched as that helper: same file, that exact address, `match` equal to the helper's token."""
+    entries = {0x12380: {"match": "??_H", "size": 48}, 0x12400: {"match": "??_I", "size": 40},
+               0x13000: {"match": "", "size": 48}}
+    monkeypatch.setattr(MV, "_REGISTRY_BY_FILE", {"": {}, "default.xbe": entries})
+    img = _FakeImage("default.xbe", {})
+    h = "??_H@YGXPAXIHP6EPAX0@Z@Z"
+    assert MV.registry_vouches(h, img, 0x12380) == "??_H"
+    assert MV.registry_vouches(h, img, 0x12390) == ""                 # not a registry entry
+    assert MV.registry_vouches(h, img, 0x13000) == ""                 # an entry matched as something else
+    assert MV.registry_vouches(h, img, 0x12400) == ""                 # ??_H against a ??_I entry
+    assert MV.registry_vouches("??_I@YGXPAXIHP6EXPAX@Z@Z", img, 0x12380) == ""   # ??_I against ??_H
+    assert MV.registry_vouches("??_Hx@YGXPAXIHP6EPAX0@Z@Z", img, 0x12380) == ""  # no prefix matching
+    assert MV.registry_vouches("?sub_00012380@@YAXXZ", img, 0x12380) == ""       # not compiler-made
+    assert MV.registry_vouches(h, _FakeImage("Scarface.exe", {}), 0x12380) == ""  # another game file
+
+
+def test_the_registry_vouches_for_an_empty_destructor_folded_into_a_bare_ret(monkeypatch):
+    """The game calling a one-byte `ret` proves the destructor is empty; the linker folds every empty
+    function into one copy, so that address has another function's name in the registry."""
+    entries = {0x2A9290: {"match": "", "size": 1}, 0x2A92A0: {"match": "", "size": 1},
+               0x2A92B0: {"match": "", "size": 3}}
+    monkeypatch.setattr(MV, "_REGISTRY_BY_FILE", {"": {}, "default.xbe": entries})
+    img = _FakeImage("default.xbe", {0x2A9290: b"\xC3", 0x2A92A0: b"\xCC", 0x2A92B0: b"\xC2\x04\x00"})
+    d = "??1Glyph@pure3d@@QAE@XZ"
+    assert MV.registry_vouches(d, img, 0x2A9290)                       # accepted, with the reason
+    assert MV.registry_vouches(d, img, 0x2A92A0) == ""                 # one byte, but not ret
+    assert MV.registry_vouches(d, img, 0x2A92B0) == ""                 # a bigger entry
+    assert MV.registry_vouches(d, img, 0x2A92C0) == ""                 # not a registry entry
+    assert MV.registry_vouches("??1Glyph@pure3d@@QAE@H@Z", img, 0x2A9290) == ""   # takes an argument
+    assert MV.registry_vouches("??1Glyph@pure3d@@UAE@XZ", img, 0x2A9290) == ""    # virtual
+    assert MV.registry_vouches("?Reset@Glyph@pure3d@@QAEXXZ", img, 0x2A9290) == ""  # not a destructor
 
 
 def test_an_adjustor_thunk_is_found_without_its_name():
