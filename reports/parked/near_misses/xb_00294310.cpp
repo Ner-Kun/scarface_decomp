@@ -1,6 +1,6 @@
 // bin: xb
 // va: 0x00294310
-// what: Builds an optimised primitive group (a skinned one when a skeleton with bones is given) with a vertex buffer from the device, then reads its sub-chunks into the buffer: positions, normals, texture coordinates, colours, indices, bone weights, matrix palette, bounding box and sphere.
+// what: Builds an optimised primitive group (a skinned one when a bones with bones is given) with a vertex buffer from the device, then reads its sub-chunks into the buffer: positions, normals, texture coordinates, colours, indices, bone weights, matrix palette, bounding box and sphere.
 // tool: Claude Opus 5.5 (from the bytes)
 
 // This function keeps a frame pointer (push ebp; mov ebp, esp), so it is built with them on.
@@ -108,7 +108,7 @@ public:
     char m_pad10[0x08];
 };
 
-class Skeleton
+class BoneMatrixList
 {
 public:
     virtual void vfunc_00();
@@ -314,14 +314,14 @@ class PrimGroupSkinnedOptimized : public PrimGroupOptimized
 {
 public:
     PrimGroupSkinnedOptimized(unsigned int type, unsigned int count);   // 0x292F50
-    Skeleton* m_Skeleton;          // +0x50
+    BoneMatrixList* m_Bones;          // +0x50
     MatrixPaletteList* m_Palette;  // +0x54
 };
 
 class PrimGroupLoader
 {
 public:
-    void sub_00294310(PrimGroup** out, ChunkFile* file, EntityStore* store, Skeleton* skeleton, BufferFormat* format);
+    void sub_00294310(PrimGroup** out, ChunkFile* file, EntityStore* store, BoneMatrixList* bones, BufferFormat* format);
     void sub_0025AAE0(PrimGroup** slot, PrimGroup* group);   // keeps group in *slot
     void sub_0025AC40(PrimGroup** out, ChunkFile* file, EntityStore* store);
 
@@ -339,7 +339,7 @@ public:
     unsigned int m_Field28;    // +0x28
 };
 
-void PrimGroupLoader::sub_00294310(PrimGroup** out, ChunkFile* file, EntityStore* store, Skeleton* skeleton, BufferFormat* format)
+void PrimGroupLoader::sub_00294310(PrimGroup** out, ChunkFile* file, EntityStore* store, BoneMatrixList* bones, BufferFormat* format)
 {
     unsigned int weightSets;
     if (m_Field1C & 0x20)
@@ -352,7 +352,7 @@ void PrimGroupLoader::sub_00294310(PrimGroup** out, ChunkFile* file, EntityStore
 
     PrimGroupSkinnedOptimized* skinned = 0;
     PrimGroupOptimized* group;
-    if (skeleton && skeleton->m_Field1C > 0)
+    if (bones && bones->m_Field1C > 0)
     {
         group = skinned = new PrimGroupSkinnedOptimized(m_Field1C, m_Field20);
     }
@@ -377,9 +377,9 @@ void PrimGroupLoader::sub_00294310(PrimGroup** out, ChunkFile* file, EntityStore
     group->SetBuffer(buffer);
 
     ShaderTable* table = DAT_00492F00->vfunc_101(0x106);
-    if (table && table->vfunc_04(m_Shader->m_Field0C, skeleton != 0))
+    if (table && table->vfunc_04(m_Shader->m_Field0C, bones != 0))
     {
-        int r = table->vfunc_02(m_Shader->m_Field0C, m_Field0C, m_Field1C, 1, skeleton != 0);
+        int r = table->vfunc_02(m_Shader->m_Field0C, m_Field0C, m_Field1C, 1, bones != 0);
         table->vfunc_05(buffer, r);
     }
 
@@ -569,7 +569,7 @@ void PrimGroupLoader::sub_00294310(PrimGroup** out, ChunkFile* file, EntityStore
                     file->GetData(&matrix, 1, 4);
                     palette->m_Matrices[i] = matrix;
                 }
-                sub_00253620(&skinned->m_Skeleton, skeleton);
+                sub_00253620(&skinned->m_Bones, bones);
                 sub_00253620(&skinned->m_Palette, palette);
             }
             break;

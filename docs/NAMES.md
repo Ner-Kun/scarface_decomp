@@ -190,6 +190,11 @@ Two calls are checked by the registry instead of a name:
 
 `check` prints each one it accepts this way. Other operators and templates keep their address names for now.
 
+A function the registry has as `__stdcall` can be a member that never reads `this`: its bytes are the same
+either way. Then its callers set ECX first, and only a member call gives that. xb 0x25AAE0 (keep a reference
+in a slot: AddRef the new value, Release the old, store, `ret 8`) is one: all four of its callers (0x271CB0,
+0x27C770, 0x2943EC, 0x294F6E) set ECX, so they call it as `this->sub_0025AAE0(slot, object)`.
+
 In the portal, a matched function shows how many things are left to name. **Ask the AI to name them**
 sends the matched code to your own AI with the names known for what it calls; a version is kept only if
 it still compiles to the same bytes and leaves fewer things to name. Read the names before you submit

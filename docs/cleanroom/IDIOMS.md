@@ -292,4 +292,18 @@ I97. Identical code at the ends of branches is cross-jumped: cl keeps one copy a
      gives the game's shared tail with the set-up hoisted before the test. The one-condition form
      (`a || b || !c`) does not. [0x56720: 1908 -> 1918; the four inline pixel-shader sets in 0x29FEE0
      share one call the same way]
+I98. An inline set-if-changed that hands the device the MEMBER after storing it
+     (`if (m_PixelShader != h) { m_PixelShader = h; D3DDevice_SetPixelShader(m_PixelShader); }`) reloads
+     the member for the call, as the game does. Passing the argument (`...(h)`) keeps it in a register.
+     [0x29FEE0]
+I99. Components of two vectors stored interleaved (`v1[0] = x; w = 1.0f - x; v2[0] = w; v1[1] = x; v2[1] = w;
+     ...`) give the temporary `w` its frame slot and the integer copies the game makes; storing one vector
+     and then the other does not. [0x2C4590]
+I100. An argument computed in a statement of its own (`unsigned uid = sub_0028E510(name);
+     store->vfunc_04(DynamicCaster<T>(), uid);`) is called before the caster temporary's vtable is stored,
+     as in the game. Written inside the call, cl stores the temporary first. [0x295550; 0x2781B0: 184 -> 1241]
+I101. A member cleared through an inline `template <class T> void Release(T*& p) { if (p) { p->vfunc_01();
+     p = 0; } }` keeps a vtable store written before it ahead of the member's load, as in the game's
+     destructors. Written on the member directly, cl hoists the load above the store. [0x294290: 49 -> 60;
+     0x50DB0 is the out-of-line copy of the same helper]
 ```

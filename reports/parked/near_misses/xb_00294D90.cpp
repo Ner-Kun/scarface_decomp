@@ -1,6 +1,6 @@
 // bin: xb
 // va: 0x00294D90
-// what: Builds a streamed primitive group from what the loader has read so far (a skinned one when a skeleton with bones is given), then reads its sub-chunks: positions, normals, texture coordinates, colours, indices, bone weights, matrix palette, bounding box and sphere.
+// what: Builds a streamed primitive group from what the loader has read so far (a skinned one when a bones with bones is given), then reads its sub-chunks: positions, normals, texture coordinates, colours, indices, bone weights, matrix palette, bounding box and sphere.
 // tool: Claude Opus 5.5 (from the bytes)
 
 // This function keeps a frame pointer (push ebp; mov ebp, esp), so it is built with them on.
@@ -111,8 +111,8 @@ public:
     char m_pad10[0x08];
 };
 
-// Whatever the caller passes as the skeleton: counted, with a bone count at +0x1C.
-class Skeleton
+// pure3d::BoneMatrixList (the 4th argument): counted, with a count at +0x1C. PolySkinLoader passes its +0x58, GeometryLoader passes 0.
+class BoneMatrixList
 {
 public:
     virtual void vfunc_00();
@@ -223,13 +223,13 @@ class PrimGroupSkinnedStreamed : public PrimGroupStreamed
 {
 public:
     PrimGroupSkinnedStreamed(unsigned int type, unsigned int a2, unsigned int a3);   // 0x293320
-    void SetSkeleton(Skeleton* skeleton)
+    void SetBones(BoneMatrixList* bones)
     {
-        if (skeleton)
-            skeleton->vfunc_00();
-        if (m_Skeleton)
-            m_Skeleton->vfunc_01();
-        m_Skeleton = skeleton;
+        if (bones)
+            bones->vfunc_00();
+        if (m_Bones)
+            m_Bones->vfunc_01();
+        m_Bones = bones;
     }
     void SetPalette(MatrixPaletteList* palette)
     {
@@ -239,7 +239,7 @@ public:
             m_Palette->vfunc_01();
         m_Palette = palette;
     }
-    Skeleton* m_Skeleton;          // +0x54
+    BoneMatrixList* m_Bones;          // +0x54
     MatrixPaletteList* m_Palette;  // +0x58
 };
 
@@ -253,7 +253,7 @@ public:
 class PrimGroupLoader
 {
 public:
-    void sub_00294D90(PrimGroup** out, ChunkFile* file, EntityStore* store, Skeleton* skeleton, void* a5);
+    void sub_00294D90(PrimGroup** out, ChunkFile* file, EntityStore* store, BoneMatrixList* bones, void* a5);
     void sub_0025AAE0(PrimGroup** slot, PrimGroup* group);   // keeps group in *slot
     void sub_0025AC40(PrimGroup** out, ChunkFile* file, EntityStore* store);
 
@@ -271,7 +271,7 @@ public:
     unsigned int m_Field28;    // +0x28
 };
 
-void PrimGroupLoader::sub_00294D90(PrimGroup** out, ChunkFile* file, EntityStore* store, Skeleton* skeleton, void* a5)
+void PrimGroupLoader::sub_00294D90(PrimGroup** out, ChunkFile* file, EntityStore* store, BoneMatrixList* bones, void* a5)
 {
     unsigned int weightSets;
     if (m_Field1C & 0x20)
@@ -284,7 +284,7 @@ void PrimGroupLoader::sub_00294D90(PrimGroup** out, ChunkFile* file, EntityStore
 
     PrimGroupSkinnedStreamed* skinned = 0;
     PrimGroupStreamed* group;
-    if (skeleton && skeleton->m_Field1C > 0)
+    if (bones && bones->m_Field1C > 0)
     {
         skinned = new PrimGroupSkinnedStreamed(m_Field1C, m_Field20, m_Field24);
         group = skinned;
@@ -425,7 +425,7 @@ void PrimGroupLoader::sub_00294D90(PrimGroup** out, ChunkFile* file, EntityStore
                 palette->m_Matrices.sub_000160D0(count);
                 for (unsigned int i = 0; i < count; i++)
                     palette->m_Matrices[i] = file->GetUInt();
-                skinned->SetSkeleton(skeleton);
+                skinned->SetBones(bones);
                 skinned->SetPalette(palette);
             }
             break;
