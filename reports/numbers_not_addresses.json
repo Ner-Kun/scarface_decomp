@@ -295,6 +295,18 @@
    "va": "0x002422C0",
    "value": "0x0001FC00",
    "why": "A bit mask, not an address: `and edx, 0x1fc00; or edx, 0x200; shr edx, 9` takes bits 10..16 of the key (with bit 9 set) as the hash table's probe step."
+  },
+  {
+   "file": "default.xbe",
+   "va": "0x00263C90",
+   "value": "0x00019001",
+   "why": "A chunk id, not an address: the pure3d::ImageLoader constructor stores it as the chunk it is registered for (SimpleChunkHandler +0x08); the loader factory 0x4C8B0 registers each loader under its chunk id."
+  },
+  {
+   "file": "default.xbe",
+   "va": "0x0027FD40",
+   "value": "0x00019000",
+   "why": "A chunk id, not an address: the pure3d::TextureLoader constructor stores it as the chunk it is registered for (SimpleChunkHandler +0x08); the loader factory 0x4C8B0 registers each loader under its chunk id."
   }
  ]
 }
