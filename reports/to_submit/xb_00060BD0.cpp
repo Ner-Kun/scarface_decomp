@@ -32,7 +32,7 @@ public:
     {
         int m_Field00;                    // +0x00
         int registerCount;                // +0x04
-        Class_00060BD0_Library* library;  // +0x08
+        Class_00060BD0_Library* pCementFile;  // +0x08 (the name in 0x060D80's assert text)
     };
 
     void sub_00060BD0(Class_00060BD0_Library* library);
@@ -46,14 +46,14 @@ void Class_00060BD0::sub_00060BD0(Class_00060BD0_Library* library)
     {
         for (unsigned int i = 0; i < 0x34; i++)
         {
-            if (library == m_pCementLibraries[i].library)
+            if (library == m_pCementLibraries[i].pCementFile)
             {
                 m_pCementLibraries[i].registerCount--;
                 GAMEASSERT(m_pCementLibraries[ i ].registerCount >= 0, DRIVEMANAGER_CPP, 0x233);
                 if (m_pCementLibraries[i].registerCount == 0)
                 {
-                    m_pCementLibraries[i].library->vfunc_01();
-                    m_pCementLibraries[i].library = 0;
+                    m_pCementLibraries[i].pCementFile->vfunc_01();
+                    m_pCementLibraries[i].pCementFile = 0;
                     m_pCementLibraries[i].m_Field00 = 0;
                 }
                 return;
