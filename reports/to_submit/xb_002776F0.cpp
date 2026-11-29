@@ -1,6 +1,7 @@
 // bin: xb
 // va: 0x002776F0
 // what: Loads a composite drawable from a file: its name, skeleton (whose new pose it keeps) and element count, then each element (found by name as the kind its flags give, copied when translucent, given the pose and an owner) and its pose or visibility controller from the sub-chunks, and hands it back with its name's id.
+// unit: U5 (CompositeDrawable + ActivePrimitiveList + CompositeDrawableLoader)
 // tool: Claude Opus 5.5 (from the bytes)
 
 // This function keeps a frame pointer (push ebp; mov ebp, esp), so it is built with them on.
@@ -213,7 +214,8 @@ public:
 class CompositeDrawable : public DrawableHierarchy
 {
 public:
-    struct Element
+    // One element of the composite: the drawable it shows and a 16-bit value read after it. No type information.
+    struct Struct_002776F0
     {
         DrawableContainer* m_Drawable;
         unsigned short m_Field04;
@@ -225,7 +227,7 @@ public:
         ActivePrimitiveList(unsigned int count);   // 0x277330
         void sub_00276310();
         char m_pad04[0x20];
-        Element* m_Elements;   // +0x24
+        Struct_002776F0* m_Elements;   // +0x24
         char m_pad28[0x08];
     };
     CompositeDrawable()
