@@ -45839,6 +45839,12 @@
       "decorated": "??0Class_002622D0@pure3d@@QAE@XZ",
       "by": "the implementer, from the code (the class has no run-time type information; named Class_<va> by rule)",
       "why": "It sets the owner's defaults, makes an ImageConverter (0x298410) and registers five handlers (PNGHandler, BMPHandler, TargaHandler, RawImageHandler, DXTNHandler by their vtables) into its list; ImageLoader's constructor (0x263C90) calls it right after a 0xA4-byte allocation: the constructor."
+    },
+    "xb:0x00262BC0": {
+      "name": "pure3d::PointCamera::PointCamera",
+      "decorated": "??0PointCamera@pure3d@@QAE@XZ",
+      "by": "the game's run-time type information, read by the implementer and checked in the code",
+      "why": "It calls pure3d::Camera's constructor (0x28C320), stores the vtable 0x3D6284 (pure3d::PointCamera), sets position and target to the origin and up to (0, 1, 0), takes no arguments and returns this: the default constructor."
     }
   },
   "members": {
