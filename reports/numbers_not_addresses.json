@@ -343,6 +343,12 @@
    "va": "0x0027F150",
    "value": "0x00014001",
    "why": "A chunk id, not an address: pure3d::LocatorLoader::vfunc_06 compares each sub-chunk's id with 0x14001 and reads four floats (the locator's rotation) from it."
+  },
+  {
+   "file": "default.xbe",
+   "va": "0x0026FA30",
+   "value": "0x00021000",
+   "why": "A chunk id, not an address: pure3d::ExpressionGroupLoader::vfunc_06 compares each sub-chunk's id with 0x21000 and hands those chunks to the expression loader."
   }
  ]
 }

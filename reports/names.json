@@ -45497,6 +45497,12 @@
       "decorated": "??0VertexOffsetExpressionMixer@pure3d@@QAE@PAVExpressionGroup@1@@Z",
       "by": "the game's run-time type information, read by the implementer and checked in the code",
       "why": "It calls pure3d::Entity's constructor (0x242DA0), stores the vtable 0x3D70B0, whose type information names pure3d::VertexOffsetExpressionMixer, takes one argument (ret 4) and keeps it with a reference: the constructor from an expression group. pure3d::VertexOffsetExpressionMixerLoader::vfunc_06 (0x2706F0) calls it on a fresh 0x34-byte block right after operator new with the group it looked up."
+    },
+    "xb:0x0026F940": {
+      "name": "pure3d::ExpressionGroup::ExpressionGroup",
+      "decorated": "??0ExpressionGroup@pure3d@@QAE@I@Z",
+      "by": "the game's run-time type information, read by the implementer and checked in the code",
+      "why": "It stores the vtable 0x3D7048, whose type information names pure3d::ExpressionGroup, and takes one argument (ret 4): the constructor from a count. pure3d::ExpressionGroupLoader::vfunc_06 (0x26FA30) calls it on a fresh 0x28-byte block right after operator new with the count it read."
     }
   },
   "members": {
