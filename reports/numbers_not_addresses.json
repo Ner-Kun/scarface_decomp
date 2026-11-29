@@ -247,6 +247,12 @@
    "va": "0x0027E2F0",
    "value": "0x00022007",
    "why": "A chunk id: `cmp eax, 0x22007` in the switch on the sub-chunk id, the case that reads the kerning pairs."
+  },
+  {
+   "file": "default.xbe",
+   "va": "0x0029FEE0",
+   "value": "0x0004037C",
+   "why": "A GPU method word, not an address: `mov ecx, 0x4037C` with the value in EDX for the D3D library's push-buffer write 0x32C850 (method in ECX, data in EDX). The value comes from the table 0x45C264, {0x1D00, 0x1D01} = flat or smooth, so it is the shade model's method."
   }
  ]
 }
