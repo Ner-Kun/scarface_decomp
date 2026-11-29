@@ -143,7 +143,10 @@ Texture* ImageConverter::ImageToTexture(Image* image, bool flag)
         pddi->Unlock(0);
         Image8* image8 = dynamic_cast<Image8*>(image);
         if (image8 && (pddi->GetType() == 7 || pddi->GetType() == 8))
-            texture->m_Texture->SetPalette(0x100, image8->GetPalette());
+        {
+            unsigned int* palette = image8->GetPalette();
+            texture->m_Texture->SetPalette(0x100, palette);
+        }
     }
     return texture;
 }
