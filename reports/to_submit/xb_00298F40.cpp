@@ -17,7 +17,6 @@ struct pddiLockInfo
     int m_Format;                // +0x10
 };
 
-// Logs a failed check; true when the debugger should stop.
 namespace pure3d {
 
 class Image
@@ -44,7 +43,12 @@ public:
 
 }
 
+// pure3d report (shared, WO7): sub_00250F80(message, file, line), pushed line first; returns true when the
+// debugger should stop. The break is the one inline-assembly form the policy allows (founder ruling Q132).
 extern "C" bool __cdecl sub_00250F80(const char* message, const char* file, int line);
+#define P3DASSERT(cond, msg, file, line) do { if (!(cond) && sub_00250F80((msg), (file), (line))) { __asm { int 3 } } } while (0)
+#define P3DREPORT(msg, file, line) do { if (sub_00250F80((msg), (file), (line))) { __asm { int 3 } } } while (0)
+#define IMAGECONVERTER_CPP "\\scarface\\sdks\\atg\\runtime\\code\\pure3d\\texture\\src\\imageconverter.cpp"
 
 class pddiTexture
 {
@@ -112,9 +116,7 @@ void ImageConverter::UpdateSurface(Image* image, pddiLockInfo* lock)
             sub_00298C70(image, lock);
             break;
         default:
-            if (sub_00250F80("ImageConverter::UpdateSurface():  Pixel format for texture is not supported.",
-                    "\\scarface\\sdks\\atg\\runtime\\code\\pure3d\\texture\\src\\imageconverter.cpp", 0xF2))
-                __debugbreak();
+            P3DREPORT("ImageConverter::UpdateSurface():  Pixel format for texture is not supported.", IMAGECONVERTER_CPP, 0xF2);
             break;
         }
     }

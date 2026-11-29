@@ -35862,6 +35862,12 @@
       "by": "Read from the code (Claude (AI), for RRutherrfordd), with the examiner's notes",
       "why": "(out, element size, element count, ?, heap, name, ?, ?): allocates 0x38 bytes from the heap (noting it at 0x0045894C), constructs a core::MemoryPool (0x00251A70), sets it up (0x00251930) with the other arguments, calls its first virtual function, and stores it through out. The Namespace, Trigger, File ... pools are made this way."
     },
+    "xb:0x00255960": {
+      "name": "pure3d::Class_00255960::Class_00255960",
+      "decorated": "??0Class_00255960@pure3d@@QAE@PAVpddiDevice@@PAVpddiDisplay@@PAVpddiRenderContext@@@Z",
+      "by": "the implementer, from the code (the class has no run-time type information; named Class_<va> by rule)",
+      "why": "It stores its three arguments at +0xE0, +0xE8 and +0xE4 (the PDDI device, display and render context), clears +0x00, +0x08 and +0xDC and takes a reference on each of the three (slot 0); the Pure3D platform start (0x2557F0, platform\\xbox\\platform.cpp) calls it right after a null-checked 0xF8-byte allocation and stores the result as its context: the constructor."
+    },
     "xb:0x0025FD50": {
       "name": "pure3d::Light::Activate",
       "by": "the Hit & Run prototype's linker map",
@@ -35996,6 +36002,12 @@
       "name": "pure3d::ImageFont::DisplayLine",
       "by": "the Hit & Run prototype's linker map, through the retail Xbox build",
       "why": "Hit & Run's 10 July 2003 PS2 prototype has a linker map (SRR2.MAP); its DisplayLine__C10tImageFontP6tImageiiPCUsi pairs with the function at 0x00145730 of Hit & Run's retail Xbox build by the same slot of the class's table of virtual functions in both builds; its parameter list adds up to the bytes the Xbox function's ret removes, and that function pairs with this one by the same slot of the same class's table of virtual functions; the same ret N."
+    },
+    "xb:0x0027F4D0": {
+      "name": "pure3d::Texture::Texture",
+      "decorated": "??0Texture@pure3d@@QAE@XZ",
+      "by": "the game's run-time type information, read by the implementer and checked in the code",
+      "why": "It calls pure3d::Entity's constructor (0x242DA0), stores the vtable 0x3D7C80, whose type information names pure3d::Texture, and clears the pddi texture at +0x0C: the default constructor. pure3d::ImageConverter::ImageToTexture (0x298430) calls it on a fresh 0x10-byte block from OperatorNew_Lib."
     },
     "xb:0x0028BAB0": {
       "name": "pure3d::VectorCamera::GetFOV",
@@ -45483,6 +45495,12 @@
       "by": "the game's run-time type information, read by the implementer and checked in the code",
       "why": "It clears +0x04 and +0x08 and stores the vtable 0x3D4C80, whose type information names pure3d::Entity, then returns this with a plain ret: the default constructor. The constructors of pure3d's entities (Expression, Locator, the DrawableHierarchy part 0x280600) call it first, as a base class's."
     },
+    "xb:0x00242DC0": {
+      "name": "pure3d::Entity::Entity",
+      "decorated": "??0Entity@pure3d@@QAE@ABV01@@Z",
+      "by": "the game's run-time type information, read by the implementer and checked in the code",
+      "why": "It clears +0x04 and +0x08, stores pure3d::Entity's vtable 0x3D4C80 and copies +0x08 from the entity it is given (null-checked), returning this with ret 4: the copy constructor. pure3d::SimpleFrameController's copy constructor (0x273B50) calls it first with the source object, before the FrameController, AnimationFrameController and SimpleFrameController vtables are stored."
+    },
     "xb:0x00260300": {
       "name": "pure3d::LightGroup::LightGroup",
       "by": "the game's run-time type information, read by the implementer and checked in the code",
@@ -45641,6 +45659,18 @@
       "decorated": "??1FrameController@pure3d@@UAE@XZ",
       "by": "the game's run-time type information, read by the implementer and checked in the code",
       "why": "It stores the vtable 0x3D72DC, whose type information names pure3d::FrameController, and jumps to core::IRefCount's destructor (0x2A6940): the destructor body. pure3d::MultiController's destructor (0x272CF0) ends in it."
+    },
+    "xb:0x00273B50": {
+      "name": "pure3d::SimpleFrameController::SimpleFrameController",
+      "decorated": "??0SimpleFrameController@pure3d@@QAE@ABV01@@Z",
+      "by": "the game's run-time type information, read by the implementer and checked in the code",
+      "why": "It calls pure3d::Entity's copy constructor (0x242DC0) with the source, stores the vtables 0x3D72DC, 0x3D734C and 0x3D73C4 (FrameController, AnimationFrameController, SimpleFrameController) while copying their fields, clears +0x30 and then keeps the source's animation there (add a reference, drop the old): the copy constructor, returning this with ret 4."
+    },
+    "xb:0x00274170": {
+      "name": "pure3d::BlendFrameController::~BlendFrameController",
+      "decorated": "??1BlendFrameController@pure3d@@UAE@XZ",
+      "by": "the game's run-time type information, read by the implementer and checked in the code",
+      "why": "It stores the vtable 0x3D743C, whose type information names pure3d::BlendFrameController, drops the animation of each layer in use, runs the three layers' destructors and ends in pure3d::FrameController's destructor (vtable 0x3D72DC, then core::IRefCount's destructor 0x2A6940): the destructor body."
     },
     "xb:0x00272CF0": {
       "name": "pure3d::MultiController::~MultiController",

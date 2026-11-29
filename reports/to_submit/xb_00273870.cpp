@@ -115,7 +115,7 @@ public:
     bool sub_00273960();
 
     unsigned int m_Count;        // +0x1C
-    Struct_00273560 m_Layers[8]; // +0x20
+    Struct_00273560 m_Layers[3]; // +0x20 (three: the destructor 0x274170 runs three member destructors)
 };
 
 int BlendFrameController::vfunc_21()
