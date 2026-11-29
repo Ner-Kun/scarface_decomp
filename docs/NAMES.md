@@ -172,7 +172,10 @@ Constructors and destructors:
   where the game calls one right after operator new.
 * A constructor **with arguments** is checked only by its exact compiled name. One `Class::Class` cannot say
   which overload is at the address, so give the entry `"decorated": "??0ShadowMeshTopology@pure3d@@QAE@II@Z"`.
-  An entry may carry a `decorated` name for any function; it is then looked up as it is.
+  An entry may carry a `decorated` name for any function; it is then looked up by that name only. So two
+  overloads can share one `name` (`pure3d::Shader::Shader` at 0x255CD0 with no arguments and at 0x255D10
+  with `"decorated": "??0Shader@pure3d@@QAE@PBDH@Z"`): the check refuses a shared name only when two of
+  the entries give no `decorated` name or the same one.
 * names.json's `Class::~Class` is the **scalar deleting destructor** (`??_G`, the one that takes the delete
   flag). A call to the plain destructor (`??1`) is never checked against that address.
 

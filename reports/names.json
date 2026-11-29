@@ -45407,6 +45407,12 @@
       "by": "the game's run-time type information, read by the examiner and checked in the code",
       "why": "It stores the vtable 0x3D5808 whose type information names pure3d::Shader, and TextureFontLoader (0x27E2F0) calls it on a fresh block right after operator new: the class's constructor."
     },
+    "xb:0x00255D10": {
+      "name": "pure3d::Shader::Shader",
+      "decorated": "??0Shader@pure3d@@QAE@PBDH@Z",
+      "by": "the game's run-time type information, read by the examiner and checked in the code",
+      "why": "It stores the vtable 0x3D5808 whose type information names pure3d::Shader, and the primitive-group reader (0x295550) calls it on a fresh 0x18-byte block right after operator new with the string \"error\" and 0: the class's constructor that takes a type name and a number. 0x255CD0 is the one with no arguments, so this one is named by its exact compiled name."
+    },
     "xb:0x0027D590": {
       "name": "pure3d::Glyph::Glyph",
       "by": "what the code does",

@@ -263,8 +263,22 @@ def test_names_json_can_give_the_exact_compiled_name():
                       "xb:0x00257970": {"name": "pure3d::ShadowMeshVertices::ShadowMeshVertices"}}}
     got = N.addresses(data, "xb")
     assert got["??0ShadowMeshTopology@pure3d@@QAE@II@Z"] == 0x257AD0
-    assert got["pure3d::ShadowMeshTopology::ShadowMeshTopology"] == 0x257AD0
+    assert "pure3d::ShadowMeshTopology::ShadowMeshTopology" not in got   # looked up by its exact name only
+    assert got["pure3d::ShadowMeshVertices::ShadowMeshVertices"] == 0x257970
     assert "??0ShadowMeshVertices@pure3d@@QAE@II@Z" not in got
+    # two overloads share the C++ name: the default one by name, the other by its exact compiled name
+    two = {"schema": N.SCHEMA, "names": {
+        "xb:0x00255CD0": {"name": "pure3d::Shader::Shader", "by": "someone", "why": "its vtable's type information"},
+        "xb:0x00255D10": {"name": "pure3d::Shader::Shader", "decorated": "??0Shader@pure3d@@QAE@PBDH@Z",
+                          "by": "someone", "why": "its vtable's type information"}}}
+    got = N.addresses(two, "xb")
+    assert got["pure3d::Shader::Shader"] == 0x255CD0 and got["??0Shader@pure3d@@QAE@PBDH@Z"] == 0x255D10
+    assert not [p for p in N.problems(two) if "already the name" in p]
+    same = {"schema": N.SCHEMA, "names": {k: dict(v, decorated=None) if "decorated" in v else v
+                                          for k, v in two["names"].items()}}
+    for v in same["names"].values():
+        v.pop("decorated", None)
+    assert [p for p in N.problems(same) if "already the name" in p]
     entry = {"name": "pure3d::Topology::Topology", "by": "someone", "why": "its vtable's type information"}
     ok = {"schema": N.SCHEMA, "names": {"xb:0x00257AD0": dict(entry, decorated="??0Topology@pure3d@@QAE@II@Z")}}
     bad = {"schema": N.SCHEMA, "names": {"xb:0x00257AD0": dict(entry, decorated="Topology(int, int)")}}

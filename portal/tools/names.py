@@ -66,9 +66,9 @@ def key_for(task: dict) -> str:
 def addresses(data: dict, version: str) -> Dict[str, int]:
     """{"Weapon::Reload": 0x0011E4A0} for one version: the names code may call a function by, or use a
     global by ("data"), while the verifier still checks the address is that one. An entry may also give the
-    exact compiled name ("decorated": "??0Topology@pure3d@@QAE@II@Z"), which is listed as well: that is how a
-    constructor with arguments, or one overload of several, is named. A name given to two addresses is left
-    out."""
+    exact compiled name ("decorated": "??0Topology@pure3d@@QAE@II@Z"), and is then listed under that name
+    instead: that is how a constructor with arguments, or one overload of several, is named. A name given to
+    two addresses is left out.""" 
     out: Dict[str, int] = {}
     twice = set()
     for section in ("names", "data"):
@@ -79,10 +79,12 @@ def addresses(data: dict, version: str) -> Dict[str, int]:
                 continue
             addr = int(key.split(":")[1], 16)
             decorated = info.get("decorated")
-            for n in (name, decorated) if isinstance(decorated, str) and decorated.startswith("?") else (name,):
-                if n in out and out[n] != addr:
-                    twice.add(n)
-                out[n] = addr
+            # an entry with its exact compiled name is looked up by that name only: it is one overload of
+            # several that share the C++ name (pure3d::Shader::Shader with and without arguments)
+            n = decorated if isinstance(decorated, str) and decorated.startswith("?") else name
+            if n in out and out[n] != addr:
+                twice.add(n)
+            out[n] = addr
     return {n: a for n, a in out.items() if n not in twice}
 
 
@@ -170,10 +172,13 @@ def problems(data: dict, known: Optional[Dict[str, set]] = None) -> List[str]:
         if known is not None and b in known and int(key.split(":")[1], 16) not in known[b]:
             out.append(f"{where}: no function starts there in reconstructed_src/")
         if isinstance(name, str):
-            other = seen.get((b, name))
+            # overloads share a C++ name; each but one says which it is with its exact compiled name
+            ident = (b, name, dec if isinstance(dec, str) else None)
+            other = seen.get(ident)
             if other:
-                out.append(f"{where}: {name} is already the name of {other}")
-            seen[(b, name)] = key
+                out.append(f"{where}: {name} is already the name of {other}"
+                           + (" (give each overload its 'decorated' name)" if ident[2] is None else ""))
+            seen[ident] = key
     return out + member_problems(data) + data_problems(data)
 
 
