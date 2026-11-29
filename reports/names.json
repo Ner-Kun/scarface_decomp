@@ -45389,8 +45389,9 @@
     },
     "xb:0x00257970": {
       "name": "pure3d::ShadowMeshVertices::ShadowMeshVertices",
-      "by": "the game's run-time type information, read by the examiner and checked in the code",
-      "why": "It stores the vtable 0x3D58FC whose type information names pure3d::ShadowMeshVertices, and ShadowSkinLoader (0x259C80) calls it on a fresh 0x18-byte block right after operator new and before using the result: the class's constructor."
+      "decorated": "??0ShadowMeshVertices@pure3d@@QAE@II@Z",
+      "by": "the game's run-time type information, read by the implementer and checked in the code",
+      "why": "It stores the vtable 0x3D58FC, whose type information names pure3d::ShadowMeshVertices (bases NonCopyable, IRefCount), sets the two counts it is given (ret 8) and allocates 12 bytes per position and per normal: the constructor."
     },
     "xb:0x00055E10": {
       "name": "renderer::WorldGeoRenderable::WorldGeoRenderable",
@@ -45735,6 +45736,12 @@
       "decorated": "??0Image32@pure3d@@QAE@XZ",
       "by": "the game's run-time type information, read by the implementer and checked in the code",
       "why": "It stores the vtable 0x3D63C4, whose type information names pure3d::Image32 (base pure3d::Image), takes no arguments and returns this; ImageBuilder's slot 0 (0x261920) calls it right after a 0x28-byte allocation: the default constructor."
+    },
+    "xb:0x00257A00": {
+      "name": "pure3d::ShadowMeshVertices::ShadowMeshVertices",
+      "decorated": "??0ShadowMeshVertices@pure3d@@QAE@ABV01@@Z",
+      "by": "the game's run-time type information, read by the implementer and checked in the code",
+      "why": "It stores the vtable 0x3D58FC (pure3d::ShadowMeshVertices), takes one object of the same class (ret 4), copies its two counts and then every position and normal into new arrays: the copy constructor."
     }
   },
   "members": {
