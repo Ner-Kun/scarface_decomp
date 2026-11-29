@@ -45544,6 +45544,12 @@
       "decorated": "??0ActivePrimitiveList@CompositeDrawable@pure3d@@QAE@I@Z",
       "by": "the game's run-time type information, read by the implementer and checked in the code",
       "why": "It stores the vtable 0x3D7668, whose type information names pure3d::CompositeDrawable::ActivePrimitiveList, and takes one argument (ret 4): the constructor from a count. pure3d::CompositeDrawableLoader::vfunc_06 (0x2776F0) calls it on a fresh 0x30-byte block with the element count it read."
+    },
+    "xb:0x00278EA0": {
+      "name": "pure3d::Skeleton::Skeleton",
+      "decorated": "??0Skeleton@pure3d@@QAE@III@Z",
+      "by": "the game's run-time type information, read by the implementer and checked in the code",
+      "why": "It stores the vtable 0x3D7788, whose type information names pure3d::Skeleton, builds Skeleton::Partition (0x3D7758) and Skeleton::Limb (0x3D7760) arrays, and takes three arguments (ret 0xC): the constructor from the joint, partition and limb counts. pure3d::SkeletonLoader::vfunc_06 (0x279100) calls it on a fresh 0x4C-byte block with the three counts it read."
     }
   },
   "members": {
