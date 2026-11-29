@@ -335,6 +335,37 @@ def _walk_image(base, code):
               read=lambda va, n: code[va - base:va - base + n] if base <= va < base + len(code) else None)
 
 
+def test_a_bounded_index_table_stops_at_a_solid_start_but_not_at_a_soft_one():
+    """A start that is a function beyond doubt (vtable, matched, called from matched code) ends even a table
+    its switch bounds; a byte-scan call target there (soft) does not (0x92F48 inside 0x92EA0's table)."""
+    import struct
+    from sf_binaries import function_extent
+    base = 0x11000
+    T, IDX, A, B = base + 0x20, base + 0x28, base + 0x1C, base + 0x1D
+    code = (bytes.fromhex("3DFE000000" "7712") + b"\x0F\xB6\x80" + struct.pack("<I", IDX)
+            + b"\xFF\x24\x85" + struct.pack("<I", T) + b"\xC3" * 9 + b"\xCC\xCC"
+            + struct.pack("<II", A, B) + bytes([0, 1] + [1] * 253) + b"\xCC" * 16)
+    img = _walk_image(base, code)
+    there = IDX + 28
+    assert function_extent(img, base, {there}).size == IDX - base + 255                  # soft: taken in full
+    assert function_extent(img, base, {there}, solid_starts={there}).size == there - base  # solid: stops there
+
+
+def test_a_start_only_the_function_around_it_jumps_to_is_a_label():
+    """0x294DC7 was queued as a function: it is the join label inside 0x294D90's prologue."""
+    from queue_builder import is_label
+    base = 0x11000
+    # f: test eax,eax; je L; xor eax,eax; L: inc eax; ret   (L = base + 6)
+    code = bytes.fromhex("85C0" "7402" "33C0" "40" "C3") + b"\xCC" * 10
+    img = _walk_image(base, code)
+    L = base + 6
+    assert is_label(img, L, base, 8, solid=set(), called=set())
+    assert not is_label(img, L, base, 8, solid={L}, called=set())          # in a vtable / matched: a function
+    assert not is_label(img, L, base, 8, solid=set(), called={L})          # a decoded call goes there
+    assert not is_label(img, base + 5, base, 8, solid=set(), called=set())  # nothing jumps there
+    assert not is_label(img, L, base, 5, solid=set(), called=set())        # not inside that function
+
+
 def test_an_unrelated_cmp_does_not_bound_the_index_table():
     """Only `cmp reg, N; ja` on the register the index table is read through bounds that table. Here the cmp
     is on ECX and the index is EAX: the table ends at the next known function, not N + 1 bytes later

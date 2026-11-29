@@ -253,6 +253,31 @@ def instruction_starts(img: "BinaryImage", start: int, size: int) -> Dict[int, i
     return seen
 
 
+def decoded_targets(img: "BinaryImage", spans) -> Tuple[Set[int], Dict[int, Set[int]]]:
+    """Decode each (start, size) span from its start and return (the targets of its `call rel32`
+    instructions, {start: the targets of its jumps}). A linear decode: a jump table inside a span reads as
+    instructions too, which can only add targets to a span's own jumps, never take a real one away."""
+    from capstone import x86_const as X
+    md = _cs()
+    calls: Set[int] = set()
+    jumps: Dict[int, Set[int]] = {}
+    for start, size in spans:
+        blob = img.read(start, size)
+        if not blob:
+            continue
+        own: Set[int] = set()
+        for insn in md.disasm(blob, start):
+            if not insn.operands or insn.operands[0].type != X.X86_OP_IMM:
+                continue
+            tgt = insn.operands[0].imm & 0xFFFFFFFF
+            if insn.mnemonic == "call":
+                calls.add(tgt)
+            elif insn.mnemonic.startswith("j"):
+                own.add(tgt)
+        jumps[start] = own
+    return calls, jumps
+
+
 def settle_overlaps(img: "BinaryImage", sizes: Dict[int, int], certain: Set[int], called: Set[int],
                     proven: Set[int]) -> Tuple[Dict[int, int], Set[int]]:
     """Where one function's bytes run over the start of another, work out which of the two is wrong.
@@ -325,16 +350,21 @@ def collect_call_targets(img: BinaryImage) -> Set[int]:
 
 
 def function_extent(img: BinaryImage, start: int, known_starts: Optional[Set[int]] = None,
-                    max_size: int = 0x4000) -> Extent:
+                    max_size: int = 0x4000, solid_starts: Optional[Set[int]] = None) -> Extent:
     """
     Size a function by recursive descent: follow conditional and unconditional jumps that stay
     inside the function, stop paths at ret / int3 / jumps to other known function starts, and
     include jump tables MSVC places right after the code.
+
+    solid_starts: starts that are functions beyond doubt (in a vtable, matched, or called from matched
+    code). A byte index table bounded by its switch's own `cmp` runs over the other known starts (a call
+    found by byte scan can land inside one), but always stops at a solid one.
     """
     import capstone
     from capstone import x86_const as X
 
     known_starts = known_starts or set()
+    solid_starts = solid_starts or set()
     sec = img.section_of(start)
     if not sec:
         return Extent(start, 0, False, "address not in any section")
@@ -451,7 +481,8 @@ def function_extent(img: BinaryImage, start: int, known_starts: Optional[Set[int
                 count = idx_count.get(itv)
                 # with the switch's bound known, every entry is the table's; without it, read until a byte is
                 # not a case number or a known start (which can be a false one: a call found by byte scan)
-                while itv + k < limit and (count is not None or (itv + k) not in known_starts):
+                while itv + k < limit and (itv + k) not in solid_starts \
+                        and (count is not None or (itv + k) not in known_starts):
                     b = img.read(itv + k, 1)
                     if not b or b[0] >= cases or (count is not None and k >= count):
                         break
