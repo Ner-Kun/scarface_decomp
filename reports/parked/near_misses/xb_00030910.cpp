@@ -12,17 +12,17 @@ struct Vector
 {
     Vector() {}
     Vector(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
-    Vector operator-(const Vector& o) const { return Vector(x - o.x, y - o.y, z - o.z); }
     float Magnitude() const { return (float)sqrt(x * x + y * y + z * z); }
     float sub_00030910(const Vector& other) const;
     float x, y, z;
 };
+inline Vector operator-(const Vector& a, const Vector& b)
+{
+    return Vector(a.x - b.x, a.y - b.y, a.z - b.z);
+}
 }
 
 float math::Vector::sub_00030910(const Vector& other) const
 {
-    float dx = x - other.x;
-    float dy = y - other.y;
-    float dz = z - other.z;
-    return (float)sqrt(dx * dx + dy * dy + dz * dz);
+    return (*this - other).Magnitude();
 }

@@ -60,22 +60,17 @@ public:
 
 void Image32::vfunc_09(int width, int height)
 {
-    int copyWidth = m_Width;
-    if (copyWidth >= width)
-        copyWidth = width;
-    int copyHeight = m_Height;
-    if (copyHeight >= height)
-        copyHeight = height;
-    unsigned char* bits = (unsigned char*)OperatorNew(width * height * 4);
+    int copyHeight = m_Height < height ? m_Height : height;
+    int copyWidth = m_Width < width ? m_Width : width;
+    unsigned int* bits = (unsigned int*)OperatorNew(width * height * 4);
     memset(bits, 0, width * 4 * height);
     if (m_Bits)
     {
-        unsigned char* dst = bits;
+        unsigned char* dst = (unsigned char*)bits;
         unsigned int* src = (unsigned int*)m_Bits;
-        int rowBytes = copyWidth * 4;
         for (int y = 0; y < copyHeight; y++)
         {
-            memcpy(dst, src, rowBytes);
+            memcpy(dst, src, copyWidth * 4);
             dst += width * 4;
             src += m_Width;
         }
@@ -83,7 +78,7 @@ void Image32::vfunc_09(int width, int height)
         m_Height = height;
         OperatorDelete(m_Bits);
     }
-    m_Bits = bits;
+    m_Bits = (unsigned char*)bits;
 }
 
 }
