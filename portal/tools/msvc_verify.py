@@ -28,6 +28,7 @@ import struct
 import subprocess
 import sys
 import tempfile
+import threading
 import time
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -375,15 +376,25 @@ _PLAIN = re.compile(r"[A-Za-z_]\w*$")
 
 def qualified_name(name: str) -> Optional[str]:
     """The C++ name a compiled symbol stands for, when it can be read off without guessing:
-    ?Reload@Weapon@game@@QAEXXZ -> game::Weapon::Reload, _Tick -> Tick. None for constructors,
-    operators, templates and anything else whose decorated name needs more than splitting. A constructor,
-    ??0Topology@pure3d@@QAE@II@Z, reads as pure3d::Topology::Topology, the name names.json gives one, and a
-    destructor, ??1Glyph@pure3d@@QAE@XZ, as pure3d::Glyph::~Glyph."""
-    if name.startswith("??0") or name.startswith("??1"):
-        parts = name[3:].split("@@", 1)[0].split("@")
-        if parts and all(_PLAIN.match(p) for p in parts):
-            own = parts[0] if name.startswith("??0") else "~" + parts[0]
-            return "::".join(list(reversed(parts)) + [own])
+    ?Reload@Weapon@game@@QAEXXZ -> game::Weapon::Reload, _Tick -> Tick. None for operators, templates and
+    anything else whose decorated name needs more than splitting.
+    Constructors and destructors read the way names.json names them:
+    * the DEFAULT constructor, ??0Glyph@pure3d@@QAE@XZ, is pure3d::Glyph::Glyph. A constructor with arguments
+      gives None: one `X::X` cannot say which overload it is (names.json can give an entry its exact
+      decorated name as "decorated", and that is looked up as it is);
+    * the scalar deleting destructor, ??_GFlowClient@@UAEPAXI@Z, is FlowClient::~FlowClient: names.json's
+      `X::~X` names the function that takes the delete flag (NAMES.md). The plain destructor, ??1, gives None,
+      so a call to it is never checked against the deleting destructor's address."""
+    if name.startswith("??0") or name.startswith("??_G"):
+        rest = name[3:] if name.startswith("??0") else name[4:]
+        scope, _, signature = rest.partition("@@")
+        parts = scope.split("@")
+        if not parts or not all(_PLAIN.match(p) for p in parts):
+            return None
+        if name.startswith("??0"):
+            return "::".join(list(reversed(parts)) + [parts[0]]) if signature == "QAE@XZ" else None
+        return "::".join(list(reversed(parts)) + ["~" + parts[0]])
+    if name.startswith("??"):
         return None
     if name.startswith("?") and not name.startswith("??"):
         parts = name[1:].split("@@", 1)[0].split("@")
@@ -546,59 +557,92 @@ class CompareResult:
 
 
 REGISTRY_FILE = ROOT / "reports" / "verified_registry.json"
-_REGISTRY_BY_FILE: Dict[str, Dict[int, dict]] = {}
+_REGISTRY_LOCK = threading.Lock()
+_REGISTRY_CACHE: Dict[str, object] = {"stamp": None, "by_file": {}}
+
+# The compiler's own array helpers, which nobody overloads: the vector constructor and destructor iterators
+# (with and without unwinding). `??_U` / `??_V` (operator new[] / delete[]) are left out: a program can
+# replace and overload them, so one entry matched as `??_U` says nothing about another overload.
+COMPILER_HELPERS = ("??_H", "??_I", "??_L", "??_M")
+
+
+def _load_registry(path: Path) -> Dict[str, Dict[int, dict]]:
+    """{game file name (lower case): {va: {"match", "size"}}} from the registry's `binaries` (bin -> file)
+    and `entries`. A bin without a file (the PS2 ones) is left out."""
+    try:
+        reg = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+    files = {b: str((info or {}).get("file", "")).lower() for b, info in (reg.get("binaries") or {}).items()}
+    by_file: Dict[str, Dict[int, dict]] = {f: {} for f in files.values() if f}
+    for e in (reg.get("entries") or {}).values():
+        f = files.get(e.get("bin"))
+        if not f:
+            continue
+        try:
+            va = int(str(e["va"]), 16)
+        except (KeyError, ValueError):
+            continue
+        by_file[f][va] = {"match": e.get("match") or "", "size": e.get("size")}
+    return by_file
 
 
 def _registry_entries(image) -> Dict[int, dict]:
     """The verified registry's entries for the game file `image` is (by its file name, as the registry's
-    `binaries` list names them; numbers_not_addresses.json is read the same way), by address, with only
-    what registry_vouches needs. Read once per run: the file is large."""
+    `binaries` list names them; numbers_not_addresses.json is read the same way), by address. Read once and
+    again whenever the file changes, under a lock: the portal and reverify_all check from several threads,
+    and a half-built table must never be seen."""
     path = getattr(image, "path", None)
     if not path:
         return {}
-    if not _REGISTRY_BY_FILE:
-        _REGISTRY_BY_FILE[""] = {}
-        try:
-            reg = json.loads(REGISTRY_FILE.read_text(encoding="utf-8"))
-        except (OSError, ValueError):
-            return {}
-        files = {b: str((info or {}).get("file", "")).lower() for b, info in (reg.get("binaries") or {}).items()}
-        for f in files.values():
-            _REGISTRY_BY_FILE.setdefault(f, {})
-        for e in (reg.get("entries") or {}).values():
-            f = files.get(e.get("bin"))
-            if not f:
-                continue
-            try:
-                va = int(str(e["va"]), 16)
-            except (KeyError, ValueError):
-                continue
-            _REGISTRY_BY_FILE[f][va] = {"match": e.get("match") or "", "size": e.get("size")}
-    return _REGISTRY_BY_FILE.get(Path(path).name.lower(), {})
+    try:
+        st = REGISTRY_FILE.stat()
+        stamp = (str(REGISTRY_FILE), st.st_mtime_ns, st.st_size)
+    except OSError:
+        stamp = (str(REGISTRY_FILE), None, None)
+    with _REGISTRY_LOCK:
+        if _REGISTRY_CACHE["stamp"] != stamp:
+            by_file = _load_registry(REGISTRY_FILE)          # built in full before it is published
+            _REGISTRY_CACHE["by_file"], _REGISTRY_CACHE["stamp"] = by_file, stamp
+        by_file = _REGISTRY_CACHE["by_file"]
+    return by_file.get(Path(path).name.lower(), {})
 
 
-def registry_vouches(name: str, image, va: int) -> str:
+def registry_vouches(name: str, image, va: int, body: Optional[bytes] = None) -> str:
     """Why a call to `name` may go to `va` when nothing else can say so, or "" when it may not. Two cases,
     both proved by a verified registry entry of the same game file at exactly that address:
-    * a compiler-made helper (`??_H@YGXPAXIHP6EPAX0@Z@Z`, the vector constructor iterator) whose entry was
-      matched as that same helper (`match` is the symbol's first token, `??_H`, exactly). The helper our
-      object file carries may be built differently (with a frame pointer, say), so its bytes are no proof;
-      the registry entry is.
-    * a destructor without arguments (`??1X@ns@@QAE@XZ`) when the entry is one byte, `ret`: the game calls
-      an empty function there (the linker folds every empty one into one copy), so the destructor is empty."""
+    * one of the compiler's own array helpers (COMPILER_HELPERS: `??_H@YGXPAXIHP6EPAX0@Z@Z`, the vector
+      constructor iterator) whose entry was matched as that same helper (`match` is the symbol's first token
+      exactly). Our object file carries its own copy of the helper, which may be built differently (with a
+      frame pointer, say); the linker keeps any one copy, so its bytes are no proof and the registry entry is.
+    * a destructor without arguments (`??1X@ns@@QAE@XZ`) when the entry is one byte, `ret`: the game calls an
+      empty function there (the linker folds every empty one into one copy), so the destructor is empty.
+      `body` is the destructor's code when this object file defines it: then it must be that one `ret` too,
+      or the object itself shows the destructor is not the empty one."""
     if image is None or not name.startswith("??"):
         return ""
     entry = _registry_entries(image).get(va)
     if entry is None:
         return ""
     token = name.split("@", 1)[0]
-    if token.startswith("??_") and entry["match"] == token:
+    if token in COMPILER_HELPERS and entry["match"] == token:
         return token
     if name.startswith("??1") and name.endswith("@@QAE@XZ") and entry["size"] == 1:
-        byte = image.read(va, 1)
-        if byte == b"\xC3":
+        if body is not None and body != b"\xC3":
+            return ""
+        if image.read(va, 1) == b"\xC3":
             return "(an empty destructor: one byte, ret)"
     return ""
+
+
+def _defined_body(coff: "CoffObject", sym) -> Optional[bytes]:
+    """The code of a function this object file defines in a section of its own, or None when the symbol is
+    only declared here (or the section holds more than it)."""
+    if not getattr(sym, "section", 0) or sym.section < 1 or sym.section > len(coff.sections):
+        return None
+    sec = coff.sections[sym.section - 1]
+    data = getattr(sec, "data", None)
+    return bytes(data[sym.value:]) if isinstance(data, (bytes, bytearray)) and sym.value == 0 else None
 
 
 def same_code_there(coff: "CoffObject", sym, image, va: int) -> bool:
@@ -733,6 +777,13 @@ def compare_function(target: bytes, fn: ObjFunction, coff: CoffObject, fn_va: Op
                     else:
                         verdict, why = "bad", (f"+0x{off:X}: '{sym.name}' is 0x{known_symbols[sym.name]:08X}, but the "
                                                f"original uses 0x{sym_va_in_orig:08X} here")
+                elif sym.name in known_names:          # names.json gave this exact decorated name
+                    want = known_names[sym.name]
+                    if want == sym_va_in_orig:
+                        verdict = "ok"
+                    else:
+                        verdict, why = "bad", (f"+0x{off:X}: '{sym.name}' is at 0x{want:08X}, but the original "
+                                               f"uses 0x{sym_va_in_orig:08X} here")
                 elif (qualified_name(sym.name) or underscore_name(sym.name)) in known_names:
                     want = known_names[qualified_name(sym.name) or underscore_name(sym.name)]
                     if want == sym_va_in_orig:
@@ -742,10 +793,10 @@ def compare_function(target: bytes, fn: ObjFunction, coff: CoffObject, fn_va: Op
                                                f"the original uses 0x{sym_va_in_orig:08X} here")
                 elif same_code_there(coff, sym, image, sym_va_in_orig):
                     verdict = "ok"          # a compiler-made or template function compiled here: same bytes there
-                elif registry_vouches(sym.name, image, sym_va_in_orig):
+                elif registry_vouches(sym.name, image, sym_va_in_orig, _defined_body(coff, sym)):
                     verdict = "ok"
                     notes.append(f"+0x{off:X}: '{sym.name}' accepted via registry helper 0x{sym_va_in_orig:08X} "
-                                 f"{registry_vouches(sym.name, image, sym_va_in_orig)}")
+                                 f"{registry_vouches(sym.name, image, sym_va_in_orig, _defined_body(coff, sym))}")
                 else:
                     verdict = "unverified"
                 ext_seen.setdefault(sym.name, sym_va_in_orig)

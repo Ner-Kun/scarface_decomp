@@ -65,8 +65,10 @@ def key_for(task: dict) -> str:
 
 def addresses(data: dict, version: str) -> Dict[str, int]:
     """{"Weapon::Reload": 0x0011E4A0} for one version: the names code may call a function by, or use a
-    global by ("data"), while the verifier still checks the address is that one. A name given to two
-    addresses is left out."""
+    global by ("data"), while the verifier still checks the address is that one. An entry may also give the
+    exact compiled name ("decorated": "??0Topology@pure3d@@QAE@II@Z"), which is listed as well: that is how a
+    constructor with arguments, or one overload of several, is named. A name given to two addresses is left
+    out."""
     out: Dict[str, int] = {}
     twice = set()
     for section in ("names", "data"):
@@ -75,9 +77,12 @@ def addresses(data: dict, version: str) -> Dict[str, int]:
             name = info.get("name") if isinstance(info, dict) else None
             if not KEY_RE.match(key) or key.split(":")[0] != version or not isinstance(name, str):
                 continue
-            if name in out and out[name] != int(key.split(":")[1], 16):
-                twice.add(name)
-            out[name] = int(key.split(":")[1], 16)
+            addr = int(key.split(":")[1], 16)
+            decorated = info.get("decorated")
+            for n in (name, decorated) if isinstance(decorated, str) and decorated.startswith("?") else (name,):
+                if n in out and out[n] != addr:
+                    twice.add(n)
+                out[n] = addr
     return {n: a for n, a in out.items() if n not in twice}
 
 
@@ -157,6 +162,10 @@ def problems(data: dict, known: Optional[Dict[str, set]] = None) -> List[str]:
             out.append(f"{where}: say who worked it out ('by')")
         if not isinstance(info.get("why"), str) or len(info["why"].strip()) < 10:
             out.append(f"{where}: say in a sentence what shows it ('why')")
+        dec = info.get("decorated")
+        if dec is not None and (not isinstance(dec, str) or not DECORATED_RE.match(dec)):
+            out.append(f"{where}: 'decorated' is the compiled name as cl writes it, such as "
+                       "??0Topology@pure3d@@QAE@II@Z")
         b = key.split(":")[0]
         if known is not None and b in known and int(key.split(":")[1], 16) not in known[b]:
             out.append(f"{where}: no function starts there in reconstructed_src/")
@@ -169,6 +178,7 @@ def problems(data: dict, known: Optional[Dict[str, set]] = None) -> List[str]:
 
 
 DATA_NAME_RE = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*$")
+DECORATED_RE = re.compile(r"^\?[A-Za-z0-9_?@$]+$")
 
 
 def data_problems(data: dict) -> List[str]:
