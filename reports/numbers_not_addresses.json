@@ -415,6 +415,36 @@
    "va": "0x00270CE0",
    "value": "0x00122000",
    "why": "Chunk id of a particle system's fade value (clamped to 0..1); pure3d::ParticleSystemLoader::vfunc_06 compares the sub-chunk id with it."
+  },
+  {
+   "file": "default.xbe",
+   "va": "0x00275950",
+   "value": "0x00121008",
+   "why": "Chunk id of an animation's mode (1 to 5; anything else means 1), also kept in the global 0x004BC22C; pure3d::AnimationLoader::vfunc_06 (0x275950) switches on it."
+  },
+  {
+   "file": "default.xbe",
+   "va": "0x00275950",
+   "value": "0x00121002",
+   "why": "Chunk id of an animation's group list (a count, then one sub-chunk per group); pure3d::AnimationLoader::vfunc_06 (0x275950) switches on it."
+  },
+  {
+   "file": "default.xbe",
+   "va": "0x00275950",
+   "value": "0x00121401",
+   "why": "Chunk id of one animation channel (a name and up to two key pairs); pure3d::AnimationLoader::vfunc_06 (0x275950) switches on it."
+  },
+  {
+   "file": "default.xbe",
+   "va": "0x00275950",
+   "value": "0x00121006",
+   "why": "Chunk id of an animation's pool (read through pure3d::AnimationLoader's 0x2755D0); pure3d::AnimationLoader::vfunc_06 (0x275950) switches on it."
+  },
+  {
+   "file": "default.xbe",
+   "va": "0x00275950",
+   "value": "0x00121402",
+   "why": "Chunk id of an animation's value at +0x1C; pure3d::AnimationLoader::vfunc_06 (0x275950) switches on it."
   }
  ]
 }
