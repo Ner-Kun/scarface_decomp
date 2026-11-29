@@ -36009,6 +36009,12 @@
       "by": "the game's run-time type information, read by the implementer and checked in the code",
       "why": "It calls pure3d::Entity's constructor (0x242DA0), stores the vtable 0x3D7C80, whose type information names pure3d::Texture, and clears the pddi texture at +0x0C: the default constructor. pure3d::ImageConverter::ImageToTexture (0x298430) calls it on a fresh 0x10-byte block from OperatorNew_Lib."
     },
+    "xb:0x0027FD00": {
+      "name": "pure3d::Texture::~Texture",
+      "decorated": "??_GTexture@pure3d@@UAEPAXI@Z",
+      "by": "the game's run-time type information, read by the implementer and checked in the code",
+      "why": "Slot 3 of pure3d::Texture's vtable (0x3D7C80): it runs the destructor body, then core::IRefCount's destructor (0x2A6940), and frees the object through OperatorDelete_Lib when bit 0 of its argument is set, returning this: the scalar deleting destructor, compiled from a real virtual destructor."
+    },
     "xb:0x0028BAB0": {
       "name": "pure3d::VectorCamera::GetFOV",
       "by": "the Hit & Run prototype's linker map",
@@ -36109,6 +36115,12 @@
       "by": "the Hit & Run prototype's linker map",
       "why": "Hit & Run's 10 July 2003 PS2 prototype has a linker map (SRR2.MAP). Its class tVectorCamera is this game's pure3d::VectorCamera: after their base class (tEntity there with 3 slots, pure3d::Entity here with 7), each has 24 slots of its own. Slot 21 of tVectorCamera is PointClipCode in that map, which lines up with slot 25 here."
     },
+    "xb:0x0028CBD0": {
+      "name": "pure3d::CameraAnimationController::~CameraAnimationController",
+      "decorated": "??_GCameraAnimationController@pure3d@@UAEPAXI@Z",
+      "by": "the game's run-time type information, read by the implementer and checked in the code",
+      "why": "Slot 3 of pure3d::CameraAnimationController's vtable (0x3D8504): it runs the destructor body, then pure3d::BlendFrameController's destructor, and frees the object through OperatorDelete_Lib when bit 0 of its argument is set, returning this: the scalar deleting destructor, compiled from a real virtual destructor."
+    },
     "xb:0x0028D180": {
       "name": "core::ControllerBuffer::SetQueueSize",
       "by": "the Hit & Run prototype's linker map, through the retail Xbox build",
@@ -36138,6 +36150,12 @@
       "name": "MissionGroup::GetDescription",
       "by": "the game's own typed script binding (portal/tools/script_typed.py)",
       "why": "The start-up code at 0x001C8A79 registers this function as the typed script command MissionGroup::GetDescription; the binding object's own class name gives its signature: char* MissionGroup::GetDescription()."
+    },
+    "xb:0x00294100": {
+      "name": "pure3d::PrimGroup::~PrimGroup",
+      "decorated": "??_GPrimGroup@pure3d@@UAEPAXI@Z",
+      "by": "the game's run-time type information, read by the implementer and checked in the code",
+      "why": "Slot 3 of pure3d::PrimGroup's vtable (0x3D8D54): it runs the destructor body, then pure3d::DrawablePrimitive's destructor, and frees the object through OperatorDelete_Lib when bit 0 of its argument is set, returning this: the scalar deleting destructor, compiled from a real virtual destructor."
     },
     "xb:0x00298430": {
       "name": "pure3d::ImageConverter::ImageToTexture",
@@ -36228,6 +36246,36 @@
       "name": "pure3d::pddiStack<pure3d::pddiStencilState>::~pddiStack",
       "by": "the matched code's own shape (portal/scripts/names_from_shapes.py)",
       "why": "Deleting destructor: it ends `if (a1 & 1) sub_00027600(this); return this;` (sub_00027600 is called that way by 498 matched functions), and it is the only function of pure3d::pddiStack<pure3d::pddiStencilState> that does."
+    },
+    "xb:0x002A6E70": {
+      "name": "pure3d::VertexAnimController::~VertexAnimController",
+      "decorated": "??_GVertexAnimController@pure3d@@UAEPAXI@Z",
+      "by": "the game's run-time type information, read by the implementer and checked in the code",
+      "why": "Slot 3 of pure3d::VertexAnimController's vtable (0x3DA1BC): it runs the destructor body, then pure3d::SimpleFrameController's destructor, and frees the object through OperatorDelete_Lib when bit 0 of its argument is set, returning this: the scalar deleting destructor, compiled from a real virtual destructor."
+    },
+    "xb:0x002A7B80": {
+      "name": "pure3d::LightAnimationController::~LightAnimationController",
+      "decorated": "??_GLightAnimationController@pure3d@@UAEPAXI@Z",
+      "by": "the game's run-time type information, read by the implementer and checked in the code",
+      "why": "Slot 3 of pure3d::LightAnimationController's vtable (0x3DA2EC): it runs the destructor body, then pure3d::BlendFrameController's destructor, and frees the object through OperatorDelete_Lib when bit 0 of its argument is set, returning this: the scalar deleting destructor, compiled from a real virtual destructor."
+    },
+    "xb:0x002A7E90": {
+      "name": "pure3d::ShaderAnimationController::~ShaderAnimationController",
+      "decorated": "??_GShaderAnimationController@pure3d@@UAEPAXI@Z",
+      "by": "the game's run-time type information, read by the implementer and checked in the code",
+      "why": "Slot 3 of pure3d::ShaderAnimationController's vtable (0x3DA394): it runs the destructor body, then pure3d::SimpleFrameController's destructor, and frees the object through OperatorDelete_Lib when bit 0 of its argument is set, returning this: the scalar deleting destructor, compiled from a real virtual destructor."
+    },
+    "xb:0x002A8010": {
+      "name": "pure3d::TextureAnimationController::~TextureAnimationController",
+      "decorated": "??_GTextureAnimationController@pure3d@@UAEPAXI@Z",
+      "by": "the game's run-time type information, read by the implementer and checked in the code",
+      "why": "Slot 3 of pure3d::TextureAnimationController's vtable (0x3DA42C): it runs the destructor body, then pure3d::SimpleFrameController's destructor, and frees the object through OperatorDelete_Lib when bit 0 of its argument is set, returning this: the scalar deleting destructor, compiled from a real virtual destructor."
+    },
+    "xb:0x002A83E0": {
+      "name": "pure3d::BillboardQuadGroupAnimationController::~BillboardQuadGroupAnimationController",
+      "decorated": "??_GBillboardQuadGroupAnimationController@pure3d@@UAEPAXI@Z",
+      "by": "the game's run-time type information, read by the implementer and checked in the code",
+      "why": "Slot 3 of pure3d::BillboardQuadGroupAnimationController's vtable (0x3DA4C4): it runs the destructor body, then pure3d::SimpleFrameController's destructor, and frees the object through OperatorDelete_Lib when bit 0 of its argument is set, returning this: the scalar deleting destructor, compiled from a real virtual destructor."
     },
     "xb:0x002B8580": {
       "name": "png_sig_cmp",
