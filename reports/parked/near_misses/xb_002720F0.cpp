@@ -9,7 +9,8 @@ extern "C" void* __cdecl memset(void* dst, int value, unsigned int size);
 #pragma intrinsic(memset)
 extern "C" void* __cdecl memcpy(void* dst, const void* src, unsigned int size);
 #pragma function(memcpy)
-extern "C" unsigned int DAT_004BC228;   // the sprite-particle allocator's size
+extern "C" unsigned int DAT_004BC228;
+inline void* operator new(unsigned int, void* place) { return place; }   // placement new   // the sprite-particle allocator's size
 
 namespace core {
 struct IRefCount
@@ -122,8 +123,14 @@ ParticleSystemLoader::ParticleSystemLoader()
     : SimpleChunkHandler(0x1580C), m_AllocatorCount(1), m_Emitters(0)
 {
     memset(m_Allocators, 0, sizeof(m_Allocators));
-    Assign(m_Allocators[0], (ParticleAllocator*)new ParticleAllocatorTemplate<SpriteParticle>(DAT_004BC228));
-    Assign(m_Emitters, new ParticleEmitterLoader);
+    ParticleAllocator* allocator = 0;
+    if (void* block = ParticleAllocator::operator new(sizeof(ParticleAllocatorTemplate<SpriteParticle>)))
+        allocator = ::new (block) ParticleAllocatorTemplate<SpriteParticle>(DAT_004BC228);
+    Assign(m_Allocators[0], allocator);
+    ParticleEmitterLoader* emitters = 0;
+    if (void* block = RenderObjectLoader::operator new(sizeof(ParticleEmitterLoader)))
+        emitters = ::new (block) ParticleEmitterLoader;
+    Assign(m_Emitters, emitters);
     m_Emitters->AddHandler(new DefaultParticleEmitterHandler);
 }
 

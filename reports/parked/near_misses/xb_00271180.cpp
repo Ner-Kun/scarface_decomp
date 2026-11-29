@@ -27,6 +27,8 @@ template <class T> inline void Assign(T*& slot, T* p)
     slot = p;
 }
 
+inline void* operator new(unsigned int, void* place) { return place; }   // placement new
+
 namespace pure3d {
 
 class RenderObjectLoader : public core::IRefCount
@@ -100,7 +102,10 @@ ParticleEmitterLoader::ParticleEmitterLoader()
     : m_HandlerCount(0), m_Generators(0)
 {
     memset(&m_List, 0, sizeof(m_List));
-    Assign(m_Generators, new ParticleGeneratorLoader);
+    ParticleGeneratorLoader* generators = 0;
+    if (void* block = ParticleGeneratorLoader::operator new(sizeof(ParticleGeneratorLoader)))
+        generators = ::new (block) ParticleGeneratorLoader;
+    Assign(m_Generators, generators);
     m_Generators->AddHandler(new DefaultParticleGeneratorHandler);
 }
 
