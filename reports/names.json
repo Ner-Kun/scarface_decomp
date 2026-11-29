@@ -45486,6 +45486,11 @@
       "name": "pure3d::LightGroup::LightGroup",
       "by": "the game's run-time type information, read by the implementer and checked in the code",
       "why": "It calls pure3d::Entity's constructor (0x242DA0), clears +0x0C..+0x18, stores the vtable 0x3D5DD0, whose type information names pure3d::LightGroup, and returns this with a plain ret: the default constructor. pure3d::LightGroupLoader::vfunc_06 (0x27EFC0) calls it right after operator new."
+    },
+    "xb:0x0024AA80": {
+      "name": "pure3d::VectorCamera::VectorCamera",
+      "by": "the game's run-time type information, read by the implementer and checked in the code",
+      "why": "It calls its base part (0x28C320), stores the vtable 0x3D50C4, whose type information names pure3d::VectorCamera, and returns this with a plain ret: the default constructor. pure3d::CameraLoader::vfunc_06 (0x27F310) calls it on a fresh 0x100-byte block right after operator new."
     }
   },
   "members": {
