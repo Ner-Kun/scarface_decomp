@@ -559,6 +559,12 @@
    "va": "0x00279100",
    "value": "0x00023003",
    "why": "Chunk id of one skeleton limb (a name, three values and a joint list) inside a skeleton chunk; pure3d::SkeletonLoader::vfunc_06 (0x279100) compares the current sub-chunk's id with it."
+  },
+  {
+   "file": "default.xbe",
+   "va": "0x002720F0",
+   "value": "0x0001580C",
+   "why": "Chunk id of a particle system: pure3d::ParticleSystemLoader's constructor (0x2720F0) registers the loader for it (SimpleChunkHandler +0x08)."
   }
  ]
 }

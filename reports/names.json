@@ -45550,6 +45550,18 @@
       "decorated": "??0Skeleton@pure3d@@QAE@III@Z",
       "by": "the game's run-time type information, read by the implementer and checked in the code",
       "why": "It stores the vtable 0x3D7788, whose type information names pure3d::Skeleton, builds Skeleton::Partition (0x3D7758) and Skeleton::Limb (0x3D7760) arrays, and takes three arguments (ret 0xC): the constructor from the joint, partition and limb counts. pure3d::SkeletonLoader::vfunc_06 (0x279100) calls it on a fresh 0x4C-byte block with the three counts it read."
+    },
+    "xb:0x00271970": {
+      "name": "pure3d::ParticleAllocatorTemplate<pure3d::SpriteParticle>::ParticleAllocatorTemplate",
+      "decorated": "??0?$ParticleAllocatorTemplate@USpriteParticle@pure3d@@@pure3d@@QAE@I@Z",
+      "by": "the game's run-time type information, read by the implementer and checked in the code",
+      "why": "It stores the vtable 0x3D71A8, whose type information names pure3d::ParticleAllocatorTemplate<pure3d::SpriteParticle>, and takes one argument (ret 4): the constructor from a size. pure3d::ParticleSystemLoader's constructor (0x2720F0) calls it on a fresh 0x24-byte block with the global at 0x4BC228."
+    },
+    "xb:0x00271180": {
+      "name": "pure3d::ParticleEmitterLoader::ParticleEmitterLoader",
+      "decorated": "??0ParticleEmitterLoader@pure3d@@QAE@XZ",
+      "by": "the game's run-time type information, read by the implementer and checked in the code",
+      "why": "It stores the vtable 0x3D7158, whose type information names pure3d::ParticleEmitterLoader, first (then builds a ParticleGeneratorLoader, 0x3D7128, and its DefaultParticleGeneratorHandler, 0x3D713C), and returns with a plain ret: the default constructor. pure3d::ParticleSystemLoader's constructor (0x2720F0) calls it on a fresh 0x30-byte block."
     }
   },
   "members": {
