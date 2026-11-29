@@ -3,7 +3,7 @@
 **Examiner:** Claude (AI assistant) for RRutherrfordd, 2026-11-27.
 **Outside material read:** leaked source, read directly: the request header and the definition order of the
 request source file of the 2003 *Simpsons: Hit & Run* core library. Facts below are from `default.xbe`.
-**Status:** class card; nothing compiled; no second reviewer.
+**Status:** class card; nothing compiled. Second review: 2026-11-27, by an independent reviewer who did not write this page, against `default.xbe`: the constructor-level shape and the FileRequest constructor were corrected (see Shapes).
 
 | Class (RTTI) | Table | Size of its own part | Members |
 | :--- | :--- | :--- | :--- |
@@ -22,9 +22,15 @@ callback level is the callback itself. Slots 1 and 4 return the status the worke
 **Shapes.**
 
 * Base constructor, always expanded: table 0x3DA6C8; +4 = 0; call 0x250EB0.
-* Every constructor level ends with its own call to 0x250EB0 (result unused), after its member stores.
+* Every constructor level calls 0x250EB0 (result unused) right after its member stores; level-specific
+  work can follow that call. *Corrected by second review, 2026-11-27: this item first said the call ends
+  the level. 0x2AA810, 0x2AA650 and 0x2AA580 do more after it (below); only 0x2AC7E0 ends with it.*
 * `core::FileRequest`'s constructor is 0x2AA810, **called** by every file request's constructor (one
-  argument: the file). `core::DriveRequest`'s is 0x2AAB70, called the same way.
+  argument: the file). Its steps: the base level (table 0x3DA6C8, +4 = 0, 0x250EB0); table 0x3DA750,
+  +8 = file, 0x250EB0; then lock the file (slot 0 of the file's +4 part), file's +0x18 += 1, unlock
+  (slot 1 of the +4 part), file's slot 0 (add a reference); return this. These last four undo what its
+  destructor does (below). `core::DriveRequest`'s is 0x2AAB70, called the same way.
+  *Added by second review, 2026-11-27: the lock, the +0x18 increment and the reference were missing.*
 * `core::FileRequest`'s destructor (0x2AAAB0, deleting form): table 0x3DA750; lock the file (slot 0 of the
   file's +4 part); file's +0x18 −= 1; unlock; file's slot 1 (drop a reference); then the base level.
   `core::DriveRequest`'s (0x2AAD90) is the same on the instance drive with the count at +0x14. So

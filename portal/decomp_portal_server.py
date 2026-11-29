@@ -1091,7 +1091,7 @@ def live_task(t: dict) -> dict:
 _SLUG_RE = re.compile(r"^[A-Za-z0-9_-]{1,64}$")
 
 
-def ps2_scratch_fields(t: dict, starter: str) -> dict:
+def ps2_scratch_fields(t: dict, starter: str, compiler: str = "") -> dict:
     img = image_for(t["bin"])
     name = t["symbol"] if t["symbol"].startswith("func_") else PB.func_name(t["fva_int"])
     asm = PB.function_asm(img, t["fva_int"], int(t["size"]), name)
@@ -1099,8 +1099,10 @@ def ps2_scratch_fields(t: dict, starter: str) -> dict:
     where = "" if t["bin"] == "ps2" else f", {PO.BY_BIN[t['bin']].label} overlay"
     head = (f"// Scarface: The World Is Yours (PS2{where}), {t['symbol']} at {t['va']}, {t['size']} bytes.\n"
             f"// From {DME.PROJECT_SITE}: when this shows 100%, paste the C++ into the portal and press Compile & Verify.\n")
-    return PV.scratch_fields(f"Scarface (PS2) {t['symbol']}", asm, head + src, ctx, name,
-                             os.environ.get("SCARFACE_DECOMPME_PRESET_PS2", ""))
+    if not compiler:                                   # a function matched by the second build gets that build
+        compiler = (REGISTRY.get("entries", {}).get(f"{t['bin']}:0x{int(t['fva_int']):08X}") or {}).get("compiler", "")
+        compiler = compiler if compiler == PV.SECOND_COMPILER else ""
+    return PV.scratch_fields(f"Scarface (PS2) {t['symbol']}", asm, head + src, ctx, name, compiler=compiler)
 
 
 def decompme_prepare(t: dict) -> dict:
@@ -1160,7 +1162,7 @@ def ps2_job(t: dict, cpp_code: str, through: str = "", flags: str = "", compiler
            "compile": {"compiler": compiler or PV.COMPILER, "compiler_flags": flags or PV.FLAGS, "source_code": src.replace("\r\n", "\n"),
                        "context": ctx.replace("\r\n", "\n"), "include_objects": True}}
     if not job["slug"]:
-        job["create"] = {"json": ps2_scratch_fields(t, cpp_code)}
+        job["create"] = {"json": ps2_scratch_fields(t, cpp_code, compiler)}
     return job
 
 
@@ -1200,7 +1202,7 @@ def ps2_compile(t: dict, cpp_code: str, through: str = "", bridge_only: bool = F
     slug = through or t.get("decompme_slug", "")
     if not PS2_DIRECT["blocked"] and not bridge_only:
         if not slug:
-            made = PV.create_scratch(ps2_scratch_fields(t, cpp_code))
+            made = PV.create_scratch(ps2_scratch_fields(t, cpp_code, compiler))
             if made.get("ok"):
                 slug = made["slug"]
             elif made.get("unreachable"):

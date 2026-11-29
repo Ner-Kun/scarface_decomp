@@ -78,5 +78,6 @@ The step that turns snippets into source.
 
 ## What is not on this list
 
-PS2 (another compiler, nothing matched yet) and the unreadable part of the PC program stay as they are
-until the Xbox build is much further along.
+PS2 (another compiler; 3,793 of 24,297 functions matched, all short ones, with float code waiting on the
+compiler question in [PS2.md](PS2.md)) and the unreadable part of the PC program stay as they are until the
+Xbox build is much further along.

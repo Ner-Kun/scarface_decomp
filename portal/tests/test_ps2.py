@@ -463,6 +463,9 @@ def test_portal_reads_an_overlay_with_the_program(tmp_path, monkeypatch):
     assert live["disasm_lines"][0].startswith("00200080") and PV.COMPILER in live["compiler_label"]
     assert "pause menu overlay" in live["starter_cpp"]
     assert server.ps2_scratch_fields(t, starter)["target_asm"].startswith("glabel func_00200080")
+    assert server.ps2_scratch_fields(t, starter)["compiler"] == PV.COMPILER
+    monkeypatch.setitem(server.REGISTRY, "entries", {"ps2pause:0x00200080": {"compiler": PV.SECOND_COMPILER}})
+    assert server.ps2_scratch_fields(t, starter)["compiler"] == PV.SECOND_COMPILER   # matched by the second build
     monkeypatch.setattr(server, "_IMAGES", {})
     monkeypatch.setitem(server.BINARIES, "ps2", tmp_path / "missing")
     assert server.image_for("ps2pause") is None                 # no program, no overlay
@@ -529,3 +532,18 @@ def test_a_refused_licence_is_not_a_fault_in_the_code(tmp_path, monkeypatch):
     monkeypatch.setattr(PV, "_local_runner", lambda exe: runner)
     res = PV.compile_locally("int f() { return 1; }", compiler_dir=d)
     assert not res["ok"] and res.get("no_licence") and "compiler_error" not in res and "licence" in res["error"]
+
+
+def test_a_ps2_scratch_is_made_with_the_build_and_preset_of_that_build(monkeypatch):
+    """The second build gets its own preset (266 is the msvc7.1 one and never holds a PS2 scratch)."""
+    monkeypatch.setattr(PV, "PRESET_PS2", "")
+    monkeypatch.setattr(PV, "PRESET_PS2_SECOND", "")
+    plain = PV.scratch_fields("x", "glabel f\n jr $ra\n nop\n", "void f() {}")
+    assert plain["compiler"] == PV.COMPILER and "preset" not in plain       # no preset made yet: none sent
+    monkeypatch.setattr(PV, "PRESET_PS2", "300")
+    monkeypatch.setattr(PV, "PRESET_PS2_SECOND", "301")
+    assert PV.scratch_fields("x", "a", "b")["preset"] == 300
+    second = PV.scratch_fields("x", "a", "b", compiler=PV.SECOND_COMPILER)
+    assert second["compiler"] == PV.SECOND_COMPILER and second["preset"] == 301
+    assert second["compiler_flags"] == PV.FLAGS
+    assert PV.scratch_fields("x", "a", "b", preset="12", compiler=PV.SECOND_COMPILER)["preset"] == 12

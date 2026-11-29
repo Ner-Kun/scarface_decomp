@@ -14,7 +14,9 @@ and no name from the leaked tree is here. The compiler notes that need no outsid
 I1. OUT-PARAMETER FLAG GETTER. A loop or test on a `bool` member that must not be rotated / hoisted is
     written through `inline void Get(const T*, bool* out)` into an address-taken local. Byte signature:
     loop top = `mov r8,[obj+d]; test r8,r8; jcc exit`, closed by `jmp top`, no guard copy of the test.
-    [0x283AF0 +0x38; 0x2C18B0 +0x64. Scarface-era.]
+    [0x283AF0 +0x38. Scarface-era.] (Second review, 2026-11-27: 0x2C18B0 was also given as an example, but
+    its loop top is a Wait call (0x2C18C0), the +0x64 test follows it and the loop is re-entered by `je`
+    as well as `jmp`; it does not fit the signature as stated.)
 I2. INLINE TWIN OF A MEMBER. A helper exists both as an inline function and as an out-of-line member with
     identical statements; the linker folds them. Signature: one function is both called and expanded in
     the same caller, and calls that should cross-jump do not. [0x2C1850.]
@@ -38,9 +40,12 @@ I11. `new T(args)` THROUGH A CLASS ALLOCATOR: `p = Alloc(sizeof T); r = p ? ctor
 I12. DATA-ONLY STARTS: entry stubs are reached by `push imm32`; scan found 128. [yours, section 6.]
 I19. (pending J2) VA order inside an object = compile order, callees before callers; a lower-VA same-file
      callee is "already compiled" for I13. [drive-thread file vs 2003 text order; save-drive file.]
-I20. Every core constructor level ends with a call to the module-name accessor 0x250EB0 (returns "core"),
-     result dropped. [0x2AA580, 0x2AA650, 0x2AC7E0, 0x2AB470, 0x2C1B00.] Other libraries will have their
-     own accessor: look for a `mov eax, imm; ret` called from constructors.
+I20. Every core constructor level calls the module-name accessor 0x250EB0 (returns "core") right after its
+     member stores, result dropped; the base-construct call comes first in the level and level-specific
+     work can follow the accessor call (0x2AA810, 0x2AA650, 0x2AA580, 0x2AB470, 0x2C1B00 and 0x2BFB50 do
+     more after it; only 0x2AC7E0 ends with it). Other libraries will have their own accessor: look for a
+     `mov eax, imm; ret` called from constructors. [Reworded by second review, 2026-11-27: it first said
+     the call ends the level.]
 I21. Strings: Scarface's engine wraps the C string routines (bounded copy 0x2A9520 with C-library
      fallback in 0x2AB470; null-checked forwards 0x283AA0 / 0x283AC0). Expect a wrapper wherever 2003
      has a bare C call. [H4; pending X1..X5 for the copy.]
@@ -67,6 +72,28 @@ I37. A library's VA run is the library's object list in link order, not one subj
      before ordering work. [0x242F60..0x245C3C.]
 I38. In 2003-derived code, Scarface often adds one statement at the top of a registration routine (call
      the matching unregister first) and drops early "already done" returns. [0x2446A0, 0x244390.]
+I42. 2003 math texts are column-major in statement order for the reflection and the inverse's cofactors,
+     row-major for products and fills. Statement order decides x87 schedule; copy it before permuting
+     operands. [Q2, N2 0x243D60.]
+I43. Radical writes hand-unrolled byte copies (4-at-a-time do / while with a quarter count, 15 written-out
+     copies). MSVC 7.1 does not unroll byte loops: unrolled bytes in the target = unrolled source.
+     [0x2CBE60; png_default_error is the compiler's x5, a counted loop of 15.]
+I44. Pointer locals initialised at declaration, in declaration order, fix which one gets the first
+     callee-saved register; Radical declares the object being changed before its context. [Q5.]
+I49. The math library's generic inline Swap(T& x, T& y) copies y to the temp first. A transpose or reorder
+     built from swaps shows "load lower, store lower from upper, store upper from temp" per pair.
+     [0x243450.]
+I50. Row access is `*(Vector*)m[i]` in the class body; Vector has no user copy assignment, so `Row(i) = v`
+     is three integer moves through one base register. Element-wise copies re-evaluate the accessor.
+     [0x2431F0, 0x2434D0.]
+I51. Scarface extends 2003 routines with "partial" modes driven by an extra size argument compared for
+     equality with the full size, keeping 2003's loop verbatim in the equal branch. [0x2CBE60.]
+I54. In 2003 math, a negative term is written with the unary minus on its FIRST factor inside the
+     parenthesised triple: (-a * b * c). [0x243D60 determinant.]
+I55. 2003's matrix code writes deliberate dead stores into a temp (row 3 copied, then recomputed); keep them,
+     they move the x87 schedule. [0x243D60.]
+I56. A projection or identity reset written as a chained assignment stores right to left. [0x243D60 tail:
+     m23, m13, m03, then m33.]
 ```
 
 ## Added by the implementer
@@ -130,4 +157,129 @@ I40. A loop over a global array of structs that the game addresses as `[ecx + ta
 I41. A same-file callee defined earlier also tells the caller which registers it leaves alone: after
      `call` the game goes on using ecx and edx. Put the callee first in the same file. (Extends I13.)
      [0x2447D0 after 0x244750.]
+I45. Parentheses change MSVC 7.1's code even where they change nothing in the arithmetic: a parenthesised
+     product keeps its operand order and its place in the sum. `-2.0f * (a * b)` loads a, then b (the
+     unparenthesised `-2.0f * a * b` is reordered); 2003's `(a * b) + (c * d) + (e * f)` into a temp matches
+     where the bare sum does not; `((p0 + p1) + p2) + p3` compiles differently from `p0 + p1 + p2 + p3`.
+     [0x243310, 0x2439B0, 0x243B30 101 -> 110.]
+I46. A copy cut short at the output size, `while (n) { *out++ = *src++; count++; n--; }`, compiles to
+     `count += n` before a loop on a separate counter; `count += n; do ... while (--n)` uses n itself.
+     [0x2CBE60, both paths.]
+I47. A float's size taken by clearing its sign bit through memory (`int i = *(int*)&f; i &= 0x7FFFFFFF;`)
+     shows as `and eax, 0x7FFFFFFF` between two stores to the same stack slot; `x <= eps` compiles to
+     `test ah, 0x41` and `x < eps` to `test ah, 5`. [0x243BB0, 0x2431F0.]
+I48. Measured against I42: 0x243310's stores are row-major in the game; the column-major text gives 55/195
+     and the row-major one with I45's parentheses matches. [Q2.]
+I52. `x += -(y * z)` is folded into a subtraction (fsubp); `x += a * (-(b * c))` keeps fchs + faddp but negates
+     before the multiply. The game's 0x243D60 multiplies first, negates, then adds: neither form, and
+     `(-a) * (b * c)`, `-a * b * c`, `-(a * b * c)` give it either. [0x243D60, 409/473.]
+I53. Measured against I49 and I50: three Swap(upper, lower) calls (both bodies, all argument orders, the
+     negation before or after) compile to three separate swaps, 5..9/123 for 0x243450; `Row(i) = v` with the
+     in-class cast accessor costs an extra register (push ebx, mov eax, edi) in 0x2431F0 (193/277) and gives
+     13/250 in 0x2434D0, where element copies give 273 and 170-171.
+I57. Measured on 0x243D60 with I54..I56 applied together: 409 -> 422 (the determinant now multiplies, then
+     fchs, then faddp, as in the game); the translation then also needs an explicit left grouping
+     `-(((p0) + (p1)) + (p2))` (this element first in each product) for 440/473. Not measured one by one.
+I58. Chunk reads through small inline reader members on the chunk file (`unsigned int GetUInt() { unsigned int v;
+     stream->Read(&v, 1, 4, 1); return v; }`, the same for one byte, and `GetData(buffer, count, size)`) let the
+     compiler pack each read's 4-byte buffer and the loop's spilled pointer into a dead argument's stack slot,
+     as the game does. Plain locals get their own slots. [0x273A20: 231 -> 252/252.]
+I59. A bool virtual tested as `if (f() == true)` compiles to `cmp al, 1; jne`; `if (f())` gives `test al, al; je`.
+     [0x273A20.]
+I60. Read a length byte, then `int size = length;` and use `size` for the read count and `name[size] = 0`: the
+     widened length stays in a register across the second read (`movzx esi, byte ptr [..]`). Reading `length`
+     again after the call gives a second movzx. [0x624E0, 0x1C64D0, 0x92DE0.]
+I61. "Add if there is room" is a placement new into the list's end: `if (last < end) ::new (last++) T*(x);`
+     gives `cmp; jae; test ecx, ecx; lea edx, [ecx+4]; mov [..+4], edx; je; mov [ecx], esi`. [0x92DE0, 0x1E88B0.]
+I62. A function-level static written out with the game's guard and value globals matches MSVC 7.1's own
+     static-init shape: `if (!(guard & 1)) { guard |= 1; value = strlen(text); }`. [0xCD850.]
+I63. `static_cast<Derived*>(basePointer)` to a second base at +0x40 gives the null test and two copies of the
+     call tail (with `add eax, -0x40`, and with 0). [0x1C64D0.]
+I64. A `new` with an inlined constructor: `T* made = alloc(n); T* p = 0; if (made) { fields...; p = made; }`
+     gives `xor esi, esi; cmp eax, esi; je; ...; mov esi, eax`. Where the game reuses that zero for stores in
+     the failed-allocation branch, the statements must follow the game's order exactly; a for-loop over the
+     result instead of `it`/`last` read once before a do/while changes the registers. [0x29360, 0xCE430.]
+I65. `while (x > 0)` on an unsigned count compiles to `test; jbe` at the top and reuses the flags of the last
+     `x -= n` (`jne`) or a `test; ja` at the bottom. [0x2BE790.]
+I66. A 16-bit header field read into an `unsigned short` local stays 16-bit: `xor esi, esi; mov si, [..]`,
+     `test si, si`, `movzx` where it is used; an `unsigned int` local gives one `movzx`. [0x2BE790.]
+I67. A colour passed by value as a one-word struct (`struct C { unsigned long c; };`) loads the value before
+     the destination pointer; a plain `unsigned long` parameter of the same inline loads the pointer first.
+     [0x2656B0: 678 -> 759/759.]
+I68. A derived context calling its base's setters: the base class must hold the vtable in the source
+     (virtuals declared in the base), or the qualified base call compiles `add ecx, 4`. [0x265CE0..0x265F30.]
+I69. A loop over a member object's array written as an inline member of that object (`m_State->Clear()`)
+     loads the member pointer once before the loop; the same loop in the caller reloads it each pass.
+     [0x265300: 14 -> 62/62.]
+I70. The order of statements in a branch decides the order of the stores even when the values are computed
+     first: `delivered = 0; block = ...;` against `block = ...; delivered = 0;` [0x2BE790: 672 -> 683/683.]
+I71. A `static inline` helper that cl keeps out of line becomes a file-local copy with a convention cl picks
+     itself (pointer in ECX, the rest on the stack, the caller pops, ECX reused after the call); the linker's
+     identical-code folding merges every file's copy into one body. Not /GL. Write the helper in the file as
+     `static inline`; the checker accepts the call when the copy's bytes equal the folded body.
+     [0x2C5730 from 0x265390: 617/617.]
+I72. Before suspecting /GL, look for a header `static` helper folded by the linker (I71).
+I73. A loader's result declared `T* light = 0;` right after the header reads, `switch` with every case
+     `{ ...; light = p; } break;` (no default, no shared statements after it), then one `*out = light;`,
+     gives the game's layout: the last case falls through after the tests, a case can jump into another's
+     identical tail. [0x27EA40: 801 -> 1259/1260.]
+I74. A value read and copied with integer moves can still be a float in the source: declaring it `float`
+     (0.0f default) changes which zero register initialises it. [0x27EA40: 1259 -> 1260/1260.]
+I75. A channel conversion `(float)(int)((c >> 16) & 0xFF)`: without the (int) cast the unsigned conversion adds
+     `test; jge; fadd 2^32` for each channel. [0x2C5730.]
+I76. `(pick == -1) ? 0 : pick` passed on (to GetLight) compiles to `cmp -1; sete; dec; and`. [0x26A220.]
+I77. A family of functions with one skeleton: match one, then vary its registers, counts and constants.
+I78. Channels of a global colour read through small `int` accessors (`Red() { return (c >> 16) & 0xFF; }`)
+     let cl read the red byte straight from memory (`movzx eax, byte ptr [global+2]`) and keep the sums signed
+     (`sar`); a local copy of the word with `unsigned` arithmetic does neither. [0x26A220: 654 -> 723.]
+I79. `a += b * c` loads b first: when the game multiplies in the other order, swap the factors in the source.
+     [0x26A220: 723 -> 755.]
+I80. Two locals built one after the other are scheduled differently depending on which is built first, even
+     when their uses come later. [0x26A220: building the second constant first, 755 -> 766/766.]
+I81. A block repeated byte for byte in two functions (own jump tables, same globals and member offsets) is a
+     shared inline helper: write it once and use it in both. [The fade block: 0x29F810's tail, 0x2A0280.]
+I82. `fild [m]; test r, r; jge; fadd [2^32]` is (float) of an UNSIGNED int member. [0x29F810, this+0x38.]
+I83. `pick == -1 ? 0.0f : L.Diffuse.r` on floats compiles to dword moves (`mov [x], 0` / `mov edx, [L+4]`).
+I84. cl shares stack slots between locals of sibling blocks: a local the game keeps in a slot of its own is
+     declared in the enclosing block. [0x29F810: the ambient colour, frame 0x28C -> 0x298.]
+I85. cl orders a sum of several terms by the terms' types, not by the source: all six orders, and the sum
+     built statement by statement, give the same code. A term's type (an unsigned term, a byte-typed operand)
+     moves it. [0x29F810's grey level: an `unsigned` red accessor gives the game's (G + R) + B, with `shr`
+     where the game has `sar`; 0x2A1570's (B + G) + R comes from the plain int accessors.]
+I86. `x = g1 * g2` with two float globals loads the SECOND first (`fld g2; fmul g1`); to get the game's
+     `fld A; fmul B`, write `B * A`. [0x2A0280: `G314 * G328` for `fld G328; fmul G314`.]
+I87. `Vector g = G; g.Scale(-1.0f);` copies the global as three dwords and scales in place; when the result
+     is turned in place (`m.Turn(&g, &g)`) that is the game's code. [0x2A0A80; 0x29F810, where the result goes
+     to another vector, needs `Vector g(G.x, G.y, G.z)` instead.]
+I88. `-v` on a float is `fchs` (`fld; fchs; fstp`), never `fmul -1`: a game function with `fchs` was written
+     with unary minus. [0x2A14D0, 0x2A1570.]
+I89. The grey level's three shapes, by how green is read: plain accessors (`(c >> 8) & 0xFF`) give (B + G) + R
+     [0x26A220, 0x2A1570]; green written `((int)c >> 8) & 0xFF` (a signed shift) gives `movzx ah` and
+     (G + B) + R with red read last [0x2C3040, 0x2C3EB0, 0x2C57C0, 0x2C24C0, all MATCH]; (G + R) + B
+     [0x29F810, 0x2C3530] is still open (I85).
+I90. A `push` hoisted above a branch can be the first argument of a call in ONE arm and of a different call
+     in the other: count each arm's pushes against its call. [0x2A0EA0: `push 1` is ctx->slot71(1) in one
+     arm, the last colour-write argument in the other.]
+I91. The store's search object (a stack object that is only a vtable pointer, `mov [slot], offset vtable`
+     right before the call) is a TEMPORARY passed by const reference: `store->Find(Visitor(DAT_x), key)`.
+     cl puts it in a dead parameter's home ([ebp+0x10]). A named local is set up early and gets its own
+     slot. For the second search to reuse that home too, read its key into a local first
+     (`unsigned int uid = prop->m_Uid;`): 2405 -> 2648/2648. [0x26ECB0]
+I92. A function with two switches ends code, dword table, byte index table, dword table; the size walker
+     (sf_binaries.function_extent) took only the first two until 12-12, so such a function's last table
+     counted as outside it ("relocation outside the original function"). [0x26ECB0: 2606 -> 2648 bytes]
+I93. A struct copy through a temporary (`Box box = impl->box; mesh->box = box;`) keeps the temporary in
+     memory (load all, then store all) only when Vector has a user-declared `operator=`. With a plain POD
+     Vector, cl moves the temporary's fields through registers, and that can change which variables get
+     EBX/ESI/EDI in the whole function. A user default ctor or copy ctor does not do it. [0x258340: 222 -> 959;
+     the POD copy put `file` in EDI where the game has EBX.]
+I94. Vector arithmetic written as inline members (`u.Sub(b, a); v.Sub(c, b); n.CrossProduct(u, v);`) ends
+     u's and v's x87 lives where the game's do. The same maths written field by field keeps a value one step
+     too long (`fld; fmul st(2)` for `fxch; fmul [m]`, and an extra `fstp st(0)`). Inside the products,
+     operand order makes no difference. [0x258340: 959 -> 1617, size exact.]
+I95. `new T(...)` whose result goes straight into an inline `Assign(T*& slot, T* p)` (AddRef p, Release
+     slot, store) keeps the game's new-or-null join (`call ctor; mov reg, eax; jmp; xor reg, reg; test reg`).
+     Written out by hand, cl threads the null path differently. With a class-level `static operator new`
+     calling the game's allocator, `new T` calls only the constructor (named in names.json; the checker reads
+     its `??0` name). [0x259C80, 0x258340]
 ```

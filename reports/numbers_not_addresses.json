@@ -127,6 +127,126 @@
    "va": "0x002C9EA0",
    "value": "0x000186A0",
    "why": "100,000, the scale of libpng's fixed-point numbers (the chromaticity check compares sums with it): `cmp edx, 0x186a0` and 3 more like it in libpng 1.2.8's png_handle_cHRM, which is the published source compiled unchanged."
+  },
+  {
+   "file": "default.xbe",
+   "va": "0x00265CE0",
+   "value": "0x00040358",
+   "why": "An Xbox graphics push-buffer method word, not an address: one value (count 1 in bits 18 and up) for the GPU's method 0x358 (SET_COLOR_MASK in the public NV2A method lists), passed in ECX to the Xbox SDK's simple render-state write (`mov ecx, 0x40358` then `call 0x32C850`) by d3dContext's colour write setter."
+  },
+  {
+   "file": "default.xbe",
+   "va": "0x00265D70",
+   "value": "0x00040354",
+   "why": "An Xbox graphics push-buffer method word, not an address: one value (count 1 in bits 18 and up) for the GPU's method 0x354 (SET_DEPTH_FUNC in the public NV2A method lists), passed in ECX to the Xbox SDK's simple render-state write (`mov ecx, 0x40354` then `call 0x32C850`) by d3dContext's z compare setter."
+  },
+  {
+   "file": "default.xbe",
+   "va": "0x00265DA0",
+   "value": "0x0004035C",
+   "why": "An Xbox graphics push-buffer method word, not an address: one value (count 1 in bits 18 and up) for the GPU's method 0x35C (SET_DEPTH_MASK in the public NV2A method lists), passed in ECX to the Xbox SDK's simple render-state write (`mov ecx, 0x4035c` then `call 0x32C850`) by d3dContext's z write setter."
+  },
+  {
+   "file": "default.xbe",
+   "va": "0x00265E70",
+   "value": "0x00040364",
+   "why": "An Xbox graphics push-buffer method word, not an address: one value (count 1 in bits 18 and up) for the GPU's method 0x364 (SET_STENCIL_FUNC in the public NV2A method lists), passed in ECX to the Xbox SDK's simple render-state write (`mov ecx, 0x40364` then `call 0x32C850`) by d3dContext's stencil compare setter."
+  },
+  {
+   "file": "default.xbe",
+   "va": "0x00265EA0",
+   "value": "0x00040368",
+   "why": "An Xbox graphics push-buffer method word, not an address: one value (count 1 in bits 18 and up) for the GPU's method 0x368 (SET_STENCIL_FUNC_REF in the public NV2A method lists), passed in ECX to the Xbox SDK's simple render-state write (`mov ecx, 0x40368` then `call 0x32C850`) by d3dContext's stencil reference setter."
+  },
+  {
+   "file": "default.xbe",
+   "va": "0x00265ED0",
+   "value": "0x0004036C",
+   "why": "An Xbox graphics push-buffer method word, not an address: one value (count 1 in bits 18 and up) for the GPU's method 0x36C (SET_STENCIL_FUNC_MASK in the public NV2A method lists), passed in ECX to the Xbox SDK's simple render-state write (`mov ecx, 0x4036c` then `call 0x32C850`) by d3dContext's stencil read mask setter."
+  },
+  {
+   "file": "default.xbe",
+   "va": "0x00265F00",
+   "value": "0x00040360",
+   "why": "An Xbox graphics push-buffer method word, not an address: one value (count 1 in bits 18 and up) for the GPU's method 0x360 (SET_STENCIL_MASK in the public NV2A method lists), passed in ECX to the Xbox SDK's simple render-state write (`mov ecx, 0x40360` then `call 0x32C850`) by d3dContext's stencil write mask setter."
+  },
+  {
+   "file": "default.xbe",
+   "va": "0x00265F30",
+   "value": "0x00040374",
+   "why": "An Xbox graphics push-buffer method word, not an address: one value (count 1 in bits 18 and up) for the GPU's method 0x374 (SET_STENCIL_OP_ZFAIL in the public NV2A method lists), passed in ECX to the Xbox SDK's simple render-state write (`mov ecx, 0x40374` then `call 0x32C850`) by d3dContext's stencil ops setter."
+  },
+  {
+   "file": "default.xbe",
+   "va": "0x00265F30",
+   "value": "0x00040378",
+   "why": "An Xbox graphics push-buffer method word, not an address: one value (count 1 in bits 18 and up) for the GPU's method 0x378 (SET_STENCIL_OP_ZPASS in the public NV2A method lists), passed in ECX to the Xbox SDK's simple render-state write (`mov ecx, 0x40378` then `call 0x32C850`) by d3dContext's stencil ops setter."
+  },
+  {
+   "file": "default.xbe",
+   "va": "0x002661B0",
+   "value": "0x00200200",
+   "why": "An extension id, not an address: `cmp eax, 0x200200` in d3dContext's get-extension switch, which compares its argument with seventeen ids (0x101..0x10A, 0x200200, 0x200300, 0x400001, 0x500001..0x500006) and returns a different member for each."
+  },
+  {
+   "file": "default.xbe",
+   "va": "0x002661B0",
+   "value": "0x00200300",
+   "why": "An extension id, not an address: `cmp eax, 0x200300` in d3dContext's get-extension switch, which compares its argument with seventeen ids (0x101..0x10A, 0x200200, 0x200300, 0x400001, 0x500001..0x500006) and returns a different member for each."
+  },
+  {
+   "file": "default.xbe",
+   "va": "0x002661B0",
+   "value": "0x00400001",
+   "why": "An extension id, not an address: `cmp eax, 0x400001` in d3dContext's get-extension switch, which compares its argument with seventeen ids (0x101..0x10A, 0x200200, 0x200300, 0x400001, 0x500001..0x500006) and returns a different member for each."
+  },
+  {
+   "file": "default.xbe",
+   "va": "0x002662E0",
+   "value": "0x00200200",
+   "why": "An extension id, not an address: `cmp eax, 0x200200` in d3dContext's verify-extension switch, which returns true for the ids 0x101..0x103, 0x106, 0x200200, 0x500001, 0x500002 and 0x500004."
+  },
+  {
+   "file": "default.xbe",
+   "va": "0x0027EA40",
+   "value": "0x00013007",
+   "why": "A chunk id, not an address: `cmp eax, 0x13007` in the light loader's inner sub-chunk loop, beside the outer switch on the ids 0x13001..0x13008 (written there as `add eax, -0x13001`)."
+  },
+  {
+   "file": "default.xbe",
+   "va": "0x002A0280",
+   "value": "0x0004034C",
+   "why": "An Xbox graphics push-buffer method word, not an address: one value (count 1 in bits 18 and up) for the GPU's method 0x34C (SET_BLEND_COLOR in the public NV2A method lists), passed in ECX to the Xbox SDK's simple render-state write (`mov ecx, 0x4034c` then `call 0x32C850`) by the simple shader's fade."
+  },
+  {
+   "file": "default.xbe",
+   "va": "0x002A0280",
+   "value": "0x00040340",
+   "why": "An Xbox graphics push-buffer method word, not an address: one value (count 1 in bits 18 and up) for the GPU's method 0x340 (SET_ALPHA_REF in the public NV2A method lists), passed in ECX to the Xbox SDK's simple render-state write (`mov ecx, 0x40340` then `call 0x32C850`) by the simple shader's fade of its alpha reference."
+  },
+  {
+   "file": "default.xbe",
+   "va": "0x0027E2F0",
+   "value": "0x00019000",
+   "why": "A chunk id, the texture chunk's: `push 0x19000` asks the loader list for that chunk's loader (then dynamic_cast to pure3d::TextureLoader), and `cmp eax, 0x19000` is the case that loads a texture, in the switch on the sub-chunk id."
+  },
+  {
+   "file": "default.xbe",
+   "va": "0x0027E2F0",
+   "value": "0x00022001",
+   "why": "A chunk id: `cmp eax, 0x22001` in the switch on the sub-chunk id, the case that reads the font's glyph table."
+  },
+  {
+   "file": "default.xbe",
+   "va": "0x0027E2F0",
+   "value": "0x00022006",
+   "why": "A chunk id: `cmp eax, 0x22006` in the switch on the sub-chunk id, the case that reads (code, advance) pairs."
+  },
+  {
+   "file": "default.xbe",
+   "va": "0x0027E2F0",
+   "value": "0x00022007",
+   "why": "A chunk id: `cmp eax, 0x22007` in the switch on the sub-chunk id, the case that reads the kerning pairs."
   }
  ]
 }

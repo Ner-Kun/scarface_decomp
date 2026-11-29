@@ -1,6 +1,6 @@
 {
 "schema": "exam_public_libs_v1",
-"what": "Examiner, from default.xbe only: every function in the three C-library regions with its witness strings (text the function references), CRT callees and .rdata tables, so each can be paired with the public libpng 1.2.8 / zlib 1.2.1 source by the implementer. guess = png|zlib|? from the witness text only. 0x3DBC98 = crc table, 0x3DDC98/0x3DE498 = fixed inflate tables, 0x3DAF4C.. = libpng signature and chunk-name arrays.",
+"what": "Examiner, from default.xbe only: every function in the three C-library regions with its witness strings (text the function references), CRT callees and .rdata tables, so each can be paired with the public libpng 1.2.8 / zlib 1.2.1 source by the implementer. guess = png|zlib|? from the witness text only. 0x3DBC98 = crc table, 0x3DDC98/0x3DE498 = fixed inflate tables, 0x3DAF4C.. = libpng signature and chunk-name arrays. Second review, 2026-11-27: 0x2CC080..0x2CC37F inside the third region is engine code (region \"core_signed_io\", not a public library), and six missed starts were added.",
 "functions": [
 {
 "va": "0x002B8580",
@@ -877,6 +877,21 @@
 "guess": "png"
 },
 {
+"va": "0x002C66C0",
+"size": 276,
+"verified": true,
+"region": "pngerr_zlibA",
+"ret": [
+"0"
+],
+"direct_callers": 1,
+"strings": [],
+"rdata_tables": [],
+"crt_calls": [],
+"guess": "?",
+"note": "added by the second review, 2026-11-27"
+},
+{
 "va": "0x002C67E0",
 "size": 26,
 "verified": true,
@@ -1055,6 +1070,23 @@
 "rdata_tables": [],
 "crt_calls": [],
 "guess": "?"
+},
+{
+"va": "0x002C6B80",
+"size": 722,
+"verified": true,
+"region": "pngerr_zlibA",
+"ret": [
+"0"
+],
+"direct_callers": 1,
+"strings": [],
+"rdata_tables": [
+"0x003DBC98"
+],
+"crt_calls": [],
+"guess": "zlib",
+"note": "added by the second review, 2026-11-27"
 },
 {
 "va": "0x002C6E60",
@@ -1841,19 +1873,20 @@
 "va": "0x002CC080",
 "size": 16,
 "verified": false,
-"region": "png_zlib_B",
+"region": "core_signed_io",
 "ret": [],
 "direct_callers": 1,
 "strings": [],
 "rdata_tables": [],
 "crt_calls": [],
-"guess": "?"
+"guess": "core",
+"note": "moved out of the library regions by the second review, 2026-11-27: engine code (core drive member and core::SignedReader / SignedWriter), not libpng or zlib"
 },
 {
 "va": "0x002CC090",
 "size": 1,
 "verified": true,
-"region": "png_zlib_B",
+"region": "core_signed_io",
 "ret": [
 "0"
 ],
@@ -1861,13 +1894,29 @@
 "strings": [],
 "rdata_tables": [],
 "crt_calls": [],
-"guess": "?"
+"guess": "core",
+"note": "moved out of the library regions by the second review, 2026-11-27: engine code (core drive member and core::SignedReader / SignedWriter), not libpng or zlib"
+},
+{
+"va": "0x002CC0A0",
+"size": 122,
+"verified": false,
+"region": "core_signed_io",
+"ret": [
+"4"
+],
+"direct_callers": 1,
+"strings": [],
+"rdata_tables": [],
+"crt_calls": [],
+"guess": "core",
+"note": "added by the second review, 2026-11-27"
 },
 {
 "va": "0x002CC120",
 "size": 60,
 "verified": true,
-"region": "png_zlib_B",
+"region": "core_signed_io",
 "ret": [
 "8"
 ],
@@ -1875,13 +1924,44 @@
 "strings": [],
 "rdata_tables": [],
 "crt_calls": [],
-"guess": "?"
+"guess": "core",
+"note": "moved out of the library regions by the second review, 2026-11-27: engine code (core drive member and core::SignedReader / SignedWriter), not libpng or zlib"
+},
+{
+"va": "0x002CC160",
+"size": 233,
+"verified": true,
+"region": "core_signed_io",
+"ret": [
+"32"
+],
+"direct_callers": 1,
+"strings": [],
+"rdata_tables": [],
+"crt_calls": [],
+"guess": "core",
+"note": "added by the second review, 2026-11-27"
+},
+{
+"va": "0x002CC250",
+"size": 246,
+"verified": true,
+"region": "core_signed_io",
+"ret": [
+"36"
+],
+"direct_callers": 1,
+"strings": [],
+"rdata_tables": [],
+"crt_calls": [],
+"guess": "core",
+"note": "added by the second review, 2026-11-27"
 },
 {
 "va": "0x002CC350",
 "size": 19,
 "verified": true,
-"region": "png_zlib_B",
+"region": "core_signed_io",
 "ret": [
 "0"
 ],
@@ -1889,7 +1969,23 @@
 "strings": [],
 "rdata_tables": [],
 "crt_calls": [],
-"guess": "?"
+"guess": "core",
+"note": "moved out of the library regions by the second review, 2026-11-27: engine code (core drive member and core::SignedReader / SignedWriter), not libpng or zlib"
+},
+{
+"va": "0x002CC370",
+"size": 12,
+"verified": true,
+"region": "core_signed_io",
+"ret": [
+"0"
+],
+"direct_callers": 0,
+"strings": [],
+"rdata_tables": [],
+"crt_calls": [],
+"guess": "core",
+"note": "added by the second review, 2026-11-27"
 },
 {
 "va": "0x002CC380",

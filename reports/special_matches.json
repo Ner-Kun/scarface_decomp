@@ -1,0 +1,42 @@
+{
+ "schema": "scarface_special_matches_v1",
+ "note": "Functions settled in a way that is not a byte-exact match of one source file, each decided by the founder. They are NOT in reports/verified_registry.json and do not count toward the verified totals; this list is kept by hand, one entry per function, with its evidence. Kinds: 'toolchain_build' = byte-exact except bytes the compiler build decides (the build the game used is not available); rerun the file whenever a closer cl build turns up. 'proven_by_containment' = the function exists only as a linker-folded copy of a helper, and files that contain the helper match byte-exact, with the checker comparing the helper's bytes with this address.",
+ "entries": [
+  {
+   "bin": "xb",
+   "va": "0x002C09C0",
+   "size": 1279,
+   "symbol": "core::XboxSaveDrive::vfunc_11",
+   "kind": "toolchain_build",
+   "matched_bytes": 1277,
+   "source": "reports/parked/near_misses/xb_002C09C0.cpp",
+   "differences": [
+    {
+     "offset": "0x224",
+     "game": "0x10",
+     "ours": "0x02"
+    },
+    {
+     "offset": "0x30A",
+     "game": "0x10",
+     "ours": "0x02"
+    }
+   ],
+   "reason": "The two indexed byte stores are `mov [eax+edx], cl` in the game and `mov [edx+eax], cl` from both cl builds on hand (13.10.3052, 13.10.3077) and from the examiner's 2003 control compile: the SIB byte's base and index are swapped, which the compiler build decides, not the source (IDIOMS I28).",
+   "decided": "2026-11-27, founder (relayed by the examiner, approved by the founder in chat)"
+  },
+  {
+   "bin": "xb",
+   "va": "0x002C5730",
+   "size": 100,
+   "symbol": "sub_002C5730",
+   "kind": "proven_by_containment",
+   "proof": [
+    "xb:0x00265390 (pure3d::d3dContext, upload the lights)",
+    "xb:0x0026A220 (pure3d::d3dContext, load the skinning shader's constants)"
+   ],
+   "reason": "A header-style `static inline` colour helper (four channels to floats) that cl keeps out of line with its own calling convention; the linker folded every file's copy into this one body. It cannot be compiled on its own (an unused static is dropped). The two files above match byte-exact, and the checker accepts their call to it only because their copy's 100 bytes equal this address's (IDIOMS I71).",
+   "decided": "2026-11-27, founder (relayed by the examiner, approved by the founder in chat)"
+  }
+ ]
+}

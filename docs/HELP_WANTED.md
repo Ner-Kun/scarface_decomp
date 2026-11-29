@@ -17,7 +17,8 @@ two people don't do the same thing.
 | Cutscenes and models | the portal, the game's data files, Blender |
 | Portal and tools | Python; for the page, a browser |
 
-Where all of this is heading, step by step: [ROADMAP.md](ROADMAP.md). Working with a coding agent:
+For a puzzle: [eight functions that are a few bytes off](../reports/parked/PARKED.md), each with its best source,
+what was tried and the exact difference. Where all of this is heading, step by step: [ROADMAP.md](ROADMAP.md). Working with a coding agent:
 [AGENTS.md](../AGENTS.md).
 
 ---
@@ -73,9 +74,13 @@ the 2006 Xbox prototype). Three of them read as finished C++.
   with their old sizes and the 63 false starts.
 - **Done:** the lists regenerated from a settled queue on a computer with all three program files.
 
-### 1.9 PS2: 0 of 24,297 matched
-- **Wrong:** the PS2 build uses another compiler, checked through decomp.me, and nobody has matched one.
-- **Done:** the first PS2 match, and notes on what it took ([PS2.md](PS2.md)).
+### 1.9 PS2: 3,793 of 24,297 matched
+- **Wrong:** every PS2 match so far is 8 to 20 bytes (20,504 functions are in the queue; Sony's own libraries
+  are left out). Float code is held up by the compiler: no CodeWarrior build on decomp.me gives the game's
+  dot product (0x0066DFF0: paired loads into `mula.s`, `madda.s`, `madd.s`), and 4,495 open functions use
+  floats ([PS2.md](PS2.md), "Where the compiler question stands").
+- **Done:** a build or a set of flags that gives 0x0066DFF0's bytes and keeps all 3,793 matches; or C++ for
+  more of the three-instruction jumps (`portal/tools/ps2_shapes.py`).
 
 ### 1.10 PC: only 1,516 functions can be worked on
 - **Wrong:** most of the PC program is not readable as shipped ([GAME_VERSIONS.md](GAME_VERSIONS.md)).

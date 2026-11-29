@@ -1,0 +1,50 @@
+{
+ "schema": "scarface_descriptions_v1",
+ "by": "Claude Opus 5.5 for RRutherrfordd",
+ "descriptions": {
+  "xb:0x0029D780": {
+   "what": "Sets the context's projection mode in its view state and sets the projection up again.",
+   "how": "read"
+  },
+  "xb:0x0029D7A0": {
+   "what": "Returns the context's projection mode from its view state.",
+   "how": "read"
+  },
+  "xb:0x0029D840": {
+   "what": "Gives back the context's view window (left, top, right, bottom) from its view state.",
+   "how": "read"
+  },
+  "xb:0x0029D8B0": {
+   "what": "Gives back the camera's near plane, far plane, field of view and aspect ratio from the context's view state.",
+   "how": "read"
+  },
+  "xb:0x0029DB30": {
+   "what": "Returns the context's ambient light colour.",
+   "how": "read"
+  },
+  "xb:0x0029E470": {
+   "what": "Gives back the context's fog colour, fog start and fog end.",
+   "how": "read"
+  },
+  "xb:0x0029E4B0": {
+   "what": "Sets a fog level from 0 to 255 on the context (larger values are held at 255); the shaders place their fog constant between the fog start and end by it.",
+   "how": "read"
+  },
+  "xb:0x0029E4E0": {
+   "what": "Returns the context's fog level (0 to 255).",
+   "how": "read"
+  },
+  "xb:0x0029D7F0": {
+   "what": "Returns a switch the context keeps; when it is on, the shaders send -1 instead of 0 in a vertex constant (a view flip, by its use).",
+   "how": "read"
+  },
+  "xb:0x0029D770": {
+   "what": "Returns a matrix the context keeps (by its use with the matrix stack, the view matrix).",
+   "how": "read"
+  },
+  "xb:0x0029E8B0": {
+   "what": "Multiplies the top of the context's matrix stack by the matrix it keeps and returns the product (by its use, the world-to-view matrix).",
+   "how": "read"
+  }
+ }
+}

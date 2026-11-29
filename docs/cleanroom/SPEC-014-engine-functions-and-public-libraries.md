@@ -1,6 +1,7 @@
 # SPEC-014: engine functions that kept their 2003 shape, and the public libraries inside the engine
 
 **Examiner:** Claude (AI assistant) for RRutherrfordd, 2026-11-24.
+**Second review:** 2026-11-27, by an independent reviewer who did not write this page, against `default.xbe`: 19 wrong items of about 182 (4 already corrected in §5.1), all corrected in place and marked "corrected by second review".
 **Outside material read:** the leaked development tree of *The Simpsons: Hit & Run* (2003), on the founder's
 computer: its Xbox release program and link map (only to find where each 2003 function starts and which
 library it belongs to, so the two programs could be compared function by function), and, for §2, the source
@@ -40,9 +41,9 @@ the engine libraries' switches (no `/arch:SSE`), and match. None of this needs t
 
 | Component | Witness in `default.xbe` | Where the code is | Open now |
 | :--- | :--- | :--- | :--- |
-| **libpng 1.2.8** | `.rdata` 0x3D91D0 and 0x3DAF38: `"1.2.8"`; 0x3DB149: `"libpng version in application and library"`; the libpng messages listed in SPEC-013 §1; `png_memcpy_check` and `png_memset_check` are already in names.json | 0x2B8B00–0x2BE300 (50 functions) and, mixed with zlib, 0x2C9300–0x2CD600 (41) | 36 + 36 functions, 22,432 + 16,176 bytes |
-| **zlib 1.2.1** (inflate side) | `.rdata` 0x3DF690: `" inflate 1.2.1 Copyright 1995-2003 Mark Adler "`; `adler32` already credited | 0x2C6400–0x2C7F00 (21) | 14 functions, 6,725 bytes |
-| **Doug Lea's malloc, 2.7 series** (public domain) | the classes `core::MemoryDlAllocator` (vtable 0x3D8924) and `core::MemorySmallDlAllocator` (0x3D8974) | 0x28E190–0x28F5B0 (51) | 35 functions; the largest are 0x28ED30 (1,184 B), 0x28F1D0 (528 B), 0x28F460 (336 B) |
+| **libpng 1.2.8** | `.rdata` 0x3D91D0 and 0x3DAF38: `"1.2.8"`; 0x3DB13C: `"Incompatible libpng version in application and library"` (referenced from 0x2B8D20; corrected by second review, 2026-11-27: this cell first gave 0x3DB149, an address inside the string that nothing references); the libpng messages listed in SPEC-013 §1; `png_memcpy_check` and `png_memset_check` are already in names.json | 0x2B8B00–0x2BE300 (50 functions) and, mixed with zlib, 0x2C9300–0x2CD600 (41); *superseded by §5.1 (0x2B8580–0x2BE240; 0x2C6510–0x2CE2A0), second review 2026-11-27* | 36 + 36 functions, 22,432 + 16,176 bytes |
+| **zlib 1.2.1** (inflate side) | `.rdata` 0x3DF690: `" inflate 1.2.1 Copyright 1995-2003 Mark Adler "`; `adler32` already credited | 0x2C6400–0x2C7F00 (21); *superseded by §5.1 (0x2C6510 starts libpng's error code; 25 starts to 0x2C8590), second review 2026-11-27* | 14 functions, 6,725 bytes |
+| **Doug Lea's malloc, 2.7 series** (public domain) | the classes `core::MemoryDlAllocator` (vtable 0x3D8924) and `core::MemorySmallDlAllocator` (0x3D8974) | 0x28E190–0x28F5B0 (51); *superseded by §5.1 (0x28E190–0x28E610 is pure3d::frontend; the allocator is 17 starts from 0x28E610), second review 2026-11-27* | 35 functions; the largest are 0x28ED30 (1,184 B), 0x28F1D0 (528 B), 0x28F460 (336 B) |
 
 Notes for matching:
 
@@ -172,22 +173,22 @@ the class layouts to be shared with already-matched neighbours. The role is in t
 | 0x299E20 | 288 | 0.93 | `pure3d::d3dTexture` | locks a mip level / rectangle and returns the lock description |
 | 0x299650 | 272 | 0.97 | `pure3d::d3dTexture` | constructor from the context and an existing D3D texture |
 | 0x29A060 | 272 | 0.97 | `pure3d::d3dTexture` | constructor from the context |
-| 0x25DA60 | 272 | 0.88 | (drawing range) | a second texture constructor, same shape as 0x29A060 |
+| 0x25DA60 | 272 | 0.88 | (drawing range) | a field initialiser (about 30 fields set to 0, 1.0f, 10.0f and 30.0f; no arguments, plain `ret`, no vtable store), not a texture constructor. Corrected by second review, 2026-11-27 |
 | 0x2AD790 | 304 | 0.90 | `pure3d::d3dPrimBuffer` | draws the buffer |
 | 0x2AD3B0 | 256 | 0.85 | (`pure3d::d3dPrimBufferStream`) | sets the stream's base pointer and vertex program |
 | 0x2C3CF0 | 320 | 0.86 | `pure3d::d3dShadowShader` | sets up one render pass |
 | 0x2C1C60 | 256 | 0.97 | `pure3d::d3dErrorShader` | sets up one render pass |
 | 0x2AE020 | 288 | 1.00 | (lib) | one-time shader setup (no arguments) |
-| 0x2C0210 | 624 | 0.97 | `core::XboxSaveDrive` | creates/opens the save file in a save container |
-| 0x2BFB50 | 416 | 0.95 | `core::XboxSaveDrive` | constructor (drive name, priority) |
+| 0x2C0210 | 624 | 0.97 | `core::XboxSaveDrive` | writes a new save file's blocks (write back, clear the 0x2000 buffer, sign, `WriteFile` loop); it opens nothing: 0x2C09C0 creates/opens and calls it. Corrected by second review, 2026-11-27 |
+| 0x2BFB50 | 416 | 0.95 | `core::XboxSaveDrive` | constructor (drive name, allocator); corrected by second review, 2026-11-27 (first said "priority"; argument 2 goes to AllocateFromHeap and 0x2C1B00, as SPEC-016 §14.2 has it) |
 | 0x2C0760 | 416 | 0.91 | `core::XboxSaveDrive` | reads one block of the save file |
 | 0x2C1180 | 384 | 0.80 | `core::XboxSaveDrive` | starts a directory search |
 | 0x2BFF10 | 288 | 0.87 | `core::XboxSaveDrive` | mounts the save container |
 | 0x2C0100 | 272 | 0.90 | `core::XboxSaveDrive` | writes the pending block |
 | 0x2BFE10 | 256 | 0.81 | `core::XboxSaveDrive` | translates a system error code into the drive's error enum (switch) |
-| 0x2BEEC0 | 528 | 0.85 | `core::XboxDrive` | constructor (drive name, priority) |
+| 0x2BEEC0 | 528 | 0.85 | `core::XboxDrive` | constructor (drive name, allocator); corrected by second review, 2026-11-27 (first said "priority"; argument 2 goes to AllocateFromHeap and 0x2C1B00) |
 | 0x2BF120 | 368 | 0.96 | `core::XboxDrive` | opens a file |
-| 0x2AC8C0 | 272 | 0.91 | `core::Drive` | services the request queue once |
+| 0x2AC8C0 | 272 | 0.91 | `core::Drive` | walks the drive's list of finished completion-callback requests (+0x54/+0x58), then runs the error handler (+0x68); the request queue is DriveThread's (0x2C18B0). Corrected by second review, 2026-11-27 |
 | 0x2AB470, 0x2AB570 | 256 each | 0.85, 0.81 | `core::File` | the two constructors (drive, name, flag, open mode, …) |
 | 0x2ABDB0, 0x2ABEC0 | 208 each | 0.82, 0.81 | `core::InstanceDrive` | the asynchronous file-open and save-open entry points |
 | 0x2479F0 | 240 | 0.84 | `core::ControllerXBox` | polls the pad |
@@ -204,7 +205,7 @@ the class layouts to be shared with already-matched neighbours. The role is in t
 | 0x262020, 0x261EE0 | 368, 320 | 0.88, 0.92 | `pure3d::TextureBuilder` | processes one 8-bit / 32-bit scanline |
 | 0x261920 | 256 | 0.81 | `pure3d::ImageBuilder` | begins an image (width, height, depth, origin) |
 | 0x263B00 | 352 | 0.91 | `pure3d::Image32` | copies a region from another image |
-| 0x263350 | 224 | 0.85 | (`pure3d::Image8` range) | resizes the image |
+| 0x263350 | 224 | 0.85 | `pure3d::Image32` (slot 9 of its table 0x3D63C4) | resizes the image. Corrected by second review, 2026-11-27 (first said the Image8 range) |
 | 0x2636E0 | 304 | 0.95 | (drawing) | block copy of 32-bit pixels with a mask colour |
 | 0x27D030 | 416 | 0.89 | `pure3d::ImageFont` | draws one line of text into an image |
 | 0x28B0F0 | 352 | 0.84 | `pure3d::DefaultChannelHandler` | loads one animation channel from a chunk file |
@@ -233,20 +234,31 @@ file. Everything below about Scarface was read from `default.xbe`.
   | Region | Functions | Open | Holds |
   | :--- | ---: | ---: | :--- |
   | 0x2B8580–0x2BE240 | 57 | 40 | libpng: reading, row transforms, default read |
-  | 0x2C6510–0x2C8590 | 23 | 15 | libpng's error and memory functions, then zlib's `inflate` (0x2C70E0, 4,789 B with its switch tables) |
-  | 0x2C8590–0x2CE2A0 | 63 | 56 | the rest of libpng's reading side, with zlib's `inflate_fast` (0x2CC380, 1,136 B), `inflate_table` (0x2CC7F0, 1,216 B) and `adler32` (0x2CCCB0) inside it |
+  | 0x2C6510–0x2C8590 | 25 | 15 | libpng's error and memory functions, then zlib's `inflate` (0x2C70E0, 4,789 B with its switch tables) |
+  | 0x2C8590–0x2CE2A0 | 67 | 56 | the rest of libpng's reading side, with an engine run (0x2CC080–0x2CC37F, below), with zlib's `inflate_fast` (0x2CC380, 1,136 B), `inflate_table` (0x2CC7F0, 1,216 B) and `adler32` (0x2CCCB0) inside it |
 
-  Engine code lies between them: 0x2BE240–0x2C1B00 is `core::XboxDrive` / `core::XboxSaveDrive`, and
-  0x2C1B00–0x2C6510 is the backend's shaders. `reports/exam_public_libs_xb.json` lists every function
+  Engine code lies between them: 0x2BE240–0x2C13E0 is `core::XboxDrive` / `core::XboxSaveDrive`,
+  0x2C13E0–0x2C1C0F is `core::DriveThread` (destructor 0x2C13E0, constructor 0x2C1B00, deleting destructor
+  0x2C1BE0 = slot 3 of 0x3DB608), and 0x2C1C10–0x2C6510 is the backend's shaders (0x2C1C10 is slot 4 of
+  `d3dErrorShader`'s table 0x3DB63C). The third region also holds an engine run, 0x2CC080–0x2CC37F: a
+  member constructor called from the XboxDrive constructor, 0x2CC0A0 / 0x2CC120 (called from 0x2BEB86 /
+  0x2BECF9) and `core::SignedReader` / `core::SignedWriter`, 0x2CC160 / 0x2CC250 (SPEC-016 §11).
+  *Corrected by second review, 2026-11-27: the counts in the table were 23 and 63 (six starts were missing:
+  0x2C66C0, 0x2C6B80 = zlib's crc32, sole user of the CRC table 0x3DBC98, 0x2CC0A0, 0x2CC160, 0x2CC250,
+  0x2CC370; all were already in `reports/extra_function_starts.json`), DriveThread was counted with the save
+  drive, the shaders were said to start at 0x2C1B00, and the engine run was counted as library code.* `reports/exam_public_libs_xb.json` lists every function
   of the three regions with the text it references, so each can be paired with the public source.
 * **One libpng, not two.** The `"1.2.8"` at 0x3DAF38 is libpng's own version array, referenced by
   0x2B8BF0 together with `"Application was compiled with png.h from libpng-%.20s"`. The one at
   0x3D91D0 is the engine's copy of the header's version string, passed by `pure3d::PNGHandler`'s
   0x297F40.
-* **The allocator is 15 functions, 0x28E610–0x28F5B0,** not 51; the functions before 0x28E610 are
+* **The allocator is 17 functions, 0x28E610–0x28F5B0,** not 51: the 16 in the table below plus 0x28EAA0
+  (`sub ecx, 4; jmp 0x28EA40`, slot 0 of the +4 table 0x3D8918); the functions before 0x28E610 are
   front-end code. Only `core::MemoryDlAllocator` uses it. `core::MemorySmallDlAllocator` (vtable
-  0x3D8974) has its own functions at 0x28FD70–0x291050; its allocate method (0x2901F0) calls 0x2902A0
-  and 0x290380, not 0x28ED30.
+  0x3D8974) has its own functions from 0x28FD30 (its slot 10) to 0x291050, while slots 0, 2, 6 and 9
+  (0x28FCF0, 0x28FD00, 0x28FD10) are shared with `MemoryDlAllocator`; its allocate method (0x2901F0) calls
+  0x2902A0 and 0x290380, not 0x28ED30.
+  *Corrected by second review, 2026-11-27: this item first said 15 functions and 0x28FD70.*
 * **Do not expect the 2003 game's library versions.** The 2003 engine carried much older PNG and zlib
   releases than Scarface's, so nothing about their configuration carries over. Use the public 1.2.8 and
   1.2.1 releases.
@@ -267,8 +279,8 @@ is present:
   enabled.
 * **Standard I/O reading.** 0x2BE180 holds `"Call to NULL read function"` and `"Read Error"` and calls
   a C runtime function at 0x2FE32F (not named in the repository; `fread` is the expected one).
-* **Floating-point gamma.** 21 calls to the C runtime's `pow` helper and 31 float-to-integer
-  conversions; `strtod` is called twice.
+* **Floating-point gamma.** 21 calls to the C runtime's `pow` helper and 30 float-to-integer
+  conversions (calls to `_ftol2`, 0x2FC20C; no `fist`; corrected by second review, 2026-11-27, from 31); `strtod` is called twice.
 * **Memory.** 0x2C6AC0 holds `"Out of Memory!"`; the C runtime's `malloc` and `free` are each called
   three times from the regions. The 2003 project defined `PNG_USER_MEM_SUPPORTED`; whether Scarface's
   does was not checked in the bytes, so try it both ways.
@@ -277,8 +289,10 @@ is present:
   0x3DAFE4).
 * **Other features.** The MNG-features warning is present (0x3DF934). The zlib-overflow check text
   `"Potential overflow in png_zalloc()"` is present (0x3DB0D4).
-* **Calling convention.** Every function in the regions returns with a plain `ret`, so the public
-  interface is `__cdecl`.
+* **Calling convention.** Every libpng and zlib function in the regions returns with a plain `ret`, so the
+  public interface is `__cdecl`. The engine run 0x2CC080–0x2CC37F is not: 0x2CC0A0 `ret 4`, 0x2CC120
+  `ret 8`, 0x2CC160 `ret 0x20`, 0x2CC250 `ret 0x24`.
+  *Corrected by second review, 2026-11-27: this item first said every function in the regions.*
 
 As a define list: start from the public release's defaults, add
 `PNG_ERROR_NUMBERS_SUPPORTED`, try `PNG_USER_MEM_SUPPORTED` both ways, do not add the MSVC assembler file, and leave the standard-I/O, console,
@@ -344,7 +358,7 @@ of line; the methods also expand it inline:
 
 The roles of 0x4BC2C8, 0x4BC2CC and 0x4BC2DC were not examined.
 
-The 15 functions:
+The 16 functions (the 17th, 0x28EAA0, is the adjustor thunk above):
 
 | VA | Size | Role |
 | :--- | ---: | :--- |
@@ -354,7 +368,7 @@ The 15 functions:
 | 0x28E7D0 | 368 | sets the object up from nine arguments; writes the class's two vtables |
 | 0x28E940 | 160 | vtable slot 11; sets the globals and consolidates |
 | 0x28E9E0 | 96 | vtable slot 10; reports usage through four optional output pointers |
-| 0x28EA40, 0x28EA70 | 36, 48 | destructors |
+| 0x28EA40, 0x28EA70 | 36, 35 (code; 48, 48 padded) | destructors |
 | 0x28EAB0 | 224 | the public free function, `__cdecl` |
 | 0x28EB90 | 224 | vtable slots 5 and 8; frees a block and updates the counters |
 | 0x28EC70 | 144 | vtable slot 4; allocates, then updates the count (+0x28), bytes in use (+0x2C) and peak (+0x30), and calls 0x28ED00 unless the byte at +0x45 is set |

@@ -257,4 +257,4 @@ one form of the handler call, with five arguments, two of them taken from the fa
 
 ## 6. Status
 
-Nothing here has been compiled. No second reviewer has read the page.
+Nothing here has been compiled. Second review: 2026-11-27, by an independent reviewer who did not write this page, against `default.xbe`: nothing wrong found.

@@ -12,6 +12,7 @@ def test_address_named_symbols():
     assert MV.address_named("_DAT_00439DA4") == 0x00439DA4
     assert MV.address_named("?DAT_00439DA4@@3DA") == 0x00439DA4        # C++ decorated
     assert MV.address_named("?sub_00412340@@YAXXZ") == 0x00412340
+    assert MV.address_named("@sub_0032C850@8") == 0x0032C850             # extern "C" __fastcall
     assert MV.address_named("?g_007F5A70@core@@3PAXA") == 0x007F5A70
     assert MV.address_named("_g_pCoreMemoryPool") is None
     assert MV.address_named("_DAT_0043") is None                       # needs all 8 digits
@@ -140,10 +141,61 @@ def test_names_are_read_off_compiled_symbols_only_when_that_takes_no_guessing():
     q = MV.qualified_name
     assert q("?Reload@Weapon@game@@QAEXXZ") == "game::Weapon::Reload"
     assert q("?Tick@@YAXXZ") == "Tick" and q("_Tick") == "Tick" and q("_Tick@8") == "Tick"
-    assert q("??0Weapon@@QAE@XZ") is None                 # a constructor
+    assert q("@Tick@12") == "Tick" and q("@@Tick") is None   # extern "C" __fastcall
+    assert q("??0Weapon@@QAE@XZ") == "Weapon::Weapon"     # a constructor, as names.json writes one
+    assert q("??0ShadowMeshTopology@pure3d@@QAE@II@Z") == "pure3d::ShadowMeshTopology::ShadowMeshTopology"
+    assert q("??0?$List@H@@QAE@XZ") is None               # a template's constructor
+    assert q("??1Weapon@@QAE@XZ") == "Weapon::~Weapon"    # a destructor, read the same way
+    assert q("??1Glyph@pure3d@@QAE@XZ") == "pure3d::Glyph::~Glyph"
+    assert q("??1?$List@H@@QAE@XZ") is None and q("??2@YAPAXI@Z") is None   # a template's, operator new
     assert q("?Get@?$List@H@@QAEHXZ") is None             # a template
     assert q("?Fire@Weapon@1@QAEXXZ") is None             # a back-reference in the scope
     assert q("__imp__Sleep@4") is None and q("sub_00011000") is None
+
+
+class _FakeImage:
+    """Just what registry_vouches reads: the file's name and bytes at addresses."""
+    def __init__(self, name, mem):
+        from pathlib import Path
+        self.path, self.mem = Path(name), mem
+
+    def read(self, va, n):
+        return self.mem.get(va, b"")[:n] or None
+
+
+def test_the_registry_vouches_for_a_compiler_helper_only_as_itself(monkeypatch):
+    """A call to cl's own helper (the vector constructor iterator) is checked by the registry entry that
+    was matched as that helper: same file, that exact address, `match` equal to the helper's token."""
+    entries = {0x12380: {"match": "??_H", "size": 48}, 0x12400: {"match": "??_I", "size": 40},
+               0x13000: {"match": "", "size": 48}}
+    monkeypatch.setattr(MV, "_REGISTRY_BY_FILE", {"": {}, "default.xbe": entries})
+    img = _FakeImage("default.xbe", {})
+    h = "??_H@YGXPAXIHP6EPAX0@Z@Z"
+    assert MV.registry_vouches(h, img, 0x12380) == "??_H"
+    assert MV.registry_vouches(h, img, 0x12390) == ""                 # not a registry entry
+    assert MV.registry_vouches(h, img, 0x13000) == ""                 # an entry matched as something else
+    assert MV.registry_vouches(h, img, 0x12400) == ""                 # ??_H against a ??_I entry
+    assert MV.registry_vouches("??_I@YGXPAXIHP6EXPAX@Z@Z", img, 0x12380) == ""   # ??_I against ??_H
+    assert MV.registry_vouches("??_Hx@YGXPAXIHP6EPAX0@Z@Z", img, 0x12380) == ""  # no prefix matching
+    assert MV.registry_vouches("?sub_00012380@@YAXXZ", img, 0x12380) == ""       # not compiler-made
+    assert MV.registry_vouches(h, _FakeImage("Scarface.exe", {}), 0x12380) == ""  # another game file
+
+
+def test_the_registry_vouches_for_an_empty_destructor_folded_into_a_bare_ret(monkeypatch):
+    """The game calling a one-byte `ret` proves the destructor is empty; the linker folds every empty
+    function into one copy, so that address has another function's name in the registry."""
+    entries = {0x2A9290: {"match": "", "size": 1}, 0x2A92A0: {"match": "", "size": 1},
+               0x2A92B0: {"match": "", "size": 3}}
+    monkeypatch.setattr(MV, "_REGISTRY_BY_FILE", {"": {}, "default.xbe": entries})
+    img = _FakeImage("default.xbe", {0x2A9290: b"\xC3", 0x2A92A0: b"\xCC", 0x2A92B0: b"\xC2\x04\x00"})
+    d = "??1Glyph@pure3d@@QAE@XZ"
+    assert MV.registry_vouches(d, img, 0x2A9290)                       # accepted, with the reason
+    assert MV.registry_vouches(d, img, 0x2A92A0) == ""                 # one byte, but not ret
+    assert MV.registry_vouches(d, img, 0x2A92B0) == ""                 # a bigger entry
+    assert MV.registry_vouches(d, img, 0x2A92C0) == ""                 # not a registry entry
+    assert MV.registry_vouches("??1Glyph@pure3d@@QAE@H@Z", img, 0x2A9290) == ""   # takes an argument
+    assert MV.registry_vouches("??1Glyph@pure3d@@UAE@XZ", img, 0x2A9290) == ""    # virtual
+    assert MV.registry_vouches("?Reset@Glyph@pure3d@@QAEXXZ", img, 0x2A9290) == ""  # not a destructor
 
 
 def test_an_adjustor_thunk_is_found_without_its_name():
@@ -181,3 +233,41 @@ def test_a_function_may_be_written_under_its_real_name():
     # a thunk named after the method is not the method
     thunk = [_fn("?Reload@Weapon@game@@W3AEXXZ"), _fn("??0Weapon@game@@QAE@XZ")]
     assert MV.select_function(thunk, "", "game::Weapon::Reload")[0] is thunk[0]        # (the thunk rule, as before)
+
+
+def test_function_extent_takes_every_table_of_two_switches():
+    """MSVC lays out a function with two switches as code, dword table, byte index table, dword table: the size
+    takes all three (0x26ECB0's second table was left out, so its last 42 bytes looked like another function's)."""
+    import struct
+    from types import SimpleNamespace as NS
+    from sf_binaries import function_extent
+    base = 0x11000
+    T1, IDX, T2, A, B = base + 0x1C, base + 0x24, base + 0x28, base + 0x19, base + 0x1A
+    code = (bytes.fromhex("85C0" "740E") + b"\x0F\xB6\x88" + struct.pack("<I", IDX)
+            + b"\xFF\x24\x8D" + struct.pack("<I", T1) + b"\xFF\x24\x85" + struct.pack("<I", T2)
+            + b"\xC3\xC3\xCC" + struct.pack("<II", A, B) + b"\x00\x01\xCC\xCC" + struct.pack("<II", A, B)
+            + b"\xCC" * 16)
+    sec = NS(va=base, raw_size=len(code), vsize=len(code))
+    img = NS(section_of=lambda va: sec if base <= va < base + len(code) else None,
+             read=lambda va, n: code[va - base:va - base + n] if base <= va < base + len(code) else None)
+    e = function_extent(img, base, set())
+    assert e.ok and e.has_jump_table and e.size == 0x30
+
+
+def test_a_long_index_table_is_bounded_by_the_switch_not_by_a_false_start():
+    """0x92EA0 tests `cmp eax, 0xFE` and indexes 255 bytes; a call found by byte scan lands 28 bytes into that
+    table. The switch's own bound decides the table's length, so the false start does not cut it short."""
+    import struct
+    from types import SimpleNamespace as NS
+    from sf_binaries import function_extent
+    base = 0x11000
+    T, IDX, A, B = base + 0x20, base + 0x28, base + 0x1C, base + 0x1D
+    code = (bytes.fromhex("3DFE000000" "7712") + b"\x0F\xB6\x80" + struct.pack("<I", IDX)
+            + b"\xFF\x24\x85" + struct.pack("<I", T) + b"\xC3" * 9 + b"\xCC\xCC"
+            + struct.pack("<II", A, B) + bytes([0, 1] + [1] * 253) + b"\xCC" * 16)
+    assert len(code) > IDX - base + 255
+    sec = NS(va=base, raw_size=len(code), vsize=len(code))
+    img = NS(section_of=lambda va: sec if base <= va < base + len(code) else None,
+             read=lambda va, n: code[va - base:va - base + n] if base <= va < base + len(code) else None)
+    false_start = IDX + 28
+    assert function_extent(img, base, {false_start}).size == IDX - base + 255

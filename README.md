@@ -182,6 +182,8 @@ AI while the bytes stay fixed ([docs/NAMES.md](docs/NAMES.md#using-a-name-in-mat
 | `SCARFACE_NO_BROWSER` | unset | `1` stops it opening a browser |
 | `SCARFACE_DECOMPME_URL` | `https://decomp.me` | where the decomp.me button sends functions |
 | `SCARFACE_DECOMPME_PRESET` | `266` | the decomp.me preset scratches are filed under ([Scarface's](https://decomp.me/preset/266)); `none` turns it off |
+| `SCARFACE_DECOMPME_PRESET_PS2` | unset | the decomp.me preset PS2 scratches are filed under, once there is one (266 is for the Xbox and PC compiler and never holds PS2 scratches) |
+| `SCARFACE_DECOMPME_PRESET_PS2_B52` | unset | the same for PS2 scratches made with the second build, `mwcps2-3.0b52-030722` |
 | `SCARFACE_LOOKALIKE_MAX` | `1000` | how many look-alikes a new match is tried on |
 | `SCARFACE_EASY_MAX` | `0` | how many functions one "Match the easy ones" run tries (`0`: all that are open) |
 | `SCARFACE_NO_CATCHUP` | unset | `1` stops the portal trying earlier matches on their look-alikes when it starts |
