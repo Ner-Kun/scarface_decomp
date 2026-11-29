@@ -45451,6 +45451,16 @@
       "decorated": "??0VertexAnimObject@pure3d@@QAE@PAVPolySkin@1@@Z",
       "by": "the game's run-time type information, read by the implementer and checked in the code",
       "why": "It stores the vtable 0x3D9F88, whose type information names pure3d::VertexAnimObject, and returns with ret 4: one argument. pure3d::PolySkinLoader::vfunc_06 (0x2781B0) calls it on a fresh 0x18-byte block right after operator new with the skin being loaded. 0x2A43C0 is the overload for a geometry, so each is named by its exact compiled name."
+    },
+    "xb:0x0025A4B0": {
+      "name": "pure3d::RenderObjectLoader::RenderObjectLoader",
+      "by": "the game's run-time type information, read by the implementer and checked in the code",
+      "why": "It clears +0x04 and stores the vtable 0x3D5A30, whose type information names pure3d::RenderObjectLoader, then returns this with a plain ret: the default constructor. pure3d::PrimGroupLoader's constructor (0x292C00) calls it first, as a base class's."
+    },
+    "xb:0x00292C00": {
+      "name": "pure3d::PrimGroupLoader::PrimGroupLoader",
+      "by": "the game's run-time type information, read by the implementer and checked in the code",
+      "why": "It calls the pure3d::RenderObjectLoader constructor (0x25A4B0), clears the fields at +0x08..+0x28, stores the vtable 0x3D8D9C, whose type information names pure3d::PrimGroupLoader, sets +0x11 to 1 and +0x18 and +0x1C to all bits, and returns this with a plain ret: the default constructor. The two loaders' constructors call it (0x277ED1, 0x280001)."
     }
   },
   "members": {
