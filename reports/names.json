@@ -45742,6 +45742,30 @@
       "decorated": "??0ShadowMeshVertices@pure3d@@QAE@ABV01@@Z",
       "by": "the game's run-time type information, read by the implementer and checked in the code",
       "why": "It stores the vtable 0x3D58FC (pure3d::ShadowMeshVertices), takes one object of the same class (ret 4), copies its two counts and then every position and normal into new arrays: the copy constructor."
+    },
+    "xb:0x0025A880": {
+      "name": "pure3d::DrawableContainer::vfunc_29",
+      "decorated": "?vfunc_29@DrawableContainer@pure3d@@UAEPAVClass_0025A770@2@I@Z",
+      "by": "the game's run-time type information, read by the implementer and checked in the code",
+      "why": "Slot 29 of pure3d::DrawableContainer's vtable (0x3D5A54); pure3d::ParticleSystem's own slot 29 calls it directly as the base-class version."
+    },
+    "xb:0x0025A810": {
+      "name": "pure3d::DrawableContainer::vfunc_28",
+      "decorated": "?vfunc_28@DrawableContainer@pure3d@@UAEPAVClass_0025A770@2@I@Z",
+      "by": "the game's run-time type information, read by the implementer and checked in the code",
+      "why": "Slot 28 of pure3d::DrawableContainer's vtable (0x3D5A54); pure3d::ParticleSystem's own slot 28 calls it directly as the base-class version."
+    },
+    "xb:0x0025A600": {
+      "name": "pure3d::DrawableContainer::vfunc_09",
+      "decorated": "?vfunc_09@DrawableContainer@pure3d@@UAE_NXZ",
+      "by": "the game's run-time type information, read by the implementer and checked in the code",
+      "why": "Slot 9 of pure3d::DrawableContainer's vtable (0x3D5A54); pure3d::ParticleSystem's own slot 9 calls it directly as the base-class version."
+    },
+    "xb:0x0025A580": {
+      "name": "pure3d::DrawableContainer::vfunc_08",
+      "decorated": "?vfunc_08@DrawableContainer@pure3d@@UAEXHD@Z",
+      "by": "the game's run-time type information, read by the implementer and checked in the code",
+      "why": "Slot 8 of pure3d::DrawableContainer's vtable (0x3D5A54); pure3d::ParticleSystem's own slot 8 calls it directly as the base-class version."
     }
   },
   "members": {
