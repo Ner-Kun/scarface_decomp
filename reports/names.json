@@ -45766,6 +45766,30 @@
       "decorated": "?vfunc_08@DrawableContainer@pure3d@@UAEXHD@Z",
       "by": "the game's run-time type information, read by the implementer and checked in the code",
       "why": "Slot 8 of pure3d::DrawableContainer's vtable (0x3D5A54); pure3d::ParticleSystem's own slot 8 calls it directly as the base-class version."
+    },
+    "xb:0x0025AFE0": {
+      "name": "pure3d::DrawableContainer::~DrawableContainer",
+      "decorated": "??1DrawableContainer@pure3d@@UAE@XZ",
+      "by": "the game's run-time type information, read by the implementer and checked in the code",
+      "why": "It stores pure3d::DrawableContainer's vtable 0x3D5A54, frees each group's list and the group array at +0x44, then tail-jumps to pure3d::DrawableHierarchy's destructor (0x280750); ParticleSystem's deleting destructor (0x254CD0) calls it as its base part: the destructor."
+    },
+    "xb:0x0025AE10": {
+      "name": "pure3d::DrawableContainer::DrawableContainer",
+      "decorated": "??0DrawableContainer@pure3d@@QAE@ABV01@@Z",
+      "by": "the game's run-time type information, read by the implementer and checked in the code",
+      "why": "It stores pure3d::DrawableContainer's vtable 0x3D5A54 and takes one object of the class (ret 4); ParticleSystem's copy constructor (0x254D30) calls it with its argument first: the copy constructor."
+    },
+    "xb:0x00254D30": {
+      "name": "pure3d::ParticleSystem::ParticleSystem",
+      "decorated": "??0ParticleSystem@pure3d@@QAE@ABV01@@Z",
+      "by": "the game's run-time type information, read by the implementer and checked in the code",
+      "why": "It calls pure3d::DrawableContainer's copy constructor (0x25AE10) with its one argument (ret 4), stores pure3d::ParticleSystem's vtable 0x3D55C4, copies the other system's fields and matrix and a copy of its drawable: the copy constructor."
+    },
+    "xb:0x00254CD0": {
+      "name": "pure3d::ParticleSystem::~ParticleSystem",
+      "decorated": "??_GParticleSystem@pure3d@@UAEPAXI@Z",
+      "by": "the game's run-time type information, read by the implementer and checked in the code",
+      "why": "Slot 3 of pure3d::ParticleSystem's vtable (0x3D55C4): it drops the drawables at +0x98 and +0x9C, runs pure3d::DrawableContainer's destructor (0x25AFE0), and frees the object through OperatorDelete_Lib when bit 0 of its argument is set: the scalar deleting destructor."
     }
   },
   "members": {
