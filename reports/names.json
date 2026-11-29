@@ -45663,6 +45663,12 @@
       "decorated": "??0MultiController@pure3d@@QAE@ABV01@@Z",
       "by": "the game's run-time type information, read by the implementer and checked in the code",
       "why": "It stores the vtable 0x3D724C, whose type information names pure3d::MultiController, after FrameController's copy constructor (0x2731C0), copies the timing fields and copies each track through its slot 5 (ret 4, one argument): the copy constructor."
+    },
+    "xb:0x0028C320": {
+      "name": "pure3d::Camera::Camera",
+      "decorated": "??0Camera@pure3d@@QAE@XZ",
+      "by": "the game's run-time type information, read by the implementer and checked in the code",
+      "why": "It stores the vtable 0x3D8454, whose type information names pure3d::Camera, after pure3d::Entity's constructor, and sets the camera's defaults (field of view, near 0.2, far 4000, both matrices identity): the default constructor. pure3d::VectorCamera's constructor (0x24AA80) calls it first."
     }
   },
   "members": {
