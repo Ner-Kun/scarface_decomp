@@ -445,6 +445,90 @@
    "va": "0x00275950",
    "value": "0x00121402",
    "why": "Chunk id of an animation's value at +0x1C; pure3d::AnimationLoader::vfunc_06 (0x275950) switches on it."
+  },
+  {
+   "file": "default.xbe",
+   "va": "0x00255FE0",
+   "value": "0x0054494C",
+   "why": "Shader parameter code 'LIT' (the four bytes in memory order): lighting on or off (also kept in the shader's bit 1 at +0x16); pure3d::ShaderLoader::vfunc_06 (0x255FE0) compares the parameter read from the chunk with it."
+  },
+  {
+   "file": "default.xbe",
+   "va": "0x00255FE0",
+   "value": "0x4D554C41",
+   "why": "Shader parameter code 'ALUM' (the four bytes in memory order): alpha use (sub_00255BF0); pure3d::ShaderLoader::vfunc_06 (0x255FE0) compares the parameter read from the chunk with it."
+  },
+  {
+   "file": "default.xbe",
+   "va": "0x00255FE0",
+   "value": "0x444D4C42",
+   "why": "Shader parameter code 'BLMD' (the four bytes in memory order): blend mode (sub_00255C30); pure3d::ShaderLoader::vfunc_06 (0x255FE0) compares the parameter read from the chunk with it."
+  },
+  {
+   "file": "default.xbe",
+   "va": "0x00255FE0",
+   "value": "0x54535441",
+   "why": "Shader parameter code 'ATST' (the four bytes in memory order): alpha test (sub_00255C90); pure3d::ShaderLoader::vfunc_06 (0x255FE0) compares the parameter read from the chunk with it."
+  },
+  {
+   "file": "default.xbe",
+   "va": "0x00255FE0",
+   "value": "0x5642434D",
+   "why": "Shader parameter code 'MCBV' (the four bytes in memory order): vertex-colour mode (moves the shader's +0x15 from 3 to 4 when set); pure3d::ShaderLoader::vfunc_06 (0x255FE0) compares the parameter read from the chunk with it."
+  },
+  {
+   "file": "default.xbe",
+   "va": "0x00255FE0",
+   "value": "0x49424D41",
+   "why": "Shader parameter code 'AMBI' (the four bytes in memory order): ambient colour; pure3d::ShaderLoader::vfunc_06 (0x255FE0) compares the parameter read from the chunk with it."
+  },
+  {
+   "file": "default.xbe",
+   "va": "0x00255FE0",
+   "value": "0x46464944",
+   "why": "Shader parameter code 'DIFF' (the four bytes in memory order): diffuse colour (also set as the ambient colour); pure3d::ShaderLoader::vfunc_06 (0x255FE0) compares the parameter read from the chunk with it."
+  },
+  {
+   "file": "default.xbe",
+   "va": "0x00255FE0",
+   "value": "0x00069633",
+   "why": "Chunk id of the shader's program text (the shader is rebuilt from it) inside a shader chunk; pure3d::ShaderLoader::vfunc_06 (0x255FE0) dispatches on it through the jump table at 0x2564B8."
+  },
+  {
+   "file": "default.xbe",
+   "va": "0x00255FE0",
+   "value": "0x00069634",
+   "why": "Chunk id of a texture parameter (the texture looked up by name) inside a shader chunk; pure3d::ShaderLoader::vfunc_06 (0x255FE0) dispatches on it through the jump table at 0x2564B8."
+  },
+  {
+   "file": "default.xbe",
+   "va": "0x00255FE0",
+   "value": "0x00069635",
+   "why": "Chunk id of an integer parameter inside a shader chunk; pure3d::ShaderLoader::vfunc_06 (0x255FE0) dispatches on it through the jump table at 0x2564B8."
+  },
+  {
+   "file": "default.xbe",
+   "va": "0x00255FE0",
+   "value": "0x00069636",
+   "why": "Chunk id of a float parameter inside a shader chunk; pure3d::ShaderLoader::vfunc_06 (0x255FE0) dispatches on it through the jump table at 0x2564B8."
+  },
+  {
+   "file": "default.xbe",
+   "va": "0x00255FE0",
+   "value": "0x00069637",
+   "why": "Chunk id of a colour parameter inside a shader chunk; pure3d::ShaderLoader::vfunc_06 (0x255FE0) dispatches on it through the jump table at 0x2564B8."
+  },
+  {
+   "file": "default.xbe",
+   "va": "0x00255FE0",
+   "value": "0x00069638",
+   "why": "Chunk id of a vector parameter (3 floats) inside a shader chunk; pure3d::ShaderLoader::vfunc_06 (0x255FE0) dispatches on it through the jump table at 0x2564B8."
+  },
+  {
+   "file": "default.xbe",
+   "va": "0x00255FE0",
+   "value": "0x00069639",
+   "why": "Chunk id of a matrix parameter (16 floats) inside a shader chunk; pure3d::ShaderLoader::vfunc_06 (0x255FE0) dispatches on it through the jump table at 0x2564B8."
   }
  ]
 }
