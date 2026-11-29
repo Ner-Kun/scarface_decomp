@@ -565,6 +565,18 @@
    "va": "0x002720F0",
    "value": "0x0001580C",
    "why": "Chunk id of a particle system: pure3d::ParticleSystemLoader's constructor (0x2720F0) registers the loader for it (SimpleChunkHandler +0x08)."
+  },
+  {
+   "file": "default.xbe",
+   "va": "0x002739A0",
+   "value": "0x00475142",
+   "why": "A four-character chunk type id compared in DefaultFrameControllerHandler's slot 4 ('BQG' read as little-endian bytes; one of 14 ids it accepts), not an address."
+  },
+  {
+   "file": "default.xbe",
+   "va": "0x002739A0",
+   "value": "0x004D4143",
+   "why": "A four-character chunk type id compared in DefaultFrameControllerHandler's slot 4 ('CAM' read as little-endian bytes; one of 14 ids it accepts), not an address."
   }
  ]
 }
