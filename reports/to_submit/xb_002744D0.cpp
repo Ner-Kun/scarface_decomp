@@ -1,3 +1,4 @@
+// verify: python portal/verify.py reports/to_submit/xb_002744D0.cpp --va 0x002744D0 --bin xb --match 'vfunc_25@BlendFrameController'
 // bin: xb
 // va: 0x002744D0
 // what: Resets a blend controller: slot 32 when it has several layers, the one layer when it has one; then no mode and rate 1.
@@ -99,7 +100,7 @@ public:
         int m_Field0C;           // +0x0C
         float m_Start;           // +0x10
         float m_Rate;            // +0x14
-        float m_Weight;          // +0x18
+        float m_Frame;           // +0x18
         int m_Field1C;           // +0x1C
         int m_Field20;           // +0x20
         bool m_Field24;          // +0x24
@@ -129,7 +130,7 @@ public:
 
 void BlendFrameController::vfunc_25()
 {
-    if (m_Count > 1)
+    while (m_Count > 1)
         vfunc_32();
     if (m_Count == 1)
         m_Layers[0].sub_00273DD0();
