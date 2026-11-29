@@ -5,9 +5,11 @@
 // unit: savegame (SaveGameObject.cpp, game side)
 // tool: Claude Opus 5.5 (from the bytes)
 
-#define NULL 0
 // game-side report (shared, WO8): the same callee as pure3d's, sub_00250F80(message, file, line), pushed line
 // first; true when the debugger should stop. The assert form passes its condition's text (0x0C7010: "NULL != pHandler"). Braced breakpoint per founder ruling Q132.
+#ifndef NULL
+#define NULL 0
+#endif
 extern "C" bool __cdecl sub_00250F80(const char* message, const char* file, int line);
 #define GAMEASSERT(cond, file, line) do { if (!(cond) && sub_00250F80(#cond, (file), (line))) { __asm { int 3 } } } while (0)
 #define GAMEREPORT(msg, file, line) do { if (sub_00250F80((msg), (file), (line))) { __asm { int 3 } } } while (0)
