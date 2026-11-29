@@ -234,10 +234,10 @@ struct BufferFormat
         m_Bytes[5] = ' ';
         m_Bytes[6] = ' ';
         m_Bytes[7] = 0;
-        m_Field18 = 0;
-        m_Field1C = 0;
-        m_Field20 = 0;
-        m_Field24 = 0;
+        m_Field18 = 0.0f;
+        m_Field1C = 0.0f;
+        m_Field20 = 0.0f;
+        m_Field24 = 0.0f;
     }
     BufferFormat& sub_00051860(const BufferFormat& other);   // copies it
     char m_Bytes[8];          // +0x00
@@ -245,19 +245,27 @@ struct BufferFormat
     int m_Field0C;            // +0x0C
     int m_Field10;            // +0x10
     bool m_Field14;           // +0x14
-    int m_Field18;            // +0x18
-    int m_Field1C;            // +0x1C
-    int m_Field20;            // +0x20
-    int m_Field24;            // +0x24
+    float m_Field18;          // +0x18
+    float m_Field1C;          // +0x1C
+    float m_Field20;          // +0x20
+    float m_Field24;          // +0x24
 };
 
 struct BufferDesc
 {
-    BufferDesc() : m_Field00(0), m_Field04(0), m_Field34(0), m_Field38(0)
+    BufferDesc(unsigned char type, unsigned int a2, unsigned int a3, unsigned int a4)
     {
+        m_Field44 = type;
+        m_Field30 = a2;
+        m_Field34 = a3;
+        m_Field38 = a4;
+        m_Field3C = 0;
+        m_Field40 = 0;
         m_Bit0 = 1;
         m_Bit1 = 0;
         m_Bit2 = 0;
+        m_Field00 = 0;
+        m_Field04 = 0;
     }
     int m_Field00;              // +0x00
     int m_Field04;              // +0x04
@@ -362,13 +370,7 @@ void PrimGroupLoader::sub_00294310(PrimGroup** out, ChunkFile* file, EntityStore
     group->m_Field3C = m_Field0C;
     sub_0025AAE0(out, group);
 
-    BufferDesc desc;
-    desc.m_Field44 = (unsigned char)m_Field0C;
-    desc.m_Field30 = m_Field1C;
-    desc.m_Field34 = m_Field20;
-    desc.m_Field38 = m_Field24;
-    desc.m_Field3C = 0;
-    desc.m_Field40 = 0;
+    BufferDesc desc((unsigned char)m_Field0C, m_Field1C, m_Field20, m_Field24);
     if (format)
         desc.m_Format.sub_00051860(*format);
     desc.m_Bit1 = m_Field10;
