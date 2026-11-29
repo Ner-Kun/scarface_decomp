@@ -331,6 +331,12 @@
    "va": "0x0026E0F0",
    "value": "0x00019005",
    "why": "A chunk id, not an address: the pure3d::SpriteLoader constructor stores it as the chunk it is registered for (SimpleChunkHandler +0x08); the loader factory registers each loader under its chunk id."
+  },
+  {
+   "file": "default.xbe",
+   "va": "0x0027CD00",
+   "value": "0x00017006",
+   "why": "A chunk id, not an address: pure3d::BillboardObjectLoader::vfunc_06 checks that the current chunk is 0x17006, the id its constructor (0x27C110) registers the loader for."
   }
  ]
 }

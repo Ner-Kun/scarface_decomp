@@ -45476,6 +45476,11 @@
       "name": "pure3d::ChannelLoader::ChannelLoader",
       "by": "the game's run-time type information, read by the implementer and checked in the code",
       "why": "It stores the vtable 0x3D8240, whose type information names pure3d::ChannelLoader, and returns this with a plain ret: the default constructor. pure3d::AnimationLoader's constructor (0x2761F0) calls it on a fresh 0x4C-byte block right after operator new."
+    },
+    "xb:0x00242DA0": {
+      "name": "pure3d::Entity::Entity",
+      "by": "the game's run-time type information, read by the implementer and checked in the code",
+      "why": "It clears +0x04 and +0x08 and stores the vtable 0x3D4C80, whose type information names pure3d::Entity, then returns this with a plain ret: the default constructor. The constructors of pure3d's entities (Expression, Locator, the DrawableHierarchy part 0x280600) call it first, as a base class's."
     }
   },
   "members": {
