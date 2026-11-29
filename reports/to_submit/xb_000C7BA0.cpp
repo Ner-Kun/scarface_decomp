@@ -54,8 +54,6 @@ public:
     int m_Field08;                   // +0x38
 };
 
-class Class_000C6180;
-
 class SaveGameObject : public GameSetObject, public SaveGameHandler
 {
 public:
@@ -66,22 +64,25 @@ public:
         signed char m_Length;        // +0x10
     };
 
-    // The collected objects.
+    // The collected objects: a growing array (16 bytes; its constructor is 0x997E0).
     struct List
     {
+        void sub_000999A0();         // frees the array
+        void sub_00099880(short capacity);   // makes room
         Class_0002ABF0** m_Items;    // +0x00
-        Class_000C6180* m_Handlers;  // +0x04 (set by 0xC7010)
+        int m_Heap;                  // +0x04: the heap it allocates from (-1: the current one)
         short m_Count;               // +0x08
+        short m_Capacity;            // +0x0A
+        short m_Grow;                // +0x0C
+        short m_Field0E;             // +0x0E
     };
 
     virtual void vfunc_01(char* buffer);
     virtual void vfunc_02(char* buffer);
     bool sub_0002C6B0(List* list);   // collects the objects to save
-    void sub_000C7010(void* pHandler, bool current);
     bool sub_000C8790(bool collect);
 
     List m_List;                     // +0x3C
-    char m_pad48[0x04];
     Entry* m_Table;                  // +0x4C: 0x15E rows
     int m_Count;                     // +0x50
 };
