@@ -19,7 +19,6 @@ struct pddiLockInfo
     char* m_Bits;                // +0x50
 };
 
-// Logs a failed check; true when the debugger should stop.
 namespace pure3d {
 
 class Image
@@ -46,7 +45,12 @@ public:
 
 }
 
+// pure3d report (shared, WO7): sub_00250F80(message, file, line), pushed line first; returns true when the
+// debugger should stop. The break is the one inline-assembly form the policy allows (founder ruling Q132).
 extern "C" bool __cdecl sub_00250F80(const char* message, const char* file, int line);
+#define P3DASSERT(cond, msg, file, line) do { if (!(cond) && sub_00250F80((msg), (file), (line))) { __asm { int 3 } } } while (0)
+#define P3DREPORT(msg, file, line) do { if (sub_00250F80((msg), (file), (line))) { __asm { int 3 } } } while (0)
+#define IMAGECONVERTER_CPP "\\scarface\\sdks\\atg\\runtime\\code\\pure3d\\texture\\src\\imageconverter.cpp"
 
 class pddiTexture
 {
@@ -103,9 +107,7 @@ void ImageConverter::UpdateVolumeTexture(Image* image, pddiLockInfo* lock, int s
     {
         if (slice >= lock->m_Depth)
         {
-            if (sub_00250F80("Pure3D : ImageConverter::UpdateVolumeTexture() depth > volume depth.",
-                    "\\scarface\\sdks\\atg\\runtime\\code\\pure3d\\texture\\src\\imageconverter.cpp", 0x109))
-                __debugbreak();
+            P3DREPORT("Pure3D : ImageConverter::UpdateVolumeTexture() depth > volume depth.", IMAGECONVERTER_CPP, 0x109);
             return;
         }
         char* bits = lock->m_Bits;
@@ -125,18 +127,14 @@ void ImageConverter::UpdateVolumeTexture(Image* image, pddiLockInfo* lock, int s
             sub_00298C70(image, lock);
             break;
         default:
-            if (sub_00250F80("Pixel format for texture is not supported.",
-                    "\\scarface\\sdks\\atg\\runtime\\code\\pure3d\\texture\\src\\imageconverter.cpp", 0x122))
-                __debugbreak();
+            P3DREPORT("Pixel format for texture is not supported.", IMAGECONVERTER_CPP, 0x122);
             break;
         }
         lock->m_Bits = bits;
     }
     else
     {
-        if (sub_00250F80("Pure3D : ImageConverter::UpdateVolumeTexture() src size != dest size.",
-                "\\scarface\\sdks\\atg\\runtime\\code\\pure3d\\texture\\src\\imageconverter.cpp", 0x103))
-            __debugbreak();
+        P3DREPORT("Pure3D : ImageConverter::UpdateVolumeTexture() src size != dest size.", IMAGECONVERTER_CPP, 0x103);
     }
 }
 
