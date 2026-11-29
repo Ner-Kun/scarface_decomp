@@ -1,7 +1,7 @@
 // verify: python portal/verify.py reports/to_submit/xb_000E8970.cpp --va 0x000E8970 --bin xb --match 'sub_000E8970'
 // bin: xb
 // va: 0x000E8970
-// what: 
+// what: Returns the address of the member at +0x64.
 // unit: twin of 0x000A6B90 (same code shape; examiner WO12 list)
 // tool: Claude Fable 5.2 (from the bytes, by its verified twin)
 

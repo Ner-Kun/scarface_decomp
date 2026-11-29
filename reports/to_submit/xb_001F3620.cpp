@@ -1,7 +1,7 @@
 // verify: python portal/verify.py reports/to_submit/xb_001F3620.cpp --va 0x001F3620 --bin xb --match 'sub_001F3620'
 // bin: xb
 // va: 0x001F3620
-// what: 
+// what: Sets the field at +0x17C to the field at +0x178 times the constant at 0x3A4C88.
 // unit: twin of 0x000A4900 (same code shape; examiner WO12 list)
 // tool: Claude Fable 5.2 (from the bytes, by its verified twin)
 

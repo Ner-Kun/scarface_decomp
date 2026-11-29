@@ -1,7 +1,7 @@
 // verify: python portal/verify.py reports/to_submit/xb_0027FED0.cpp --va 0x0027FED0 --bin xb --match 'vfunc_28@Geometry@pure3d@@'
 // bin: xb
 // va: 0x0027FED0
-// what: Finds a particle system's drawable by id: its own one first, then the container's.
+// what: Finds a drawable by its id: the geometry's own one at +0x64 first, then the container's (slot 28 of the base).
 // unit: twin of 0x00254A40 (same code shape; examiner WO12 list)
 // tool: Claude Fable 5.2 (from the bytes, by its verified twin)
 

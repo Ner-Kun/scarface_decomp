@@ -1,7 +1,7 @@
 // verify: python portal/verify.py reports/to_submit/xb_0004C360.cpp --va 0x0004C360 --bin xb --match 'sub_0004C360'
 // bin: xb
 // va: 0x0004C360
-// what: 
+// what: Returns the flag byte at +0x40.
 // unit: twin of 0x0002A370 (same code shape; examiner WO12 list)
 // tool: Claude Fable 5.2 (from the bytes, by its verified twin)
 

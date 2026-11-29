@@ -1,7 +1,7 @@
 // verify: python portal/verify.py reports/to_submit/xb_0027FD00.cpp --va 0x0027FD00 --bin xb --match '??_GTexture@pure3d'
 // bin: xb
 // va: 0x0027FD00
-// what: Destroys a shader: drops the renderer's shader it kept, runs the reference-count teardown, and frees the shader's memory when asked (flag bit 0).
+// what: Destroys a texture: drops the renderer's texture it kept, runs the reference-count teardown, and frees the memory when asked (flag bit 0).
 // unit: twin of 0x00255F80 (same code shape; examiner WO12 list)
 // tool: Claude Fable 5.2 (from the bytes, by its verified twin)
 

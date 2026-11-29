@@ -1,7 +1,7 @@
 // verify: python portal/verify.py reports/to_submit/xb_000AB450.cpp --va 0x000AB450 --bin xb --match 'sub_000AB450'
 // bin: xb
 // va: 0x000AB450
-// what: 
+// what: Stores its argument in the field at +0x1B4 and returns it.
 // unit: twin of 0x0002A380 (same code shape; examiner WO12 list)
 // tool: Claude Fable 5.2 (from the bytes, by its verified twin)
 

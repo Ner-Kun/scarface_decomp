@@ -1,7 +1,7 @@
 // verify: python portal/verify.py reports/to_submit/xb_0027FEF0.cpp --va 0x0027FEF0 --bin xb --match 'vfunc_29@Geometry@pure3d@@'
 // bin: xb
 // va: 0x0027FEF0
-// what: Gives a particle system's drawable by index: its own one first, then the container's.
+// what: Gives a drawable by index: the geometry's own one at +0x64 is index 0 when present, then the container's (slot 29 of the base).
 // unit: twin of 0x00254A20 (same code shape; examiner WO12 list)
 // tool: Claude Fable 5.2 (from the bytes, by its verified twin)
 

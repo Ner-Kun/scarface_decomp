@@ -1,7 +1,7 @@
 // verify: python portal/verify.py reports/to_submit/xb_0027C220.cpp --va 0x0027C220 --bin xb --match 'vfunc_12@BillboardQuadGroup@pure3d@@'
 // bin: xb
 // va: 0x0027C220
-// what: Returns bit 2 of the flags byte at +0x16 of the object pointed to at +0xA0, or false when the pointer is null.
+// what: Returns bit 2 of the flags byte at +0x16 of the object pointed to at +0x7C, or false when the pointer is null.
 // unit: twin of 0x0025DE40 (same code shape; examiner WO12 list)
 // tool: Claude Fable 5.2 (from the bytes, by its verified twin)
 

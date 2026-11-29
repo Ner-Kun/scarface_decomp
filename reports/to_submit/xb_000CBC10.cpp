@@ -1,7 +1,7 @@
 // verify: python portal/verify.py reports/to_submit/xb_000CBC10.cpp --va 0x000CBC10 --bin xb --match 'sub_000CBC10'
 // bin: xb
 // va: 0x000CBC10
-// what: Copies a 64-byte (4x4 matrix) structure from the argument pointer into the member at +0x34.
+// what: Copies a 64-byte (4x4 matrix) structure from the argument pointer into the member at +0xF4.
 // unit: twin of 0x00029420 (same code shape; examiner WO12 list)
 // tool: Claude Fable 5.2 (from the bytes, by its verified twin)
 

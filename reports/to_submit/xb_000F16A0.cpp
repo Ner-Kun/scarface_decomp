@@ -1,7 +1,7 @@
 // verify: python portal/verify.py reports/to_submit/xb_000F16A0.cpp --va 0x000F16A0 --bin xb --match 'sub_000F16A0'
 // bin: xb
 // va: 0x000F16A0
-// what: 
+// what: Stores its argument in the field at +0x2F0 and returns it.
 // unit: twin of 0x0002A380 (same code shape; examiner WO12 list)
 // tool: Claude Fable 5.2 (from the bytes, by its verified twin)
 

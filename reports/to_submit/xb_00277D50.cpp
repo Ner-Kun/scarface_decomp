@@ -1,7 +1,7 @@
 // verify: python portal/verify.py reports/to_submit/xb_00277D50.cpp --va 0x00277D50 --bin xb --match 'vfunc_28@PolySkin@pure3d@@'
 // bin: xb
 // va: 0x00277D50
-// what: Finds a particle system's drawable by id: its own one first, then the container's.
+// what: Finds a drawable by its id: the skin's own one at +0x6C first, then the container's (slot 28 of the base).
 // unit: twin of 0x00254A40 (same code shape; examiner WO12 list)
 // tool: Claude Fable 5.2 (from the bytes, by its verified twin)
 
