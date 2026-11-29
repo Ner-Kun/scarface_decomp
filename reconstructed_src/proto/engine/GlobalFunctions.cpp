@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — April 2006 prototype game.xbe, engine/GlobalFunctions.cpp (7009 verified)
+// SCARFACE: THE WORLD IS YOURS — April 2006 prototype game.xbe, engine/GlobalFunctions.cpp (7015 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 7,009 of 15,074 functions matched (46.50%). NOT COMPLETE YET.
-// The 8,065 still to do are listed in their place in Original_Binary_Order_Proto.cpp as "// [TODO] address name (size)"
+// PROGRESS: 7,015 of 15,074 functions matched (46.54%). NOT COMPLETE YET.
+// The 8,059 still to do are listed in their place in Original_Binary_Order_Proto.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -126023,6 +126023,52 @@ int Class_002006A0::sub_002006A0(int a1, int a2, int a3)
 }
 
 // ============================================================================
+// [VERIFIED] sub_00200820 (0x00200820, 195 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_00243310 (0x00243310), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: xb
+// va: 0x00200820
+// what: Sets the matrix to a reflection in a plane, given as its normal and its distance from the origin.
+// tool: Claude Opus 5.5 (from the bytes, with the examiner's description of the text)
+
+// A four-number vector.
+struct Vector4
+{
+    float x, y, z, w;
+};
+
+// A 4x4 matrix stored by rows; row 3 is the translation.
+class Matrix
+{
+public:
+    void SetReflection(const Vector4& p);
+    float m[4][4];
+};
+
+void Matrix::SetReflection(const Vector4& p)
+{
+    float d = 2.0f * p.w;
+    m[0][0] = 1.0f - 2.0f * p.x * p.x;
+    m[0][1] = -2.0f * (p.y * p.x);
+    m[0][2] = -2.0f * (p.z * p.x);
+    m[0][3] = 0.0f;
+    m[1][0] = -2.0f * (p.x * p.y);
+    m[1][1] = 1.0f - 2.0f * p.y * p.y;
+    m[1][2] = -2.0f * (p.z * p.y);
+    m[1][3] = 0.0f;
+    m[2][0] = -2.0f * (p.x * p.z);
+    m[2][1] = -2.0f * (p.y * p.z);
+    m[2][2] = 1.0f - 2.0f * p.z * p.z;
+    m[2][3] = 0.0f;
+    m[3][0] = d * p.x;
+    m[3][1] = d * p.y;
+    m[3][2] = d * p.z;
+    m[3][3] = 1.0f;
+}
+
+// ============================================================================
 // [VERIFIED] sub_002008F0 (0x002008F0, 111 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
 // ============================================================================
@@ -126200,6 +126246,62 @@ void Matrix::TransformDirection(const Vector3& in, Vector3& out) const
 }
 
 // ============================================================================
+// [VERIFIED] sub_00200E50 (0x00200E50, 380 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_002439B0 (0x002439B0), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: xb
+// va: 0x00200E50
+// what: Sets the matrix to the product of two matrices that only rotate, scale and move (computed into a copy, so either may be this one).
+// tool: Claude Opus 5.5 (from the bytes, with the examiner's description of the text)
+
+extern "C" double __cdecl sin(double x);
+extern "C" double __cdecl cos(double x);
+extern "C" double __cdecl sqrt(double x);
+#pragma intrinsic(sin, cos, sqrt)
+
+class Matrix;
+
+// A three-number vector.
+class Vector3
+{
+public:
+
+    float x, y, z;
+};
+
+// A 4x4 matrix stored by rows; row 3 is the translation.
+class Matrix
+{
+public:
+    void SetAffineProduct(const Matrix& a, const Matrix& b);
+    float m[4][4];
+};
+
+void Matrix::SetAffineProduct(const Matrix& a, const Matrix& b)
+{
+    Matrix t;
+    t.m[0][0] = (a.m[0][0] * b.m[0][0]) + (a.m[0][1] * b.m[1][0]) + (a.m[0][2] * b.m[2][0]);
+    t.m[0][1] = (a.m[0][0] * b.m[0][1]) + (a.m[0][1] * b.m[1][1]) + (a.m[0][2] * b.m[2][1]);
+    t.m[0][2] = (a.m[0][0] * b.m[0][2]) + (a.m[0][1] * b.m[1][2]) + (a.m[0][2] * b.m[2][2]);
+    t.m[0][3] = 0.0f;
+    t.m[1][0] = (a.m[1][0] * b.m[0][0]) + (a.m[1][1] * b.m[1][0]) + (a.m[1][2] * b.m[2][0]);
+    t.m[1][1] = (a.m[1][0] * b.m[0][1]) + (a.m[1][1] * b.m[1][1]) + (a.m[1][2] * b.m[2][1]);
+    t.m[1][2] = (a.m[1][0] * b.m[0][2]) + (a.m[1][1] * b.m[1][2]) + (a.m[1][2] * b.m[2][2]);
+    t.m[1][3] = 0.0f;
+    t.m[2][0] = (a.m[2][0] * b.m[0][0]) + (a.m[2][1] * b.m[1][0]) + (a.m[2][2] * b.m[2][0]);
+    t.m[2][1] = (a.m[2][0] * b.m[0][1]) + (a.m[2][1] * b.m[1][1]) + (a.m[2][2] * b.m[2][1]);
+    t.m[2][2] = (a.m[2][0] * b.m[0][2]) + (a.m[2][1] * b.m[1][2]) + (a.m[2][2] * b.m[2][2]);
+    t.m[2][3] = 0.0f;
+    t.m[3][0] = (a.m[3][0] * b.m[0][0]) + (a.m[3][1] * b.m[1][0]) + (a.m[3][2] * b.m[2][0]) + b.m[3][0];
+    t.m[3][1] = (a.m[3][0] * b.m[0][1]) + (a.m[3][1] * b.m[1][1]) + (a.m[3][2] * b.m[2][1]) + b.m[3][1];
+    t.m[3][2] = (a.m[3][0] * b.m[0][2]) + (a.m[3][1] * b.m[1][2]) + (a.m[3][2] * b.m[2][2]) + b.m[3][2];
+    t.m[3][3] = 1.0f;
+    *this = t;
+}
+
+// ============================================================================
 // [VERIFIED] sub_00200FD0 (0x00200FD0, 116 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
 // ============================================================================
@@ -126250,6 +126352,79 @@ void Matrix::SetProduct(const Matrix& a, const Matrix& b)
         }
     }
     *this = t;
+}
+
+// ============================================================================
+// [VERIFIED] sub_00201050 (0x00201050, 231 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_00243BB0 (0x00243BB0), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: xb
+// va: 0x00201050
+// what: Sets the matrix's rotation part to a turn by an angle about an axis (no turn when the angle is nearly zero).
+// tool: Claude Opus 5.5 (from the bytes)
+
+extern "C" double __cdecl sin(double x);
+extern "C" double __cdecl cos(double x);
+#pragma intrinsic(sin, cos)
+
+namespace math
+{
+    // A three-number vector.
+    class Vector
+    {
+    public:
+        float x, y, z;
+    };
+}
+
+// The size of a number, by clearing its sign bit.
+inline float Abs(float f)
+{
+    int i = *(int*)&f;
+    i &= 0x7FFFFFFF;
+    return *(float*)&i;
+}
+
+// A 4x4 matrix stored by rows; row 3 is the translation.
+class Matrix
+{
+public:
+    void sub_00201050(const math::Vector& axis, float angle);
+    float m[4][4];
+};
+
+void Matrix::sub_00201050(const math::Vector& axis, float angle)
+{
+    if (Abs(angle) <= 1e-5f)
+    {
+        m[0][0] = 1.0f;
+        m[0][1] = 0.0f;
+        m[0][2] = 0.0f;
+        m[1][0] = 0.0f;
+        m[1][1] = 1.0f;
+        m[1][2] = 0.0f;
+        m[2][0] = 0.0f;
+        m[2][1] = 0.0f;
+        m[2][2] = 1.0f;
+        return;
+    }
+    float x = axis.x;
+    float y = axis.y;
+    float z = axis.z;
+    float s = (float)sin(-angle);
+    float c = (float)cos(-angle);
+    float t = 1.0f - c;
+    m[0][0] = t * x * x + c;
+    m[1][1] = t * y * y + c;
+    m[2][2] = t * z * z + c;
+    m[0][1] = t * x * y + s * z;
+    m[1][0] = t * x * y - s * z;
+    m[0][2] = t * x * z - s * y;
+    m[2][0] = t * x * z + s * y;
+    m[1][2] = t * y * z + s * x;
+    m[2][1] = t * y * z - s * x;
 }
 
 // ============================================================================
@@ -139123,6 +139298,54 @@ void Class_0025DDB0::sub_0025DDB0(int a1)
 }
 
 // ============================================================================
+// [VERIFIED] sub_0025DE10 (0x0025DE10, 36 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_0029A8E0 (0x0029A8E0), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: xb
+// va: 0x0025DE10
+// what: Clears the current shader: forgets it (and marks the cached pass as none, -1), then tells the old one, if any, through its virtual at +0x34.
+// tool: Claude Opus 5.5 (from the bytes and the examiner's shape)
+
+namespace pure3d {
+
+class d3dShader
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13(); // +0x34: no longer the current shader
+};
+
+}
+
+extern "C" pure3d::d3dShader* DAT_0048E154; // the current shader
+extern "C" int DAT_0042D108;                // its current pass
+
+extern "C" void __cdecl sub_0025DE10()
+{
+    pure3d::d3dShader* old = DAT_0048E154;
+    DAT_0042D108 = -1;
+    DAT_0048E154 = 0;
+    if (old)
+    {
+        old->vfunc_13();
+    }
+}
+
+// ============================================================================
 // [VERIFIED] sub_0025DE40 (0x0025DE40, 32 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -146181,6 +146404,204 @@ void Class_00281710::sub_00281710()
 }
 
 // ============================================================================
+// [VERIFIED] sub_00281790 (0x00281790, 683 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_002BE790 (0x002BE790), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: xb
+// va: 0x00281790
+// what: Reads from a compressed file through its read cache, refilling it from the drive and copying or decoding blocks, and keeps its place for the next read.
+// tool: Claude Opus 5.5 (from the bytes and the examiner's card and field notes)
+
+#include <string.h>
+
+extern "C" unsigned int __cdecl sub_0020DBE0(unsigned int value, unsigned int sector); // round down to the sector
+extern "C" unsigned int __cdecl sub_0020DC00(unsigned int value, unsigned int sector); // round up to the sector
+extern "C" void __cdecl sub_0028E840(const unsigned char* input, unsigned int inputSize, unsigned char* output,
+                                     unsigned int outputSize, unsigned int fullSize); // Radical's LZ decoder
+
+class Drive
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    // +0x38: read (the three forwarded arguments, file position, buffer, size, bytes read, 1)
+    virtual int vfunc_14(int a1, int a2, int a3, unsigned int position, unsigned char* buffer,
+                         unsigned int size, unsigned int* bytesRead, int a8);
+};
+
+// The head of each block in the stream.
+struct BlockHeader
+{
+    unsigned short storedSize;  // 0 for a plain block
+    unsigned short decodedSize;
+};
+
+class ReadCache
+{
+public:
+    int sub_00281790(Drive* drive, int a1, int a2, int a3, unsigned int position, unsigned char* destination,
+                     unsigned int size, unsigned int* bytesRead, int a8);
+
+    int m_Field00;
+    unsigned int m_Base;      // +0x04: where the compressed stream starts in the file
+    unsigned int m_Position;  // +0x08: position in the decoded stream
+    unsigned int m_Size;      // +0x0C: decoded size
+    unsigned int m_Block;     // +0x10: file offset of the current block's header
+    unsigned int m_Delivered; // +0x14: decoded bytes of the current block already given out
+    unsigned int m_End;       // +0x18: end of the compressed stream
+    int m_Field1C;
+    unsigned int m_Sector;    // +0x20
+    unsigned char* m_Buffer;  // +0x24
+    unsigned int m_Capacity;  // +0x28
+};
+
+int ReadCache::sub_00281790(Drive* drive, int a1, int a2, int a3, unsigned int position,
+                            unsigned char* destination, unsigned int size, unsigned int* bytesRead, int a8)
+{
+    if (position > m_Size)
+    {
+        *bytesRead = size;
+        return 1;
+    }
+
+    unsigned int remaining = size;
+    if (position + size > m_Size)
+    {
+        remaining = m_Size - position;
+    }
+
+    unsigned int at = m_Position;
+    unsigned int block = m_Block;
+    unsigned int delivered = m_Delivered;
+    unsigned int valid = 0;
+
+    unsigned char* to = destination;
+    while (remaining > 0)
+    {
+        unsigned int aligned = sub_0020DBE0(block, m_Sector);
+        unsigned int room = m_Capacity;
+        unsigned int available = m_End - aligned;
+        if (delivered > 0)
+        {
+            room -= sub_0020DC00(delivered, m_Sector);
+        }
+        if (available < room)
+        {
+            room = available;
+        }
+
+        unsigned int readSize = sub_0020DC00(room - valid, m_Sector);
+        unsigned int got;
+        int status = drive->vfunc_14(a1, a2, a3, m_Base + aligned + valid, m_Buffer + valid, readSize, &got, 1);
+        if (status != 1)
+        {
+            return status;
+        }
+
+        unsigned char* header = m_Buffer - aligned + block;
+        unsigned char* limit = m_Buffer + room;
+
+        while (remaining > 0)
+        {
+            if (header + 4 >= limit)
+            {
+                break;
+            }
+            BlockHeader* h = (BlockHeader*)header;
+            unsigned short decoded = h->decodedSize;
+            unsigned short stored = h->storedSize;
+            if (stored == 0)
+            {
+                if (header + 4 + decoded > limit)
+                {
+                    break;
+                }
+            }
+            else if (stored > 0)
+            {
+                if (header + 4 + stored > limit)
+                {
+                    break;
+                }
+            }
+
+            unsigned int left = decoded - delivered;
+            unsigned int n = left;
+            if (n > remaining)
+            {
+                n = remaining;
+            }
+
+            unsigned char* out = to;
+            if (delivered)
+            {
+                out = limit;
+            }
+
+            if (stored == 0)
+            {
+                stored = decoded;
+                memcpy(out, header + 4, delivered + n);
+            }
+            else
+            {
+                sub_0028E840(header + 4, stored, out, delivered + n, decoded);
+            }
+
+            if (delivered)
+            {
+                memcpy(to, out + delivered, n);
+            }
+
+            if (n != left)
+            {
+                delivered = n; // the game keeps n here, not delivered + n
+            }
+            else
+            {
+                delivered = 0;
+                block = block + stored + 4;
+                header = header + stored + 4;
+            }
+
+            at += n;
+            to += n;
+            remaining -= n;
+        }
+
+        if (remaining && header != limit)
+        {
+            valid = sub_0020DC00(limit - header, m_Sector);
+            memcpy(m_Buffer, limit - valid, valid);
+        }
+        else
+        {
+            valid = 0;
+        }
+    }
+
+    m_Position = at;
+    m_Block = block;
+    m_Delivered = delivered;
+    *bytesRead = size;
+    return 1;
+}
+
+// ============================================================================
 // [VERIFIED] sub_00283310 (0x00283310, 90 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
 // ============================================================================
@@ -148517,6 +148938,150 @@ bool __cdecl sub_0028E220(int a1, int a2, int a3, int a4, int a5)
 unsigned short __cdecl sub_0028E830(void)
 {
     return 1304;
+}
+
+// ============================================================================
+// [VERIFIED] sub_0028E840 (0x0028E840, 540 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_002CBE60 (0x002CBE60), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: xb
+// va: 0x0028E840
+// what: Unpacks data packed with Radical's LZ format (runs of bytes and copies from up to 4 KB back); stops at the output size, cutting the last copy if needed.
+// tool: Claude Opus 5.5 (from the bytes, with the examiner's description of the format)
+
+void __cdecl sub_0028E840(const unsigned char* input, unsigned int inputSize, unsigned char* output,
+                          unsigned int outputSize, unsigned int fullSize)
+{
+    unsigned int count = 0;
+    if (outputSize == fullSize)
+    {
+        while (count < outputSize)
+        {
+            unsigned int token = *input++;
+            if (token > 15)
+            {
+                int length = token & 15;
+                if (length == 0)
+                {
+                    length = 15;
+                    while (*input == 0)
+                    {
+                        length += 255;
+                        input++;
+                    }
+                    length += *input++;
+                }
+                int distance = (token >> 4) | (*input++ << 4);
+                const unsigned char* source = output - distance;
+                int quarter = length >> 2;
+                length -= quarter << 2;
+                do
+                {
+                    *output++ = *source++;
+                    *output++ = *source++;
+                    *output++ = *source++;
+                    *output++ = *source++;
+                    count += 4;
+                } while (--quarter);
+                while (length)
+                {
+                    *output++ = *source++;
+                    count++;
+                    length--;
+                }
+            }
+            else
+            {
+                int run = token;
+                if (run == 0)
+                {
+                    while (*input == 0)
+                    {
+                        run += 255;
+                        input++;
+                    }
+                    run += *input++;
+                    *output++ = *input++;
+                    *output++ = *input++;
+                    *output++ = *input++;
+                    *output++ = *input++;
+                    *output++ = *input++;
+                    *output++ = *input++;
+                    *output++ = *input++;
+                    *output++ = *input++;
+                    *output++ = *input++;
+                    *output++ = *input++;
+                    *output++ = *input++;
+                    *output++ = *input++;
+                    *output++ = *input++;
+                    *output++ = *input++;
+                    *output++ = *input++;
+                    count += 15;
+                }
+                do
+                {
+                    *output++ = *input++;
+                    count++;
+                } while (--run);
+            }
+        }
+    }
+    else
+    {
+        while (count < outputSize)
+        {
+            unsigned int token = *input++;
+            if (token > 15)
+            {
+                int length = token & 15;
+                if (length == 0)
+                {
+                    length = 15;
+                    while (*input == 0)
+                    {
+                        length += 255;
+                        input++;
+                    }
+                    length += *input++;
+                }
+                int distance = (token >> 4) | (*input++ << 4);
+                const unsigned char* source = output - distance;
+                int left = outputSize - count;
+                if (length > left)
+                    length = left;
+                while (length)
+                {
+                    *output++ = *source++;
+                    count++;
+                    length--;
+                }
+            }
+            else
+            {
+                int run = token;
+                if (run == 0)
+                {
+                    run = 15;
+                    while (*input == 0)
+                    {
+                        run += 255;
+                        input++;
+                    }
+                    run += *input++;
+                }
+                int left = outputSize - count;
+                if (run > left)
+                    run = left;
+                do
+                {
+                    *output++ = *input++;
+                    count++;
+                } while (--run);
+            }
+        }
+    }
 }
 
 // ============================================================================

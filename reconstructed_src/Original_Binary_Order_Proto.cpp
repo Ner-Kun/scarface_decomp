@@ -1,8 +1,8 @@
 // ============================================================================
 // SCARFACE: THE WORLD IS YOURS — April 2006 prototype game.xbe, every function in address order
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 11,416 of 21,836 functions matched (52.28%). NOT COMPLETE YET.
-// The 10,420 still to do are listed in their place below as "// [TODO] address name (size)"
+// PROGRESS: 11,430 of 21,836 functions matched (52.34%). NOT COMPLETE YET.
+// The 10,406 still to do are listed in their place below as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -13201,7 +13201,115 @@ Class_00026D60* Class_00026D60::sub_00026D60()
     return this;
 }
 
-// [TODO] 0x00026D80 GameGroupLoader::vfunc_06 (184 B)
+// ============================================================================
+// [VERIFIED] GameGroupLoader::vfunc_06 (0x00026D80, 184 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as GameGroupLoader::vfunc_06 (0x00029360), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: xb
+// va: 0x00026D80
+// what: Loads a game group: makes a list with room for 32 entries, lets the group reader fill it, adds every entry to the store by its id, then frees the list.
+// tool: Claude Opus 5.5 (from the bytes)
+
+class ChunkFile;
+
+// What the reader puts in the list; +0x08 is its id.
+struct LoadedEntity
+{
+    int m_Field00;
+    int m_Field04;
+    unsigned int uid;
+};
+
+class EntityStore
+{
+public:
+    void sub_001FD160(unsigned int uid, LoadedEntity* entity);
+};
+
+// Sets which memory heap new allocations come from while it is alive.
+class HeapScope
+{
+public:
+    void sub_00024AB0(int heap);
+    void sub_00024AD0();
+    int m_Field00;
+};
+
+// A growable list of pointers: first, one past the last, end of the room.
+struct EntityList
+{
+    LoadedEntity** first;
+    LoadedEntity** last;
+    LoadedEntity** end;
+};
+
+extern "C" void* __cdecl sub_00025120(unsigned int size);
+extern "C" void __cdecl sub_00025160(void* memory);
+extern "C" void __cdecl sub_00026C10(LoadedEntity** object, unsigned int* uid, ChunkFile* file, int context, EntityList* list);
+extern "C" int __cdecl sub_00029FB0();
+
+class GameGroupLoader
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06(LoadedEntity** object, unsigned int* uid, ChunkFile* file, EntityStore* store);
+};
+
+void GameGroupLoader::vfunc_06(LoadedEntity** object, unsigned int* uid, ChunkFile* file, EntityStore* store)
+{
+    HeapScope heap;
+    heap.sub_00024AB0(1);
+
+    EntityList* made = (EntityList*)sub_00025120(16);
+    EntityList* list = 0;
+    if (made)
+    {
+        LoadedEntity** room = (LoadedEntity**)sub_00025120(128);
+        made->first = room;
+        if (room)
+        {
+            made->last = room;
+            made->end = room + 32;
+        }
+        else
+        {
+            made->last = (LoadedEntity**)list;
+            made->end = (LoadedEntity**)list;
+        }
+        list = made;
+    }
+    heap.sub_00024AD0();
+
+    sub_00026C10(object, uid, file, sub_00029FB0(), list);
+
+    LoadedEntity** it = list->first;
+    LoadedEntity** last = list->last;
+    if (it != last)
+    {
+        EntityStore* s = store;
+        do
+        {
+            s->sub_001FD160((*it)->uid, *it);
+            it++;
+        } while (it != last);
+    }
+
+    LoadedEntity** first = list->first;
+    list->last = list->first;
+    if (list->first)
+    {
+        sub_00025160(first);
+    }
+    sub_00025160(list);
+}
+
 // [TODO] 0x00026E40 sub_00026E40 (73 B)
 // ============================================================================
 // [VERIFIED] GameObject::vfunc_00 (0x00026E90, 6 B)
@@ -19333,7 +19441,51 @@ Class_0002E810* Class_0002E810::sub_0002E810()
 }
 
 // [TODO] 0x0002E830 sub_0002E830 (1336 B)
-// [TODO] 0x0002ED70 NavMeshLoader::vfunc_06 (45 B)
+// ============================================================================
+// [VERIFIED] NavMeshLoader::vfunc_06 (0x0002ED70, 45 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as NavMeshLoader::vfunc_06 (0x000324C0), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: xb
+// va: 0x0002ED70
+// what: Loads a navigation mesh from its chunk and hands back the new object and its id (nothing when it fails).
+// tool: Claude Opus 5.5 (from the bytes)
+
+class ChunkFile;
+class EntityStore;
+
+// What the loader makes; +0x08 is its id.
+struct LoadedEntity
+{
+    int m_Field00;
+    int m_Field04;
+    unsigned int uid;
+};
+
+class NavMeshLoader
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06(LoadedEntity** object, unsigned int* uid, ChunkFile* file, EntityStore* store);
+    LoadedEntity* sub_0002E830(ChunkFile* file, EntityStore* store);
+};
+
+void NavMeshLoader::vfunc_06(LoadedEntity** object, unsigned int* uid, ChunkFile* file, EntityStore* store)
+{
+    LoadedEntity* e = sub_0002E830(file, store);
+    if (e && object && uid)
+    {
+        *object = e;
+        *uid = e->uid;
+    }
+}
+
 // ============================================================================
 // [VERIFIED] sub_0002EDA0 (0x0002EDA0, 42 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -20559,7 +20711,51 @@ L_37:
 // [TODO] 0x00038410 sub_00038410 (146 B)
 // [TODO] 0x000384B0 sub_000384B0 (1177 B)
 // [TODO] 0x00038950 sub_00038950 (490 B)
-// [TODO] 0x00038B40 RoadGraphLoader::vfunc_06 (45 B)
+// ============================================================================
+// [VERIFIED] RoadGraphLoader::vfunc_06 (0x00038B40, 45 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as NavMeshLoader::vfunc_06 (0x000324C0), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: xb
+// va: 0x00038B40
+// what: Loads a navigation mesh from its chunk and hands back the new object and its id (nothing when it fails).
+// tool: Claude Opus 5.5 (from the bytes)
+
+class ChunkFile;
+class EntityStore;
+
+// What the loader makes; +0x08 is its id.
+struct LoadedEntity
+{
+    int m_Field00;
+    int m_Field04;
+    unsigned int uid;
+};
+
+class RoadGraphLoader
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06(LoadedEntity** object, unsigned int* uid, ChunkFile* file, EntityStore* store);
+    LoadedEntity* sub_00038950(ChunkFile* file, EntityStore* store);
+};
+
+void RoadGraphLoader::vfunc_06(LoadedEntity** object, unsigned int* uid, ChunkFile* file, EntityStore* store)
+{
+    LoadedEntity* e = sub_00038950(file, store);
+    if (e && object && uid)
+    {
+        *object = e;
+        *uid = e->uid;
+    }
+}
+
 // ============================================================================
 // [VERIFIED] RoadGraph::vfunc_03 (0x00038B70, 30 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -33000,7 +33196,59 @@ void Class_00057BB0::sub_00057BB0()
     sub_00020460();
 }
 
-// [TODO] 0x00057C30 MemorySectionLoader::vfunc_06 (107 B)
+// ============================================================================
+// [VERIFIED] MemorySectionLoader::vfunc_06 (0x00057C30, 107 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as MemorySectionLoader::vfunc_06 (0x000624E0), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: xb
+// va: 0x00057C30
+// what: Reads a memory section's name (a length byte, then the text) from its chunk and prints "MemorySection : name" and a line of stars; it makes no object.
+// tool: Claude Opus 5.5 (from the bytes)
+
+class DataStream
+{
+public:
+    void sub_001FDA90(void* buffer, int count, int size, int swap);
+};
+
+class ChunkFile
+{
+public:
+    char m_pad000[0x284];
+    DataStream* stream; // +0x284
+};
+
+// The game's debug print (printf-style).
+extern "C" void __cdecl sub_002C9907(const char* format, ...);
+
+class MemorySectionLoader
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06(void** object, unsigned int* uid, ChunkFile* file, void* store);
+};
+
+void MemorySectionLoader::vfunc_06(void** object, unsigned int* uid, ChunkFile* file, void* store)
+{
+    char name[256];
+    unsigned char length;
+
+    file->stream->sub_001FDA90(&length, 1, 1, 1);
+    int size = length;
+    file->stream->sub_001FDA90(name, size, 1, 1);
+    name[size] = 0;
+
+    sub_002C9907("MemorySection : %s\n", name);
+    sub_002C9907("*******************************\n");
+}
+
 // ============================================================================
 // [VERIFIED] sub_00057CA0 (0x00057CA0, 27 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -50480,7 +50728,99 @@ Class_00087200* Class_00087200::sub_00087200()
 // [TODO] 0x00087570 sub_00087570 (194 B)
 // [TODO] 0x00087640 sub_00087640 (219 B)
 // [TODO] 0x00087720 sub_00087720 (93 B)
-// [TODO] 0x00087780 StreamPackageLoader::vfunc_06 (192 B)
+// ============================================================================
+// [VERIFIED] StreamPackageLoader::vfunc_06 (0x00087780, 192 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as StreamPackageLoader::vfunc_06 (0x00092DE0), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: xb
+// va: 0x00087780
+// what: Loads a stream package: reads its name, makes the package, adds it to the package list if there is room, and keeps the low 16 bits of a value read at +0x1A.
+// tool: Claude Opus 5.5 (from the bytes)
+
+#include <new>
+
+class DataStream
+{
+public:
+    void sub_001FDA90(void* buffer, int count, int size, int swap);
+};
+
+class ChunkFile
+{
+public:
+    char m_pad000[0x284];
+    DataStream* stream; // +0x284
+};
+
+class StreamPackage
+{
+public:
+    StreamPackage* sub_00086640(const char* name, int a2, int a3, int a4, int a5); // its constructor
+    char m_pad00[0x1A];
+    unsigned short m_Field1A; // +0x1A
+};
+
+// A list with fixed room: first, one past the last, end of the room.
+struct StreamPackageList
+{
+    StreamPackage** first;
+    StreamPackage** last;
+    StreamPackage** end;
+};
+
+extern "C" int __cdecl sub_00085330();                        // the heap to allocate in
+extern "C" void* __cdecl sub_00025140(unsigned int size, int heap);
+extern "C" StreamPackageList* __cdecl sub_000852C0(int which);
+
+class StreamPackageLoader
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06(void** object, unsigned int* uid, ChunkFile* file, void* store);
+};
+
+void StreamPackageLoader::vfunc_06(void** object, unsigned int* uid, ChunkFile* file, void* store)
+{
+    char name[256];
+    unsigned char length;
+
+    file->stream->sub_001FDA90(&length, 1, 1, 1);
+    int size = length;
+    file->stream->sub_001FDA90(name, size, 1, 1);
+    name[size] = 0;
+
+    StreamPackage* made = (StreamPackage*)sub_00025140(40, sub_00085330());
+    StreamPackage* package;
+    if (made)
+    {
+        package = made->sub_00086640(name, 0, 0, 0, 0);
+    }
+    else
+    {
+        package = 0;
+    }
+
+    StreamPackageList* list = sub_000852C0(1);
+    if (list->last < list->end)
+    {
+        ::new (list->last++) StreamPackage*(package);
+    }
+
+    unsigned int value;
+    file->stream->sub_001FDA90(&value, 1, 4, 1);
+    if (package)
+    {
+        package->m_Field1A = (unsigned short)value;
+    }
+}
+
 // [TODO] 0x00087840 sub_00087840 (395 B)
 // [TODO] 0x000879D0 sub_000879D0 (109 B)
 // ============================================================================
@@ -71912,7 +72252,51 @@ NISManager* NISManager::vfunc_00(int a1)
     return this;
 }
 
-// [TODO] 0x000BD290 NISPackageLoader::vfunc_06 (97 B)
+// ============================================================================
+// [VERIFIED] NISPackageLoader::vfunc_06 (0x000BD290, 97 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as NISPackageLoader::vfunc_06 (0x000CD850), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: xb
+// va: 0x000BD290
+// what: The NIS package "loader" makes nothing: the first time it runs it measures a name string once (a function-level static), then it hands back no object and id 0.
+// tool: Claude Opus 5.5 (from the bytes)
+
+#include <string.h>
+
+class ChunkFile;
+
+// The compiler's guard bits for this function's static, and the static itself.
+extern "C" unsigned int DAT_00459824;
+extern "C" unsigned int DAT_00459820;
+// A pointer to a name string.
+extern "C" const char* DAT_003FF7D4;
+
+class NISPackageLoader
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06(void** object, unsigned int* uid, ChunkFile* file, void* store);
+};
+
+void NISPackageLoader::vfunc_06(void** object, unsigned int* uid, ChunkFile* file, void* store)
+{
+    // static unsigned int length = strlen(name); written out with the game's guard and static.
+    if (!(DAT_00459824 & 1))
+    {
+        DAT_00459824 |= 1;
+        DAT_00459820 = strlen(DAT_003FF7D4);
+    }
+    *uid = 0;
+    *object = 0;
+}
+
 // ============================================================================
 // [VERIFIED] NISPackage::vfunc_00 (0x000BD300, 7 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -189907,7 +190291,89 @@ LoadPackage* LoadPackage::vfunc_01(int a1)
     return this;
 }
 
-// [TODO] 0x00190F90 LoadPackageIdentifierLoader::vfunc_06 (162 B)
+// ============================================================================
+// [VERIFIED] LoadPackageIdentifierLoader::vfunc_06 (0x00190F90, 162 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as LoadPackageIdentifierLoader::vfunc_06 (0x001C64D0), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: xb
+// va: 0x00190F90
+// what: Reads a package name from its chunk, looks it up as a type-5 entry, and tells the package manager about the object it holds (or none).
+// tool: Claude Opus 5.5 (from the bytes)
+
+class DataStream
+{
+public:
+    void sub_001FDA90(void* buffer, int count, int size, int swap);
+};
+
+class ChunkFile
+{
+public:
+    char m_pad000[0x284];
+    DataStream* stream; // +0x284
+};
+
+// The object an entry holds is reached through a second base class that starts at +0x40.
+struct PackageBase
+{
+    char m_pad00[0x40];
+};
+
+struct PackageInterface
+{
+    int m_Field00;
+};
+
+struct Package : PackageBase, PackageInterface
+{
+};
+
+struct NamedEntry
+{
+    int m_Field00;
+    PackageInterface* object; // +0x04
+};
+
+class PackageManager
+{
+public:
+    void sub_00191920(Package* package);
+};
+
+extern "C" PackageManager* DAT_0045FF6C;
+extern "C" NamedEntry* __cdecl sub_00086F50(const char* name, int type);
+
+class LoadPackageIdentifierLoader
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06(void** object, unsigned int* uid, ChunkFile* file, void* store);
+};
+
+void LoadPackageIdentifierLoader::vfunc_06(void** object, unsigned int* uid, ChunkFile* file, void* store)
+{
+    char name[256] = "";
+    unsigned char length;
+
+    file->stream->sub_001FDA90(&length, 1, 1, 1);
+    int size = length;
+    file->stream->sub_001FDA90(name, size, 1, 1);
+    name[size] = 0;
+
+    NamedEntry* entry = sub_00086F50(name, 5);
+    if (entry)
+    {
+        DAT_0045FF6C->sub_00191920(static_cast<Package*>(entry->object));
+    }
+}
+
 // [TODO] 0x00191040 LoadPackageChunkLoader::vfunc_06 (1028 B)
 // ============================================================================
 // [VERIFIED] sub_00191450 (0x00191450, 27 B)
@@ -207573,7 +208039,100 @@ Class_001AFA90* Class_001AFA90::sub_001AFA90()
     return this;
 }
 
-// [TODO] 0x001AFAB0 SubzoneTrafficTriggerLoader::vfunc_06 (196 B)
+// ============================================================================
+// [VERIFIED] SubzoneTrafficTriggerLoader::vfunc_06 (0x001AFAB0, 196 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as SubzoneTrafficTriggerLoader::vfunc_06 (0x001E88B0), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: xb
+// va: 0x001AFAB0
+// what: Loads a subzone traffic trigger: reads its name's id, a value and two 16-bit values, and adds it to the global trigger list if there is room.
+// tool: Claude Opus 5.5 (from the bytes)
+
+#include <new>
+
+class DataStream
+{
+public:
+    void sub_001FDA90(void* buffer, int count, int size, int swap);
+};
+
+class ChunkFile
+{
+public:
+    char m_pad000[0x284];
+    DataStream* stream; // +0x284
+};
+
+// Sets which memory heap new allocations come from until it is ended.
+class HeapScope
+{
+public:
+    void sub_00024AB0(int heap);
+    void sub_00024AD0();
+    int m_Field00;
+};
+
+struct SubzoneTrafficTrigger
+{
+    unsigned int m_Field00;
+    unsigned int nameId;        // +0x04
+    unsigned short m_Field08[2]; // +0x08
+};
+
+struct TriggerOwner
+{
+    char m_pad00[0x24];
+    SubzoneTrafficTrigger** last; // +0x24
+    SubzoneTrafficTrigger** end;  // +0x28
+};
+
+extern "C" TriggerOwner* DAT_00460C24;
+extern "C" void* __cdecl sub_00025120(unsigned int size);
+extern "C" void __cdecl sub_0008EE10(ChunkFile* file, char* buffer, int size); // reads a string
+extern "C" unsigned int __cdecl sub_0006C370(const char* name, int a2);       // a name's id
+
+class SubzoneTrafficTriggerLoader
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06(void** object, unsigned int* uid, ChunkFile* file, void* store);
+};
+
+void SubzoneTrafficTriggerLoader::vfunc_06(void** object, unsigned int* uid, ChunkFile* file, void* store)
+{
+    HeapScope heap;
+    char name[256];
+    unsigned int value;
+
+    heap.sub_00024AB0(9);
+    SubzoneTrafficTrigger* trigger = (SubzoneTrafficTrigger*)sub_00025120(12);
+
+    sub_0008EE10(file, name, 256);
+    trigger->nameId = sub_0006C370(name, 0);
+
+    file->stream->sub_001FDA90(&value, 1, 4, 1);
+    trigger->m_Field00 = value;
+    for (int i = 0; i < 2; i++)
+    {
+        file->stream->sub_001FDA90(&value, 1, 4, 1);
+        trigger->m_Field08[i] = (unsigned short)value;
+    }
+
+    TriggerOwner* owner = DAT_00460C24;
+    if (owner->last < owner->end)
+    {
+        ::new (owner->last++) SubzoneTrafficTrigger*(trigger);
+    }
+    heap.sub_00024AD0();
+}
+
 // [TODO] 0x001AFB80 sub_001AFB80 (64 B)
 // [TODO] 0x001AFBC0 sub_001AFBC0 (166 B)
 // [TODO] 0x001AFC70 sub_001AFC70 (425 B)
@@ -259853,7 +260412,52 @@ int Class_002006A0::sub_002006A0(int a1, int a2, int a3)
 
 // [TODO] 0x002006D0 sub_002006D0 (41 B)
 // [TODO] 0x00200700 sub_00200700 (277 B)
-// [TODO] 0x00200820 sub_00200820 (195 B)
+// ============================================================================
+// [VERIFIED] sub_00200820 (0x00200820, 195 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_00243310 (0x00243310), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: xb
+// va: 0x00200820
+// what: Sets the matrix to a reflection in a plane, given as its normal and its distance from the origin.
+// tool: Claude Opus 5.5 (from the bytes, with the examiner's description of the text)
+
+// A four-number vector.
+struct Vector4
+{
+    float x, y, z, w;
+};
+
+// A 4x4 matrix stored by rows; row 3 is the translation.
+class Matrix
+{
+public:
+    void SetReflection(const Vector4& p);
+    float m[4][4];
+};
+
+void Matrix::SetReflection(const Vector4& p)
+{
+    float d = 2.0f * p.w;
+    m[0][0] = 1.0f - 2.0f * p.x * p.x;
+    m[0][1] = -2.0f * (p.y * p.x);
+    m[0][2] = -2.0f * (p.z * p.x);
+    m[0][3] = 0.0f;
+    m[1][0] = -2.0f * (p.x * p.y);
+    m[1][1] = 1.0f - 2.0f * p.y * p.y;
+    m[1][2] = -2.0f * (p.z * p.y);
+    m[1][3] = 0.0f;
+    m[2][0] = -2.0f * (p.x * p.z);
+    m[2][1] = -2.0f * (p.y * p.z);
+    m[2][2] = 1.0f - 2.0f * p.z * p.z;
+    m[2][3] = 0.0f;
+    m[3][0] = d * p.x;
+    m[3][1] = d * p.y;
+    m[3][2] = d * p.z;
+    m[3][3] = 1.0f;
+}
+
 // ============================================================================
 // [VERIFIED] sub_002008F0 (0x002008F0, 111 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
@@ -260034,7 +260638,62 @@ void Matrix::TransformDirection(const Vector3& in, Vector3& out) const
 }
 
 // [TODO] 0x00200C40 sub_00200C40 (517 B)
-// [TODO] 0x00200E50 sub_00200E50 (380 B)
+// ============================================================================
+// [VERIFIED] sub_00200E50 (0x00200E50, 380 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_002439B0 (0x002439B0), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: xb
+// va: 0x00200E50
+// what: Sets the matrix to the product of two matrices that only rotate, scale and move (computed into a copy, so either may be this one).
+// tool: Claude Opus 5.5 (from the bytes, with the examiner's description of the text)
+
+extern "C" double __cdecl sin(double x);
+extern "C" double __cdecl cos(double x);
+extern "C" double __cdecl sqrt(double x);
+#pragma intrinsic(sin, cos, sqrt)
+
+class Matrix;
+
+// A three-number vector.
+class Vector3
+{
+public:
+
+    float x, y, z;
+};
+
+// A 4x4 matrix stored by rows; row 3 is the translation.
+class Matrix
+{
+public:
+    void SetAffineProduct(const Matrix& a, const Matrix& b);
+    float m[4][4];
+};
+
+void Matrix::SetAffineProduct(const Matrix& a, const Matrix& b)
+{
+    Matrix t;
+    t.m[0][0] = (a.m[0][0] * b.m[0][0]) + (a.m[0][1] * b.m[1][0]) + (a.m[0][2] * b.m[2][0]);
+    t.m[0][1] = (a.m[0][0] * b.m[0][1]) + (a.m[0][1] * b.m[1][1]) + (a.m[0][2] * b.m[2][1]);
+    t.m[0][2] = (a.m[0][0] * b.m[0][2]) + (a.m[0][1] * b.m[1][2]) + (a.m[0][2] * b.m[2][2]);
+    t.m[0][3] = 0.0f;
+    t.m[1][0] = (a.m[1][0] * b.m[0][0]) + (a.m[1][1] * b.m[1][0]) + (a.m[1][2] * b.m[2][0]);
+    t.m[1][1] = (a.m[1][0] * b.m[0][1]) + (a.m[1][1] * b.m[1][1]) + (a.m[1][2] * b.m[2][1]);
+    t.m[1][2] = (a.m[1][0] * b.m[0][2]) + (a.m[1][1] * b.m[1][2]) + (a.m[1][2] * b.m[2][2]);
+    t.m[1][3] = 0.0f;
+    t.m[2][0] = (a.m[2][0] * b.m[0][0]) + (a.m[2][1] * b.m[1][0]) + (a.m[2][2] * b.m[2][0]);
+    t.m[2][1] = (a.m[2][0] * b.m[0][1]) + (a.m[2][1] * b.m[1][1]) + (a.m[2][2] * b.m[2][1]);
+    t.m[2][2] = (a.m[2][0] * b.m[0][2]) + (a.m[2][1] * b.m[1][2]) + (a.m[2][2] * b.m[2][2]);
+    t.m[2][3] = 0.0f;
+    t.m[3][0] = (a.m[3][0] * b.m[0][0]) + (a.m[3][1] * b.m[1][0]) + (a.m[3][2] * b.m[2][0]) + b.m[3][0];
+    t.m[3][1] = (a.m[3][0] * b.m[0][1]) + (a.m[3][1] * b.m[1][1]) + (a.m[3][2] * b.m[2][1]) + b.m[3][1];
+    t.m[3][2] = (a.m[3][0] * b.m[0][2]) + (a.m[3][1] * b.m[1][2]) + (a.m[3][2] * b.m[2][2]) + b.m[3][2];
+    t.m[3][3] = 1.0f;
+    *this = t;
+}
+
 // ============================================================================
 // [VERIFIED] sub_00200FD0 (0x00200FD0, 116 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
@@ -260088,7 +260747,79 @@ void Matrix::SetProduct(const Matrix& a, const Matrix& b)
     *this = t;
 }
 
-// [TODO] 0x00201050 sub_00201050 (231 B)
+// ============================================================================
+// [VERIFIED] sub_00201050 (0x00201050, 231 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_00243BB0 (0x00243BB0), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: xb
+// va: 0x00201050
+// what: Sets the matrix's rotation part to a turn by an angle about an axis (no turn when the angle is nearly zero).
+// tool: Claude Opus 5.5 (from the bytes)
+
+extern "C" double __cdecl sin(double x);
+extern "C" double __cdecl cos(double x);
+#pragma intrinsic(sin, cos)
+
+namespace math
+{
+    // A three-number vector.
+    class Vector
+    {
+    public:
+        float x, y, z;
+    };
+}
+
+// The size of a number, by clearing its sign bit.
+inline float Abs(float f)
+{
+    int i = *(int*)&f;
+    i &= 0x7FFFFFFF;
+    return *(float*)&i;
+}
+
+// A 4x4 matrix stored by rows; row 3 is the translation.
+class Matrix
+{
+public:
+    void sub_00201050(const math::Vector& axis, float angle);
+    float m[4][4];
+};
+
+void Matrix::sub_00201050(const math::Vector& axis, float angle)
+{
+    if (Abs(angle) <= 1e-5f)
+    {
+        m[0][0] = 1.0f;
+        m[0][1] = 0.0f;
+        m[0][2] = 0.0f;
+        m[1][0] = 0.0f;
+        m[1][1] = 1.0f;
+        m[1][2] = 0.0f;
+        m[2][0] = 0.0f;
+        m[2][1] = 0.0f;
+        m[2][2] = 1.0f;
+        return;
+    }
+    float x = axis.x;
+    float y = axis.y;
+    float z = axis.z;
+    float s = (float)sin(-angle);
+    float c = (float)cos(-angle);
+    float t = 1.0f - c;
+    m[0][0] = t * x * x + c;
+    m[1][1] = t * y * y + c;
+    m[2][2] = t * z * z + c;
+    m[0][1] = t * x * y + s * z;
+    m[1][0] = t * x * y - s * z;
+    m[0][2] = t * x * z - s * y;
+    m[2][0] = t * x * z + s * y;
+    m[1][2] = t * y * z + s * x;
+    m[2][1] = t * y * z - s * x;
+}
+
 // ============================================================================
 // [VERIFIED] sub_00201140 (0x00201140, 85 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
@@ -297321,7 +298052,54 @@ void Class_0025DDB0::sub_0025DDB0(int a1)
     }
 }
 
-// [TODO] 0x0025DE10 sub_0025DE10 (36 B)
+// ============================================================================
+// [VERIFIED] sub_0025DE10 (0x0025DE10, 36 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_0029A8E0 (0x0029A8E0), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: xb
+// va: 0x0025DE10
+// what: Clears the current shader: forgets it (and marks the cached pass as none, -1), then tells the old one, if any, through its virtual at +0x34.
+// tool: Claude Opus 5.5 (from the bytes and the examiner's shape)
+
+namespace pure3d {
+
+class d3dShader
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13(); // +0x34: no longer the current shader
+};
+
+}
+
+extern "C" pure3d::d3dShader* DAT_0048E154; // the current shader
+extern "C" int DAT_0042D108;                // its current pass
+
+extern "C" void __cdecl sub_0025DE10()
+{
+    pure3d::d3dShader* old = DAT_0048E154;
+    DAT_0042D108 = -1;
+    DAT_0048E154 = 0;
+    if (old)
+    {
+        old->vfunc_13();
+    }
+}
+
 // ============================================================================
 // [VERIFIED] sub_0025DE40 (0x0025DE40, 32 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -327686,7 +328464,204 @@ void Class_00281710::sub_00281710()
 }
 
 // [TODO] 0x00281730 sub_00281730 (82 B)
-// [TODO] 0x00281790 sub_00281790 (683 B)
+// ============================================================================
+// [VERIFIED] sub_00281790 (0x00281790, 683 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_002BE790 (0x002BE790), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: xb
+// va: 0x00281790
+// what: Reads from a compressed file through its read cache, refilling it from the drive and copying or decoding blocks, and keeps its place for the next read.
+// tool: Claude Opus 5.5 (from the bytes and the examiner's card and field notes)
+
+#include <string.h>
+
+extern "C" unsigned int __cdecl sub_0020DBE0(unsigned int value, unsigned int sector); // round down to the sector
+extern "C" unsigned int __cdecl sub_0020DC00(unsigned int value, unsigned int sector); // round up to the sector
+extern "C" void __cdecl sub_0028E840(const unsigned char* input, unsigned int inputSize, unsigned char* output,
+                                     unsigned int outputSize, unsigned int fullSize); // Radical's LZ decoder
+
+class Drive
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    // +0x38: read (the three forwarded arguments, file position, buffer, size, bytes read, 1)
+    virtual int vfunc_14(int a1, int a2, int a3, unsigned int position, unsigned char* buffer,
+                         unsigned int size, unsigned int* bytesRead, int a8);
+};
+
+// The head of each block in the stream.
+struct BlockHeader
+{
+    unsigned short storedSize;  // 0 for a plain block
+    unsigned short decodedSize;
+};
+
+class ReadCache
+{
+public:
+    int sub_00281790(Drive* drive, int a1, int a2, int a3, unsigned int position, unsigned char* destination,
+                     unsigned int size, unsigned int* bytesRead, int a8);
+
+    int m_Field00;
+    unsigned int m_Base;      // +0x04: where the compressed stream starts in the file
+    unsigned int m_Position;  // +0x08: position in the decoded stream
+    unsigned int m_Size;      // +0x0C: decoded size
+    unsigned int m_Block;     // +0x10: file offset of the current block's header
+    unsigned int m_Delivered; // +0x14: decoded bytes of the current block already given out
+    unsigned int m_End;       // +0x18: end of the compressed stream
+    int m_Field1C;
+    unsigned int m_Sector;    // +0x20
+    unsigned char* m_Buffer;  // +0x24
+    unsigned int m_Capacity;  // +0x28
+};
+
+int ReadCache::sub_00281790(Drive* drive, int a1, int a2, int a3, unsigned int position,
+                            unsigned char* destination, unsigned int size, unsigned int* bytesRead, int a8)
+{
+    if (position > m_Size)
+    {
+        *bytesRead = size;
+        return 1;
+    }
+
+    unsigned int remaining = size;
+    if (position + size > m_Size)
+    {
+        remaining = m_Size - position;
+    }
+
+    unsigned int at = m_Position;
+    unsigned int block = m_Block;
+    unsigned int delivered = m_Delivered;
+    unsigned int valid = 0;
+
+    unsigned char* to = destination;
+    while (remaining > 0)
+    {
+        unsigned int aligned = sub_0020DBE0(block, m_Sector);
+        unsigned int room = m_Capacity;
+        unsigned int available = m_End - aligned;
+        if (delivered > 0)
+        {
+            room -= sub_0020DC00(delivered, m_Sector);
+        }
+        if (available < room)
+        {
+            room = available;
+        }
+
+        unsigned int readSize = sub_0020DC00(room - valid, m_Sector);
+        unsigned int got;
+        int status = drive->vfunc_14(a1, a2, a3, m_Base + aligned + valid, m_Buffer + valid, readSize, &got, 1);
+        if (status != 1)
+        {
+            return status;
+        }
+
+        unsigned char* header = m_Buffer - aligned + block;
+        unsigned char* limit = m_Buffer + room;
+
+        while (remaining > 0)
+        {
+            if (header + 4 >= limit)
+            {
+                break;
+            }
+            BlockHeader* h = (BlockHeader*)header;
+            unsigned short decoded = h->decodedSize;
+            unsigned short stored = h->storedSize;
+            if (stored == 0)
+            {
+                if (header + 4 + decoded > limit)
+                {
+                    break;
+                }
+            }
+            else if (stored > 0)
+            {
+                if (header + 4 + stored > limit)
+                {
+                    break;
+                }
+            }
+
+            unsigned int left = decoded - delivered;
+            unsigned int n = left;
+            if (n > remaining)
+            {
+                n = remaining;
+            }
+
+            unsigned char* out = to;
+            if (delivered)
+            {
+                out = limit;
+            }
+
+            if (stored == 0)
+            {
+                stored = decoded;
+                memcpy(out, header + 4, delivered + n);
+            }
+            else
+            {
+                sub_0028E840(header + 4, stored, out, delivered + n, decoded);
+            }
+
+            if (delivered)
+            {
+                memcpy(to, out + delivered, n);
+            }
+
+            if (n != left)
+            {
+                delivered = n; // the game keeps n here, not delivered + n
+            }
+            else
+            {
+                delivered = 0;
+                block = block + stored + 4;
+                header = header + stored + 4;
+            }
+
+            at += n;
+            to += n;
+            remaining -= n;
+        }
+
+        if (remaining && header != limit)
+        {
+            valid = sub_0020DC00(limit - header, m_Sector);
+            memcpy(m_Buffer, limit - valid, valid);
+        }
+        else
+        {
+            valid = 0;
+        }
+    }
+
+    m_Position = at;
+    m_Block = block;
+    m_Delivered = delivered;
+    *bytesRead = size;
+    return 1;
+}
+
 // [TODO] 0x00281A40 sub_00281A40 (124 B)
 // [TODO] 0x00281AC0 sub_00281AC0 (26 B)
 // ============================================================================
@@ -334724,7 +335699,150 @@ unsigned short __cdecl sub_0028E830(void)
     return 1304;
 }
 
-// [TODO] 0x0028E840 sub_0028E840 (540 B)
+// ============================================================================
+// [VERIFIED] sub_0028E840 (0x0028E840, 540 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_002CBE60 (0x002CBE60), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: xb
+// va: 0x0028E840
+// what: Unpacks data packed with Radical's LZ format (runs of bytes and copies from up to 4 KB back); stops at the output size, cutting the last copy if needed.
+// tool: Claude Opus 5.5 (from the bytes, with the examiner's description of the format)
+
+void __cdecl sub_0028E840(const unsigned char* input, unsigned int inputSize, unsigned char* output,
+                          unsigned int outputSize, unsigned int fullSize)
+{
+    unsigned int count = 0;
+    if (outputSize == fullSize)
+    {
+        while (count < outputSize)
+        {
+            unsigned int token = *input++;
+            if (token > 15)
+            {
+                int length = token & 15;
+                if (length == 0)
+                {
+                    length = 15;
+                    while (*input == 0)
+                    {
+                        length += 255;
+                        input++;
+                    }
+                    length += *input++;
+                }
+                int distance = (token >> 4) | (*input++ << 4);
+                const unsigned char* source = output - distance;
+                int quarter = length >> 2;
+                length -= quarter << 2;
+                do
+                {
+                    *output++ = *source++;
+                    *output++ = *source++;
+                    *output++ = *source++;
+                    *output++ = *source++;
+                    count += 4;
+                } while (--quarter);
+                while (length)
+                {
+                    *output++ = *source++;
+                    count++;
+                    length--;
+                }
+            }
+            else
+            {
+                int run = token;
+                if (run == 0)
+                {
+                    while (*input == 0)
+                    {
+                        run += 255;
+                        input++;
+                    }
+                    run += *input++;
+                    *output++ = *input++;
+                    *output++ = *input++;
+                    *output++ = *input++;
+                    *output++ = *input++;
+                    *output++ = *input++;
+                    *output++ = *input++;
+                    *output++ = *input++;
+                    *output++ = *input++;
+                    *output++ = *input++;
+                    *output++ = *input++;
+                    *output++ = *input++;
+                    *output++ = *input++;
+                    *output++ = *input++;
+                    *output++ = *input++;
+                    *output++ = *input++;
+                    count += 15;
+                }
+                do
+                {
+                    *output++ = *input++;
+                    count++;
+                } while (--run);
+            }
+        }
+    }
+    else
+    {
+        while (count < outputSize)
+        {
+            unsigned int token = *input++;
+            if (token > 15)
+            {
+                int length = token & 15;
+                if (length == 0)
+                {
+                    length = 15;
+                    while (*input == 0)
+                    {
+                        length += 255;
+                        input++;
+                    }
+                    length += *input++;
+                }
+                int distance = (token >> 4) | (*input++ << 4);
+                const unsigned char* source = output - distance;
+                int left = outputSize - count;
+                if (length > left)
+                    length = left;
+                while (length)
+                {
+                    *output++ = *source++;
+                    count++;
+                    length--;
+                }
+            }
+            else
+            {
+                int run = token;
+                if (run == 0)
+                {
+                    run = 15;
+                    while (*input == 0)
+                    {
+                        run += 255;
+                        input++;
+                    }
+                    run += *input++;
+                }
+                int left = outputSize - count;
+                if (run > left)
+                    run = left;
+                do
+                {
+                    *output++ = *input++;
+                    count++;
+                } while (--run);
+            }
+        }
+    }
+}
+
 // ============================================================================
 // [VERIFIED] sub_0028EA60 (0x0028EA60, 17 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4

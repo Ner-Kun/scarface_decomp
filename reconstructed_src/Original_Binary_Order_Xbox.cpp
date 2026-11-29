@@ -1,8 +1,8 @@
 // ============================================================================
 // SCARFACE: THE WORLD IS YOURS — Retail Xbox default.xbe, every function in address order
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 12,035 of 22,362 functions matched (53.82%). NOT COMPLETE YET.
-// The 10,327 still to do are listed in their place below as "// [TODO] address name (size)"
+// PROGRESS: 12,098 of 22,362 functions matched (54.10%). NOT COMPLETE YET.
+// The 10,264 still to do are listed in their place below as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -13573,7 +13573,114 @@ Class_00029340* Class_00029340::sub_00029340()
     return this;
 }
 
-// [TODO] 0x00029360 GameGroupLoader::vfunc_06 (184 B)
+// ============================================================================
+// [VERIFIED] GameGroupLoader::vfunc_06 (0x00029360, 184 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: Loads a game group: makes a list with room for 32 entries, lets the group reader fill it, adds every entry to the store by its id, then frees the list.
+// ============================================================================
+// bin: xb
+// va: 0x00029360
+// what: Loads a game group: makes a list with room for 32 entries, lets the group reader fill it, adds every entry to the store by its id, then frees the list.
+// tool: Claude Opus 5.5 (from the bytes)
+
+class ChunkFile;
+
+// What the reader puts in the list; +0x08 is its id.
+struct LoadedEntity
+{
+    int m_Field00;
+    int m_Field04;
+    unsigned int uid;
+};
+
+class EntityStore
+{
+public:
+    void sub_0023FA10(unsigned int uid, LoadedEntity* entity);
+};
+
+// Sets which memory heap new allocations come from while it is alive.
+class HeapScope
+{
+public:
+    void sub_00026EC0(int heap);
+    void sub_00026EE0();
+    int m_Field00;
+};
+
+// A growable list of pointers: first, one past the last, end of the room.
+struct EntityList
+{
+    LoadedEntity** first;
+    LoadedEntity** last;
+    LoadedEntity** end;
+};
+
+extern "C" void* __cdecl sub_00027590(unsigned int size);
+extern "C" void __cdecl sub_00027600(void* memory);
+extern "C" void __cdecl sub_00029200(LoadedEntity** object, unsigned int* uid, ChunkFile* file, int context, EntityList* list);
+extern "C" int __cdecl sub_0002CAD0();
+
+class GameGroupLoader
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06(LoadedEntity** object, unsigned int* uid, ChunkFile* file, EntityStore* store);
+};
+
+void GameGroupLoader::vfunc_06(LoadedEntity** object, unsigned int* uid, ChunkFile* file, EntityStore* store)
+{
+    HeapScope heap;
+    heap.sub_00026EC0(1);
+
+    EntityList* made = (EntityList*)sub_00027590(16);
+    EntityList* list = 0;
+    if (made)
+    {
+        LoadedEntity** room = (LoadedEntity**)sub_00027590(128);
+        made->first = room;
+        if (room)
+        {
+            made->last = room;
+            made->end = room + 32;
+        }
+        else
+        {
+            made->last = (LoadedEntity**)list;
+            made->end = (LoadedEntity**)list;
+        }
+        list = made;
+    }
+    heap.sub_00026EE0();
+
+    sub_00029200(object, uid, file, sub_0002CAD0(), list);
+
+    LoadedEntity** it = list->first;
+    LoadedEntity** last = list->last;
+    if (it != last)
+    {
+        EntityStore* s = store;
+        do
+        {
+            s->sub_0023FA10((*it)->uid, *it);
+            it++;
+        } while (it != last);
+    }
+
+    LoadedEntity** first = list->first;
+    list->last = list->first;
+    if (list->first)
+    {
+        sub_00027600(first);
+    }
+    sub_00027600(list);
+}
+
 // ============================================================================
 // [VERIFIED] sub_00029420 (0x00029420, 21 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -21186,7 +21293,50 @@ Class_00031F60* Class_00031F60::sub_00031F60()
 }
 
 // [TODO] 0x00031F80 sub_00031F80 (1336 B)
-// [TODO] 0x000324C0 NavMeshLoader::vfunc_06 (45 B)
+// ============================================================================
+// [VERIFIED] NavMeshLoader::vfunc_06 (0x000324C0, 45 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: Loads a navigation mesh from its chunk and hands back the new object and its id (nothing when it fails).
+// ============================================================================
+// bin: xb
+// va: 0x000324C0
+// what: Loads a navigation mesh from its chunk and hands back the new object and its id (nothing when it fails).
+// tool: Claude Opus 5.5 (from the bytes)
+
+class ChunkFile;
+class EntityStore;
+
+// What the loader makes; +0x08 is its id.
+struct LoadedEntity
+{
+    int m_Field00;
+    int m_Field04;
+    unsigned int uid;
+};
+
+class NavMeshLoader
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06(LoadedEntity** object, unsigned int* uid, ChunkFile* file, EntityStore* store);
+    LoadedEntity* sub_00031F80(ChunkFile* file, EntityStore* store);
+};
+
+void NavMeshLoader::vfunc_06(LoadedEntity** object, unsigned int* uid, ChunkFile* file, EntityStore* store)
+{
+    LoadedEntity* e = sub_00031F80(file, store);
+    if (e && object && uid)
+    {
+        *object = e;
+        *uid = e->uid;
+    }
+}
+
 // ============================================================================
 // [VERIFIED] sub_000324F0 (0x000324F0, 42 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -22405,7 +22555,51 @@ L_37:
 // [TODO] 0x0003C980 sub_0003C980 (148 B)
 // [TODO] 0x0003CA20 sub_0003CA20 (1254 B)
 // [TODO] 0x0003CF10 sub_0003CF10 (490 B)
-// [TODO] 0x0003D100 RoadGraphLoader::vfunc_06 (45 B)
+// ============================================================================
+// [VERIFIED] RoadGraphLoader::vfunc_06 (0x0003D100, 45 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as NavMeshLoader::vfunc_06 (0x000324C0), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: xb
+// va: 0x0003D100
+// what: Loads a navigation mesh from its chunk and hands back the new object and its id (nothing when it fails).
+// tool: Claude Opus 5.5 (from the bytes)
+
+class ChunkFile;
+class EntityStore;
+
+// What the loader makes; +0x08 is its id.
+struct LoadedEntity
+{
+    int m_Field00;
+    int m_Field04;
+    unsigned int uid;
+};
+
+class RoadGraphLoader
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06(LoadedEntity** object, unsigned int* uid, ChunkFile* file, EntityStore* store);
+    LoadedEntity* sub_0003CF10(ChunkFile* file, EntityStore* store);
+};
+
+void RoadGraphLoader::vfunc_06(LoadedEntity** object, unsigned int* uid, ChunkFile* file, EntityStore* store)
+{
+    LoadedEntity* e = sub_0003CF10(file, store);
+    if (e && object && uid)
+    {
+        *object = e;
+        *uid = e->uid;
+    }
+}
+
 // ============================================================================
 // [VERIFIED] RoadGraph::vfunc_03 (0x0003D130, 30 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -37222,7 +37416,58 @@ void Class_00062460::sub_00062460()
     sub_000227E0();
 }
 
-// [TODO] 0x000624E0 MemorySectionLoader::vfunc_06 (107 B)
+// ============================================================================
+// [VERIFIED] MemorySectionLoader::vfunc_06 (0x000624E0, 107 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: Reads a memory section's name (a length byte, then the text) from its chunk and prints "MemorySection : name" and a line of stars; it makes no object.
+// ============================================================================
+// bin: xb
+// va: 0x000624E0
+// what: Reads a memory section's name (a length byte, then the text) from its chunk and prints "MemorySection : name" and a line of stars; it makes no object.
+// tool: Claude Opus 5.5 (from the bytes)
+
+class DataStream
+{
+public:
+    void sub_00240570(void* buffer, int count, int size, int swap);
+};
+
+class ChunkFile
+{
+public:
+    char m_pad000[0x284];
+    DataStream* stream; // +0x284
+};
+
+// The game's debug print (printf-style).
+extern "C" void __cdecl sub_002FC97D(const char* format, ...);
+
+class MemorySectionLoader
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06(void** object, unsigned int* uid, ChunkFile* file, void* store);
+};
+
+void MemorySectionLoader::vfunc_06(void** object, unsigned int* uid, ChunkFile* file, void* store)
+{
+    char name[256];
+    unsigned char length;
+
+    file->stream->sub_00240570(&length, 1, 1, 1);
+    int size = length;
+    file->stream->sub_00240570(name, size, 1, 1);
+    name[size] = 0;
+
+    sub_002FC97D("MemorySection : %s\n", name);
+    sub_002FC97D("*******************************\n");
+}
+
 // ============================================================================
 // [VERIFIED] sub_00062550 (0x00062550, 27 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -55509,7 +55754,98 @@ Class_00092860* Class_00092860::sub_00092860()
 // [TODO] 0x00092BD0 sub_00092BD0 (194 B)
 // [TODO] 0x00092CA0 sub_00092CA0 (219 B)
 // [TODO] 0x00092D80 sub_00092D80 (93 B)
-// [TODO] 0x00092DE0 StreamPackageLoader::vfunc_06 (192 B)
+// ============================================================================
+// [VERIFIED] StreamPackageLoader::vfunc_06 (0x00092DE0, 192 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: Loads a stream package: reads its name, makes the package, adds it to the package list if there is room, and keeps the low 16 bits of a value read at +0x1A.
+// ============================================================================
+// bin: xb
+// va: 0x00092DE0
+// what: Loads a stream package: reads its name, makes the package, adds it to the package list if there is room, and keeps the low 16 bits of a value read at +0x1A.
+// tool: Claude Opus 5.5 (from the bytes)
+
+#include <new>
+
+class DataStream
+{
+public:
+    void sub_00240570(void* buffer, int count, int size, int swap);
+};
+
+class ChunkFile
+{
+public:
+    char m_pad000[0x284];
+    DataStream* stream; // +0x284
+};
+
+class StreamPackage
+{
+public:
+    StreamPackage* sub_00091BC0(const char* name, int a2, int a3, int a4, int a5); // its constructor
+    char m_pad00[0x1A];
+    unsigned short m_Field1A; // +0x1A
+};
+
+// A list with fixed room: first, one past the last, end of the room.
+struct StreamPackageList
+{
+    StreamPackage** first;
+    StreamPackage** last;
+    StreamPackage** end;
+};
+
+extern "C" int __cdecl sub_00090440();                        // the heap to allocate in
+extern "C" void* __cdecl sub_000275B0(unsigned int size, int heap);
+extern "C" StreamPackageList* __cdecl sub_000903D0(int which);
+
+class StreamPackageLoader
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06(void** object, unsigned int* uid, ChunkFile* file, void* store);
+};
+
+void StreamPackageLoader::vfunc_06(void** object, unsigned int* uid, ChunkFile* file, void* store)
+{
+    char name[256];
+    unsigned char length;
+
+    file->stream->sub_00240570(&length, 1, 1, 1);
+    int size = length;
+    file->stream->sub_00240570(name, size, 1, 1);
+    name[size] = 0;
+
+    StreamPackage* made = (StreamPackage*)sub_000275B0(40, sub_00090440());
+    StreamPackage* package;
+    if (made)
+    {
+        package = made->sub_00091BC0(name, 0, 0, 0, 0);
+    }
+    else
+    {
+        package = 0;
+    }
+
+    StreamPackageList* list = sub_000903D0(1);
+    if (list->last < list->end)
+    {
+        ::new (list->last++) StreamPackage*(package);
+    }
+
+    unsigned int value;
+    file->stream->sub_00240570(&value, 1, 4, 1);
+    if (package)
+    {
+        package->m_Field1A = (unsigned short)value;
+    }
+}
+
 // [TODO] 0x00092EA0 sub_00092EA0 (395 B)
 // [TODO] 0x00093030 sub_00093030 (122 B)
 // ============================================================================
@@ -78623,7 +78959,50 @@ NISManager* NISManager::vfunc_00(int a1)
     return this;
 }
 
-// [TODO] 0x000CD850 NISPackageLoader::vfunc_06 (97 B)
+// ============================================================================
+// [VERIFIED] NISPackageLoader::vfunc_06 (0x000CD850, 97 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: The NIS package "loader" makes nothing: the first time it runs it measures a name string once (a function-level static), then it hands back no object and id 0.
+// ============================================================================
+// bin: xb
+// va: 0x000CD850
+// what: The NIS package "loader" makes nothing: the first time it runs it measures a name string once (a function-level static), then it hands back no object and id 0.
+// tool: Claude Opus 5.5 (from the bytes)
+
+#include <string.h>
+
+class ChunkFile;
+
+// The compiler's guard bits for this function's static, and the static itself.
+extern "C" unsigned int DAT_004870EC;
+extern "C" unsigned int DAT_004870E8;
+// A pointer to a name string.
+extern "C" const char* DAT_00424B5C;
+
+class NISPackageLoader
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06(void** object, unsigned int* uid, ChunkFile* file, void* store);
+};
+
+void NISPackageLoader::vfunc_06(void** object, unsigned int* uid, ChunkFile* file, void* store)
+{
+    // static unsigned int length = strlen(name); written out with the game's guard and static.
+    if (!(DAT_004870EC & 1))
+    {
+        DAT_004870EC |= 1;
+        DAT_004870E8 = strlen(DAT_00424B5C);
+    }
+    *uid = 0;
+    *object = 0;
+}
+
 // ============================================================================
 // [VERIFIED] NISPackage::vfunc_00 (0x000CD8C0, 7 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -208742,7 +209121,88 @@ LoadPackage* LoadPackage::vfunc_01(int a1)
     return this;
 }
 
-// [TODO] 0x001C64D0 LoadPackageIdentifierLoader::vfunc_06 (162 B)
+// ============================================================================
+// [VERIFIED] LoadPackageIdentifierLoader::vfunc_06 (0x001C64D0, 162 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: Reads a package name from its chunk, looks it up as a type-5 entry, and tells the package manager about the object it holds (or none).
+// ============================================================================
+// bin: xb
+// va: 0x001C64D0
+// what: Reads a package name from its chunk, looks it up as a type-5 entry, and tells the package manager about the object it holds (or none).
+// tool: Claude Opus 5.5 (from the bytes)
+
+class DataStream
+{
+public:
+    void sub_00240570(void* buffer, int count, int size, int swap);
+};
+
+class ChunkFile
+{
+public:
+    char m_pad000[0x284];
+    DataStream* stream; // +0x284
+};
+
+// The object an entry holds is reached through a second base class that starts at +0x40.
+struct PackageBase
+{
+    char m_pad00[0x40];
+};
+
+struct PackageInterface
+{
+    int m_Field00;
+};
+
+struct Package : PackageBase, PackageInterface
+{
+};
+
+struct NamedEntry
+{
+    int m_Field00;
+    PackageInterface* object; // +0x04
+};
+
+class PackageManager
+{
+public:
+    void sub_001C6E20(Package* package);
+};
+
+extern "C" PackageManager* DAT_0048E564;
+extern "C" NamedEntry* __cdecl sub_000925B0(const char* name, int type);
+
+class LoadPackageIdentifierLoader
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06(void** object, unsigned int* uid, ChunkFile* file, void* store);
+};
+
+void LoadPackageIdentifierLoader::vfunc_06(void** object, unsigned int* uid, ChunkFile* file, void* store)
+{
+    char name[256] = "";
+    unsigned char length;
+
+    file->stream->sub_00240570(&length, 1, 1, 1);
+    int size = length;
+    file->stream->sub_00240570(name, size, 1, 1);
+    name[size] = 0;
+
+    NamedEntry* entry = sub_000925B0(name, 5);
+    if (entry)
+    {
+        DAT_0048E564->sub_001C6E20(static_cast<Package*>(entry->object));
+    }
+}
+
 // [TODO] 0x001C6580 LoadPackageChunkLoader::vfunc_06 (1020 B)
 // ============================================================================
 // [VERIFIED] sub_001C6980 (0x001C6980, 27 B)
@@ -227708,7 +228168,99 @@ Class_001E8890* Class_001E8890::sub_001E8890()
     return this;
 }
 
-// [TODO] 0x001E88B0 SubzoneTrafficTriggerLoader::vfunc_06 (196 B)
+// ============================================================================
+// [VERIFIED] SubzoneTrafficTriggerLoader::vfunc_06 (0x001E88B0, 196 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: Loads a subzone traffic trigger: reads its name's id, a value and two 16-bit values, and adds it to the global trigger list if there is room.
+// ============================================================================
+// bin: xb
+// va: 0x001E88B0
+// what: Loads a subzone traffic trigger: reads its name's id, a value and two 16-bit values, and adds it to the global trigger list if there is room.
+// tool: Claude Opus 5.5 (from the bytes)
+
+#include <new>
+
+class DataStream
+{
+public:
+    void sub_00240570(void* buffer, int count, int size, int swap);
+};
+
+class ChunkFile
+{
+public:
+    char m_pad000[0x284];
+    DataStream* stream; // +0x284
+};
+
+// Sets which memory heap new allocations come from until it is ended.
+class HeapScope
+{
+public:
+    void sub_00026EC0(int heap);
+    void sub_00026EE0();
+    int m_Field00;
+};
+
+struct SubzoneTrafficTrigger
+{
+    unsigned int m_Field00;
+    unsigned int nameId;        // +0x04
+    unsigned short m_Field08[2]; // +0x08
+};
+
+struct TriggerOwner
+{
+    char m_pad00[0x24];
+    SubzoneTrafficTrigger** last; // +0x24
+    SubzoneTrafficTrigger** end;  // +0x28
+};
+
+extern "C" TriggerOwner* DAT_0048F740;
+extern "C" void* __cdecl sub_00027590(unsigned int size);
+extern "C" void __cdecl sub_0009A680(ChunkFile* file, char* buffer, int size); // reads a string
+extern "C" unsigned int __cdecl sub_00076DF0(const char* name, int a2);       // a name's id
+
+class SubzoneTrafficTriggerLoader
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06(void** object, unsigned int* uid, ChunkFile* file, void* store);
+};
+
+void SubzoneTrafficTriggerLoader::vfunc_06(void** object, unsigned int* uid, ChunkFile* file, void* store)
+{
+    HeapScope heap;
+    char name[256];
+    unsigned int value;
+
+    heap.sub_00026EC0(9);
+    SubzoneTrafficTrigger* trigger = (SubzoneTrafficTrigger*)sub_00027590(12);
+
+    sub_0009A680(file, name, 256);
+    trigger->nameId = sub_00076DF0(name, 0);
+
+    file->stream->sub_00240570(&value, 1, 4, 1);
+    trigger->m_Field00 = value;
+    for (int i = 0; i < 2; i++)
+    {
+        file->stream->sub_00240570(&value, 1, 4, 1);
+        trigger->m_Field08[i] = (unsigned short)value;
+    }
+
+    TriggerOwner* owner = DAT_0048F740;
+    if (owner->last < owner->end)
+    {
+        ::new (owner->last++) SubzoneTrafficTrigger*(trigger);
+    }
+    heap.sub_00026EE0();
+}
+
 // [TODO] 0x001E8980 sub_001E8980 (511 B)
 // [TODO] 0x001E8B80 sub_001E8B80 (137 B)
 // ============================================================================
@@ -283877,7 +284429,51 @@ void Matrix::SetUniformScale(float scale)
 }
 
 // [TODO] 0x002431F0 sub_002431F0 (277 B)
-// [TODO] 0x00243310 sub_00243310 (195 B)
+// ============================================================================
+// [VERIFIED] sub_00243310 (0x00243310, 195 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: Sets the matrix to a reflection in a plane, given as its normal and its distance from the origin.
+// ============================================================================
+// bin: xb
+// va: 0x00243310
+// what: Sets the matrix to a reflection in a plane, given as its normal and its distance from the origin.
+// tool: Claude Opus 5.5 (from the bytes, with the examiner's description of the text)
+
+// A four-number vector.
+struct Vector4
+{
+    float x, y, z, w;
+};
+
+// A 4x4 matrix stored by rows; row 3 is the translation.
+class Matrix
+{
+public:
+    void SetReflection(const Vector4& p);
+    float m[4][4];
+};
+
+void Matrix::SetReflection(const Vector4& p)
+{
+    float d = 2.0f * p.w;
+    m[0][0] = 1.0f - 2.0f * p.x * p.x;
+    m[0][1] = -2.0f * (p.y * p.x);
+    m[0][2] = -2.0f * (p.z * p.x);
+    m[0][3] = 0.0f;
+    m[1][0] = -2.0f * (p.x * p.y);
+    m[1][1] = 1.0f - 2.0f * p.y * p.y;
+    m[1][2] = -2.0f * (p.z * p.y);
+    m[1][3] = 0.0f;
+    m[2][0] = -2.0f * (p.x * p.z);
+    m[2][1] = -2.0f * (p.y * p.z);
+    m[2][2] = 1.0f - 2.0f * p.z * p.z;
+    m[2][3] = 0.0f;
+    m[3][0] = d * p.x;
+    m[3][1] = d * p.y;
+    m[3][2] = d * p.z;
+    m[3][3] = 1.0f;
+}
+
 // ============================================================================
 // [VERIFIED] sub_002433E0 (0x002433E0, 111 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
@@ -284109,7 +284705,61 @@ void Matrix::TransformDirection(const Vector3& in, Vector3& out) const
 }
 
 // [TODO] 0x002437A0 sub_002437A0 (517 B)
-// [TODO] 0x002439B0 sub_002439B0 (380 B)
+// ============================================================================
+// [VERIFIED] sub_002439B0 (0x002439B0, 380 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: Sets the matrix to the product of two matrices that only rotate, scale and move (computed into a copy, so either may be this one).
+// ============================================================================
+// bin: xb
+// va: 0x002439B0
+// what: Sets the matrix to the product of two matrices that only rotate, scale and move (computed into a copy, so either may be this one).
+// tool: Claude Opus 5.5 (from the bytes, with the examiner's description of the text)
+
+extern "C" double __cdecl sin(double x);
+extern "C" double __cdecl cos(double x);
+extern "C" double __cdecl sqrt(double x);
+#pragma intrinsic(sin, cos, sqrt)
+
+class Matrix;
+
+// A three-number vector.
+class Vector3
+{
+public:
+
+    float x, y, z;
+};
+
+// A 4x4 matrix stored by rows; row 3 is the translation.
+class Matrix
+{
+public:
+    void SetAffineProduct(const Matrix& a, const Matrix& b);
+    float m[4][4];
+};
+
+void Matrix::SetAffineProduct(const Matrix& a, const Matrix& b)
+{
+    Matrix t;
+    t.m[0][0] = (a.m[0][0] * b.m[0][0]) + (a.m[0][1] * b.m[1][0]) + (a.m[0][2] * b.m[2][0]);
+    t.m[0][1] = (a.m[0][0] * b.m[0][1]) + (a.m[0][1] * b.m[1][1]) + (a.m[0][2] * b.m[2][1]);
+    t.m[0][2] = (a.m[0][0] * b.m[0][2]) + (a.m[0][1] * b.m[1][2]) + (a.m[0][2] * b.m[2][2]);
+    t.m[0][3] = 0.0f;
+    t.m[1][0] = (a.m[1][0] * b.m[0][0]) + (a.m[1][1] * b.m[1][0]) + (a.m[1][2] * b.m[2][0]);
+    t.m[1][1] = (a.m[1][0] * b.m[0][1]) + (a.m[1][1] * b.m[1][1]) + (a.m[1][2] * b.m[2][1]);
+    t.m[1][2] = (a.m[1][0] * b.m[0][2]) + (a.m[1][1] * b.m[1][2]) + (a.m[1][2] * b.m[2][2]);
+    t.m[1][3] = 0.0f;
+    t.m[2][0] = (a.m[2][0] * b.m[0][0]) + (a.m[2][1] * b.m[1][0]) + (a.m[2][2] * b.m[2][0]);
+    t.m[2][1] = (a.m[2][0] * b.m[0][1]) + (a.m[2][1] * b.m[1][1]) + (a.m[2][2] * b.m[2][1]);
+    t.m[2][2] = (a.m[2][0] * b.m[0][2]) + (a.m[2][1] * b.m[1][2]) + (a.m[2][2] * b.m[2][2]);
+    t.m[2][3] = 0.0f;
+    t.m[3][0] = (a.m[3][0] * b.m[0][0]) + (a.m[3][1] * b.m[1][0]) + (a.m[3][2] * b.m[2][0]) + b.m[3][0];
+    t.m[3][1] = (a.m[3][0] * b.m[0][1]) + (a.m[3][1] * b.m[1][1]) + (a.m[3][2] * b.m[2][1]) + b.m[3][1];
+    t.m[3][2] = (a.m[3][0] * b.m[0][2]) + (a.m[3][1] * b.m[1][2]) + (a.m[3][2] * b.m[2][2]) + b.m[3][2];
+    t.m[3][3] = 1.0f;
+    *this = t;
+}
+
 // ============================================================================
 // [VERIFIED] sub_00243B30 (0x00243B30, 116 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
@@ -284162,7 +284812,78 @@ void Matrix::SetProduct(const Matrix& a, const Matrix& b)
     *this = t;
 }
 
-// [TODO] 0x00243BB0 sub_00243BB0 (231 B)
+// ============================================================================
+// [VERIFIED] sub_00243BB0 (0x00243BB0, 231 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: Sets the matrix's rotation part to a turn by an angle about an axis (no turn when the angle is nearly zero).
+// ============================================================================
+// bin: xb
+// va: 0x00243BB0
+// what: Sets the matrix's rotation part to a turn by an angle about an axis (no turn when the angle is nearly zero).
+// tool: Claude Opus 5.5 (from the bytes)
+
+extern "C" double __cdecl sin(double x);
+extern "C" double __cdecl cos(double x);
+#pragma intrinsic(sin, cos)
+
+namespace math
+{
+    // A three-number vector.
+    class Vector
+    {
+    public:
+        float x, y, z;
+    };
+}
+
+// The size of a number, by clearing its sign bit.
+inline float Abs(float f)
+{
+    int i = *(int*)&f;
+    i &= 0x7FFFFFFF;
+    return *(float*)&i;
+}
+
+// A 4x4 matrix stored by rows; row 3 is the translation.
+class Matrix
+{
+public:
+    void sub_00243BB0(const math::Vector& axis, float angle);
+    float m[4][4];
+};
+
+void Matrix::sub_00243BB0(const math::Vector& axis, float angle)
+{
+    if (Abs(angle) <= 1e-5f)
+    {
+        m[0][0] = 1.0f;
+        m[0][1] = 0.0f;
+        m[0][2] = 0.0f;
+        m[1][0] = 0.0f;
+        m[1][1] = 1.0f;
+        m[1][2] = 0.0f;
+        m[2][0] = 0.0f;
+        m[2][1] = 0.0f;
+        m[2][2] = 1.0f;
+        return;
+    }
+    float x = axis.x;
+    float y = axis.y;
+    float z = axis.z;
+    float s = (float)sin(-angle);
+    float c = (float)cos(-angle);
+    float t = 1.0f - c;
+    m[0][0] = t * x * x + c;
+    m[1][1] = t * y * y + c;
+    m[2][2] = t * z * z + c;
+    m[0][1] = t * x * y + s * z;
+    m[1][0] = t * x * y - s * z;
+    m[0][2] = t * x * z - s * y;
+    m[2][0] = t * x * z + s * y;
+    m[1][2] = t * y * z + s * x;
+    m[2][1] = t * y * z - s * x;
+}
+
 // ============================================================================
 // [VERIFIED] sub_00243CA0 (0x00243CA0, 85 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
@@ -297497,7 +298218,58 @@ Image* Image::vfunc_03(int a1)
 
 // [TODO] 0x00263A30 pure3d::Image8::vfunc_14 (206 B)
 // [TODO] 0x00263B00 pure3d::Image32::vfunc_14 (347 B)
-// [TODO] 0x00263C60 pure3d::ImageLoader::vfunc_06 (37 B)
+// ============================================================================
+// [VERIFIED] pure3d::ImageLoader::vfunc_06 (0x00263C60, 37 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: Loads an image from its chunk and hands back the new image and its id (nothing when it fails).
+// ============================================================================
+// bin: xb
+// va: 0x00263C60
+// what: Loads an image from its chunk and hands back the new image and its id (nothing when it fails).
+// tool: Claude Opus 5.5 (from the bytes)
+
+// This function keeps a frame pointer (push ebp; mov ebp, esp), so it is built with them on.
+#pragma optimize("y", off)
+
+class ChunkFile;
+
+// What the loader makes; +0x08 is its id.
+struct LoadedEntity
+{
+    int m_Field00;
+    int m_Field04;
+    unsigned int uid;
+};
+
+namespace pure3d {
+
+class ImageLoader
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06(LoadedEntity** object, unsigned int* uid, ChunkFile* file, void* store);
+    char m_pad04[0x14];
+    int m_Field18; // +0x18, passed to the image reader
+    LoadedEntity* sub_00263810(ChunkFile* file, int format);
+};
+
+void ImageLoader::vfunc_06(LoadedEntity** object, unsigned int* uid, ChunkFile* file, void* store)
+{
+    LoadedEntity* e = sub_00263810(file, m_Field18);
+    if (e)
+    {
+        *object = e;
+        *uid = e->uid;
+    }
+}
+
+}
+
 // [TODO] 0x00263C90 sub_00263C90 (84 B)
 // ============================================================================
 // [VERIFIED] pure3d::ImageLoader::vfunc_03 (0x00263CF0, 65 B)
@@ -297550,7 +298322,39 @@ ImageLoader* ImageLoader::vfunc_03(int a1)
 
 }
 
-// [TODO] 0x00263D40 sub_00263D40 (61 B)
+// ============================================================================
+// [VERIFIED] sub_00263D40 (0x00263D40, 61 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: The colour's grey level from 0 to 1: weighted red, green and blue (76, 149, 29 over 256) over 255
+// ============================================================================
+// bin: xb
+// va: 0x00263D40
+// what: The colour's grey level from 0 to 1: weighted red, green and blue (76, 149, 29 over 256) over 255
+// tool: claude
+
+// sub_00263D40 (0x00263D40, 61 bytes)
+// This function keeps a frame pointer (push ebp; mov ebp, esp), so it is built with them on.
+#pragma optimize("y", off)
+
+extern "C" float DAT_0039E9C0; // 1/255
+
+// A colour (one 32-bit word: alpha, red, green, blue from the top).
+struct pddiColour
+{
+    unsigned long c;
+
+    int Red() const { return (c >> 16) & 0xFF; }
+    int Green() const { return (c >> 8) & 0xFF; }
+    int Blue() const { return c & 0xFF; }
+
+    float sub_00263D40() const;
+};
+
+float pddiColour::sub_00263D40() const
+{
+    return (float)(((Green() * 149) >> 8) + ((Red() * 76) >> 8) + ((Blue() * 29) >> 8)) * DAT_0039E9C0;
+}
+
 // [TODO] 0x00263D80 sub_00263D80 (95 B)
 // ============================================================================
 // [VERIFIED] pure3d::d3dExtTODFactor::vfunc_18 (0x00263DE0, 33 B)
@@ -298753,7 +299557,70 @@ L_2B:
 }
 
 // [TODO] 0x00264D70 sub_00264D70 (1413 B)
-// [TODO] 0x00265300 pure3d::d3dContext::vfunc_05 (62 B)
+// ============================================================================
+// [VERIFIED] pure3d::d3dContext::vfunc_05 (0x00265300, 62 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: Ends a frame: clears the current shader, takes every texture and palette off the four texture stages, then ends the frame in the base context.
+// ============================================================================
+// bin: xb
+// va: 0x00265300
+// what: Ends a frame: clears the current shader, takes every texture and palette off the four texture stages, then ends the frame in the base context.
+// tool: Claude Opus 5.5 (from the bytes and the examiner's shape)
+
+extern "C" void __cdecl sub_0029A8E0(); // clears the current shader
+extern "C" void __stdcall D3DDevice_SetTexture(unsigned int stage, void* texture);
+extern "C" void __stdcall D3DDevice_SetPalette(unsigned int stage, void* palette);
+
+namespace pure3d {
+
+// The context's record of device state; +0x08 holds the texture of each stage.
+struct d3dState
+{
+    int m_Field00;
+    int m_Field04;
+    void* textures[4]; // +0x08
+
+    // Takes every texture and palette off the four stages; written in the class, so it is inlined.
+    void ClearTextures()
+    {
+        for (unsigned int i = 0; i < 4; i++)
+        {
+            textures[i] = 0;
+            D3DDevice_SetTexture(i, 0);
+            D3DDevice_SetPalette(i, 0);
+        }
+    }
+};
+
+class pddiBaseContext
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05(); // end frame
+    void sub_0029D500();     // pddiBaseContext's own end frame (its slot 5)
+};
+
+class d3dContext : public pddiBaseContext
+{
+public:
+    virtual void vfunc_05();
+    char m_pad004[0x214];
+    d3dState* m_State; // +0x218
+};
+
+void d3dContext::vfunc_05()
+{
+    sub_0029A8E0();
+    m_State->ClearTextures();
+    pddiBaseContext::sub_0029D500();
+}
+
+}
+
 // ============================================================================
 // [VERIFIED] pure3d::d3dContext::vfunc_103 (0x00265340, 5 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -298791,8 +299658,290 @@ void d3dContext::vfunc_103()
 
 }
 
-// [TODO] 0x00265350 pure3d::d3dContext::vfunc_131 (64 B)
-// [TODO] 0x00265390 sub_00265390 (617 B)
+// ============================================================================
+// [VERIFIED] pure3d::d3dContext::vfunc_131 (0x00265350, 64 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: Marks light i as changed (and that some light changed); when asked, also saves the current matrix from the context's slot 22 as that light's saved matrix.
+// ============================================================================
+// bin: xb
+// va: 0x00265350
+// what: Marks light i as changed (and that some light changed); when asked, also saves the current matrix from the context's slot 22 as that light's saved matrix.
+// tool: Claude Opus 5.5 (from the bytes)
+
+// This function keeps a frame pointer (push ebp; mov ebp, esp), so it is built with them on.
+#pragma optimize("y", off)
+
+namespace math {
+
+class Matrix
+{
+public:
+    float m[4][4];
+};
+
+}
+
+namespace pure3d {
+
+class d3dContext
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual const math::Matrix* vfunc_22(); // +0x58
+    virtual void vfunc_131(int light, bool saveMatrix);
+    char m_pad004[0x2D4];
+    math::Matrix m_LightMatrix[8]; // +0x2D8
+    bool m_LightChanged[8];        // +0x4D8
+    bool m_AnyLightChanged;        // +0x4E0
+};
+
+void d3dContext::vfunc_131(int light, bool saveMatrix)
+{
+    m_AnyLightChanged = true;
+    m_LightChanged[light] = true;
+    if (saveMatrix)
+    {
+        m_LightMatrix[light] = *vfunc_22();
+    }
+}
+
+}
+
+// ============================================================================
+// [VERIFIED] sub_00265390 (0x00265390, 617 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: Sends every changed light to the device: its view position and direction, colours, range, cone and fall-off, then sets it and switches it on or off.
+// ============================================================================
+// bin: xb
+// va: 0x00265390
+// what: Sends every changed light to the device: its view position and direction, colours, range, cone and fall-off, then sets it and switches it on or off.
+// tool: Claude Opus 5.5 (from the bytes and the examiner's notes)
+
+// This function keeps a frame pointer (push ebp; mov ebp, esp), so it is built with them on.
+#pragma optimize("y", off)
+
+// The Xbox SDK's light (D3DLIGHT8) and colour (D3DCOLORVALUE).
+struct D3DCOLORVALUE
+{
+    float r;
+    float g;
+    float b;
+    float a;
+};
+
+struct D3DVECTOR
+{
+    float x;
+    float y;
+    float z;
+};
+
+struct D3DLIGHT8
+{
+    int Type;
+    D3DCOLORVALUE Diffuse;
+    D3DCOLORVALUE Specular;
+    D3DCOLORVALUE Ambient;
+    D3DVECTOR Position;
+    D3DVECTOR Direction;
+    float Range;
+    float Falloff;
+    float Attenuation0;
+    float Attenuation1;
+    float Attenuation2;
+    float Theta;
+    float Phi;
+};
+
+extern "C" void __stdcall D3DDevice_GetTransform(int state, void* matrix);
+extern "C" void __stdcall D3DDevice_SetLight(unsigned long index, const D3DLIGHT8* light);
+extern "C" void __stdcall D3DDevice_LightEnable(unsigned long index, int enable);
+
+// A colour (one 32-bit word: alpha, red, green, blue from the top).
+struct pddiColour
+{
+    unsigned long c;
+};
+
+// Turns a colour into four floats from 0 to 1. A header-style static inline helper: the compiler keeps it out of
+// line here, as a local copy with its own calling convention (the linker folds all such copies into one).
+static inline void ColourToValue(pddiColour colour, D3DCOLORVALUE* value)
+{
+    value->r = (float)(int)((colour.c >> 16) & 0xFF) * (1.0f / 255.0f);
+    value->g = (float)(int)((colour.c >> 8) & 0xFF) * (1.0f / 255.0f);
+    value->b = (float)(int)(colour.c & 0xFF) * (1.0f / 255.0f);
+    value->a = (float)(int)(colour.c >> 24) * (1.0f / 255.0f);
+}
+
+namespace math {
+
+class Matrix;
+
+class Vector
+{
+public:
+    void sub_00244280(const Vector& v, const Matrix& m); // the direction v turned by m
+    void sub_00244230(const Vector& v, const Matrix& m); // the point v moved by m
+    float x;
+    float y;
+    float z;
+};
+
+class Matrix
+{
+public:
+    void sub_00243D60();                                       // inverts it
+    void sub_00243740(const Vector& in, Vector* out) const;    // turns a direction
+    void sub_002435D0(const Vector& in, Vector* out) const;    // moves a point
+    float m[4][4];
+};
+
+}
+
+extern "C" const int DAT_00459354[]; // light kind -> D3D light type
+
+namespace pure3d {
+
+// What the context keeps for one light (0x7C bytes).
+struct LightRecord
+{
+    math::Vector position;  // +0x00
+    char m_pad0C[0x14];
+    math::Vector direction; // +0x20
+    char m_pad2C[0x28];
+    float range;            // +0x54
+    float attenuation0;     // +0x58
+    float attenuation1;     // +0x5C
+    float attenuation2;     // +0x60
+    float phi;              // +0x64
+    float theta;            // +0x68
+    float falloff;          // +0x6C
+    int kind;               // +0x70
+    pddiColour colour;      // +0x74
+    bool enabled;           // +0x78
+    char m_pad79[3];
+};
+
+struct LightState
+{
+    int m_Field00;
+    LightRecord lights[8]; // +0x04
+};
+
+class d3dContext
+{
+public:
+    virtual void vfunc_00();
+    void sub_00265390(bool viewSpace, bool asStored);
+    char m_pad004[0x150];
+    LightState* m_Lights;           // +0x154
+    char m_pad158[0x180];
+    math::Matrix m_LightMatrix[8];  // +0x2D8
+    bool m_LightChanged[8];         // +0x4D8
+    bool m_AnyLightChanged;         // +0x4E0
+};
+
+void d3dContext::sub_00265390(bool viewSpace, bool asStored)
+{
+    if (!m_AnyLightChanged)
+    {
+        return;
+    }
+    m_AnyLightChanged = false;
+
+    for (int i = 0; i < 8; i++)
+    {
+        if (!m_LightChanged[i])
+        {
+            continue;
+        }
+        m_LightChanged[i] = false;
+
+        LightRecord* l = &m_Lights->lights[i];
+        math::Vector direction;
+        math::Vector position;
+        if (viewSpace)
+        {
+            if (!asStored)
+            {
+                direction.sub_00244280(l->direction, m_LightMatrix[i]);
+                position.sub_00244230(l->position, m_LightMatrix[i]);
+            }
+            else
+            {
+                direction.x = l->direction.x;
+                direction.y = l->direction.y;
+                direction.z = l->direction.z;
+                position.x = l->position.x;
+                position.y = l->position.y;
+                position.z = l->position.z;
+            }
+        }
+        else
+        {
+            math::Matrix view;
+            D3DDevice_GetTransform(6, &view);
+            math::Matrix inverse = view;
+            inverse.sub_00243D60();
+            inverse.sub_00243740(l->direction, &direction);
+            inverse.sub_002435D0(l->position, &position);
+            direction.sub_00244280(l->direction, m_LightMatrix[i]);
+            position.sub_00244230(l->position, m_LightMatrix[i]);
+        }
+
+        D3DLIGHT8 light;
+        light.Type = DAT_00459354[m_Lights->lights[i].kind];
+        ColourToValue(m_Lights->lights[i].colour, &light.Diffuse);
+        D3DCOLORVALUE doubled;
+        doubled.r = light.Diffuse.r * 2.0f;
+        doubled.a = 1.0f;
+        doubled.g = light.Diffuse.g * 2.0f;
+        doubled.b = light.Diffuse.b * 2.0f;
+        const D3DCOLORVALUE* colour = viewSpace ? &light.Diffuse : &doubled;
+        light.Diffuse = *colour;
+        light.Specular = light.Diffuse;
+        light.Ambient = light.Diffuse;
+        light.Position.x = position.x;
+        light.Position.y = position.y;
+        light.Position.z = position.z;
+        light.Direction.x = direction.x;
+        light.Direction.y = direction.y;
+        light.Direction.z = direction.z;
+        light.Range = m_Lights->lights[i].range;
+        light.Falloff = m_Lights->lights[i].falloff;
+        light.Attenuation0 = m_Lights->lights[i].attenuation0;
+        light.Attenuation1 = m_Lights->lights[i].attenuation1;
+        light.Attenuation2 = m_Lights->lights[i].attenuation2;
+        light.Theta = m_Lights->lights[i].theta;
+        light.Phi = m_Lights->lights[i].phi;
+        D3DDevice_SetLight(i, &light);
+        D3DDevice_LightEnable(i, m_Lights->lights[i].enabled);
+    }
+}
+
+}
+
 // ============================================================================
 // [VERIFIED] pure3d::d3dContext::vfunc_127 (0x00265600, 13 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -298945,9 +300094,363 @@ void d3dContext::vfunc_127()
 
 }
 
-// [TODO] 0x00265610 pure3d::d3dContext::vfunc_128 (60 B)
-// [TODO] 0x00265650 sub_00265650 (93 B)
-// [TODO] 0x002656B0 pure3d::d3dContext::vfunc_12 (759 B)
+// ============================================================================
+// [VERIFIED] pure3d::d3dContext::vfunc_128 (0x00265610, 60 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: Ends timing: reads the performance counter and returns the ticks since the begin time, as milliseconds (ticks times the context's tick-to-millisecond scale).
+// ============================================================================
+// bin: xb
+// va: 0x00265610
+// what: Ends timing: reads the performance counter and returns the ticks since the begin time, as milliseconds (ticks times the context's tick-to-millisecond scale).
+// tool: Claude Opus 5.5 (from the bytes and the examiner's shape)
+
+// This function keeps a frame pointer (push ebp; mov ebp, esp), so it is built with them on.
+#pragma optimize("y", off)
+
+extern "C" int __stdcall QueryPerformanceCounter(__int64* count);
+
+namespace pure3d {
+
+class d3dContext
+{
+public:
+    virtual void vfunc_00();
+    char m_pad004[0x4E4];
+    __int64 m_BeginTime; // +0x4E8
+    float m_TicksToMs;   // +0x4F0
+    virtual float vfunc_128();
+};
+
+float d3dContext::vfunc_128()
+{
+    __int64 now;
+    QueryPerformanceCounter(&now);
+    __int64 diff = now - m_BeginTime;
+    return (float)diff * m_TicksToMs;
+}
+
+}
+
+// ============================================================================
+// [VERIFIED] sub_00265650 (0x00265650, 93 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: Sets the viewport (x, y, width, height) as whole numbers unless the context's lock byte at +0x20C is set.
+// ============================================================================
+// bin: xb
+// va: 0x00265650
+// what: Sets the viewport (x, y, width, height) as whole numbers unless the context's lock byte at +0x20C is set.
+// tool: Claude Opus 5.5 (from the bytes and the examiner's shape)
+
+// This function keeps a frame pointer (push ebp; mov ebp, esp), so it is built with them on.
+#pragma optimize("y", off)
+
+// The Xbox SDK's viewport (D3DVIEWPORT8).
+struct D3DVIEWPORT8
+{
+    unsigned long X;
+    unsigned long Y;
+    unsigned long Width;
+    unsigned long Height;
+    float MinZ;
+    float MaxZ;
+};
+
+extern "C" void __stdcall D3DDevice_GetViewport(D3DVIEWPORT8* viewport);
+extern "C" void __stdcall D3DDevice_SetViewport(const D3DVIEWPORT8* viewport);
+
+namespace pure3d {
+
+class d3dContext
+{
+public:
+    virtual void vfunc_00();
+    void sub_00265650(float x, float y, float width, float height);
+    char m_pad004[0x208];
+    bool m_Field20C; // +0x20C: leave the viewport alone
+    char m_pad20D[0x2B];
+    D3DVIEWPORT8 m_Viewport; // +0x238
+};
+
+void d3dContext::sub_00265650(float x, float y, float width, float height)
+{
+    if (m_Field20C)
+    {
+        return;
+    }
+    D3DDevice_GetViewport(&m_Viewport);
+    m_Viewport.X = (unsigned long)x;
+    m_Viewport.Y = (unsigned long)y;
+    m_Viewport.Width = (unsigned long)width;
+    m_Viewport.Height = (unsigned long)height;
+    D3DDevice_SetViewport(&m_Viewport);
+}
+
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::d3dContext::vfunc_12 (0x002656B0, 759 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: Clears the frame: either draws a quad over the whole viewport in the clear colour, or asks the device to clear colour, depth and stencil as asked.
+// ============================================================================
+// bin: xb
+// va: 0x002656B0
+// what: Clears the frame: either draws a quad over the whole viewport in the clear colour, or asks the device to clear colour, depth and stencil as asked.
+// tool: Claude Opus 5.5 (from the bytes and the examiner's 2003 shape)
+
+// This function keeps a frame pointer (push ebp; mov ebp, esp), so it is built with them on.
+#pragma optimize("y", off)
+
+namespace math {
+
+class Matrix
+{
+public:
+    void Identity();
+    float m[4][4];
+};
+
+}
+
+// The device clear (count, rectangles, flags, colour, depth, stencil).
+extern "C" int __stdcall sub_0032C130(unsigned long count, const void* rects, unsigned long flags,
+                                       unsigned long colour, float z, unsigned long stencil);
+extern "C" void __cdecl sub_0029B610(int a1);
+
+namespace pure3d {
+
+// A colour (one 32-bit word).
+struct pddiColour
+{
+    unsigned long c;
+};
+
+// Where begin prims writes vertices: +0x08 the position, +0x10 the colour.
+class pddiPrimStream
+{
+public:
+    void sub_0003EAE0(); // on to the next vertex
+    int m_Field00;
+    int m_Field04;
+    float* coord;          // +0x08
+    int m_Field0C;
+    pddiColour* colour;    // +0x10
+
+    // Written in the class, so they are inlined.
+    void Colour(pddiColour c)
+    {
+        *colour = c;
+    }
+    void Coord(float x, float y, float z)
+    {
+        coord[0] = x;
+        coord[1] = y;
+        coord[2] = z;
+        sub_0003EAE0();
+    }
+};
+
+// What the context keeps about the view: +0x04 clear colour, +0x08 clear depth, +0x0C clear stencil, +0x28 the far depth used by the polygon clear.
+struct ViewState
+{
+    int m_Field00;
+    pddiColour clearColour;    // +0x04
+    float clearDepth;          // +0x08
+    unsigned long clearStencil; // +0x0C
+    char m_pad10[0x18];
+    float farZ;                // +0x28
+};
+
+class pddiDisplay
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual unsigned int vfunc_13(); // +0x34: which buffers it has
+};
+
+class pddiBaseContext
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12(unsigned int mask); // clear
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16(int stack, const math::Matrix* matrix); // load matrix
+    virtual void vfunc_17(int stack); // push matrix
+    virtual void vfunc_18(int stack); // pop matrix
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26(int mode); // set projection mode
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual pddiPrimStream* vfunc_32(void* shader, int primType, unsigned int vertexType, int count, int pass); // begin prims
+    virtual void vfunc_33(pddiPrimStream* stream); // end prims
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual void vfunc_44();
+    virtual void vfunc_45();
+    virtual void vfunc_46();
+    virtual void vfunc_47();
+    virtual void vfunc_48();
+    virtual void vfunc_49();
+    virtual void vfunc_50();
+    virtual void vfunc_51();
+    virtual void vfunc_52();
+    virtual void vfunc_53();
+    virtual void vfunc_54();
+    virtual void vfunc_55();
+    virtual void vfunc_56();
+    virtual void vfunc_57();
+    virtual void vfunc_58();
+    virtual void vfunc_59();
+    virtual void vfunc_60();
+    virtual void vfunc_61();
+    virtual void vfunc_62();
+    virtual void vfunc_63();
+    virtual void vfunc_64();
+    virtual void vfunc_65();
+    virtual void vfunc_66();
+    virtual void vfunc_67();
+    virtual void vfunc_68();
+    virtual void vfunc_69(int compare); // set z compare
+    virtual void vfunc_70();
+    virtual void vfunc_71();
+    virtual void vfunc_72();
+    virtual void vfunc_73();
+    virtual void vfunc_74();
+    virtual void vfunc_75();
+    virtual void vfunc_76();
+    virtual void vfunc_77();
+    virtual void vfunc_78();
+    virtual void vfunc_79();
+    virtual void vfunc_80();
+    virtual void vfunc_81();
+    virtual void vfunc_82();
+    virtual void vfunc_83();
+    virtual void vfunc_84();
+    virtual void vfunc_85();
+    virtual void vfunc_86();
+    virtual void vfunc_87();
+    virtual void vfunc_88();
+    virtual void vfunc_89();
+    virtual void vfunc_90();
+    virtual void vfunc_91();
+    virtual void vfunc_92();
+    virtual void vfunc_93();
+    virtual void vfunc_94();
+    virtual void vfunc_95();
+    virtual void vfunc_96();
+    virtual void vfunc_97();
+    virtual void vfunc_98();
+    virtual void vfunc_99(unsigned int state); // push state
+    virtual void vfunc_100(unsigned int state); // pop state
+    void sub_00022710(unsigned int mask); // the base context's clear (its slot 12)
+};
+
+class d3dContext : public pddiBaseContext
+{
+public:
+    virtual void vfunc_12(unsigned int mask);
+    char m_pad004[0x148];
+    ViewState* m_View;           // +0x14C
+    char m_pad150[0xCC];
+    pddiDisplay* m_Display;      // +0x21C
+    char m_pad220[0x18];
+    unsigned long m_ViewportX;      // +0x238
+    unsigned long m_ViewportY;      // +0x23C
+    unsigned long m_ViewportWidth;  // +0x240
+    unsigned long m_ViewportHeight; // +0x244
+    char m_pad248[0x2F4];
+    bool m_PolyClear;            // +0x53C
+};
+
+void d3dContext::vfunc_12(unsigned int mask)
+{
+    pddiBaseContext::sub_00022710(mask);
+
+    if (m_PolyClear)
+    {
+        math::Matrix identity;
+        identity.Identity();
+        vfunc_17(0);
+        vfunc_16(0, &identity);
+        vfunc_99(2);
+        vfunc_99(1);
+        vfunc_99(0x10);
+        vfunc_26(2);
+        vfunc_69(1);
+
+        pddiPrimStream* stream = vfunc_32(0, 1, 0x2020, 4, 0);
+        stream->Colour(m_View->clearColour);
+        stream->Coord((float)m_ViewportX, (float)m_ViewportY, m_View->farZ);
+        stream->Colour(m_View->clearColour);
+        stream->Coord((float)m_ViewportWidth + (float)m_ViewportX, (float)m_ViewportY, m_View->farZ);
+        stream->Colour(m_View->clearColour);
+        stream->Coord((float)m_ViewportX, (float)m_ViewportHeight + (float)m_ViewportY, m_View->farZ);
+        stream->Colour(m_View->clearColour);
+        stream->Coord((float)m_ViewportWidth + (float)m_ViewportX, (float)m_ViewportHeight + (float)m_ViewportY, m_View->farZ);
+        vfunc_33(stream);
+
+        vfunc_100(2);
+        vfunc_100(1);
+        vfunc_100(0x10);
+        vfunc_18(0);
+        return;
+    }
+
+    unsigned long flags = 0;
+    mask &= m_Display->vfunc_13();
+    if (mask & 1)
+        flags = 0xF0;
+    if (mask & 2)
+        flags |= 1;
+    if (mask & 4)
+        flags |= 2;
+    sub_0032C130(0, 0, flags, m_View->clearColour.c, m_View->clearDepth, m_View->clearStencil);
+    sub_0029B610(0);
+}
+
+}
+
 // ============================================================================
 // [VERIFIED] pure3d::d3dContext::vfunc_14 (0x002659B0, 49 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -299404,7 +300907,123 @@ void d3dContext::vfunc_63(int a1)
 
 }
 
-// [TODO] 0x00265CE0 pure3d::d3dContext::vfunc_65 (97 B)
+// ============================================================================
+// [VERIFIED] pure3d::d3dContext::vfunc_65 (0x00265CE0, 97 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: Sets which colour channels are written: the base context keeps the four switches, then the device gets them as one mask.
+// ============================================================================
+// bin: xb
+// va: 0x00265CE0
+// what: Sets which colour channels are written: the base context keeps the four switches, then the device gets them as one mask.
+// tool: Claude Opus 5.5 (from the bytes and the examiner's slot roles)
+
+// This function keeps a frame pointer (push ebp; mov ebp, esp), so it is built with them on.
+#pragma optimize("y", off)
+
+// The Xbox SDK's simple render-state write (fastcall: the push-buffer method, the value). The SDK header
+// inlines it next to a store into its render-state shadow; both are written out here.
+extern "C" void __fastcall sub_0032C850(unsigned int method, unsigned int value);
+extern "C" unsigned int DAT_0033A98C; // the SDK's shadow of the colour write mask
+
+namespace pure3d {
+
+// The base context caches each state before the device is told.
+class pddiBaseContext
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual void vfunc_44();
+    virtual void vfunc_45();
+    virtual void vfunc_46();
+    virtual void vfunc_47();
+    virtual void vfunc_48();
+    virtual void vfunc_49();
+    virtual void vfunc_50();
+    virtual void vfunc_51();
+    virtual void vfunc_52();
+    virtual void vfunc_53();
+    virtual void vfunc_54();
+    virtual void vfunc_55();
+    virtual void vfunc_56();
+    virtual void vfunc_57();
+    virtual void vfunc_58();
+    virtual void vfunc_59();
+    virtual void vfunc_60();
+    virtual void vfunc_61();
+    virtual void vfunc_62();
+    virtual void vfunc_63();
+    virtual void vfunc_64();
+    virtual void vfunc_65(bool red, bool green, bool blue, bool alpha);
+    void sub_0029E170(bool red, bool green, bool blue, bool alpha);
+};
+
+class d3dContext : public pddiBaseContext
+{
+public:
+    virtual void vfunc_65(bool red, bool green, bool blue, bool alpha);
+};
+
+void d3dContext::vfunc_65(bool red, bool green, bool blue, bool alpha)
+{
+    pddiBaseContext::sub_0029E170(red, green, blue, alpha);
+    unsigned int mask = 0;
+    if (red)
+        mask = 0x10000;
+    if (green)
+        mask |= 0x100;
+    if (blue)
+        mask |= 1;
+    if (alpha)
+        mask |= 0x1000000;
+    sub_0032C850(0x40358, mask);
+    DAT_0033A98C = mask;
+}
+
+}
+
 // ============================================================================
 // [VERIFIED] pure3d::d3dContext::vfunc_67 (0x00265D50, 27 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -299506,8 +301125,235 @@ void d3dContext::vfunc_67(int a1)
 
 }
 
-// [TODO] 0x00265D70 pure3d::d3dContext::vfunc_69 (43 B)
-// [TODO] 0x00265DA0 pure3d::d3dContext::vfunc_71 (41 B)
+// ============================================================================
+// [VERIFIED] pure3d::d3dContext::vfunc_69 (0x00265D70, 43 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: Sets the depth compare function: the base context keeps it, then the device gets it through the compare table.
+// ============================================================================
+// bin: xb
+// va: 0x00265D70
+// what: Sets the depth compare function: the base context keeps it, then the device gets it through the compare table.
+// tool: Claude Opus 5.5 (from the bytes and the examiner's slot roles)
+
+// This function keeps a frame pointer (push ebp; mov ebp, esp), so it is built with them on.
+#pragma optimize("y", off)
+
+// The Xbox SDK's simple render-state write (fastcall: the push-buffer method, the value). The SDK header
+// inlines it next to a store into its render-state shadow; both are written out here.
+extern "C" void __fastcall sub_0032C850(unsigned int method, unsigned int value);
+extern "C" const unsigned int DAT_004593B0[]; // compare function -> D3D value
+extern "C" unsigned int DAT_0033A964;
+
+namespace pure3d {
+
+// The base context caches each state before the device is told.
+class pddiBaseContext
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual void vfunc_44();
+    virtual void vfunc_45();
+    virtual void vfunc_46();
+    virtual void vfunc_47();
+    virtual void vfunc_48();
+    virtual void vfunc_49();
+    virtual void vfunc_50();
+    virtual void vfunc_51();
+    virtual void vfunc_52();
+    virtual void vfunc_53();
+    virtual void vfunc_54();
+    virtual void vfunc_55();
+    virtual void vfunc_56();
+    virtual void vfunc_57();
+    virtual void vfunc_58();
+    virtual void vfunc_59();
+    virtual void vfunc_60();
+    virtual void vfunc_61();
+    virtual void vfunc_62();
+    virtual void vfunc_63();
+    virtual void vfunc_64();
+    virtual void vfunc_65();
+    virtual void vfunc_66();
+    virtual void vfunc_67();
+    virtual void vfunc_68();
+    virtual void vfunc_69(int compare);
+    void sub_0029E220(int compare);
+};
+
+class d3dContext : public pddiBaseContext
+{
+public:
+    virtual void vfunc_69(int compare);
+};
+
+void d3dContext::vfunc_69(int compare)
+{
+    pddiBaseContext::sub_0029E220(compare);
+    unsigned int value = DAT_004593B0[compare];
+    sub_0032C850(0x40354, value);
+    DAT_0033A964 = value;
+}
+
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::d3dContext::vfunc_71 (0x00265DA0, 41 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: Turns depth writes on or off: the base context keeps the switch, then the device is told.
+// ============================================================================
+// bin: xb
+// va: 0x00265DA0
+// what: Turns depth writes on or off: the base context keeps the switch, then the device is told.
+// tool: Claude Opus 5.5 (from the bytes and the examiner's slot roles)
+
+// This function keeps a frame pointer (push ebp; mov ebp, esp), so it is built with them on.
+#pragma optimize("y", off)
+
+// The Xbox SDK's simple render-state write (fastcall: the push-buffer method, the value). The SDK header
+// inlines it next to a store into its render-state shadow; both are written out here.
+extern "C" void __fastcall sub_0032C850(unsigned int method, unsigned int value);
+ extern "C" unsigned int DAT_0033A980;
+
+namespace pure3d {
+
+// The base context caches each state before the device is told.
+class pddiBaseContext
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual void vfunc_44();
+    virtual void vfunc_45();
+    virtual void vfunc_46();
+    virtual void vfunc_47();
+    virtual void vfunc_48();
+    virtual void vfunc_49();
+    virtual void vfunc_50();
+    virtual void vfunc_51();
+    virtual void vfunc_52();
+    virtual void vfunc_53();
+    virtual void vfunc_54();
+    virtual void vfunc_55();
+    virtual void vfunc_56();
+    virtual void vfunc_57();
+    virtual void vfunc_58();
+    virtual void vfunc_59();
+    virtual void vfunc_60();
+    virtual void vfunc_61();
+    virtual void vfunc_62();
+    virtual void vfunc_63();
+    virtual void vfunc_64();
+    virtual void vfunc_65();
+    virtual void vfunc_66();
+    virtual void vfunc_67();
+    virtual void vfunc_68();
+    virtual void vfunc_69();
+    virtual void vfunc_70();
+    virtual void vfunc_71(bool write);
+    void sub_0029E250(bool write);
+};
+
+class d3dContext : public pddiBaseContext
+{
+public:
+    virtual void vfunc_71(bool write);
+};
+
+void d3dContext::vfunc_71(bool write)
+{
+    pddiBaseContext::sub_0029E250(write);
+    unsigned int value = write;
+    sub_0032C850(0x4035C, value);
+    DAT_0033A980 = value;
+}
+
+}
+
 // ============================================================================
 // [VERIFIED] pure3d::d3dContext::vfunc_117 (0x00265DD0, 37 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -299766,11 +301612,629 @@ void d3dContext::vfunc_73(int a1)
 
 }
 
-// [TODO] 0x00265E70 pure3d::d3dContext::vfunc_75 (43 B)
-// [TODO] 0x00265EA0 pure3d::d3dContext::vfunc_77 (36 B)
-// [TODO] 0x00265ED0 pure3d::d3dContext::vfunc_79 (36 B)
-// [TODO] 0x00265F00 pure3d::d3dContext::vfunc_81 (36 B)
-// [TODO] 0x00265F30 pure3d::d3dContext::vfunc_83 (93 B)
+// ============================================================================
+// [VERIFIED] pure3d::d3dContext::vfunc_75 (0x00265E70, 43 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: Sets the stencil compare function: the base context keeps it, then the device gets it through the compare table.
+// ============================================================================
+// bin: xb
+// va: 0x00265E70
+// what: Sets the stencil compare function: the base context keeps it, then the device gets it through the compare table.
+// tool: Claude Opus 5.5 (from the bytes and the examiner's slot roles)
+
+// This function keeps a frame pointer (push ebp; mov ebp, esp), so it is built with them on.
+#pragma optimize("y", off)
+
+// The Xbox SDK's simple render-state write (fastcall: the push-buffer method, the value). The SDK header
+// inlines it next to a store into its render-state shadow; both are written out here.
+extern "C" void __fastcall sub_0032C850(unsigned int method, unsigned int value);
+extern "C" const unsigned int DAT_004593B0[]; // compare function -> D3D value
+extern "C" unsigned int DAT_0033A998;
+
+namespace pure3d {
+
+// The base context caches each state before the device is told.
+class pddiBaseContext
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual void vfunc_44();
+    virtual void vfunc_45();
+    virtual void vfunc_46();
+    virtual void vfunc_47();
+    virtual void vfunc_48();
+    virtual void vfunc_49();
+    virtual void vfunc_50();
+    virtual void vfunc_51();
+    virtual void vfunc_52();
+    virtual void vfunc_53();
+    virtual void vfunc_54();
+    virtual void vfunc_55();
+    virtual void vfunc_56();
+    virtual void vfunc_57();
+    virtual void vfunc_58();
+    virtual void vfunc_59();
+    virtual void vfunc_60();
+    virtual void vfunc_61();
+    virtual void vfunc_62();
+    virtual void vfunc_63();
+    virtual void vfunc_64();
+    virtual void vfunc_65();
+    virtual void vfunc_66();
+    virtual void vfunc_67();
+    virtual void vfunc_68();
+    virtual void vfunc_69();
+    virtual void vfunc_70();
+    virtual void vfunc_71();
+    virtual void vfunc_72();
+    virtual void vfunc_73();
+    virtual void vfunc_74();
+    virtual void vfunc_75(int compare);
+    void sub_0029E2B0(int compare);
+};
+
+class d3dContext : public pddiBaseContext
+{
+public:
+    virtual void vfunc_75(int compare);
+};
+
+void d3dContext::vfunc_75(int compare)
+{
+    pddiBaseContext::sub_0029E2B0(compare);
+    unsigned int value = DAT_004593B0[compare];
+    sub_0032C850(0x40364, value);
+    DAT_0033A998 = value;
+}
+
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::d3dContext::vfunc_77 (0x00265EA0, 36 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: Sets the stencil reference value: the base context keeps it, then the device is told.
+// ============================================================================
+// bin: xb
+// va: 0x00265EA0
+// what: Sets the stencil reference value: the base context keeps it, then the device is told.
+// tool: Claude Opus 5.5 (from the bytes and the examiner's slot roles)
+
+// This function keeps a frame pointer (push ebp; mov ebp, esp), so it is built with them on.
+#pragma optimize("y", off)
+
+// The Xbox SDK's simple render-state write (fastcall: the push-buffer method, the value). The SDK header
+// inlines it next to a store into its render-state shadow; both are written out here.
+extern "C" void __fastcall sub_0032C850(unsigned int method, unsigned int value);
+extern "C" unsigned int DAT_0033A99C;
+
+namespace pure3d {
+
+// The base context caches each state before the device is told.
+class pddiBaseContext
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual void vfunc_44();
+    virtual void vfunc_45();
+    virtual void vfunc_46();
+    virtual void vfunc_47();
+    virtual void vfunc_48();
+    virtual void vfunc_49();
+    virtual void vfunc_50();
+    virtual void vfunc_51();
+    virtual void vfunc_52();
+    virtual void vfunc_53();
+    virtual void vfunc_54();
+    virtual void vfunc_55();
+    virtual void vfunc_56();
+    virtual void vfunc_57();
+    virtual void vfunc_58();
+    virtual void vfunc_59();
+    virtual void vfunc_60();
+    virtual void vfunc_61();
+    virtual void vfunc_62();
+    virtual void vfunc_63();
+    virtual void vfunc_64();
+    virtual void vfunc_65();
+    virtual void vfunc_66();
+    virtual void vfunc_67();
+    virtual void vfunc_68();
+    virtual void vfunc_69();
+    virtual void vfunc_70();
+    virtual void vfunc_71();
+    virtual void vfunc_72();
+    virtual void vfunc_73();
+    virtual void vfunc_74();
+    virtual void vfunc_75();
+    virtual void vfunc_76();
+    virtual void vfunc_77(unsigned int reference);
+    void sub_0029E2E0(unsigned int reference);
+};
+
+class d3dContext : public pddiBaseContext
+{
+public:
+    virtual void vfunc_77(unsigned int reference);
+};
+
+void d3dContext::vfunc_77(unsigned int reference)
+{
+    pddiBaseContext::sub_0029E2E0(reference);
+    unsigned int value = reference;
+    sub_0032C850(0x40368, value);
+    DAT_0033A99C = value;
+}
+
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::d3dContext::vfunc_79 (0x00265ED0, 36 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: Sets the stencil read mask: the base context keeps it, then the device is told.
+// ============================================================================
+// bin: xb
+// va: 0x00265ED0
+// what: Sets the stencil read mask: the base context keeps it, then the device is told.
+// tool: Claude Opus 5.5 (from the bytes and the examiner's slot roles)
+
+// This function keeps a frame pointer (push ebp; mov ebp, esp), so it is built with them on.
+#pragma optimize("y", off)
+
+// The Xbox SDK's simple render-state write (fastcall: the push-buffer method, the value). The SDK header
+// inlines it next to a store into its render-state shadow; both are written out here.
+extern "C" void __fastcall sub_0032C850(unsigned int method, unsigned int value);
+extern "C" unsigned int DAT_0033A9A0;
+
+namespace pure3d {
+
+// The base context caches each state before the device is told.
+class pddiBaseContext
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual void vfunc_44();
+    virtual void vfunc_45();
+    virtual void vfunc_46();
+    virtual void vfunc_47();
+    virtual void vfunc_48();
+    virtual void vfunc_49();
+    virtual void vfunc_50();
+    virtual void vfunc_51();
+    virtual void vfunc_52();
+    virtual void vfunc_53();
+    virtual void vfunc_54();
+    virtual void vfunc_55();
+    virtual void vfunc_56();
+    virtual void vfunc_57();
+    virtual void vfunc_58();
+    virtual void vfunc_59();
+    virtual void vfunc_60();
+    virtual void vfunc_61();
+    virtual void vfunc_62();
+    virtual void vfunc_63();
+    virtual void vfunc_64();
+    virtual void vfunc_65();
+    virtual void vfunc_66();
+    virtual void vfunc_67();
+    virtual void vfunc_68();
+    virtual void vfunc_69();
+    virtual void vfunc_70();
+    virtual void vfunc_71();
+    virtual void vfunc_72();
+    virtual void vfunc_73();
+    virtual void vfunc_74();
+    virtual void vfunc_75();
+    virtual void vfunc_76();
+    virtual void vfunc_77();
+    virtual void vfunc_78();
+    virtual void vfunc_79(unsigned int mask);
+    void sub_0029E310(unsigned int mask);
+};
+
+class d3dContext : public pddiBaseContext
+{
+public:
+    virtual void vfunc_79(unsigned int mask);
+};
+
+void d3dContext::vfunc_79(unsigned int mask)
+{
+    pddiBaseContext::sub_0029E310(mask);
+    unsigned int value = mask;
+    sub_0032C850(0x4036C, value);
+    DAT_0033A9A0 = value;
+}
+
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::d3dContext::vfunc_81 (0x00265F00, 36 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: Sets the stencil write mask: the base context keeps it, then the device is told.
+// ============================================================================
+// bin: xb
+// va: 0x00265F00
+// what: Sets the stencil write mask: the base context keeps it, then the device is told.
+// tool: Claude Opus 5.5 (from the bytes and the examiner's slot roles)
+
+// This function keeps a frame pointer (push ebp; mov ebp, esp), so it is built with them on.
+#pragma optimize("y", off)
+
+// The Xbox SDK's simple render-state write (fastcall: the push-buffer method, the value). The SDK header
+// inlines it next to a store into its render-state shadow; both are written out here.
+extern "C" void __fastcall sub_0032C850(unsigned int method, unsigned int value);
+extern "C" unsigned int DAT_0033A9A4;
+
+namespace pure3d {
+
+// The base context caches each state before the device is told.
+class pddiBaseContext
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual void vfunc_44();
+    virtual void vfunc_45();
+    virtual void vfunc_46();
+    virtual void vfunc_47();
+    virtual void vfunc_48();
+    virtual void vfunc_49();
+    virtual void vfunc_50();
+    virtual void vfunc_51();
+    virtual void vfunc_52();
+    virtual void vfunc_53();
+    virtual void vfunc_54();
+    virtual void vfunc_55();
+    virtual void vfunc_56();
+    virtual void vfunc_57();
+    virtual void vfunc_58();
+    virtual void vfunc_59();
+    virtual void vfunc_60();
+    virtual void vfunc_61();
+    virtual void vfunc_62();
+    virtual void vfunc_63();
+    virtual void vfunc_64();
+    virtual void vfunc_65();
+    virtual void vfunc_66();
+    virtual void vfunc_67();
+    virtual void vfunc_68();
+    virtual void vfunc_69();
+    virtual void vfunc_70();
+    virtual void vfunc_71();
+    virtual void vfunc_72();
+    virtual void vfunc_73();
+    virtual void vfunc_74();
+    virtual void vfunc_75();
+    virtual void vfunc_76();
+    virtual void vfunc_77();
+    virtual void vfunc_78();
+    virtual void vfunc_79();
+    virtual void vfunc_80();
+    virtual void vfunc_81(unsigned int mask);
+    void sub_0029E340(unsigned int mask);
+};
+
+class d3dContext : public pddiBaseContext
+{
+public:
+    virtual void vfunc_81(unsigned int mask);
+};
+
+void d3dContext::vfunc_81(unsigned int mask)
+{
+    pddiBaseContext::sub_0029E340(mask);
+    unsigned int value = mask;
+    sub_0032C850(0x40360, value);
+    DAT_0033A9A4 = value;
+}
+
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::d3dContext::vfunc_83 (0x00265F30, 93 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: Sets the three stencil operations (fail, depth fail, pass): the base context keeps them, then the device gets each through the operation table.
+// ============================================================================
+// bin: xb
+// va: 0x00265F30
+// what: Sets the three stencil operations (fail, depth fail, pass): the base context keeps them, then the device gets each through the operation table.
+// tool: Claude Opus 5.5 (from the bytes and the examiner's slot roles)
+
+// This function keeps a frame pointer (push ebp; mov ebp, esp), so it is built with them on.
+#pragma optimize("y", off)
+
+// The Xbox SDK's simple render-state write (fastcall: the push-buffer method, the value). The SDK header
+// inlines it next to a store into its render-state shadow; both are written out here.
+extern "C" void __fastcall sub_0032C850(unsigned int method, unsigned int value);
+extern "C" const unsigned int DAT_00459398[]; // stencil operation -> D3D value
+extern "C" void __stdcall sub_0032DBD0(unsigned int value); // D3DDevice_SetRenderState_StencilFail
+extern "C" unsigned int DAT_0033A990;
+extern "C" unsigned int DAT_0033A994;
+
+namespace pure3d {
+
+// The base context caches each state before the device is told.
+class pddiBaseContext
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual void vfunc_44();
+    virtual void vfunc_45();
+    virtual void vfunc_46();
+    virtual void vfunc_47();
+    virtual void vfunc_48();
+    virtual void vfunc_49();
+    virtual void vfunc_50();
+    virtual void vfunc_51();
+    virtual void vfunc_52();
+    virtual void vfunc_53();
+    virtual void vfunc_54();
+    virtual void vfunc_55();
+    virtual void vfunc_56();
+    virtual void vfunc_57();
+    virtual void vfunc_58();
+    virtual void vfunc_59();
+    virtual void vfunc_60();
+    virtual void vfunc_61();
+    virtual void vfunc_62();
+    virtual void vfunc_63();
+    virtual void vfunc_64();
+    virtual void vfunc_65();
+    virtual void vfunc_66();
+    virtual void vfunc_67();
+    virtual void vfunc_68();
+    virtual void vfunc_69();
+    virtual void vfunc_70();
+    virtual void vfunc_71();
+    virtual void vfunc_72();
+    virtual void vfunc_73();
+    virtual void vfunc_74();
+    virtual void vfunc_75();
+    virtual void vfunc_76();
+    virtual void vfunc_77();
+    virtual void vfunc_78();
+    virtual void vfunc_79();
+    virtual void vfunc_80();
+    virtual void vfunc_81();
+    virtual void vfunc_82();
+    virtual void vfunc_83(int fail, int zFail, int pass);
+    void sub_0029E370(int fail, int zFail, int pass);
+};
+
+class d3dContext : public pddiBaseContext
+{
+public:
+    virtual void vfunc_83(int fail, int zFail, int pass);
+};
+
+void d3dContext::vfunc_83(int fail, int zFail, int pass)
+{
+    pddiBaseContext::sub_0029E370(fail, zFail, pass);
+    sub_0032DBD0(DAT_00459398[fail]);
+    unsigned int value = DAT_00459398[zFail];
+    sub_0032C850(0x40374, value);
+    DAT_0033A990 = value;
+    value = DAT_00459398[pass];
+    sub_0032C850(0x40378, value);
+    DAT_0033A994 = value;
+}
+
+}
+
 // ============================================================================
 // [VERIFIED] pure3d::d3dContext::vfunc_85 (0x00265F90, 31 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -300298,9 +302762,206 @@ void Class_002660B0::sub_002660B0(int a1)
     m_Field2D4->sub_0029BAC0(a1);
 }
 
-// [TODO] 0x002660C0 sub_002660C0 (240 B)
-// [TODO] 0x002661B0 pure3d::d3dContext::vfunc_101 (304 B)
-// [TODO] 0x002662E0 pure3d::d3dContext::vfunc_102 (73 B)
+// ============================================================================
+// [VERIFIED] sub_002660C0 (0x002660C0, 240 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: Picks up to four switched-on lights of the given kind: fills the four slots with -1, then stores the numbers of the first matching lights in order.
+// ============================================================================
+// bin: xb
+// va: 0x002660C0
+// what: Picks up to four switched-on lights of the given kind: fills the four slots with -1, then stores the numbers of the first matching lights in order.
+// tool: Claude Opus 5.5 (from the bytes and the examiner's notes)
+
+// This function keeps a frame pointer (push ebp; mov ebp, esp), so it is built with them on.
+#pragma optimize("y", off)
+
+namespace pure3d {
+
+// What the context keeps for one light (0x7C bytes); only the fields used here.
+struct LightRecord
+{
+    char m_pad00[0x70];
+    int kind;          // +0x70
+    unsigned long colour; // +0x74
+    bool enabled;      // +0x78
+    char m_pad79[3];
+};
+
+struct LightState
+{
+    int m_Field00;
+    LightRecord lights[8]; // +0x04
+};
+
+class d3dContext
+{
+public:
+    virtual void vfunc_00();
+    void sub_002660C0(int* pick, int kind);
+    char m_pad004[0x150];
+    LightState* m_Lights; // +0x154
+};
+
+void d3dContext::sub_002660C0(int* pick, int kind)
+{
+    unsigned int count = 0;
+    pick[0] = -1;
+    pick[1] = -1;
+    pick[2] = -1;
+    pick[3] = -1;
+    for (int i = 0; i < 8 && count < 4; i++)
+    {
+        LightRecord* l = &m_Lights->lights[i];
+        if (l->enabled && l->kind == kind)
+        {
+            pick[count++] = i;
+        }
+    }
+}
+
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::d3dContext::vfunc_101 (0x002661B0, 304 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: Gets one of the context's extensions by id (seventeen ids, each a member from +0x4F4 to +0x538); any other id goes to the base context.
+// ============================================================================
+// bin: xb
+// va: 0x002661B0
+// what: Gets one of the context's extensions by id (seventeen ids, each a member from +0x4F4 to +0x538); any other id goes to the base context.
+// tool: Claude Opus 5.5 (from the bytes and the examiner's slot roles)
+
+// This function keeps a frame pointer (push ebp; mov ebp, esp), so it is built with them on.
+#pragma optimize("y", off)
+
+namespace pure3d {
+
+class pddiExtension;
+
+class pddiBaseContext
+{
+public:
+    virtual void vfunc_00();
+    pddiExtension* sub_0029E5A0(unsigned int id); // the base context's get extension (its slot 101)
+};
+
+class d3dContext : public pddiBaseContext
+{
+public:
+    virtual pddiExtension* vfunc_101(unsigned int id);
+    char m_pad004[0x4F0];
+    pddiExtension* m_Field4F4; // +0x4F4
+    pddiExtension* m_Field4F8; // +0x4F8
+    pddiExtension* m_Field4FC; // +0x4FC
+    pddiExtension* m_Field500; // +0x500
+    pddiExtension* m_Field504; // +0x504
+    pddiExtension* m_Field508; // +0x508
+    pddiExtension* m_Field50C; // +0x50C
+    pddiExtension* m_Field510; // +0x510
+    pddiExtension* m_Field514; // +0x514
+    pddiExtension* m_Field518; // +0x518
+    pddiExtension* m_Field51C; // +0x51C
+    pddiExtension* m_Field520; // +0x520
+    pddiExtension* m_Field524; // +0x524
+    pddiExtension* m_Field528; // +0x528
+    pddiExtension* m_Field52C; // +0x52C
+    pddiExtension* m_Field530; // +0x530
+    pddiExtension* m_Field534; // +0x534
+    pddiExtension* m_Field538; // +0x538
+};
+
+pddiExtension* d3dContext::vfunc_101(unsigned int id)
+{
+    switch (id)
+    {
+    case 0x101:
+        return m_Field4F4;
+    case 0x102:
+        return m_Field504;
+    case 0x106:
+        return m_Field50C;
+    case 0x103:
+        return m_Field510;
+    case 0x104:
+        return m_Field514;
+    case 0x105:
+        return m_Field518;
+    case 0x107:
+        return m_Field51C;
+    case 0x108:
+        return m_Field52C;
+    case 0x10A:
+        return m_Field538;
+    case 0x200200:
+        return m_Field520;
+    case 0x500001:
+        return m_Field4F8;
+    case 0x400001:
+        return m_Field524;
+    case 0x200300:
+        return m_Field528;
+    case 0x500002:
+        return m_Field508;
+    default:
+        return pddiBaseContext::sub_0029E5A0(id);
+    case 0x500006:
+        return m_Field534;
+    case 0x500005:
+        return m_Field500;
+    case 0x500004:
+        return m_Field4FC;
+    }
+}
+
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::d3dContext::vfunc_102 (0x002662E0, 73 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: Says whether the context has an extension: true for eight ids; any other id is asked of the base context.
+// ============================================================================
+// bin: xb
+// va: 0x002662E0
+// what: Says whether the context has an extension: true for eight ids; any other id is asked of the base context.
+// tool: Claude Opus 5.5 (from the bytes and the examiner's slot roles)
+
+// This function keeps a frame pointer (push ebp; mov ebp, esp), so it is built with them on.
+#pragma optimize("y", off)
+
+namespace pure3d {
+
+class pddiBaseContext
+{
+public:
+    virtual void vfunc_00();
+    bool sub_0029E5C0(unsigned int id); // the base context's verify extension (its slot 102)
+};
+
+class d3dContext : public pddiBaseContext
+{
+public:
+    virtual bool vfunc_102(unsigned int id);
+};
+
+bool d3dContext::vfunc_102(unsigned int id)
+{
+    switch (id)
+    {
+    case 0x101:
+    case 0x102:
+    case 0x103:
+    case 0x106:
+    case 0x200200:
+    case 0x500001:
+    case 0x500002:
+    case 0x500004:
+        return true;
+    }
+    return pddiBaseContext::sub_0029E5C0(id);
+}
+
+}
+
 // ============================================================================
 // [VERIFIED] sub_00266330 (0x00266330, 10 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -301877,7 +304538,275 @@ void d3dContext::vfunc_129(int a1)
 }
 
 // [TODO] 0x00269DA0 pure3d::d3dContext::vfunc_130 (1151 B)
-// [TODO] 0x0026A220 sub_0026A220 (766 B)
+// ============================================================================
+// [VERIFIED] sub_0026A220 (0x0026A220, 766 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: Loads the skinning vertex shader's constants: the lights, four picked directional lights, the projection and the material colours.
+// ============================================================================
+// bin: xb
+// va: 0x0026A220
+// what: Loads the skinning vertex shader's constants: the lights, four picked directional lights, the projection and the material colours.
+// tool: Claude Opus 5.5 (from the bytes and the examiner's notes)
+
+// This function keeps a frame pointer (push ebp; mov ebp, esp), so it is built with them on.
+#pragma optimize("y", off)
+
+// The Xbox SDK's light (D3DLIGHT8) and colour (D3DCOLORVALUE).
+struct D3DCOLORVALUE
+{
+    float r;
+    float g;
+    float b;
+    float a;
+};
+
+struct D3DVECTOR
+{
+    float x;
+    float y;
+    float z;
+};
+
+struct D3DLIGHT8
+{
+    int Type;
+    D3DCOLORVALUE Diffuse;
+    D3DCOLORVALUE Specular;
+    D3DCOLORVALUE Ambient;
+    D3DVECTOR Position;
+    D3DVECTOR Direction;
+    float Range;
+    float Falloff;
+    float Attenuation0;
+    float Attenuation1;
+    float Attenuation2;
+    float Theta;
+    float Phi;
+};
+
+extern "C" void __stdcall D3DDevice_GetTransform(int state, void* matrix);
+extern "C" void __stdcall D3DDevice_GetLight(unsigned long index, D3DLIGHT8* light);
+// Uploads one vertex-shader constant (four floats) to a register.
+extern "C" void __fastcall sub_0032E5F0(int reg, const void* data);
+extern "C" void __fastcall D3DDevice_SetVertexShaderConstantNotInlineFast(int reg, const void* data, int count);
+
+// A colour (one 32-bit word: alpha, red, green, blue from the top).
+struct pddiColour
+{
+    unsigned long c;
+
+    int Red() const { return (c >> 16) & 0xFF; }
+    int Green() const { return (c >> 8) & 0xFF; }
+    int Blue() const { return c & 0xFF; }
+};
+
+// Turns a colour into four floats from 0 to 1 (out of line, as the game has it).
+static inline void ColourToValue(pddiColour colour, D3DCOLORVALUE* value)
+{
+    value->r = (float)(int)((colour.c >> 16) & 0xFF) * (1.0f / 255.0f);
+    value->g = (float)(int)((colour.c >> 8) & 0xFF) * (1.0f / 255.0f);
+    value->b = (float)(int)(colour.c & 0xFF) * (1.0f / 255.0f);
+    value->a = (float)(int)(colour.c >> 24) * (1.0f / 255.0f);
+}
+
+// A colour returned by value from the context (through a hidden pointer, so a class).
+class ReturnedColour
+{
+public:
+    ReturnedColour();
+    pddiColour value;
+};
+
+namespace math {
+
+class Matrix
+{
+public:
+    void sub_002433E0(); // transposes it
+    float m[4][4];
+};
+
+class Vector
+{
+public:
+    void sub_00244280(const Vector& v, const Matrix& m); // the direction v turned by m
+    float x;
+    float y;
+    float z;
+};
+
+}
+
+extern "C" math::Vector DAT_004BD4F4;   // a direction
+extern "C" pddiColour DAT_004BD500;     // a colour
+extern "C" float DAT_0045C34C;          // a scale for the colour's grey level
+extern "C" float DAT_0045C340;          // the fourth value of the first light constant
+
+// What a shader says about its material (0x14 bytes).
+struct ShaderInfo
+{
+    int m_Field00;
+    int m_Field04;
+    pddiColour colourB; // +0x08
+    pddiColour colourC; // +0x0C
+    int m_Field10;
+};
+
+class d3dShader
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21(ShaderInfo* info); // +0x54
+};
+
+namespace pure3d {
+
+class d3dContext
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual void vfunc_44();
+    virtual ReturnedColour vfunc_45(); // +0xB4
+    void sub_00265390(bool viewSpace, bool asStored); // sends the changed lights
+    void sub_002660C0(int* pick, int kind);           // picks up to four lights of a kind
+    void sub_0026A220(d3dShader* shader);
+    char m_pad004[0x2D4];
+    math::Matrix m_LightMatrix[8]; // +0x2D8
+};
+
+void d3dContext::sub_0026A220(d3dShader* shader)
+{
+    sub_00265390(true, false);
+
+    float constants[4] = { 0.0f, 1.0f, 256.0f, 0.5f };
+    int pick[4];
+    sub_002660C0(pick, 0);
+
+    D3DLIGHT8 light0;
+    D3DLIGHT8 light1;
+    D3DLIGHT8 light2;
+    D3DLIGHT8 light3;
+    D3DDevice_GetLight((pick[0] == -1) ? 0 : pick[0], &light0);
+    D3DDevice_GetLight((pick[1] == -1) ? 0 : pick[1], &light1);
+    D3DDevice_GetLight((pick[2] == -1) ? 0 : pick[2], &light2);
+    D3DDevice_GetLight((pick[3] == -1) ? 0 : pick[3], &light3);
+
+    ShaderInfo info;
+    shader->vfunc_21(&info);
+
+    D3DCOLORVALUE black = { 0.0f, 0.0f, 0.0f, 0.0f };
+    D3DCOLORVALUE colourC;
+    D3DCOLORVALUE ambient;
+    D3DCOLORVALUE colourB;
+    ColourToValue(info.colourC, &colourC);
+    ColourToValue(info.colourB, &colourB);
+    ColourToValue(vfunc_45().value, &ambient);
+    colourC.r += colourB.r * ambient.r;
+    colourC.g += colourB.g * ambient.g;
+    colourC.b += colourB.b * ambient.b;
+    colourC.a = 5.0f;
+
+    math::Matrix view;
+    D3DDevice_GetTransform(1, &view);
+    math::Matrix transposed = view;
+    transposed.sub_002433E0();
+
+    math::Vector direction;
+    direction.sub_00244280(DAT_004BD4F4, m_LightMatrix[0]);
+
+    int grey = ((DAT_004BD500.Blue() * 29) >> 8) + ((DAT_004BD500.Green() * 149) >> 8) + ((DAT_004BD500.Red() * 76) >> 8);
+    float scale = (float)grey * DAT_0045C34C * (1.0f / 255.0f);
+
+    float second[4];
+    second[0] = -(direction.x * scale);
+    second[1] = -(direction.y * scale);
+    second[2] = -(direction.z * scale);
+    second[3] = 0.16f;
+
+    float first[4];
+    first[0] = light0.Direction.x;
+    first[1] = light0.Direction.y;
+    first[2] = light0.Direction.z;
+    first[3] = DAT_0045C340;
+    sub_0032E5F0(0x60, constants);
+    sub_0032E5F0(0x61, second);
+    D3DDevice_SetVertexShaderConstantNotInlineFast(0x62, &transposed, 16);
+    sub_0032E5F0(0x68, &colourC);
+    sub_0032E5F0(0x69, first);
+    sub_0032E5F0(0x6A, (pick[0] == -1) ? &black : &light0.Diffuse);
+    sub_0032E5F0(0x6B, &light1.Direction);
+    sub_0032E5F0(0x6C, (pick[1] == -1) ? &black : &light1.Diffuse);
+    sub_0032E5F0(0x6D, &light2.Direction);
+    sub_0032E5F0(0x6E, (pick[2] == -1) ? &black : &light2.Diffuse);
+    sub_0032E5F0(0x6F, &light3.Direction);
+    sub_0032E5F0(0x70, (pick[3] == -1) ? &black : &light3.Diffuse);
+}
+
+}
+
 // [TODO] 0x0026A520 pure3d::d3dExtInstancing::vfunc_04 (957 B)
 // ============================================================================
 // [VERIFIED] pure3d::pddiExtInstancing::MatrixPacketList::vfunc_00 (0x0026A8E0, 47 B)
@@ -303038,7 +305967,45 @@ SpriteLoader* SpriteLoader::vfunc_03(int a1)
 
 // [TODO] 0x0026E1E0 sub_0026E1E0 (289 B)
 // [TODO] 0x0026E310 pure3d::SpriteLoader::vfunc_06 (779 B)
-// [TODO] 0x0026E620 pure3d::TextBibleLoader::vfunc_06 (43 B)
+// ============================================================================
+// [VERIFIED] pure3d::TextBibleLoader::vfunc_06 (0x0026E620, 43 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: Loads a text bible (a table of the game's text) from its chunk through a shared loader, passing whether a global flag is set.
+// ============================================================================
+// bin: xb
+// va: 0x0026E620
+// what: Loads a text bible (a table of the game's text) from its chunk through a shared loader, passing whether a global flag is set.
+// tool: Claude Opus 5.5 (from the bytes)
+
+// This function keeps a frame pointer (push ebp; mov ebp, esp), so it is built with them on.
+#pragma optimize("y", off)
+
+class ChunkFile;
+
+extern "C" char DAT_004599E0;
+extern "C" void __cdecl sub_0024DD60(void* object, unsigned int* uid, ChunkFile* file, void* store, bool flag);
+
+namespace pure3d {
+
+class TextBibleLoader
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06(void* object, unsigned int* uid, ChunkFile* file, void* store);
+};
+
+void TextBibleLoader::vfunc_06(void* object, unsigned int* uid, ChunkFile* file, void* store)
+{
+    sub_0024DD60(object, uid, file, store, DAT_004599E0 != 0);
+}
+
+}
+
 // ============================================================================
 // [VERIFIED] sub_0026E650 (0x0026E650, 27 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -303249,7 +306216,436 @@ Class_0026EB50* Class_0026EB50::sub_0026EB50(unsigned int flags)
 
 // [TODO] 0x0026EB80 sub_0026EB80 (128 B)
 // [TODO] 0x0026EC00 sub_0026EC00 (169 B)
-// [TODO] 0x0026ECB0 pure3d::prop::StatePropDataLoader::vfunc_06 (2648 B)
+// ============================================================================
+// [VERIFIED] pure3d::prop::StatePropDataLoader::vfunc_06 (0x0026ECB0, 2648 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: Loads a state prop's data: its name and the prop it belongs to, then its states (with flags, events, lists and parts) and its named values.
+// ============================================================================
+// bin: xb
+// va: 0x0026ECB0
+// what: Loads a state prop's data: its name and the prop it belongs to, then its states (with flags, events, lists and parts) and its named values.
+// tool: Claude Opus 5.5 (from the bytes)
+
+// This function keeps a frame pointer (push ebp; mov ebp, esp), so it is built with them on.
+#pragma optimize("y", off)
+
+class DataStream
+{
+public:
+    void sub_00240570(void* buffer, int count, int size, int swap);
+};
+
+class ChunkFile
+{
+public:
+    bool sub_00240630();         // are there sub-chunks left?
+    unsigned int sub_00240670(); // begin the next sub-chunk, giving its id
+    void sub_00240820();         // end the sub-chunk
+    void sub_00029110(char* buffer); // reads a counted string
+    char m_pad000[0x284];
+    DataStream* stream; // +0x284
+
+    // Small readers, written in the class so they are inlined.
+    unsigned int GetUInt()
+    {
+        unsigned int value;
+        stream->sub_00240570(&value, 1, 4, 1);
+        return value;
+    }
+    unsigned char GetUChar()
+    {
+        unsigned char value;
+        stream->sub_00240570(&value, 1, 1, 1);
+        return value;
+    }
+    void GetData(void* buffer, int count, int size)
+    {
+        stream->sub_00240570(buffer, count, size, 1);
+    }
+    void GetString(char* buffer)
+    {
+        int size = GetUChar();
+        GetData(buffer, size, 1);
+        buffer[size] = 0;
+    }
+};
+
+namespace pure3d { class CompositeDrawable; }
+namespace ravenphysics { class CollisionObject; }
+
+namespace content {
+class LoadInventory
+{
+public:
+    // What the store's search is handed: it says whether a found object is a T.
+    class Caster
+    {
+    public:
+        virtual void* Cast(void* object) = 0;
+    };
+    template <class T> class DynamicCaster : public Caster
+    {
+    public:
+        virtual void* Cast(void* object);
+    };
+};
+}
+
+class EntityStore
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void* vfunc_04(const content::LoadInventory::Caster& caster, unsigned int key); // +0x10: finds an object
+    int sub_001DE0E0();
+};
+
+extern "C" unsigned int __cdecl sub_0028E510(const char* name); // a name's id
+
+// Called with every object a loader makes, when set.
+typedef void (__cdecl *LoadedCallback)(int section, void* object);
+extern "C" LoadedCallback DAT_004BC220;
+
+namespace pure3d {
+
+class Name
+{
+public:
+    void sub_00242D70(const char* text); // sets it
+    int m_Value;
+};
+
+// A name and the text it stands for, eight bytes.
+struct NamePair
+{
+    Name name;
+    char* value;                            // +0x04, owned
+    void sub_0026E6A0(const char* text);    // frees the old value and keeps a copy of text
+};
+
+struct NameFlag
+{
+    Name name;
+    bool flag;      // +0x04
+};
+
+struct NameSeven
+{
+    Name name;
+    bool a;          // +0x04
+    unsigned int b;  // +0x08
+    bool c;          // +0x0C
+    unsigned int d;  // +0x10
+    unsigned int e;  // +0x14
+    unsigned int f;  // +0x18
+};
+
+struct NameTwo
+{
+    Name name;
+    unsigned int a;  // +0x04
+    unsigned int b;  // +0x08
+};
+
+struct Part
+{
+    unsigned int v0;  // +0x00
+    unsigned int v4;  // +0x04
+    unsigned int v8;  // +0x08
+    unsigned int vC;  // +0x0C
+    unsigned int v10; // +0x10
+    unsigned int v14; // +0x14
+    Name n18;         // +0x18
+    Name n1C;         // +0x1C
+    Name n20;         // +0x20
+    Name n24;         // +0x24
+    unsigned int v28; // +0x28
+    unsigned int v2C; // +0x2C
+    unsigned int v30; // +0x30
+    unsigned int v34; // +0x34
+};
+
+struct StateInfo
+{
+    bool flag;          // +0x00
+    unsigned int a;     // +0x04
+    unsigned int b;     // +0x08
+};
+
+class Counted
+{
+public:
+    virtual void vfunc_00();   // keeps a reference
+    virtual void vfunc_01();   // drops one
+};
+
+struct Found
+{
+    int m_Field00;
+    int m_Field04;
+    unsigned int m_Uid;      // +0x08
+};
+
+extern "C" void* __cdecl OperatorNew_Lib(unsigned int size);
+
+namespace prop {
+
+class StateData
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06(const char* name);   // +0x18
+    StateData* sub_0026E700(unsigned int a, unsigned int b, unsigned int c, unsigned int d, unsigned int e, unsigned int f);
+    int m_Field04;
+    int m_Field08;
+    StateInfo* m_Info;      // +0x0C
+    int m_Field10;
+    NameFlag* m_Flags;      // +0x14
+    int m_Field18;
+    NameSeven* m_Events;    // +0x1C
+    int m_Field20;
+    NameTwo* m_ListA;       // +0x24
+    int m_Field28;
+    NameTwo* m_ListB;       // +0x2C
+    int m_Field30;
+    NamePair* m_Pairs;      // +0x34
+    int m_Field38;
+    Part* m_Parts;          // +0x3C
+};
+
+class StatePropData
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06(const char* name);   // +0x18
+    StatePropData* sub_0026EC00(void* prop, void* found, unsigned int a, unsigned int b);
+    int m_Field04;
+    unsigned int m_Uid;      // +0x08
+    int m_Field0C;
+    int m_Field10;
+    StateData** m_States;        // +0x14
+    int m_Field18;
+    int m_Field1C;
+    NamePair* m_Values;      // +0x20
+};
+
+
+class StatePropDataLoader
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06(StatePropData** object, unsigned int* uid, ChunkFile* file, EntityStore* store);
+};
+
+void StatePropDataLoader::vfunc_06(StatePropData** object, unsigned int* uid, ChunkFile* file, EntityStore* store)
+{
+    unsigned int version = file->GetUInt();
+    char name[256];
+    file->GetString(name);
+    char text[256];
+    file->GetString(text);
+
+    unsigned int key = sub_0028E510(text);
+    Found* prop = (Found*)store->vfunc_04(content::LoadInventory::DynamicCaster<CompositeDrawable>(), key);
+    if (!prop)
+    {
+        return;
+    }
+    unsigned int propUid = prop->m_Uid;
+    void* found = store->vfunc_04(content::LoadInventory::DynamicCaster<ravenphysics::CollisionObject>(), propUid);
+    unsigned int a = file->GetUInt();
+    unsigned int b = 0;
+    if (version >= 3)
+    {
+        b = file->GetUInt();
+    }
+    void* made = OperatorNew_Lib(0x2C);
+    StatePropData* data = made ? ((StatePropData*)made)->sub_0026EC00(prop, found, a, b) : 0;
+    data->vfunc_06(name);
+
+    int states = 0;
+    int values = 0;
+    while (file->sub_00240630())
+    {
+        switch (file->sub_00240670())
+        {
+        case 0x8020008:
+        {
+            NamePair* v = &data->m_Values[values];
+            file->sub_00029110(text);
+            v->name.sub_00242D70(text);
+            file->sub_00029110(text);
+            v->sub_0026E6A0(text);
+            values++;
+        }
+            break;
+        case 0x8020001:
+        case 0x8020007:
+        case 0x8020009:
+        case 0x802000E:
+        {
+            file->GetString(text);
+            bool infoFlag = file->GetUInt() != 0;
+            unsigned int infoA = file->GetUInt();
+            unsigned int s3 = file->GetUInt();
+            unsigned int s4 = file->GetUInt();
+            unsigned int s1 = file->GetUInt();
+            unsigned int s2 = file->GetUInt();
+            unsigned int infoB = file->GetUInt();
+            unsigned int s5 = 0;
+            unsigned int s6 = 0;
+            if (version >= 2)
+            {
+                file->GetUInt();
+            }
+            if (version >= 3)
+            {
+                s5 = file->GetUInt();
+            }
+            if (version >= 4)
+            {
+                s6 = file->GetUInt();
+            }
+            void* m = OperatorNew_Lib(0x44);
+            StateData* state = m ? ((StateData*)m)->sub_0026E700(s1, s2, s3, s4, s5, s6) : 0;
+            state->vfunc_06(text);
+            state->m_Info->flag = infoFlag;
+            state->m_Info->b = infoB;
+            state->m_Info->a = infoA;
+
+            int pairs = 0;
+            int parts = 0;
+            int listB = 0;
+            int listA = 0;
+            int events = 0;
+            int flags = 0;
+            while (file->sub_00240630())
+            {
+                switch (file->sub_00240670())
+                {
+                case 0x8020002:
+                {
+                    NameFlag* f = &state->m_Flags[flags];
+                    file->GetString(text);
+                    f->name.sub_00242D70(text);
+                    f->flag = file->GetUInt() != 0;
+                    flags++;
+                }
+                    break;
+                case 0x8020003:
+                {
+                    NameSeven* e = &state->m_Events[events];
+                    file->GetString(text);
+                    e->name.sub_00242D70(text);
+                    e->a = file->GetUInt() != 0;
+                    e->b = file->GetUInt();
+                    e->c = file->GetUInt() != 0;
+                    e->d = file->GetUInt();
+                    e->e = file->GetUInt();
+                    e->f = file->GetUInt();
+                    events++;
+                }
+                    break;
+                case 0x8020004:
+                {
+                    NameTwo* l = &state->m_ListA[listA];
+                    file->GetString(text);
+                    l->name.sub_00242D70(text);
+                    l->b = file->GetUInt();
+                    l->a = file->GetUInt();
+                    listA++;
+                }
+                    break;
+                case 0x8020005:
+                {
+                    NameTwo* l = &state->m_ListB[listB];
+                    file->GetString(text);
+                    l->name.sub_00242D70(text);
+                    l->a = file->GetUInt();
+                    l->b = file->GetUInt();
+                    listB++;
+                }
+                    break;
+                case 0x802000B:
+                {
+                    Part* p = &state->m_Parts[parts];
+                    file->GetString(text);
+                    p->n24.sub_00242D70(text);
+                    file->GetString(text);
+                    p->n18.sub_00242D70(text);
+                    p->v2C = file->GetUInt();
+                    file->GetString(text);
+                    p->n20.sub_00242D70(text);
+                    p->v0 = file->GetUInt();
+                    p->v4 = file->GetUInt();
+                    p->v8 = file->GetUInt();
+                    p->vC = file->GetUInt();
+                    p->v10 = file->GetUInt();
+                    p->v14 = file->GetUInt();
+                    p->v28 = file->GetUInt();
+                    file->GetString(text);
+                    p->n1C.sub_00242D70(text);
+                    p->v30 = file->GetUInt();
+                    p->v34 = file->GetUInt();
+                    parts++;
+                }
+                    break;
+                case 0x8020008:
+                {
+                    NamePair* q = &state->m_Pairs[pairs];
+                    file->GetString(text);
+                    q->name.sub_00242D70(text);
+                    file->GetString(text);
+                    q->sub_0026E6A0(text);
+                    pairs++;
+                }
+                    break;
+                }
+                file->sub_00240820();
+            }
+            StateData** slot = &data->m_States[states];
+            ((Counted*)state)->vfunc_00();
+            if (*slot)
+            {
+                ((Counted*)*slot)->vfunc_01();
+            }
+            *slot = state;
+            states++;
+        }
+            break;
+        }
+        file->sub_00240820();
+    }
+
+    *object = data;
+    *uid = data->m_Uid;
+    if (DAT_004BC220)
+    {
+        DAT_004BC220(store->sub_001DE0E0(), data);
+    }
+}
+
+}
+
+}
+
 // [TODO] 0x0026F710 pure3d::ExpressionLoader::vfunc_06 (332 B)
 // ============================================================================
 // [VERIFIED] pure3d::Expression::vfunc_03 (0x0026F860, 62 B)
@@ -305193,7 +308589,111 @@ bool Class_00273910::sub_00273910()
 // [TODO] 0x00273920 sub_00273920 (58 B)
 // [TODO] 0x00273960 sub_00273960 (49 B)
 // [TODO] 0x002739A0 pure3d::DefaultFrameControllerHandler::vfunc_04 (120 B)
-// [TODO] 0x00273A20 pure3d::FrameControllerLoader::vfunc_06 (252 B)
+// ============================================================================
+// [VERIFIED] pure3d::FrameControllerLoader::vfunc_06 (0x00273A20, 252 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: Loads a frame controller: reads its version, name and type, lets every sub-loader that accepts the type make the object, and hands back it and the name's id.
+// ============================================================================
+// bin: xb
+// va: 0x00273A20
+// what: Loads a frame controller: reads its version, name and type, lets every sub-loader that accepts the type make the object, and hands back it and the name's id.
+// tool: Claude Opus 5.5 (from the bytes)
+
+// This function keeps a frame pointer (push ebp; mov ebp, esp), so it is built with them on.
+#pragma optimize("y", off)
+
+class EntityStore;
+
+class DataStream
+{
+public:
+    void sub_00240570(void* buffer, int count, int size, int swap);
+};
+
+class ChunkFile
+{
+public:
+    char m_pad000[0x284];
+    DataStream* stream; // +0x284
+
+    // Small readers, written in the class so they are inlined.
+    unsigned int GetUInt()
+    {
+        unsigned int value;
+        stream->sub_00240570(&value, 1, 4, 1);
+        return value;
+    }
+    unsigned char GetUChar()
+    {
+        unsigned char value;
+        stream->sub_00240570(&value, 1, 1, 1);
+        return value;
+    }
+    void GetData(void* buffer, int count, int size)
+    {
+        stream->sub_00240570(buffer, count, size, 1);
+    }
+};
+
+// One way of making a frame controller, picked by its type.
+class FrameControllerMaker
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual bool vfunc_04(unsigned int type); // +0x10: does it make this type?
+    virtual void* vfunc_05(const char* name, unsigned int type, unsigned int version, ChunkFile* file, EntityStore* store); // +0x14
+};
+
+extern "C" unsigned int __cdecl sub_00244040(const char* name, int a2); // a name's id
+
+namespace pure3d {
+
+class FrameControllerLoader
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06(void** object, unsigned int* uid, ChunkFile* file, EntityStore* store);
+    int m_Field04;
+    int m_Field08;
+    int m_Field0C;                     // +0x0C: set when a maker failed
+    int m_Field10;
+    unsigned int m_Field14;            // +0x14: how many makers
+    FrameControllerMaker* m_Field18[1]; // +0x18: the makers
+};
+
+void FrameControllerLoader::vfunc_06(void** object, unsigned int* uid, ChunkFile* file, EntityStore* store)
+{
+    char name[256];
+    unsigned int version = file->GetUInt();
+    int size = file->GetUChar();
+    file->GetData(name, size, 1);
+    name[size] = 0;
+    unsigned int type = file->GetUInt();
+
+    void* made = 0;
+    for (unsigned int i = 0; i < m_Field14; i++)
+    {
+        if (m_Field18[i]->vfunc_04(type) == true)
+        {
+            made = m_Field18[i]->vfunc_05(name, type, version, file, store);
+            m_Field0C = (made == 0);
+        }
+    }
+
+    *object = made;
+    *uid = sub_00244040(name, 0);
+}
+
+}
+
 // ============================================================================
 // [VERIFIED] pure3d::FrameController::vfunc_03 (0x00273B20, 39 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -308282,8 +311782,699 @@ TextureFont* TextureFont::vfunc_03(unsigned int flags)
 
 }
 
-// [TODO] 0x0027E2F0 pure3d::TextureFontLoader::vfunc_06 (1859 B)
-// [TODO] 0x0027EA40 pure3d::LightLoader::vfunc_06 (1260 B)
+// ============================================================================
+// [VERIFIED] pure3d::TextureFontLoader::vfunc_06 (0x0027E2F0, 1859 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: Loads a texture font: its shader (found or made), four settings, its textures, its glyphs with their character codes and advances, and its kerning pairs.
+// ============================================================================
+// bin: xb
+// va: 0x0027E2F0
+// what: Loads a texture font: its shader (found or made), four settings, its textures, its glyphs with their character codes and advances, and its kerning pairs.
+// tool: Claude Opus 5.5 (from the bytes)
+
+// This function keeps a frame pointer (push ebp; mov ebp, esp), so it is built with them on.
+#pragma optimize("y", off)
+
+extern "C" void* __cdecl memset(void* dst, int value, unsigned int size);
+#pragma intrinsic(memset)
+
+class DataStream
+{
+public:
+    void sub_00240570(void* buffer, int count, int size, int swap);
+};
+
+class ChunkFile
+{
+public:
+    bool sub_00240630();         // are there sub-chunks left?
+    unsigned int sub_00240670(); // begin the next sub-chunk, giving its id
+    void sub_00240820();         // end the sub-chunk
+    char m_pad000[0x284];
+    DataStream* stream; // +0x284
+
+    // Small readers, written in the class so they are inlined.
+    unsigned int GetUInt()
+    {
+        unsigned int value;
+        stream->sub_00240570(&value, 1, 4, 1);
+        return value;
+    }
+    float GetFloat()
+    {
+        float value;
+        stream->sub_00240570(&value, 1, 4, 1);
+        return value;
+    }
+    unsigned char GetUChar()
+    {
+        unsigned char value;
+        stream->sub_00240570(&value, 1, 1, 1);
+        return value;
+    }
+    void GetData(void* buffer, int count, int size)
+    {
+        stream->sub_00240570(buffer, count, size, 1);
+    }
+    void GetString(char* buffer)
+    {
+        int size = GetUChar();
+        GetData(buffer, size, 1);
+        buffer[size] = 0;
+    }
+};
+
+extern "C" void* __cdecl sub_00027590(unsigned int size);      // operator new
+extern "C" void __cdecl sub_00027600(void* p);                 // operator delete
+extern "C" void* __cdecl OperatorNew_Lib(unsigned int size);   // 0x23F760
+extern "C" unsigned int __cdecl sub_00244040(const char* name, int);
+extern "C" unsigned int __cdecl sub_0028E510(const char* name); // a name's id
+extern "C" unsigned short __cdecl sub_0024D330();               // the character a font falls back to
+
+namespace pure3d { class Font; class Shader; }
+
+namespace content {
+class LoadInventory
+{
+public:
+    // What the store's search is handed: it says whether a found object is a T.
+    class Caster
+    {
+    public:
+        virtual void* Cast(void* object) = 0;
+    };
+    template <class T> class DynamicCaster : public Caster
+    {
+    public:
+        virtual void* Cast(void* object);
+    };
+};
+}
+
+class EntityStore
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void* vfunc_04(const content::LoadInventory::Caster& caster, unsigned int key); // +0x10: finds an object
+};
+
+namespace core {
+// The base of every reference-counted object: slot 0 keeps a reference, slot 1 drops one.
+struct IRefCount
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+};
+}
+
+namespace content {
+// What the loaders make (slot 1 is content::LoadObject::Release).
+class LoadObject : public core::IRefCount
+{
+public:
+    static void* operator new(unsigned int size) { return OperatorNew_Lib(size); }
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06(const char* name);   // +0x18: sets its name
+};
+
+class ObjectLoader : public core::IRefCount
+{
+};
+}
+
+// Keeps a reference to p in slot, dropping the one slot held.
+template <class T> inline void Assign(T*& slot, T* p)
+{
+    if (p)
+        p->vfunc_00();
+    if (slot)
+        slot->vfunc_01();
+    slot = p;
+}
+
+class LoaderList
+{
+public:
+    content::ObjectLoader* sub_00240F00(unsigned int chunk);  // the loader for a chunk id
+};
+extern "C" LoaderList* DAT_00492EC8;
+
+namespace pure3d {
+
+class Texture : public content::LoadObject
+{
+};
+
+class TextureLoader : public content::ObjectLoader
+{
+public:
+    Texture* sub_0027FAE0(ChunkFile* file);  // loads one texture chunk
+};
+
+class ShaderParams
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06(unsigned int param, int value);   // +0x18: sets a whole-number parameter
+};
+
+class Shader : public content::LoadObject
+{
+public:
+    Shader();
+    char m_pad04[0x08];
+    ShaderParams* m_Params;   // +0x0C
+    char m_pad10[0x08];
+};
+
+// One glyph, 0x30 bytes (the name is a careful guess: there is no type information for it). Its
+// constructor (0x27D590) builds the first 0x14 bytes through 0x2A9270; its destructor is empty.
+struct Glyph
+{
+    Glyph();
+    ~Glyph();
+    static void* operator new[](unsigned int size) { return sub_00027590(size); }
+    static void operator delete[](void* p) { sub_00027600(p); }
+
+    float texture[4];          // +0x00
+    unsigned short code;       // +0x10
+    unsigned short advance;    // +0x12
+    unsigned int bits : 31;    // +0x14
+    unsigned int flag : 1;
+    float extent[4];           // +0x18
+    int kernCount;             // +0x28
+    int kernStart;             // +0x2C
+};
+
+struct Kern
+{
+    unsigned short first;
+    unsigned short second;
+};
+
+class Font : public content::LoadObject
+{
+};
+
+class TextureFont : public Font
+{
+public:
+    TextureFont();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25(Shader* shader);   // +0x64: sets its shader
+
+    // The glyph for a code, or -1.
+    int FindGlyph(unsigned short code)
+    {
+        int low = 0;
+        int high = m_GlyphCount - 1;
+        while (low <= high)
+        {
+            int mid = (low + high) >> 1;
+            unsigned short c = m_Codes[mid];
+            if (code == c)
+                return mid;
+            if (code < c)
+                high = mid - 1;
+            else
+                low = mid + 1;
+        }
+        return -1;
+    }
+
+    char m_pad04[0x08];
+    unsigned int m_Field0C;        // +0x0C
+    unsigned int m_Field10;        // +0x10
+    unsigned int m_Field14;        // +0x14
+    unsigned int m_Field18;        // +0x18
+    char m_pad1C[0x0C];
+    unsigned int m_TextureCount;   // +0x28
+    Texture** m_Textures;          // +0x2C
+    int m_DefaultGlyph;            // +0x30
+    unsigned int m_GlyphCount;     // +0x34
+    Glyph* m_Glyphs;               // +0x38
+    unsigned short* m_Codes;       // +0x3C: each glyph's code, in order
+    Kern* m_Kerns;                 // +0x40
+};
+
+class TextureFontLoader
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06(Font** object, unsigned int* uid, ChunkFile* file, EntityStore* store);
+};
+
+void TextureFontLoader::vfunc_06(Font** object, unsigned int* uid, ChunkFile* file, EntityStore* store)
+{
+    file->GetUInt();
+    char name[256];
+    file->GetString(name);
+    unsigned int fontUid = sub_00244040(name, 0);
+    if (store->vfunc_04(content::LoadInventory::DynamicCaster<Font>(), fontUid))
+        return;
+
+    TextureFont* font = new TextureFont;
+    font->vfunc_06(name);
+
+    char shaderName[256];
+    file->GetString(shaderName);
+    unsigned int shaderUid = sub_0028E510(shaderName);
+    Shader* shader = (Shader*)store->vfunc_04(content::LoadInventory::DynamicCaster<Shader>(), shaderUid);
+    if (!shader)
+    {
+        shader = new Shader;
+        shader->m_Params->vfunc_06(0x54494C, 0);      // 'LIT'
+        shader->m_Params->vfunc_06(0x444D4C42, 1);    // 'BLMD'
+        shader->m_Params->vfunc_06(0x444D4946, 1);    // 'FIMD'
+        shader->m_Params->vfunc_06(0x54535441, 0);    // 'ATST'
+    }
+    font->vfunc_25(shader);
+
+    font->m_Field0C = file->GetUInt();
+    font->m_Field10 = file->GetUInt();
+    font->m_Field14 = file->GetUInt();
+    font->m_Field18 = file->GetUInt();
+    font->m_TextureCount = file->GetUInt();
+    font->m_Textures = (Texture**)sub_00027590(font->m_TextureCount * 4);
+    memset(font->m_Textures, 0, font->m_TextureCount * 4);
+
+    TextureLoader* textures = dynamic_cast<TextureLoader*>(DAT_00492EC8->sub_00240F00(0x19000));
+    textures->vfunc_00();
+
+    int texture = 0;
+    while (file->sub_00240630())
+    {
+        switch (file->sub_00240670())
+        {
+        case 0x22001:
+        {
+            if (font->m_Glyphs)
+            {
+                delete[] font->m_Glyphs;
+                sub_00027600(font->m_Codes);
+            }
+            unsigned int count = file->GetUInt();
+            font->m_GlyphCount = count;
+            font->m_Glyphs = new Glyph[count];
+            font->m_Codes = (unsigned short*)sub_00027590(font->m_GlyphCount * 2);
+            for (unsigned int i = 0; i < font->m_GlyphCount; i++)
+            {
+                unsigned int bits = file->GetUInt();
+                font->m_Glyphs[i].bits = bits;
+                font->m_Glyphs[i].flag = bits >> 31;
+                font->m_Glyphs[i].extent[0] = file->GetFloat();
+                font->m_Glyphs[i].extent[1] = file->GetFloat();
+                font->m_Glyphs[i].extent[2] = file->GetFloat();
+                font->m_Glyphs[i].extent[3] = file->GetFloat();
+                font->m_Glyphs[i].texture[0] = file->GetFloat();
+                font->m_Glyphs[i].texture[1] = file->GetFloat();
+                font->m_Glyphs[i].texture[2] = file->GetFloat();
+                font->m_Glyphs[i].texture[3] = file->GetFloat();
+                font->m_Glyphs[i].code = (unsigned short)file->GetUInt();
+                font->m_Codes[i] = font->m_Glyphs[i].code;
+            }
+        }
+            break;
+        case 0x19000:
+        {
+            Texture* t = textures->sub_0027FAE0(file);
+            Assign(font->m_Textures[texture], t);
+            texture++;
+        }
+            break;
+        case 0x22006:
+        {
+            int count = file->GetUInt();
+            for (int i = 0; i < count; i++)
+            {
+                unsigned int code = file->GetUInt();
+                unsigned int advance = file->GetUInt();
+                int g = font->FindGlyph((unsigned short)code);
+                if (g != -1)
+                    font->m_Glyphs[g].advance = (unsigned short)advance;
+            }
+        }
+            break;
+        case 0x22007:
+        {
+            int count = file->GetUInt();
+            Kern* kerns = (Kern*)sub_00027590(count * 4);
+            unsigned int last = 0xFFFFFFFF;
+            int g = 0;
+            for (int i = 0; i < count; i++)
+            {
+                unsigned int first = file->GetUInt();
+                unsigned int code = file->GetUInt();
+                unsigned int second = file->GetUInt();
+                file->GetUInt();
+                if (code != last)
+                {
+                    g = font->FindGlyph((unsigned short)code);
+                    last = code;
+                    font->m_Glyphs[g].kernStart = (short)i;
+                }
+                kerns[i].first = (unsigned short)first;
+                kerns[i].second = (unsigned short)second;
+                font->m_Glyphs[g].kernCount++;
+            }
+            font->m_Kerns = kerns;
+        }
+            break;
+        }
+        file->sub_00240820();
+    }
+    textures->vfunc_01();
+
+    int g = font->FindGlyph(sub_0024D330());
+    if (g >= 0)
+        font->m_DefaultGlyph = g;
+
+    *object = font;
+    *uid = sub_00244040(name, 0);
+}
+
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::LightLoader::vfunc_06 (0x0027EA40, 1260 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: Loads a light: reads its name, type and settings and the sub-chunks after them, then makes the light of that type (three kinds) and sets it up.
+// ============================================================================
+// bin: xb
+// va: 0x0027EA40
+// what: Loads a light: reads its name, type and settings and the sub-chunks after them, then makes the light of that type (three kinds) and sets it up.
+// tool: Claude Opus 5.5 (from the bytes and the examiner's 2003 loader shape)
+
+// This function keeps a frame pointer (push ebp; mov ebp, esp), so it is built with them on.
+#pragma optimize("y", off)
+
+class EntityStore;
+
+class DataStream
+{
+public:
+    void sub_00240570(void* buffer, int count, int size, int swap);
+};
+
+class ChunkFile
+{
+public:
+    bool sub_00240630();         // are there sub-chunks left?
+    void sub_00240670();         // begin the next sub-chunk
+    unsigned int sub_00240870(); // the current chunk's id
+    void sub_00240820();         // end the sub-chunk
+    char m_pad000[0x284];
+    DataStream* stream; // +0x284
+
+    // Small readers, written in the class so they are inlined.
+    unsigned int GetUInt()
+    {
+        unsigned int value;
+        stream->sub_00240570(&value, 1, 4, 1);
+        return value;
+    }
+    float GetFloat()
+    {
+        float value;
+        stream->sub_00240570(&value, 1, 4, 1);
+        return value;
+    }
+    unsigned char GetUChar()
+    {
+        unsigned char value;
+        stream->sub_00240570(&value, 1, 1, 1);
+        return value;
+    }
+    void GetData(void* buffer, int count, int size)
+    {
+        stream->sub_00240570(buffer, count, size, 1);
+    }
+};
+
+struct Vector
+{
+    float x;
+    float y;
+    float z;
+};
+
+// Four values read in the order first, second, fourth, third.
+struct FourValues
+{
+    unsigned int a;
+    unsigned int b;
+    unsigned int c;
+    unsigned int d;
+};
+
+class Light
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06(const char* name);           // +0x18
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09(float x, float y, float z);  // +0x24
+    virtual void vfunc_10(const Vector* v);            // +0x28
+    void sub_0025FDA0(unsigned int value);
+    void sub_0025FDE0(bool shadow);
+    void sub_0025FE00(int mode);
+    void sub_0025FFA0(const Vector* a, const Vector* b);
+    void sub_0025FE40(float value);
+    void sub_0025FE60(int option);
+    void sub_002604D0(float x, float y, float z);
+    void sub_00260760(unsigned int a, unsigned int b, unsigned int c);
+    // The three kinds' constructors (each returns the light).
+    Light* sub_00260600();
+    Light* sub_002606B0();
+    Light* sub_00260460();
+    int m_Field04;
+    int m_Field08;
+    short m_Field0C;
+    bool m_Field0E;   // +0x0E
+    char m_pad0F[5];
+    unsigned int m_Field14; // +0x14
+};
+
+extern "C" void* __cdecl OperatorNew_Lib(unsigned int size);
+extern "C" unsigned int __cdecl sub_00244040(const char* name, int a2); // a name's id
+
+namespace pure3d {
+
+class LightLoader
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06(Light** object, unsigned int* uid, ChunkFile* file, EntityStore* store);
+};
+
+void LightLoader::vfunc_06(Light** object, unsigned int* uid, ChunkFile* file, EntityStore* store)
+{
+    char name[256];
+    int size = file->GetUChar();
+    file->GetData(name, size, 1);
+    name[size] = 0;
+    *uid = sub_00244040(name, 0);
+
+    file->GetUInt();
+    unsigned int type = file->GetUInt();
+    unsigned int value14 = file->GetUInt();
+    unsigned int valueA = file->GetUInt();
+    unsigned int valueB = file->GetUInt();
+    unsigned int valueC = file->GetUInt();
+    bool shadow = file->GetUInt() != 0;
+    Light* light = 0;
+
+    Vector direction;
+    direction.x = 0.0f;
+    direction.y = -1.0f;
+    direction.z = 0.0f;
+    Vector position;
+    position.x = 0.0f;
+    position.y = 0.0f;
+    position.z = 0.0f;
+    int mode = 0;
+    Vector first;
+    first.x = 0.0f;
+    first.y = 0.0f;
+    first.z = 0.0f;
+    Vector second;
+    second.x = 0.0f;
+    second.y = 0.0f;
+    second.z = 0.0f;
+    float value13007 = 0.0f;
+    bool flag = false;
+    int option = 0;
+    FourValues four;
+
+    while (file->sub_00240630())
+    {
+        file->sub_00240670();
+        switch (file->sub_00240870())
+        {
+        case 0x13001:
+            file->GetData(&direction, 3, 4);
+            break;
+        case 0x13002:
+            file->GetData(&position, 3, 4);
+            break;
+        case 0x13003:
+            four.a = file->GetUInt();
+            four.b = file->GetUInt();
+            four.d = file->GetUInt();
+            four.c = file->GetUInt();
+            break;
+        case 0x13006:
+            switch (file->GetUInt())
+            {
+            case 1:
+                mode = 1;
+                break;
+            case 2:
+                mode = 2;
+                break;
+            case 3:
+                mode = 3;
+                break;
+            default:
+                mode = 0;
+                break;
+            }
+            file->GetData(&first, 3, 4);
+            file->GetData(&second, 3, 4);
+            while (file->sub_00240630())
+            {
+                file->sub_00240670();
+                if (file->sub_00240870() == 0x13007)
+                {
+                    value13007 = file->GetFloat();
+                }
+                file->sub_00240820();
+            }
+            break;
+        case 0x13004:
+            flag = file->GetUInt() == 1;
+            break;
+        case 0x13008:
+            switch (file->GetUInt())
+            {
+            case 1:
+                option = 1;
+                break;
+            case 2:
+                option = 2;
+                break;
+            default:
+                option = 0;
+                break;
+            }
+            break;
+        }
+        file->sub_00240820();
+    }
+
+    void* made;
+    switch (type)
+    {
+    case 0:
+    {
+            made = OperatorNew_Lib(0x54);
+            light = made ? ((Light*)made)->sub_00260600() : 0;
+            light->vfunc_06(name);
+            light->sub_0025FDA0(value14);
+            light->m_Field14 = value14;
+            light->vfunc_10(&position);
+            light->sub_0025FDE0(shadow);
+            light->sub_0025FE00(mode);
+            light->sub_0025FFA0(&first, &second);
+            light->sub_0025FE40(value13007);
+            light->sub_0025FE60(option);
+    }
+        break;
+    case 1:
+    {
+            made = OperatorNew_Lib(0x64);
+            light = made ? ((Light*)made)->sub_002606B0() : 0;
+            light->vfunc_06(name);
+            light->sub_0025FDA0(value14);
+            light->m_Field14 = value14;
+            light->vfunc_09(position.x, position.y, position.z);
+            light->sub_0025FDE0(shadow);
+            light->sub_00260760(valueA, valueB, valueC);
+            light->sub_0025FE00(mode);
+            light->sub_0025FFA0(&first, &second);
+            light->m_Field0E = flag;
+            light->sub_0025FE40(value13007);
+            light->sub_0025FE60(option);
+    }
+        break;
+    case 2:
+    {
+            made = OperatorNew_Lib(0x60);
+            light = made ? ((Light*)made)->sub_00260460() : 0;
+            light->vfunc_06(name);
+            light->sub_0025FDA0(value14);
+            light->m_Field14 = value14;
+            light->vfunc_10(&position);
+            light->sub_002604D0(direction.x, direction.y, direction.z);
+            light->sub_0025FDE0(shadow);
+            light->sub_0025FE00(mode);
+            light->sub_0025FFA0(&first, &second);
+            light->m_Field0E = flag;
+            light->sub_0025FE40(value13007);
+            light->sub_0025FE60(option);
+        break;
+    }
+        break;
+    };
+    *object = light;
+}
+
+}
+
 // ============================================================================
 // [VERIFIED] sub_0027EF30 (0x0027EF30, 27 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -320983,7 +325174,53 @@ L_16:
 }
 
 // [TODO] 0x0029A870 sub_0029A870 (97 B)
-// [TODO] 0x0029A8E0 sub_0029A8E0 (36 B)
+// ============================================================================
+// [VERIFIED] sub_0029A8E0 (0x0029A8E0, 36 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: Clears the current shader: forgets it (and marks the cached pass as none, -1), then tells the old one, if any, through its virtual at +0x34.
+// ============================================================================
+// bin: xb
+// va: 0x0029A8E0
+// what: Clears the current shader: forgets it (and marks the cached pass as none, -1), then tells the old one, if any, through its virtual at +0x34.
+// tool: Claude Opus 5.5 (from the bytes and the examiner's shape)
+
+namespace pure3d {
+
+class d3dShader
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13(); // +0x34: no longer the current shader
+};
+
+}
+
+extern "C" pure3d::d3dShader* DAT_004BD50C; // the current shader
+extern "C" int DAT_0045C380;                // its current pass
+
+extern "C" void __cdecl sub_0029A8E0()
+{
+    pure3d::d3dShader* old = DAT_004BD50C;
+    DAT_0045C380 = -1;
+    DAT_004BD50C = 0;
+    if (old)
+    {
+        old->vfunc_13();
+    }
+}
+
 // ============================================================================
 // [VERIFIED] sub_0029A910 (0x0029A910, 32 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -321720,7 +325957,42 @@ d3dDisplay* d3dDisplay::vfunc_03(int a1)
 // [TODO] 0x0029B1A0 pure3d::d3dDisplay::vfunc_05 (951 B)
 // [TODO] 0x0029B560 pure3d::d3dDisplay::vfunc_16 (56 B)
 // [TODO] 0x0029B5A0 sub_0029B5A0 (99 B)
-// [TODO] 0x0029B610 sub_0029B610 (89 B)
+// ============================================================================
+// [VERIFIED] sub_0029B610 (0x0029B610, 89 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: Checks a Direct3D result: when it is an error, prints "Direct3D Error" with the error's code, facility and severity to the debug output.
+// ============================================================================
+// bin: xb
+// va: 0x0029B610
+// what: Checks a Direct3D result: when it is an error, prints "Direct3D Error" with the error's code, facility and severity to the debug output.
+// tool: Claude Opus 5.5 (from the bytes and the examiner's shape)
+
+// This function keeps a frame pointer (push ebp; mov ebp, esp), so it is built with them on.
+#pragma optimize("y", off)
+
+typedef long HRESULT;
+
+extern "C" int __cdecl wsprintfA(char* buffer, const char* format, ...);
+extern "C" void __stdcall OutputDebugStringA(const char* text);
+
+// The public Windows macros (winerror.h).
+#define HRESULT_CODE(hr) ((hr) & 0xFFFF)
+#define HRESULT_FACILITY(hr) (((hr) >> 16) & 0x1fff)
+#define HRESULT_SEVERITY(hr) (((hr) >> 31) & 0x1)
+
+extern "C" void __cdecl sub_0029B610(HRESULT result)
+{
+    if (result == 0)
+    {
+        return;
+    }
+    char buffer[512];
+    wsprintfA(buffer, "Direct3D Error\nCode: %d, facility: %d, severity: %d",
+              HRESULT_CODE(result), HRESULT_FACILITY(result), HRESULT_SEVERITY(result));
+    OutputDebugStringA(buffer);
+    OutputDebugStringA("\n");
+}
+
 // [TODO] 0x0029B670 sub_0029B670 (731 B)
 // [TODO] 0x0029B950 sub_0029B950 (135 B)
 // [TODO] 0x0029B9E0 sub_0029B9E0 (121 B)
@@ -323413,7 +327685,186 @@ void* d3dContext::vfunc_109()
 
 }
 
-// [TODO] 0x0029D810 pure3d::d3dContext::vfunc_28 (47 B)
+// ============================================================================
+// [VERIFIED] pure3d::d3dContext::vfunc_28 (0x0029D810, 47 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: Sets the context's view window (left, top, right, bottom) and sets the projection up again.
+// ============================================================================
+// bin: xb
+// va: 0x0029D810
+// what: Sets the context's view window (left, top, right, bottom) and sets the projection up again.
+// tool: Claude Opus 5.5 (from the bytes and the examiner's reading of the slots)
+
+// This function keeps a frame pointer (push ebp; mov ebp, esp), so it is built with them on.
+#pragma optimize("y", off)
+
+namespace pure3d {
+
+// The context's view state (what the projection is made from).
+struct ViewState
+{
+    char m_pad00[0x10];
+    int m_ProjectionMode;   // +0x10
+    float m_Left;           // +0x14: the view window
+    float m_Top;            // +0x18
+    float m_Right;          // +0x1C
+    float m_Bottom;         // +0x20
+    float m_Near;           // +0x24: the camera
+    float m_Far;            // +0x28
+    float m_Fov;            // +0x2C
+    float m_Aspect;         // +0x30
+};
+
+class d3dContext
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28(float left, float top, float right, float bottom);
+    virtual void vfunc_29();
+    virtual void vfunc_30(float nearPlane, float farPlane, float fov, float aspect);
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual void vfunc_44();
+    virtual void vfunc_45();
+    virtual void vfunc_46();
+    virtual void vfunc_47();
+    virtual void vfunc_48();
+    virtual void vfunc_49();
+    virtual void vfunc_50();
+    virtual void vfunc_51();
+    virtual void vfunc_52();
+    virtual void vfunc_53();
+    virtual void vfunc_54();
+    virtual void vfunc_55();
+    virtual void vfunc_56();
+    virtual void vfunc_57();
+    virtual void vfunc_58();
+    virtual void vfunc_59();
+    virtual void vfunc_60();
+    virtual void vfunc_61();
+    virtual void vfunc_62();
+    virtual void vfunc_63();
+    virtual void vfunc_64();
+    virtual void vfunc_65();
+    virtual void vfunc_66();
+    virtual void vfunc_67();
+    virtual void vfunc_68();
+    virtual void vfunc_69();
+    virtual void vfunc_70();
+    virtual void vfunc_71();
+    virtual void vfunc_72();
+    virtual void vfunc_73();
+    virtual void vfunc_74();
+    virtual void vfunc_75();
+    virtual void vfunc_76();
+    virtual void vfunc_77();
+    virtual void vfunc_78();
+    virtual void vfunc_79();
+    virtual void vfunc_80();
+    virtual void vfunc_81();
+    virtual void vfunc_82();
+    virtual void vfunc_83();
+    virtual void vfunc_84();
+    virtual void vfunc_85();
+    virtual void vfunc_86();
+    virtual void vfunc_87();
+    virtual void vfunc_88();
+    virtual void vfunc_89();
+    virtual void vfunc_90();
+    virtual void vfunc_91();
+    virtual void vfunc_92();
+    virtual void vfunc_93();
+    virtual void vfunc_94();
+    virtual void vfunc_95();
+    virtual void vfunc_96();
+    virtual void vfunc_97();
+    virtual void vfunc_98();
+    virtual void vfunc_99();
+    virtual void vfunc_100();
+    virtual void vfunc_101();
+    virtual void vfunc_102();
+    virtual void vfunc_103();
+    virtual void vfunc_104();
+    virtual void vfunc_105();
+    virtual void vfunc_106();
+    virtual void vfunc_107();
+    virtual void vfunc_108();
+    virtual void vfunc_109();
+    virtual void vfunc_110();
+    virtual void vfunc_111();
+    virtual void vfunc_112();
+    virtual void vfunc_113();
+    virtual void vfunc_114();
+    virtual void vfunc_115();
+    virtual void vfunc_116();
+    virtual void vfunc_117();
+    virtual void vfunc_118();
+    virtual void vfunc_119();
+    virtual void vfunc_120();
+    virtual void vfunc_121();
+    virtual void vfunc_122();
+    virtual void vfunc_123();
+    virtual void vfunc_124();
+    virtual void vfunc_125();
+    virtual void vfunc_126();
+    virtual void vfunc_127();
+    virtual void vfunc_128();
+    virtual void vfunc_129();
+    virtual void vfunc_130();
+    char m_pad004[0x148];
+    ViewState* m_View;      // +0x14C
+};
+
+void d3dContext::vfunc_28(float left, float top, float right, float bottom)
+{
+    float* w = &m_View->m_Left;
+    w[0] = left;
+    w[1] = top;
+    w[2] = right;
+    w[3] = bottom;
+    vfunc_130();
+}
+
+}
+
 // ============================================================================
 // [VERIFIED] pure3d::d3dContext::vfunc_29 (0x0029D840, 63 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -323473,7 +327924,186 @@ int d3dContext::vfunc_29(int a1, int a2, int a3, int a4)
 
 }
 
-// [TODO] 0x0029D880 pure3d::d3dContext::vfunc_30 (47 B)
+// ============================================================================
+// [VERIFIED] pure3d::d3dContext::vfunc_30 (0x0029D880, 47 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: Sets the camera's near plane, far plane, field of view and aspect ratio and sets the projection up again.
+// ============================================================================
+// bin: xb
+// va: 0x0029D880
+// what: Sets the camera's near plane, far plane, field of view and aspect ratio and sets the projection up again.
+// tool: Claude Opus 5.5 (from the bytes and the examiner's reading of the slots)
+
+// This function keeps a frame pointer (push ebp; mov ebp, esp), so it is built with them on.
+#pragma optimize("y", off)
+
+namespace pure3d {
+
+// The context's view state (what the projection is made from).
+struct ViewState
+{
+    char m_pad00[0x10];
+    int m_ProjectionMode;   // +0x10
+    float m_Left;           // +0x14: the view window
+    float m_Top;            // +0x18
+    float m_Right;          // +0x1C
+    float m_Bottom;         // +0x20
+    float m_Near;           // +0x24: the camera
+    float m_Far;            // +0x28
+    float m_Fov;            // +0x2C
+    float m_Aspect;         // +0x30
+};
+
+class d3dContext
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28(float left, float top, float right, float bottom);
+    virtual void vfunc_29();
+    virtual void vfunc_30(float nearPlane, float farPlane, float fov, float aspect);
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual void vfunc_44();
+    virtual void vfunc_45();
+    virtual void vfunc_46();
+    virtual void vfunc_47();
+    virtual void vfunc_48();
+    virtual void vfunc_49();
+    virtual void vfunc_50();
+    virtual void vfunc_51();
+    virtual void vfunc_52();
+    virtual void vfunc_53();
+    virtual void vfunc_54();
+    virtual void vfunc_55();
+    virtual void vfunc_56();
+    virtual void vfunc_57();
+    virtual void vfunc_58();
+    virtual void vfunc_59();
+    virtual void vfunc_60();
+    virtual void vfunc_61();
+    virtual void vfunc_62();
+    virtual void vfunc_63();
+    virtual void vfunc_64();
+    virtual void vfunc_65();
+    virtual void vfunc_66();
+    virtual void vfunc_67();
+    virtual void vfunc_68();
+    virtual void vfunc_69();
+    virtual void vfunc_70();
+    virtual void vfunc_71();
+    virtual void vfunc_72();
+    virtual void vfunc_73();
+    virtual void vfunc_74();
+    virtual void vfunc_75();
+    virtual void vfunc_76();
+    virtual void vfunc_77();
+    virtual void vfunc_78();
+    virtual void vfunc_79();
+    virtual void vfunc_80();
+    virtual void vfunc_81();
+    virtual void vfunc_82();
+    virtual void vfunc_83();
+    virtual void vfunc_84();
+    virtual void vfunc_85();
+    virtual void vfunc_86();
+    virtual void vfunc_87();
+    virtual void vfunc_88();
+    virtual void vfunc_89();
+    virtual void vfunc_90();
+    virtual void vfunc_91();
+    virtual void vfunc_92();
+    virtual void vfunc_93();
+    virtual void vfunc_94();
+    virtual void vfunc_95();
+    virtual void vfunc_96();
+    virtual void vfunc_97();
+    virtual void vfunc_98();
+    virtual void vfunc_99();
+    virtual void vfunc_100();
+    virtual void vfunc_101();
+    virtual void vfunc_102();
+    virtual void vfunc_103();
+    virtual void vfunc_104();
+    virtual void vfunc_105();
+    virtual void vfunc_106();
+    virtual void vfunc_107();
+    virtual void vfunc_108();
+    virtual void vfunc_109();
+    virtual void vfunc_110();
+    virtual void vfunc_111();
+    virtual void vfunc_112();
+    virtual void vfunc_113();
+    virtual void vfunc_114();
+    virtual void vfunc_115();
+    virtual void vfunc_116();
+    virtual void vfunc_117();
+    virtual void vfunc_118();
+    virtual void vfunc_119();
+    virtual void vfunc_120();
+    virtual void vfunc_121();
+    virtual void vfunc_122();
+    virtual void vfunc_123();
+    virtual void vfunc_124();
+    virtual void vfunc_125();
+    virtual void vfunc_126();
+    virtual void vfunc_127();
+    virtual void vfunc_128();
+    virtual void vfunc_129();
+    virtual void vfunc_130();
+    char m_pad004[0x148];
+    ViewState* m_View;      // +0x14C
+};
+
+void d3dContext::vfunc_30(float nearPlane, float farPlane, float fov, float aspect)
+{
+    float* c = &m_View->m_Near;
+    c[0] = nearPlane;
+    c[1] = farPlane;
+    c[2] = fov;
+    c[3] = aspect;
+    vfunc_130();
+}
+
+}
+
 // ============================================================================
 // [VERIFIED] pure3d::d3dContext::vfunc_31 (0x0029D8B0, 63 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -331114,7 +335744,86 @@ L_33:
 
 }
 
-// [TODO] 0x0029FDB0 sub_0029FDB0 (239 B)
+// ============================================================================
+// [VERIFIED] sub_0029FDB0 (0x0029FDB0, 239 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: Sets up a simple shader: clears its settings and makes each of its seven pixel shaders the first time one is needed.
+// ============================================================================
+// bin: xb
+// va: 0x0029FDB0
+// what: Sets up a simple shader: clears its settings and makes each of its seven pixel shaders the first time one is needed.
+// tool: Claude Opus 5.5 (from the bytes, after the prototype's twin sub_00263CD0)
+
+// This function keeps a frame pointer (push ebp; mov ebp, esp), so it is built with them on.
+#pragma optimize("y", off)
+
+extern "C" char DAT_003D9D5C[];
+extern "C" char DAT_0045EF04[];
+extern "C" char DAT_0045EFFC[];
+extern "C" char DAT_0045F0F4[];
+extern "C" char DAT_0045F1EC[];
+extern "C" char DAT_0045F2E4[];
+extern "C" char DAT_0045F3DC[];
+extern "C" char DAT_0045F4D4[];
+extern "C" unsigned int DAT_004BDC84;
+extern "C" unsigned int DAT_004BDC88;
+extern "C" unsigned int DAT_004BDC8C;
+extern "C" unsigned int DAT_004BDC90;
+extern "C" unsigned int DAT_004BDC94;
+extern "C" unsigned int DAT_004BDC98;
+extern "C" unsigned int DAT_004BDC9C;
+extern "C" void __stdcall D3DDevice_CreatePixelShader(const void* function, unsigned int* handle);
+
+namespace pure3d {
+
+// The vtable it stores, 0x3D9D5C, is pure3d::d3dSimpleShader's (its type information says so).
+class d3dSimpleShader
+{
+public:
+    d3dSimpleShader* sub_0029FDB0(int a1);
+    void sub_0029A250(int a1);
+    int m_Field00; // +0x00
+    char m_pad04[0x7C];
+    int m_Field80; // +0x80
+    bool m_Field84; // +0x84
+    bool m_Field85; // +0x85
+    bool m_Field86; // +0x86
+    bool m_Field87; // +0x87
+    int m_Field88; // +0x88
+    int m_Field8C; // +0x8C
+};
+
+d3dSimpleShader* d3dSimpleShader::sub_0029FDB0(int a1)
+{
+    sub_0029A250(a1);
+    m_Field00 = (int)DAT_003D9D5C;
+    m_Field80 = 0;
+    m_Field84 = false;
+    m_Field85 = false;
+    m_Field86 = false;
+    m_Field87 = false;
+    m_Field88 = 0;
+    m_Field8C = -1;
+    if (!DAT_004BDC84)
+        D3DDevice_CreatePixelShader(DAT_0045EF04, &DAT_004BDC84);
+    if (!DAT_004BDC88)
+        D3DDevice_CreatePixelShader(DAT_0045EFFC, &DAT_004BDC88);
+    if (!DAT_004BDC8C)
+        D3DDevice_CreatePixelShader(DAT_0045F0F4, &DAT_004BDC8C);
+    if (!DAT_004BDC90)
+        D3DDevice_CreatePixelShader(DAT_0045F1EC, &DAT_004BDC90);
+    if (!DAT_004BDC94)
+        D3DDevice_CreatePixelShader(DAT_0045F2E4, &DAT_004BDC94);
+    if (!DAT_004BDC98)
+        D3DDevice_CreatePixelShader(DAT_0045F3DC, &DAT_004BDC98);
+    // The game tests the third handle here, not the seventh it fills (the prototype does the same).
+    if (!DAT_004BDC8C)
+        D3DDevice_CreatePixelShader(DAT_0045F4D4, &DAT_004BDC9C);
+    return this;
+}
+
+}
+
 // ============================================================================
 // [VERIFIED] pure3d::d3dSimpleShader::vfunc_03 (0x0029FEA0, 56 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -331170,7 +335879,323 @@ d3dSimpleShader* d3dSimpleShader::vfunc_03(int a1)
 }
 
 // [TODO] 0x0029FEE0 pure3d::d3dSimpleShader::vfunc_14 (915 B)
-// [TODO] 0x002A0280 pure3d::d3dSimpleShader::vfunc_24 (1055 B)
+// ============================================================================
+// [VERIFIED] pure3d::d3dSimpleShader::vfunc_24 (0x002A0280, 1055 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: Loads the simple shader's per-pass vertex constants: matrices, its colour faded by the scene or itself, the fade's blend colour and alpha reference.
+// ============================================================================
+// bin: xb
+// va: 0x002A0280
+// what: Loads the simple shader's per-pass vertex constants: matrices, its colour faded by the scene or itself, the fade's blend colour and alpha reference.
+// tool: Claude Opus 5.5 (from the bytes and the examiner's reading)
+
+// This function keeps a frame pointer (push ebp; mov ebp, esp), so it is built with them on.
+#pragma optimize("y", off)
+
+extern "C" void __stdcall D3DDevice_GetTransform(int state, void* matrix);
+// Uploads one vertex-shader constant (four floats) to a register.
+extern "C" void __fastcall sub_0032E5F0(int reg, const void* data);
+extern "C" void __fastcall D3DDevice_SetVertexShaderConstantNotInlineFast(int reg, const void* data, int count);
+// The Xbox SDK's simple render-state write (the push-buffer method, the value).
+extern "C" void __fastcall sub_0032C850(unsigned int method, unsigned int value);
+
+// A value held between a low and a high limit.
+template <class T> inline T Clamp(T x, T low, T high)
+{
+    return (x >= low && x <= high) ? x : (x > high) ? high : low;
+}
+
+namespace math {
+
+class Matrix
+{
+public:
+    void sub_002439B0(const Matrix& a, const Matrix& b); // the product of two matrices that only rotate, scale and move
+    void sub_00243B30(const Matrix& a, const Matrix& b); // the product of two matrices
+    void sub_002433E0();                                  // transposes it
+    float m[4][4];
+};
+
+}
+
+// Switches an extension mode sets so the shaders leave its constants alone.
+extern "C" bool DAT_004BD4CD;   // the matrices are already loaded
+extern "C" bool DAT_004BD4D1;   // the blend constant is already loaded
+// A fade the whole scene uses instead of the shader's own one.
+extern "C" bool DAT_004BD4C0;
+extern "C" float DAT_004BD4C4;
+extern "C" unsigned int DAT_004BD4B0;   // the blend colour last sent
+extern "C" unsigned int DAT_0033A9AC;   // the SDK's shadow of that render state
+extern "C" unsigned int DAT_0033A974;   // the SDK's shadow of the alpha reference
+// A global colour and its scale.
+extern "C" float DAT_0045C314;
+extern "C" float DAT_0045C318;
+extern "C" float DAT_0045C31C;
+extern "C" float DAT_0045C328;
+
+namespace pure3d {
+
+class d3dContext
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual void vfunc_44();
+    virtual void vfunc_45();
+    virtual void vfunc_46();
+    virtual void vfunc_47();
+    virtual void vfunc_48();
+    virtual void vfunc_49();
+    virtual void vfunc_50();
+    virtual void vfunc_51();
+    virtual void vfunc_52();
+    virtual void vfunc_53();
+    virtual void vfunc_54();
+    virtual void vfunc_55();
+    virtual void vfunc_56();
+    virtual void vfunc_57();
+    virtual void vfunc_58();
+    virtual void vfunc_59();
+    virtual void vfunc_60();
+    virtual void vfunc_61();
+    virtual void vfunc_62();
+    virtual void vfunc_63();
+    virtual void vfunc_64();
+    virtual void vfunc_65();
+    virtual void vfunc_66();
+    virtual void vfunc_67();
+    virtual void vfunc_68();
+    virtual void vfunc_69();
+    virtual void vfunc_70();
+    virtual void vfunc_71();
+    virtual void vfunc_72();
+    virtual void vfunc_73();
+    virtual void vfunc_74();
+    virtual void vfunc_75();
+    virtual void vfunc_76();
+    virtual void vfunc_77();
+    virtual void vfunc_78();
+    virtual void vfunc_79();
+    virtual void vfunc_80();
+    virtual void vfunc_81();
+    virtual void vfunc_82();
+    virtual void vfunc_83();
+    virtual void vfunc_84();
+    virtual void vfunc_85();
+    virtual void vfunc_86();
+    virtual void vfunc_87();
+    virtual void vfunc_88();
+    virtual void vfunc_89();
+    virtual void vfunc_90(float* a, float* b, float* c); // +0x168
+    virtual void vfunc_91();
+    virtual unsigned int vfunc_92();         // +0x170
+    virtual void vfunc_93();
+    virtual void vfunc_94();
+    virtual void vfunc_95();
+    virtual void vfunc_96();
+    virtual void vfunc_97();
+    virtual void vfunc_98();
+    virtual void vfunc_99();
+    virtual void vfunc_100();
+    virtual void vfunc_101();
+    virtual void vfunc_102();
+    virtual void vfunc_103();
+    virtual void vfunc_104();
+    virtual void vfunc_105();
+    virtual void vfunc_106();
+    virtual void vfunc_107();
+    virtual bool vfunc_108();                // +0x1B0
+    virtual void vfunc_109();
+    virtual void vfunc_110();
+    virtual void vfunc_111();
+    virtual void vfunc_112();
+    virtual void vfunc_113();
+    virtual void vfunc_114();
+    virtual const math::Matrix* vfunc_115(); // +0x1CC
+};
+
+class d3dSimpleShader
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_24();
+    void sub_0029F810();
+    char m_pad004[0x0C];
+    d3dContext* m_Context;   // +0x10
+    int m_Field14;
+    int m_BlendMode;         // +0x18
+    char m_pad1C[0x0C];
+    bool m_AlphaTest;        // +0x28
+    char m_pad29[0x07];
+    float m_AlphaRef;        // +0x30
+    int m_Field34;
+    unsigned int m_Fade;     // +0x38
+    char m_pad3C[0x0C];
+    bool m_Field48;          // +0x48
+    char m_pad49[0x34];
+    bool m_Field7D;          // +0x7D
+    char m_pad7E[0x08];
+    bool m_Field86;          // +0x86
+    bool m_Field87;          // +0x87
+    char m_pad88[0x04];
+    unsigned int m_Colour;   // +0x8C
+};
+
+void d3dSimpleShader::vfunc_24()
+{
+    if (!DAT_004BD4CD)
+    {
+        float c[4] = { 0.0f, 0.5f, 1.0f, 1.0f / 255.0f };
+        sub_0032E5F0(0x60, c);
+
+        math::Matrix world;
+        math::Matrix view;
+        math::Matrix projection;
+        D3DDevice_GetTransform(6, &world);
+        D3DDevice_GetTransform(0, &view);
+        D3DDevice_GetTransform(1, &projection);
+        math::Matrix worldView;
+        worldView.sub_002439B0(world, view);
+        math::Matrix worldViewProjection;
+        worldViewProjection.sub_00243B30(worldView, projection);
+
+        math::Matrix t1 = worldViewProjection;
+        t1.sub_002433E0();
+        math::Matrix t2 = world;
+        t2.sub_002433E0();
+        D3DDevice_SetVertexShaderConstantNotInlineFast(0x6A, &t2, 16);
+        D3DDevice_SetVertexShaderConstantNotInlineFast(0x6E, &t1, 16);
+
+        math::Matrix t3 = *m_Context->vfunc_115();
+        t3.sub_002433E0();
+        D3DDevice_SetVertexShaderConstantNotInlineFast(0x93, &t3, 16);
+
+        float v[4];
+        v[1] = m_Context->vfunc_108() ? -1.0f : 0.0f;
+        sub_0032E5F0(0x92, v);
+    }
+
+    if (!m_Field48)
+    {
+        float colour[4] = { 1.0f, 1.0f, 1.0f, 1.0f };
+        if (m_Field86)
+        {
+            colour[0] = DAT_0045C314 * DAT_0045C328;
+            colour[1] = DAT_0045C318 * DAT_0045C328;
+            colour[2] = DAT_0045C31C * DAT_0045C328;
+        }
+        else if (m_Field87)
+        {
+            colour[0] = (float)(int)((m_Colour >> 16) & 0xFF) * (1.0f / 255.0f);
+            colour[1] = (float)(int)((m_Colour >> 8) & 0xFF) * (1.0f / 255.0f);
+            colour[2] = (float)(int)(m_Colour & 0xFF) * (1.0f / 255.0f);
+        }
+
+        // The fade: from the scene when it has one, otherwise the shader's own.
+        float fade = DAT_004BD4C0 ? DAT_004BD4C4 * 255.0f : (float)m_Fade;
+        if (fade != 0.0f)
+        {
+            float f[4] = { 1.0f, 1.0f, 1.0f, 1.0f };
+            switch (m_BlendMode)
+            {
+            case 1:
+            case 7:
+                f[3] = 1.0f - fade * (1.0f / 255.0f);
+                break;
+            case 2:
+            case 3:
+            case 4:
+            case 5:
+                f[0] = f[1] = f[2] = 1.0f - fade * (1.0f / 255.0f);
+                break;
+            }
+            colour[0] *= f[0];
+            colour[1] *= f[1];
+            colour[2] *= f[2];
+            colour[3] = f[3];
+
+            if (m_BlendMode == 0 && fade > 0.0f)
+            {
+                unsigned int blend = ((unsigned int)(255.0f - fade) << 24) | 0x00FFFFFF;
+                if (DAT_004BD4B0 != blend)
+                {
+                    sub_0032C850(0x4034C, blend);
+                    DAT_0033A9AC = blend;
+                    DAT_004BD4B0 = blend;
+                }
+            }
+            if (m_AlphaTest && DAT_004BD4C0)
+            {
+                unsigned int ref = (unsigned int)((255.0f - fade) * m_AlphaRef);
+                sub_0032C850(0x40340, ref);
+                DAT_0033A974 = ref;
+            }
+        }
+        sub_0032E5F0(0x97, colour);
+    }
+    else if (!m_Field7D)
+    {
+        sub_0029F810();
+    }
+
+    if (!DAT_004BD4D1)
+    {
+        float a;
+        float b;
+        float c;
+        m_Context->vfunc_90(&a, &b, &c);
+        unsigned int n = m_Context->vfunc_92();
+        float out[4];
+        out[1] = Clamp((float)n * (1.0f / 255.0f), 0.0f, 1.0f);
+        out[0] = (c - b) * out[1] + b;
+        sub_0032E5F0(0x91, out);
+    }
+}
+
+}
+
 // ============================================================================
 // [VERIFIED] sub_002A06A0 (0x002A06A0, 23 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -331334,8 +336359,273 @@ void d3dExtXboxControl::vfunc_04()
 
 }
 
-// [TODO] 0x002A0740 pure3d::d3dExtXboxControl::vfunc_08 (77 B)
-// [TODO] 0x002A0790 pure3d::d3dExtXboxControl::vfunc_09 (74 B)
+// ============================================================================
+// [VERIFIED] pure3d::d3dExtXboxControl::vfunc_08 (0x002A0740, 77 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: Starts a two-pass mode: pass 0 writes colour only, the other pass alpha only, each marking its pass as running.
+// ============================================================================
+// bin: xb
+// va: 0x002A0740
+// what: Starts a two-pass mode: pass 0 writes colour only, the other pass alpha only, each marking its pass as running.
+// tool: Claude Opus 5.5 (from the bytes, beside the matched vfunc_10)
+
+// This function keeps a frame pointer (push ebp; mov ebp, esp), so it is built with them on.
+#pragma optimize("y", off)
+
+// Clears the current shader (forgets it and tells the old one).
+extern "C" void __cdecl sub_0029A8E0();
+extern "C" bool DAT_004BD4DA;
+extern "C" bool DAT_004BD4DB;
+extern "C" bool DAT_004BD4DC;
+extern "C" bool DAT_004BD4DD;
+
+namespace pure3d {
+
+class d3dContext
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual void vfunc_44();
+    virtual void vfunc_45();
+    virtual void vfunc_46();
+    virtual void vfunc_47();
+    virtual void vfunc_48();
+    virtual void vfunc_49();
+    virtual void vfunc_50();
+    virtual void vfunc_51();
+    virtual void vfunc_52();
+    virtual void vfunc_53();
+    virtual void vfunc_54();
+    virtual void vfunc_55();
+    virtual void vfunc_56();
+    virtual void vfunc_57();
+    virtual void vfunc_58();
+    virtual void vfunc_59();
+    virtual void vfunc_60();
+    virtual void vfunc_61();
+    virtual void vfunc_62();
+    virtual void vfunc_63();
+    virtual void vfunc_64();
+    virtual void vfunc_65(int r, int g, int b, int a); // +0x104: the colour write (red, green, blue, alpha)
+    virtual void vfunc_66();
+    virtual void vfunc_67();
+    virtual void vfunc_68();
+    virtual void vfunc_69(int mode);                    // +0x114
+};
+
+class d3dExtXboxControl
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08(int pass);
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    char m_pad04[0x8];
+    d3dContext* m_Context;   // +0x0C
+};
+
+void d3dExtXboxControl::vfunc_08(int pass)
+{
+    vfunc_12();
+    if (!pass)
+    {
+        m_Context->vfunc_65(1, 1, 1, 0);
+        DAT_004BD4DC = true;
+        return;
+    }
+    m_Context->vfunc_65(0, 0, 0, 1);
+    DAT_004BD4DD = true;
+}
+
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::d3dExtXboxControl::vfunc_09 (0x002A0790, 74 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: Ends a pass of that two-pass mode: writes all of colour and alpha again and clears the pass's mark; after pass 0 it also clears the current shader.
+// ============================================================================
+// bin: xb
+// va: 0x002A0790
+// what: Ends a pass of that two-pass mode: writes all of colour and alpha again and clears the pass's mark; after pass 0 it also clears the current shader.
+// tool: Claude Opus 5.5 (from the bytes, beside the matched vfunc_10)
+
+// This function keeps a frame pointer (push ebp; mov ebp, esp), so it is built with them on.
+#pragma optimize("y", off)
+
+// Clears the current shader (forgets it and tells the old one).
+extern "C" void __cdecl sub_0029A8E0();
+extern "C" bool DAT_004BD4DA;
+extern "C" bool DAT_004BD4DB;
+extern "C" bool DAT_004BD4DC;
+extern "C" bool DAT_004BD4DD;
+
+namespace pure3d {
+
+class d3dContext
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual void vfunc_44();
+    virtual void vfunc_45();
+    virtual void vfunc_46();
+    virtual void vfunc_47();
+    virtual void vfunc_48();
+    virtual void vfunc_49();
+    virtual void vfunc_50();
+    virtual void vfunc_51();
+    virtual void vfunc_52();
+    virtual void vfunc_53();
+    virtual void vfunc_54();
+    virtual void vfunc_55();
+    virtual void vfunc_56();
+    virtual void vfunc_57();
+    virtual void vfunc_58();
+    virtual void vfunc_59();
+    virtual void vfunc_60();
+    virtual void vfunc_61();
+    virtual void vfunc_62();
+    virtual void vfunc_63();
+    virtual void vfunc_64();
+    virtual void vfunc_65(int r, int g, int b, int a); // +0x104: the colour write (red, green, blue, alpha)
+    virtual void vfunc_66();
+    virtual void vfunc_67();
+    virtual void vfunc_68();
+    virtual void vfunc_69(int mode);                    // +0x114
+};
+
+class d3dExtXboxControl
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09(int pass);
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    char m_pad04[0x8];
+    d3dContext* m_Context;   // +0x0C
+};
+
+void d3dExtXboxControl::vfunc_09(int pass)
+{
+    vfunc_13();
+    if (!pass)
+    {
+        m_Context->vfunc_65(1, 1, 1, 1);
+        DAT_004BD4DC = false;
+        sub_0029A8E0();
+        return;
+    }
+    m_Context->vfunc_65(1, 1, 1, 1);
+    DAT_004BD4DD = false;
+}
+
+}
+
 // ============================================================================
 // [VERIFIED] pure3d::d3dExtXboxControl::vfunc_10 (0x002A07E0, 90 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -331468,7 +336758,141 @@ void d3dExtXboxControl::vfunc_10(int a1)
 
 }
 
-// [TODO] 0x002A0840 pure3d::d3dExtXboxControl::vfunc_11 (87 B)
+// ============================================================================
+// [VERIFIED] pure3d::d3dExtXboxControl::vfunc_11 (0x002A0840, 87 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: Ends a pass of the other two-pass mode: writes all of colour and alpha again, clears its mark, then clears the shader (pass 0) or sets mode 3.
+// ============================================================================
+// bin: xb
+// va: 0x002A0840
+// what: Ends a pass of the other two-pass mode: writes all of colour and alpha again, clears its mark, then clears the shader (pass 0) or sets mode 3.
+// tool: Claude Opus 5.5 (from the bytes, beside the matched vfunc_10)
+
+// This function keeps a frame pointer (push ebp; mov ebp, esp), so it is built with them on.
+#pragma optimize("y", off)
+
+// Clears the current shader (forgets it and tells the old one).
+extern "C" void __cdecl sub_0029A8E0();
+extern "C" bool DAT_004BD4DA;
+extern "C" bool DAT_004BD4DB;
+extern "C" bool DAT_004BD4DC;
+extern "C" bool DAT_004BD4DD;
+
+namespace pure3d {
+
+class d3dContext
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual void vfunc_44();
+    virtual void vfunc_45();
+    virtual void vfunc_46();
+    virtual void vfunc_47();
+    virtual void vfunc_48();
+    virtual void vfunc_49();
+    virtual void vfunc_50();
+    virtual void vfunc_51();
+    virtual void vfunc_52();
+    virtual void vfunc_53();
+    virtual void vfunc_54();
+    virtual void vfunc_55();
+    virtual void vfunc_56();
+    virtual void vfunc_57();
+    virtual void vfunc_58();
+    virtual void vfunc_59();
+    virtual void vfunc_60();
+    virtual void vfunc_61();
+    virtual void vfunc_62();
+    virtual void vfunc_63();
+    virtual void vfunc_64();
+    virtual void vfunc_65(int r, int g, int b, int a); // +0x104: the colour write (red, green, blue, alpha)
+    virtual void vfunc_66();
+    virtual void vfunc_67();
+    virtual void vfunc_68();
+    virtual void vfunc_69(int mode);                    // +0x114
+};
+
+class d3dExtXboxControl
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11(int pass);
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    char m_pad04[0x8];
+    d3dContext* m_Context;   // +0x0C
+};
+
+void d3dExtXboxControl::vfunc_11(int pass)
+{
+    vfunc_07();
+    if (!pass)
+    {
+        m_Context->vfunc_65(1, 1, 1, 1);
+        DAT_004BD4DA = false;
+        sub_0029A8E0();
+        return;
+    }
+    m_Context->vfunc_65(1, 1, 1, 1);
+    DAT_004BD4DB = false;
+    m_Context->vfunc_69(3);
+}
+
+}
+
 // ============================================================================
 // [VERIFIED] pure3d::d3dExtXboxControl::vfunc_07 (0x002A08A0, 23 B)
 // By: lemiur | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -331874,8 +337298,535 @@ void d3dExtXboxControl::vfunc_21()
 
 }
 
-// [TODO] 0x002A0950 sub_002A0950 (301 B)
-// [TODO] 0x002A0A80 sub_002A0A80 (983 B)
+// ============================================================================
+// [VERIFIED] sub_002A0950 (0x002A0950, 301 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: Loads the Xbox control extension's matrix constants: world, world-view-projection and the context's modelview, all transposed, and a view-flip sign.
+// ============================================================================
+// bin: xb
+// va: 0x002A0950
+// what: Loads the Xbox control extension's matrix constants: world, world-view-projection and the context's modelview, all transposed, and a view-flip sign.
+// tool: Claude Opus 5.5 (from 0x2A0280's matrix block and the bytes)
+
+// This function keeps a frame pointer (push ebp; mov ebp, esp), so it is built with them on.
+#pragma optimize("y", off)
+
+extern "C" void __stdcall D3DDevice_GetTransform(int state, void* matrix);
+// Uploads one vertex-shader constant (four floats) to a register.
+extern "C" void __fastcall sub_0032E5F0(int reg, const void* data);
+extern "C" void __fastcall D3DDevice_SetVertexShaderConstantNotInlineFast(int reg, const void* data, int count);
+// The Xbox SDK's simple render-state write (the push-buffer method, the value).
+extern "C" void __fastcall sub_0032C850(unsigned int method, unsigned int value);
+
+// A value held between a low and a high limit.
+template <class T> inline T Clamp(T x, T low, T high)
+{
+    return (x >= low && x <= high) ? x : (x > high) ? high : low;
+}
+
+namespace math {
+
+class Matrix
+{
+public:
+    void sub_002439B0(const Matrix& a, const Matrix& b); // the product of two matrices that only rotate, scale and move
+    void sub_00243B30(const Matrix& a, const Matrix& b); // the product of two matrices
+    void sub_002433E0();                                  // transposes it
+    float m[4][4];
+};
+
+}
+
+// Switches an extension mode sets so the shaders leave its constants alone.
+extern "C" bool DAT_004BD4CD;   // the matrices are already loaded
+extern "C" bool DAT_004BD4D1;   // the blend constant is already loaded
+// A fade the whole scene uses instead of the shader's own one.
+extern "C" bool DAT_004BD4C0;
+extern "C" float DAT_004BD4C4;
+extern "C" unsigned int DAT_004BD4B0;   // the blend colour last sent
+extern "C" unsigned int DAT_0033A9AC;   // the SDK's shadow of that render state
+extern "C" unsigned int DAT_0033A974;   // the SDK's shadow of the alpha reference
+// A global colour and its scale.
+extern "C" float DAT_0045C314;
+extern "C" float DAT_0045C318;
+extern "C" float DAT_0045C31C;
+extern "C" float DAT_0045C328;
+
+namespace pure3d {
+
+class d3dContext
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual void vfunc_44();
+    virtual void vfunc_45();
+    virtual void vfunc_46();
+    virtual void vfunc_47();
+    virtual void vfunc_48();
+    virtual void vfunc_49();
+    virtual void vfunc_50();
+    virtual void vfunc_51();
+    virtual void vfunc_52();
+    virtual void vfunc_53();
+    virtual void vfunc_54();
+    virtual void vfunc_55();
+    virtual void vfunc_56();
+    virtual void vfunc_57();
+    virtual void vfunc_58();
+    virtual void vfunc_59();
+    virtual void vfunc_60();
+    virtual void vfunc_61();
+    virtual void vfunc_62();
+    virtual void vfunc_63();
+    virtual void vfunc_64();
+    virtual void vfunc_65();
+    virtual void vfunc_66();
+    virtual void vfunc_67();
+    virtual void vfunc_68();
+    virtual void vfunc_69();
+    virtual void vfunc_70();
+    virtual void vfunc_71();
+    virtual void vfunc_72();
+    virtual void vfunc_73();
+    virtual void vfunc_74();
+    virtual void vfunc_75();
+    virtual void vfunc_76();
+    virtual void vfunc_77();
+    virtual void vfunc_78();
+    virtual void vfunc_79();
+    virtual void vfunc_80();
+    virtual void vfunc_81();
+    virtual void vfunc_82();
+    virtual void vfunc_83();
+    virtual void vfunc_84();
+    virtual void vfunc_85();
+    virtual void vfunc_86();
+    virtual void vfunc_87();
+    virtual void vfunc_88();
+    virtual void vfunc_89();
+    virtual void vfunc_90(float* a, float* b, float* c); // +0x168
+    virtual void vfunc_91();
+    virtual unsigned int vfunc_92();         // +0x170
+    virtual void vfunc_93();
+    virtual void vfunc_94();
+    virtual void vfunc_95();
+    virtual void vfunc_96();
+    virtual void vfunc_97();
+    virtual void vfunc_98();
+    virtual void vfunc_99();
+    virtual void vfunc_100();
+    virtual void vfunc_101();
+    virtual void vfunc_102();
+    virtual void vfunc_103();
+    virtual void vfunc_104();
+    virtual void vfunc_105();
+    virtual void vfunc_106();
+    virtual void vfunc_107();
+    virtual bool vfunc_108();                // +0x1B0
+    virtual void vfunc_109();
+    virtual void vfunc_110();
+    virtual void vfunc_111();
+    virtual void vfunc_112();
+    virtual void vfunc_113();
+    virtual void vfunc_114();
+    virtual const math::Matrix* vfunc_115(); // +0x1CC
+};
+
+class d3dExtXboxControl
+{
+public:
+    virtual void vfunc_00();
+    void sub_002A0950(int unused);
+    void sub_002A1090(int unused);
+    char m_pad004[0x08];
+    d3dContext* m_Context;   // +0x0C
+};
+
+void d3dExtXboxControl::sub_002A0950(int unused)
+{
+    math::Matrix world;
+    math::Matrix view;
+    math::Matrix projection;
+    D3DDevice_GetTransform(6, &world);
+    D3DDevice_GetTransform(0, &view);
+    D3DDevice_GetTransform(1, &projection);
+    math::Matrix worldView;
+    worldView.sub_002439B0(world, view);
+    math::Matrix worldViewProjection;
+    worldViewProjection.sub_00243B30(worldView, projection);
+
+    math::Matrix t1 = worldViewProjection;
+    t1.sub_002433E0();
+    math::Matrix t2 = world;
+    t2.sub_002433E0();
+    D3DDevice_SetVertexShaderConstantNotInlineFast(0x6A, &t2, 16);
+    D3DDevice_SetVertexShaderConstantNotInlineFast(0x6E, &t1, 16);
+
+    math::Matrix t3 = *m_Context->vfunc_115();
+    t3.sub_002433E0();
+    D3DDevice_SetVertexShaderConstantNotInlineFast(0x93, &t3, 16);
+
+    float v[4];
+    v[1] = m_Context->vfunc_108() ? -1.0f : 0.0f;
+    sub_0032E5F0(0x92, v);
+}
+
+}
+
+// ============================================================================
+// [VERIFIED] sub_002A0A80 (0x002A0A80, 983 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: Loads the light constants for the Xbox control extension: light directions in object space, light colours and, if asked, the global direction.
+// ============================================================================
+// bin: xb
+// va: 0x002A0A80
+// what: Loads the light constants for the Xbox control extension: light directions in object space, light colours and, if asked, the global direction.
+// tool: Claude Opus 5.5 (from the bytes, written from 0x29F810's light block)
+
+// This function keeps a frame pointer (push ebp; mov ebp, esp), so it is built with them on.
+#pragma optimize("y", off)
+
+// The Xbox SDK's light (D3DLIGHT8) and colour (D3DCOLORVALUE).
+struct D3DCOLORVALUE
+{
+    float r;
+    float g;
+    float b;
+    float a;
+};
+
+struct D3DVECTOR
+{
+    float x;
+    float y;
+    float z;
+};
+
+struct D3DLIGHT8
+{
+    int Type;
+    D3DCOLORVALUE Diffuse;
+    D3DCOLORVALUE Specular;
+    D3DCOLORVALUE Ambient;
+    D3DVECTOR Position;
+    D3DVECTOR Direction;
+    float Range;
+    float Falloff;
+    float Attenuation0;
+    float Attenuation1;
+    float Attenuation2;
+    float Theta;
+    float Phi;
+};
+
+extern "C" void __stdcall D3DDevice_GetLight(unsigned long index, D3DLIGHT8* light);
+// Uploads one vertex-shader constant (four floats) to a register.
+extern "C" void __fastcall sub_0032E5F0(int reg, const void* data);
+
+// A colour (one 32-bit word: alpha, red, green, blue from the top).
+struct pddiColour
+{
+    unsigned long c;
+
+};
+
+// Turns a colour into four floats from 0 to 1 (out of line, as the game has it).
+static inline void ColourToValue(pddiColour colour, D3DCOLORVALUE* value)
+{
+    value->r = (float)(int)((colour.c >> 16) & 0xFF) * (1.0f / 255.0f);
+    value->g = (float)(int)((colour.c >> 8) & 0xFF) * (1.0f / 255.0f);
+    value->b = (float)(int)(colour.c & 0xFF) * (1.0f / 255.0f);
+    value->a = (float)(int)(colour.c >> 24) * (1.0f / 255.0f);
+}
+
+// A colour returned by value from the context (through a hidden pointer, so a class).
+class ReturnedColour
+{
+public:
+    ReturnedColour();
+    pddiColour value;
+};
+
+namespace math {
+
+class Vector
+{
+public:
+    Vector() {}
+    Vector(float a, float b, float c) : x(a), y(b), z(c) {}
+    void Scale(float f) { x *= f; y *= f; z *= f; }
+    float sub_00244100(); // normalises it, giving back the old length
+    float x;
+    float y;
+    float z;
+};
+
+class Matrix
+{
+public:
+    void sub_00243D60();                                    // inverts it
+    void sub_00243740(const Vector* in, Vector* out) const; // turns a direction
+    float m[4][4];
+};
+
+}
+
+extern "C" math::Vector DAT_004BD4F4;   // a direction
+// Switches an extension mode sets so the shaders leave its constants alone.
+extern "C" bool DAT_004BD4CE;           // the light directions and the global term are already loaded
+
+namespace pure3d {
+
+class d3dContext
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual void vfunc_44();
+    virtual ReturnedColour vfunc_45(); // +0xB4
+    virtual void vfunc_46();
+    virtual void vfunc_47();
+    virtual void vfunc_48();
+    virtual void vfunc_49();
+    virtual void vfunc_50();
+    virtual void vfunc_51();
+    virtual void vfunc_52();
+    virtual void vfunc_53();
+    virtual void vfunc_54();
+    virtual void vfunc_55();
+    virtual void vfunc_56();
+    virtual void vfunc_57();
+    virtual void vfunc_58();
+    virtual void vfunc_59();
+    virtual void vfunc_60();
+    virtual void vfunc_61();
+    virtual void vfunc_62();
+    virtual void vfunc_63();
+    virtual void vfunc_64();
+    virtual void vfunc_65();
+    virtual void vfunc_66();
+    virtual void vfunc_67();
+    virtual void vfunc_68();
+    virtual void vfunc_69();
+    virtual void vfunc_70();
+    virtual void vfunc_71();
+    virtual void vfunc_72();
+    virtual void vfunc_73();
+    virtual void vfunc_74();
+    virtual void vfunc_75();
+    virtual void vfunc_76();
+    virtual void vfunc_77();
+    virtual void vfunc_78();
+    virtual void vfunc_79();
+    virtual void vfunc_80();
+    virtual void vfunc_81();
+    virtual void vfunc_82();
+    virtual void vfunc_83();
+    virtual void vfunc_84();
+    virtual void vfunc_85();
+    virtual void vfunc_86();
+    virtual void vfunc_87();
+    virtual void vfunc_88();
+    virtual void vfunc_89();
+    virtual void vfunc_90();
+    virtual void vfunc_91();
+    virtual void vfunc_92();
+    virtual void vfunc_93();
+    virtual void vfunc_94();
+    virtual void vfunc_95();
+    virtual void vfunc_96();
+    virtual void vfunc_97();
+    virtual void vfunc_98();
+    virtual void vfunc_99();
+    virtual void vfunc_100();
+    virtual void vfunc_101();
+    virtual void vfunc_102();
+    virtual void vfunc_103();
+    virtual void vfunc_104();
+    virtual void vfunc_105();
+    virtual void vfunc_106();
+    virtual void vfunc_107();
+    virtual void vfunc_108();
+    virtual void vfunc_109();
+    virtual void vfunc_110();
+    virtual void vfunc_111();
+    virtual void vfunc_112();
+    virtual void vfunc_113();
+    virtual void vfunc_114();
+    virtual const math::Matrix* vfunc_115(); // +0x1CC
+    void sub_002660C0(int* pick, int kind);  // picks up to four lights of a kind
+};
+
+class d3dExtXboxControl
+{
+public:
+    virtual void vfunc_00();
+    void sub_002A0A80(int unused, bool global);
+    char m_pad004[0x08];
+    d3dContext* m_Context;   // +0x0C
+};
+
+void d3dExtXboxControl::sub_002A0A80(int unused, bool global)
+{
+    int pick[4];
+    m_Context->sub_002660C0(pick, 0);
+
+    D3DLIGHT8 light0;
+    D3DLIGHT8 light1;
+    D3DLIGHT8 light2;
+    D3DLIGHT8 light3;
+    D3DDevice_GetLight((pick[0] == -1) ? 0 : pick[0], &light0);
+    D3DDevice_GetLight((pick[1] == -1) ? 0 : pick[1], &light1);
+    D3DDevice_GetLight((pick[2] == -1) ? 0 : pick[2], &light2);
+    D3DDevice_GetLight((pick[3] == -1) ? 0 : pick[3], &light3);
+
+    math::Matrix m = *m_Context->vfunc_115();
+    m.sub_00243D60();
+
+    math::Vector d0 = *(const math::Vector*)&light0.Direction;
+    math::Vector d1 = *(const math::Vector*)&light1.Direction;
+    math::Vector d2 = *(const math::Vector*)&light2.Direction;
+    math::Vector d3 = *(const math::Vector*)&light3.Direction;
+    math::Vector o0;
+    math::Vector o1;
+    math::Vector o2;
+    math::Vector o3;
+    m.sub_00243740(&d0, &o0);
+    m.sub_00243740(&d1, &o1);
+    m.sub_00243740(&d2, &o2);
+    m.sub_00243740(&d3, &o3);
+
+    D3DCOLORVALUE ambient;
+    ColourToValue(m_Context->vfunc_45().value, &ambient);
+
+    if (DAT_004BD4CE)
+    {
+        o0.sub_00244100();
+        o1.sub_00244100();
+        o2.sub_00244100();
+        o3.sub_00244100();
+        sub_0032E5F0(0x7E, &o0);
+        sub_0032E5F0(0x81, &o1);
+        sub_0032E5F0(0x84, &o2);
+        sub_0032E5F0(0x87, &o3);
+    }
+
+    float red[4];
+    float green[4];
+    float blue[4];
+    red[0] = (pick[0] == -1) ? 0.0f : light0.Diffuse.r;
+    red[1] = (pick[1] == -1) ? 0.0f : light1.Diffuse.r;
+    red[2] = (pick[2] == -1) ? 0.0f : light2.Diffuse.r;
+    red[3] = (pick[3] == -1) ? 0.0f : light3.Diffuse.r;
+    green[0] = (pick[0] == -1) ? 0.0f : light0.Diffuse.g;
+    green[1] = (pick[1] == -1) ? 0.0f : light1.Diffuse.g;
+    green[2] = (pick[2] == -1) ? 0.0f : light2.Diffuse.g;
+    green[3] = (pick[3] == -1) ? 0.0f : light3.Diffuse.g;
+    blue[0] = (pick[0] == -1) ? 0.0f : light0.Diffuse.b;
+    blue[1] = (pick[1] == -1) ? 0.0f : light1.Diffuse.b;
+    blue[2] = (pick[2] == -1) ? 0.0f : light2.Diffuse.b;
+    blue[3] = (pick[3] == -1) ? 0.0f : light3.Diffuse.b;
+    sub_0032E5F0(0x7D, &ambient);
+    sub_0032E5F0(0x80, red);
+    sub_0032E5F0(0x83, green);
+    sub_0032E5F0(0x86, blue);
+
+    if (global)
+    {
+        math::Vector g = DAT_004BD4F4;
+        g.Scale(-1.0f);
+        m.sub_00243740(&g, &g);
+        sub_0032E5F0(0x8A, &g);
+    }
+}
+
+}
+
 // [TODO] 0x002A0D7D sub_002A0D7D (218 B)
 // ============================================================================
 // [VERIFIED] pure3d::d3dExtXboxControl::vfunc_25 (0x002A0E60, 18 B)
@@ -331985,7 +337936,195 @@ void d3dExtXboxControl::vfunc_27(int a1)
 
 }
 
-// [TODO] 0x002A0EA0 pure3d::d3dExtXboxControl::vfunc_45 (100 B)
+// ============================================================================
+// [VERIFIED] pure3d::d3dExtXboxControl::vfunc_45 (0x002A0EA0, 100 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: Ends the multisample pass mode: pass 0 writes all colour and turns multisample antialiasing and its target mode off; the other calls context slot 71.
+// ============================================================================
+// bin: xb
+// va: 0x002A0EA0
+// what: Ends the multisample pass mode: pass 0 writes all colour and turns multisample antialiasing and its target mode off; the other calls context slot 71.
+// tool: Claude Opus 5.5 (from the bytes)
+
+// This function keeps a frame pointer (push ebp; mov ebp, esp), so it is built with them on.
+#pragma optimize("y", off)
+
+extern "C" bool DAT_004BD4D1;   // the fog constant is already loaded
+extern "C" bool DAT_004BD4D9;
+extern "C" void __stdcall D3DDevice_SetRenderState_MultiSampleAntiAlias(unsigned long value);
+extern "C" void __stdcall D3DDevice_SetRenderState_MultiSampleRenderTargetMode(unsigned long value);
+
+namespace math {
+
+class Vector
+{
+public:
+    float x;
+    float y;
+    float z;
+};
+
+}
+
+namespace pure3d {
+
+struct Field21C
+{
+    char m_pad00[0x10];
+    int m_Field10;   // +0x10
+};
+
+class d3dContext
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual void vfunc_44();
+    virtual void vfunc_45();
+    virtual void vfunc_46();
+    virtual void vfunc_47();
+    virtual void vfunc_48();
+    virtual void vfunc_49();
+    virtual void vfunc_50();
+    virtual void vfunc_51();
+    virtual void vfunc_52();
+    virtual void vfunc_53();
+    virtual void vfunc_54();
+    virtual void vfunc_55();
+    virtual void vfunc_56();
+    virtual void vfunc_57();
+    virtual void vfunc_58();
+    virtual void vfunc_59();
+    virtual void vfunc_60();
+    virtual void vfunc_61();
+    virtual void vfunc_62();
+    virtual void vfunc_63();
+    virtual void vfunc_64();
+    virtual void vfunc_65(int r, int g, int b, int a); // +0x104: the colour write (red, green, blue, alpha)
+    virtual void vfunc_66();
+    virtual void vfunc_67();
+    virtual void vfunc_68();
+    virtual void vfunc_69();
+    virtual void vfunc_70();
+    virtual void vfunc_71(int a);
+    char m_pad004[0x218];
+    Field21C* m_Field21C;    // +0x21C
+};
+
+class d3dExtXboxControl
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual void vfunc_44();
+    virtual void vfunc_45(int pass);
+    void sub_002A0950(int unused);
+    void sub_002A1090(int unused);
+    char m_pad04[0x8];
+    d3dContext* m_Context;   // +0x0C
+};
+
+void d3dExtXboxControl::vfunc_45(int pass)
+{
+    DAT_004BD4D1 = false;
+    if (!pass)
+    {
+        DAT_004BD4D9 = false;
+        m_Context->vfunc_65(1, 1, 1, 1);
+        D3DDevice_SetRenderState_MultiSampleAntiAlias(0);
+        D3DDevice_SetRenderState_MultiSampleRenderTargetMode(0);
+        return;
+    }
+    m_Context->vfunc_71(1);
+    m_Context->vfunc_65(1, 1, 1, 1);
+}
+
+}
+
 // ============================================================================
 // [VERIFIED] pure3d::d3dExtXboxControl::vfunc_29 (0x002A0F10, 20 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -332739,7 +338878,186 @@ void d3dExtXboxControl::vfunc_46(bool a1)
 
 }
 
-// [TODO] 0x002A1040 pure3d::d3dExtXboxControl::vfunc_47 (38 B)
+// ============================================================================
+// [VERIFIED] pure3d::d3dExtXboxControl::vfunc_47 (0x002A1040, 38 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: Gives back a direction the Xbox extensions keep (the vector at 0x4BD4E8).
+// ============================================================================
+// bin: xb
+// va: 0x002A1040
+// what: Gives back a direction the Xbox extensions keep (the vector at 0x4BD4E8).
+// tool: Claude Opus 5.5 (from the bytes)
+
+// This function keeps a frame pointer (push ebp; mov ebp, esp), so it is built with them on.
+#pragma optimize("y", off)
+
+
+
+namespace math {
+
+class Vector
+{
+public:
+    float x;
+    float y;
+    float z;
+};
+
+}
+
+extern "C" math::Vector DAT_004BD4E8;
+
+namespace pure3d {
+
+struct Field21C
+{
+    char m_pad00[0x10];
+    int m_Field10;   // +0x10
+};
+
+class d3dContext
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual void vfunc_44();
+    virtual void vfunc_45();
+    virtual void vfunc_46();
+    virtual void vfunc_47();
+    virtual void vfunc_48();
+    virtual void vfunc_49();
+    virtual void vfunc_50();
+    virtual void vfunc_51();
+    virtual void vfunc_52();
+    virtual void vfunc_53();
+    virtual void vfunc_54();
+    virtual void vfunc_55();
+    virtual void vfunc_56();
+    virtual void vfunc_57();
+    virtual void vfunc_58();
+    virtual void vfunc_59();
+    virtual void vfunc_60();
+    virtual void vfunc_61();
+    virtual void vfunc_62();
+    virtual void vfunc_63();
+    virtual void vfunc_64();
+    virtual void vfunc_65(int r, int g, int b, int a); // +0x104: the colour write (red, green, blue, alpha)
+    virtual void vfunc_66();
+    virtual void vfunc_67();
+    virtual void vfunc_68();
+    virtual void vfunc_69();
+    virtual void vfunc_70();
+    virtual void vfunc_71();
+    char m_pad004[0x218];
+    Field21C* m_Field21C;    // +0x21C
+};
+
+class d3dExtXboxControl
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual void vfunc_44();
+    virtual void vfunc_45();
+    virtual void vfunc_46();
+    virtual math::Vector vfunc_47();
+    void sub_002A0950(int unused);
+    void sub_002A1090(int unused);
+    char m_pad04[0x8];
+    d3dContext* m_Context;   // +0x0C
+};
+
+math::Vector d3dExtXboxControl::vfunc_47()
+{
+    return DAT_004BD4E8;
+}
+
+}
+
 // ============================================================================
 // [VERIFIED] pure3d::d3dExtXboxControl::vfunc_48 (0x002A1070, 10 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -332850,7 +339168,208 @@ void d3dExtXboxControl::vfunc_49()
 
 }
 
-// [TODO] 0x002A1090 sub_002A1090 (158 B)
+// ============================================================================
+// [VERIFIED] sub_002A1090 (0x002A1090, 158 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: Loads the Xbox control extension's fog constant: the fog distance at the context's fog level (0 to 255) between the fog start and end.
+// ============================================================================
+// bin: xb
+// va: 0x002A1090
+// what: Loads the Xbox control extension's fog constant: the fog distance at the context's fog level (0 to 255) between the fog start and end.
+// tool: Claude Opus 5.5 (from 0x2A0280's fog block and the bytes)
+
+// This function keeps a frame pointer (push ebp; mov ebp, esp), so it is built with them on.
+#pragma optimize("y", off)
+
+extern "C" void __stdcall D3DDevice_GetTransform(int state, void* matrix);
+// Uploads one vertex-shader constant (four floats) to a register.
+extern "C" void __fastcall sub_0032E5F0(int reg, const void* data);
+extern "C" void __fastcall D3DDevice_SetVertexShaderConstantNotInlineFast(int reg, const void* data, int count);
+// The Xbox SDK's simple render-state write (the push-buffer method, the value).
+extern "C" void __fastcall sub_0032C850(unsigned int method, unsigned int value);
+
+// A value held between a low and a high limit.
+template <class T> inline T Clamp(T x, T low, T high)
+{
+    return (x >= low && x <= high) ? x : (x > high) ? high : low;
+}
+
+namespace math {
+
+class Matrix
+{
+public:
+    void sub_002439B0(const Matrix& a, const Matrix& b); // the product of two matrices that only rotate, scale and move
+    void sub_00243B30(const Matrix& a, const Matrix& b); // the product of two matrices
+    void sub_002433E0();                                  // transposes it
+    float m[4][4];
+};
+
+}
+
+// Switches an extension mode sets so the shaders leave its constants alone.
+extern "C" bool DAT_004BD4CD;   // the matrices are already loaded
+extern "C" bool DAT_004BD4D1;   // the blend constant is already loaded
+// A fade the whole scene uses instead of the shader's own one.
+extern "C" bool DAT_004BD4C0;
+extern "C" float DAT_004BD4C4;
+extern "C" unsigned int DAT_004BD4B0;   // the blend colour last sent
+extern "C" unsigned int DAT_0033A9AC;   // the SDK's shadow of that render state
+extern "C" unsigned int DAT_0033A974;   // the SDK's shadow of the alpha reference
+// A global colour and its scale.
+extern "C" float DAT_0045C314;
+extern "C" float DAT_0045C318;
+extern "C" float DAT_0045C31C;
+extern "C" float DAT_0045C328;
+
+namespace pure3d {
+
+class d3dContext
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual void vfunc_44();
+    virtual void vfunc_45();
+    virtual void vfunc_46();
+    virtual void vfunc_47();
+    virtual void vfunc_48();
+    virtual void vfunc_49();
+    virtual void vfunc_50();
+    virtual void vfunc_51();
+    virtual void vfunc_52();
+    virtual void vfunc_53();
+    virtual void vfunc_54();
+    virtual void vfunc_55();
+    virtual void vfunc_56();
+    virtual void vfunc_57();
+    virtual void vfunc_58();
+    virtual void vfunc_59();
+    virtual void vfunc_60();
+    virtual void vfunc_61();
+    virtual void vfunc_62();
+    virtual void vfunc_63();
+    virtual void vfunc_64();
+    virtual void vfunc_65();
+    virtual void vfunc_66();
+    virtual void vfunc_67();
+    virtual void vfunc_68();
+    virtual void vfunc_69();
+    virtual void vfunc_70();
+    virtual void vfunc_71();
+    virtual void vfunc_72();
+    virtual void vfunc_73();
+    virtual void vfunc_74();
+    virtual void vfunc_75();
+    virtual void vfunc_76();
+    virtual void vfunc_77();
+    virtual void vfunc_78();
+    virtual void vfunc_79();
+    virtual void vfunc_80();
+    virtual void vfunc_81();
+    virtual void vfunc_82();
+    virtual void vfunc_83();
+    virtual void vfunc_84();
+    virtual void vfunc_85();
+    virtual void vfunc_86();
+    virtual void vfunc_87();
+    virtual void vfunc_88();
+    virtual void vfunc_89();
+    virtual void vfunc_90(float* a, float* b, float* c); // +0x168
+    virtual void vfunc_91();
+    virtual unsigned int vfunc_92();         // +0x170
+    virtual void vfunc_93();
+    virtual void vfunc_94();
+    virtual void vfunc_95();
+    virtual void vfunc_96();
+    virtual void vfunc_97();
+    virtual void vfunc_98();
+    virtual void vfunc_99();
+    virtual void vfunc_100();
+    virtual void vfunc_101();
+    virtual void vfunc_102();
+    virtual void vfunc_103();
+    virtual void vfunc_104();
+    virtual void vfunc_105();
+    virtual void vfunc_106();
+    virtual void vfunc_107();
+    virtual bool vfunc_108();                // +0x1B0
+    virtual void vfunc_109();
+    virtual void vfunc_110();
+    virtual void vfunc_111();
+    virtual void vfunc_112();
+    virtual void vfunc_113();
+    virtual void vfunc_114();
+    virtual const math::Matrix* vfunc_115(); // +0x1CC
+};
+
+class d3dExtXboxControl
+{
+public:
+    virtual void vfunc_00();
+    void sub_002A0950(int unused);
+    void sub_002A1090(int unused);
+    char m_pad004[0x08];
+    d3dContext* m_Context;   // +0x0C
+};
+
+void d3dExtXboxControl::sub_002A1090(int unused)
+{
+    float a;
+    float b;
+    float c;
+    m_Context->vfunc_90(&a, &b, &c);
+    unsigned int n = m_Context->vfunc_92();
+    float out[4];
+    out[1] = Clamp((float)n * (1.0f / 255.0f), 0.0f, 1.0f);
+    out[0] = (c - b) * out[1] + b;
+    sub_0032E5F0(0x91, out);
+}
+
+}
+
 // ============================================================================
 // [VERIFIED] pure3d::d3dExtXboxControl::vfunc_24 (0x002A1130, 70 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -333162,7 +339681,102 @@ void d3dExtXboxControl::vfunc_28()
 
 }
 
-// [TODO] 0x002A1280 pure3d::d3dExtXboxControl::vfunc_40 (148 B)
+// ============================================================================
+// [VERIFIED] pure3d::d3dExtXboxControl::vfunc_40 (0x002A1280, 148 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: Starts the Xbox control extension's pass: marks the constants as loaded, sends the lights, then sets four context values back with an offset.
+// ============================================================================
+// bin: xb
+// va: 0x002A1280
+// what: Starts the Xbox control extension's pass: marks the constants as loaded, sends the lights, then sets four context values back with an offset.
+// tool: Claude Opus 5.5 (from the bytes)
+
+// This function keeps a frame pointer (push ebp; mov ebp, esp), so it is built with them on.
+#pragma optimize("y", off)
+
+extern "C" float DAT_0045F818;
+// Switches an extension mode sets so the shaders leave its constants alone.
+extern "C" bool DAT_004BD4CE;   // the light directions and the global term are already loaded
+extern "C" bool DAT_004BD4CF;   // the light colours are already loaded
+extern "C" bool DAT_004BD4D1;   // the blend constant is already loaded
+
+namespace pure3d {
+
+struct Field21C
+{
+    char m_pad00[0x10];
+    int m_Field10;   // +0x10
+};
+
+class d3dContext
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30(float a, float b, float c, float d); // +0x78
+    virtual void vfunc_31(float* a, float* b, float* c, float* d); // +0x7C
+    void sub_00265390(bool viewSpace, bool asStored); // sends the changed lights
+    char m_pad004[0x218];
+    Field21C* m_Field21C;    // +0x21C
+};
+
+class d3dExtXboxControl
+{
+public:
+    virtual void vfunc_40();
+    void sub_002A0A80(int unused, bool global);
+    void sub_002A1090(int a);
+    char m_pad04[0x8];
+    d3dContext* m_Context;   // +0x0C
+    float m_Field10;         // +0x10
+    float m_Field14;         // +0x14
+    float m_Field18;         // +0x18
+    float m_Field1C;         // +0x1C
+};
+
+void d3dExtXboxControl::vfunc_40()
+{
+    DAT_004BD4CF = true;
+    DAT_004BD4CE = true;
+    DAT_004BD4D1 = true;
+    m_Context->sub_00265390(true, true);
+    int a = m_Context->m_Field21C->m_Field10;
+    sub_002A1090(a);
+    sub_002A0A80(a, false);
+    m_Context->vfunc_31(&m_Field10, &m_Field14, &m_Field1C, &m_Field18);
+    m_Context->vfunc_30(DAT_0045F818 + m_Field10, m_Field14, m_Field1C, m_Field18);
+}
+
+}
+
 // ============================================================================
 // [VERIFIED] sub_002A1320 (0x002A1320, 72 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -333258,10 +339872,604 @@ void d3dExtXboxControl::vfunc_06()
 
 }
 
-// [TODO] 0x002A13D0 pure3d::d3dExtXboxControl::vfunc_12 (135 B)
-// [TODO] 0x002A1460 pure3d::d3dExtXboxControl::vfunc_14 (99 B)
-// [TODO] 0x002A14D0 pure3d::d3dExtXboxControl::vfunc_16 (159 B)
-// [TODO] 0x002A1570 pure3d::d3dExtXboxControl::vfunc_20 (422 B)
+// ============================================================================
+// [VERIFIED] pure3d::d3dExtXboxControl::vfunc_12 (0x002A13D0, 135 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: Starts an Xbox control extension pass with its own matrices: sends the constant (0, 0.5, 1, 1/255), its set-up, the lights and the light constants.
+// ============================================================================
+// bin: xb
+// va: 0x002A13D0
+// what: Starts an Xbox control extension pass with its own matrices: sends the constant (0, 0.5, 1, 1/255), its set-up, the lights and the light constants.
+// tool: Claude Opus 5.5 (from the bytes, beside the matched vfunc_06)
+
+// This function keeps a frame pointer (push ebp; mov ebp, esp), so it is built with them on.
+#pragma optimize("y", off)
+
+// Uploads one vertex-shader constant (four floats) to a register.
+extern "C" void __fastcall sub_0032E5F0(int reg, const void* data);
+// Switches an extension mode sets so the shaders leave its constants alone.
+extern "C" bool DAT_004BD4CD;   // the matrices are already loaded
+extern "C" bool DAT_004BD4CE;   // the light directions and the global term are already loaded
+extern "C" bool DAT_004BD4CF;   // the light colours are already loaded
+extern "C" bool DAT_004BD4D1;   // the blend constant is already loaded
+
+namespace pure3d {
+
+struct Field21C
+{
+    char m_pad00[0x10];
+    int m_Field10;   // +0x10
+};
+
+class d3dContext
+{
+public:
+    void sub_00265390(bool viewSpace, bool asStored); // sends the changed lights
+    char m_pad000[0x21C];
+    Field21C* m_Field21C;    // +0x21C
+};
+
+class d3dExtXboxControl
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    void sub_002A0950(int a);
+    void sub_002A0A80(int unused, bool global);
+    void sub_002A1090(int a);
+    char m_pad04[0x8];
+    d3dContext* m_Context;   // +0x0C
+};
+
+void d3dExtXboxControl::vfunc_12()
+{
+    DAT_004BD4CD = false;
+    DAT_004BD4CF = true;
+    DAT_004BD4CE = true;
+    DAT_004BD4D1 = true;
+    int a = m_Context->m_Field21C->m_Field10;
+    float c[4] = { 0.0f, 0.5f, 1.0f, 1.0f / 255.0f };
+    sub_0032E5F0(0x60, c);
+    sub_002A0950(a);
+    sub_002A1090(a);
+    m_Context->sub_00265390(true, true);
+    sub_002A0A80(a, true);
+}
+
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::d3dExtXboxControl::vfunc_14 (0x002A1460, 99 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: Starts an Xbox control pass with its own matrices and fog: sends the constant (0, 0.5, 1, 1/255), then the matrix and fog constants.
+// ============================================================================
+// bin: xb
+// va: 0x002A1460
+// what: Starts an Xbox control pass with its own matrices and fog: sends the constant (0, 0.5, 1, 1/255), then the matrix and fog constants.
+// tool: Claude Opus 5.5 (from the bytes)
+
+// This function keeps a frame pointer (push ebp; mov ebp, esp), so it is built with them on.
+#pragma optimize("y", off)
+
+// Uploads one vertex-shader constant (four floats) to a register.
+extern "C" void __fastcall sub_0032E5F0(int reg, const void* data);
+extern "C" bool DAT_004BD4CD;   // the matrices are already loaded
+extern "C" bool DAT_004BD4D1;   // the fog constant is already loaded
+
+namespace math {
+
+class Vector
+{
+public:
+    float x;
+    float y;
+    float z;
+};
+
+}
+
+namespace pure3d {
+
+struct Field21C
+{
+    char m_pad00[0x10];
+    int m_Field10;   // +0x10
+};
+
+class d3dContext
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual void vfunc_44();
+    virtual void vfunc_45();
+    virtual void vfunc_46();
+    virtual void vfunc_47();
+    virtual void vfunc_48();
+    virtual void vfunc_49();
+    virtual void vfunc_50();
+    virtual void vfunc_51();
+    virtual void vfunc_52();
+    virtual void vfunc_53();
+    virtual void vfunc_54();
+    virtual void vfunc_55();
+    virtual void vfunc_56();
+    virtual void vfunc_57();
+    virtual void vfunc_58();
+    virtual void vfunc_59();
+    virtual void vfunc_60();
+    virtual void vfunc_61();
+    virtual void vfunc_62();
+    virtual void vfunc_63();
+    virtual void vfunc_64();
+    virtual void vfunc_65(int r, int g, int b, int a); // +0x104: the colour write (red, green, blue, alpha)
+    virtual void vfunc_66();
+    virtual void vfunc_67();
+    virtual void vfunc_68();
+    virtual void vfunc_69();
+    virtual void vfunc_70();
+    virtual void vfunc_71();
+    char m_pad004[0x218];
+    Field21C* m_Field21C;    // +0x21C
+};
+
+class d3dExtXboxControl
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    void sub_002A0950(int unused);
+    void sub_002A1090(int unused);
+    char m_pad04[0x8];
+    d3dContext* m_Context;   // +0x0C
+};
+
+void d3dExtXboxControl::vfunc_14()
+{
+    DAT_004BD4CD = false;
+    DAT_004BD4D1 = true;
+    int a = m_Context->m_Field21C->m_Field10;
+    float c[4] = { 0.0f, 0.5f, 1.0f, 1.0f / 255.0f };
+    sub_0032E5F0(0x60, c);
+    sub_002A0950(a);
+    sub_002A1090(a);
+}
+
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::d3dExtXboxControl::vfunc_16 (0x002A14D0, 159 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: Starts an Xbox control pass with its own vertex shader: sets it, sends the negated global direction, its set-up, the lights and light constants.
+// ============================================================================
+// bin: xb
+// va: 0x002A14D0
+// what: Starts an Xbox control pass with its own vertex shader: sets it, sends the negated global direction, its set-up, the lights and light constants.
+// tool: Claude Opus 5.5 (from the bytes)
+
+// This function keeps a frame pointer (push ebp; mov ebp, esp), so it is built with them on.
+#pragma optimize("y", off)
+
+// Uploads one vertex-shader constant (four floats) to a register.
+extern "C" void __fastcall sub_0032E5F0(int reg, const void* data);
+extern "C" void __stdcall D3DDevice_SetVertexShader(unsigned long handle);
+
+namespace math {
+
+class Vector
+{
+public:
+    float x;
+    float y;
+    float z;
+};
+
+}
+
+extern "C" math::Vector DAT_004BD4F4;   // a direction
+// Switches an extension mode sets so the shaders leave its constants alone.
+extern "C" bool DAT_004BD4CD;   // the matrices are already loaded
+extern "C" bool DAT_004BD4CE;   // the light directions and the global term are already loaded
+extern "C" bool DAT_004BD4CF;   // the light colours are already loaded
+extern "C" bool DAT_004BD4D1;   // the blend constant is already loaded
+extern "C" bool DAT_004BD4D0;
+
+namespace pure3d {
+
+struct Field21C
+{
+    char m_pad00[0x10];
+    int m_Field10;   // +0x10
+};
+
+class d3dContext
+{
+public:
+    void sub_00265390(bool viewSpace, bool asStored); // sends the changed lights
+    char m_pad000[0x21C];
+    Field21C* m_Field21C;    // +0x21C
+};
+
+struct Field04
+{
+    char m_pad00[0x14];
+    unsigned long m_VertexShader;  // +0x14
+};
+
+class d3dExtXboxControl
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    void sub_002A0950(int a);
+    void sub_002A0A80(int unused, bool global);
+    void sub_002A1090(int a);
+    Field04* m_Field04;      // +0x04
+    int m_Field08;
+    d3dContext* m_Context;   // +0x0C
+};
+
+void d3dExtXboxControl::vfunc_16()
+{
+    DAT_004BD4D0 = true;
+    DAT_004BD4CD = false;
+    DAT_004BD4CF = true;
+    DAT_004BD4CE = true;
+    int a = m_Context->m_Field21C->m_Field10;
+    D3DDevice_SetVertexShader(m_Field04->m_VertexShader);
+    float g[4];
+    g[0] = -DAT_004BD4F4.x;
+    g[1] = -DAT_004BD4F4.y;
+    g[2] = -DAT_004BD4F4.z;
+    g[3] = 0.0f;
+    sub_0032E5F0(0xA7, g);
+    sub_002A0950(a);
+    sub_002A1090(a);
+    m_Context->sub_00265390(true, true);
+    sub_002A0A80(a, true);
+}
+
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::d3dExtXboxControl::vfunc_20 (0x002A1570, 422 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: Starts an Xbox control pass with global lighting: the lights, the negated global direction and its grey, a colour, the eye point and fixed ranges.
+// ============================================================================
+// bin: xb
+// va: 0x002A1570
+// what: Starts an Xbox control pass with global lighting: the lights, the negated global direction and its grey, a colour, the eye point and fixed ranges.
+// tool: Claude Opus 5.5 (from the bytes)
+
+// This function keeps a frame pointer (push ebp; mov ebp, esp), so it is built with them on.
+#pragma optimize("y", off)
+
+// Uploads one vertex-shader constant (four floats) to a register.
+extern "C" void __fastcall sub_0032E5F0(int reg, const void* data);
+
+// A colour (one 32-bit word: alpha, red, green, blue from the top).
+struct pddiColour
+{
+    unsigned long c;
+
+    int Red() const { return (c >> 16) & 0xFF; }
+    int Green() const { return (c >> 8) & 0xFF; }
+    int Blue() const { return c & 0xFF; }
+};
+
+namespace math {
+
+class Vector
+{
+public:
+    float x;
+    float y;
+    float z;
+};
+
+class Matrix
+{
+public:
+    void sub_00243630(const float* in, float* out) const; // turns a point (four numbers)
+    float m[4][4];
+};
+
+}
+
+extern "C" math::Vector DAT_004BD4F4;   // a direction
+extern "C" pddiColour DAT_004BD500;     // a colour
+extern "C" float DAT_0045F844;
+extern "C" float DAT_0045C330;
+extern "C" float DAT_0045C334;
+extern "C" float DAT_0045C338;
+// Switches an extension mode sets so the shaders leave its constants alone.
+extern "C" bool DAT_004BD4CD;   // the matrices are already loaded
+extern "C" bool DAT_004BD4CE;   // the light directions and the global term are already loaded
+extern "C" bool DAT_004BD4CF;   // the light colours are already loaded
+extern "C" bool DAT_004BD4D1;   // the blend constant is already loaded
+
+namespace pure3d {
+
+struct Field21C
+{
+    char m_pad00[0x10];
+    int m_Field10;   // +0x10
+};
+
+class d3dContext
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual void vfunc_44();
+    virtual void vfunc_45();
+    virtual void vfunc_46();
+    virtual void vfunc_47();
+    virtual void vfunc_48();
+    virtual void vfunc_49();
+    virtual void vfunc_50();
+    virtual void vfunc_51();
+    virtual void vfunc_52();
+    virtual void vfunc_53();
+    virtual void vfunc_54();
+    virtual void vfunc_55();
+    virtual void vfunc_56();
+    virtual void vfunc_57();
+    virtual void vfunc_58();
+    virtual void vfunc_59();
+    virtual void vfunc_60();
+    virtual void vfunc_61();
+    virtual void vfunc_62();
+    virtual void vfunc_63();
+    virtual void vfunc_64();
+    virtual void vfunc_65(int a, int b, int c, int d); // +0x104
+    virtual void vfunc_66();
+    virtual void vfunc_67();
+    virtual void vfunc_68();
+    virtual void vfunc_69();
+    virtual void vfunc_70();
+    virtual void vfunc_71();
+    virtual void vfunc_72();
+    virtual void vfunc_73();
+    virtual void vfunc_74();
+    virtual void vfunc_75();
+    virtual void vfunc_76();
+    virtual void vfunc_77();
+    virtual void vfunc_78();
+    virtual void vfunc_79();
+    virtual void vfunc_80();
+    virtual void vfunc_81();
+    virtual void vfunc_82();
+    virtual void vfunc_83();
+    virtual void vfunc_84();
+    virtual void vfunc_85();
+    virtual void vfunc_86();
+    virtual void vfunc_87();
+    virtual void vfunc_88();
+    virtual void vfunc_89();
+    virtual void vfunc_90();
+    virtual void vfunc_91();
+    virtual void vfunc_92();
+    virtual void vfunc_93();
+    virtual void vfunc_94();
+    virtual void vfunc_95();
+    virtual void vfunc_96();
+    virtual void vfunc_97();
+    virtual void vfunc_98();
+    virtual void vfunc_99();
+    virtual void vfunc_100();
+    virtual void vfunc_101();
+    virtual void vfunc_102();
+    virtual void vfunc_103();
+    virtual void vfunc_104();
+    virtual void vfunc_105();
+    virtual void vfunc_106();
+    virtual void vfunc_107();
+    virtual void vfunc_108();
+    virtual void vfunc_109();
+    virtual void vfunc_110();
+    virtual void vfunc_111();
+    virtual void vfunc_112();
+    virtual void vfunc_113();
+    virtual const math::Matrix* vfunc_114();           // +0x1C8
+    void sub_00265390(bool viewSpace, bool asStored); // sends the changed lights
+    char m_pad004[0x218];
+    Field21C* m_Field21C;    // +0x21C
+};
+
+class d3dExtXboxControl
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    void sub_002A0950(int a);
+    void sub_002A0A80(int unused, bool global);
+    void sub_002A1090(int a);
+    char m_pad04[0x8];
+    d3dContext* m_Context;   // +0x0C
+};
+
+void d3dExtXboxControl::vfunc_20()
+{
+    DAT_004BD4CD = false;
+    DAT_004BD4CF = true;
+    DAT_004BD4CE = true;
+    DAT_004BD4D1 = true;
+    int a = m_Context->m_Field21C->m_Field10;
+    sub_002A0950(a);
+    sub_002A1090(a);
+    m_Context->sub_00265390(true, true);
+    sub_002A0A80(a, true);
+
+    float c1[4] = { 0.0f, 1.0f, 0.0f, DAT_0045F844 };
+    sub_0032E5F0(0xA6, c1);
+
+    float g[4];
+    g[0] = -DAT_004BD4F4.x;
+    g[1] = -DAT_004BD4F4.y;
+    g[2] = -DAT_004BD4F4.z;
+    int grey = ((DAT_004BD500.Blue() * 29) >> 8) + ((DAT_004BD500.Green() * 149) >> 8) + ((DAT_004BD500.Red() * 76) >> 8);
+    g[3] = (float)grey * g[1] * (1.0f / 255.0f);
+    sub_0032E5F0(0xA7, g);
+
+    float c3[4] = { DAT_0045C330, DAT_0045C334, DAT_0045C338, 1.0f };
+    sub_0032E5F0(0xA9, c3);
+
+    float origin[4] = { 0.0f, 0.0f, 0.0f, 1.0f };
+    float eye[4];
+    m_Context->vfunc_114()->sub_00243630(origin, eye);
+    sub_0032E5F0(0xA8, eye);
+
+    float ranges[4] = { 3600.0f, 1.0f / 3600.0f, 0.3f, 0.0001f };
+    sub_0032E5F0(0xAA, ranges);
+
+    m_Context->vfunc_65(1, 1, 1, 0);
+}
+
+}
+
 // ============================================================================
 // [VERIFIED] sub_002A1720 (0x002A1720, 77 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -356583,7 +363791,203 @@ void Class_002BE710::sub_002BE710()
 }
 
 // [TODO] 0x002BE730 sub_002BE730 (82 B)
-// [TODO] 0x002BE790 sub_002BE790 (683 B)
+// ============================================================================
+// [VERIFIED] sub_002BE790 (0x002BE790, 683 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: Reads from a compressed file through its read cache, refilling it from the drive and copying or decoding blocks, and keeps its place for the next read.
+// ============================================================================
+// bin: xb
+// va: 0x002BE790
+// what: Reads from a compressed file through its read cache, refilling it from the drive and copying or decoding blocks, and keeps its place for the next read.
+// tool: Claude Opus 5.5 (from the bytes and the examiner's card and field notes)
+
+#include <string.h>
+
+extern "C" unsigned int __cdecl sub_00250E60(unsigned int value, unsigned int sector); // round down to the sector
+extern "C" unsigned int __cdecl sub_00250E80(unsigned int value, unsigned int sector); // round up to the sector
+extern "C" void __cdecl sub_002CBE60(const unsigned char* input, unsigned int inputSize, unsigned char* output,
+                                     unsigned int outputSize, unsigned int fullSize); // Radical's LZ decoder
+
+class Drive
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    // +0x38: read (the three forwarded arguments, file position, buffer, size, bytes read, 1)
+    virtual int vfunc_14(int a1, int a2, int a3, unsigned int position, unsigned char* buffer,
+                         unsigned int size, unsigned int* bytesRead, int a8);
+};
+
+// The head of each block in the stream.
+struct BlockHeader
+{
+    unsigned short storedSize;  // 0 for a plain block
+    unsigned short decodedSize;
+};
+
+class ReadCache
+{
+public:
+    int sub_002BE790(Drive* drive, int a1, int a2, int a3, unsigned int position, unsigned char* destination,
+                     unsigned int size, unsigned int* bytesRead, int a8);
+
+    int m_Field00;
+    unsigned int m_Base;      // +0x04: where the compressed stream starts in the file
+    unsigned int m_Position;  // +0x08: position in the decoded stream
+    unsigned int m_Size;      // +0x0C: decoded size
+    unsigned int m_Block;     // +0x10: file offset of the current block's header
+    unsigned int m_Delivered; // +0x14: decoded bytes of the current block already given out
+    unsigned int m_End;       // +0x18: end of the compressed stream
+    int m_Field1C;
+    unsigned int m_Sector;    // +0x20
+    unsigned char* m_Buffer;  // +0x24
+    unsigned int m_Capacity;  // +0x28
+};
+
+int ReadCache::sub_002BE790(Drive* drive, int a1, int a2, int a3, unsigned int position,
+                            unsigned char* destination, unsigned int size, unsigned int* bytesRead, int a8)
+{
+    if (position > m_Size)
+    {
+        *bytesRead = size;
+        return 1;
+    }
+
+    unsigned int remaining = size;
+    if (position + size > m_Size)
+    {
+        remaining = m_Size - position;
+    }
+
+    unsigned int at = m_Position;
+    unsigned int block = m_Block;
+    unsigned int delivered = m_Delivered;
+    unsigned int valid = 0;
+
+    unsigned char* to = destination;
+    while (remaining > 0)
+    {
+        unsigned int aligned = sub_00250E60(block, m_Sector);
+        unsigned int room = m_Capacity;
+        unsigned int available = m_End - aligned;
+        if (delivered > 0)
+        {
+            room -= sub_00250E80(delivered, m_Sector);
+        }
+        if (available < room)
+        {
+            room = available;
+        }
+
+        unsigned int readSize = sub_00250E80(room - valid, m_Sector);
+        unsigned int got;
+        int status = drive->vfunc_14(a1, a2, a3, m_Base + aligned + valid, m_Buffer + valid, readSize, &got, 1);
+        if (status != 1)
+        {
+            return status;
+        }
+
+        unsigned char* header = m_Buffer - aligned + block;
+        unsigned char* limit = m_Buffer + room;
+
+        while (remaining > 0)
+        {
+            if (header + 4 >= limit)
+            {
+                break;
+            }
+            BlockHeader* h = (BlockHeader*)header;
+            unsigned short decoded = h->decodedSize;
+            unsigned short stored = h->storedSize;
+            if (stored == 0)
+            {
+                if (header + 4 + decoded > limit)
+                {
+                    break;
+                }
+            }
+            else if (stored > 0)
+            {
+                if (header + 4 + stored > limit)
+                {
+                    break;
+                }
+            }
+
+            unsigned int left = decoded - delivered;
+            unsigned int n = left;
+            if (n > remaining)
+            {
+                n = remaining;
+            }
+
+            unsigned char* out = to;
+            if (delivered)
+            {
+                out = limit;
+            }
+
+            if (stored == 0)
+            {
+                stored = decoded;
+                memcpy(out, header + 4, delivered + n);
+            }
+            else
+            {
+                sub_002CBE60(header + 4, stored, out, delivered + n, decoded);
+            }
+
+            if (delivered)
+            {
+                memcpy(to, out + delivered, n);
+            }
+
+            if (n != left)
+            {
+                delivered = n; // the game keeps n here, not delivered + n
+            }
+            else
+            {
+                delivered = 0;
+                block = block + stored + 4;
+                header = header + stored + 4;
+            }
+
+            at += n;
+            to += n;
+            remaining -= n;
+        }
+
+        if (remaining && header != limit)
+        {
+            valid = sub_00250E80(limit - header, m_Sector);
+            memcpy(m_Buffer, limit - valid, valid);
+        }
+        else
+        {
+            valid = 0;
+        }
+    }
+
+    m_Position = at;
+    m_Block = block;
+    m_Delivered = delivered;
+    *bytesRead = size;
+    return 1;
+}
+
 // [TODO] 0x002BEA40 sub_002BEA40 (124 B)
 // [TODO] 0x002BEAC0 sub_002BEAC0 (26 B)
 // [TODO] 0x002BEAE0 sub_002BEAE0 (145 B)
@@ -362916,7 +370320,333 @@ void* d3dLayeredShader::vfunc_04()
 // [TODO] 0x002C2460 sub_002C2460 (21 B)
 // [TODO] 0x002C2480 sub_002C2480 (21 B)
 // [TODO] 0x002C24A0 sub_002C24A0 (21 B)
-// [TODO] 0x002C24C0 sub_002C24C0 (1165 B)
+// ============================================================================
+// [VERIFIED] sub_002C24C0 (0x002C24C0, 1165 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: Loads a shader's light constants as 0x2C3040 does, plus three of its own: (0, 0.5, 1, 1000), a global grey level and fixed colour weights.
+// ============================================================================
+// bin: xb
+// va: 0x002C24C0
+// what: Loads a shader's light constants as 0x2C3040 does, plus three of its own: (0, 0.5, 1, 1000), a global grey level and fixed colour weights.
+// tool: Claude Opus 5.5 (from 0x29F810's light block and the bytes)
+
+// This function keeps a frame pointer (push ebp; mov ebp, esp), so it is built with them on.
+#pragma optimize("y", off)
+
+// The Xbox SDK's light (D3DLIGHT8) and colour (D3DCOLORVALUE).
+struct D3DCOLORVALUE
+{
+    float r;
+    float g;
+    float b;
+    float a;
+};
+
+struct D3DVECTOR
+{
+    float x;
+    float y;
+    float z;
+};
+
+struct D3DLIGHT8
+{
+    int Type;
+    D3DCOLORVALUE Diffuse;
+    D3DCOLORVALUE Specular;
+    D3DCOLORVALUE Ambient;
+    D3DVECTOR Position;
+    D3DVECTOR Direction;
+    float Range;
+    float Falloff;
+    float Attenuation0;
+    float Attenuation1;
+    float Attenuation2;
+    float Theta;
+    float Phi;
+};
+
+extern "C" void __stdcall D3DDevice_GetLight(unsigned long index, D3DLIGHT8* light);
+// Uploads one vertex-shader constant (four floats) to a register.
+extern "C" void __fastcall sub_0032E5F0(int reg, const void* data);
+// The Xbox SDK's simple render-state write (the push-buffer method, the value).
+extern "C" void __fastcall sub_0032C850(unsigned int method, unsigned int value);
+
+// A colour (one 32-bit word: alpha, red, green, blue from the top).
+struct pddiColour
+{
+    unsigned long c;
+
+    int Red() const { return (c >> 16) & 0xFF; }
+    int Green() const { return (c >> 8) & 0xFF; }
+    int Blue() const { return c & 0xFF; }
+};
+
+// Turns a colour into four floats from 0 to 1 (out of line, as the game has it).
+static inline void ColourToValue(pddiColour colour, D3DCOLORVALUE* value)
+{
+    value->r = (float)(int)((colour.c >> 16) & 0xFF) * (1.0f / 255.0f);
+    value->g = (float)(int)((colour.c >> 8) & 0xFF) * (1.0f / 255.0f);
+    value->b = (float)(int)(colour.c & 0xFF) * (1.0f / 255.0f);
+    value->a = (float)(int)(colour.c >> 24) * (1.0f / 255.0f);
+}
+
+// A colour returned by value from the context (through a hidden pointer, so a class).
+class ReturnedColour
+{
+public:
+    ReturnedColour();
+    pddiColour value;
+};
+
+namespace math {
+
+class Vector
+{
+public:
+    Vector() {}
+    Vector(float a, float b, float c) : x(a), y(b), z(c) {}
+    void Scale(float f) { x *= f; y *= f; z *= f; }
+    float sub_00244100(); // normalises it, giving back the old length
+    float x;
+    float y;
+    float z;
+};
+
+class Matrix
+{
+public:
+    void sub_00243D60();                                    // inverts it
+    void sub_00243740(const Vector* in, Vector* out) const; // turns a direction
+    float m[4][4];
+};
+
+}
+
+extern "C" math::Vector DAT_004BD4F4;   // a direction
+extern "C" pddiColour DAT_004BD500;     // a colour
+extern "C" float DAT_0045C34C;
+extern "C" float DAT_0045C33C;          // a scale for the colour's grey level
+// Switches an extension mode sets so the shaders leave its constants alone.
+extern "C" bool DAT_004BD4CE;           // the light directions and the global term are already loaded
+extern "C" bool DAT_004BD4CF;           // the light colours are already loaded
+// A fade the whole scene uses instead of the shader's own one.
+extern "C" bool DAT_004BD4C0;
+extern "C" float DAT_004BD4C4;
+extern "C" unsigned int DAT_004BD4B0;   // the blend colour last sent
+extern "C" unsigned int DAT_0033A9AC;   // the SDK's shadow of that render state
+
+namespace pure3d {
+
+class d3dContext
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual void vfunc_44();
+    virtual ReturnedColour vfunc_45(); // +0xB4
+    virtual void vfunc_46();
+    virtual void vfunc_47();
+    virtual void vfunc_48();
+    virtual void vfunc_49();
+    virtual void vfunc_50();
+    virtual void vfunc_51();
+    virtual void vfunc_52();
+    virtual void vfunc_53();
+    virtual void vfunc_54();
+    virtual void vfunc_55();
+    virtual void vfunc_56();
+    virtual void vfunc_57();
+    virtual void vfunc_58();
+    virtual void vfunc_59();
+    virtual void vfunc_60();
+    virtual void vfunc_61();
+    virtual void vfunc_62();
+    virtual void vfunc_63();
+    virtual void vfunc_64();
+    virtual void vfunc_65();
+    virtual void vfunc_66();
+    virtual void vfunc_67();
+    virtual void vfunc_68();
+    virtual void vfunc_69();
+    virtual void vfunc_70();
+    virtual void vfunc_71();
+    virtual void vfunc_72();
+    virtual void vfunc_73();
+    virtual void vfunc_74();
+    virtual void vfunc_75();
+    virtual void vfunc_76();
+    virtual void vfunc_77();
+    virtual void vfunc_78();
+    virtual void vfunc_79();
+    virtual void vfunc_80();
+    virtual void vfunc_81();
+    virtual void vfunc_82();
+    virtual void vfunc_83();
+    virtual void vfunc_84();
+    virtual void vfunc_85();
+    virtual void vfunc_86();
+    virtual void vfunc_87();
+    virtual void vfunc_88();
+    virtual void vfunc_89();
+    virtual void vfunc_90();
+    virtual void vfunc_91();
+    virtual void vfunc_92();
+    virtual void vfunc_93();
+    virtual void vfunc_94();
+    virtual void vfunc_95();
+    virtual void vfunc_96();
+    virtual void vfunc_97();
+    virtual void vfunc_98();
+    virtual void vfunc_99();
+    virtual void vfunc_100();
+    virtual void vfunc_101();
+    virtual void vfunc_102();
+    virtual void vfunc_103();
+    virtual void vfunc_104();
+    virtual void vfunc_105();
+    virtual void vfunc_106();
+    virtual void vfunc_107();
+    virtual void vfunc_108();
+    virtual void vfunc_109();
+    virtual void vfunc_110();
+    virtual void vfunc_111();
+    virtual void vfunc_112();
+    virtual void vfunc_113();
+    virtual void vfunc_114();
+    virtual const math::Matrix* vfunc_115(); // +0x1CC
+    void sub_002660C0(int* pick, int kind);  // picks up to four lights of a kind
+};
+
+class d3dLayeredShader
+{
+public:
+    void sub_002C24C0();
+    char m_pad000[0x10];
+    d3dContext* m_Context;   // +0x10
+};
+
+void d3dLayeredShader::sub_002C24C0()
+{
+    int pick[4];
+    m_Context->sub_002660C0(pick, 0);
+
+    D3DLIGHT8 light0;
+    D3DLIGHT8 light1;
+    D3DLIGHT8 light2;
+    D3DLIGHT8 light3;
+    D3DDevice_GetLight((pick[0] == -1) ? 0 : pick[0], &light0);
+    D3DDevice_GetLight((pick[1] == -1) ? 0 : pick[1], &light1);
+    D3DDevice_GetLight((pick[2] == -1) ? 0 : pick[2], &light2);
+    D3DDevice_GetLight((pick[3] == -1) ? 0 : pick[3], &light3);
+
+    D3DCOLORVALUE ambient;
+    ColourToValue(m_Context->vfunc_45().value, &ambient);
+
+    math::Matrix m = *m_Context->vfunc_115();
+    m.sub_00243D60();
+
+    math::Vector d0 = *(const math::Vector*)&light0.Direction;
+    math::Vector d1 = *(const math::Vector*)&light1.Direction;
+    math::Vector d2 = *(const math::Vector*)&light2.Direction;
+    math::Vector d3 = *(const math::Vector*)&light3.Direction;
+    math::Vector o0;
+    math::Vector o1;
+    math::Vector o2;
+    math::Vector o3;
+    m.sub_00243740(&d0, &o0);
+    m.sub_00243740(&d1, &o1);
+    m.sub_00243740(&d2, &o2);
+    m.sub_00243740(&d3, &o3);
+
+    math::Vector g(DAT_004BD4F4.x, DAT_004BD4F4.y, DAT_004BD4F4.z);
+    g.Scale(-1.0f);
+    math::Vector w;
+    m.sub_00243740(&g, &w);
+
+    int grey = (((((int)DAT_004BD500.c >> 8) & 0xFF) * 149) >> 8) + ((DAT_004BD500.Red() * 76) >> 8) + ((DAT_004BD500.Blue() * 29) >> 8);
+    float scale = (float)grey * DAT_0045C34C * (1.0f / 255.0f);
+    w.x *= scale;
+    w.y *= scale;
+    w.z *= scale;
+
+    float c60[4] = { 0.0f, 0.5f, 1.0f, 1000.0f };
+    float c72[4] = { DAT_0045C33C, DAT_0045C33C, DAT_0045C33C, 1.0f };
+    float c73[4] = { 0.2968f, 0.5943f, 0.1176f, 1.0f };
+    sub_0032E5F0(0x60, c60);
+    sub_0032E5F0(0x72, c72);
+    sub_0032E5F0(0x73, c73);
+    sub_0032E5F0(0x8A, &w);
+    sub_0032E5F0(0x7E, &o0);
+    sub_0032E5F0(0x81, &o1);
+    sub_0032E5F0(0x84, &o2);
+    sub_0032E5F0(0x87, &o3);
+
+    float red[4];
+    float green[4];
+    float blue[4];
+    red[0] = (pick[0] == -1) ? 0.0f : light0.Diffuse.r;
+    red[1] = (pick[1] == -1) ? 0.0f : light1.Diffuse.r;
+    red[2] = (pick[2] == -1) ? 0.0f : light2.Diffuse.r;
+    red[3] = (pick[3] == -1) ? 0.0f : light3.Diffuse.r;
+    green[0] = (pick[0] == -1) ? 0.0f : light0.Diffuse.g;
+    green[1] = (pick[1] == -1) ? 0.0f : light1.Diffuse.g;
+    green[2] = (pick[2] == -1) ? 0.0f : light2.Diffuse.g;
+    green[3] = (pick[3] == -1) ? 0.0f : light3.Diffuse.g;
+    blue[0] = (pick[0] == -1) ? 0.0f : light0.Diffuse.b;
+    blue[1] = (pick[1] == -1) ? 0.0f : light1.Diffuse.b;
+    blue[2] = (pick[2] == -1) ? 0.0f : light2.Diffuse.b;
+    blue[3] = (pick[3] == -1) ? 0.0f : light3.Diffuse.b;
+    sub_0032E5F0(0x7D, &ambient);
+    sub_0032E5F0(0x80, red);
+    sub_0032E5F0(0x83, green);
+    sub_0032E5F0(0x86, blue);
+}
+
+}
+
 // [TODO] 0x002C2950 pure3d::d3dLayeredShader::vfunc_12 (62 B)
 // ============================================================================
 // [VERIFIED] sub_002C2990 (0x002C2990, 136 B)
@@ -363044,7 +370774,257 @@ d3dLayeredShader* d3dLayeredShader::vfunc_03(int a1)
 
 }
 
-// [TODO] 0x002C2A70 pure3d::d3dLayeredShader::vfunc_24 (601 B)
+// ============================================================================
+// [VERIFIED] pure3d::d3dLayeredShader::vfunc_24 (0x002C2A70, 601 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: Loads the layered shader's per-pass constants: matrices, its colour or (when lit) the light constants, the modelview, a view-flip sign and fog.
+// ============================================================================
+// bin: xb
+// va: 0x002C2A70
+// what: Loads the layered shader's per-pass constants: matrices, its colour or (when lit) the light constants, the modelview, a view-flip sign and fog.
+// tool: Claude Opus 5.5 (from 0x2A0280's blocks and the bytes)
+
+// This function keeps a frame pointer (push ebp; mov ebp, esp), so it is built with them on.
+#pragma optimize("y", off)
+
+extern "C" void __stdcall D3DDevice_GetTransform(int state, void* matrix);
+// Uploads one vertex-shader constant (four floats) to a register.
+extern "C" void __fastcall sub_0032E5F0(int reg, const void* data);
+extern "C" void __fastcall D3DDevice_SetVertexShaderConstantNotInlineFast(int reg, const void* data, int count);
+// The Xbox SDK's simple render-state write (the push-buffer method, the value).
+extern "C" void __fastcall sub_0032C850(unsigned int method, unsigned int value);
+
+// A value held between a low and a high limit.
+template <class T> inline T Clamp(T x, T low, T high)
+{
+    return (x >= low && x <= high) ? x : (x > high) ? high : low;
+}
+
+namespace math {
+
+class Matrix
+{
+public:
+    void sub_002439B0(const Matrix& a, const Matrix& b); // the product of two matrices that only rotate, scale and move
+    void sub_00243B30(const Matrix& a, const Matrix& b); // the product of two matrices
+    void sub_002433E0();                                  // transposes it
+    float m[4][4];
+};
+
+}
+
+// Switches an extension mode sets so the shaders leave its constants alone.
+extern "C" bool DAT_004BD4CD;   // the matrices are already loaded
+extern "C" bool DAT_004BD4D1;   // the blend constant is already loaded
+// A fade the whole scene uses instead of the shader's own one.
+extern "C" bool DAT_004BD4C0;
+extern "C" float DAT_004BD4C4;
+extern "C" unsigned int DAT_004BD4B0;   // the blend colour last sent
+extern "C" unsigned int DAT_0033A9AC;   // the SDK's shadow of that render state
+extern "C" unsigned int DAT_0033A974;   // the SDK's shadow of the alpha reference
+// A global colour and its scale.
+extern "C" float DAT_0045C314;
+extern "C" float DAT_0045C318;
+extern "C" float DAT_0045C31C;
+extern "C" float DAT_0045C328;
+
+namespace pure3d {
+
+class d3dContext
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual void vfunc_44();
+    virtual void vfunc_45();
+    virtual void vfunc_46();
+    virtual void vfunc_47();
+    virtual void vfunc_48();
+    virtual void vfunc_49();
+    virtual void vfunc_50();
+    virtual void vfunc_51();
+    virtual void vfunc_52();
+    virtual void vfunc_53();
+    virtual void vfunc_54();
+    virtual void vfunc_55();
+    virtual void vfunc_56();
+    virtual void vfunc_57();
+    virtual void vfunc_58();
+    virtual void vfunc_59();
+    virtual void vfunc_60();
+    virtual void vfunc_61();
+    virtual void vfunc_62();
+    virtual void vfunc_63();
+    virtual void vfunc_64();
+    virtual void vfunc_65();
+    virtual void vfunc_66();
+    virtual void vfunc_67();
+    virtual void vfunc_68();
+    virtual void vfunc_69();
+    virtual void vfunc_70();
+    virtual void vfunc_71();
+    virtual void vfunc_72();
+    virtual void vfunc_73();
+    virtual void vfunc_74();
+    virtual void vfunc_75();
+    virtual void vfunc_76();
+    virtual void vfunc_77();
+    virtual void vfunc_78();
+    virtual void vfunc_79();
+    virtual void vfunc_80();
+    virtual void vfunc_81();
+    virtual void vfunc_82();
+    virtual void vfunc_83();
+    virtual void vfunc_84();
+    virtual void vfunc_85();
+    virtual void vfunc_86();
+    virtual void vfunc_87();
+    virtual void vfunc_88();
+    virtual void vfunc_89();
+    virtual void vfunc_90(float* a, float* b, float* c); // +0x168
+    virtual void vfunc_91();
+    virtual unsigned int vfunc_92();         // +0x170
+    virtual void vfunc_93();
+    virtual void vfunc_94();
+    virtual void vfunc_95();
+    virtual void vfunc_96();
+    virtual void vfunc_97();
+    virtual void vfunc_98();
+    virtual void vfunc_99();
+    virtual void vfunc_100();
+    virtual void vfunc_101();
+    virtual void vfunc_102();
+    virtual void vfunc_103();
+    virtual void vfunc_104();
+    virtual void vfunc_105();
+    virtual void vfunc_106();
+    virtual void vfunc_107();
+    virtual bool vfunc_108();                // +0x1B0
+    virtual void vfunc_109();
+    virtual void vfunc_110();
+    virtual void vfunc_111();
+    virtual void vfunc_112();
+    virtual void vfunc_113();
+    virtual void vfunc_114();
+    virtual const math::Matrix* vfunc_115(); // +0x1CC
+};
+
+class d3dLayeredShader
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_24();
+    void sub_002C24C0();
+    char m_pad004[0x0C];
+    d3dContext* m_Context;   // +0x10
+    char m_pad014[0x34];
+    bool m_Field48;          // +0x48
+    char m_pad049[0x49];
+    bool m_Field92;          // +0x92
+};
+
+void d3dLayeredShader::vfunc_24()
+{
+    float c[4] = { 0.0f, 0.5f, 1.0f, 1000.0f };
+    sub_0032E5F0(0x60, c);
+
+    math::Matrix world;
+    math::Matrix view;
+    math::Matrix projection;
+    D3DDevice_GetTransform(6, &world);
+    D3DDevice_GetTransform(0, &view);
+    D3DDevice_GetTransform(1, &projection);
+    math::Matrix worldView;
+    worldView.sub_002439B0(world, view);
+    math::Matrix worldViewProjection;
+    worldViewProjection.sub_00243B30(worldView, projection);
+
+    math::Matrix t1 = worldViewProjection;
+    t1.sub_002433E0();
+    math::Matrix t2 = world;
+    t2.sub_002433E0();
+    D3DDevice_SetVertexShaderConstantNotInlineFast(0x6A, &t2, 16);
+    D3DDevice_SetVertexShaderConstantNotInlineFast(0x6E, &t1, 16);
+
+    if (!m_Field48)
+    {
+        float colour[4] = { 1.0f, 1.0f, 1.0f, 1.0f };
+        if (m_Field92)
+        {
+            colour[0] = DAT_0045C314 * DAT_0045C328;
+            colour[1] = DAT_0045C318 * DAT_0045C328;
+            colour[2] = DAT_0045C31C * DAT_0045C328;
+        }
+        sub_0032E5F0(0x97, colour);
+    }
+    else
+    {
+        sub_002C24C0();
+    }
+
+    math::Matrix t3 = *m_Context->vfunc_115();
+    t3.sub_002433E0();
+    D3DDevice_SetVertexShaderConstantNotInlineFast(0x93, &t3, 16);
+
+    float v[4];
+    v[1] = m_Context->vfunc_108() ? -1.0f : 0.0f;
+    sub_0032E5F0(0x92, v);
+
+    float fogColour;
+    float fogStart;
+    float fogEnd;
+    m_Context->vfunc_90(&fogColour, &fogStart, &fogEnd);
+    unsigned int level = m_Context->vfunc_92();
+    float fog[4];
+    fog[1] = Clamp((float)level * (1.0f / 255.0f), 0.0f, 1.0f);
+    fog[0] = (fogEnd - fogStart) * fog[1] + fogStart;
+    sub_0032E5F0(0x91, fog);
+}
+
+}
+
 // [TODO] 0x002C2CD0 pure3d::d3dLayeredShader::vfunc_14 (712 B)
 // [TODO] 0x002C2FA0 sub_002C2FA0 (83 B)
 // ============================================================================
@@ -363114,7 +371094,326 @@ void* d3dSpecularShader::vfunc_23()
 
 }
 
-// [TODO] 0x002C3040 sub_002C3040 (999 B)
+// ============================================================================
+// [VERIFIED] sub_002C3040 (0x002C3040, 999 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: Loads a shader's light constants: light directions in object space, the global direction scaled by the global colour's grey, and the light colours.
+// ============================================================================
+// bin: xb
+// va: 0x002C3040
+// what: Loads a shader's light constants: light directions in object space, the global direction scaled by the global colour's grey, and the light colours.
+// tool: Claude Opus 5.5 (from 0x29F810's light block and the bytes)
+
+// This function keeps a frame pointer (push ebp; mov ebp, esp), so it is built with them on.
+#pragma optimize("y", off)
+
+// The Xbox SDK's light (D3DLIGHT8) and colour (D3DCOLORVALUE).
+struct D3DCOLORVALUE
+{
+    float r;
+    float g;
+    float b;
+    float a;
+};
+
+struct D3DVECTOR
+{
+    float x;
+    float y;
+    float z;
+};
+
+struct D3DLIGHT8
+{
+    int Type;
+    D3DCOLORVALUE Diffuse;
+    D3DCOLORVALUE Specular;
+    D3DCOLORVALUE Ambient;
+    D3DVECTOR Position;
+    D3DVECTOR Direction;
+    float Range;
+    float Falloff;
+    float Attenuation0;
+    float Attenuation1;
+    float Attenuation2;
+    float Theta;
+    float Phi;
+};
+
+extern "C" void __stdcall D3DDevice_GetLight(unsigned long index, D3DLIGHT8* light);
+// Uploads one vertex-shader constant (four floats) to a register.
+extern "C" void __fastcall sub_0032E5F0(int reg, const void* data);
+// The Xbox SDK's simple render-state write (the push-buffer method, the value).
+extern "C" void __fastcall sub_0032C850(unsigned int method, unsigned int value);
+
+// A colour (one 32-bit word: alpha, red, green, blue from the top).
+struct pddiColour
+{
+    unsigned long c;
+
+    int Red() const { return (c >> 16) & 0xFF; }
+    int Green() const { return (c >> 8) & 0xFF; }
+    int Blue() const { return c & 0xFF; }
+};
+
+// Turns a colour into four floats from 0 to 1 (out of line, as the game has it).
+static inline void ColourToValue(pddiColour colour, D3DCOLORVALUE* value)
+{
+    value->r = (float)(int)((colour.c >> 16) & 0xFF) * (1.0f / 255.0f);
+    value->g = (float)(int)((colour.c >> 8) & 0xFF) * (1.0f / 255.0f);
+    value->b = (float)(int)(colour.c & 0xFF) * (1.0f / 255.0f);
+    value->a = (float)(int)(colour.c >> 24) * (1.0f / 255.0f);
+}
+
+// A colour returned by value from the context (through a hidden pointer, so a class).
+class ReturnedColour
+{
+public:
+    ReturnedColour();
+    pddiColour value;
+};
+
+namespace math {
+
+class Vector
+{
+public:
+    Vector() {}
+    Vector(float a, float b, float c) : x(a), y(b), z(c) {}
+    void Scale(float f) { x *= f; y *= f; z *= f; }
+    float sub_00244100(); // normalises it, giving back the old length
+    float x;
+    float y;
+    float z;
+};
+
+class Matrix
+{
+public:
+    void sub_00243D60();                                    // inverts it
+    void sub_00243740(const Vector* in, Vector* out) const; // turns a direction
+    float m[4][4];
+};
+
+}
+
+extern "C" math::Vector DAT_004BD4F4;   // a direction
+extern "C" pddiColour DAT_004BD500;     // a colour
+extern "C" float DAT_0045C34C;          // a scale for the colour's grey level
+// Switches an extension mode sets so the shaders leave its constants alone.
+extern "C" bool DAT_004BD4CE;           // the light directions and the global term are already loaded
+extern "C" bool DAT_004BD4CF;           // the light colours are already loaded
+// A fade the whole scene uses instead of the shader's own one.
+extern "C" bool DAT_004BD4C0;
+extern "C" float DAT_004BD4C4;
+extern "C" unsigned int DAT_004BD4B0;   // the blend colour last sent
+extern "C" unsigned int DAT_0033A9AC;   // the SDK's shadow of that render state
+
+namespace pure3d {
+
+class d3dContext
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual void vfunc_44();
+    virtual ReturnedColour vfunc_45(); // +0xB4
+    virtual void vfunc_46();
+    virtual void vfunc_47();
+    virtual void vfunc_48();
+    virtual void vfunc_49();
+    virtual void vfunc_50();
+    virtual void vfunc_51();
+    virtual void vfunc_52();
+    virtual void vfunc_53();
+    virtual void vfunc_54();
+    virtual void vfunc_55();
+    virtual void vfunc_56();
+    virtual void vfunc_57();
+    virtual void vfunc_58();
+    virtual void vfunc_59();
+    virtual void vfunc_60();
+    virtual void vfunc_61();
+    virtual void vfunc_62();
+    virtual void vfunc_63();
+    virtual void vfunc_64();
+    virtual void vfunc_65();
+    virtual void vfunc_66();
+    virtual void vfunc_67();
+    virtual void vfunc_68();
+    virtual void vfunc_69();
+    virtual void vfunc_70();
+    virtual void vfunc_71();
+    virtual void vfunc_72();
+    virtual void vfunc_73();
+    virtual void vfunc_74();
+    virtual void vfunc_75();
+    virtual void vfunc_76();
+    virtual void vfunc_77();
+    virtual void vfunc_78();
+    virtual void vfunc_79();
+    virtual void vfunc_80();
+    virtual void vfunc_81();
+    virtual void vfunc_82();
+    virtual void vfunc_83();
+    virtual void vfunc_84();
+    virtual void vfunc_85();
+    virtual void vfunc_86();
+    virtual void vfunc_87();
+    virtual void vfunc_88();
+    virtual void vfunc_89();
+    virtual void vfunc_90();
+    virtual void vfunc_91();
+    virtual void vfunc_92();
+    virtual void vfunc_93();
+    virtual void vfunc_94();
+    virtual void vfunc_95();
+    virtual void vfunc_96();
+    virtual void vfunc_97();
+    virtual void vfunc_98();
+    virtual void vfunc_99();
+    virtual void vfunc_100();
+    virtual void vfunc_101();
+    virtual void vfunc_102();
+    virtual void vfunc_103();
+    virtual void vfunc_104();
+    virtual void vfunc_105();
+    virtual void vfunc_106();
+    virtual void vfunc_107();
+    virtual void vfunc_108();
+    virtual void vfunc_109();
+    virtual void vfunc_110();
+    virtual void vfunc_111();
+    virtual void vfunc_112();
+    virtual void vfunc_113();
+    virtual void vfunc_114();
+    virtual const math::Matrix* vfunc_115(); // +0x1CC
+    void sub_002660C0(int* pick, int kind);  // picks up to four lights of a kind
+};
+
+class d3dSpecularShader
+{
+public:
+    void sub_002C3040();
+    char m_pad000[0x10];
+    d3dContext* m_Context;   // +0x10
+};
+
+void d3dSpecularShader::sub_002C3040()
+{
+    int pick[4];
+    m_Context->sub_002660C0(pick, 0);
+
+    D3DLIGHT8 light0;
+    D3DLIGHT8 light1;
+    D3DLIGHT8 light2;
+    D3DLIGHT8 light3;
+    D3DDevice_GetLight((pick[0] == -1) ? 0 : pick[0], &light0);
+    D3DDevice_GetLight((pick[1] == -1) ? 0 : pick[1], &light1);
+    D3DDevice_GetLight((pick[2] == -1) ? 0 : pick[2], &light2);
+    D3DDevice_GetLight((pick[3] == -1) ? 0 : pick[3], &light3);
+
+    D3DCOLORVALUE ambient;
+    ColourToValue(m_Context->vfunc_45().value, &ambient);
+
+    math::Matrix m = *m_Context->vfunc_115();
+    m.sub_00243D60();
+
+    math::Vector d0 = *(const math::Vector*)&light0.Direction;
+    math::Vector d1 = *(const math::Vector*)&light1.Direction;
+    math::Vector d2 = *(const math::Vector*)&light2.Direction;
+    math::Vector d3 = *(const math::Vector*)&light3.Direction;
+    math::Vector o0;
+    math::Vector o1;
+    math::Vector o2;
+    math::Vector o3;
+    m.sub_00243740(&d0, &o0);
+    m.sub_00243740(&d1, &o1);
+    m.sub_00243740(&d2, &o2);
+    m.sub_00243740(&d3, &o3);
+
+    math::Vector g(DAT_004BD4F4.x, DAT_004BD4F4.y, DAT_004BD4F4.z);
+    g.Scale(-1.0f);
+    math::Vector w;
+    m.sub_00243740(&g, &w);
+
+    int grey = (((((int)DAT_004BD500.c >> 8) & 0xFF) * 149) >> 8) + ((DAT_004BD500.Red() * 76) >> 8) + ((DAT_004BD500.Blue() * 29) >> 8);
+    float scale = (float)grey * DAT_0045C34C * (1.0f / 255.0f);
+    w.x *= scale;
+    w.y *= scale;
+    w.z *= scale;
+
+    sub_0032E5F0(0x8A, &w);
+    sub_0032E5F0(0x7E, &o0);
+    sub_0032E5F0(0x81, &o1);
+    sub_0032E5F0(0x84, &o2);
+    sub_0032E5F0(0x87, &o3);
+
+    float red[4];
+    float green[4];
+    float blue[4];
+    red[0] = (pick[0] == -1) ? 0.0f : light0.Diffuse.r;
+    red[1] = (pick[1] == -1) ? 0.0f : light1.Diffuse.r;
+    red[2] = (pick[2] == -1) ? 0.0f : light2.Diffuse.r;
+    red[3] = (pick[3] == -1) ? 0.0f : light3.Diffuse.r;
+    green[0] = (pick[0] == -1) ? 0.0f : light0.Diffuse.g;
+    green[1] = (pick[1] == -1) ? 0.0f : light1.Diffuse.g;
+    green[2] = (pick[2] == -1) ? 0.0f : light2.Diffuse.g;
+    green[3] = (pick[3] == -1) ? 0.0f : light3.Diffuse.g;
+    blue[0] = (pick[0] == -1) ? 0.0f : light0.Diffuse.b;
+    blue[1] = (pick[1] == -1) ? 0.0f : light1.Diffuse.b;
+    blue[2] = (pick[2] == -1) ? 0.0f : light2.Diffuse.b;
+    blue[3] = (pick[3] == -1) ? 0.0f : light3.Diffuse.b;
+    sub_0032E5F0(0x7D, &ambient);
+    sub_0032E5F0(0x80, red);
+    sub_0032E5F0(0x83, green);
+    sub_0032E5F0(0x86, blue);
+}
+
+}
+
 // [TODO] 0x002C33CA sub_002C33CA (93 B)
 // [TODO] 0x002C3430 sub_002C3430 (134 B)
 // ============================================================================
@@ -363288,7 +371587,287 @@ d3dSpecularShader* d3dSpecularShader::vfunc_03(unsigned int flags)
 
 // [TODO] 0x002C3530 pure3d::d3dSpecularShader::vfunc_14 (887 B)
 // [TODO] 0x002C3738 sub_002C3738 (367 B)
-// [TODO] 0x002C38B0 sub_002C38B0 (853 B)
+// ============================================================================
+// [VERIFIED] sub_002C38B0 (0x002C38B0, 853 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: Loads the specular shader's per-pass constants: matrices, fog, the negated global direction and its grey, a colour, the eye point and ranges.
+// ============================================================================
+// bin: xb
+// va: 0x002C38B0
+// what: Loads the specular shader's per-pass constants: matrices, fog, the negated global direction and its grey, a colour, the eye point and ranges.
+// tool: Claude Opus 5.5 (from 0x2A0280's and 0x2A1570's blocks and the bytes)
+
+// This function keeps a frame pointer (push ebp; mov ebp, esp), so it is built with them on.
+#pragma optimize("y", off)
+
+extern "C" void __stdcall D3DDevice_GetTransform(int state, void* matrix);
+// Uploads one vertex-shader constant (four floats) to a register.
+extern "C" void __fastcall sub_0032E5F0(int reg, const void* data);
+extern "C" void __fastcall D3DDevice_SetVertexShaderConstantNotInlineFast(int reg, const void* data, int count);
+// The Xbox SDK's simple render-state write (the push-buffer method, the value).
+extern "C" void __fastcall sub_0032C850(unsigned int method, unsigned int value);
+
+// A value held between a low and a high limit.
+template <class T> inline T Clamp(T x, T low, T high)
+{
+    return (x >= low && x <= high) ? x : (x > high) ? high : low;
+}
+
+namespace math {
+
+class Matrix
+{
+public:
+    void sub_002439B0(const Matrix& a, const Matrix& b); // the product of two matrices that only rotate, scale and move
+    void sub_00243B30(const Matrix& a, const Matrix& b); // the product of two matrices
+    void sub_002433E0();                                  // transposes it
+    void sub_00243D60();                                  // inverts it
+    void sub_00243630(const float* in, float* out) const; // turns a point (four numbers)
+    float m[4][4];
+};
+
+}
+
+// Switches an extension mode sets so the shaders leave its constants alone.
+extern "C" bool DAT_004BD4CD;   // the matrices are already loaded
+extern "C" bool DAT_004BD4D1;   // the blend constant is already loaded
+// A fade the whole scene uses instead of the shader's own one.
+extern "C" bool DAT_004BD4C0;
+extern "C" float DAT_004BD4C4;
+extern "C" unsigned int DAT_004BD4B0;   // the blend colour last sent
+extern "C" unsigned int DAT_0033A9AC;   // the SDK's shadow of that render state
+extern "C" unsigned int DAT_0033A974;   // the SDK's shadow of the alpha reference
+// A global colour and its scale.
+extern "C" float DAT_0045C314;
+extern "C" float DAT_0045C318;
+extern "C" float DAT_0045C31C;
+extern "C" float DAT_0045C328;
+extern "C" float DAT_00462550;
+extern "C" float DAT_0045C330;
+extern "C" float DAT_0045C334;
+extern "C" float DAT_0045C338;
+
+// A colour (one 32-bit word: alpha, red, green, blue from the top).
+struct pddiColour
+{
+    unsigned long c;
+
+    int Red() const { return (c >> 16) & 0xFF; }
+    int Green() const { return (c >> 8) & 0xFF; }
+    int Blue() const { return c & 0xFF; }
+};
+
+struct Direction
+{
+    float x;
+    float y;
+    float z;
+};
+
+extern "C" Direction DAT_004BD4F4;      // the global direction
+extern "C" pddiColour DAT_004BD500;     // the global colour
+
+namespace pure3d {
+
+class d3dContext
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual void vfunc_44();
+    virtual void vfunc_45();
+    virtual void vfunc_46();
+    virtual void vfunc_47();
+    virtual void vfunc_48();
+    virtual void vfunc_49();
+    virtual void vfunc_50();
+    virtual void vfunc_51();
+    virtual void vfunc_52();
+    virtual void vfunc_53();
+    virtual void vfunc_54();
+    virtual void vfunc_55();
+    virtual void vfunc_56();
+    virtual void vfunc_57();
+    virtual void vfunc_58();
+    virtual void vfunc_59();
+    virtual void vfunc_60();
+    virtual void vfunc_61();
+    virtual void vfunc_62();
+    virtual void vfunc_63();
+    virtual void vfunc_64();
+    virtual void vfunc_65();
+    virtual void vfunc_66();
+    virtual void vfunc_67();
+    virtual void vfunc_68();
+    virtual void vfunc_69();
+    virtual void vfunc_70();
+    virtual void vfunc_71();
+    virtual void vfunc_72();
+    virtual void vfunc_73();
+    virtual void vfunc_74();
+    virtual void vfunc_75();
+    virtual void vfunc_76();
+    virtual void vfunc_77();
+    virtual void vfunc_78();
+    virtual void vfunc_79();
+    virtual void vfunc_80();
+    virtual void vfunc_81();
+    virtual void vfunc_82();
+    virtual void vfunc_83();
+    virtual void vfunc_84();
+    virtual void vfunc_85();
+    virtual void vfunc_86();
+    virtual void vfunc_87();
+    virtual void vfunc_88();
+    virtual void vfunc_89();
+    virtual void vfunc_90(float* a, float* b, float* c); // +0x168
+    virtual void vfunc_91();
+    virtual unsigned int vfunc_92();         // +0x170
+    virtual void vfunc_93();
+    virtual void vfunc_94();
+    virtual void vfunc_95();
+    virtual void vfunc_96();
+    virtual void vfunc_97();
+    virtual void vfunc_98();
+    virtual void vfunc_99();
+    virtual void vfunc_100();
+    virtual void vfunc_101();
+    virtual void vfunc_102();
+    virtual void vfunc_103();
+    virtual void vfunc_104();
+    virtual void vfunc_105();
+    virtual void vfunc_106();
+    virtual void vfunc_107();
+    virtual bool vfunc_108();                // +0x1B0
+    virtual void vfunc_109();
+    virtual void vfunc_110();
+    virtual void vfunc_111();
+    virtual void vfunc_112();
+    virtual void vfunc_113();
+    virtual void vfunc_114();
+    virtual const math::Matrix* vfunc_115(); // +0x1CC
+};
+
+class d3dSpecularShader
+{
+public:
+    virtual void vfunc_00();
+    void sub_002C38B0();
+    char m_pad004[0x0C];
+    d3dContext* m_Context;   // +0x10
+};
+
+void d3dSpecularShader::sub_002C38B0()
+{
+    float c[4] = { 0.0f, 0.5f, 1.0f, 1.0f / 255.0f };
+    sub_0032E5F0(0x60, c);
+
+    math::Matrix world;
+    math::Matrix view;
+    math::Matrix projection;
+    D3DDevice_GetTransform(6, &world);
+    D3DDevice_GetTransform(0, &view);
+    D3DDevice_GetTransform(1, &projection);
+    math::Matrix worldView;
+    worldView.sub_002439B0(world, view);
+    math::Matrix worldViewProjection;
+    worldViewProjection.sub_00243B30(worldView, projection);
+
+    math::Matrix t1 = worldViewProjection;
+    t1.sub_002433E0();
+    math::Matrix t2 = world;
+    t2.sub_002433E0();
+    D3DDevice_SetVertexShaderConstantNotInlineFast(0x6A, &t2, 16);
+    D3DDevice_SetVertexShaderConstantNotInlineFast(0x6E, &t1, 16);
+
+    math::Matrix t3 = *m_Context->vfunc_115();
+    t3.sub_002433E0();
+    D3DDevice_SetVertexShaderConstantNotInlineFast(0x93, &t3, 16);
+
+    float v[4];
+    v[1] = m_Context->vfunc_108() ? -1.0f : 0.0f;
+    sub_0032E5F0(0x92, v);
+
+    float fogColour;
+    float fogStart;
+    float fogEnd;
+    m_Context->vfunc_90(&fogColour, &fogStart, &fogEnd);
+    unsigned int level = m_Context->vfunc_92();
+    float fog[4];
+    fog[1] = Clamp((float)level * (1.0f / 255.0f), 0.0f, 1.0f);
+    fog[0] = (fogEnd - fogStart) * fog[1] + fogStart;
+    sub_0032E5F0(0x91, fog);
+
+    float c1[4] = { 0.0f, 1.0f, 0.0f, DAT_00462550 };
+    sub_0032E5F0(0xA6, c1);
+
+    float g[4];
+    g[0] = -DAT_004BD4F4.x;
+    g[1] = -DAT_004BD4F4.y;
+    g[2] = -DAT_004BD4F4.z;
+    int grey = ((DAT_004BD500.Blue() * 29) >> 8) + ((DAT_004BD500.Green() * 149) >> 8) + ((DAT_004BD500.Red() * 76) >> 8);
+    g[3] = (float)grey * g[1] * (1.0f / 255.0f);
+    sub_0032E5F0(0xA7, g);
+
+    float c3[4] = { DAT_0045C330, DAT_0045C334, DAT_0045C338, 1.0f };
+    sub_0032E5F0(0xA9, c3);
+
+    math::Matrix inverse = worldView;
+    float origin[4] = { 0.0f, 0.0f, 0.0f, 1.0f };
+    inverse.sub_00243D60();
+    float eye[4];
+    inverse.sub_00243630(origin, eye);
+    sub_0032E5F0(0xA8, eye);
+    sub_0032E5F0(0x92, v);
+
+    float ranges[4] = { 6400.0f, 1.0f / 6400.0f, 0.3f, 0.0001f };
+    sub_0032E5F0(0xAA, ranges);
+}
+
+}
+
 // [TODO] 0x002C3A81 sub_002C3A81 (388 B)
 // ============================================================================
 // [VERIFIED] pure3d::d3dSpecularShader::vfunc_24 (0x002C3C10, 27 B)
@@ -363772,7 +372351,327 @@ void* d3dSimpleCBVLitShader::vfunc_04()
 }
 
 // [TODO] 0x002C3E80 sub_002C3E80 (47 B)
-// [TODO] 0x002C3EB0 sub_002C3EB0 (999 B)
+// ============================================================================
+// [VERIFIED] sub_002C3EB0 (0x002C3EB0, 999 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_002C3040 (0x002C3040), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: xb
+// va: 0x002C3EB0
+// what: Loads a shader's light constants: light directions in object space, the global direction scaled by the global colour's grey, and the light colours.
+// tool: Claude Opus 5.5 (from 0x29F810's light block and the bytes)
+
+// This function keeps a frame pointer (push ebp; mov ebp, esp), so it is built with them on.
+#pragma optimize("y", off)
+
+// The Xbox SDK's light (D3DLIGHT8) and colour (D3DCOLORVALUE).
+struct D3DCOLORVALUE
+{
+    float r;
+    float g;
+    float b;
+    float a;
+};
+
+struct D3DVECTOR
+{
+    float x;
+    float y;
+    float z;
+};
+
+struct D3DLIGHT8
+{
+    int Type;
+    D3DCOLORVALUE Diffuse;
+    D3DCOLORVALUE Specular;
+    D3DCOLORVALUE Ambient;
+    D3DVECTOR Position;
+    D3DVECTOR Direction;
+    float Range;
+    float Falloff;
+    float Attenuation0;
+    float Attenuation1;
+    float Attenuation2;
+    float Theta;
+    float Phi;
+};
+
+extern "C" void __stdcall D3DDevice_GetLight(unsigned long index, D3DLIGHT8* light);
+// Uploads one vertex-shader constant (four floats) to a register.
+extern "C" void __fastcall sub_0032E5F0(int reg, const void* data);
+// The Xbox SDK's simple render-state write (the push-buffer method, the value).
+extern "C" void __fastcall sub_0032C850(unsigned int method, unsigned int value);
+
+// A colour (one 32-bit word: alpha, red, green, blue from the top).
+struct pddiColour
+{
+    unsigned long c;
+
+    int Red() const { return (c >> 16) & 0xFF; }
+    int Green() const { return (c >> 8) & 0xFF; }
+    int Blue() const { return c & 0xFF; }
+};
+
+// Turns a colour into four floats from 0 to 1 (out of line, as the game has it).
+static inline void ColourToValue(pddiColour colour, D3DCOLORVALUE* value)
+{
+    value->r = (float)(int)((colour.c >> 16) & 0xFF) * (1.0f / 255.0f);
+    value->g = (float)(int)((colour.c >> 8) & 0xFF) * (1.0f / 255.0f);
+    value->b = (float)(int)(colour.c & 0xFF) * (1.0f / 255.0f);
+    value->a = (float)(int)(colour.c >> 24) * (1.0f / 255.0f);
+}
+
+// A colour returned by value from the context (through a hidden pointer, so a class).
+class ReturnedColour
+{
+public:
+    ReturnedColour();
+    pddiColour value;
+};
+
+namespace math {
+
+class Vector
+{
+public:
+    Vector() {}
+    Vector(float a, float b, float c) : x(a), y(b), z(c) {}
+    void Scale(float f) { x *= f; y *= f; z *= f; }
+    float sub_00244100(); // normalises it, giving back the old length
+    float x;
+    float y;
+    float z;
+};
+
+class Matrix
+{
+public:
+    void sub_00243D60();                                    // inverts it
+    void sub_00243740(const Vector* in, Vector* out) const; // turns a direction
+    float m[4][4];
+};
+
+}
+
+extern "C" math::Vector DAT_004BD4F4;   // a direction
+extern "C" pddiColour DAT_004BD500;     // a colour
+extern "C" float DAT_0045C34C;          // a scale for the colour's grey level
+// Switches an extension mode sets so the shaders leave its constants alone.
+extern "C" bool DAT_004BD4CE;           // the light directions and the global term are already loaded
+extern "C" bool DAT_004BD4CF;           // the light colours are already loaded
+// A fade the whole scene uses instead of the shader's own one.
+extern "C" bool DAT_004BD4C0;
+extern "C" float DAT_004BD4C4;
+extern "C" unsigned int DAT_004BD4B0;   // the blend colour last sent
+extern "C" unsigned int DAT_0033A9AC;   // the SDK's shadow of that render state
+
+namespace pure3d {
+
+class d3dContext
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual void vfunc_44();
+    virtual ReturnedColour vfunc_45(); // +0xB4
+    virtual void vfunc_46();
+    virtual void vfunc_47();
+    virtual void vfunc_48();
+    virtual void vfunc_49();
+    virtual void vfunc_50();
+    virtual void vfunc_51();
+    virtual void vfunc_52();
+    virtual void vfunc_53();
+    virtual void vfunc_54();
+    virtual void vfunc_55();
+    virtual void vfunc_56();
+    virtual void vfunc_57();
+    virtual void vfunc_58();
+    virtual void vfunc_59();
+    virtual void vfunc_60();
+    virtual void vfunc_61();
+    virtual void vfunc_62();
+    virtual void vfunc_63();
+    virtual void vfunc_64();
+    virtual void vfunc_65();
+    virtual void vfunc_66();
+    virtual void vfunc_67();
+    virtual void vfunc_68();
+    virtual void vfunc_69();
+    virtual void vfunc_70();
+    virtual void vfunc_71();
+    virtual void vfunc_72();
+    virtual void vfunc_73();
+    virtual void vfunc_74();
+    virtual void vfunc_75();
+    virtual void vfunc_76();
+    virtual void vfunc_77();
+    virtual void vfunc_78();
+    virtual void vfunc_79();
+    virtual void vfunc_80();
+    virtual void vfunc_81();
+    virtual void vfunc_82();
+    virtual void vfunc_83();
+    virtual void vfunc_84();
+    virtual void vfunc_85();
+    virtual void vfunc_86();
+    virtual void vfunc_87();
+    virtual void vfunc_88();
+    virtual void vfunc_89();
+    virtual void vfunc_90();
+    virtual void vfunc_91();
+    virtual void vfunc_92();
+    virtual void vfunc_93();
+    virtual void vfunc_94();
+    virtual void vfunc_95();
+    virtual void vfunc_96();
+    virtual void vfunc_97();
+    virtual void vfunc_98();
+    virtual void vfunc_99();
+    virtual void vfunc_100();
+    virtual void vfunc_101();
+    virtual void vfunc_102();
+    virtual void vfunc_103();
+    virtual void vfunc_104();
+    virtual void vfunc_105();
+    virtual void vfunc_106();
+    virtual void vfunc_107();
+    virtual void vfunc_108();
+    virtual void vfunc_109();
+    virtual void vfunc_110();
+    virtual void vfunc_111();
+    virtual void vfunc_112();
+    virtual void vfunc_113();
+    virtual void vfunc_114();
+    virtual const math::Matrix* vfunc_115(); // +0x1CC
+    void sub_002660C0(int* pick, int kind);  // picks up to four lights of a kind
+};
+
+class d3dSpecularShader
+{
+public:
+    void sub_002C3EB0();
+    char m_pad000[0x10];
+    d3dContext* m_Context;   // +0x10
+};
+
+void d3dSpecularShader::sub_002C3EB0()
+{
+    int pick[4];
+    m_Context->sub_002660C0(pick, 0);
+
+    D3DLIGHT8 light0;
+    D3DLIGHT8 light1;
+    D3DLIGHT8 light2;
+    D3DLIGHT8 light3;
+    D3DDevice_GetLight((pick[0] == -1) ? 0 : pick[0], &light0);
+    D3DDevice_GetLight((pick[1] == -1) ? 0 : pick[1], &light1);
+    D3DDevice_GetLight((pick[2] == -1) ? 0 : pick[2], &light2);
+    D3DDevice_GetLight((pick[3] == -1) ? 0 : pick[3], &light3);
+
+    D3DCOLORVALUE ambient;
+    ColourToValue(m_Context->vfunc_45().value, &ambient);
+
+    math::Matrix m = *m_Context->vfunc_115();
+    m.sub_00243D60();
+
+    math::Vector d0 = *(const math::Vector*)&light0.Direction;
+    math::Vector d1 = *(const math::Vector*)&light1.Direction;
+    math::Vector d2 = *(const math::Vector*)&light2.Direction;
+    math::Vector d3 = *(const math::Vector*)&light3.Direction;
+    math::Vector o0;
+    math::Vector o1;
+    math::Vector o2;
+    math::Vector o3;
+    m.sub_00243740(&d0, &o0);
+    m.sub_00243740(&d1, &o1);
+    m.sub_00243740(&d2, &o2);
+    m.sub_00243740(&d3, &o3);
+
+    math::Vector g(DAT_004BD4F4.x, DAT_004BD4F4.y, DAT_004BD4F4.z);
+    g.Scale(-1.0f);
+    math::Vector w;
+    m.sub_00243740(&g, &w);
+
+    int grey = (((((int)DAT_004BD500.c >> 8) & 0xFF) * 149) >> 8) + ((DAT_004BD500.Red() * 76) >> 8) + ((DAT_004BD500.Blue() * 29) >> 8);
+    float scale = (float)grey * DAT_0045C34C * (1.0f / 255.0f);
+    w.x *= scale;
+    w.y *= scale;
+    w.z *= scale;
+
+    sub_0032E5F0(0x8A, &w);
+    sub_0032E5F0(0x7E, &o0);
+    sub_0032E5F0(0x81, &o1);
+    sub_0032E5F0(0x84, &o2);
+    sub_0032E5F0(0x87, &o3);
+
+    float red[4];
+    float green[4];
+    float blue[4];
+    red[0] = (pick[0] == -1) ? 0.0f : light0.Diffuse.r;
+    red[1] = (pick[1] == -1) ? 0.0f : light1.Diffuse.r;
+    red[2] = (pick[2] == -1) ? 0.0f : light2.Diffuse.r;
+    red[3] = (pick[3] == -1) ? 0.0f : light3.Diffuse.r;
+    green[0] = (pick[0] == -1) ? 0.0f : light0.Diffuse.g;
+    green[1] = (pick[1] == -1) ? 0.0f : light1.Diffuse.g;
+    green[2] = (pick[2] == -1) ? 0.0f : light2.Diffuse.g;
+    green[3] = (pick[3] == -1) ? 0.0f : light3.Diffuse.g;
+    blue[0] = (pick[0] == -1) ? 0.0f : light0.Diffuse.b;
+    blue[1] = (pick[1] == -1) ? 0.0f : light1.Diffuse.b;
+    blue[2] = (pick[2] == -1) ? 0.0f : light2.Diffuse.b;
+    blue[3] = (pick[3] == -1) ? 0.0f : light3.Diffuse.b;
+    sub_0032E5F0(0x7D, &ambient);
+    sub_0032E5F0(0x80, red);
+    sub_0032E5F0(0x83, green);
+    sub_0032E5F0(0x86, blue);
+}
+
+}
+
 // [TODO] 0x002C423A sub_002C423A (93 B)
 // [TODO] 0x002C42A0 sub_002C42A0 (21 B)
 // ============================================================================
@@ -364857,7 +373756,327 @@ void* d3dVertexFadeShader::vfunc_23()
 
 }
 
-// [TODO] 0x002C57C0 sub_002C57C0 (1015 B)
+// ============================================================================
+// [VERIFIED] sub_002C57C0 (0x002C57C0, 1015 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: Loads a shader's light constants: object-space light directions, the global direction scaled by the global grey, the ambient (twice) and light colours.
+// ============================================================================
+// bin: xb
+// va: 0x002C57C0
+// what: Loads a shader's light constants: object-space light directions, the global direction scaled by the global grey, the ambient (twice) and light colours.
+// tool: Claude Opus 5.5 (from 0x29F810's light block and the bytes)
+
+// This function keeps a frame pointer (push ebp; mov ebp, esp), so it is built with them on.
+#pragma optimize("y", off)
+
+// The Xbox SDK's light (D3DLIGHT8) and colour (D3DCOLORVALUE).
+struct D3DCOLORVALUE
+{
+    float r;
+    float g;
+    float b;
+    float a;
+};
+
+struct D3DVECTOR
+{
+    float x;
+    float y;
+    float z;
+};
+
+struct D3DLIGHT8
+{
+    int Type;
+    D3DCOLORVALUE Diffuse;
+    D3DCOLORVALUE Specular;
+    D3DCOLORVALUE Ambient;
+    D3DVECTOR Position;
+    D3DVECTOR Direction;
+    float Range;
+    float Falloff;
+    float Attenuation0;
+    float Attenuation1;
+    float Attenuation2;
+    float Theta;
+    float Phi;
+};
+
+extern "C" void __stdcall D3DDevice_GetLight(unsigned long index, D3DLIGHT8* light);
+// Uploads one vertex-shader constant (four floats) to a register.
+extern "C" void __fastcall sub_0032E5F0(int reg, const void* data);
+// The Xbox SDK's simple render-state write (the push-buffer method, the value).
+extern "C" void __fastcall sub_0032C850(unsigned int method, unsigned int value);
+
+// A colour (one 32-bit word: alpha, red, green, blue from the top).
+struct pddiColour
+{
+    unsigned long c;
+
+    int Red() const { return (c >> 16) & 0xFF; }
+    int Green() const { return (c >> 8) & 0xFF; }
+    int Blue() const { return c & 0xFF; }
+};
+
+// Turns a colour into four floats from 0 to 1 (out of line, as the game has it).
+static inline void ColourToValue(pddiColour colour, D3DCOLORVALUE* value)
+{
+    value->r = (float)(int)((colour.c >> 16) & 0xFF) * (1.0f / 255.0f);
+    value->g = (float)(int)((colour.c >> 8) & 0xFF) * (1.0f / 255.0f);
+    value->b = (float)(int)(colour.c & 0xFF) * (1.0f / 255.0f);
+    value->a = (float)(int)(colour.c >> 24) * (1.0f / 255.0f);
+}
+
+// A colour returned by value from the context (through a hidden pointer, so a class).
+class ReturnedColour
+{
+public:
+    ReturnedColour();
+    pddiColour value;
+};
+
+namespace math {
+
+class Vector
+{
+public:
+    Vector() {}
+    Vector(float a, float b, float c) : x(a), y(b), z(c) {}
+    void Scale(float f) { x *= f; y *= f; z *= f; }
+    float sub_00244100(); // normalises it, giving back the old length
+    float x;
+    float y;
+    float z;
+};
+
+class Matrix
+{
+public:
+    void sub_00243D60();                                    // inverts it
+    void sub_00243740(const Vector* in, Vector* out) const; // turns a direction
+    float m[4][4];
+};
+
+}
+
+extern "C" math::Vector DAT_004BD4F4;   // a direction
+extern "C" pddiColour DAT_004BD500;     // a colour
+extern "C" float DAT_0045C34C;          // a scale for the colour's grey level
+// Switches an extension mode sets so the shaders leave its constants alone.
+extern "C" bool DAT_004BD4CE;           // the light directions and the global term are already loaded
+extern "C" bool DAT_004BD4CF;           // the light colours are already loaded
+// A fade the whole scene uses instead of the shader's own one.
+extern "C" bool DAT_004BD4C0;
+extern "C" float DAT_004BD4C4;
+extern "C" unsigned int DAT_004BD4B0;   // the blend colour last sent
+extern "C" unsigned int DAT_0033A9AC;   // the SDK's shadow of that render state
+
+namespace pure3d {
+
+class d3dContext
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual void vfunc_44();
+    virtual ReturnedColour vfunc_45(); // +0xB4
+    virtual void vfunc_46();
+    virtual void vfunc_47();
+    virtual void vfunc_48();
+    virtual void vfunc_49();
+    virtual void vfunc_50();
+    virtual void vfunc_51();
+    virtual void vfunc_52();
+    virtual void vfunc_53();
+    virtual void vfunc_54();
+    virtual void vfunc_55();
+    virtual void vfunc_56();
+    virtual void vfunc_57();
+    virtual void vfunc_58();
+    virtual void vfunc_59();
+    virtual void vfunc_60();
+    virtual void vfunc_61();
+    virtual void vfunc_62();
+    virtual void vfunc_63();
+    virtual void vfunc_64();
+    virtual void vfunc_65();
+    virtual void vfunc_66();
+    virtual void vfunc_67();
+    virtual void vfunc_68();
+    virtual void vfunc_69();
+    virtual void vfunc_70();
+    virtual void vfunc_71();
+    virtual void vfunc_72();
+    virtual void vfunc_73();
+    virtual void vfunc_74();
+    virtual void vfunc_75();
+    virtual void vfunc_76();
+    virtual void vfunc_77();
+    virtual void vfunc_78();
+    virtual void vfunc_79();
+    virtual void vfunc_80();
+    virtual void vfunc_81();
+    virtual void vfunc_82();
+    virtual void vfunc_83();
+    virtual void vfunc_84();
+    virtual void vfunc_85();
+    virtual void vfunc_86();
+    virtual void vfunc_87();
+    virtual void vfunc_88();
+    virtual void vfunc_89();
+    virtual void vfunc_90();
+    virtual void vfunc_91();
+    virtual void vfunc_92();
+    virtual void vfunc_93();
+    virtual void vfunc_94();
+    virtual void vfunc_95();
+    virtual void vfunc_96();
+    virtual void vfunc_97();
+    virtual void vfunc_98();
+    virtual void vfunc_99();
+    virtual void vfunc_100();
+    virtual void vfunc_101();
+    virtual void vfunc_102();
+    virtual void vfunc_103();
+    virtual void vfunc_104();
+    virtual void vfunc_105();
+    virtual void vfunc_106();
+    virtual void vfunc_107();
+    virtual void vfunc_108();
+    virtual void vfunc_109();
+    virtual void vfunc_110();
+    virtual void vfunc_111();
+    virtual void vfunc_112();
+    virtual void vfunc_113();
+    virtual void vfunc_114();
+    virtual const math::Matrix* vfunc_115(); // +0x1CC
+    void sub_002660C0(int* pick, int kind);  // picks up to four lights of a kind
+};
+
+class d3dVertexFadeShader
+{
+public:
+    void sub_002C57C0();
+    char m_pad000[0x10];
+    d3dContext* m_Context;   // +0x10
+};
+
+void d3dVertexFadeShader::sub_002C57C0()
+{
+    int pick[4];
+    m_Context->sub_002660C0(pick, 0);
+
+    D3DLIGHT8 light0;
+    D3DLIGHT8 light1;
+    D3DLIGHT8 light2;
+    D3DLIGHT8 light3;
+    D3DDevice_GetLight((pick[0] == -1) ? 0 : pick[0], &light0);
+    D3DDevice_GetLight((pick[1] == -1) ? 0 : pick[1], &light1);
+    D3DDevice_GetLight((pick[2] == -1) ? 0 : pick[2], &light2);
+    D3DDevice_GetLight((pick[3] == -1) ? 0 : pick[3], &light3);
+
+    D3DCOLORVALUE ambient;
+    ColourToValue(m_Context->vfunc_45().value, &ambient);
+
+    math::Matrix m = *m_Context->vfunc_115();
+    m.sub_00243D60();
+
+    math::Vector d0 = *(const math::Vector*)&light0.Direction;
+    math::Vector d1 = *(const math::Vector*)&light1.Direction;
+    math::Vector d2 = *(const math::Vector*)&light2.Direction;
+    math::Vector d3 = *(const math::Vector*)&light3.Direction;
+    math::Vector o0;
+    math::Vector o1;
+    math::Vector o2;
+    math::Vector o3;
+    m.sub_00243740(&d0, &o0);
+    m.sub_00243740(&d1, &o1);
+    m.sub_00243740(&d2, &o2);
+    m.sub_00243740(&d3, &o3);
+
+    math::Vector g(DAT_004BD4F4.x, DAT_004BD4F4.y, DAT_004BD4F4.z);
+    g.Scale(-1.0f);
+    math::Vector w;
+    m.sub_00243740(&g, &w);
+
+    int grey = (((((int)DAT_004BD500.c >> 8) & 0xFF) * 149) >> 8) + ((DAT_004BD500.Red() * 76) >> 8) + ((DAT_004BD500.Blue() * 29) >> 8);
+    float scale = (float)grey * DAT_0045C34C * (1.0f / 255.0f);
+    w.x *= scale;
+    w.y *= scale;
+    w.z *= scale;
+
+    sub_0032E5F0(0x8A, &w);
+    sub_0032E5F0(0x7D, &ambient);
+    sub_0032E5F0(0x7E, &o0);
+    sub_0032E5F0(0x81, &o1);
+    sub_0032E5F0(0x84, &o2);
+    sub_0032E5F0(0x87, &o3);
+
+    float red[4];
+    float green[4];
+    float blue[4];
+    red[0] = (pick[0] == -1) ? 0.0f : light0.Diffuse.r;
+    red[1] = (pick[1] == -1) ? 0.0f : light1.Diffuse.r;
+    red[2] = (pick[2] == -1) ? 0.0f : light2.Diffuse.r;
+    red[3] = (pick[3] == -1) ? 0.0f : light3.Diffuse.r;
+    green[0] = (pick[0] == -1) ? 0.0f : light0.Diffuse.g;
+    green[1] = (pick[1] == -1) ? 0.0f : light1.Diffuse.g;
+    green[2] = (pick[2] == -1) ? 0.0f : light2.Diffuse.g;
+    green[3] = (pick[3] == -1) ? 0.0f : light3.Diffuse.g;
+    blue[0] = (pick[0] == -1) ? 0.0f : light0.Diffuse.b;
+    blue[1] = (pick[1] == -1) ? 0.0f : light1.Diffuse.b;
+    blue[2] = (pick[2] == -1) ? 0.0f : light2.Diffuse.b;
+    blue[3] = (pick[3] == -1) ? 0.0f : light3.Diffuse.b;
+    sub_0032E5F0(0x7D, &ambient);
+    sub_0032E5F0(0x80, red);
+    sub_0032E5F0(0x83, green);
+    sub_0032E5F0(0x86, blue);
+}
+
+}
+
 // [TODO] 0x002C5B5A sub_002C5B5A (93 B)
 // [TODO] 0x002C5BC0 sub_002C5BC0 (66 B)
 // ============================================================================
@@ -366198,7 +375417,149 @@ png_handle_sPLT(png_structp png_ptr, png_infop info_ptr, png_uint_32 length)
 // libpng 1.2.8, Copyright (c) 1998-2004 Glenn Randers-Pehrson and others. The file is the published one.
 #include "libpng-1.2.8/pngrutil.c"
 
-// [TODO] 0x002CBE60 sub_002CBE60 (540 B)
+// ============================================================================
+// [VERIFIED] sub_002CBE60 (0x002CBE60, 540 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: Unpacks data packed with Radical's LZ format (runs of bytes and copies from up to 4 KB back); stops at the output size, cutting the last copy if needed.
+// ============================================================================
+// bin: xb
+// va: 0x002CBE60
+// what: Unpacks data packed with Radical's LZ format (runs of bytes and copies from up to 4 KB back); stops at the output size, cutting the last copy if needed.
+// tool: Claude Opus 5.5 (from the bytes, with the examiner's description of the format)
+
+void __cdecl sub_002CBE60(const unsigned char* input, unsigned int inputSize, unsigned char* output,
+                          unsigned int outputSize, unsigned int fullSize)
+{
+    unsigned int count = 0;
+    if (outputSize == fullSize)
+    {
+        while (count < outputSize)
+        {
+            unsigned int token = *input++;
+            if (token > 15)
+            {
+                int length = token & 15;
+                if (length == 0)
+                {
+                    length = 15;
+                    while (*input == 0)
+                    {
+                        length += 255;
+                        input++;
+                    }
+                    length += *input++;
+                }
+                int distance = (token >> 4) | (*input++ << 4);
+                const unsigned char* source = output - distance;
+                int quarter = length >> 2;
+                length -= quarter << 2;
+                do
+                {
+                    *output++ = *source++;
+                    *output++ = *source++;
+                    *output++ = *source++;
+                    *output++ = *source++;
+                    count += 4;
+                } while (--quarter);
+                while (length)
+                {
+                    *output++ = *source++;
+                    count++;
+                    length--;
+                }
+            }
+            else
+            {
+                int run = token;
+                if (run == 0)
+                {
+                    while (*input == 0)
+                    {
+                        run += 255;
+                        input++;
+                    }
+                    run += *input++;
+                    *output++ = *input++;
+                    *output++ = *input++;
+                    *output++ = *input++;
+                    *output++ = *input++;
+                    *output++ = *input++;
+                    *output++ = *input++;
+                    *output++ = *input++;
+                    *output++ = *input++;
+                    *output++ = *input++;
+                    *output++ = *input++;
+                    *output++ = *input++;
+                    *output++ = *input++;
+                    *output++ = *input++;
+                    *output++ = *input++;
+                    *output++ = *input++;
+                    count += 15;
+                }
+                do
+                {
+                    *output++ = *input++;
+                    count++;
+                } while (--run);
+            }
+        }
+    }
+    else
+    {
+        while (count < outputSize)
+        {
+            unsigned int token = *input++;
+            if (token > 15)
+            {
+                int length = token & 15;
+                if (length == 0)
+                {
+                    length = 15;
+                    while (*input == 0)
+                    {
+                        length += 255;
+                        input++;
+                    }
+                    length += *input++;
+                }
+                int distance = (token >> 4) | (*input++ << 4);
+                const unsigned char* source = output - distance;
+                int left = outputSize - count;
+                if (length > left)
+                    length = left;
+                while (length)
+                {
+                    *output++ = *source++;
+                    count++;
+                    length--;
+                }
+            }
+            else
+            {
+                int run = token;
+                if (run == 0)
+                {
+                    run = 15;
+                    while (*input == 0)
+                    {
+                        run += 255;
+                        input++;
+                    }
+                    run += *input++;
+                }
+                int left = outputSize - count;
+                if (run > left)
+                    run = left;
+                do
+                {
+                    *output++ = *input++;
+                    count++;
+                } while (--run);
+            }
+        }
+    }
+}
+
 // [TODO] 0x002CC080 sub_002CC080 (16 B)
 // ============================================================================
 // [VERIFIED] sub_002CC090 (0x002CC090, 1 B)
