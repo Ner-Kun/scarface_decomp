@@ -1,6 +1,6 @@
 // bin: xb
 // va: 0x002422C0
-// what: Looks a key up in an open-addressed hash table, stepping through its slots until it finds the key or an empty slot, and returns what is stored there (or nothing).
+// what: Looks a key up in an open-addressed hash table, stepping through the slots until it finds the key or an empty one, and returns what is stored there.
 // tool: Claude Opus 5.5 (from the bytes)
 
 // A table of values by key: values and keys side by side, size a power of two.

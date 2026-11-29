@@ -1,7 +1,7 @@
 // verify: python portal/verify.py reports/to_submit/xb_0026F9C0.cpp --va 0x0026F9C0 --bin xb --match '??1ExpressionGroup'
 // bin: xb
 // va: 0x0026F9C0
-// what: Takes an expression group apart: drops its reference to each of its expressions, frees its index list and its expression list, then runs the reference-count part of the teardown.
+// what: Takes an expression group apart: drops each of its expressions, frees its two lists, then runs the reference-count part of the teardown.
 // unit: U12 (Expression + ExpressionGroup + ExpressionLoader + ExpressionGroupLoader)
 // tool: Claude Opus 5.5 (from the bytes)
 

@@ -1,6 +1,6 @@
 // bin: xb
 // va: 0x00280030
-// what: Loads a geometry (a model's mesh) from a file: its name, its primitive groups, bounding box and sphere, and its vertex animation, then hands it back with its name's id.
+// what: Loads a geometry (a model's mesh): its name, primitive groups, bounding box and sphere, and vertex animation, and hands it back with its name's id.
 // tool: Claude Opus 5.5 (from the bytes)
 
 // This function keeps a frame pointer (push ebp; mov ebp, esp), so it is built with them on.

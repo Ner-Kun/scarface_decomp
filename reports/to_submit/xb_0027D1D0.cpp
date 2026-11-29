@@ -1,6 +1,6 @@
 // bin: xb
 // va: 0x0027D1D0
-// what: Loads an image font from a file: its name and sizes, its glyph table, and its image (read through the image loader, kept with a reference), and hands it back with its name's id.
+// what: Loads an image font from a file: its name and sizes, its glyph table and its image, and hands it back with its name's id.
 // tool: Claude Opus 5.5 (from the bytes)
 
 // This function keeps a frame pointer (push ebp; mov ebp, esp), so it is built with them on.

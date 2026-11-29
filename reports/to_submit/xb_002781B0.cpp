@@ -1,6 +1,6 @@
 // bin: xb
 // va: 0x002781B0
-// what: Loads a skinned mesh from a file: its name, the skeleton it is bound to (looked up by name), its primitive groups, bounding box and sphere, its vertex and expression animation, then hands it back with its name's id.
+// what: Loads a skinned mesh: its name, its skeleton, primitive groups, bounds and vertex and expression animation, and hands it back with its name's id.
 // tool: Claude Opus 5.5 (from the bytes)
 
 // This function keeps a frame pointer (push ebp; mov ebp, esp), so it is built with them on.

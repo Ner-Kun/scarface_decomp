@@ -1,6 +1,6 @@
 // bin: xb
 // va: 0x0027CD00
-// what: Loads a billboard object from a file: checks the chunk, makes the object (one primitive group), has the quad-group loader read its quads, and hands it back with its id.
+// what: Loads a billboard object: checks the chunk, makes the object, has the quad-group loader read its quads, and hands it back with its id.
 // tool: Claude Opus 5.5 (from the bytes)
 
 // This function keeps a frame pointer (push ebp; mov ebp, esp), so it is built with them on.

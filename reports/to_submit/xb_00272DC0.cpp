@@ -1,6 +1,6 @@
 // bin: xb
 // va: 0x00272DC0
-// what: Loads a multi-controller (an animation that drives several others) from a file: its name, cycle mode, frame count and rates, then each track's controller looked up by name and kind, and hands it back with its name's id.
+// what: Loads a multi-controller (drives several animations): its name, cycle mode, frames and rates, then each track's controller, and hands it back.
 // tool: Claude Opus 5.5 (from the bytes)
 
 // This function keeps a frame pointer (push ebp; mov ebp, esp), so it is built with them on.

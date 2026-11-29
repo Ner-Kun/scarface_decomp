@@ -1,6 +1,6 @@
 // bin: xb
 // va: 0x0026FA30
-// what: Loads an expression group from a file: its name, what it drives (by name), its index list, then each expression in its sub-chunks through the expression loader, and hands it back with its name's id.
+// what: Loads an expression group from a file: its name, what it drives, its index list and its expressions, and hands it back with its name's id.
 // tool: Claude Opus 5.5 (from the bytes)
 
 // This function keeps a frame pointer (push ebp; mov ebp, esp), so it is built with them on.

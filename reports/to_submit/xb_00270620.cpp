@@ -1,7 +1,7 @@
 // verify: python portal/verify.py reports/to_submit/xb_00270620.cpp --va 0x00270620 --bin xb --match '??0VertexOffsetExpressionMixer'
 // bin: xb
 // va: 0x00270620
-// what: Sets up a vertex-offset expression mixer for an expression group: keeps a reference to the group, makes one cleared weight per expression of the group, then builds its offset tables.
+// what: Sets up a vertex-offset mixer for an expression group: keeps the group, makes one cleared weight per expression, then builds its offset tables.
 // unit: U13 (VertexOffsetExpressionMixer + VertexOffsetExpressionMixerLoader)
 // tool: Claude Opus 5.5 (from the bytes)
 

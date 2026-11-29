@@ -1,7 +1,7 @@
 // verify: python portal/verify.py reports/to_submit/xb_0026E0F0.cpp --va 0x0026E0F0 --bin xb --match '??0SpriteLoader'
 // bin: xb
 // va: 0x0026E0F0
-// what: Sets up a sprite loader: registered for chunk 0x19005, with two flags cleared, a new 4-byte helper, its own image loader (kept with a reference) and a new 0xA4-byte helper.
+// what: Sets up a sprite loader for chunk 0x19005: two flags cleared, a new image converter, its own image loader (kept with a reference) and a new helper.
 // tool: Claude Opus 5.5 (from the bytes)
 
 extern "C" void* __cdecl OperatorNew(unsigned int size);   // 0x27590

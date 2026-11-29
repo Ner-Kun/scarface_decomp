@@ -1,6 +1,6 @@
 // bin: xb
 // va: 0x0027F310
-// what: Loads a camera from a file: its name, field of view, aspect (1 for old files), near and far planes, position, target and up direction, and hands it back with its name's id.
+// what: Loads a camera from a file: its name, field of view, aspect, near and far planes, position, target and up, and hands it back with its name's id.
 // tool: Claude Opus 5.5 (from the bytes)
 
 // This function keeps a frame pointer (push ebp; mov ebp, esp), so it is built with them on.

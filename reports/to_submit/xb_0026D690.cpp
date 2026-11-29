@@ -1,6 +1,6 @@
 // bin: xb
 // va: 0x0026D690
-// what: Reads one texture image of a sprite from a file: its name, size and pixel format (which sets the image handlers' conversion), then the image from a file path or from the chunk's data, named and returned.
+// what: Reads one texture image of a sprite: its name, size and pixel format, then the image from a file path or the chunk's data, named and returned.
 // tool: Claude Opus 5.5 (from the bytes)
 
 // This function keeps a frame pointer (push ebp; mov ebp, esp), so it is built with them on.

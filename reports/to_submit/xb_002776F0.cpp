@@ -1,6 +1,6 @@
 // bin: xb
 // va: 0x002776F0
-// what: Loads a composite drawable from a file: its name, skeleton (whose new pose it keeps) and element count, then each element (found by name as the kind its flags give, copied when translucent, given the pose and an owner) and its pose or visibility controller from the sub-chunks, and hands it back with its name's id.
+// what: Loads a composite drawable: its name, skeleton pose and elements (each found by kind, given the pose), and its controllers, handed back with its id.
 // unit: U5 (CompositeDrawable + ActivePrimitiveList + CompositeDrawableLoader)
 // tool: Claude Opus 5.5 (from the bytes)
 

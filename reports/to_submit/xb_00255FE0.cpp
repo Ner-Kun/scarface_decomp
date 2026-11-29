@@ -1,6 +1,6 @@
 // bin: xb
 // va: 0x00255FE0
-// what: Loads a shader from a file: its name and type, then from the sub-chunks its program text (rebuilding the shader), texture, integer, colour, vector and matrix parameters (lit, alpha, blend mode, alpha test and vertex-colour handled by name), and hands it back with its name's id.
+// what: Loads a shader from a file: its name and type, then its program text, texture and other parameters from the sub-chunks, and hands it back with its name's id.
 // tool: Claude Opus 5.5 (from the bytes)
 
 // This function keeps a frame pointer (push ebp; mov ebp, esp), so it is built with them on.

@@ -1,6 +1,6 @@
 // bin: xb
 // va: 0x002706F0
-// what: Loads a vertex-offset expression mixer from a file: its name, the expression group it drives (looked up by name, with a warning when missing) and the skin whose expression controller gets it, and hands it back with its name's id.
+// what: Loads a vertex-offset expression mixer: its name, its expression group and the skin whose controller gets it, and hands it back with its name's id.
 // tool: Claude Opus 5.5 (from the bytes)
 
 // This function keeps a frame pointer (push ebp; mov ebp, esp), so it is built with them on.
