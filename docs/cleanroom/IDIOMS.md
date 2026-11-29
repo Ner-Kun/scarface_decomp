@@ -322,4 +322,27 @@ I105. An empty argument object passed by reference (an allocator) lands in a par
      gives it a fresh slot and zeroes it. [0x25ADD0]
 I106. A call to memcpy that the game makes as a call (0x2FCDB0) needs `#pragma function(memcpy)`; /O2 makes it
      intrinsic (rep movsd) otherwise. [0x28AED0, 0x271180]
+I107. Store lookups by name written through one inline template
+     (`template <class T> T* Find(EntityStore* s, const char* n) { unsigned uid = sub_0028E510(n);
+     return (T*)s->vfunc_04(LoadInventory::DynamicCaster<T>(), uid); }`) give every case's caster temporary
+     the same frame slot and let cl cross-jump the store calls into one tail, as the game does; the same
+     lookups written out at each case keep a slot each. [0x272DC0: 1051 -> 988/988; 0x255FE0, 0x2776F0]
+I108. A `switch` lays its cases out in the order the source lists them, whatever their values: write the
+     cases in the order the game's bodies appear (0x19001 before 0x3510). [0x26E310]
+I109. `delete[]` of an array whose element type has a user-written destructor (even an empty one) keeps
+     the count cookie at [p-4] and calls the vector deleting destructor; without one it is a plain
+     operator delete. [0x27D1D0]
+I110. 0x2A9290 is a one-byte `ret`: the debug print, empty in this build. Calls to it stay (cdecl, the
+     caller pops), so write `sub_002A9290("text %s", ...)` with the game's format string. [0x2706F0, 0x279100]
+I111. After an inline `Assign(slot, value)` (AddRef the new, Release the old, store), a test the game makes
+     again on the stored value (`mov eax,edi; test eax,eax` after the store) is a test of the MEMBER in the
+     source (`if (m_PoseController) m_PoseController->...`). Testing the local instead lets cl fold the test
+     away, and the lost test moves the whole function's register choice (EBX/EDI swapped everywhere).
+     [0x2776F0: 923 -> 1310/1310]
+I112. A count the game re-reads from its frame slot on every pass of a loop (`mov eax,[ebp-0x10]; inc;
+     cmp`) is read into an address-taken local (`file->GetData(&count, 1, 4)`); an inline GetUInt() copy
+     lets cl count down in a register and adds a frame slot. [0x275950: frame 0x23C -> 0x234, parked]
+I113. A `static inline` helper that cl keeps out of line can take its argument in EAX (a name copy:
+     `lea eax,[name]; call 0x278820`), the same convention family as I71; the checker accepts the call.
+     [0x279100, parked on the other three copies, which cl inlines]
 ```
