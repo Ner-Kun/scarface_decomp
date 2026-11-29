@@ -337,6 +337,12 @@
    "va": "0x0027CD00",
    "value": "0x00017006",
    "why": "A chunk id, not an address: pure3d::BillboardObjectLoader::vfunc_06 checks that the current chunk is 0x17006, the id its constructor (0x27C110) registers the loader for."
+  },
+  {
+   "file": "default.xbe",
+   "va": "0x0027F150",
+   "value": "0x00014001",
+   "why": "A chunk id, not an address: pure3d::LocatorLoader::vfunc_06 compares each sub-chunk's id with 0x14001 and reads four floats (the locator's rotation) from it."
   }
  ]
 }

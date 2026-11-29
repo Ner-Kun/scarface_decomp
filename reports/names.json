@@ -45481,6 +45481,11 @@
       "name": "pure3d::Entity::Entity",
       "by": "the game's run-time type information, read by the implementer and checked in the code",
       "why": "It clears +0x04 and +0x08 and stores the vtable 0x3D4C80, whose type information names pure3d::Entity, then returns this with a plain ret: the default constructor. The constructors of pure3d's entities (Expression, Locator, the DrawableHierarchy part 0x280600) call it first, as a base class's."
+    },
+    "xb:0x00260300": {
+      "name": "pure3d::LightGroup::LightGroup",
+      "by": "the game's run-time type information, read by the implementer and checked in the code",
+      "why": "It calls pure3d::Entity's constructor (0x242DA0), clears +0x0C..+0x18, stores the vtable 0x3D5DD0, whose type information names pure3d::LightGroup, and returns this with a plain ret: the default constructor. pure3d::LightGroupLoader::vfunc_06 (0x27EFC0) calls it right after operator new."
     }
   },
   "members": {
