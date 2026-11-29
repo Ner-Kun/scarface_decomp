@@ -145,3 +145,34 @@ def test_macro_built_asm_caught_in_preprocessed_output():
     assert check_genuine_cpp(raw) == []          # documented limitation of the raw pre-check
     pp = '#line 1 "c:\\\\work\\\\sub\\\\s.cpp"\n\nvoid f() { __asm nop }\n'
     assert "token:__asm" in {v.rule for v in check_preprocessed(pp, user_paths=["c:/work/sub"])}
+
+
+# ---------------- Q132: the one allowed breakpoint ----------------
+
+def test_breakpoint_int3_is_allowed():
+    assert rules("void f() { __asm { int 3 } }") == []
+    assert rules("void f() { __asm{int 3} }") == []
+    assert rules("void f() {\n    __asm int 3\n}") == []
+    assert rules("void f(bool c) { if (c) { __asm int 3 } }") == []
+
+
+def test_breakpoint_in_report_macro_is_allowed_raw_and_preprocessed():
+    src = ("#define REPORT(c, m) do { if (!(c) && Report((m), __FILE__, __LINE__)) { __asm { int 3 } } } while (0)\n"
+           "bool Report(const char*, const char*, int);\n"
+           "void f(int x) { REPORT(x > 0, \"bad\"); }\n")
+    assert check_genuine_cpp(src) == []
+    pp = ('#line 1 "c:\\\\work\\\\sub\\\\s.cpp"\n'
+          'void f(int x) { do { if (!(x > 0) && Report((\"bad\"), "s.cpp", 3)) { __asm { int 3 } } } while (0); }\n')
+    assert check_preprocessed(pp, user_paths=["c:/work/sub"]) == []
+
+
+def test_anything_else_with_asm_is_still_rejected():
+    assert "token:__asm" in rules("void f() { __asm { int 3 nop } }")
+    assert "token:__asm" in rules("void f() { __asm { int 3\n nop } }")
+    assert "token:__asm" in rules("void f() { __asm int 3 __asm nop }")
+    assert "token:__asm" in rules("void f() { __asm int 4 }")
+    assert "token:__asm" in rules("void f() { __asm int 3 nop }")
+    assert "token:__asm" in rules("void f() { __asm { int 3 ; } }")
+    assert "token:_emit" in rules("void f() { __asm { int 3 } __asm _emit 0xCC }")
+    assert "token:_asm" in rules("void f() { _asm int 3 }")
+    assert "token:asm" in rules("void f() { asm int 3 }")

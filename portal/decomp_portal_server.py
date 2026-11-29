@@ -1927,8 +1927,9 @@ def start_ps2_easy_pass(user: str) -> dict:
 # =========================================================================== #
 
 _BASE_PROMPT = ("You reconstruct C++ for Microsoft Visual C++ .NET 2003 (MSVC 7.1) so that it compiles to the exact "
-                "target bytes. Write normal, readable C++ only: no inline assembly, no __declspec(naked), no section "
-                "pragmas, no byte arrays. Reply with one ```cpp code block.")
+                "target bytes. Write normal, readable C++ only: no inline assembly (except a debug breakpoint written "
+                "exactly `__asm { int 3 }`), no __declspec(naked), no section pragmas, no byte arrays. Reply with one "
+                "```cpp code block.")
 
 
 def _load_system_prompt() -> str:

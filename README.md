@@ -73,7 +73,7 @@ A function counts only when the compiled C++:
 2. passes the **relocation checks**: internal jumps land at the same offsets, data it defines matches what
    the original points at, and symbols named for an address (`DAT_00439DA4`) are that address;
 3. contains **no 2006 address written as a number**;
-4. is **plain C++**: no inline assembly, `_emit`, `naked` functions or section tricks.
+4. is **plain C++**: no inline assembly, `_emit`, `naked` functions or section tricks. The one exception is a debug breakpoint, `__asm { int 3 }` (MSVC 7.1 has no `__debugbreak()`; the game's report macro breaks this way).
 
 The full procedure, with code generation notes for this compiler, is in
 [docs/METHODOLOGY.md](docs/METHODOLOGY.md).
