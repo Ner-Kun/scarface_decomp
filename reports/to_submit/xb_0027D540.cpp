@@ -1,3 +1,4 @@
+// verify: python portal/verify.py reports/to_submit/xb_0027D540.cpp --va 0x0027D540 --bin xb --match '??_GImageFont@pure3d@@UAEPAXI@Z'
 // bin: xb
 // va: 0x0027D540
 // what: Destroys an image font: drops its image, frees its glyph table, runs the reference-count teardown, and frees the font when asked (flag bit 0).
@@ -10,7 +11,6 @@
 extern "C" void* __cdecl OperatorNew(unsigned int size);       // 0x27590
 extern "C" void __cdecl OperatorDelete(void* p);               // 0x27600
 extern "C" void __cdecl OperatorDelete_Lib(void* p);           // 0x23F7A0
-extern "C" char DAT_003D7A4C[];   // pure3d::ImageFont's vtable
 
 namespace core {
 struct IRefCount
@@ -55,13 +55,11 @@ class Class_0027CE70 : public core::IRefCount
 {
 };
 
-class ImageFont
+class ImageFont : public core::IRefCount
 {
 public:
-    virtual void vfunc_00();
-    virtual void vfunc_01();
-    virtual void vfunc_02();
-    virtual ImageFont* vfunc_03(int flags);
+    virtual ~ImageFont();
+    static void operator delete(void* p) { OperatorDelete_Lib(p); }
     virtual void vfunc_04();
     virtual void vfunc_05();
     virtual void vfunc_06(const char* name);
@@ -79,7 +77,6 @@ public:
     virtual unsigned int vfunc_18(const unsigned short* text);   // +0x48: a line's width
     virtual void vfunc_19(Class_0027CE70* target, int x, int y, const unsigned short* text, unsigned int flags);   // +0x4C
     int sub_0027CF20(unsigned short code);   // the glyph for a character, or -1
-    core::IRefCount* Base() { return (core::IRefCount*)this; }
     int m_Field04;              // +0x04
     int m_Field08;              // +0x08
     unsigned int m_Field0C;     // +0x0C
@@ -94,16 +91,11 @@ public:
     ImageGlyph* m_Glyphs;       // +0x30
 };
 
-ImageFont* ImageFont::vfunc_03(int flags)
+ImageFont::~ImageFont()
 {
-    *(char**)this = DAT_003D7A4C;
     Release(m_Image);
     if (m_Glyphs)
         delete[] m_Glyphs;
-    Base()->core::IRefCount::~IRefCount();
-    if (flags & 1)
-        OperatorDelete_Lib(this);
-    return this;
 }
 
 }

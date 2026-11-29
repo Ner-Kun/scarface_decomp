@@ -45675,6 +45675,24 @@
       "decorated": "??0LoadStream@content@@QAE@PBDHH@Z",
       "by": "the game's run-time type information, read by the implementer and checked in the code",
       "why": "It stores the vtable 0x3D4C08, whose type information names content::LoadStream, after zeroing the object's fields, and returns this (ret 0xC: three arguments, the first a file name it passes on to open the file). Three image and texture readers (0x2625C0, 0x2626D0, 0x262830) call it right after a 0x44-byte allocation: the constructor."
+    },
+    "xb:0x00280780": {
+      "name": "pure3d::DrawableHierarchy::~DrawableHierarchy",
+      "decorated": "??_GDrawableHierarchy@pure3d@@UAEPAXI@Z",
+      "by": "the game's run-time type information, read by the implementer and checked in the code",
+      "why": "Slot 3 of pure3d::DrawableHierarchy's vtable (0x3D7DA4): it runs the destructor body, then core::IRefCount's destructor (0x2A6940), and frees the object through OperatorDelete_Lib when bit 0 of its argument is set, returning this: the scalar deleting destructor, compiled from a real virtual destructor."
+    },
+    "xb:0x00255F80": {
+      "name": "pure3d::Shader::~Shader",
+      "decorated": "??_GShader@pure3d@@UAEPAXI@Z",
+      "by": "the game's run-time type information, read by the implementer and checked in the code",
+      "why": "Slot 3 of pure3d::Shader's vtable (0x3D5808): it runs the destructor body, then core::IRefCount's destructor (0x2A6940), and frees the object through OperatorDelete_Lib when bit 0 of its argument is set, returning this: the scalar deleting destructor, compiled from a real virtual destructor."
+    },
+    "xb:0x0027D540": {
+      "name": "pure3d::ImageFont::~ImageFont",
+      "decorated": "??_GImageFont@pure3d@@UAEPAXI@Z",
+      "by": "the game's run-time type information, read by the implementer and checked in the code",
+      "why": "Slot 3 of pure3d::ImageFont's vtable (0x3D7A4C): it runs the destructor body, then core::IRefCount's destructor (0x2A6940), and frees the object through OperatorDelete_Lib when bit 0 of its argument is set, returning this: the scalar deleting destructor, compiled from a real virtual destructor."
     }
   },
   "members": {

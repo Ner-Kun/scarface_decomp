@@ -1,3 +1,4 @@
+// verify: python portal/verify.py reports/to_submit/xb_00255F80.cpp --va 0x00255F80 --bin xb --match '??_GShader@pure3d@@UAEPAXI@Z'
 // bin: xb
 // va: 0x00255F80
 // what: Destroys a shader: drops the renderer's shader it kept, runs the reference-count teardown, and frees the shader's memory when asked (flag bit 0).
@@ -7,7 +8,6 @@
 // This function keeps a frame pointer (push ebp; mov ebp, esp), so it is built with them on.
 #pragma optimize("y", off)
 
-extern "C" char DAT_003D5808[];   // pure3d::Shader's vtable
 extern "C" void __cdecl OperatorDelete_Lib(void* p);   // 0x23F7A0
 
 namespace core {
@@ -36,25 +36,18 @@ class pddiShader : public core::IRefCount
 {
 };
 
-// Shader's slot 3, its deleting destructor (the destructor body inline).
-class Shader
+class Shader : public core::IRefCount
 {
 public:
-    Shader* vfunc_03(int flags);
-    core::IRefCount* Base() { return (core::IRefCount*)this; }
-    void* m_vtable;              // +0x00
+    virtual ~Shader();
+    static void operator delete(void* p) { OperatorDelete_Lib(p); }
     char m_pad04[0x08];
     pddiShader* m_Shader;        // +0x0C
 };
 
-Shader* Shader::vfunc_03(int flags)
+Shader::~Shader()
 {
-    m_vtable = DAT_003D5808;
     Release(m_Shader);
-    Base()->core::IRefCount::~IRefCount();
-    if (flags & 1)
-        OperatorDelete_Lib(this);
-    return this;
 }
 
 }

@@ -1,4 +1,4 @@
-// verify: python portal/verify.py reports/to_submit/xb_00280780.cpp --va 0x00280780 --bin xb --match 'vfunc_03@DrawableHierarchy'
+// verify: python portal/verify.py reports/to_submit/xb_00280780.cpp --va 0x00280780 --bin xb --match '??_GDrawableHierarchy@pure3d@@UAEPAXI@Z'
 // bin: xb
 // va: 0x00280780
 // what: Destroys a drawable hierarchy: drops what it keeps at +0x0C, runs the reference-count teardown, and frees it when asked (flag bit 0).
@@ -10,7 +10,6 @@
 
 extern "C" void* __cdecl OperatorNew_Lib(unsigned int size);   // 0x23F760
 extern "C" void __cdecl OperatorDelete_Lib(void* p);           // 0x23F7A0
-extern "C" char DAT_003D7DA4[];   // pure3d::DrawableHierarchy's vtable
 
 namespace core {
 struct IRefCount
@@ -78,8 +77,7 @@ public:
     DrawableHierarchy();
     DrawableHierarchy(const DrawableHierarchy& other);
     virtual ~DrawableHierarchy();
-    core::IRefCount* Base() { return (core::IRefCount*)this; }
-    DrawableHierarchy* vfunc_03(int flags);
+    static void operator delete(void* p) { OperatorDelete_Lib(p); }
     core::IRefCount* m_Field0C;   // +0x0C
     Box m_Box;                    // +0x10
     Sphere m_Sphere;              // +0x28
@@ -89,14 +87,9 @@ public:
     unsigned char m_Flag3 : 1;
 };
 
-DrawableHierarchy* DrawableHierarchy::vfunc_03(int flags)
+DrawableHierarchy::~DrawableHierarchy()
 {
-    *(char**)this = DAT_003D7DA4;
     Release(m_Field0C);
-    Base()->core::IRefCount::~IRefCount();
-    if (flags & 1)
-        OperatorDelete_Lib(this);
-    return this;
 }
 
 }
