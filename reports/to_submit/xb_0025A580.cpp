@@ -8,12 +8,12 @@
 // This function keeps a frame pointer (push ebp; mov ebp, esp), so it is built with them on.
 #pragma optimize("y", off)
 
-// The run-time library's vector layout (allocator word, first, last, end).
+// A first/last/end array after one other word (as the code reads it; in a group the word is its drawable, 0x25A980).
 template <class T> struct Vector
 {
     unsigned int size() const { return (unsigned int)(m_Last - m_First); }
     T& operator[](unsigned int i) { return m_First[i]; }
-    int m_Allocator;   // +0x00
+    int m_Field00;     // +0x00
     T* m_First;        // +0x04
     T* m_Last;         // +0x08
     T* m_End;          // +0x0C
