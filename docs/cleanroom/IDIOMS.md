@@ -306,4 +306,20 @@ I101. A member cleared through an inline `template <class T> void Release(T*& p)
      p = 0; } }` keeps a vtable store written before it ahead of the member's load, as in the game's
      destructors. Written on the member directly, cl hoists the load above the store. [0x294290: 49 -> 60;
      0x50DB0 is the out-of-line copy of the same helper]
+I102. A constructor written as one (member initialisers in declaration order over an out-of-line base
+     constructor) is scheduled by cl into the game's order, with the vptr store where the game has it. The
+     same stores written by hand in a member function (with a DAT_ vtable store) come out in another
+     order. [0x292C00: 25 -> 58; the loader constructors 0x263C90, 0x27C110, 0x2761F0]
+I103. A small memset of a member array (`memset(m_Handlers, 0, 32)`) expands to `xor eax,eax; lea ecx,[this+off];
+     mov [ecx+k],eax ...`, its own zero and its own pointer register; 64 bytes becomes `rep stosd`. Where
+     the game shows that shape, the memset is in the constructor's BODY (it comes after the members the
+     initialiser list sets). [0x271180, 0x28AED0]
+I104. To call a constructor that is still open (no name to check it by), allocate and call it by address
+     name: `T* p = (T*)OperatorNew(sizeof(T)); m = p ? p->sub_XXXXXXXX() : 0;` gives the same bytes as
+     `m = new T(...)`, the null test and both tails. [0x263C90, 0x27FD40, 0x26E0F0, 0x2761F0]
+I105. An empty argument object passed by reference (an allocator) lands in a parameter's dead slot
+     (`lea eax,[ebp+0xb]`) when its class has a user-written empty constructor; with the implicit one cl
+     gives it a fresh slot and zeroes it. [0x25ADD0]
+I106. A call to memcpy that the game makes as a call (0x2FCDB0) needs `#pragma function(memcpy)`; /O2 makes it
+     intrinsic (rep movsd) otherwise. [0x28AED0, 0x271180]
 ```
