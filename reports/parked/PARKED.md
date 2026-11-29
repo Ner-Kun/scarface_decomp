@@ -88,3 +88,8 @@ files that contain it). They do not count toward the verified totals.
 | [0x00195930](near_misses/xb_00195930.cpp) sub_00195930 | 15/16 | twin of 0x2E0A30: the game's `je` goes to 0x195940, one byte past this 16-byte entry: the function continues there (portal boundary). 1 build. |
 | [0x000C6EE0](near_misses/xb_000C6EE0.cpp) sub_000C6EE0 | 11/26 | twin of 0x0C6EC0: two stores into a 12-byte entry by index; mine computes the address differently. 1 build. |
 | [0x000D81F0](near_misses/xb_000D81F0.cpp) sub_000D81F0 | 24/26 | twin of 0x1C69E0: global non-zero and equal to object->+0x50 -> 1 else 0; one instruction differs. 1 build. |
+| [0x002CF920](near_misses/xb_002CF920.cpp) sub_002CF920 | 16/22 | twin of 0x02E1D0: `mov eax,[esp+8]; mov ecx,[eax]; mov eax,[eax+4]; push eax; push ecx; push 0; call 0x2444A0`; mine loads [eax+4] first into ECX/EDX. 1 build. |
+| [0x00260660](near_misses/xb_00260660.cpp) pure3d::AmbientLight::vfunc_11 | 14/23 | twin of 0x02DDB0: the game ends `push eax; call [edx+0xB0]; ret 4`, mine rewrites the argument slot and tail-jumps. 1 build. |
+| [0x00292320](near_misses/xb_00292320.cpp) pure3d::d3dDevice::vfunc_07 | 29/41 | twin of 0x11E640: the game ends `push ecx; mov ecx,eax; call 0x29B080; pop esi; ret 4`, mine tail-jumps into 0x29B080. 1 build. |
+| [0x000D8660](near_misses/xb_000D8660.cpp) sub_000D8660 | 30/53 | twin of 0x0D8550: same instructions, the store to +0x150 and the load of 0x424EE0 are scheduled in another order. 1 build. |
+| [0x00323790](near_misses/xb_00323790.cpp) sub_00323790 | 49/49 | twin of 0x3224B0: every byte equal, but the function is 50 bytes (its `ret` is the separate queue entry 0x3237C1): portal boundary. 1 build. |
