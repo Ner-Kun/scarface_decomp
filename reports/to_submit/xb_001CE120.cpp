@@ -1,7 +1,7 @@
 // verify: python portal/verify.py reports/to_submit/xb_001CE120.cpp --va 0x001CE120 --bin xb --match 'vfunc_02@?$ConcreteClassRep@VPauseMenuPage@@'
 // bin: xb
 // va: 0x001CE120
-// what: Slot 2 of the class's ConcreteClassRep: links its namespaces (two globals), stores a table address and a kind byte, then registers its fields (sub_00073780).
+// what: Slot 2 of the class's ConcreteClassRep: links its namespaces, stores a table address and a kind byte, then registers its fields.
 // unit: twin of 0x00024EF0 (same code shape; examiner WO12 list)
 // tool: Claude Fable 5.2 (from the bytes, by its verified twin)
 
