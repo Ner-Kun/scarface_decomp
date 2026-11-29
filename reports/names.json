@@ -45562,6 +45562,18 @@
       "decorated": "??0ParticleEmitterLoader@pure3d@@QAE@XZ",
       "by": "the game's run-time type information, read by the implementer and checked in the code",
       "why": "It stores the vtable 0x3D7158, whose type information names pure3d::ParticleEmitterLoader, first (then builds a ParticleGeneratorLoader, 0x3D7128, and its DefaultParticleGeneratorHandler, 0x3D713C), and returns with a plain ret: the default constructor. pure3d::ParticleSystemLoader's constructor (0x2720F0) calls it on a fresh 0x30-byte block."
+    },
+    "xb:0x002A6940": {
+      "name": "core::IRefCount::~IRefCount",
+      "decorated": "??1IRefCount@core@@UAE@XZ",
+      "by": "the game's run-time type information, read by the implementer and checked in the code",
+      "why": "It stores the vtable 0x39E22C, whose type information names core::IRefCount, and returns: the destructor body. Every destructor of the reference-counted classes ends by calling (or jumping to) it, after its own vtable store and members, e.g. pure3d::ExpressionGroup's (0x26F9C0); the deleting destructors in slot 3 of those vtables call it, so the destructor is virtual."
+    },
+    "xb:0x0026F9C0": {
+      "name": "pure3d::ExpressionGroup::~ExpressionGroup",
+      "decorated": "??1ExpressionGroup@pure3d@@UAE@XZ",
+      "by": "the game's run-time type information, read by the implementer and checked in the code",
+      "why": "It stores the vtable 0x3D7048, whose type information names pure3d::ExpressionGroup, drops the group's expressions, frees its two lists and ends in core::IRefCount's destructor (0x2A6940): the destructor body, called by the deleting destructor in slot 3 (0x26FC00)."
     }
   },
   "members": {
