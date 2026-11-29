@@ -307,6 +307,24 @@
    "va": "0x0027FD40",
    "value": "0x00019000",
    "why": "A chunk id, not an address: the pure3d::TextureLoader constructor stores it as the chunk it is registered for (SimpleChunkHandler +0x08); the loader factory 0x4C8B0 registers each loader under its chunk id."
+  },
+  {
+   "file": "default.xbe",
+   "va": "0x002761F0",
+   "value": "0x00121000",
+   "why": "A chunk id, not an address: the pure3d::AnimationLoader constructor stores it as the chunk it is registered for (SimpleChunkHandler +0x08); the loader factory 0x4C8B0 registers each loader under its chunk id."
+  },
+  {
+   "file": "default.xbe",
+   "va": "0x0027C110",
+   "value": "0x00017006",
+   "why": "A chunk id, not an address: the pure3d::BillboardObjectLoader constructor stores it as the chunk it is registered for (SimpleChunkHandler +0x08); the loader factory 0x4C8B0 registers each loader under its chunk id."
+  },
+  {
+   "file": "default.xbe",
+   "va": "0x002748E0",
+   "value": "0x00121201",
+   "why": "A chunk id, not an address: the pure3d::FrameControllerLoader constructor stores it as the chunk it is registered for (SimpleChunkHandler +0x08); the geometry and skin loaders ask the loader list for 0x121201 to get this loader."
   }
  ]
 }
