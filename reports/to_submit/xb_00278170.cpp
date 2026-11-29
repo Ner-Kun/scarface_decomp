@@ -1,3 +1,4 @@
+// verify: python portal/verify.py reports/to_submit/xb_00278170.cpp --va 0x00278170 --bin xb --match '??_GPolySkinLoader@pure3d@@UAEPAXI@Z'
 // bin: xb
 // va: 0x00278170
 // what: Destroys a skin loader: drops its primitive-group loader, resets it to the base part, frees its memory when asked (flag bit 0) and returns it.
@@ -6,8 +7,6 @@
 // This function keeps a frame pointer (push ebp; mov ebp, esp), so it is built with them on.
 #pragma optimize("y", off)
 
-extern "C" char DAT_003D771C[];   // pure3d::PolySkinLoader's vtable
-extern "C" char DAT_0039E22C[];   // core::IRefCount's vtable
 extern "C" void __cdecl OperatorDelete_Lib(void* p);   // 0x23F7A0
 
 namespace core {
@@ -15,6 +14,8 @@ struct IRefCount
 {
     virtual void vfunc_00();
     virtual void vfunc_01();   // drops a reference
+    virtual void vfunc_02();
+    virtual ~IRefCount() {}    // inline here: its table store is all that is left of it
 };
 }
 
@@ -28,27 +29,32 @@ template <class T> inline void Release(T*& p)
     }
 }
 
+namespace content {
+class LoadObject : public core::IRefCount
+{
+};
+class ObjectLoader : public LoadObject
+{
+};
+class SimpleChunkHandler : public ObjectLoader
+{
+};
+}
+
 namespace pure3d {
 
-class PolySkinLoader
+class PolySkinLoader : public content::SimpleChunkHandler
 {
 public:
-    virtual void vfunc_00();
-    virtual void vfunc_01();
-    virtual void vfunc_02();
-    virtual PolySkinLoader* vfunc_03(int flags);   // its deleting destructor
+    virtual ~PolySkinLoader();
+    static void operator delete(void* p) { OperatorDelete_Lib(p); }
     char m_pad04[0x18];
     core::IRefCount* m_PrimGroups;   // +0x1C: its pure3d::PrimGroupLoader
 };
 
-PolySkinLoader* PolySkinLoader::vfunc_03(int flags)
+PolySkinLoader::~PolySkinLoader()
 {
-    *(char**)this = DAT_003D771C;
     Release(m_PrimGroups);
-    *(char**)this = DAT_0039E22C;
-    if (flags & 1)
-        OperatorDelete_Lib(this);
-    return this;
 }
 
 }

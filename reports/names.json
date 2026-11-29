@@ -45693,6 +45693,36 @@
       "decorated": "??_GImageFont@pure3d@@UAEPAXI@Z",
       "by": "the game's run-time type information, read by the implementer and checked in the code",
       "why": "Slot 3 of pure3d::ImageFont's vtable (0x3D7A4C): it runs the destructor body, then core::IRefCount's destructor (0x2A6940), and frees the object through OperatorDelete_Lib when bit 0 of its argument is set, returning this: the scalar deleting destructor, compiled from a real virtual destructor."
+    },
+    "xb:0x00276250": {
+      "name": "pure3d::AnimationLoader::~AnimationLoader",
+      "decorated": "??_GAnimationLoader@pure3d@@UAEPAXI@Z",
+      "by": "the game's run-time type information, read by the implementer and checked in the code",
+      "why": "Slot 3 of pure3d::AnimationLoader's vtable (0x3D7574): it drops the reference it holds, leaves the object as its base, and frees it through OperatorDelete_Lib when bit 0 of its argument is set, returning this: the scalar deleting destructor, compiled from a real virtual destructor."
+    },
+    "xb:0x00278170": {
+      "name": "pure3d::PolySkinLoader::~PolySkinLoader",
+      "decorated": "??_GPolySkinLoader@pure3d@@UAEPAXI@Z",
+      "by": "the game's run-time type information, read by the implementer and checked in the code",
+      "why": "Slot 3 of pure3d::PolySkinLoader's vtable (0x3D771C): it drops the reference it holds, leaves the object as its base, and frees it through OperatorDelete_Lib when bit 0 of its argument is set, returning this: the scalar deleting destructor, compiled from a real virtual destructor."
+    },
+    "xb:0x0027C170": {
+      "name": "pure3d::BillboardObjectLoader::~BillboardObjectLoader",
+      "decorated": "??_GBillboardObjectLoader@pure3d@@UAEPAXI@Z",
+      "by": "the game's run-time type information, read by the implementer and checked in the code",
+      "why": "Slot 3 of pure3d::BillboardObjectLoader's vtable (0x3D792C): it drops the reference it holds, leaves the object as its base, and frees it through OperatorDelete_Lib when bit 0 of its argument is set, returning this: the scalar deleting destructor, compiled from a real virtual destructor."
+    },
+    "xb:0x002805C0": {
+      "name": "pure3d::GeometryLoader::~GeometryLoader",
+      "decorated": "??_GGeometryLoader@pure3d@@UAEPAXI@Z",
+      "by": "the game's run-time type information, read by the implementer and checked in the code",
+      "why": "Slot 3 of pure3d::GeometryLoader's vtable (0x3D7D68): it drops the reference it holds, leaves the object as its base, and frees it through OperatorDelete_Lib when bit 0 of its argument is set, returning this: the scalar deleting destructor, compiled from a real virtual destructor."
+    },
+    "xb:0x00294290": {
+      "name": "pure3d::PrimGroupLoader::~PrimGroupLoader",
+      "decorated": "??_GPrimGroupLoader@pure3d@@UAEPAXI@Z",
+      "by": "the game's run-time type information, read by the implementer and checked in the code",
+      "why": "Slot 3 of pure3d::PrimGroupLoader's vtable (0x3D8D9C): it drops the reference it holds, leaves the object as its base, and frees it through OperatorDelete when bit 0 of its argument is set, returning this: the scalar deleting destructor, compiled from a real virtual destructor."
     }
   },
   "members": {

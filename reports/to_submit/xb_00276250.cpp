@@ -1,3 +1,4 @@
+// verify: python portal/verify.py reports/to_submit/xb_00276250.cpp --va 0x00276250 --bin xb --match '??_GAnimationLoader@pure3d@@UAEPAXI@Z'
 // bin: xb
 // va: 0x00276250
 // what: Destroys a animation loader: drops the object it holds at +0x14, resets it to the base part, frees its memory when asked (flag bit 0) and returns it.
@@ -6,8 +7,6 @@
 // This function keeps a frame pointer (push ebp; mov ebp, esp), so it is built with them on.
 #pragma optimize("y", off)
 
-extern "C" char DAT_003D7574[];   // pure3d::AnimationLoader's vtable
-extern "C" char DAT_0039E22C[];   // core::IRefCount's vtable
 extern "C" void __cdecl OperatorDelete_Lib(void* p);   // 0x23F7A0
 
 namespace core {
@@ -15,6 +14,8 @@ struct IRefCount
 {
     virtual void vfunc_00();
     virtual void vfunc_01();   // drops a reference
+    virtual void vfunc_02();
+    virtual ~IRefCount() {}    // inline here: its table store is all that is left of it
 };
 }
 
@@ -28,27 +29,32 @@ template <class T> inline void Release(T*& p)
     }
 }
 
+namespace content {
+class LoadObject : public core::IRefCount
+{
+};
+class ObjectLoader : public LoadObject
+{
+};
+class SimpleChunkHandler : public ObjectLoader
+{
+};
+}
+
 namespace pure3d {
 
-class AnimationLoader
+class AnimationLoader : public content::SimpleChunkHandler
 {
 public:
-    virtual void vfunc_00();
-    virtual void vfunc_01();
-    virtual void vfunc_02();
-    virtual AnimationLoader* vfunc_03(int flags);   // its deleting destructor
+    virtual ~AnimationLoader();
+    static void operator delete(void* p) { OperatorDelete_Lib(p); }
     char m_pad04[0x10];
     core::IRefCount* m_Field14;   // +0x14
 };
 
-AnimationLoader* AnimationLoader::vfunc_03(int flags)
+AnimationLoader::~AnimationLoader()
 {
-    *(char**)this = DAT_003D7574;
     Release(m_Field14);
-    *(char**)this = DAT_0039E22C;
-    if (flags & 1)
-        OperatorDelete_Lib(this);
-    return this;
 }
 
 }
