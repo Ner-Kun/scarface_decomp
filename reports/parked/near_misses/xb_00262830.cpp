@@ -1,7 +1,7 @@
 // bin: xb
 // va: 0x00262830
 // what: Opens an image file and reads it into an existing texture, with the handler for its name.
-// unit: U7 (ImageHandler::Builder, ImageBuilder, TextureBuilder, Class_002622D0)
+// unit: U7 (ImageBuilder, TextureBuilder, Class_002622D0)
 // tool: Claude Opus 5.5 (from the bytes)
 
 // This function keeps a frame pointer (push ebp; mov ebp, esp), so it is built with them on.
@@ -48,19 +48,13 @@ namespace pure3d {
 class ImageHandler
 {
 public:
+    // The builder a handler reads into: no data of its own (its derived classes keep theirs).
     class Builder
     {
     public:
-        Builder() : m_Object(0), m_Field08(0), m_Field0C(0), m_Field10(0), m_Field14(0) {}
         virtual void vfunc_00() = 0;
         virtual void ProcessScanline32(unsigned int* line) = 0;
         virtual void ProcessScanline8(unsigned char* line) = 0;
-
-        void* m_Object;              // +0x04: the image or texture being built
-        int m_Field08;               // +0x08
-        int m_Field0C;               // +0x0C
-        int m_Field10;               // +0x10
-        int m_Field14;               // +0x14
     };
 
     virtual void vfunc_00(); virtual void vfunc_01(); virtual void vfunc_02(); virtual void vfunc_03();
@@ -72,42 +66,53 @@ public:
 class ImageBuilder : public ImageHandler::Builder
 {
 public:
-    ImageBuilder(int format) : m_Format(format) {}
+    ImageBuilder(int format)
+        : m_Image(0), m_Palette(0), m_Cursor(0), m_Line(0), m_Pitch(0), m_Format(format)
+    {
+    }
     virtual void vfunc_00();
     virtual void ProcessScanline32(unsigned int* line);
     virtual void ProcessScanline8(unsigned char* line);
 
+    Image* m_Image;              // +0x04
+    unsigned int* m_Palette;     // +0x08
+    char* m_Cursor;              // +0x0C
+    int m_Line;                  // +0x10
+    int m_Pitch;                 // +0x14
     int m_Format;                // +0x18
-};
-
-class Class_002622D0;
-
-// Four values the owner keeps and every texture builder copies (first use: the owner's constructor 0x2629A0).
-struct Struct_002629A0
-{
-    Struct_002629A0() : a(8), b(0), c(0), d(0) {}
-    int a;
-    int b;
-    int c;
-    int d;
 };
 
 class TextureBuilder : public ImageHandler::Builder
 {
 public:
-    TextureBuilder(Texture* texture, int field1C) : m_Field18(0), m_Field1C(field1C), m_Format(0)
+    TextureBuilder(Texture* texture, int field1C)
+        : m_Palette(0), m_PixelFormat(0), m_Pitch(0), m_Bits(0), m_Line(0), m_Field1C(field1C),
+          m_Field20(8), m_Field24(0), m_Field28(0), m_Field2C(0), m_Format(0)
     {
-        m_Object = texture;
+        m_Texture = texture;
     }
-    TextureBuilder(const Struct_002629A0& desc, int format) : m_Field18(0), m_Field1C(0), m_Desc(desc), m_Format(format) {}
+    TextureBuilder(int field20, int field24, int field28, int field2C, int format)
+        : m_Texture(0), m_Palette(0), m_PixelFormat(0), m_Pitch(0), m_Bits(0), m_Line(0), m_Field1C(0),
+          m_Field20(field20), m_Field24(field24), m_Field28(field28), m_Field2C(field2C), m_Format(format)
+    {
+    }
     virtual void vfunc_00();
     virtual void ProcessScanline32(unsigned int* line);
     virtual void ProcessScanline8(unsigned char* line);
     virtual void DirectCopy(unsigned char* data, int size);
 
-    int m_Field18;               // +0x18
+    Texture* m_Texture;          // +0x04
+    unsigned int* m_Palette;     // +0x08
+    void* m_PixelFormat;         // +0x0C
+    int m_Pitch;                 // +0x10
+    char* m_Bits;                // +0x14
+    int m_Line;                  // +0x18
     int m_Field1C;               // +0x1C
-    Struct_002629A0 m_Desc;      // +0x20
+    // +0x20..+0x2C: the four values the owner keeps at +0x94..+0xA0 (default 8, 0, 0, 0)
+    int m_Field20;               // +0x20
+    int m_Field24;               // +0x24
+    int m_Field28;               // +0x28
+    int m_Field2C;               // +0x2C
     int m_Format;                // +0x30
 };
 
@@ -127,7 +132,10 @@ public:
     char m_pad00[0x8C];
     int m_Format;                // +0x8C
     int m_Field90;               // +0x90
-    Struct_002629A0 m_Desc;      // +0x94
+    int m_Field94;               // +0x94  the four values each texture builder copies (8, 0, 0, 0)
+    int m_Field98;               // +0x98
+    int m_Field9C;               // +0x9C
+    int m_FieldA0;               // +0xA0
 };
 
 void Class_002622D0::sub_00262830(const char* fileName, Texture* texture, int field1C)
