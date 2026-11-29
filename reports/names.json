@@ -45483,6 +45483,12 @@
       "by": "the game's run-time type information, read by the implementer and checked in the code",
       "why": "It clears +0x04 and +0x08 and stores the vtable 0x3D4C80, whose type information names pure3d::Entity, then returns this with a plain ret: the default constructor. The constructors of pure3d's entities (Expression, Locator, the DrawableHierarchy part 0x280600) call it first, as a base class's."
     },
+    "xb:0x00242DC0": {
+      "name": "pure3d::Entity::Entity",
+      "decorated": "??0Entity@pure3d@@QAE@ABV01@@Z",
+      "by": "the game's run-time type information, read by the implementer and checked in the code",
+      "why": "It clears +0x04 and +0x08, stores pure3d::Entity's vtable 0x3D4C80 and copies +0x08 from the entity it is given (null-checked), returning this with ret 4: the copy constructor. pure3d::SimpleFrameController's copy constructor (0x273B50) calls it first with the source object, before the FrameController, AnimationFrameController and SimpleFrameController vtables are stored."
+    },
     "xb:0x00260300": {
       "name": "pure3d::LightGroup::LightGroup",
       "by": "the game's run-time type information, read by the implementer and checked in the code",
@@ -45641,6 +45647,12 @@
       "decorated": "??1FrameController@pure3d@@UAE@XZ",
       "by": "the game's run-time type information, read by the implementer and checked in the code",
       "why": "It stores the vtable 0x3D72DC, whose type information names pure3d::FrameController, and jumps to core::IRefCount's destructor (0x2A6940): the destructor body. pure3d::MultiController's destructor (0x272CF0) ends in it."
+    },
+    "xb:0x00273B50": {
+      "name": "pure3d::SimpleFrameController::SimpleFrameController",
+      "decorated": "??0SimpleFrameController@pure3d@@QAE@ABV01@@Z",
+      "by": "the game's run-time type information, read by the implementer and checked in the code",
+      "why": "It calls pure3d::Entity's copy constructor (0x242DC0) with the source, stores the vtables 0x3D72DC, 0x3D734C and 0x3D73C4 (FrameController, AnimationFrameController, SimpleFrameController) while copying their fields, clears +0x30 and then keeps the source's animation there (add a reference, drop the old): the copy constructor, returning this with ret 4."
     },
     "xb:0x00274170": {
       "name": "pure3d::BlendFrameController::~BlendFrameController",
