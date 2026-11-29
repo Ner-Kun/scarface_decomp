@@ -35862,6 +35862,12 @@
       "by": "Read from the code (Claude (AI), for RRutherrfordd), with the examiner's notes",
       "why": "(out, element size, element count, ?, heap, name, ?, ?): allocates 0x38 bytes from the heap (noting it at 0x0045894C), constructs a core::MemoryPool (0x00251A70), sets it up (0x00251930) with the other arguments, calls its first virtual function, and stores it through out. The Namespace, Trigger, File ... pools are made this way."
     },
+    "xb:0x00255960": {
+      "name": "pure3d::Class_00255960::Class_00255960",
+      "decorated": "??0Class_00255960@pure3d@@QAE@PAVpddiDevice@@PAVpddiDisplay@@PAVpddiRenderContext@@@Z",
+      "by": "the implementer, from the code (the class has no run-time type information; named Class_<va> by rule)",
+      "why": "It stores its three arguments at +0xE0, +0xE8 and +0xE4 (the PDDI device, display and render context), clears +0x00, +0x08 and +0xDC and takes a reference on each of the three (slot 0); the Pure3D platform start (0x2557F0, platform\\xbox\\platform.cpp) calls it right after a null-checked 0xF8-byte allocation and stores the result as its context: the constructor."
+    },
     "xb:0x0025FD50": {
       "name": "pure3d::Light::Activate",
       "by": "the Hit & Run prototype's linker map",
