@@ -529,6 +529,18 @@
    "va": "0x00255FE0",
    "value": "0x00069639",
    "why": "Chunk id of a matrix parameter (16 floats) inside a shader chunk; pure3d::ShaderLoader::vfunc_06 (0x255FE0) dispatches on it through the jump table at 0x2564B8."
+  },
+  {
+   "file": "default.xbe",
+   "va": "0x002776F0",
+   "value": "0x00121201",
+   "why": "Chunk id of a frame controller inside a composite-drawable chunk; pure3d::CompositeDrawableLoader::vfunc_06 compares the sub-chunk id with it and asks the loader list for that chunk's loader."
+  },
+  {
+   "file": "default.xbe",
+   "va": "0x002776F0",
+   "value": "0x00123001",
+   "why": "Chunk id of one composite-drawable element (a name and the kind flags that say what to look it up as); pure3d::CompositeDrawableLoader::vfunc_06 compares the sub-chunk id with it."
   }
  ]
 }

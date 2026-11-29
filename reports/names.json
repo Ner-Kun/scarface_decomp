@@ -45532,6 +45532,18 @@
       "name": "pure3d::ParticleController::ParticleController",
       "by": "the game's run-time type information, read by the implementer and checked in the code",
       "why": "It stores the vtable 0x3D89F4, whose type information names pure3d::ParticleController, and returns this with a plain ret: the default constructor. pure3d::ParticleSystemLoader::vfunc_06 (0x270CE0) calls it on a fresh 0x50-byte block right after operator new when the system has no controller yet."
+    },
+    "xb:0x00280600": {
+      "name": "pure3d::DrawableHierarchy::DrawableHierarchy",
+      "decorated": "??0DrawableHierarchy@pure3d@@QAE@XZ",
+      "by": "the game's run-time type information, read by the implementer and checked in the code",
+      "why": "It stores the vtable 0x3D7DA4, whose type information names pure3d::DrawableHierarchy, and returns with a plain ret: the default constructor. The DrawableContainer constructor (0x25ADD0) and pure3d::CompositeDrawableLoader::vfunc_06 (0x2776F0, for the inline CompositeDrawable constructor) call it first."
+    },
+    "xb:0x00277330": {
+      "name": "pure3d::CompositeDrawable::ActivePrimitiveList::ActivePrimitiveList",
+      "decorated": "??0ActivePrimitiveList@CompositeDrawable@pure3d@@QAE@I@Z",
+      "by": "the game's run-time type information, read by the implementer and checked in the code",
+      "why": "It stores the vtable 0x3D7668, whose type information names pure3d::CompositeDrawable::ActivePrimitiveList, and takes one argument (ret 4): the constructor from a count. pure3d::CompositeDrawableLoader::vfunc_06 (0x2776F0) calls it on a fresh 0x30-byte block with the element count it read."
     }
   },
   "members": {
