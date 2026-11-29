@@ -358,20 +358,31 @@ def function_extent(img: BinaryImage, start: int, known_starts: Optional[Set[int
 
     idx_tables: List[int] = []
     idx_count: Dict[int, int] = {}          # index table -> its length, from the switch's own bound check
+    idx_cases: Dict[int, int] = {}          # index table -> entries of the dword table its switch jumps through
     while work:
         addr = work.pop()
         if addr in seen or not (start <= addr < limit):
             continue
-        last_cmp = None                     # `cmp reg, N` (then `ja default`) bounds the index table at N + 1
+        # The switch's bound: `cmp reg, N` straight followed by `ja default` (or `jbe`), then within a few
+        # instructions `movzx reg2, byte [reg + IDX]` on that same register. Only then does N + 1 bound the index
+        # table; any other cmp on the path says nothing about it.
+        cmp_seen = None                     # (register, N) of the instruction just before
+        bound = None                        # (register, N, instructions since the ja)
+        pending_idx = None                  # the index table read on this path, for the jmp that follows
         for insn in md.disasm(blob[addr - start:], addr):
             if insn.address in seen:
                 break
             seen.add(insn.address)
             end = max(end, insn.address + insn.size)
             mn = insn.mnemonic
+            if bound is not None:
+                bound = (bound[0], bound[1], bound[2] + 1) if bound[2] < 4 else None
+            if mn in ("ja", "jbe") and cmp_seen is not None:
+                bound = (cmp_seen[0], cmp_seen[1], 0)
+            cmp_seen = None
             if mn == "cmp" and len(insn.operands) == 2 and insn.operands[0].type == X.X86_OP_REG \
                     and insn.operands[1].type == X.X86_OP_IMM:
-                last_cmp = insn.operands[1].imm & 0xFFFFFFFF
+                cmp_seen = (insn.operands[0].reg, insn.operands[1].imm & 0xFFFFFFFF)
             if mn in ("ret", "retf", "iret", "hlt"):
                 break
             if mn == "int3":
@@ -383,8 +394,9 @@ def function_extent(img: BinaryImage, start: int, known_starts: Optional[Set[int
                 d = m.disp & 0xFFFFFFFF
                 if insn.operands[1].size == 1 and m.base != 0 and start <= d < limit:
                     idx_tables.append(d)        # switch byte-index table
-                    if last_cmp is not None and last_cmp < 0x400:
-                        idx_count[d] = max(idx_count.get(d, 0), last_cmp + 1)
+                    pending_idx = d
+                    if bound is not None and bound[0] in (m.base, m.index) and bound[1] < 0x400:
+                        idx_count[d] = max(idx_count.get(d, 0), bound[1] + 1)
             if insn.group(capstone.CS_GRP_JUMP):
                 op = insn.operands[0] if insn.operands else None
                 if op is not None and op.type == X.X86_OP_IMM:
@@ -414,6 +426,8 @@ def function_extent(img: BinaryImage, start: int, known_starts: Optional[Set[int
                             n += 1
                         if n:
                             tables.append((tva, tva + 4 * n))
+                            if pending_idx is not None:
+                                idx_cases[pending_idx] = max(idx_cases.get(pending_idx, 0), n)
                 break                           # indirect jmp ends this path
 
     if bad:
@@ -431,14 +445,15 @@ def function_extent(img: BinaryImage, start: int, known_starts: Optional[Set[int
             if end <= tva <= end + 3 and tend > end:    # alignment padding before the table
                 end, grew = tend, True
         for itv in sorted(set(idx_tables)):
-            if end <= itv <= end + 3 and n_cases:
+            cases = idx_cases.get(itv, n_cases)     # the cases of this switch's own dword table
+            if end <= itv <= end + 3 and cases:
                 k = 0
-                bound = idx_count.get(itv)
+                count = idx_count.get(itv)
                 # with the switch's bound known, every entry is the table's; without it, read until a byte is
                 # not a case number or a known start (which can be a false one: a call found by byte scan)
-                while itv + k < limit and (bound is not None or (itv + k) not in known_starts):
+                while itv + k < limit and (count is not None or (itv + k) not in known_starts):
                     b = img.read(itv + k, 1)
-                    if not b or b[0] >= n_cases or (bound is not None and k >= bound):
+                    if not b or b[0] >= cases or (count is not None and k >= count):
                         break
                     k += 1
                 if itv + k > end:
