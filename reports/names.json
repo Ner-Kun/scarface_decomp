@@ -45790,6 +45790,12 @@
       "decorated": "??_GParticleSystem@pure3d@@UAEPAXI@Z",
       "by": "the game's run-time type information, read by the implementer and checked in the code",
       "why": "Slot 3 of pure3d::ParticleSystem's vtable (0x3D55C4): it drops the drawables at +0x98 and +0x9C, runs pure3d::DrawableContainer's destructor (0x25AFE0), and frees the object through OperatorDelete_Lib when bit 0 of its argument is set: the scalar deleting destructor."
+    },
+    "xb:0x00273350": {
+      "name": "pure3d::SimpleFrameController::SimpleFrameController",
+      "decorated": "??0SimpleFrameController@pure3d@@QAE@XZ",
+      "by": "the game's run-time type information, read by the implementer and checked in the code",
+      "why": "It calls pure3d::Entity's constructor, sets FrameController's two flags and AnimationFrameController's rate (1.0) inline, stores the vtable 0x3D73C4 (RTTI: SimpleFrameController : AnimationFrameController : FrameController), takes no arguments and returns this: the default constructor. ParticleController's constructor (0x291E80) calls it first."
     }
   },
   "members": {
