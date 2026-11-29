@@ -45531,8 +45531,9 @@
     },
     "xb:0x00291E80": {
       "name": "pure3d::ParticleController::ParticleController",
+      "decorated": "??0ParticleController@pure3d@@QAE@XZ",
       "by": "the game's run-time type information, read by the implementer and checked in the code",
-      "why": "It stores the vtable 0x3D89F4, whose type information names pure3d::ParticleController, and returns this with a plain ret: the default constructor. pure3d::ParticleSystemLoader::vfunc_06 (0x270CE0) calls it on a fresh 0x50-byte block right after operator new when the system has no controller yet."
+      "why": "It calls SimpleFrameController's constructor (0x273350), stores pure3d::ParticleController's vtable 0x3D89F4, sets its defaults (flag, 100.0, 30.0, an empty system list), calls its own slot 25 and returns this with a plain ret: the default constructor."
     },
     "xb:0x00280600": {
       "name": "pure3d::DrawableHierarchy::DrawableHierarchy",
@@ -45796,6 +45797,24 @@
       "decorated": "??0SimpleFrameController@pure3d@@QAE@XZ",
       "by": "the game's run-time type information, read by the implementer and checked in the code",
       "why": "It calls pure3d::Entity's constructor, sets FrameController's two flags and AnimationFrameController's rate (1.0) inline, stores the vtable 0x3D73C4 (RTTI: SimpleFrameController : AnimationFrameController : FrameController), takes no arguments and returns this: the default constructor. ParticleController's constructor (0x291E80) calls it first."
+    },
+    "xb:0x00273210": {
+      "name": "pure3d::AnimationFrameController::vfunc_22",
+      "decorated": "?vfunc_22@AnimationFrameController@pure3d@@UAEMXZ",
+      "by": "the game's run-time type information, read by the implementer and checked in the code",
+      "why": "Slot 22 of pure3d::AnimationFrameController's vtable, inherited unchanged at slot 22 by SimpleFrameController (0x3D73C4) and BlendFrameController; ParticleController's slot 22 (0x291D10) jumps to it as the base-class version."
+    },
+    "xb:0x00273540": {
+      "name": "pure3d::SimpleFrameController::vfunc_24",
+      "decorated": "?vfunc_24@SimpleFrameController@pure3d@@UAE_NXZ",
+      "by": "the game's run-time type information, read by the implementer and checked in the code",
+      "why": "Slot 24 of pure3d::SimpleFrameController's vtable (0x3D73C4); ParticleController's slot 24 (0x291DC0) calls it directly as the base-class version."
+    },
+    "xb:0x00291E10": {
+      "name": "pure3d::ParticleController::vfunc_25",
+      "decorated": "?vfunc_25@ParticleController@pure3d@@UAEXXZ",
+      "by": "the game's run-time type information, read by the implementer and checked in the code",
+      "why": "Slot 25 of pure3d::ParticleController's vtable (0x3D89F4); the constructor (0x291E80) calls it directly at its end."
     }
   },
   "members": {
