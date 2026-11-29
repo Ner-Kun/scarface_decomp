@@ -1,0 +1,96 @@
+// verify: python portal/verify.py reports/to_submit/xb_000C8790.cpp --va 0x000C8790 --bin xb --match 'sub_000C8790@Class_000C7010'
+// bin: xb
+// va: 0x000C8790
+// what: Makes the save table: a zeroed 0x15E-row block, then (when asked) one row per collected object with its key name and the length of its value text.
+// unit: savegame (SaveGameObject.cpp, game side)
+// tool: Claude Fable 5.2 (from the bytes)
+
+// game-side report (shared, WO8): the same callee as pure3d's, sub_00250F80(message, file, line), pushed line
+// first; true when the debugger should stop. The assert form passes its condition's text (0x0C7010: "NULL != pHandler"). Braced breakpoint per founder ruling Q132.
+#ifndef NULL
+#define NULL 0
+#endif
+extern "C" bool __cdecl sub_00250F80(const char* message, const char* file, int line);
+#define GAMEASSERT(cond, file, line) do { if (!(cond) && sub_00250F80(#cond, (file), (line))) { __asm { int 3 } } } while (0)
+#define GAMEREPORT(msg, file, line) do { if (sub_00250F80((msg), (file), (line))) { __asm { int 3 } } } while (0)
+#define GAMEASSERTMSG(cond, msg, file, line) do { if (!(cond) && sub_00250F80((msg), (file), (line))) { __asm { int 3 } } } while (0)
+#define SAVEGAMEOBJECT_CPP "\\scarface\\code\\engine\\savegame\\SaveGameObject.cpp"
+
+extern "C" void* memset(void* dst, int value, unsigned int size);
+extern "C" unsigned int strlen(const char* s);
+#pragma intrinsic(memset, strlen)
+
+extern "C" void* __cdecl AllocateInHeap(unsigned int size, int heap);        // 0x275B0
+extern "C" const char* __cdecl KeyToStxString(int key);                     // 0x766D0
+extern "C" void __cdecl sub_00248FB0(char* dst, const char* src, int size);  // copies a string, at most size bytes
+extern "C" int DAT_004245D4;   // the heap the save code allocates from (set by 0xC7080)
+
+// An object that can be saved (no type information here).
+struct Class_0002ABF0
+{
+    int m_Field00;               // +0x00
+    int m_Key;                   // +0x04
+};
+
+// The text of a save value (0x2ABF0).
+extern "C" const char* __cdecl sub_0002ABF0(Class_0002ABF0* object);
+
+// A save object as its own code sees it (its unit is SaveGameObject.cpp; no type information at this level;
+// the SaveGameObject part with its table is at +0x30).
+class Class_000C7010
+{
+public:
+    // One row of the save table: 0x11 bytes.
+    struct Entry
+    {
+        char m_Name[0x10];           // +0x00
+        signed char m_Length;        // +0x10
+    };
+
+    // The collected objects.
+    struct List
+    {
+        Class_0002ABF0** m_Items;    // +0x00
+        void* m_Field04;             // +0x04 (0xC7010 stores the handler list here)
+        short m_Count;               // +0x08
+    };
+
+    bool sub_0002C6B0(List* list);   // collects the objects to save
+    bool sub_000C8790(bool collect);
+
+    char m_pad00[0x3C];
+    List m_List;                     // +0x3C
+    char m_pad48[0x04];
+    Entry* m_Table;                  // +0x4C
+    int m_Count;                     // +0x50
+};
+
+bool Class_000C7010::sub_000C8790(bool collect)
+{
+    m_Count = 0;
+    m_Table = (Entry*)AllocateInHeap(0x15E * sizeof(Entry), DAT_004245D4);
+    memset(m_Table, 0, 0x15E * sizeof(Entry));
+    if (collect)
+    {
+        if (sub_0002C6B0(&m_List))
+        {
+            m_Count = m_List.m_Count;
+            GAMEASSERTMSG(m_Count <= 0x15E, "ENTRY COUNTS DON'T MATCH: INCREASE TEMP_BUFFER_SIZE!!!", SAVEGAMEOBJECT_CPP, 0x13C);
+            for (unsigned int i = 0; i < (unsigned int)m_Count; i++)
+            {
+                Class_0002ABF0* object = m_List.m_Items[(short)i];
+                const char* name = KeyToStxString(object->m_Key);
+                GAMEASSERTMSG(strlen(name) < 0x10, "BAD NAME SIZE", SAVEGAMEOBJECT_CPP, 0x146);
+                sub_00248FB0(m_Table[i].m_Name, name, 0x10);
+                int length = strlen(sub_0002ABF0(object));
+                GAMEASSERTMSG(length > 0 && length < 0x20, "BAD STRING SIZE", SAVEGAMEOBJECT_CPP, 0x14D);
+                m_Table[i].m_Length = (signed char)length;
+            }
+        }
+        else
+        {
+            return false;
+        }
+    }
+    return true;
+}
