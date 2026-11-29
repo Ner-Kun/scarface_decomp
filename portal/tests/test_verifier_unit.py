@@ -422,3 +422,23 @@ def test_a_long_index_table_is_bounded_by_the_switch_not_by_a_false_start():
              read=lambda va, n: code[va - base:va - base + n] if base <= va < base + len(code) else None)
     false_start = IDX + 28
     assert function_extent(img, base, {false_start}).size == IDX - base + 255
+
+
+def test_reverify_keeps_a_matched_functions_recorded_size_and_warns_when_the_walker_differs():
+    """A match proved its size; a re-verify compares that many bytes and prints a warning where the walker
+    measures something else (before, it used the walker's size, so a walker change could withdraw matches)."""
+    RA = RV
+    base = 0x11000
+    code = bytes.fromhex("B8 01 00 00 00 C3") + b"\xCC" * 10      # the walker measures 6 bytes
+    img = _walk_image(base, code)
+    T = RA.Targets.__new__(RA.Targets)
+    T.images, T.starts, T.warnings = {"xb": img}, {"xb": set()}, []
+    T.recorded = {"xb:0x00011000": 5}
+    data, note = T.target(RA.Claim("portal", "xb", base, "sub_00011000", "", claimed_size=5))
+    assert data == code[:5] and T.warnings and "recorded 5 B kept" in T.warnings[0]
+    T.recorded, T.warnings = {}, []                                    # not matched yet: the walker's size
+    data, note = T.target(RA.Claim("x", "xb", base, "sub_00011000", "", claimed_size=5))
+    assert data == code[:6] and not T.warnings and "actual function is 6 B" in note
+    T.recorded = {"xb:0x00011000": 6}                                  # the same: no warning
+    data, _note = T.target(RA.Claim("portal", "xb", base, "sub_00011000", ""))
+    assert data == code[:6] and not T.warnings

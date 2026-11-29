@@ -261,9 +261,14 @@ def count_unattributed(path: Path) -> int:
 # --------------------------------------------------------------------------- #
 
 class Targets:
-    def __init__(self):
+    def __init__(self, recorded: Optional[Dict[str, int]] = None):
         self.images: Dict[str, BinaryImage] = {}
         self.starts: Dict[str, set] = {}
+        # {key: size} of the functions the registry already has: a match proved that size, so it is the one
+        # compared. The walker can measure past a short function's end (0x1262B0: 5 bytes, walked to 10,824),
+        # and a walker change must not withdraw a match.
+        self.recorded: Dict[str, int] = dict(recorded or {})
+        self.warnings: List[str] = []
         from game_files import refusal
         for k, p in BINARIES.items():
             if p.exists():
@@ -283,10 +288,18 @@ class Targets:
             return None, (f"PC address is outside the readable PC code (0x{PC_PLAINTEXT[0]:08X}-0x{PC_PLAINTEXT[1]:08X}); "
                           "verify this function against the Xbox build instead")
         ext = function_extent(img, c.va, self.starts[c.bin])
-        size = ext.size if ext.ok else (c.claimed_size or 0)
         note = ""
-        if ext.ok and c.claimed_size and c.claimed_size != ext.size:
-            note = f"recorded size {c.claimed_size} B, actual function is {ext.size} B"
+        recorded = self.recorded.get(c.key)
+        if recorded:
+            size = recorded
+            if ext.ok and ext.size != recorded:
+                warning = f"0x{c.va:08X} ({c.bin}): recorded {recorded} B kept, the walker measures {ext.size} B"
+                self.warnings.append(warning)
+                print(f"  [warning] {warning}", flush=True)
+        else:
+            size = ext.size if ext.ok else (c.claimed_size or 0)
+            if ext.ok and c.claimed_size and c.claimed_size != ext.size:
+                note = f"recorded size {c.claimed_size} B, actual function is {ext.size} B"
         if not size:
             return None, ext.reason or "could not size the function"
         data = img.read(c.va, size)
@@ -440,7 +453,8 @@ def main() -> int:
     version = compiler_version()
     build = compiler_build()
     print("Compiler:", version)
-    T = Targets()
+    T = Targets({k: int(e.get("size") or 0) for k, e in load_old_registry().get("entries", {}).items()
+                 if int(e.get("size") or 0) > 0})
     print("Binaries:", ", ".join(f"{k}={v.path.name} ({v.sha256[:12]})" for k, v in T.images.items()))
 
     singles: List[Claim] = []
