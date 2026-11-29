@@ -45616,6 +45616,17 @@
       "decorated": "??1DrawableHierarchy@pure3d@@UAE@XZ",
       "by": "the game's run-time type information, read by the implementer and checked in the code",
       "why": "It stores the vtable 0x3D7DA4, whose type information names pure3d::DrawableHierarchy, drops the reference at +0x0C and jumps to core::IRefCount's destructor (0x2A6940): the destructor body."
+    },
+    "xb:0x002769E0": {
+      "name": "pure3d::CompositeDrawable::vfunc_16",
+      "by": "the game's run-time type information, read by the implementer and checked in the code",
+      "why": "Slot 16 of pure3d::CompositeDrawable's vtable (0x3D75B4); its destructor (0x276CA0) calls it directly, as a virtual call from a destructor is."
+    },
+    "xb:0x00276CA0": {
+      "name": "pure3d::CompositeDrawable::~CompositeDrawable",
+      "decorated": "??1CompositeDrawable@pure3d@@UAE@XZ",
+      "by": "the game's run-time type information, read by the implementer and checked in the code",
+      "why": "It stores the vtable 0x3D75B4, whose type information names pure3d::CompositeDrawable, calls its slot 16, drops its pose, element list and controllers, and ends in pure3d::DrawableHierarchy's destructor (0x280750): the destructor body."
     }
   },
   "members": {
