@@ -45669,6 +45669,12 @@
       "decorated": "??0Camera@pure3d@@QAE@XZ",
       "by": "the game's run-time type information, read by the implementer and checked in the code",
       "why": "It stores the vtable 0x3D8454, whose type information names pure3d::Camera, after pure3d::Entity's constructor, and sets the camera's defaults (field of view, near 0.2, far 4000, both matrices identity): the default constructor. pure3d::VectorCamera's constructor (0x24AA80) calls it first."
+    },
+    "xb:0x00240390": {
+      "name": "content::LoadStream::LoadStream",
+      "decorated": "??0LoadStream@content@@QAE@PBDHH@Z",
+      "by": "the game's run-time type information, read by the implementer and checked in the code",
+      "why": "It stores the vtable 0x3D4C08, whose type information names content::LoadStream, after zeroing the object's fields, and returns this (ret 0xC: three arguments, the first a file name it passes on to open the file). Three image and texture readers (0x2625C0, 0x2626D0, 0x262830) call it right after a 0x44-byte allocation: the constructor."
     }
   },
   "members": {
