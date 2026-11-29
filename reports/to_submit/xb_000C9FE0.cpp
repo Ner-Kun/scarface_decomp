@@ -6,9 +6,9 @@
 // tool: Claude Opus 5.5 (from the bytes)
 
 // game-side report (shared, WO8): the same callee as pure3d's, sub_00250F80(message, file, line), pushed line
-// first; true when the debugger should stop. Braced breakpoint per founder ruling Q132.
+// first; true when the debugger should stop. The assert form passes its condition's text (0x0C7010: "NULL != pHandler"). Braced breakpoint per founder ruling Q132.
 extern "C" bool __cdecl sub_00250F80(const char* message, const char* file, int line);
-#define GAMEASSERT(cond, msg, file, line) do { if (!(cond) && sub_00250F80((msg), (file), (line))) { __asm { int 3 } } } while (0)
+#define GAMEASSERT(cond, file, line) do { if (!(cond) && sub_00250F80(#cond, (file), (line))) { __asm { int 3 } } } while (0)
 #define GAMEREPORT(msg, file, line) do { if (sub_00250F80((msg), (file), (line))) { __asm { int 3 } } } while (0)
 #define SI_SAVEGAMEOBJECT_CPP "\\scarface\\code\\engine\\savegame\\si_SaveGameObject.cpp"
 
