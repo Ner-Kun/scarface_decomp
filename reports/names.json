@@ -45633,6 +45633,18 @@
       "decorated": "??1ActivePrimitiveList@CompositeDrawable@pure3d@@UAE@XZ",
       "by": "the game's run-time type information, read by the implementer and checked in the code",
       "why": "It stores the vtable 0x3D7668, whose type information names pure3d::CompositeDrawable::ActivePrimitiveList, frees its three lists (the elements destroyed first through 0x2771E0) and ends with core::IRefCount's vtable (0x39E22C) stored, its base parts inline: the destructor body."
+    },
+    "xb:0x002731F0": {
+      "name": "pure3d::FrameController::~FrameController",
+      "decorated": "??1FrameController@pure3d@@UAE@XZ",
+      "by": "the game's run-time type information, read by the implementer and checked in the code",
+      "why": "It stores the vtable 0x3D72DC, whose type information names pure3d::FrameController, and jumps to core::IRefCount's destructor (0x2A6940): the destructor body. pure3d::MultiController's destructor (0x272CF0) ends in it."
+    },
+    "xb:0x00272CF0": {
+      "name": "pure3d::MultiController::~MultiController",
+      "decorated": "??1MultiController@pure3d@@UAE@XZ",
+      "by": "the game's run-time type information, read by the implementer and checked in the code",
+      "why": "It stores the vtable 0x3D724C, whose type information names pure3d::MultiController, drops its tracks, frees the track list and ends in pure3d::FrameController's destructor (0x2731F0): the destructor body."
     }
   },
   "members": {
