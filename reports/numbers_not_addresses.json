@@ -367,6 +367,18 @@
    "va": "0x0026E310",
    "value": "0x00019001",
    "why": "A chunk id, not an address: pure3d::SpriteLoader::vfunc_06 reads each 0x19001 sub-chunk as one of the sprite's texture images (through its slot 10) and a 0x3510 sub-chunk as its single image."
+  },
+  {
+   "file": "default.xbe",
+   "va": "0x0027D1D0",
+   "value": "0x00022003",
+   "why": "A chunk id, not an address: pure3d::ImageFontLoader::vfunc_06 reads the 0x22003 sub-chunk as the font's glyph table (beside 0x19001, its image)."
+  },
+  {
+   "file": "default.xbe",
+   "va": "0x0027D1D0",
+   "value": "0x00019001",
+   "why": "A chunk id, not an address: pure3d::ImageFontLoader::vfunc_06 asks the loader list for the 0x19001 (image) loader and reads 0x19001 sub-chunks through it."
   }
  ]
 }
