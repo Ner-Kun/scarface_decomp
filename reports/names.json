@@ -45416,6 +45416,11 @@
       "name": "pure3d::TextureFont::FindGlyph",
       "by": "what the code does",
       "why": "A binary search of the font's sorted character codes (+0x3C, count at +0x34) for one code, giving the glyph's index or -1. TextureFontLoader (0x27E2F0) inlines the same search twice and calls this copy once."
+    },
+    "xb:0x0003ED70": {
+      "name": "renderer::DisplayListPrimitive::DisplayListPrimitive",
+      "by": "the game's run-time type information, read by the examiner and checked in the code",
+      "why": "It stores the vtable 0x3A030C whose type information names renderer::DisplayListPrimitive, and WorldGeoLoader (0x56720) and 0x59370 call it on fresh 0x20-byte blocks (the new[] loop, a stack object): the class's constructor."
     }
   },
   "members": {
