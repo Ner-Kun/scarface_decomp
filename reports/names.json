@@ -45580,6 +45580,18 @@
       "decorated": "??1VertexOffsetExpressionMixer@pure3d@@UAE@XZ",
       "by": "the game's run-time type information, read by the implementer and checked in the code",
       "why": "It stores the vtable 0x3D70B0, whose type information names pure3d::VertexOffsetExpressionMixer, frees the mixer's three lists (the last through 0x270440), drops its expression group and ends in core::IRefCount's destructor (0x2A6940): the destructor body."
+    },
+    "xb:0x00260320": {
+      "name": "pure3d::LightGroup::LightGroup",
+      "decorated": "??0LightGroup@pure3d@@QAE@I@Z",
+      "by": "the game's run-time type information, read by the implementer and checked in the code",
+      "why": "It stores the vtable 0x3D5DD0, whose type information names pure3d::LightGroup, and takes one argument (ret 4): the constructor from a light count (both counts set, the list sized to that many empty slots). The default constructor is 0x260300."
+    },
+    "xb:0x002603D0": {
+      "name": "pure3d::LightGroup::~LightGroup",
+      "decorated": "??1LightGroup@pure3d@@UAE@XZ",
+      "by": "the game's run-time type information, read by the implementer and checked in the code",
+      "why": "It stores the vtable 0x3D5DD0, whose type information names pure3d::LightGroup, drops each light, clears the counts, frees the list and ends in core::IRefCount's destructor (0x2A6940): the destructor body."
     }
   },
   "members": {
