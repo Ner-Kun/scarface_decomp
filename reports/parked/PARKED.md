@@ -92,3 +92,9 @@ files that contain it). They do not count toward the verified totals.
 | [0x002608A0](near_misses/xb_002608A0.cpp) sub_002608A0 | 77/83 | twin of 0x243740: differs at +0x30 (offsets 0x0C / 0x10). 1 build. |
 | [0x00285C10](near_misses/xb_00285C10.cpp) pure3d::HeadTrackingLayer::~HeadTrackingLayer | 55/59 | twin of 0x276250 (AnimationLoader): differs at the base-destructor call (another base class). 2 builds. |
 | [0x00253FD0](near_misses/xb_00253FD0.cpp) pure3d::prop::EffectManager (label) | - | twin of 0x254CD0: the adapted file put the class in pure3d, not pure3d::prop; did not select a function. 1 build. |
+| [0x001676A0](near_misses/xb_001676A0.cpp) sub_001676A0 | 14/16 | twin of 0x0704E0: game `mov ecx,[ecx+0x2AC]; push ecx`, mine uses EAX. Tried: int member, by-value one-word struct. 2 builds. |
+| [0x00195930](near_misses/xb_00195930.cpp) sub_00195930 | 15/16 | twin of 0x2E0A30: the game's `je` goes to 0x195940, one byte past this 16-byte entry: the function continues there (portal boundary). 1 build. |
+| [0x0002DD40](near_misses/xb_0002DD40.cpp) Script::ScriptObject_IsA | 27/29 | twin of 0x119A00: game loads the third argument's +0x08 into EAX, mine into ECX. Tried: a struct with +0x08, an int array [2]. 2 builds. |
+| [0x00070EF0](near_misses/xb_00070EF0.cpp) Script::stricmp | 19/21 | twin of 0x024B40: `sub_002FDD41(argv[1], argv[2])`; one register differs. 1 build. |
+| [0x000C6EE0](near_misses/xb_000C6EE0.cpp) sub_000C6EE0 | 11/26 | twin of 0x0C6EC0: two stores into a 12-byte entry by index; mine computes the address differently. 1 build. |
+| [0x000D81F0](near_misses/xb_000D81F0.cpp) sub_000D81F0 | 24/26 | twin of 0x1C69E0: global non-zero and equal to object->+0x50 -> 1 else 0; one instruction differs. 1 build. |
