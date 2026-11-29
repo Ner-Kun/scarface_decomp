@@ -45427,6 +45427,30 @@
       "name": "renderer::DisplayListPrimitive::DisplayListPrimitive",
       "by": "the game's run-time type information, read by the examiner and checked in the code",
       "why": "It stores the vtable 0x3A030C whose type information names renderer::DisplayListPrimitive, and WorldGeoLoader (0x56720) and 0x59370 call it on fresh 0x20-byte blocks (the new[] loop, a stack object): the class's constructor."
+    },
+    "xb:0x0025ADD0": {
+      "name": "pure3d::DrawableContainer::DrawableContainer",
+      "decorated": "??0DrawableContainer@pure3d@@QAE@I@Z",
+      "by": "the game's run-time type information, read by the implementer and checked in the code",
+      "why": "It stores the vtable 0x3D5A54, whose type information names pure3d::DrawableContainer, and returns with ret 4: one argument. pure3d::GeometryLoader::vfunc_06 (0x280030) calls it on a fresh 0x68-byte block right after operator new with a count read from the file, before storing pure3d::Geometry's vtable: the base constructor that takes a count."
+    },
+    "xb:0x002A43C0": {
+      "name": "pure3d::VertexAnimObject::VertexAnimObject",
+      "decorated": "??0VertexAnimObject@pure3d@@QAE@PAVGeometry@1@@Z",
+      "by": "the game's run-time type information, read by the implementer and checked in the code",
+      "why": "It stores the vtable 0x3D9F88, whose type information names pure3d::VertexAnimObject, and returns with ret 4: one argument. pure3d::GeometryLoader::vfunc_06 (0x280030) calls it on a fresh 0x18-byte block right after operator new with the geometry being loaded."
+    },
+    "xb:0x00292C40": {
+      "name": "pure3d::BoneMatrixList::BoneMatrixList",
+      "decorated": "??0BoneMatrixList@pure3d@@QAE@I@Z",
+      "by": "the game's run-time type information, read by the implementer and checked in the code",
+      "why": "It stores the vtable 0x3D8D3C, whose type information names pure3d::BoneMatrixList, and returns with ret 4: one argument. pure3d::PolySkinLoader::vfunc_06 (0x2781B0) calls it on a fresh 0x28-byte block right after operator new with the skin's skeleton's +0x0C plus one."
+    },
+    "xb:0x002A42D0": {
+      "name": "pure3d::VertexAnimObject::VertexAnimObject",
+      "decorated": "??0VertexAnimObject@pure3d@@QAE@PAVPolySkin@1@@Z",
+      "by": "the game's run-time type information, read by the implementer and checked in the code",
+      "why": "It stores the vtable 0x3D9F88, whose type information names pure3d::VertexAnimObject, and returns with ret 4: one argument. pure3d::PolySkinLoader::vfunc_06 (0x2781B0) calls it on a fresh 0x18-byte block right after operator new with the skin being loaded. 0x2A43C0 is the overload for a geometry, so each is named by its exact compiled name."
     }
   },
   "members": {

@@ -253,6 +253,42 @@
    "va": "0x0029FEE0",
    "value": "0x0004037C",
    "why": "A GPU method word, not an address: `mov ecx, 0x4037C` with the value in EDX for the D3D library's push-buffer write 0x32C850 (method in ECX, data in EDX). The value comes from the table 0x45C264, {0x1D00, 0x1D01} = flat or smooth, so it is the shade model's method."
+  },
+  {
+   "file": "default.xbe",
+   "va": "0x00280030",
+   "value": "0x00121201",
+   "why": "A chunk id, not an address: `cmp eax, 0x121201` in the geometry loader's sub-chunk switch, and the same id passed to the loader list (0x240F00) to get the frame-controller loader that reads it."
+  },
+  {
+   "file": "default.xbe",
+   "va": "0x00280030",
+   "value": "0x00121305",
+   "why": "A chunk id, not an address: `cmp eax, 0x121305` in the geometry loader's sub-chunk switch; that case reads a vertex animation's key frames."
+  },
+  {
+   "file": "default.xbe",
+   "va": "0x00280030",
+   "value": "0x00122000",
+   "why": "A chunk id, not an address: `cmp eax, 0x122000` in the geometry loader's sub-chunk switch, beside the ids 0x10003, 0x10004, 0x10020 and 0x10021 of the same switch."
+  },
+  {
+   "file": "default.xbe",
+   "va": "0x002781B0",
+   "value": "0x00121201",
+   "why": "A chunk id, not an address: `cmp eax, 0x121201` in the skin loader's sub-chunk switch, and the same id passed to the loader list (0x240F00) to get the frame-controller loader that reads it."
+  },
+  {
+   "file": "default.xbe",
+   "va": "0x002781B0",
+   "value": "0x00121305",
+   "why": "A chunk id, not an address: `cmp eax, 0x121305` in the skin loader's sub-chunk switch; that case reads a vertex animation's key frames."
+  },
+  {
+   "file": "default.xbe",
+   "va": "0x002781B0",
+   "value": "0x00122000",
+   "why": "A chunk id, not an address: `cmp eax, 0x122000` in the skin loader's sub-chunk switch, beside the ids 0x10003, 0x10004, 0x10020 and 0x10021 of the same switch."
   }
  ]
 }
