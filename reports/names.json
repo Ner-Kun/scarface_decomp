@@ -45541,9 +45541,9 @@
     },
     "xb:0x00277330": {
       "name": "pure3d::CompositeDrawable::ActivePrimitiveList::ActivePrimitiveList",
-      "decorated": "??0ActivePrimitiveList@CompositeDrawable@pure3d@@QAE@I@Z",
+      "decorated": "??0ActivePrimitiveList@CompositeDrawable@pure3d@@QAE@G@Z",
       "by": "the game's run-time type information, read by the implementer and checked in the code",
-      "why": "It stores the vtable 0x3D7668, whose type information names pure3d::CompositeDrawable::ActivePrimitiveList, and takes one argument (ret 4): the constructor from a count. pure3d::CompositeDrawableLoader::vfunc_06 (0x2776F0) calls it on a fresh 0x30-byte block with the element count it read."
+      "why": "It stores the vtable 0x3D7668, whose type information names pure3d::CompositeDrawable::ActivePrimitiveList, and takes one argument (ret 4, read as `movzx edi, word ptr [ebp+8]`): the constructor from an unsigned short count. pure3d::CompositeDrawableLoader::vfunc_06 (0x2776F0) calls it on a fresh 0x30-byte block with the element count it read."
     },
     "xb:0x00278EA0": {
       "name": "pure3d::Skeleton::Skeleton",
@@ -45627,6 +45627,12 @@
       "decorated": "??1CompositeDrawable@pure3d@@UAE@XZ",
       "by": "the game's run-time type information, read by the implementer and checked in the code",
       "why": "It stores the vtable 0x3D75B4, whose type information names pure3d::CompositeDrawable, calls its slot 16, drops its pose, element list and controllers, and ends in pure3d::DrawableHierarchy's destructor (0x280750): the destructor body."
+    },
+    "xb:0x00277540": {
+      "name": "pure3d::CompositeDrawable::ActivePrimitiveList::~ActivePrimitiveList",
+      "decorated": "??1ActivePrimitiveList@CompositeDrawable@pure3d@@UAE@XZ",
+      "by": "the game's run-time type information, read by the implementer and checked in the code",
+      "why": "It stores the vtable 0x3D7668, whose type information names pure3d::CompositeDrawable::ActivePrimitiveList, frees its three lists (the elements destroyed first through 0x2771E0) and ends with core::IRefCount's vtable (0x39E22C) stored, its base parts inline: the destructor body."
     }
   },
   "members": {

@@ -224,7 +224,7 @@ public:
     {
     public:
         static void* operator new(unsigned int size) { return OperatorNew(size); }
-        ActivePrimitiveList(unsigned int count);   // 0x277330
+        ActivePrimitiveList(unsigned short count);   // 0x277330
         void sub_00276310();
         char m_pad04[0x20];
         Struct_002776F0* m_Elements;   // +0x24
