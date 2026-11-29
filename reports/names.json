@@ -35997,6 +35997,12 @@
       "by": "the Hit & Run prototype's linker map, through the retail Xbox build",
       "why": "Hit & Run's 10 July 2003 PS2 prototype has a linker map (SRR2.MAP); its DisplayLine__C10tImageFontP6tImageiiPCUsi pairs with the function at 0x00145730 of Hit & Run's retail Xbox build by the same slot of the class's table of virtual functions in both builds; its parameter list adds up to the bytes the Xbox function's ret removes, and that function pairs with this one by the same slot of the same class's table of virtual functions; the same ret N."
     },
+    "xb:0x0027F4D0": {
+      "name": "pure3d::Texture::Texture",
+      "decorated": "??0Texture@pure3d@@QAE@XZ",
+      "by": "the game's run-time type information, read by the implementer and checked in the code",
+      "why": "It calls pure3d::Entity's constructor (0x242DA0), stores the vtable 0x3D7C80, whose type information names pure3d::Texture, and clears the pddi texture at +0x0C: the default constructor. pure3d::ImageConverter::ImageToTexture (0x298430) calls it on a fresh 0x10-byte block from OperatorNew_Lib."
+    },
     "xb:0x0028BAB0": {
       "name": "pure3d::VectorCamera::GetFOV",
       "by": "the Hit & Run prototype's linker map",
