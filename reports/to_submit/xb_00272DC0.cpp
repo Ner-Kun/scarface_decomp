@@ -152,7 +152,7 @@ template <class T> inline T* Find(EntityStore* store, const char* name)
 class MultiController : public FrameController
 {
 public:
-    MultiController(unsigned int a1, unsigned int a2, unsigned int a3);   // 0x272B20
+    MultiController(unsigned int tracks, float frames, float rate);   // 0x272B20
     virtual void vfunc_07(); virtual void vfunc_08(); virtual void vfunc_09(); virtual void vfunc_10();
     virtual void vfunc_11();
     virtual void vfunc_12();
@@ -191,8 +191,8 @@ void MultiControllerLoader::vfunc_06(MultiController** object, unsigned int* uid
         frames = file->GetUInt();
     if (file->GetUInt())
         frames = 0;
-    unsigned int a2 = file->GetUInt();
-    unsigned int a3 = file->GetUInt();
+    float a2 = file->GetFloat();
+    float a3 = file->GetFloat();
     unsigned int a1 = file->GetUInt();
     MultiController* controller = new MultiController(a1, a2, a3);
     controller->vfunc_06(name);

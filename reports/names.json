@@ -45518,9 +45518,9 @@
     },
     "xb:0x00272B20": {
       "name": "pure3d::MultiController::MultiController",
-      "decorated": "??0MultiController@pure3d@@QAE@III@Z",
+      "decorated": "??0MultiController@pure3d@@QAE@IMM@Z",
       "by": "the game's run-time type information, read by the implementer and checked in the code",
-      "why": "It stores the vtable 0x3D724C, whose type information names pure3d::MultiController, and takes three arguments (ret 0xC): the constructor from three counts read from the file. pure3d::MultiControllerLoader::vfunc_06 (0x272DC0) calls it on a fresh 0x4C-byte block right after operator new."
+      "why": "It stores the vtable 0x3D724C, whose type information names pure3d::MultiController, and takes three arguments (ret 0xC): the constructor from three counts read from the file. pure3d::MultiControllerLoader::vfunc_06 (0x272DC0) calls it on a fresh 0x4C-byte block right after operator new. Its second and third arguments are floats (it loads them with fld and divides by the third), so the compiled name takes (unsigned int, float, float)."
     },
     "xb:0x00254920": {
       "name": "pure3d::ParticleSystem::ParticleSystem",
@@ -45645,6 +45645,24 @@
       "decorated": "??1MultiController@pure3d@@UAE@XZ",
       "by": "the game's run-time type information, read by the implementer and checked in the code",
       "why": "It stores the vtable 0x3D724C, whose type information names pure3d::MultiController, drops its tracks, frees the track list and ends in pure3d::FrameController's destructor (0x2731F0): the destructor body."
+    },
+    "xb:0x002731A0": {
+      "name": "pure3d::FrameController::FrameController",
+      "decorated": "??0FrameController@pure3d@@QAE@XZ",
+      "by": "the game's run-time type information, read by the implementer and checked in the code",
+      "why": "It stores the vtable 0x3D72DC, whose type information names pure3d::FrameController, after pure3d::Entity's constructor, and sets its flags at +0x0C/+0x0D to 0 and 1: the default constructor. pure3d::MultiController's constructor (0x272B20) calls it first."
+    },
+    "xb:0x002731C0": {
+      "name": "pure3d::FrameController::FrameController",
+      "decorated": "??0FrameController@pure3d@@QAE@ABV01@@Z",
+      "by": "the game's run-time type information, read by the implementer and checked in the code",
+      "why": "It stores the vtable 0x3D72DC, whose type information names pure3d::FrameController, after copying the Entity part (0x242DC0), and copies the two flags at +0x0C/+0x0D (ret 4, one argument): the copy constructor. pure3d::MultiController's copy constructor (0x272BE0) calls it first."
+    },
+    "xb:0x00272BE0": {
+      "name": "pure3d::MultiController::MultiController",
+      "decorated": "??0MultiController@pure3d@@QAE@ABV01@@Z",
+      "by": "the game's run-time type information, read by the implementer and checked in the code",
+      "why": "It stores the vtable 0x3D724C, whose type information names pure3d::MultiController, after FrameController's copy constructor (0x2731C0), copies the timing fields and copies each track through its slot 5 (ret 4, one argument): the copy constructor."
     }
   },
   "members": {
