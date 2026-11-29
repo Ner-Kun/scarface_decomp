@@ -45491,6 +45491,12 @@
       "name": "pure3d::VectorCamera::VectorCamera",
       "by": "the game's run-time type information, read by the implementer and checked in the code",
       "why": "It calls its base part (0x28C320), stores the vtable 0x3D50C4, whose type information names pure3d::VectorCamera, and returns this with a plain ret: the default constructor. pure3d::CameraLoader::vfunc_06 (0x27F310) calls it on a fresh 0x100-byte block right after operator new."
+    },
+    "xb:0x00270620": {
+      "name": "pure3d::VertexOffsetExpressionMixer::VertexOffsetExpressionMixer",
+      "decorated": "??0VertexOffsetExpressionMixer@pure3d@@QAE@PAVExpressionGroup@1@@Z",
+      "by": "the game's run-time type information, read by the implementer and checked in the code",
+      "why": "It calls pure3d::Entity's constructor (0x242DA0), stores the vtable 0x3D70B0, whose type information names pure3d::VertexOffsetExpressionMixer, takes one argument (ret 4) and keeps it with a reference: the constructor from an expression group. pure3d::VertexOffsetExpressionMixerLoader::vfunc_06 (0x2706F0) calls it on a fresh 0x34-byte block right after operator new with the group it looked up."
     }
   },
   "members": {
