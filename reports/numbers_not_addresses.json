@@ -361,6 +361,12 @@
    "va": "0x0026D690",
    "value": "0x00019002",
    "why": "A chunk id, not an address: in pure3d::SpriteLoader's texture-image reader (vtable slot 10) the sub-chunk 0x19002 holds the image's data and 0x19003 its file path."
+  },
+  {
+   "file": "default.xbe",
+   "va": "0x0026E310",
+   "value": "0x00019001",
+   "why": "A chunk id, not an address: pure3d::SpriteLoader::vfunc_06 reads each 0x19001 sub-chunk as one of the sprite's texture images (through its slot 10) and a 0x3510 sub-chunk as its single image."
   }
  ]
 }

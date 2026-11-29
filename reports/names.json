@@ -45503,6 +45503,18 @@
       "decorated": "??0ExpressionGroup@pure3d@@QAE@I@Z",
       "by": "the game's run-time type information, read by the implementer and checked in the code",
       "why": "It stores the vtable 0x3D7048, whose type information names pure3d::ExpressionGroup, and takes one argument (ret 4): the constructor from a count. pure3d::ExpressionGroupLoader::vfunc_06 (0x26FA30) calls it on a fresh 0x28-byte block right after operator new with the count it read."
+    },
+    "xb:0x0026E1E0": {
+      "name": "pure3d::Sprite::Sprite",
+      "decorated": "??0Sprite@pure3d@@QAE@PAVImage@1@PAVShader@1@HIIPAVImageConverter@1@@Z",
+      "by": "the game's run-time type information, read by the implementer and checked in the code",
+      "why": "It stores the vtable 0x3D6E94, whose type information names pure3d::Sprite, and takes six arguments (ret 0x18): the constructor from one image. pure3d::SpriteLoader::vfunc_06 (0x26E310) calls it on a fresh 0x9C-byte block right after operator new with the image, its shader, 1, the two sizes and the loader's image converter."
+    },
+    "xb:0x0026DB80": {
+      "name": "pure3d::Sprite::Sprite",
+      "decorated": "??0Sprite@pure3d@@QAE@PAPAVImage@1@IIIPAVShader@1@HIIPAVImageConverter@1@@Z",
+      "by": "the game's run-time type information, read by the implementer and checked in the code",
+      "why": "It stores the vtable 0x3D6E94, whose type information names pure3d::Sprite, and takes nine arguments (ret 0x24): the constructor from a list of images. pure3d::SpriteLoader::vfunc_06 (0x26E310) calls it on a fresh 0x9C-byte block right after operator new with the image list and its count."
     }
   },
   "members": {
