@@ -45574,6 +45574,12 @@
       "decorated": "??1ExpressionGroup@pure3d@@UAE@XZ",
       "by": "the game's run-time type information, read by the implementer and checked in the code",
       "why": "It stores the vtable 0x3D7048, whose type information names pure3d::ExpressionGroup, drops the group's expressions, frees its two lists and ends in core::IRefCount's destructor (0x2A6940): the destructor body, called by the deleting destructor in slot 3 (0x26FC00)."
+    },
+    "xb:0x00270470": {
+      "name": "pure3d::VertexOffsetExpressionMixer::~VertexOffsetExpressionMixer",
+      "decorated": "??1VertexOffsetExpressionMixer@pure3d@@UAE@XZ",
+      "by": "the game's run-time type information, read by the implementer and checked in the code",
+      "why": "It stores the vtable 0x3D70B0, whose type information names pure3d::VertexOffsetExpressionMixer, frees the mixer's three lists (the last through 0x270440), drops its expression group and ends in core::IRefCount's destructor (0x2A6940): the destructor body."
     }
   },
   "members": {
