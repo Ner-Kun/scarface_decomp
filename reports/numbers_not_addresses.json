@@ -289,6 +289,12 @@
    "va": "0x002781B0",
    "value": "0x00122000",
    "why": "A chunk id, not an address: `cmp eax, 0x122000` in the skin loader's sub-chunk switch, beside the ids 0x10003, 0x10004, 0x10020 and 0x10021 of the same switch."
+  },
+  {
+   "file": "default.xbe",
+   "va": "0x002422C0",
+   "value": "0x0001FC00",
+   "why": "A bit mask, not an address: `and edx, 0x1fc00; or edx, 0x200; shr edx, 9` takes bits 10..16 of the key (with bit 9 set) as the hash table's probe step."
   }
  ]
 }
