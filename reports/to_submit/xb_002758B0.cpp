@@ -1,7 +1,7 @@
 // verify: python portal/verify.py reports/to_submit/xb_002758B0.cpp --va 0x002758B0 --bin xb --match '??1Animation'
 // bin: xb
 // va: 0x002758B0
-// what: Takes an animation apart: deletes (or, when pooled, drops) its groups, frees its channel and group lists, drops its pool, then runs the reference-count teardown.
+// what: Takes an animation apart: deletes or drops its groups, frees its channel and group lists, drops its pool, then runs the reference-count teardown.
 // unit: U19 (Animation + AnimationGroup + AnimationLoader + the FrameController family)
 // tool: Claude Opus 5.5 (from the bytes)
 

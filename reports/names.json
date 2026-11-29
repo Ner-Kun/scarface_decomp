@@ -45610,6 +45610,12 @@
       "decorated": "??1Sprite@pure3d@@UAE@XZ",
       "by": "the game's run-time type information, read by the implementer and checked in the code",
       "why": "It stores the vtable 0x3D6E94, whose type information names pure3d::Sprite, lets go of the sprite's shader (0x26D2D0), drops its images, frees its lists and ends in pure3d::DrawablePrimitive's destructor (0x25D0C0): the destructor body."
+    },
+    "xb:0x00280750": {
+      "name": "pure3d::DrawableHierarchy::~DrawableHierarchy",
+      "decorated": "??1DrawableHierarchy@pure3d@@UAE@XZ",
+      "by": "the game's run-time type information, read by the implementer and checked in the code",
+      "why": "It stores the vtable 0x3D7DA4, whose type information names pure3d::DrawableHierarchy, drops the reference at +0x0C and jumps to core::IRefCount's destructor (0x2A6940): the destructor body."
     }
   },
   "members": {

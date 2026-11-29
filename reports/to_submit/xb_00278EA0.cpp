@@ -1,7 +1,7 @@
 // verify: python portal/verify.py reports/to_submit/xb_00278EA0.cpp --va 0x00278EA0 --bin xb --match '??0Skeleton'
 // bin: xb
 // va: 0x00278EA0
-// what: Sets up a skeleton for the given numbers of joints, partitions and limbs: one block for the joints' matrices, ids and parents, and a cleared joint set per partition and limb.
+// what: Sets up a skeleton for its joint, partition and limb counts: one block for the joint matrices, ids and parents, and a cleared joint set per partition and limb.
 // unit: U4 (Skeleton + SkeletonLoader)
 // tool: Claude Opus 5.5 (from the bytes)
 
