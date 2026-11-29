@@ -45461,6 +45461,21 @@
       "name": "pure3d::PrimGroupLoader::PrimGroupLoader",
       "by": "the game's run-time type information, read by the implementer and checked in the code",
       "why": "It calls the pure3d::RenderObjectLoader constructor (0x25A4B0), clears the fields at +0x08..+0x28, stores the vtable 0x3D8D9C, whose type information names pure3d::PrimGroupLoader, sets +0x11 to 1 and +0x18 and +0x1C to all bits, and returns this with a plain ret: the default constructor. The two loaders' constructors call it (0x277ED1, 0x280001)."
+    },
+    "xb:0x00298410": {
+      "name": "pure3d::ImageConverter::ImageConverter",
+      "by": "the game's run-time type information, read by the implementer and checked in the code",
+      "why": "It stores the vtable 0x3D9230, whose type information names pure3d::ImageConverter, and returns this with a plain ret: the default constructor. The texture and sprite loaders' constructors (0x27FD40, 0x26E0F0) call it on a fresh 4-byte block right after operator new."
+    },
+    "xb:0x00263C90": {
+      "name": "pure3d::ImageLoader::ImageLoader",
+      "by": "the game's run-time type information, read by the implementer and checked in the code",
+      "why": "It stores the vtable 0x3D6404, whose type information names pure3d::ImageLoader, over the inline SimpleChunkHandler part (chunk 0x19001), and returns this with a plain ret: the default constructor. The sprite loader's constructor (0x26E0F0) calls it right after operator new; the loader factory 0x4C8B0 calls it for the loader it registers."
+    },
+    "xb:0x0028AED0": {
+      "name": "pure3d::ChannelLoader::ChannelLoader",
+      "by": "the game's run-time type information, read by the implementer and checked in the code",
+      "why": "It stores the vtable 0x3D8240, whose type information names pure3d::ChannelLoader, and returns this with a plain ret: the default constructor. pure3d::AnimationLoader's constructor (0x2761F0) calls it on a fresh 0x4C-byte block right after operator new."
     }
   },
   "members": {

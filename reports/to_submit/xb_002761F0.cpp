@@ -41,7 +41,8 @@ public:
 class ChannelLoader : public core::IRefCount
 {
 public:
-    ChannelLoader* sub_0028AED0();   // its constructor
+    ChannelLoader();   // 0x28AED0
+    static void* operator new(unsigned int size) { return OperatorNew(size); }
     char m_pad04[0x48];
 };
 
@@ -59,8 +60,7 @@ public:
 AnimationLoader::AnimationLoader()
     : SimpleChunkHandler(0x121000), m_Channels(0), m_Field18(0), m_Field1C(-1), m_Field20(0)
 {
-    ChannelLoader* p = (ChannelLoader*)OperatorNew(sizeof(ChannelLoader));
-    m_Channels = p ? p->sub_0028AED0() : 0;
+    m_Channels = new ChannelLoader;
     m_Channels->vfunc_00();
 }
 

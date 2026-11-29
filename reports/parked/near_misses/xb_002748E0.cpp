@@ -4,6 +4,8 @@
 // tool: Claude Opus 5.5 (from the bytes)
 
 extern "C" void* __cdecl OperatorNew(unsigned int size);   // 0x27590
+extern "C" void* __cdecl memset(void* dst, int value, unsigned int size);
+#pragma intrinsic(memset)
 
 namespace core {
 struct IRefCount
@@ -64,13 +66,6 @@ public:
 // Up to four handlers.
 struct HandlerList
 {
-    HandlerList()
-    {
-        m_Handlers[0] = 0;
-        m_Handlers[1] = 0;
-        m_Handlers[2] = 0;
-        m_Handlers[3] = 0;
-    }
     FrameControllerHandler* m_Handlers[4];
 };
 
@@ -96,6 +91,7 @@ public:
 FrameControllerLoader::FrameControllerLoader()
     : SimpleChunkHandler(0x121201), m_HandlerCount(0)
 {
+    memset(&m_List, 0, sizeof(m_List));
     AddHandler(new DefaultFrameControllerHandler);
 }
 

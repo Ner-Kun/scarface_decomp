@@ -38,7 +38,8 @@ public:
     int m_Field10;            // +0x10
 };
 
-// The 0xA4-byte object 0x2629A0 sets up.
+// The 0xA4-byte object 0x2629A0 sets up. It stores no vtable of its own (it builds the image
+// handlers), so with no type information to name it by it is made and called by address (I104).
 class Class_002629A0
 {
 public:
@@ -46,12 +47,12 @@ public:
     char m_pad00[0xA4];
 };
 
-// The 4-byte object 0x298410 sets up.
-class Class_00298410
+class ImageConverter
 {
 public:
-    Class_00298410* sub_00298410();
-    char m_pad00[0x04];
+    ImageConverter();   // 0x298410
+    static void* operator new(unsigned int size) { return OperatorNew(size); }
+    virtual void vfunc_00();
 };
 
 class TextureLoader : public SimpleChunkHandler
@@ -60,7 +61,7 @@ public:
     TextureLoader();
     virtual void vfunc_02();
     Class_002629A0* m_Field14;   // +0x14
-    Class_00298410* m_Field18;   // +0x18
+    ImageConverter* m_Field18;   // +0x18
 };
 
 TextureLoader::TextureLoader()
@@ -68,8 +69,7 @@ TextureLoader::TextureLoader()
 {
     Class_002629A0* p = (Class_002629A0*)OperatorNew(sizeof(Class_002629A0));
     m_Field14 = p ? p->sub_002629A0() : 0;
-    Class_00298410* q = (Class_00298410*)OperatorNew(sizeof(Class_00298410));
-    m_Field18 = q ? q->sub_00298410() : 0;
+    m_Field18 = new ImageConverter;
 }
 
 }
