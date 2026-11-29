@@ -164,14 +164,36 @@ void Weapon::sub_00011000() { m_ammo = 0; Reload(); }      // Reload is checked 
 ```
 
 A name nobody has tied to an address is not checked, so the portal won't keep a cleaned-up version that
-calls one; add the name to `reports/names.json` first. A constructor is checked the same way once
-names.json names it `Class::Class` (`pure3d::ShadowMeshTopology::ShadowMeshTopology`), so `new T(...)`
-can be written where the game calls one right after operator new, and a destructor once it is named
-`Class::~Class`. Two calls are checked by the registry instead of a name: one to the compiler's own
-array helper (`??_H`, the vector constructor iterator) where the game's call goes to the registry entry
-matched as that helper, and one to an argument-less destructor where the game's call goes to a one-byte
-`ret` (the linker folds every empty function into one copy, so that address keeps another function's name).
+calls one; add the name to `reports/names.json` first.
+
+Constructors and destructors:
+
+* A **default constructor** is checked once names.json names it `Class::Class`, so `new T` can be written
+  where the game calls one right after operator new.
+* A constructor **with arguments** is checked only by its exact compiled name. One `Class::Class` cannot say
+  which overload is at the address, so give the entry `"decorated": "??0ShadowMeshTopology@pure3d@@QAE@II@Z"`.
+  An entry may carry a `decorated` name for any function; it is then looked up by that name only. So two
+  overloads can share one `name` (`pure3d::Shader::Shader` at 0x255CD0 with no arguments and at 0x255D10
+  with `"decorated": "??0Shader@pure3d@@QAE@PBDH@Z"`): the check refuses a shared name only when two of
+  the entries give no `decorated` name or the same one.
+* names.json's `Class::~Class` is the **scalar deleting destructor** (`??_G`, the one that takes the delete
+  flag). A call to the plain destructor (`??1`) is never checked against that address.
+
+Two calls are checked by the registry instead of a name:
+
+* A call to one of the compiler's own array helpers (`??_H`, `??_I`, `??_L`, `??_M`: the vector constructor
+  and destructor iterators). It counts when the game's call goes to the registry entry matched as that same
+  helper. `operator new[]` and `delete[]` are not among them, because a program can replace and overload them.
+* A call to a destructor without arguments, when the game's call goes to a one-byte `ret`. The linker folds
+  every empty function into one copy, so that address keeps another function's name. It does not count when
+  the object file itself defines that destructor with code.
+
 `check` prints each one it accepts this way. Other operators and templates keep their address names for now.
+
+A function the registry has as `__stdcall` can be a member that never reads `this`: its bytes are the same
+either way. Then its callers set ECX first, and only a member call gives that. xb 0x25AAE0 (keep a reference
+in a slot: AddRef the new value, Release the old, store, `ret 8`) is one: all four of its callers (0x271CB0,
+0x27C770, 0x2943EC, 0x294F6E) set ECX, so they call it as `this->sub_0025AAE0(slot, object)`.
 
 In the portal, a matched function shows how many things are left to name. **Ask the AI to name them**
 sends the matched code to your own AI with the names known for what it calls; a version is kept only if

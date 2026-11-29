@@ -26,8 +26,8 @@ from typing import Dict, List, Optional, Set, Tuple
 import lookalikes
 import ps2_overlay
 from msvc_verify import decorated_hint, has_eh_frame
-from sf_binaries import (BinaryImage, Extent, collect_call_targets, function_extent, not_compiled_reason,
-                         settle_overlaps)
+from sf_binaries import (BinaryImage, Extent, collect_call_targets, decoded_targets, function_extent,
+                         not_compiled_reason, settle_overlaps)
 
 # Bumped when the checks that keep data out of the queue change; the portal re-checks older queues.
 CODE_CHECK = 4
@@ -206,6 +206,16 @@ def vtable_methods(img: BinaryImage) -> Dict[int, Tuple[str, int, str]]:
     return out
 
 
+def is_label(img: BinaryImage, va: int, around: int, around_size: int, solid: Set[int], called: Set[int]) -> bool:
+    """True when the start va, inside the function at `around`, is only a jump target of that function: not
+    a solid start (vtable, matched, called from matched code), not the target of any decoded `call`, and
+    jumped to from inside `around` (0x294DC7: the join label inside 0x294D90's prologue, which a byte scan
+    had taken for a function)."""
+    if va in solid or va in called or not (around < va < around + around_size):
+        return False
+    return va in decoded_targets(img, [(around, around_size)])[1].get(around, set())
+
+
 def tier(size: int) -> dict:
     if size < 20:
         return {"tier": "TIER_1_QUICK", "tier_label": "Tier 1: Quick (<20 B)", "est_label": "~5 mins", "lease_minutes": 15}
@@ -275,6 +285,12 @@ def build_queue(binaries: Dict[str, Path], old_queue: Optional[List[dict]] = Non
             lo, hi = PC_PLAINTEXT
             starts = {s for s in starts | calls if lo <= s < hi}
         known = set(calls) | set(vt) | set(kf)
+        # Starts that are functions beyond doubt: in a vtable, proven by an earlier match, verified, or called
+        # by a `call` decoded from verified code. A bounded switch table never runs over one of these.
+        verified_spans = [(int(k.split(":")[1], 16), int(n)) for k, n in verified_keys.items()
+                          if k.startswith(b + ":") and int(n or 0) > 0] if isinstance(verified_keys, dict) else []
+        solid = set(vt) | set(kf) | {va for va, _n in verified_spans}
+        solid |= {t for t in decoded_targets(img, verified_spans)[0] if img.section_of(t)}
         extents = {}
         for i, va in enumerate(sorted(starts)):
             sec = img.section_of(va)
@@ -282,7 +298,7 @@ def build_queue(binaries: Dict[str, Path], old_queue: Optional[List[dict]] = Non
                 continue                        # data, or Xbox XDK / Bink library code
             if va in not_ours and va not in kf and f"{b}:0x{va:08X}" not in (verified_keys or ()):
                 continue                        # the C runtime or XAPILIB, linked into the game's own section
-            e = function_extent(img, va, known)
+            e = function_extent(img, va, known, solid_starts=solid)
             if va in kf:
                 e = Extent(va, int(kf[va]["size"]), True, "size proven by an earlier exact match",
                            has_jump_table=e.has_jump_table if e.ok else False)
@@ -308,15 +324,25 @@ def build_queue(binaries: Dict[str, Path], old_queue: Optional[List[dict]] = Non
         if progress and (resized or false_starts):
             progress(f"{b}: {len(resized):,} functions measured again (they ran over the next one), "
                      f"{len(false_starts):,} false starts left out")
-        # drop starts that sit inside another function unless they are called or in a vtable
+        # drop starts that sit inside another function unless they are called or in a vtable; a start that a
+        # byte scan took for a call target but that only the function around it jumps to is a label in it
+        really_called = decoded_targets(img, [(va, e.size) for va, e in extents.items()])[0]
         ordered = sorted(extents)
         keep = []
-        cover_end = 0
+        cover_end, around = 0, None
+        labels = 0
         for va in ordered:
             if va < cover_end and va not in known:
                 continue
+            if va < cover_end and around is not None and is_label(img, va, around, extents[around].size,
+                                                               solid, really_called):
+                labels += 1
+                continue
             keep.append(va)
-            cover_end = max(cover_end, va + extents[va].size)
+            if va + extents[va].size > cover_end:
+                cover_end, around = va + extents[va].size, va
+        if progress and labels:
+            progress(f"{b}: {labels:,} starts left out as jump labels inside the function around them")
         for va in keep:
             key = f"{b}:0x{va:08X}"
             if key in verified_keys:

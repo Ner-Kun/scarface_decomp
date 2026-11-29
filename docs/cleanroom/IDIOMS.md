@@ -282,4 +282,67 @@ I95. `new T(...)` whose result goes straight into an inline `Assign(T*& slot, T*
      Written out by hand, cl threads the null path differently. With a class-level `static operator new`
      calling the game's allocator, `new T` calls only the constructor (named in names.json; the checker reads
      its `??0` name). [0x259C80, 0x258340]
+I96. When a loop's size test and its element fetch read a list through the same expression, cl keeps the
+     list's begin pointer in a register from the test to the fetch. The game re-reads it every time (a
+     memory operand in `sub reg, [list+begin]`, and a fresh load in the body). Read them through different
+     expressions: `List<T>::Size()` for the count, a free `At(const List<T>*, i)` for the element. That gives
+     the game's loads, and the frame slots the game uses for the loop's locals. [0x56720: 724 -> 1908]
+I97. Identical code at the ends of branches is cross-jumped: cl keeps one copy and jumps to it, entering at
+     whichever instruction the copies agree from. `if (a || b) {X} else if (c) Y; else {X}` writing X twice
+     gives the game's shared tail with the set-up hoisted before the test. The one-condition form
+     (`a || b || !c`) does not. [0x56720: 1908 -> 1918; the four inline pixel-shader sets in 0x29FEE0
+     share one call the same way]
+I98. An inline set-if-changed that hands the device the MEMBER after storing it
+     (`if (m_PixelShader != h) { m_PixelShader = h; D3DDevice_SetPixelShader(m_PixelShader); }`) reloads
+     the member for the call, as the game does. Passing the argument (`...(h)`) keeps it in a register.
+     [0x29FEE0]
+I99. Components of two vectors stored interleaved (`v1[0] = x; w = 1.0f - x; v2[0] = w; v1[1] = x; v2[1] = w;
+     ...`) give the temporary `w` its frame slot and the integer copies the game makes; storing one vector
+     and then the other does not. [0x2C4590]
+I100. An argument computed in a statement of its own (`unsigned uid = sub_0028E510(name);
+     store->vfunc_04(DynamicCaster<T>(), uid);`) is called before the caster temporary's vtable is stored,
+     as in the game. Written inside the call, cl stores the temporary first. [0x295550; 0x2781B0: 184 -> 1241]
+I101. A member cleared through an inline `template <class T> void Release(T*& p) { if (p) { p->vfunc_01();
+     p = 0; } }` keeps a vtable store written before it ahead of the member's load, as in the game's
+     destructors. Written on the member directly, cl hoists the load above the store. [0x294290: 49 -> 60;
+     0x50DB0 is the out-of-line copy of the same helper]
+I102. A constructor written as one (member initialisers in declaration order over an out-of-line base
+     constructor) is scheduled by cl into the game's order, with the vptr store where the game has it. The
+     same stores written by hand in a member function (with a DAT_ vtable store) come out in another
+     order. [0x292C00: 25 -> 58; the loader constructors 0x263C90, 0x27C110, 0x2761F0]
+I103. A small memset of a member array (`memset(m_Handlers, 0, 32)`) expands to `xor eax,eax; lea ecx,[this+off];
+     mov [ecx+k],eax ...`, its own zero and its own pointer register; 64 bytes becomes `rep stosd`. Where
+     the game shows that shape, the memset is in the constructor's BODY (it comes after the members the
+     initialiser list sets). [0x271180, 0x28AED0]
+I104. To call a constructor that is still open (no name to check it by), allocate and call it by address
+     name: `T* p = (T*)OperatorNew(sizeof(T)); m = p ? p->sub_XXXXXXXX() : 0;` gives the same bytes as
+     `m = new T(...)`, the null test and both tails. [0x263C90, 0x27FD40, 0x26E0F0, 0x2761F0]
+I105. An empty argument object passed by reference (an allocator) lands in a parameter's dead slot
+     (`lea eax,[ebp+0xb]`) when its class has a user-written empty constructor; with the implicit one cl
+     gives it a fresh slot and zeroes it. [0x25ADD0]
+I106. A call to memcpy that the game makes as a call (0x2FCDB0) needs `#pragma function(memcpy)`; /O2 makes it
+     intrinsic (rep movsd) otherwise. [0x28AED0, 0x271180]
+I107. Store lookups by name written through one inline template
+     (`template <class T> T* Find(EntityStore* s, const char* n) { unsigned uid = sub_0028E510(n);
+     return (T*)s->vfunc_04(LoadInventory::DynamicCaster<T>(), uid); }`) give every case's caster temporary
+     the same frame slot and let cl cross-jump the store calls into one tail, as the game does; the same
+     lookups written out at each case keep a slot each. [0x272DC0: 1051 -> 988/988; 0x255FE0, 0x2776F0]
+I108. A `switch` lays its cases out in the order the source lists them, whatever their values: write the
+     cases in the order the game's bodies appear (0x19001 before 0x3510). [0x26E310]
+I109. `delete[]` of an array whose element type has a user-written destructor (even an empty one) keeps
+     the count cookie at [p-4] and calls the vector deleting destructor; without one it is a plain
+     operator delete. [0x27D1D0]
+I110. 0x2A9290 is a one-byte `ret`: the debug print, empty in this build. Calls to it stay (cdecl, the
+     caller pops), so write `sub_002A9290("text %s", ...)` with the game's format string. [0x2706F0, 0x279100]
+I111. After an inline `Assign(slot, value)` (AddRef the new, Release the old, store), a test the game makes
+     again on the stored value (`mov eax,edi; test eax,eax` after the store) is a test of the MEMBER in the
+     source (`if (m_PoseController) m_PoseController->...`). Testing the local instead lets cl fold the test
+     away, and the lost test moves the whole function's register choice (EBX/EDI swapped everywhere).
+     [0x2776F0: 923 -> 1310/1310]
+I112. A count the game re-reads from its frame slot on every pass of a loop (`mov eax,[ebp-0x10]; inc;
+     cmp`) is read into an address-taken local (`file->GetData(&count, 1, 4)`); an inline GetUInt() copy
+     lets cl count down in a register and adds a frame slot. [0x275950: frame 0x23C -> 0x234, parked]
+I113. A `static inline` helper that cl keeps out of line can take its argument in EAX (a name copy:
+     `lea eax,[name]; call 0x278820`), the same convention family as I71; the checker accepts the call.
+     [0x279100, parked on the other three copies, which cl inlines]
 ```

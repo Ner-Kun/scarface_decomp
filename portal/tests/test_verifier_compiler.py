@@ -127,3 +127,77 @@ def test_a_call_by_a_known_name_is_checked_against_its_address(tiny_xbe):
     assert unknown.is_exact and unknown.reloc_checked == 0 and unknown.reloc_unverified == 1
     wrong = MV.compare_function(bytes(target), fn, coff, known_names={"Weapon::Reload": 0x11300}, **args)
     assert not wrong.is_exact and "Weapon::Reload" in wrong.reloc_mismatch[0]
+
+
+# ---- calls the registry vouches for, end to end (compile, then compare against a made-up game file) ----
+
+def _game_for(tmp_path, src, match, targets, monkeypatch, entries):
+    """Compile src, then write a game file whose function at 0x11000 is those bytes with each call to a
+    symbol named in `targets` aimed at its address there, each target holding `ret`."""
+    import struct
+    from conftest import make_xbe
+    from sf_binaries import BinaryImage
+    coff, fn = compiled(src, match)
+    code = bytearray(fn.code)
+    for off, si, typ in fn.relocs:
+        name = coff.symbols[si].name
+        if typ == MV.REL_REL32 and name in targets:
+            struct.pack_into("<i", code, off, targets[name] - (0x11000 + off + 4))
+    text = bytes(code) + b"\xCC" * (0x100 - len(code)) + b"\xC3" * 16 + b"\xCC" * 0xF0
+    img = BinaryImage(make_xbe(tmp_path / "default.xbe", [(".text", 0x11000, text, 0x6)]))
+    monkeypatch.setattr(MV, "_registry_entries", lambda image: entries)
+    return bytes(code), img
+
+
+DTOR_DECLARED = "struct G { ~G(); };\nvoid __cdecl f(G* g) { g->~G(); }\n"
+# An inline destructor with code that cl does not inline: the object defines ??1G (a COMDAT) and f calls it
+# when g goes out of scope.
+DTOR_DEFINED = ("#pragma inline_depth(0)\nextern \"C\" void __cdecl release(void*);\n"
+                "struct G { int* p; ~G() { release(p); } };\n"
+                "extern \"C\" void __cdecl sub_00011200(G* g);\n"
+                "void __cdecl f(void) { G g; sub_00011200(&g); }\n")
+
+
+def test_a_declared_empty_destructor_is_vouched_for_by_a_one_byte_ret(tmp_path, monkeypatch):
+    code, img = _game_for(tmp_path, DTOR_DECLARED, "?f@@", {"??1G@@QAE@XZ": 0x11100}, monkeypatch,
+                          {0x11100: {"match": "", "size": 1}})
+    r = MV.verify_submission(DTOR_DECLARED, code, FLAGS, "?f@@", fn_va=0x11000, image=img)
+    assert r["is_exact"] and r["reloc_checked"] == 1 and r["reloc_unverified"] == 0
+
+
+def test_a_destructor_this_object_defines_with_code_is_not_vouched_for(tmp_path, monkeypatch):
+    code, img = _game_for(tmp_path, DTOR_DEFINED, "?f@@",
+                          {"??1G@@QAE@XZ": 0x11100, "_sub_00011200": 0x11200}, monkeypatch,
+                          {0x11100: {"match": "", "size": 1}})
+    coff, fn = compiled(DTOR_DEFINED, "?f@@")
+    called = {coff.symbols[si].name: coff.symbols[si].section for _o, si, _t in fn.relocs}
+    assert called.get("??1G@@QAE@XZ", 0) > 0                 # the test's premise: f calls a ??1G defined here
+    r = MV.verify_submission(DTOR_DEFINED, code, FLAGS, "?f@@", fn_va=0x11000, image=img)
+    assert r["is_exact"] and r["reloc_checked"] == 1 and r["reloc_unverified"] == 1   # sub_00011200 only
+
+
+def test_a_plain_destructor_call_is_not_judged_by_the_deleting_destructors_name(tmp_path, monkeypatch):
+    """names.json's G::~G is the scalar deleting destructor, at another address: a call to the plain ??1G is
+    not checked against it (before, it came out `bad`, so a right match was rejected)."""
+    code, img = _game_for(tmp_path, DTOR_DECLARED, "?f@@", {"??1G@@QAE@XZ": 0x11100}, monkeypatch,
+                          {0x11100: {"match": "", "size": 1}})
+    r = MV.verify_submission(DTOR_DECLARED, code, FLAGS, "?f@@", fn_va=0x11000, image=img,
+                             known_names={"G::~G": 0x11200})
+    assert r["is_exact"] and not r["reloc_mismatch"] and r["reloc_unverified"] == 0
+
+
+CTOR_ARGS = "struct X { X(unsigned int, unsigned int); int a; };\nvoid __cdecl f(void) { X x(1, 2); }\n"
+
+
+def test_a_constructor_with_arguments_needs_its_exact_name(tmp_path, monkeypatch):
+    """One `X::X` cannot say which overload is at an address; names.json's "decorated" name can."""
+    code, img = _game_for(tmp_path, CTOR_ARGS, "?f@@", {"??0X@@QAE@II@Z": 0x11100}, monkeypatch, {})
+    loose = MV.verify_submission(CTOR_ARGS, code, FLAGS, "?f@@", fn_va=0x11000, image=img,
+                                 known_names={"X::X": 0x11100})
+    assert loose["is_exact"] and loose["reloc_checked"] == 0 and loose["reloc_unverified"] == 1
+    exact = MV.verify_submission(CTOR_ARGS, code, FLAGS, "?f@@", fn_va=0x11000, image=img,
+                                 known_names={"??0X@@QAE@II@Z": 0x11100})
+    assert exact["is_exact"] and exact["reloc_checked"] == 1 and exact["reloc_unverified"] == 0
+    wrong = MV.verify_submission(CTOR_ARGS, code, FLAGS, "?f@@", fn_va=0x11000, image=img,
+                                 known_names={"??0X@@QAE@II@Z": 0x11104})
+    assert not wrong["is_exact"] and wrong["reloc_mismatch"]

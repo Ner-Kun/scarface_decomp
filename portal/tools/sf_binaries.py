@@ -253,6 +253,31 @@ def instruction_starts(img: "BinaryImage", start: int, size: int) -> Dict[int, i
     return seen
 
 
+def decoded_targets(img: "BinaryImage", spans) -> Tuple[Set[int], Dict[int, Set[int]]]:
+    """Decode each (start, size) span from its start and return (the targets of its `call rel32`
+    instructions, {start: the targets of its jumps}). A linear decode: a jump table inside a span reads as
+    instructions too, which can only add targets to a span's own jumps, never take a real one away."""
+    from capstone import x86_const as X
+    md = _cs()
+    calls: Set[int] = set()
+    jumps: Dict[int, Set[int]] = {}
+    for start, size in spans:
+        blob = img.read(start, size)
+        if not blob:
+            continue
+        own: Set[int] = set()
+        for insn in md.disasm(blob, start):
+            if not insn.operands or insn.operands[0].type != X.X86_OP_IMM:
+                continue
+            tgt = insn.operands[0].imm & 0xFFFFFFFF
+            if insn.mnemonic == "call":
+                calls.add(tgt)
+            elif insn.mnemonic.startswith("j"):
+                own.add(tgt)
+        jumps[start] = own
+    return calls, jumps
+
+
 def settle_overlaps(img: "BinaryImage", sizes: Dict[int, int], certain: Set[int], called: Set[int],
                     proven: Set[int]) -> Tuple[Dict[int, int], Set[int]]:
     """Where one function's bytes run over the start of another, work out which of the two is wrong.
@@ -325,16 +350,21 @@ def collect_call_targets(img: BinaryImage) -> Set[int]:
 
 
 def function_extent(img: BinaryImage, start: int, known_starts: Optional[Set[int]] = None,
-                    max_size: int = 0x4000) -> Extent:
+                    max_size: int = 0x4000, solid_starts: Optional[Set[int]] = None) -> Extent:
     """
     Size a function by recursive descent: follow conditional and unconditional jumps that stay
     inside the function, stop paths at ret / int3 / jumps to other known function starts, and
     include jump tables MSVC places right after the code.
+
+    solid_starts: starts that are functions beyond doubt (in a vtable, matched, or called from matched
+    code). A byte index table bounded by its switch's own `cmp` runs over the other known starts (a call
+    found by byte scan can land inside one), but always stops at a solid one.
     """
     import capstone
     from capstone import x86_const as X
 
     known_starts = known_starts or set()
+    solid_starts = solid_starts or set()
     sec = img.section_of(start)
     if not sec:
         return Extent(start, 0, False, "address not in any section")
@@ -358,20 +388,31 @@ def function_extent(img: BinaryImage, start: int, known_starts: Optional[Set[int
 
     idx_tables: List[int] = []
     idx_count: Dict[int, int] = {}          # index table -> its length, from the switch's own bound check
+    idx_cases: Dict[int, int] = {}          # index table -> entries of the dword table its switch jumps through
     while work:
         addr = work.pop()
         if addr in seen or not (start <= addr < limit):
             continue
-        last_cmp = None                     # `cmp reg, N` (then `ja default`) bounds the index table at N + 1
+        # The switch's bound: `cmp reg, N` straight followed by `ja default` (or `jbe`), then within a few
+        # instructions `movzx reg2, byte [reg + IDX]` on that same register. Only then does N + 1 bound the index
+        # table; any other cmp on the path says nothing about it.
+        cmp_seen = None                     # (register, N) of the instruction just before
+        bound = None                        # (register, N, instructions since the ja)
+        pending_idx = None                  # the index table read on this path, for the jmp that follows
         for insn in md.disasm(blob[addr - start:], addr):
             if insn.address in seen:
                 break
             seen.add(insn.address)
             end = max(end, insn.address + insn.size)
             mn = insn.mnemonic
+            if bound is not None:
+                bound = (bound[0], bound[1], bound[2] + 1) if bound[2] < 4 else None
+            if mn in ("ja", "jbe") and cmp_seen is not None:
+                bound = (cmp_seen[0], cmp_seen[1], 0)
+            cmp_seen = None
             if mn == "cmp" and len(insn.operands) == 2 and insn.operands[0].type == X.X86_OP_REG \
                     and insn.operands[1].type == X.X86_OP_IMM:
-                last_cmp = insn.operands[1].imm & 0xFFFFFFFF
+                cmp_seen = (insn.operands[0].reg, insn.operands[1].imm & 0xFFFFFFFF)
             if mn in ("ret", "retf", "iret", "hlt"):
                 break
             if mn == "int3":
@@ -383,8 +424,9 @@ def function_extent(img: BinaryImage, start: int, known_starts: Optional[Set[int
                 d = m.disp & 0xFFFFFFFF
                 if insn.operands[1].size == 1 and m.base != 0 and start <= d < limit:
                     idx_tables.append(d)        # switch byte-index table
-                    if last_cmp is not None and last_cmp < 0x400:
-                        idx_count[d] = max(idx_count.get(d, 0), last_cmp + 1)
+                    pending_idx = d
+                    if bound is not None and bound[0] in (m.base, m.index) and bound[1] < 0x400:
+                        idx_count[d] = max(idx_count.get(d, 0), bound[1] + 1)
             if insn.group(capstone.CS_GRP_JUMP):
                 op = insn.operands[0] if insn.operands else None
                 if op is not None and op.type == X.X86_OP_IMM:
@@ -414,6 +456,8 @@ def function_extent(img: BinaryImage, start: int, known_starts: Optional[Set[int
                             n += 1
                         if n:
                             tables.append((tva, tva + 4 * n))
+                            if pending_idx is not None:
+                                idx_cases[pending_idx] = max(idx_cases.get(pending_idx, 0), n)
                 break                           # indirect jmp ends this path
 
     if bad:
@@ -431,14 +475,16 @@ def function_extent(img: BinaryImage, start: int, known_starts: Optional[Set[int
             if end <= tva <= end + 3 and tend > end:    # alignment padding before the table
                 end, grew = tend, True
         for itv in sorted(set(idx_tables)):
-            if end <= itv <= end + 3 and n_cases:
+            cases = idx_cases.get(itv, n_cases)     # the cases of this switch's own dword table
+            if end <= itv <= end + 3 and cases:
                 k = 0
-                bound = idx_count.get(itv)
+                count = idx_count.get(itv)
                 # with the switch's bound known, every entry is the table's; without it, read until a byte is
                 # not a case number or a known start (which can be a false one: a call found by byte scan)
-                while itv + k < limit and (bound is not None or (itv + k) not in known_starts):
+                while itv + k < limit and (itv + k) not in solid_starts \
+                        and (count is not None or (itv + k) not in known_starts):
                     b = img.read(itv + k, 1)
-                    if not b or b[0] >= n_cases or (bound is not None and k >= bound):
+                    if not b or b[0] >= cases or (count is not None and k >= count):
                         break
                     k += 1
                 if itv + k > end:

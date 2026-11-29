@@ -142,15 +142,26 @@ def test_names_are_read_off_compiled_symbols_only_when_that_takes_no_guessing():
     assert q("?Reload@Weapon@game@@QAEXXZ") == "game::Weapon::Reload"
     assert q("?Tick@@YAXXZ") == "Tick" and q("_Tick") == "Tick" and q("_Tick@8") == "Tick"
     assert q("@Tick@12") == "Tick" and q("@@Tick") is None   # extern "C" __fastcall
-    assert q("??0Weapon@@QAE@XZ") == "Weapon::Weapon"     # a constructor, as names.json writes one
-    assert q("??0ShadowMeshTopology@pure3d@@QAE@II@Z") == "pure3d::ShadowMeshTopology::ShadowMeshTopology"
+    assert q("??0Weapon@@QAE@XZ") == "Weapon::Weapon"     # the default constructor, as names.json writes one
+    assert q("??0Glyph@pure3d@@QAE@XZ") == "pure3d::Glyph::Glyph"
+    # a constructor with arguments: `X::X` cannot say which overload, so only an exact "decorated" entry counts
+    assert q("??0ShadowMeshTopology@pure3d@@QAE@II@Z") is None and q("??0Weapon@@QAE@ABV0@@Z") is None
     assert q("??0?$List@H@@QAE@XZ") is None               # a template's constructor
-    assert q("??1Weapon@@QAE@XZ") == "Weapon::~Weapon"    # a destructor, read the same way
-    assert q("??1Glyph@pure3d@@QAE@XZ") == "pure3d::Glyph::~Glyph"
-    assert q("??1?$List@H@@QAE@XZ") is None and q("??2@YAPAXI@Z") is None   # a template's, operator new
+    # names.json's X::~X is the scalar deleting destructor (it takes the delete flag); the plain one is not it
+    assert q("??_GFlowClient@@UAEPAXI@Z") == "FlowClient::~FlowClient"
+    assert q("??_GGlyph@pure3d@@QAEPAXI@Z") == "pure3d::Glyph::~Glyph"
+    assert q("??1FlowClient@@UAE@XZ") is None and q("??1Glyph@pure3d@@QAE@XZ") is None
+    assert q("??_G?$List@H@@UAEPAXI@Z") is None and q("??2@YAPAXI@Z") is None   # a template's, operator new
+    assert q("??_EFlowClient@@UAEPAXI@Z") is None          # the vector deleting destructor is not named so
     assert q("?Get@?$List@H@@QAEHXZ") is None             # a template
     assert q("?Fire@Weapon@1@QAEXXZ") is None             # a back-reference in the scope
     assert q("__imp__Sleep@4") is None and q("sub_00011000") is None
+
+
+def _registry(monkeypatch, entries):
+    """The registry's default.xbe entries, for registry_vouches, without reading the real registry."""
+    monkeypatch.setattr(MV, "_registry_entries",
+                        lambda image: entries if image.path.name.lower() == "default.xbe" else {})
 
 
 class _FakeImage:
@@ -168,7 +179,7 @@ def test_the_registry_vouches_for_a_compiler_helper_only_as_itself(monkeypatch):
     was matched as that helper: same file, that exact address, `match` equal to the helper's token."""
     entries = {0x12380: {"match": "??_H", "size": 48}, 0x12400: {"match": "??_I", "size": 40},
                0x13000: {"match": "", "size": 48}}
-    monkeypatch.setattr(MV, "_REGISTRY_BY_FILE", {"": {}, "default.xbe": entries})
+    _registry(monkeypatch, entries)
     img = _FakeImage("default.xbe", {})
     h = "??_H@YGXPAXIHP6EPAX0@Z@Z"
     assert MV.registry_vouches(h, img, 0x12380) == "??_H"
@@ -186,7 +197,7 @@ def test_the_registry_vouches_for_an_empty_destructor_folded_into_a_bare_ret(mon
     function into one copy, so that address has another function's name in the registry."""
     entries = {0x2A9290: {"match": "", "size": 1}, 0x2A92A0: {"match": "", "size": 1},
                0x2A92B0: {"match": "", "size": 3}}
-    monkeypatch.setattr(MV, "_REGISTRY_BY_FILE", {"": {}, "default.xbe": entries})
+    _registry(monkeypatch, entries)
     img = _FakeImage("default.xbe", {0x2A9290: b"\xC3", 0x2A92A0: b"\xCC", 0x2A92B0: b"\xC2\x04\x00"})
     d = "??1Glyph@pure3d@@QAE@XZ"
     assert MV.registry_vouches(d, img, 0x2A9290)                       # accepted, with the reason
@@ -196,6 +207,83 @@ def test_the_registry_vouches_for_an_empty_destructor_folded_into_a_bare_ret(mon
     assert MV.registry_vouches("??1Glyph@pure3d@@QAE@H@Z", img, 0x2A9290) == ""   # takes an argument
     assert MV.registry_vouches("??1Glyph@pure3d@@UAE@XZ", img, 0x2A9290) == ""    # virtual
     assert MV.registry_vouches("?Reset@Glyph@pure3d@@QAEXXZ", img, 0x2A9290) == ""  # not a destructor
+
+
+def test_only_the_compilers_own_array_helpers_are_vouched_for(monkeypatch):
+    """operator new[] / delete[] (??_U / ??_V) can be replaced and overloaded by a program, so an entry matched
+    as one of them says nothing about another overload; the iterators the compiler writes itself can be."""
+    entries = {0x25400: {"match": "??_I", "size": 40}, 0x30000: {"match": "??_U", "size": 12},
+               0x30100: {"match": "??_V", "size": 9}}
+    _registry(monkeypatch, entries)
+    img = _FakeImage("default.xbe", {})
+    assert MV.registry_vouches("??_I@YGXPAXIHP6EXPAX@Z@Z", img, 0x25400) == "??_I"
+    assert MV.registry_vouches("??_U@YAPAXI@Z", img, 0x30000) == ""
+    assert MV.registry_vouches("??_U@YAPAXIW4HeapID@@@Z", img, 0x30000) == ""
+    assert MV.registry_vouches("??_V@YAXPAX@Z", img, 0x30100) == ""
+
+
+def test_an_empty_destructor_is_not_vouched_for_when_this_object_defines_a_body(monkeypatch):
+    """When the object file itself defines ??1X with real code (an inline destructor cl did not inline), that
+    code is what gets linked, not the game's folded `ret`, so the registry cannot vouch for it."""
+    _registry(monkeypatch, {0x2A9290: {"match": "", "size": 1}})
+    img = _FakeImage("default.xbe", {0x2A9290: b"\xC3"})
+    d = "??1Glyph@pure3d@@QAE@XZ"
+    assert MV.registry_vouches(d, img, 0x2A9290)                        # only declared here
+    assert MV.registry_vouches(d, img, 0x2A9290, b"\xC3")               # defined here, and empty
+    assert MV.registry_vouches(d, img, 0x2A9290, b"\x8B\x01\x50\xE8\x00\x00\x00\x00\x59\xC3") == ""
+
+
+def test_the_registry_is_read_by_game_file_and_again_when_it_changes(monkeypatch, tmp_path):
+    import json
+    import time
+    reg = tmp_path / "verified_registry.json"
+    def write(entries):
+        reg.write_text(json.dumps({"binaries": {"xb": {"file": "Default.XBE"}, "pc": {"file": "Scarface.exe"},
+                                                "ps2": {"name": "PS2 game"}},
+                                   "entries": entries}), encoding="utf-8")
+    write({"xb:0x00012380": {"bin": "xb", "va": "0x00012380", "match": "??_H", "size": 48},
+           "pc:0x00401000": {"bin": "pc", "va": "0x00401000", "size": 1},
+           "ps2:0x00100000": {"bin": "ps2", "va": "0x00100000", "size": 4},
+           "xb:bad": {"bin": "xb", "va": "zz", "size": 4}})
+    monkeypatch.setattr(MV, "REGISTRY_FILE", reg)
+    monkeypatch.setattr(MV, "_REGISTRY_CACHE", {"stamp": None, "by_file": {}})
+    xb, pc, other = _FakeImage("default.xbe", {}), _FakeImage("SCARFACE.EXE", {}), _FakeImage("game.xbe", {})
+    assert MV._registry_entries(xb) == {0x12380: {"match": "??_H", "size": 48}}   # name matched without case
+    assert set(MV._registry_entries(pc)) == {0x401000}
+    assert MV._registry_entries(other) == {}                                       # PS2 has no file: left out
+    time.sleep(0.01)
+    write({"xb:0x00025400": {"bin": "xb", "va": "0x00025400", "match": "??_I", "size": 40}})
+    assert set(MV._registry_entries(xb)) == {0x25400}                              # the new file is read
+
+
+def test_names_json_can_give_the_exact_compiled_name():
+    import names as N
+    data = {"names": {"xb:0x00257AD0": {"name": "pure3d::ShadowMeshTopology::ShadowMeshTopology",
+                                        "decorated": "??0ShadowMeshTopology@pure3d@@QAE@II@Z"},
+                      "xb:0x00257970": {"name": "pure3d::ShadowMeshVertices::ShadowMeshVertices"}}}
+    got = N.addresses(data, "xb")
+    assert got["??0ShadowMeshTopology@pure3d@@QAE@II@Z"] == 0x257AD0
+    assert "pure3d::ShadowMeshTopology::ShadowMeshTopology" not in got   # looked up by its exact name only
+    assert got["pure3d::ShadowMeshVertices::ShadowMeshVertices"] == 0x257970
+    assert "??0ShadowMeshVertices@pure3d@@QAE@II@Z" not in got
+    # two overloads share the C++ name: the default one by name, the other by its exact compiled name
+    two = {"schema": N.SCHEMA, "names": {
+        "xb:0x00255CD0": {"name": "pure3d::Shader::Shader", "by": "someone", "why": "its vtable's type information"},
+        "xb:0x00255D10": {"name": "pure3d::Shader::Shader", "decorated": "??0Shader@pure3d@@QAE@PBDH@Z",
+                          "by": "someone", "why": "its vtable's type information"}}}
+    got = N.addresses(two, "xb")
+    assert got["pure3d::Shader::Shader"] == 0x255CD0 and got["??0Shader@pure3d@@QAE@PBDH@Z"] == 0x255D10
+    assert not [p for p in N.problems(two) if "already the name" in p]
+    same = {"schema": N.SCHEMA, "names": {k: dict(v, decorated=None) if "decorated" in v else v
+                                          for k, v in two["names"].items()}}
+    for v in same["names"].values():
+        v.pop("decorated", None)
+    assert [p for p in N.problems(same) if "already the name" in p]
+    entry = {"name": "pure3d::Topology::Topology", "by": "someone", "why": "its vtable's type information"}
+    ok = {"schema": N.SCHEMA, "names": {"xb:0x00257AD0": dict(entry, decorated="??0Topology@pure3d@@QAE@II@Z")}}
+    bad = {"schema": N.SCHEMA, "names": {"xb:0x00257AD0": dict(entry, decorated="Topology(int, int)")}}
+    assert not [p for p in N.problems(ok) if "decorated" in p]
+    assert [p for p in N.problems(bad) if "decorated" in p]
 
 
 def test_an_adjustor_thunk_is_found_without_its_name():
@@ -254,6 +342,83 @@ def test_function_extent_takes_every_table_of_two_switches():
     assert e.ok and e.has_jump_table and e.size == 0x30
 
 
+def _walk_image(base, code):
+    from types import SimpleNamespace as NS
+    sec = NS(va=base, raw_size=len(code), vsize=len(code))
+    return NS(section_of=lambda va: sec if base <= va < base + len(code) else None,
+              read=lambda va, n: code[va - base:va - base + n] if base <= va < base + len(code) else None)
+
+
+def test_a_bounded_index_table_stops_at_a_solid_start_but_not_at_a_soft_one():
+    """A start that is a function beyond doubt (vtable, matched, called from matched code) ends even a table
+    its switch bounds; a byte-scan call target there (soft) does not (0x92F48 inside 0x92EA0's table)."""
+    import struct
+    from sf_binaries import function_extent
+    base = 0x11000
+    T, IDX, A, B = base + 0x20, base + 0x28, base + 0x1C, base + 0x1D
+    code = (bytes.fromhex("3DFE000000" "7712") + b"\x0F\xB6\x80" + struct.pack("<I", IDX)
+            + b"\xFF\x24\x85" + struct.pack("<I", T) + b"\xC3" * 9 + b"\xCC\xCC"
+            + struct.pack("<II", A, B) + bytes([0, 1] + [1] * 253) + b"\xCC" * 16)
+    img = _walk_image(base, code)
+    there = IDX + 28
+    assert function_extent(img, base, {there}).size == IDX - base + 255                  # soft: taken in full
+    assert function_extent(img, base, {there}, solid_starts={there}).size == there - base  # solid: stops there
+
+
+def test_a_start_only_the_function_around_it_jumps_to_is_a_label():
+    """0x294DC7 was queued as a function: it is the join label inside 0x294D90's prologue."""
+    from queue_builder import is_label
+    base = 0x11000
+    # f: test eax,eax; je L; xor eax,eax; L: inc eax; ret   (L = base + 6)
+    code = bytes.fromhex("85C0" "7402" "33C0" "40" "C3") + b"\xCC" * 10
+    img = _walk_image(base, code)
+    L = base + 6
+    assert is_label(img, L, base, 8, solid=set(), called=set())
+    assert not is_label(img, L, base, 8, solid={L}, called=set())          # in a vtable / matched: a function
+    assert not is_label(img, L, base, 8, solid=set(), called={L})          # a decoded call goes there
+    assert not is_label(img, base + 5, base, 8, solid=set(), called=set())  # nothing jumps there
+    assert not is_label(img, L, base, 5, solid=set(), called=set())        # not inside that function
+
+
+def test_an_unrelated_cmp_does_not_bound_the_index_table():
+    """Only `cmp reg, N; ja` on the register the index table is read through bounds that table. Here the cmp
+    is on ECX and the index is EAX: the table ends at the next known function, not N + 1 bytes later
+    (the reviewer's case: 9 bytes into the next function)."""
+    import struct
+    from sf_binaries import function_extent
+    base = 0x11000
+    A = base + 0x1C                       # a case: ret
+    T = base + 0x20                       # 0x90 dword entries
+    I = T + 0x90 * 4                      # 16 index bytes
+    nxt = (I + 16 + 15) & ~15             # the next function, 16-aligned
+    code = (bytes.fromhex("83F93F" "7717") + bytes.fromhex("3B0500005000" "770F")
+            + b"\x0F\xB6\x80" + struct.pack("<I", I) + b"\xFF\x24\x85" + struct.pack("<I", T))
+    code += b"\xC3" * (A - base - len(code)) + b"\xC3\xC3\xCC\xCC"
+    code += struct.pack("<I", A) * 0x90 + bytes(range(16))
+    code += b"\xCC" * (nxt - base - len(code)) + bytes.fromhex("8B4424045 68B700485F6C3".replace(" ", "")) + b"\xCC" * 16
+    img = _walk_image(base, code)
+    e = function_extent(img, base, {nxt})
+    assert e.ok and base + e.size <= nxt
+    assert e.size == I + 16 - base
+
+
+def test_a_bound_on_another_register_is_ignored_and_the_own_table_counts_the_cases():
+    """The cmp right before `ja` is on EDX, the index is read through EAX: the bound (3 + 1 bytes) is not this
+    table's. The table then ends where a byte is not one of this switch's own two cases."""
+    import struct
+    from sf_binaries import function_extent
+    base = 0x11000
+    A, B = base + 0x18, base + 0x19
+    T = base + 0x1C
+    I = T + 8
+    code = (bytes.fromhex("83FA03" "7710") + b"\x0F\xB6\x80" + struct.pack("<I", I)
+            + b"\xFF\x24\x85" + struct.pack("<I", T))
+    code += b"\xC3" * (A - base - len(code)) + b"\xC3\xC3\xCC\xCC"
+    code += struct.pack("<II", A, B) + bytes([0, 1, 1, 0, 1, 0]) + bytes([2, 7]) + b"\xCC" * 16
+    img = _walk_image(base, code)
+    assert function_extent(img, base, set()).size == I + 6 - base
+
+
 def test_a_long_index_table_is_bounded_by_the_switch_not_by_a_false_start():
     """0x92EA0 tests `cmp eax, 0xFE` and indexes 255 bytes; a call found by byte scan lands 28 bytes into that
     table. The switch's own bound decides the table's length, so the false start does not cut it short."""
@@ -271,3 +436,23 @@ def test_a_long_index_table_is_bounded_by_the_switch_not_by_a_false_start():
              read=lambda va, n: code[va - base:va - base + n] if base <= va < base + len(code) else None)
     false_start = IDX + 28
     assert function_extent(img, base, {false_start}).size == IDX - base + 255
+
+
+def test_reverify_keeps_a_matched_functions_recorded_size_and_warns_when_the_walker_differs():
+    """A match proved its size; a re-verify compares that many bytes and prints a warning where the walker
+    measures something else (before, it used the walker's size, so a walker change could withdraw matches)."""
+    RA = RV
+    base = 0x11000
+    code = bytes.fromhex("B8 01 00 00 00 C3") + b"\xCC" * 10      # the walker measures 6 bytes
+    img = _walk_image(base, code)
+    T = RA.Targets.__new__(RA.Targets)
+    T.images, T.starts, T.warnings = {"xb": img}, {"xb": set()}, []
+    T.recorded = {"xb:0x00011000": 5}
+    data, note = T.target(RA.Claim("portal", "xb", base, "sub_00011000", "", claimed_size=5))
+    assert data == code[:5] and T.warnings and "recorded 5 B kept" in T.warnings[0]
+    T.recorded, T.warnings = {}, []                                    # not matched yet: the walker's size
+    data, note = T.target(RA.Claim("x", "xb", base, "sub_00011000", "", claimed_size=5))
+    assert data == code[:6] and not T.warnings and "actual function is 6 B" in note
+    T.recorded = {"xb:0x00011000": 6}                                  # the same: no warning
+    data, _note = T.target(RA.Claim("portal", "xb", base, "sub_00011000", ""))
+    assert data == code[:6] and not T.warnings

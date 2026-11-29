@@ -45389,8 +45389,9 @@
     },
     "xb:0x00257970": {
       "name": "pure3d::ShadowMeshVertices::ShadowMeshVertices",
-      "by": "the game's run-time type information, read by the examiner and checked in the code",
-      "why": "It stores the vtable 0x3D58FC whose type information names pure3d::ShadowMeshVertices, and ShadowSkinLoader (0x259C80) calls it on a fresh 0x18-byte block right after operator new and before using the result: the class's constructor."
+      "decorated": "??0ShadowMeshVertices@pure3d@@QAE@II@Z",
+      "by": "the game's run-time type information, read by the implementer and checked in the code",
+      "why": "It stores the vtable 0x3D58FC, whose type information names pure3d::ShadowMeshVertices (bases NonCopyable, IRefCount), sets the two counts it is given (ret 8) and allocates 12 bytes per position and per normal: the constructor."
     },
     "xb:0x00055E10": {
       "name": "renderer::WorldGeoRenderable::WorldGeoRenderable",
@@ -45407,6 +45408,12 @@
       "by": "the game's run-time type information, read by the examiner and checked in the code",
       "why": "It stores the vtable 0x3D5808 whose type information names pure3d::Shader, and TextureFontLoader (0x27E2F0) calls it on a fresh block right after operator new: the class's constructor."
     },
+    "xb:0x00255D10": {
+      "name": "pure3d::Shader::Shader",
+      "decorated": "??0Shader@pure3d@@QAE@PBDH@Z",
+      "by": "the game's run-time type information, read by the examiner and checked in the code",
+      "why": "It stores the vtable 0x3D5808 whose type information names pure3d::Shader, and the primitive-group reader (0x295550) calls it on a fresh 0x18-byte block right after operator new with the string \"error\" and 0: the class's constructor that takes a type name and a number. 0x255CD0 is the one with no arguments, so this one is named by its exact compiled name."
+    },
     "xb:0x0027D590": {
       "name": "pure3d::Glyph::Glyph",
       "by": "what the code does",
@@ -45421,6 +45428,423 @@
       "name": "renderer::DisplayListPrimitive::DisplayListPrimitive",
       "by": "the game's run-time type information, read by the examiner and checked in the code",
       "why": "It stores the vtable 0x3A030C whose type information names renderer::DisplayListPrimitive, and WorldGeoLoader (0x56720) and 0x59370 call it on fresh 0x20-byte blocks (the new[] loop, a stack object): the class's constructor."
+    },
+    "xb:0x0025ADD0": {
+      "name": "pure3d::DrawableContainer::DrawableContainer",
+      "decorated": "??0DrawableContainer@pure3d@@QAE@I@Z",
+      "by": "the game's run-time type information, read by the implementer and checked in the code",
+      "why": "It stores the vtable 0x3D5A54, whose type information names pure3d::DrawableContainer, and returns with ret 4: one argument. pure3d::GeometryLoader::vfunc_06 (0x280030) calls it on a fresh 0x68-byte block right after operator new with a count read from the file, before storing pure3d::Geometry's vtable: the base constructor that takes a count."
+    },
+    "xb:0x002A43C0": {
+      "name": "pure3d::VertexAnimObject::VertexAnimObject",
+      "decorated": "??0VertexAnimObject@pure3d@@QAE@PAVGeometry@1@@Z",
+      "by": "the game's run-time type information, read by the implementer and checked in the code",
+      "why": "It stores the vtable 0x3D9F88, whose type information names pure3d::VertexAnimObject, and returns with ret 4: one argument. pure3d::GeometryLoader::vfunc_06 (0x280030) calls it on a fresh 0x18-byte block right after operator new with the geometry being loaded."
+    },
+    "xb:0x00292C40": {
+      "name": "pure3d::BoneMatrixList::BoneMatrixList",
+      "decorated": "??0BoneMatrixList@pure3d@@QAE@I@Z",
+      "by": "the game's run-time type information, read by the implementer and checked in the code",
+      "why": "It stores the vtable 0x3D8D3C, whose type information names pure3d::BoneMatrixList, and returns with ret 4: one argument. pure3d::PolySkinLoader::vfunc_06 (0x2781B0) calls it on a fresh 0x28-byte block right after operator new with the skin's skeleton's +0x0C plus one."
+    },
+    "xb:0x002A42D0": {
+      "name": "pure3d::VertexAnimObject::VertexAnimObject",
+      "decorated": "??0VertexAnimObject@pure3d@@QAE@PAVPolySkin@1@@Z",
+      "by": "the game's run-time type information, read by the implementer and checked in the code",
+      "why": "It stores the vtable 0x3D9F88, whose type information names pure3d::VertexAnimObject, and returns with ret 4: one argument. pure3d::PolySkinLoader::vfunc_06 (0x2781B0) calls it on a fresh 0x18-byte block right after operator new with the skin being loaded. 0x2A43C0 is the overload for a geometry, so each is named by its exact compiled name."
+    },
+    "xb:0x0025A4B0": {
+      "name": "pure3d::RenderObjectLoader::RenderObjectLoader",
+      "by": "the game's run-time type information, read by the implementer and checked in the code",
+      "why": "It clears +0x04 and stores the vtable 0x3D5A30, whose type information names pure3d::RenderObjectLoader, then returns this with a plain ret: the default constructor. pure3d::PrimGroupLoader's constructor (0x292C00) calls it first, as a base class's."
+    },
+    "xb:0x00292C00": {
+      "name": "pure3d::PrimGroupLoader::PrimGroupLoader",
+      "by": "the game's run-time type information, read by the implementer and checked in the code",
+      "why": "It calls the pure3d::RenderObjectLoader constructor (0x25A4B0), clears the fields at +0x08..+0x28, stores the vtable 0x3D8D9C, whose type information names pure3d::PrimGroupLoader, sets +0x11 to 1 and +0x18 and +0x1C to all bits, and returns this with a plain ret: the default constructor. The two loaders' constructors call it (0x277ED1, 0x280001)."
+    },
+    "xb:0x00298410": {
+      "name": "pure3d::ImageConverter::ImageConverter",
+      "by": "the game's run-time type information, read by the implementer and checked in the code",
+      "why": "It stores the vtable 0x3D9230, whose type information names pure3d::ImageConverter, and returns this with a plain ret: the default constructor. The texture and sprite loaders' constructors (0x27FD40, 0x26E0F0) call it on a fresh 4-byte block right after operator new."
+    },
+    "xb:0x00263C90": {
+      "name": "pure3d::ImageLoader::ImageLoader",
+      "by": "the game's run-time type information, read by the implementer and checked in the code",
+      "why": "It stores the vtable 0x3D6404, whose type information names pure3d::ImageLoader, over the inline SimpleChunkHandler part (chunk 0x19001), and returns this with a plain ret: the default constructor. The sprite loader's constructor (0x26E0F0) calls it right after operator new; the loader factory 0x4C8B0 calls it for the loader it registers."
+    },
+    "xb:0x0028AED0": {
+      "name": "pure3d::ChannelLoader::ChannelLoader",
+      "by": "the game's run-time type information, read by the implementer and checked in the code",
+      "why": "It stores the vtable 0x3D8240, whose type information names pure3d::ChannelLoader, and returns this with a plain ret: the default constructor. pure3d::AnimationLoader's constructor (0x2761F0) calls it on a fresh 0x4C-byte block right after operator new."
+    },
+    "xb:0x00242DA0": {
+      "name": "pure3d::Entity::Entity",
+      "by": "the game's run-time type information, read by the implementer and checked in the code",
+      "why": "It clears +0x04 and +0x08 and stores the vtable 0x3D4C80, whose type information names pure3d::Entity, then returns this with a plain ret: the default constructor. The constructors of pure3d's entities (Expression, Locator, the DrawableHierarchy part 0x280600) call it first, as a base class's."
+    },
+    "xb:0x00260300": {
+      "name": "pure3d::LightGroup::LightGroup",
+      "by": "the game's run-time type information, read by the implementer and checked in the code",
+      "why": "It calls pure3d::Entity's constructor (0x242DA0), clears +0x0C..+0x18, stores the vtable 0x3D5DD0, whose type information names pure3d::LightGroup, and returns this with a plain ret: the default constructor. pure3d::LightGroupLoader::vfunc_06 (0x27EFC0) calls it right after operator new."
+    },
+    "xb:0x0024AA80": {
+      "name": "pure3d::VectorCamera::VectorCamera",
+      "by": "the game's run-time type information, read by the implementer and checked in the code",
+      "why": "It calls its base part (0x28C320), stores the vtable 0x3D50C4, whose type information names pure3d::VectorCamera, and returns this with a plain ret: the default constructor. pure3d::CameraLoader::vfunc_06 (0x27F310) calls it on a fresh 0x100-byte block right after operator new."
+    },
+    "xb:0x00270620": {
+      "name": "pure3d::VertexOffsetExpressionMixer::VertexOffsetExpressionMixer",
+      "decorated": "??0VertexOffsetExpressionMixer@pure3d@@QAE@PAVExpressionGroup@1@@Z",
+      "by": "the game's run-time type information, read by the implementer and checked in the code",
+      "why": "It calls pure3d::Entity's constructor (0x242DA0), stores the vtable 0x3D70B0, whose type information names pure3d::VertexOffsetExpressionMixer, takes one argument (ret 4) and keeps it with a reference: the constructor from an expression group. pure3d::VertexOffsetExpressionMixerLoader::vfunc_06 (0x2706F0) calls it on a fresh 0x34-byte block right after operator new with the group it looked up."
+    },
+    "xb:0x0026F940": {
+      "name": "pure3d::ExpressionGroup::ExpressionGroup",
+      "decorated": "??0ExpressionGroup@pure3d@@QAE@I@Z",
+      "by": "the game's run-time type information, read by the implementer and checked in the code",
+      "why": "It stores the vtable 0x3D7048, whose type information names pure3d::ExpressionGroup, and takes one argument (ret 4): the constructor from a count. pure3d::ExpressionGroupLoader::vfunc_06 (0x26FA30) calls it on a fresh 0x28-byte block right after operator new with the count it read."
+    },
+    "xb:0x0026E1E0": {
+      "name": "pure3d::Sprite::Sprite",
+      "decorated": "??0Sprite@pure3d@@QAE@PAVImage@1@PAVShader@1@HIIPAVImageConverter@1@@Z",
+      "by": "the game's run-time type information, read by the implementer and checked in the code",
+      "why": "It stores the vtable 0x3D6E94, whose type information names pure3d::Sprite, and takes six arguments (ret 0x18): the constructor from one image. pure3d::SpriteLoader::vfunc_06 (0x26E310) calls it on a fresh 0x9C-byte block right after operator new with the image, its shader, 1, the two sizes and the loader's image converter."
+    },
+    "xb:0x0026DB80": {
+      "name": "pure3d::Sprite::Sprite",
+      "decorated": "??0Sprite@pure3d@@QAE@PAPAVImage@1@IIIPAVShader@1@HIIPAVImageConverter@1@@Z",
+      "by": "the game's run-time type information, read by the implementer and checked in the code",
+      "why": "It stores the vtable 0x3D6E94, whose type information names pure3d::Sprite, and takes nine arguments (ret 0x24): the constructor from a list of images. pure3d::SpriteLoader::vfunc_06 (0x26E310) calls it on a fresh 0x9C-byte block right after operator new with the image list and its count."
+    },
+    "xb:0x00272B20": {
+      "name": "pure3d::MultiController::MultiController",
+      "decorated": "??0MultiController@pure3d@@QAE@IMM@Z",
+      "by": "the game's run-time type information, read by the implementer and checked in the code",
+      "why": "It stores the vtable 0x3D724C, whose type information names pure3d::MultiController, and takes three arguments (ret 0xC): the constructor from three counts read from the file. pure3d::MultiControllerLoader::vfunc_06 (0x272DC0) calls it on a fresh 0x4C-byte block right after operator new. Its second and third arguments are floats (it loads them with fld and divides by the third), so the compiled name takes (unsigned int, float, float)."
+    },
+    "xb:0x00254920": {
+      "name": "pure3d::ParticleSystem::ParticleSystem",
+      "decorated": "??0ParticleSystem@pure3d@@QAE@I@Z",
+      "by": "the game's run-time type information, read by the implementer and checked in the code",
+      "why": "It stores the vtable 0x3D55C4, whose type information names pure3d::ParticleSystem, and takes one argument (ret 4): the constructor from a count. pure3d::ParticleSystemLoader::vfunc_06 (0x270CE0) calls it on a fresh 0xA0-byte block right after operator new with the count it read."
+    },
+    "xb:0x00291E80": {
+      "name": "pure3d::ParticleController::ParticleController",
+      "decorated": "??0ParticleController@pure3d@@QAE@XZ",
+      "by": "the game's run-time type information, read by the implementer and checked in the code",
+      "why": "It calls SimpleFrameController's constructor (0x273350), stores pure3d::ParticleController's vtable 0x3D89F4, sets its defaults (flag, 100.0, 30.0, an empty system list), calls its own slot 25 and returns this with a plain ret: the default constructor."
+    },
+    "xb:0x00280600": {
+      "name": "pure3d::DrawableHierarchy::DrawableHierarchy",
+      "decorated": "??0DrawableHierarchy@pure3d@@QAE@XZ",
+      "by": "the game's run-time type information, read by the implementer and checked in the code",
+      "why": "It stores the vtable 0x3D7DA4, whose type information names pure3d::DrawableHierarchy, and returns with a plain ret: the default constructor. The DrawableContainer constructor (0x25ADD0) and pure3d::CompositeDrawableLoader::vfunc_06 (0x2776F0, for the inline CompositeDrawable constructor) call it first."
+    },
+    "xb:0x00277330": {
+      "name": "pure3d::CompositeDrawable::ActivePrimitiveList::ActivePrimitiveList",
+      "decorated": "??0ActivePrimitiveList@CompositeDrawable@pure3d@@QAE@G@Z",
+      "by": "the game's run-time type information, read by the implementer and checked in the code",
+      "why": "It stores the vtable 0x3D7668, whose type information names pure3d::CompositeDrawable::ActivePrimitiveList, and takes one argument (ret 4, read as `movzx edi, word ptr [ebp+8]`): the constructor from an unsigned short count. pure3d::CompositeDrawableLoader::vfunc_06 (0x2776F0) calls it on a fresh 0x30-byte block with the element count it read."
+    },
+    "xb:0x00278EA0": {
+      "name": "pure3d::Skeleton::Skeleton",
+      "decorated": "??0Skeleton@pure3d@@QAE@III@Z",
+      "by": "the game's run-time type information, read by the implementer and checked in the code",
+      "why": "It stores the vtable 0x3D7788, whose type information names pure3d::Skeleton, builds Skeleton::Partition (0x3D7758) and Skeleton::Limb (0x3D7760) arrays, and takes three arguments (ret 0xC): the constructor from the joint, partition and limb counts. pure3d::SkeletonLoader::vfunc_06 (0x279100) calls it on a fresh 0x4C-byte block with the three counts it read."
+    },
+    "xb:0x00271970": {
+      "name": "pure3d::ParticleAllocatorTemplate<pure3d::SpriteParticle>::ParticleAllocatorTemplate",
+      "decorated": "??0?$ParticleAllocatorTemplate@USpriteParticle@pure3d@@@pure3d@@QAE@I@Z",
+      "by": "the game's run-time type information, read by the implementer and checked in the code",
+      "why": "It stores the vtable 0x3D71A8, whose type information names pure3d::ParticleAllocatorTemplate<pure3d::SpriteParticle>, and takes one argument (ret 4): the constructor from a size. pure3d::ParticleSystemLoader's constructor (0x2720F0) calls it on a fresh 0x24-byte block with the global at 0x4BC228."
+    },
+    "xb:0x00271180": {
+      "name": "pure3d::ParticleEmitterLoader::ParticleEmitterLoader",
+      "decorated": "??0ParticleEmitterLoader@pure3d@@QAE@XZ",
+      "by": "the game's run-time type information, read by the implementer and checked in the code",
+      "why": "It stores the vtable 0x3D7158, whose type information names pure3d::ParticleEmitterLoader, first (then builds a ParticleGeneratorLoader, 0x3D7128, and its DefaultParticleGeneratorHandler, 0x3D713C), and returns with a plain ret: the default constructor. pure3d::ParticleSystemLoader's constructor (0x2720F0) calls it on a fresh 0x30-byte block."
+    },
+    "xb:0x002A6940": {
+      "name": "core::IRefCount::~IRefCount",
+      "decorated": "??1IRefCount@core@@UAE@XZ",
+      "by": "the game's run-time type information, read by the implementer and checked in the code",
+      "why": "It stores the vtable 0x39E22C, whose type information names core::IRefCount, and returns: the destructor body. Every destructor of the reference-counted classes ends by calling (or jumping to) it, after its own vtable store and members, e.g. pure3d::ExpressionGroup's (0x26F9C0); the deleting destructors in slot 3 of those vtables call it, so the destructor is virtual."
+    },
+    "xb:0x0026F9C0": {
+      "name": "pure3d::ExpressionGroup::~ExpressionGroup",
+      "decorated": "??1ExpressionGroup@pure3d@@UAE@XZ",
+      "by": "the game's run-time type information, read by the implementer and checked in the code",
+      "why": "It stores the vtable 0x3D7048, whose type information names pure3d::ExpressionGroup, drops the group's expressions, frees its two lists and ends in core::IRefCount's destructor (0x2A6940): the destructor body, called by the deleting destructor in slot 3 (0x26FC00)."
+    },
+    "xb:0x00270470": {
+      "name": "pure3d::VertexOffsetExpressionMixer::~VertexOffsetExpressionMixer",
+      "decorated": "??1VertexOffsetExpressionMixer@pure3d@@UAE@XZ",
+      "by": "the game's run-time type information, read by the implementer and checked in the code",
+      "why": "It stores the vtable 0x3D70B0, whose type information names pure3d::VertexOffsetExpressionMixer, frees the mixer's three lists (the last through 0x270440), drops its expression group and ends in core::IRefCount's destructor (0x2A6940): the destructor body."
+    },
+    "xb:0x00260320": {
+      "name": "pure3d::LightGroup::LightGroup",
+      "decorated": "??0LightGroup@pure3d@@QAE@I@Z",
+      "by": "the game's run-time type information, read by the implementer and checked in the code",
+      "why": "It stores the vtable 0x3D5DD0, whose type information names pure3d::LightGroup, and takes one argument (ret 4): the constructor from a light count (both counts set, the list sized to that many empty slots). The default constructor is 0x260300."
+    },
+    "xb:0x002603D0": {
+      "name": "pure3d::LightGroup::~LightGroup",
+      "decorated": "??1LightGroup@pure3d@@UAE@XZ",
+      "by": "the game's run-time type information, read by the implementer and checked in the code",
+      "why": "It stores the vtable 0x3D5DD0, whose type information names pure3d::LightGroup, drops each light, clears the counts, frees the list and ends in core::IRefCount's destructor (0x2A6940): the destructor body."
+    },
+    "xb:0x002758B0": {
+      "name": "pure3d::Animation::~Animation",
+      "decorated": "??1Animation@pure3d@@UAE@XZ",
+      "by": "the game's run-time type information, read by the implementer and checked in the code",
+      "why": "It stores the vtable 0x3D7554, whose type information names pure3d::Animation, deletes or drops the animation's groups, frees its lists, drops its pool and ends in core::IRefCount's destructor (0x2A6940): the destructor body."
+    },
+    "xb:0x0025D0C0": {
+      "name": "pure3d::DrawablePrimitive::~DrawablePrimitive",
+      "decorated": "??1DrawablePrimitive@pure3d@@UAE@XZ",
+      "by": "the game's run-time type information, read by the implementer and checked in the code",
+      "why": "It stores the vtable 0x3D5B64, whose type information names pure3d::DrawablePrimitive, and jumps to core::IRefCount's destructor (0x2A6940): the destructor body. pure3d::Sprite's destructor (0x26D8D0) ends in it."
+    },
+    "xb:0x0026D8D0": {
+      "name": "pure3d::Sprite::~Sprite",
+      "decorated": "??1Sprite@pure3d@@UAE@XZ",
+      "by": "the game's run-time type information, read by the implementer and checked in the code",
+      "why": "It stores the vtable 0x3D6E94, whose type information names pure3d::Sprite, lets go of the sprite's shader (0x26D2D0), drops its images, frees its lists and ends in pure3d::DrawablePrimitive's destructor (0x25D0C0): the destructor body."
+    },
+    "xb:0x00280750": {
+      "name": "pure3d::DrawableHierarchy::~DrawableHierarchy",
+      "decorated": "??1DrawableHierarchy@pure3d@@UAE@XZ",
+      "by": "the game's run-time type information, read by the implementer and checked in the code",
+      "why": "It stores the vtable 0x3D7DA4, whose type information names pure3d::DrawableHierarchy, drops the reference at +0x0C and jumps to core::IRefCount's destructor (0x2A6940): the destructor body."
+    },
+    "xb:0x002769E0": {
+      "name": "pure3d::CompositeDrawable::vfunc_16",
+      "by": "the game's run-time type information, read by the implementer and checked in the code",
+      "why": "Slot 16 of pure3d::CompositeDrawable's vtable (0x3D75B4); its destructor (0x276CA0) calls it directly, as a virtual call from a destructor is."
+    },
+    "xb:0x00276CA0": {
+      "name": "pure3d::CompositeDrawable::~CompositeDrawable",
+      "decorated": "??1CompositeDrawable@pure3d@@UAE@XZ",
+      "by": "the game's run-time type information, read by the implementer and checked in the code",
+      "why": "It stores the vtable 0x3D75B4, whose type information names pure3d::CompositeDrawable, calls its slot 16, drops its pose, element list and controllers, and ends in pure3d::DrawableHierarchy's destructor (0x280750): the destructor body."
+    },
+    "xb:0x00277540": {
+      "name": "pure3d::CompositeDrawable::ActivePrimitiveList::~ActivePrimitiveList",
+      "decorated": "??1ActivePrimitiveList@CompositeDrawable@pure3d@@UAE@XZ",
+      "by": "the game's run-time type information, read by the implementer and checked in the code",
+      "why": "It stores the vtable 0x3D7668, whose type information names pure3d::CompositeDrawable::ActivePrimitiveList, frees its three lists (the elements destroyed first through 0x2771E0) and ends with core::IRefCount's vtable (0x39E22C) stored, its base parts inline: the destructor body."
+    },
+    "xb:0x002731F0": {
+      "name": "pure3d::FrameController::~FrameController",
+      "decorated": "??1FrameController@pure3d@@UAE@XZ",
+      "by": "the game's run-time type information, read by the implementer and checked in the code",
+      "why": "It stores the vtable 0x3D72DC, whose type information names pure3d::FrameController, and jumps to core::IRefCount's destructor (0x2A6940): the destructor body. pure3d::MultiController's destructor (0x272CF0) ends in it."
+    },
+    "xb:0x00272CF0": {
+      "name": "pure3d::MultiController::~MultiController",
+      "decorated": "??1MultiController@pure3d@@UAE@XZ",
+      "by": "the game's run-time type information, read by the implementer and checked in the code",
+      "why": "It stores the vtable 0x3D724C, whose type information names pure3d::MultiController, drops its tracks, frees the track list and ends in pure3d::FrameController's destructor (0x2731F0): the destructor body."
+    },
+    "xb:0x002731A0": {
+      "name": "pure3d::FrameController::FrameController",
+      "decorated": "??0FrameController@pure3d@@QAE@XZ",
+      "by": "the game's run-time type information, read by the implementer and checked in the code",
+      "why": "It stores the vtable 0x3D72DC, whose type information names pure3d::FrameController, after pure3d::Entity's constructor, and sets its flags at +0x0C/+0x0D to 0 and 1: the default constructor. pure3d::MultiController's constructor (0x272B20) calls it first."
+    },
+    "xb:0x002731C0": {
+      "name": "pure3d::FrameController::FrameController",
+      "decorated": "??0FrameController@pure3d@@QAE@ABV01@@Z",
+      "by": "the game's run-time type information, read by the implementer and checked in the code",
+      "why": "It stores the vtable 0x3D72DC, whose type information names pure3d::FrameController, after copying the Entity part (0x242DC0), and copies the two flags at +0x0C/+0x0D (ret 4, one argument): the copy constructor. pure3d::MultiController's copy constructor (0x272BE0) calls it first."
+    },
+    "xb:0x00272BE0": {
+      "name": "pure3d::MultiController::MultiController",
+      "decorated": "??0MultiController@pure3d@@QAE@ABV01@@Z",
+      "by": "the game's run-time type information, read by the implementer and checked in the code",
+      "why": "It stores the vtable 0x3D724C, whose type information names pure3d::MultiController, after FrameController's copy constructor (0x2731C0), copies the timing fields and copies each track through its slot 5 (ret 4, one argument): the copy constructor."
+    },
+    "xb:0x0028C320": {
+      "name": "pure3d::Camera::Camera",
+      "decorated": "??0Camera@pure3d@@QAE@XZ",
+      "by": "the game's run-time type information, read by the implementer and checked in the code",
+      "why": "It stores the vtable 0x3D8454, whose type information names pure3d::Camera, after pure3d::Entity's constructor, and sets the camera's defaults (field of view, near 0.2, far 4000, both matrices identity): the default constructor. pure3d::VectorCamera's constructor (0x24AA80) calls it first."
+    },
+    "xb:0x00240390": {
+      "name": "content::LoadStream::LoadStream",
+      "decorated": "??0LoadStream@content@@QAE@PBDHH@Z",
+      "by": "the game's run-time type information, read by the implementer and checked in the code",
+      "why": "It stores the vtable 0x3D4C08, whose type information names content::LoadStream, after zeroing the object's fields, and returns this (ret 0xC: three arguments, the first a file name it passes on to open the file). Three image and texture readers (0x2625C0, 0x2626D0, 0x262830) call it right after a 0x44-byte allocation: the constructor."
+    },
+    "xb:0x00280780": {
+      "name": "pure3d::DrawableHierarchy::~DrawableHierarchy",
+      "decorated": "??_GDrawableHierarchy@pure3d@@UAEPAXI@Z",
+      "by": "the game's run-time type information, read by the implementer and checked in the code",
+      "why": "Slot 3 of pure3d::DrawableHierarchy's vtable (0x3D7DA4): it runs the destructor body, then core::IRefCount's destructor (0x2A6940), and frees the object through OperatorDelete_Lib when bit 0 of its argument is set, returning this: the scalar deleting destructor, compiled from a real virtual destructor."
+    },
+    "xb:0x00255F80": {
+      "name": "pure3d::Shader::~Shader",
+      "decorated": "??_GShader@pure3d@@UAEPAXI@Z",
+      "by": "the game's run-time type information, read by the implementer and checked in the code",
+      "why": "Slot 3 of pure3d::Shader's vtable (0x3D5808): it runs the destructor body, then core::IRefCount's destructor (0x2A6940), and frees the object through OperatorDelete_Lib when bit 0 of its argument is set, returning this: the scalar deleting destructor, compiled from a real virtual destructor."
+    },
+    "xb:0x0027D540": {
+      "name": "pure3d::ImageFont::~ImageFont",
+      "decorated": "??_GImageFont@pure3d@@UAEPAXI@Z",
+      "by": "the game's run-time type information, read by the implementer and checked in the code",
+      "why": "Slot 3 of pure3d::ImageFont's vtable (0x3D7A4C): it runs the destructor body, then core::IRefCount's destructor (0x2A6940), and frees the object through OperatorDelete_Lib when bit 0 of its argument is set, returning this: the scalar deleting destructor, compiled from a real virtual destructor."
+    },
+    "xb:0x00276250": {
+      "name": "pure3d::AnimationLoader::~AnimationLoader",
+      "decorated": "??_GAnimationLoader@pure3d@@UAEPAXI@Z",
+      "by": "the game's run-time type information, read by the implementer and checked in the code",
+      "why": "Slot 3 of pure3d::AnimationLoader's vtable (0x3D7574): it drops the reference it holds, leaves the object as its base, and frees it through OperatorDelete_Lib when bit 0 of its argument is set, returning this: the scalar deleting destructor, compiled from a real virtual destructor."
+    },
+    "xb:0x00278170": {
+      "name": "pure3d::PolySkinLoader::~PolySkinLoader",
+      "decorated": "??_GPolySkinLoader@pure3d@@UAEPAXI@Z",
+      "by": "the game's run-time type information, read by the implementer and checked in the code",
+      "why": "Slot 3 of pure3d::PolySkinLoader's vtable (0x3D771C): it drops the reference it holds, leaves the object as its base, and frees it through OperatorDelete_Lib when bit 0 of its argument is set, returning this: the scalar deleting destructor, compiled from a real virtual destructor."
+    },
+    "xb:0x0027C170": {
+      "name": "pure3d::BillboardObjectLoader::~BillboardObjectLoader",
+      "decorated": "??_GBillboardObjectLoader@pure3d@@UAEPAXI@Z",
+      "by": "the game's run-time type information, read by the implementer and checked in the code",
+      "why": "Slot 3 of pure3d::BillboardObjectLoader's vtable (0x3D792C): it drops the reference it holds, leaves the object as its base, and frees it through OperatorDelete_Lib when bit 0 of its argument is set, returning this: the scalar deleting destructor, compiled from a real virtual destructor."
+    },
+    "xb:0x002805C0": {
+      "name": "pure3d::GeometryLoader::~GeometryLoader",
+      "decorated": "??_GGeometryLoader@pure3d@@UAEPAXI@Z",
+      "by": "the game's run-time type information, read by the implementer and checked in the code",
+      "why": "Slot 3 of pure3d::GeometryLoader's vtable (0x3D7D68): it drops the reference it holds, leaves the object as its base, and frees it through OperatorDelete_Lib when bit 0 of its argument is set, returning this: the scalar deleting destructor, compiled from a real virtual destructor."
+    },
+    "xb:0x00294290": {
+      "name": "pure3d::PrimGroupLoader::~PrimGroupLoader",
+      "decorated": "??_GPrimGroupLoader@pure3d@@UAEPAXI@Z",
+      "by": "the game's run-time type information, read by the implementer and checked in the code",
+      "why": "Slot 3 of pure3d::PrimGroupLoader's vtable (0x3D8D9C): it drops the reference it holds, leaves the object as its base, and frees it through OperatorDelete when bit 0 of its argument is set, returning this: the scalar deleting destructor, compiled from a real virtual destructor."
+    },
+    "xb:0x00262FE0": {
+      "name": "pure3d::Image8::Image8",
+      "decorated": "??0Image8@pure3d@@QAE@XZ",
+      "by": "the game's run-time type information, read by the implementer and checked in the code",
+      "why": "It stores the vtable 0x3D6364, whose type information names pure3d::Image8 (base pure3d::Image), takes no arguments and returns this; ImageBuilder's slot 0 (0x261920) calls it right after a 0x42C-byte allocation: the default constructor."
+    },
+    "xb:0x00263290": {
+      "name": "pure3d::Image32::Image32",
+      "decorated": "??0Image32@pure3d@@QAE@XZ",
+      "by": "the game's run-time type information, read by the implementer and checked in the code",
+      "why": "It stores the vtable 0x3D63C4, whose type information names pure3d::Image32 (base pure3d::Image), takes no arguments and returns this; ImageBuilder's slot 0 (0x261920) calls it right after a 0x28-byte allocation: the default constructor."
+    },
+    "xb:0x00257A00": {
+      "name": "pure3d::ShadowMeshVertices::ShadowMeshVertices",
+      "decorated": "??0ShadowMeshVertices@pure3d@@QAE@ABV01@@Z",
+      "by": "the game's run-time type information, read by the implementer and checked in the code",
+      "why": "It stores the vtable 0x3D58FC (pure3d::ShadowMeshVertices), takes one object of the same class (ret 4), copies its two counts and then every position and normal into new arrays: the copy constructor."
+    },
+    "xb:0x0025A880": {
+      "name": "pure3d::DrawableContainer::vfunc_29",
+      "decorated": "?vfunc_29@DrawableContainer@pure3d@@UAEPAVClass_0025A770@2@I@Z",
+      "by": "the game's run-time type information, read by the implementer and checked in the code",
+      "why": "Slot 29 of pure3d::DrawableContainer's vtable (0x3D5A54); pure3d::ParticleSystem's own slot 29 calls it directly as the base-class version."
+    },
+    "xb:0x0025A810": {
+      "name": "pure3d::DrawableContainer::vfunc_28",
+      "decorated": "?vfunc_28@DrawableContainer@pure3d@@UAEPAVClass_0025A770@2@I@Z",
+      "by": "the game's run-time type information, read by the implementer and checked in the code",
+      "why": "Slot 28 of pure3d::DrawableContainer's vtable (0x3D5A54); pure3d::ParticleSystem's own slot 28 calls it directly as the base-class version."
+    },
+    "xb:0x0025A600": {
+      "name": "pure3d::DrawableContainer::vfunc_09",
+      "decorated": "?vfunc_09@DrawableContainer@pure3d@@UAE_NXZ",
+      "by": "the game's run-time type information, read by the implementer and checked in the code",
+      "why": "Slot 9 of pure3d::DrawableContainer's vtable (0x3D5A54); pure3d::ParticleSystem's own slot 9 calls it directly as the base-class version."
+    },
+    "xb:0x0025A580": {
+      "name": "pure3d::DrawableContainer::vfunc_08",
+      "decorated": "?vfunc_08@DrawableContainer@pure3d@@UAEXHD@Z",
+      "by": "the game's run-time type information, read by the implementer and checked in the code",
+      "why": "Slot 8 of pure3d::DrawableContainer's vtable (0x3D5A54); pure3d::ParticleSystem's own slot 8 calls it directly as the base-class version."
+    },
+    "xb:0x0025AFE0": {
+      "name": "pure3d::DrawableContainer::~DrawableContainer",
+      "decorated": "??1DrawableContainer@pure3d@@UAE@XZ",
+      "by": "the game's run-time type information, read by the implementer and checked in the code",
+      "why": "It stores pure3d::DrawableContainer's vtable 0x3D5A54, frees each group's list and the group array at +0x44, then tail-jumps to pure3d::DrawableHierarchy's destructor (0x280750); ParticleSystem's deleting destructor (0x254CD0) calls it as its base part: the destructor."
+    },
+    "xb:0x0025AE10": {
+      "name": "pure3d::DrawableContainer::DrawableContainer",
+      "decorated": "??0DrawableContainer@pure3d@@QAE@ABV01@@Z",
+      "by": "the game's run-time type information, read by the implementer and checked in the code",
+      "why": "It stores pure3d::DrawableContainer's vtable 0x3D5A54 and takes one object of the class (ret 4); ParticleSystem's copy constructor (0x254D30) calls it with its argument first: the copy constructor."
+    },
+    "xb:0x00254D30": {
+      "name": "pure3d::ParticleSystem::ParticleSystem",
+      "decorated": "??0ParticleSystem@pure3d@@QAE@ABV01@@Z",
+      "by": "the game's run-time type information, read by the implementer and checked in the code",
+      "why": "It calls pure3d::DrawableContainer's copy constructor (0x25AE10) with its one argument (ret 4), stores pure3d::ParticleSystem's vtable 0x3D55C4, copies the other system's fields and matrix and a copy of its drawable: the copy constructor."
+    },
+    "xb:0x00254CD0": {
+      "name": "pure3d::ParticleSystem::~ParticleSystem",
+      "decorated": "??_GParticleSystem@pure3d@@UAEPAXI@Z",
+      "by": "the game's run-time type information, read by the implementer and checked in the code",
+      "why": "Slot 3 of pure3d::ParticleSystem's vtable (0x3D55C4): it drops the drawables at +0x98 and +0x9C, runs pure3d::DrawableContainer's destructor (0x25AFE0), and frees the object through OperatorDelete_Lib when bit 0 of its argument is set: the scalar deleting destructor."
+    },
+    "xb:0x00273350": {
+      "name": "pure3d::SimpleFrameController::SimpleFrameController",
+      "decorated": "??0SimpleFrameController@pure3d@@QAE@XZ",
+      "by": "the game's run-time type information, read by the implementer and checked in the code",
+      "why": "It calls pure3d::Entity's constructor, sets FrameController's two flags and AnimationFrameController's rate (1.0) inline, stores the vtable 0x3D73C4 (RTTI: SimpleFrameController : AnimationFrameController : FrameController), takes no arguments and returns this: the default constructor. ParticleController's constructor (0x291E80) calls it first."
+    },
+    "xb:0x00273210": {
+      "name": "pure3d::AnimationFrameController::vfunc_22",
+      "decorated": "?vfunc_22@AnimationFrameController@pure3d@@UAEMXZ",
+      "by": "the game's run-time type information, read by the implementer and checked in the code",
+      "why": "Slot 22 of pure3d::AnimationFrameController's vtable, inherited unchanged at slot 22 by SimpleFrameController (0x3D73C4) and BlendFrameController; ParticleController's slot 22 (0x291D10) jumps to it as the base-class version."
+    },
+    "xb:0x00273540": {
+      "name": "pure3d::SimpleFrameController::vfunc_24",
+      "decorated": "?vfunc_24@SimpleFrameController@pure3d@@UAE_NXZ",
+      "by": "the game's run-time type information, read by the implementer and checked in the code",
+      "why": "Slot 24 of pure3d::SimpleFrameController's vtable (0x3D73C4); ParticleController's slot 24 (0x291DC0) calls it directly as the base-class version."
+    },
+    "xb:0x00291E10": {
+      "name": "pure3d::ParticleController::vfunc_25",
+      "decorated": "?vfunc_25@ParticleController@pure3d@@UAEXXZ",
+      "by": "the game's run-time type information, read by the implementer and checked in the code",
+      "why": "Slot 25 of pure3d::ParticleController's vtable (0x3D89F4); the constructor (0x291E80) calls it directly at its end."
+    },
+    "xb:0x00273BE0": {
+      "name": "pure3d::SimpleFrameController::~SimpleFrameController",
+      "decorated": "??1SimpleFrameController@pure3d@@UAE@XZ",
+      "by": "the game's run-time type information, read by the implementer and checked in the code",
+      "why": "It stores pure3d::SimpleFrameController's vtable 0x3D73C4 and then FrameController's (0x3D72DC) with no flag argument: the destructor (not the deleting one). ParticleController's destructor (0x291FD0) tail-jumps to it as its base part."
+    },
+    "xb:0x00291FD0": {
+      "name": "pure3d::ParticleController::~ParticleController",
+      "decorated": "??1ParticleController@pure3d@@UAE@XZ",
+      "by": "the game's run-time type information, read by the implementer and checked in the code",
+      "why": "It stores pure3d::ParticleController's vtable 0x3D89F4, drops each system in its list and frees the list, then tail-jumps to SimpleFrameController's destructor (0x273BE0); it takes no flag argument: the destructor (not the deleting one)."
+    },
+    "xb:0x00274820": {
+      "name": "pure3d::SimpleFrameController::~SimpleFrameController",
+      "decorated": "??_GSimpleFrameController@pure3d@@UAEPAXI@Z",
+      "by": "the game's run-time type information, read by the implementer and checked in the code",
+      "why": "Slot 3 of pure3d::SimpleFrameController's vtable (0x3D73C4): it drops the animation at +0x30, leaves the object as a FrameController (0x3D72DC), runs core::IRefCount's destructor (0x2A6940) and frees it through OperatorDelete_Lib when bit 0 of its argument is set: the scalar deleting destructor."
+    },
+    "xb:0x002629A0": {
+      "name": "pure3d::Class_002622D0::Class_002622D0",
+      "decorated": "??0Class_002622D0@pure3d@@QAE@XZ",
+      "by": "the implementer, from the code (the class has no run-time type information; named Class_<va> by rule)",
+      "why": "It sets the owner's defaults, makes an ImageConverter (0x298410) and registers five handlers (PNGHandler, BMPHandler, TargaHandler, RawImageHandler, DXTNHandler by their vtables) into its list; ImageLoader's constructor (0x263C90) calls it right after a 0xA4-byte allocation: the constructor."
+    },
+    "xb:0x00262BC0": {
+      "name": "pure3d::PointCamera::PointCamera",
+      "decorated": "??0PointCamera@pure3d@@QAE@XZ",
+      "by": "the game's run-time type information, read by the implementer and checked in the code",
+      "why": "It calls pure3d::Camera's constructor (0x28C320), stores the vtable 0x3D6284 (pure3d::PointCamera), sets position and target to the origin and up to (0, 1, 0), takes no arguments and returns this: the default constructor."
     }
   },
   "members": {

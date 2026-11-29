@@ -247,6 +247,336 @@
    "va": "0x0027E2F0",
    "value": "0x00022007",
    "why": "A chunk id: `cmp eax, 0x22007` in the switch on the sub-chunk id, the case that reads the kerning pairs."
+  },
+  {
+   "file": "default.xbe",
+   "va": "0x0029FEE0",
+   "value": "0x0004037C",
+   "why": "A GPU method word, not an address: `mov ecx, 0x4037C` with the value in EDX for the D3D library's push-buffer write 0x32C850 (method in ECX, data in EDX). The value comes from the table 0x45C264, {0x1D00, 0x1D01} = flat or smooth, so it is the shade model's method."
+  },
+  {
+   "file": "default.xbe",
+   "va": "0x00280030",
+   "value": "0x00121201",
+   "why": "A chunk id, not an address: `cmp eax, 0x121201` in the geometry loader's sub-chunk switch, and the same id passed to the loader list (0x240F00) to get the frame-controller loader that reads it."
+  },
+  {
+   "file": "default.xbe",
+   "va": "0x00280030",
+   "value": "0x00121305",
+   "why": "A chunk id, not an address: `cmp eax, 0x121305` in the geometry loader's sub-chunk switch; that case reads a vertex animation's key frames."
+  },
+  {
+   "file": "default.xbe",
+   "va": "0x00280030",
+   "value": "0x00122000",
+   "why": "A chunk id, not an address: `cmp eax, 0x122000` in the geometry loader's sub-chunk switch, beside the ids 0x10003, 0x10004, 0x10020 and 0x10021 of the same switch."
+  },
+  {
+   "file": "default.xbe",
+   "va": "0x002781B0",
+   "value": "0x00121201",
+   "why": "A chunk id, not an address: `cmp eax, 0x121201` in the skin loader's sub-chunk switch, and the same id passed to the loader list (0x240F00) to get the frame-controller loader that reads it."
+  },
+  {
+   "file": "default.xbe",
+   "va": "0x002781B0",
+   "value": "0x00121305",
+   "why": "A chunk id, not an address: `cmp eax, 0x121305` in the skin loader's sub-chunk switch; that case reads a vertex animation's key frames."
+  },
+  {
+   "file": "default.xbe",
+   "va": "0x002781B0",
+   "value": "0x00122000",
+   "why": "A chunk id, not an address: `cmp eax, 0x122000` in the skin loader's sub-chunk switch, beside the ids 0x10003, 0x10004, 0x10020 and 0x10021 of the same switch."
+  },
+  {
+   "file": "default.xbe",
+   "va": "0x002422C0",
+   "value": "0x0001FC00",
+   "why": "A bit mask, not an address: `and edx, 0x1fc00; or edx, 0x200; shr edx, 9` takes bits 10..16 of the key (with bit 9 set) as the hash table's probe step."
+  },
+  {
+   "file": "default.xbe",
+   "va": "0x00263C90",
+   "value": "0x00019001",
+   "why": "A chunk id, not an address: the pure3d::ImageLoader constructor stores it as the chunk it is registered for (SimpleChunkHandler +0x08); the loader factory 0x4C8B0 registers each loader under its chunk id."
+  },
+  {
+   "file": "default.xbe",
+   "va": "0x0027FD40",
+   "value": "0x00019000",
+   "why": "A chunk id, not an address: the pure3d::TextureLoader constructor stores it as the chunk it is registered for (SimpleChunkHandler +0x08); the loader factory 0x4C8B0 registers each loader under its chunk id."
+  },
+  {
+   "file": "default.xbe",
+   "va": "0x002761F0",
+   "value": "0x00121000",
+   "why": "A chunk id, not an address: the pure3d::AnimationLoader constructor stores it as the chunk it is registered for (SimpleChunkHandler +0x08); the loader factory 0x4C8B0 registers each loader under its chunk id."
+  },
+  {
+   "file": "default.xbe",
+   "va": "0x0027C110",
+   "value": "0x00017006",
+   "why": "A chunk id, not an address: the pure3d::BillboardObjectLoader constructor stores it as the chunk it is registered for (SimpleChunkHandler +0x08); the loader factory 0x4C8B0 registers each loader under its chunk id."
+  },
+  {
+   "file": "default.xbe",
+   "va": "0x002748E0",
+   "value": "0x00121201",
+   "why": "A chunk id, not an address: the pure3d::FrameControllerLoader constructor stores it as the chunk it is registered for (SimpleChunkHandler +0x08); the geometry and skin loaders ask the loader list for 0x121201 to get this loader."
+  },
+  {
+   "file": "default.xbe",
+   "va": "0x0026E0F0",
+   "value": "0x00019005",
+   "why": "A chunk id, not an address: the pure3d::SpriteLoader constructor stores it as the chunk it is registered for (SimpleChunkHandler +0x08); the loader factory registers each loader under its chunk id."
+  },
+  {
+   "file": "default.xbe",
+   "va": "0x0027CD00",
+   "value": "0x00017006",
+   "why": "A chunk id, not an address: pure3d::BillboardObjectLoader::vfunc_06 checks that the current chunk is 0x17006, the id its constructor (0x27C110) registers the loader for."
+  },
+  {
+   "file": "default.xbe",
+   "va": "0x0027F150",
+   "value": "0x00014001",
+   "why": "A chunk id, not an address: pure3d::LocatorLoader::vfunc_06 compares each sub-chunk's id with 0x14001 and reads four floats (the locator's rotation) from it."
+  },
+  {
+   "file": "default.xbe",
+   "va": "0x0026FA30",
+   "value": "0x00021000",
+   "why": "A chunk id, not an address: pure3d::ExpressionGroupLoader::vfunc_06 compares each sub-chunk's id with 0x21000 and hands those chunks to the expression loader."
+  },
+  {
+   "file": "default.xbe",
+   "va": "0x0026D4B0",
+   "value": "0x00019002",
+   "why": "A chunk id, not an address: in pure3d::SpriteLoader's image reader (vtable slot 9) the sub-chunk 0x19002 holds the image's data and 0x19003 its file path (`sub eax, 0x19002; je; dec eax; jne`)."
+  },
+  {
+   "file": "default.xbe",
+   "va": "0x0026D690",
+   "value": "0x00019002",
+   "why": "A chunk id, not an address: in pure3d::SpriteLoader's texture-image reader (vtable slot 10) the sub-chunk 0x19002 holds the image's data and 0x19003 its file path."
+  },
+  {
+   "file": "default.xbe",
+   "va": "0x0026E310",
+   "value": "0x00019001",
+   "why": "A chunk id, not an address: pure3d::SpriteLoader::vfunc_06 reads each 0x19001 sub-chunk as one of the sprite's texture images (through its slot 10) and a 0x3510 sub-chunk as its single image."
+  },
+  {
+   "file": "default.xbe",
+   "va": "0x0027D1D0",
+   "value": "0x00022003",
+   "why": "A chunk id, not an address: pure3d::ImageFontLoader::vfunc_06 reads the 0x22003 sub-chunk as the font's glyph table (beside 0x19001, its image)."
+  },
+  {
+   "file": "default.xbe",
+   "va": "0x0027D1D0",
+   "value": "0x00019001",
+   "why": "A chunk id, not an address: pure3d::ImageFontLoader::vfunc_06 asks the loader list for the 0x19001 (image) loader and reads 0x19001 sub-chunks through it."
+  },
+  {
+   "file": "default.xbe",
+   "va": "0x00272DC0",
+   "value": "0x00445746",
+   "why": "A four-character code, not an address: 'FWD' (bytes 46 57 44) among the multi-controller's cycle modes in pure3d::MultiControllerLoader::vfunc_06, beside 'HOLD', 'BKFD', 'FDBK' and 'BACK'; it selects mode 2."
+  },
+  {
+   "file": "default.xbe",
+   "va": "0x00272DC0",
+   "value": "0x00121203",
+   "why": "A chunk id, not an address: pure3d::MultiControllerLoader::vfunc_06 reads each 0x121203 sub-chunk as one track (its name and kind)."
+  },
+  {
+   "file": "default.xbe",
+   "va": "0x00272DC0",
+   "value": "0x00475142",
+   "why": "A four-character code, not an address: 'BQG' (bytes 42 51 47), the track kind looked up with DynamicCaster<BillboardQuadGroupAnimationController> in pure3d::MultiControllerLoader::vfunc_06."
+  },
+  {
+   "file": "default.xbe",
+   "va": "0x00272DC0",
+   "value": "0x004D4143",
+   "why": "A four-character code, not an address: 'CAM' (bytes 43 41 4D), the track kind whose controller pure3d::MultiControllerLoader::vfunc_06 gets from 0x272D90 (a camera's)."
+  },
+  {
+   "file": "default.xbe",
+   "va": "0x00270CE0",
+   "value": "0x00121201",
+   "why": "Chunk id of a frame controller inside a particle-system chunk; pure3d::ParticleSystemLoader::vfunc_06 compares the sub-chunk id with it and asks the loader list for that chunk's loader."
+  },
+  {
+   "file": "default.xbe",
+   "va": "0x00270CE0",
+   "value": "0x00122000",
+   "why": "Chunk id of a particle system's fade value (clamped to 0..1); pure3d::ParticleSystemLoader::vfunc_06 compares the sub-chunk id with it."
+  },
+  {
+   "file": "default.xbe",
+   "va": "0x00275950",
+   "value": "0x00121008",
+   "why": "Chunk id of an animation's mode (1 to 5; anything else means 1), also kept in the global 0x004BC22C; pure3d::AnimationLoader::vfunc_06 (0x275950) switches on it."
+  },
+  {
+   "file": "default.xbe",
+   "va": "0x00275950",
+   "value": "0x00121002",
+   "why": "Chunk id of an animation's group list (a count, then one sub-chunk per group); pure3d::AnimationLoader::vfunc_06 (0x275950) switches on it."
+  },
+  {
+   "file": "default.xbe",
+   "va": "0x00275950",
+   "value": "0x00121401",
+   "why": "Chunk id of one animation channel (a name and up to two key pairs); pure3d::AnimationLoader::vfunc_06 (0x275950) switches on it."
+  },
+  {
+   "file": "default.xbe",
+   "va": "0x00275950",
+   "value": "0x00121006",
+   "why": "Chunk id of an animation's pool (read through pure3d::AnimationLoader's 0x2755D0); pure3d::AnimationLoader::vfunc_06 (0x275950) switches on it."
+  },
+  {
+   "file": "default.xbe",
+   "va": "0x00275950",
+   "value": "0x00121402",
+   "why": "Chunk id of an animation's value at +0x1C; pure3d::AnimationLoader::vfunc_06 (0x275950) switches on it."
+  },
+  {
+   "file": "default.xbe",
+   "va": "0x00255FE0",
+   "value": "0x0054494C",
+   "why": "Shader parameter code 'LIT' (the four bytes in memory order): lighting on or off (also kept in the shader's bit 1 at +0x16); pure3d::ShaderLoader::vfunc_06 (0x255FE0) compares the parameter read from the chunk with it."
+  },
+  {
+   "file": "default.xbe",
+   "va": "0x00255FE0",
+   "value": "0x4D554C41",
+   "why": "Shader parameter code 'ALUM' (the four bytes in memory order): alpha use (sub_00255BF0); pure3d::ShaderLoader::vfunc_06 (0x255FE0) compares the parameter read from the chunk with it."
+  },
+  {
+   "file": "default.xbe",
+   "va": "0x00255FE0",
+   "value": "0x444D4C42",
+   "why": "Shader parameter code 'BLMD' (the four bytes in memory order): blend mode (sub_00255C30); pure3d::ShaderLoader::vfunc_06 (0x255FE0) compares the parameter read from the chunk with it."
+  },
+  {
+   "file": "default.xbe",
+   "va": "0x00255FE0",
+   "value": "0x54535441",
+   "why": "Shader parameter code 'ATST' (the four bytes in memory order): alpha test (sub_00255C90); pure3d::ShaderLoader::vfunc_06 (0x255FE0) compares the parameter read from the chunk with it."
+  },
+  {
+   "file": "default.xbe",
+   "va": "0x00255FE0",
+   "value": "0x5642434D",
+   "why": "Shader parameter code 'MCBV' (the four bytes in memory order): vertex-colour mode (moves the shader's +0x15 from 3 to 4 when set); pure3d::ShaderLoader::vfunc_06 (0x255FE0) compares the parameter read from the chunk with it."
+  },
+  {
+   "file": "default.xbe",
+   "va": "0x00255FE0",
+   "value": "0x49424D41",
+   "why": "Shader parameter code 'AMBI' (the four bytes in memory order): ambient colour; pure3d::ShaderLoader::vfunc_06 (0x255FE0) compares the parameter read from the chunk with it."
+  },
+  {
+   "file": "default.xbe",
+   "va": "0x00255FE0",
+   "value": "0x46464944",
+   "why": "Shader parameter code 'DIFF' (the four bytes in memory order): diffuse colour (also set as the ambient colour); pure3d::ShaderLoader::vfunc_06 (0x255FE0) compares the parameter read from the chunk with it."
+  },
+  {
+   "file": "default.xbe",
+   "va": "0x002776F0",
+   "value": "0x00121201",
+   "why": "Chunk id of a frame controller inside a composite-drawable chunk; pure3d::CompositeDrawableLoader::vfunc_06 compares the sub-chunk id with it and asks the loader list for that chunk's loader."
+  },
+  {
+   "file": "default.xbe",
+   "va": "0x002776F0",
+   "value": "0x00123001",
+   "why": "Chunk id of one composite-drawable element (a name and the kind flags that say what to look it up as); pure3d::CompositeDrawableLoader::vfunc_06 compares the sub-chunk id with it."
+  },
+  {
+   "file": "default.xbe",
+   "va": "0x00255FE0",
+   "value": "0x00011001",
+   "why": "Chunk id of the shader's program text (the shader is rebuilt from it) inside a shader chunk; pure3d::ShaderLoader::vfunc_06 (0x255FE0) dispatches on it through the jump table at 0x2564B8."
+  },
+  {
+   "file": "default.xbe",
+   "va": "0x00255FE0",
+   "value": "0x00011002",
+   "why": "Chunk id of a texture parameter (the texture looked up by name) inside a shader chunk; pure3d::ShaderLoader::vfunc_06 (0x255FE0) dispatches on it through the jump table at 0x2564B8."
+  },
+  {
+   "file": "default.xbe",
+   "va": "0x00255FE0",
+   "value": "0x00011003",
+   "why": "Chunk id of an integer parameter inside a shader chunk; pure3d::ShaderLoader::vfunc_06 (0x255FE0) dispatches on it through the jump table at 0x2564B8."
+  },
+  {
+   "file": "default.xbe",
+   "va": "0x00255FE0",
+   "value": "0x00011004",
+   "why": "Chunk id of a float parameter inside a shader chunk; pure3d::ShaderLoader::vfunc_06 (0x255FE0) dispatches on it through the jump table at 0x2564B8."
+  },
+  {
+   "file": "default.xbe",
+   "va": "0x00255FE0",
+   "value": "0x00011005",
+   "why": "Chunk id of a colour parameter inside a shader chunk; pure3d::ShaderLoader::vfunc_06 (0x255FE0) dispatches on it through the jump table at 0x2564B8."
+  },
+  {
+   "file": "default.xbe",
+   "va": "0x00255FE0",
+   "value": "0x00011006",
+   "why": "Chunk id of a vector parameter (3 floats) inside a shader chunk; pure3d::ShaderLoader::vfunc_06 (0x255FE0) dispatches on it through the jump table at 0x2564B8."
+  },
+  {
+   "file": "default.xbe",
+   "va": "0x00255FE0",
+   "value": "0x00011007",
+   "why": "Chunk id of a matrix parameter (16 floats) inside a shader chunk; pure3d::ShaderLoader::vfunc_06 (0x255FE0) dispatches on it through the jump table at 0x2564B8."
+  },
+  {
+   "file": "default.xbe",
+   "va": "0x00279100",
+   "value": "0x00023001",
+   "why": "Chunk id of one skeleton joint (a name, its parent and its matrix) inside a skeleton chunk; pure3d::SkeletonLoader::vfunc_06 (0x279100) compares the current sub-chunk's id with it."
+  },
+  {
+   "file": "default.xbe",
+   "va": "0x00279100",
+   "value": "0x00023002",
+   "why": "Chunk id of one skeleton partition (a name and a joint list) inside a skeleton chunk; pure3d::SkeletonLoader::vfunc_06 (0x279100) compares the current sub-chunk's id with it."
+  },
+  {
+   "file": "default.xbe",
+   "va": "0x00279100",
+   "value": "0x00023003",
+   "why": "Chunk id of one skeleton limb (a name, three values and a joint list) inside a skeleton chunk; pure3d::SkeletonLoader::vfunc_06 (0x279100) compares the current sub-chunk's id with it."
+  },
+  {
+   "file": "default.xbe",
+   "va": "0x002720F0",
+   "value": "0x0001580C",
+   "why": "Chunk id of a particle system: pure3d::ParticleSystemLoader's constructor (0x2720F0) registers the loader for it (SimpleChunkHandler +0x08)."
+  },
+  {
+   "file": "default.xbe",
+   "va": "0x002739A0",
+   "value": "0x00475142",
+   "why": "A four-character chunk type id compared in DefaultFrameControllerHandler's slot 4 ('BQG' read as little-endian bytes; one of 14 ids it accepts), not an address."
+  },
+  {
+   "file": "default.xbe",
+   "va": "0x002739A0",
+   "value": "0x004D4143",
+   "why": "A four-character chunk type id compared in DefaultFrameControllerHandler's slot 4 ('CAM' read as little-endian bytes; one of 14 ids it accepts), not an address."
   }
  ]
 }
