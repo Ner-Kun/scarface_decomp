@@ -45723,6 +45723,18 @@
       "decorated": "??_GPrimGroupLoader@pure3d@@UAEPAXI@Z",
       "by": "the game's run-time type information, read by the implementer and checked in the code",
       "why": "Slot 3 of pure3d::PrimGroupLoader's vtable (0x3D8D9C): it drops the reference it holds, leaves the object as its base, and frees it through OperatorDelete when bit 0 of its argument is set, returning this: the scalar deleting destructor, compiled from a real virtual destructor."
+    },
+    "xb:0x00262FE0": {
+      "name": "pure3d::Image8::Image8",
+      "decorated": "??0Image8@pure3d@@QAE@XZ",
+      "by": "the game's run-time type information, read by the implementer and checked in the code",
+      "why": "It stores the vtable 0x3D6364, whose type information names pure3d::Image8 (base pure3d::Image), takes no arguments and returns this; ImageBuilder's slot 0 (0x261920) calls it right after a 0x42C-byte allocation: the default constructor."
+    },
+    "xb:0x00263290": {
+      "name": "pure3d::Image32::Image32",
+      "decorated": "??0Image32@pure3d@@QAE@XZ",
+      "by": "the game's run-time type information, read by the implementer and checked in the code",
+      "why": "It stores the vtable 0x3D63C4, whose type information names pure3d::Image32 (base pure3d::Image), takes no arguments and returns this; ImageBuilder's slot 0 (0x261920) calls it right after a 0x28-byte allocation: the default constructor."
     }
   },
   "members": {
