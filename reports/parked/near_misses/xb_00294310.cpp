@@ -226,10 +226,10 @@ struct BufferFormat
 {
     BufferFormat()
     {
-        m_Bytes[0] = ' ';
-        m_Bytes[1] = ' ';
-        m_Bytes[2] = ' ';
         m_Bytes[3] = ' ';
+        m_Bytes[2] = ' ';
+        m_Bytes[1] = ' ';
+        m_Bytes[0] = ' ';
         m_Bytes[4] = ' ';
         m_Bytes[5] = ' ';
         m_Bytes[6] = ' ';
@@ -354,8 +354,7 @@ void PrimGroupLoader::sub_00294310(PrimGroup** out, ChunkFile* file, EntityStore
     PrimGroupOptimized* group;
     if (skeleton && skeleton->m_Field1C > 0)
     {
-        skinned = new PrimGroupSkinnedOptimized(m_Field1C, m_Field20);
-        group = skinned;
+        group = skinned = new PrimGroupSkinnedOptimized(m_Field1C, m_Field20);
     }
     else
         group = new PrimGroupOptimized(m_Field1C, m_Field20);
