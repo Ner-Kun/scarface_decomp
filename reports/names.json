@@ -45642,6 +45642,12 @@
       "by": "the game's run-time type information, read by the implementer and checked in the code",
       "why": "It stores the vtable 0x3D72DC, whose type information names pure3d::FrameController, and jumps to core::IRefCount's destructor (0x2A6940): the destructor body. pure3d::MultiController's destructor (0x272CF0) ends in it."
     },
+    "xb:0x00274170": {
+      "name": "pure3d::BlendFrameController::~BlendFrameController",
+      "decorated": "??1BlendFrameController@pure3d@@UAE@XZ",
+      "by": "the game's run-time type information, read by the implementer and checked in the code",
+      "why": "It stores the vtable 0x3D743C, whose type information names pure3d::BlendFrameController, drops the animation of each layer in use, runs the three layers' destructors and ends in pure3d::FrameController's destructor (vtable 0x3D72DC, then core::IRefCount's destructor 0x2A6940): the destructor body."
+    },
     "xb:0x00272CF0": {
       "name": "pure3d::MultiController::~MultiController",
       "decorated": "??1MultiController@pure3d@@UAE@XZ",
