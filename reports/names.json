@@ -45521,6 +45521,17 @@
       "decorated": "??0MultiController@pure3d@@QAE@III@Z",
       "by": "the game's run-time type information, read by the implementer and checked in the code",
       "why": "It stores the vtable 0x3D724C, whose type information names pure3d::MultiController, and takes three arguments (ret 0xC): the constructor from three counts read from the file. pure3d::MultiControllerLoader::vfunc_06 (0x272DC0) calls it on a fresh 0x4C-byte block right after operator new."
+    },
+    "xb:0x00254920": {
+      "name": "pure3d::ParticleSystem::ParticleSystem",
+      "decorated": "??0ParticleSystem@pure3d@@QAE@I@Z",
+      "by": "the game's run-time type information, read by the implementer and checked in the code",
+      "why": "It stores the vtable 0x3D55C4, whose type information names pure3d::ParticleSystem, and takes one argument (ret 4): the constructor from a count. pure3d::ParticleSystemLoader::vfunc_06 (0x270CE0) calls it on a fresh 0xA0-byte block right after operator new with the count it read."
+    },
+    "xb:0x00291E80": {
+      "name": "pure3d::ParticleController::ParticleController",
+      "by": "the game's run-time type information, read by the implementer and checked in the code",
+      "why": "It stores the vtable 0x3D89F4, whose type information names pure3d::ParticleController, and returns this with a plain ret: the default constructor. pure3d::ParticleSystemLoader::vfunc_06 (0x270CE0) calls it on a fresh 0x50-byte block right after operator new when the system has no controller yet."
     }
   },
   "members": {

@@ -403,6 +403,18 @@
    "va": "0x00272DC0",
    "value": "0x004D4143",
    "why": "A four-character code, not an address: 'CAM' (bytes 43 41 4D), the track kind whose controller pure3d::MultiControllerLoader::vfunc_06 gets from 0x272D90 (a camera's)."
+  },
+  {
+   "file": "default.xbe",
+   "va": "0x00270CE0",
+   "value": "0x00121201",
+   "why": "Chunk id of a frame controller inside a particle-system chunk; pure3d::ParticleSystemLoader::vfunc_06 compares the sub-chunk id with it and asks the loader list for that chunk's loader."
+  },
+  {
+   "file": "default.xbe",
+   "va": "0x00270CE0",
+   "value": "0x00122000",
+   "why": "Chunk id of a particle system's fade value (clamped to 0..1); pure3d::ParticleSystemLoader::vfunc_06 compares the sub-chunk id with it."
   }
  ]
 }
