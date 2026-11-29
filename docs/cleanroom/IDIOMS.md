@@ -282,4 +282,14 @@ I95. `new T(...)` whose result goes straight into an inline `Assign(T*& slot, T*
      Written out by hand, cl threads the null path differently. With a class-level `static operator new`
      calling the game's allocator, `new T` calls only the constructor (named in names.json; the checker reads
      its `??0` name). [0x259C80, 0x258340]
+I96. When a loop's size test and its element fetch read a list through the same expression, cl keeps the
+     list's begin pointer in a register from the test to the fetch. The game re-reads it every time (a
+     memory operand in `sub reg, [list+begin]`, and a fresh load in the body). Read them through different
+     expressions: `List<T>::Size()` for the count, a free `At(const List<T>*, i)` for the element. That gives
+     the game's loads, and the frame slots the game uses for the loop's locals. [0x56720: 724 -> 1908]
+I97. Identical code at the ends of branches is cross-jumped: cl keeps one copy and jumps to it, entering at
+     whichever instruction the copies agree from. `if (a || b) {X} else if (c) Y; else {X}` writing X twice
+     gives the game's shared tail with the set-up hoisted before the test. The one-condition form
+     (`a || b || !c`) does not. [0x56720: 1908 -> 1918; the four inline pixel-shader sets in 0x29FEE0
+     share one call the same way]
 ```
