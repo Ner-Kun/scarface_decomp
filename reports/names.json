@@ -45592,6 +45592,12 @@
       "decorated": "??1LightGroup@pure3d@@UAE@XZ",
       "by": "the game's run-time type information, read by the implementer and checked in the code",
       "why": "It stores the vtable 0x3D5DD0, whose type information names pure3d::LightGroup, drops each light, clears the counts, frees the list and ends in core::IRefCount's destructor (0x2A6940): the destructor body."
+    },
+    "xb:0x002758B0": {
+      "name": "pure3d::Animation::~Animation",
+      "decorated": "??1Animation@pure3d@@UAE@XZ",
+      "by": "the game's run-time type information, read by the implementer and checked in the code",
+      "why": "It stores the vtable 0x3D7554, whose type information names pure3d::Animation, deletes or drops the animation's groups, frees its lists, drops its pool and ends in core::IRefCount's destructor (0x2A6940): the destructor body."
     }
   },
   "members": {
