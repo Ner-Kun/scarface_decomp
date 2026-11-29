@@ -1,7 +1,7 @@
 // verify: python portal/verify.py reports/to_submit/xb_00254960.cpp --va 0x00254960 --bin xb --match 'vfunc_08@ParticleSystem'
 // bin: xb
 // va: 0x00254960
-// what: A particle system's slot 8: its drawable's slot 8, then on pass 1 hands its matrix to the context and runs the drawable's slot 9, the container's slot 8, and resets the context.
+// what: A particle system's slot 8: its drawable's, and on pass 1 its matrix to the context and the drawable's slot 9; then the container's slot 8.
 // unit: ParticleSystem (examiner 12-30 §5 group O)
 // tool: Claude Opus 5.5 (from the bytes)
 

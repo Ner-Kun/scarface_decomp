@@ -1,7 +1,7 @@
 // verify: python portal/verify.py reports/to_submit/xb_00261920.cpp --va 0x00261920 --bin xb --match 'vfunc_00@ImageBuilder'
 // bin: xb
 // va: 0x00261920
-// what: Starts building an image: an 8-bit one with its palette when the source and the limit allow, else a 32-bit one; sets the row cursor and pitch (bottom-up when asked).
+// what: Starts building an image: 8-bit with its palette when the source and the limit allow, else 32-bit; sets the row cursor and pitch (bottom-up if asked).
 // unit: U7 (ImageBuilder, TextureBuilder)
 // tool: Claude Opus 5.5 (from the bytes)
 
