@@ -349,6 +349,12 @@
    "va": "0x0026FA30",
    "value": "0x00021000",
    "why": "A chunk id, not an address: pure3d::ExpressionGroupLoader::vfunc_06 compares each sub-chunk's id with 0x21000 and hands those chunks to the expression loader."
+  },
+  {
+   "file": "default.xbe",
+   "va": "0x0026D4B0",
+   "value": "0x00019002",
+   "why": "A chunk id, not an address: in pure3d::SpriteLoader's image reader (vtable slot 9) the sub-chunk 0x19002 holds the image's data and 0x19003 its file path (`sub eax, 0x19002; je; dec eax; jne`)."
   }
  ]
 }
