@@ -1,6 +1,7 @@
+// verify: python portal/verify.py reports/to_submit/xb_00262C50.cpp --va 0x00262C50 --bin xb --match 'sub_00262C50'
 // bin: xb
-// va: 0x00262CC0
-// what: Moves a point camera when it moved by more than 1e-5, marking the camera's matrices out of date.
+// va: 0x00262C50
+// what: Moves a point camera's target when it moved by more than 1e-5, marking the camera's matrices out of date.
 // unit: U17 (PointCamera, beside VectorCamera)
 // tool: Claude Opus 5.5 (from the bytes)
 
@@ -50,11 +51,14 @@ public:
     float m_Roll;                // +0x100
 };
 
-void PointCamera::sub_00262CC0(const math::Vector& value)
+void PointCamera::sub_00262C50(const math::Vector& value)
 {
-    if ((m_Position - value).Magnitude() >= 1e-5f)
+    float dx = m_Target.x - value.x;
+    float dy = m_Target.y - value.y;
+    float dz = m_Target.z - value.z;
+    if ((float)sqrt(dx * dx + dy * dy + dz * dz) >= 1e-5f)
     {
-        m_Position = value;
+        m_Target = value;
         m_Valid = false;
     }
 }

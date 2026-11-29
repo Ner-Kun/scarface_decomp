@@ -1,3 +1,4 @@
+// verify: python portal/verify.py reports/to_submit/xb_00262D30.cpp --va 0x00262D30 --bin xb --match 'sub_00262D30'
 // bin: xb
 // va: 0x00262D30
 // what: Sets a point camera's up vector when it changed by more than 1e-5, marking the camera's matrices out of date.
@@ -52,7 +53,10 @@ public:
 
 void PointCamera::sub_00262D30(const math::Vector& value)
 {
-    if ((m_Up - value).Magnitude() >= 1e-5f)
+    float dx = m_Up.x - value.x;
+    float dy = m_Up.y - value.y;
+    float dz = m_Up.z - value.z;
+    if ((float)sqrt(dx * dx + dy * dy + dz * dz) >= 1e-5f)
     {
         m_Up = value;
         m_Valid = false;
