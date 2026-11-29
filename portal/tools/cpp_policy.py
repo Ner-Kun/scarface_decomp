@@ -63,6 +63,15 @@ FORBIDDEN_TOKENS = {
     "_Pragma": "_Pragma() operator (use of section/segment pragmas is not allowed)",
 }
 
+# The one allowed piece of inline assembly (founder ruling Q132, 2026-11-29): a breakpoint,
+# exactly `__asm { int 3 }` or `__asm int 3` at the end of a line or before a closing brace.
+# It emits the single byte 0xCC that the game's debug-report macro emits; MSVC 7.1 has no
+# __debugbreak() intrinsic, and the breakpoint must stay a barrier the optimiser cannot merge.
+# Everything else that uses __asm (or _asm, asm, _emit) is still rejected.
+_ALLOWED_BREAKPOINT_RE = re.compile(
+    r"(?<![A-Za-z0-9_$])__asm\s*(?:\{\s*int\s+3\s*\}|int\s+3(?=\s*(?:\}|$)))"
+)
+
 FORBIDDEN_DECLSPEC_WORDS = {
     "naked": "__declspec(naked) functions",
     "allocate": "__declspec(allocate) section placement",
@@ -248,6 +257,7 @@ def _check_lines(code_lines: Sequence[str], scan_lines: Sequence[str], line_numb
                 if problem:
                     found.append(Violation(ln, "include", problem + " is not allowed", snippet))
 
+        scan = _ALLOWED_BREAKPOINT_RE.sub(lambda m: " " * len(m.group(0)), scan)
         for m in _TOKEN_RE.finditer(scan):
             tok = m.group(1)
             found.append(Violation(ln, "token:" + tok, FORBIDDEN_TOKENS[tok] + " is not allowed", snippet))
@@ -301,7 +311,7 @@ def format_violations(violations: Sequence[Violation], limit: int = 20) -> str:
         return ""
     head = ("Genuine C++ policy: this submission uses constructs that are not allowed for VERIFIED status.\n"
             "Write ordinary C++ classes, structs and functions; inline assembly, raw byte emission and "
-            "section/segment placement are rejected.\n")
+            "section/segment placement are rejected (the one exception is a breakpoint, `__asm { int 3 }`).\n")
     body = "\n".join("  " + str(v) for v in violations[:limit])
     more = f"\n  ... and {len(violations) - limit} more" if len(violations) > limit else ""
     return head + body + more
