@@ -379,6 +379,30 @@
    "va": "0x0027D1D0",
    "value": "0x00019001",
    "why": "A chunk id, not an address: pure3d::ImageFontLoader::vfunc_06 asks the loader list for the 0x19001 (image) loader and reads 0x19001 sub-chunks through it."
+  },
+  {
+   "file": "default.xbe",
+   "va": "0x00272DC0",
+   "value": "0x00445746",
+   "why": "A four-character code, not an address: 'FWD' (bytes 46 57 44) among the multi-controller's cycle modes in pure3d::MultiControllerLoader::vfunc_06, beside 'HOLD', 'BKFD', 'FDBK' and 'BACK'; it selects mode 2."
+  },
+  {
+   "file": "default.xbe",
+   "va": "0x00272DC0",
+   "value": "0x00121203",
+   "why": "A chunk id, not an address: pure3d::MultiControllerLoader::vfunc_06 reads each 0x121203 sub-chunk as one track (its name and kind)."
+  },
+  {
+   "file": "default.xbe",
+   "va": "0x00272DC0",
+   "value": "0x00475142",
+   "why": "A four-character code, not an address: 'BQG' (bytes 42 51 47), the track kind looked up with DynamicCaster<BillboardQuadGroupAnimationController> in pure3d::MultiControllerLoader::vfunc_06."
+  },
+  {
+   "file": "default.xbe",
+   "va": "0x00272DC0",
+   "value": "0x004D4143",
+   "why": "A four-character code, not an address: 'CAM' (bytes 43 41 4D), the track kind whose controller pure3d::MultiControllerLoader::vfunc_06 gets from 0x272D90 (a camera's)."
   }
  ]
 }

@@ -45515,6 +45515,12 @@
       "decorated": "??0Sprite@pure3d@@QAE@PAPAVImage@1@IIIPAVShader@1@HIIPAVImageConverter@1@@Z",
       "by": "the game's run-time type information, read by the implementer and checked in the code",
       "why": "It stores the vtable 0x3D6E94, whose type information names pure3d::Sprite, and takes nine arguments (ret 0x24): the constructor from a list of images. pure3d::SpriteLoader::vfunc_06 (0x26E310) calls it on a fresh 0x9C-byte block right after operator new with the image list and its count."
+    },
+    "xb:0x00272B20": {
+      "name": "pure3d::MultiController::MultiController",
+      "decorated": "??0MultiController@pure3d@@QAE@III@Z",
+      "by": "the game's run-time type information, read by the implementer and checked in the code",
+      "why": "It stores the vtable 0x3D724C, whose type information names pure3d::MultiController, and takes three arguments (ret 0xC): the constructor from three counts read from the file. pure3d::MultiControllerLoader::vfunc_06 (0x272DC0) calls it on a fresh 0x4C-byte block right after operator new."
     }
   },
   "members": {
