@@ -20,28 +20,67 @@ extern "C" void* memcpy(void* dst, const void* src, unsigned int size);
 extern "C" unsigned int strlen(const char* s);
 #pragma intrinsic(memcpy, strlen)
 
-// The text of a save value (0x2ABF0).
-extern "C" const char* __cdecl sub_0002ABF0(int value);
+// An object that can be saved (no type information here).
+struct Class_0002ABF0
+{
+    int m_Field00;               // +0x00
+    int m_Key;                   // +0x04
+};
 
-class SaveGameObject
+// The text of a save value (0x2ABF0).
+extern "C" const char* __cdecl sub_0002ABF0(Class_0002ABF0* object);
+
+// SaveGameObject and its bases, by the game's run-time type information: GameSetObject at +0x00 (0x30 bytes),
+// SaveGameHandler at +0x30 (its own three-slot vtable), 0x54 bytes in all. Shared by the SaveGameObject.cpp files.
+class GameSetObject
+{
+public:
+    virtual void GameSetObject_vfunc_00();   // named apart from SaveGameHandler's slot 0, which the code calls
+    char m_pad04[0x0C];
+    int m_Field10;                   // +0x10
+    char m_pad14[0x1C];
+};
+
+class SaveGameHandler
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01(char* buffer);   // reads the saved table back
+    virtual void vfunc_02(char* buffer);   // writes the table out
+    int m_Field04;                   // +0x34 of SaveGameObject
+    int m_Field08;                   // +0x38
+};
+
+class Class_000C6180;
+
+class SaveGameObject : public GameSetObject, public SaveGameHandler
 {
 public:
     // One row of the save table: 0x11 bytes.
     struct Entry
     {
-        char m_Field00[0x10];        // +0x00
+        char m_Name[0x10];           // +0x00
         signed char m_Length;        // +0x10
     };
 
-    virtual void vfunc_00();
+    // The collected objects.
+    struct List
+    {
+        Class_0002ABF0** m_Items;    // +0x00
+        Class_000C6180* m_Handlers;  // +0x04 (set by 0xC7010)
+        short m_Count;               // +0x08
+    };
+
     virtual void vfunc_01(char* buffer);
     virtual void vfunc_02(char* buffer);
+    bool sub_0002C6B0(List* list);   // collects the objects to save
+    void sub_000C7010(void* pHandler, bool current);
+    bool sub_000C8790(bool collect);
 
-    char m_pad04[0x08];
-    int* m_FieldC;                   // +0x0C: the values, one per row
-    char m_pad10[0x0C];
-    Entry* m_Table;                  // +0x1C: 0x15E rows
-    int m_Count;                     // +0x20
+    List m_List;                     // +0x3C
+    char m_pad48[0x04];
+    Entry* m_Table;                  // +0x4C: 0x15E rows
+    int m_Count;                     // +0x50
 };
 
 void SaveGameObject::vfunc_02(char* buffer)
@@ -59,7 +98,7 @@ void SaveGameObject::vfunc_02(char* buffer)
         GAMEASSERTMSG(length > 0 && length < 0x20, "OFFSET ISSUES?", SAVEGAMEOBJECT_CPP, 0x10B);
         if (length > 0)
         {
-            const char* data = sub_0002ABF0(m_FieldC[(short)i]);
+            const char* data = sub_0002ABF0(m_List.m_Items[(short)i]);
             int dataLength = strlen(data);
             GAMEASSERTMSG(dataLength > 0 && dataLength < 0x20, "DATA LENGTH EXCEEDS BOUNDS", SAVEGAMEOBJECT_CPP, 0x114);
             memcpy(cursor, data, length);

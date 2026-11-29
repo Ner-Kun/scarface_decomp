@@ -1,4 +1,4 @@
-// verify: python portal/verify.py reports/to_submit/xb_000C8790.cpp --va 0x000C8790 --bin xb --match 'sub_000C8790@Class_000C7010'
+// verify: python portal/verify.py reports/to_submit/xb_000C8790.cpp --va 0x000C8790 --bin xb --match 'sub_000C8790@SaveGameObject'
 // bin: xb
 // va: 0x000C8790
 // what: Makes the save table: a zeroed 0x15E-row block, then (when asked) one row per collected object with its key name and the length of its value text.
@@ -35,9 +35,30 @@ struct Class_0002ABF0
 // The text of a save value (0x2ABF0).
 extern "C" const char* __cdecl sub_0002ABF0(Class_0002ABF0* object);
 
-// A save object as its own code sees it (its unit is SaveGameObject.cpp; no type information at this level;
-// the SaveGameObject part with its table is at +0x30).
-class Class_000C7010
+// SaveGameObject and its bases, by the game's run-time type information: GameSetObject at +0x00 (0x30 bytes),
+// SaveGameHandler at +0x30 (its own three-slot vtable), 0x54 bytes in all. Shared by the SaveGameObject.cpp files.
+class GameSetObject
+{
+public:
+    virtual void GameSetObject_vfunc_00();   // named apart from SaveGameHandler's slot 0, which the code calls
+    char m_pad04[0x0C];
+    int m_Field10;                   // +0x10
+    char m_pad14[0x1C];
+};
+
+class SaveGameHandler
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01(char* buffer);   // reads the saved table back
+    virtual void vfunc_02(char* buffer);   // writes the table out
+    int m_Field04;                   // +0x34 of SaveGameObject
+    int m_Field08;                   // +0x38
+};
+
+class Class_000C6180;
+
+class SaveGameObject : public GameSetObject, public SaveGameHandler
 {
 public:
     // One row of the save table: 0x11 bytes.
@@ -51,21 +72,23 @@ public:
     struct List
     {
         Class_0002ABF0** m_Items;    // +0x00
-        void* m_Field04;             // +0x04 (0xC7010 stores the handler list here)
+        Class_000C6180* m_Handlers;  // +0x04 (set by 0xC7010)
         short m_Count;               // +0x08
     };
 
+    virtual void vfunc_01(char* buffer);
+    virtual void vfunc_02(char* buffer);
     bool sub_0002C6B0(List* list);   // collects the objects to save
+    void sub_000C7010(void* pHandler, bool current);
     bool sub_000C8790(bool collect);
 
-    char m_pad00[0x3C];
     List m_List;                     // +0x3C
     char m_pad48[0x04];
-    Entry* m_Table;                  // +0x4C
+    Entry* m_Table;                  // +0x4C: 0x15E rows
     int m_Count;                     // +0x50
 };
 
-bool Class_000C7010::sub_000C8790(bool collect)
+bool SaveGameObject::sub_000C8790(bool collect)
 {
     m_Count = 0;
     m_Table = (Entry*)AllocateInHeap(0x15E * sizeof(Entry), DAT_004245D4);
