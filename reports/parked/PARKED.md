@@ -19,6 +19,7 @@ repeat. If you close one, keep it with `agent.py keep` and say so in the Discord
 | [0x000CE430](near_misses/xb_000CE430.cpp) NISStreamPartitionInfoLoader::vfunc_06 (makes a partition info, reads six values) | 239/248 | the shared id global loaded one instruction early |
 | [0x0027CD00](near_misses/xb_0027CD00.cpp) pure3d::BillboardObjectLoader::vfunc_06 (makes a billboard object) | 34/118 | the file argument kept in EBX instead of read again from the frame |
 | [0x0029F810](near_misses/xb_0029F810.cpp) d3dSimpleShader: load the vertex-shader constants | 1374/1375 | one shift: the grey level's red term is `shr` here, `sar` in the game (an unsigned red accessor gives the game's term order) |
+| [0x002C49B0](near_misses/xb_002C49B0.cpp) d3dCharacterShader: load the vertex-shader constants (0x29F810's sibling) | 1338/1339 | the same one shift in the grey level as 0x29F810: whatever closes one closes both |
 | [0x00056720](near_misses/xb_00056720.cpp) renderer::WorldGeoLoader::vfunc_06 (world geometry: picks each shader's technique, builds its parts) | 1918/1920 | two SIB operand orders in the per-part loop (`[esi+edx]` in the game, `[edx+esi]` here) |
 | [0x00258340](near_misses/xb_00258340.cpp) pure3d::ShadowMeshLoader::vfunc_06 (a shadow mesh, its bounds and face normals) | 1617/1657 | the face index and count in EBX/EDX at the normal loop's entry (EDX/ECX here), so the sphere copy's stores are scheduled differently |
 
