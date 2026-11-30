@@ -105,3 +105,9 @@ files that contain it). They do not count toward the verified totals.
 | [0x002E0610](near_misses/xb_002E0610.cpp) sub_002E0610 | 24/29 | WO14: same instructions; the game zeroes through ECX with EAX as the object, mine the other way round. 1 build. |
 | [0x0028EA70](near_misses/xb_0028EA70.cpp) sub_0028EA70 | 12/35 | WO14: real destructor of core::MemoryDlAllocator: the compiler deletes the two derived-vtable stores the game keeps (29 bytes vs 35). 1 build. |
 | [0x0028FDA0](near_misses/xb_0028FDA0.cpp) sub_0028FDA0 | 12/35 | WO14: real destructor of core::MemorySmallDlAllocator: same as 0x28EA70. 1 build. |
+| [0x0015C6C0](near_misses/xb_0015C6C0.cpp) sub_0015C6C0 | 8/10 | WO15: the game is `mov ecx,[esp+4]; call 0x1527E0; ret`; mine jumps (zero-argument thiscall callee). 1 build. |
+| [0x001EE240](near_misses/xb_001EE240.cpp) sub_001EE240 | 8/10 | WO15: same shape as 0x15C6C0 (`call 0x1EEEF0; ret`, mine jumps). 1 build. |
+| [0x00098BE0](near_misses/xb_00098BE0.cpp) sub_00098BE0 | 4/6 | WO15: the game is `call 0x9A620; ret`; mine jumps. 1 build. |
+| [0x00108BE0](near_misses/xb_00108BE0.cpp) AITask_PedTraffic::vfunc_39 | 5/16 | WO15: the game adjusts with `lea ecx,[eax+1B0h]` and jumps; mine is 18 bytes (`mov ecx,eax; add ecx,..`). 1 build. |
+| [0x0008FD60](near_misses/xb_0008FD60.cpp) sub_0008FD60 | 8/11 | WO15: the game is `xor eax,eax; mov al,[0x4232FC]; add eax,5`; unsigned char and bool globals both give another load. 2 builds. |
+| [0x00314180](near_misses/xb_00314180.cpp) sub_00314180 | 16/16 | WO15: every byte equal; refused because the constant 0x2D400 reads as an address (needs a numbers_not_addresses.json entry). 1 build. |
