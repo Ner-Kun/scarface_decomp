@@ -37,6 +37,11 @@ text stamped out many times: get one right, then copy it and change the addresse
 | `push ecx; mov eax,esp; push a; push eax; call make; add esp,8; mov ecx,esi; call use` | `use(make(a))` where the value's class has a **declared copy constructor** (it is built straight in the argument slot). |
 | `sub esp,0Ch; .. lea edx,[esp+4]; push edx; call f; fld [esp+8]` | A plain local filled through a pointer: `Vector v; f(&v, text); return v.x;` |
 | `xor ecx,ecx; push ecx; mov eax,OFFSET fn; push eax` | A pointer to a member function of a class with **two base classes**, passed by value (two words). |
+| a member loaded into ECX ahead of a byte member in EDX, before the pushes (`mov ecx,[esi+0Ch]; xor edx,edx; mov dl,[esi+24h]`) | That member is read through an **inline getter** (`GetOwner()`), and a call result used as another argument sits in a named local. Read directly, the registers swap. |
+| `mov edi,[global]` **before** the virtual call that computes the argument, then `mov ecx,edi` | The global pointer is taken into a **local first**: `Manager* m = g_manager; m->Tell(0, IsOn() ? 1 : -1);` |
+| `call find` and then, with no clean-up between, `push 0; push OFFSET target; push OFFSET source; push 0; push eax; call ___RTDynamicCast; add esp,1Ch` | The found object is a **named local** before the cast: `ScriptObject* o = Find(name, 0); T* t = dynamic_cast<T*>(o);`. Written in one expression, the cast's constants are pushed before the look-up. Name the cast result too when the game computes the receiving member's address after the cast. |
+| `test esi,esi; je L; lea eax,[esi+64h]; jmp M; L: xor eax,eax; M:` once, and a bare `lea edx,[esi+64h]` later | `this` passed as its **second base class**. The compiler checks for null only until `this` has been read through once; write plain `this` both times. |
+| `lea edx,[esp+4]; push edx; call conv` and later `lea edx,[esp]; push edx` (no copy of three floats) | The vector type has a **declared copy constructor**, so `Vector v = TextToVector(text);` is built in place and `f(TextToVector(text))` passes the returned address. |
 
 ## Values and tests
 
@@ -53,6 +58,11 @@ text stamped out many times: get one right, then copy it and change the addresse
 | `xor eax,eax; test edx,edx; je; ..; jmp [eax+N]; ret` (a stray `ret` after the jump) | `int r = 0; if (m) r = m->Get(); return r;` |
 | `movsx edx,word ptr [g1]; xor ecx,ecx; mov cx,[g2]` | `g1` is a `short` passed as `int`; `g2` an `unsigned short` passed as `unsigned short`. |
 | `test ecx,ecx; jl Z; mov eax,1; xor edx,edx; jmp __allshl` | `if (bit >= 0) return (__int64)1 << bit; return 0;` |
+| `xor eax,eax; xor ecx,ecx; test al,al; sete cl; mov al,cl` (and the same after `mov eax,1`) | An inline `bool Calm() { return !(a != 0 && b > 0); }` used as `return !Calm();` |
+| `shr cl,6; and cl,1; cmp cl,al` and the same byte **loaded again** for the store, `this` kept in ESI | A one-bit `bool` bitfield read and written through **inline members** of its class: `if (p->GetFlag() != value) { p->SetFlag(value); .. }` |
+| `cmp eax,2; jne A; call f; jmp B; A: test eax,eax; sete al; B: test al,al; je` | `bool ok = (state == 2) ? f() : (state == 0); if (ok) ..` (the test written straight into the `if` drops the `sete`). |
+| `or ebp,0FFFFFFFFh` kept for every exit but one, which ends `mov eax,edi` | One result variable and one `return`: `int result = -1; .. { result = i; break; } .. return result;` (`return i;` inside the loop loses the register). |
+| `fld [c]; fcompi st(1); fstp st(0)` or `fild; fxch; fcompi` after a call that returns a float | The unit was built with `/arch:SSE` (the plain flag row gives `fcomp; fnstsw ax; test ah,..`). See "SSE code" below. |
 | float terms summed in the order z, y, x | The source says `x + y + z`: a sum of float products is evaluated right to left, so the order in the bytes is the source order reversed. This is also why vector lengths and camera distances read "backwards": the game's z, x, y is the source's `y*y + x*x + z*z`. Write the terms in the reverse of the order you read them. |
 
 ## Objects, constructors and destructors
@@ -84,6 +94,9 @@ scripts in [portal/scripts/families](../portal/scripts/families/README.md) write
 - **Script commands** (`Script::Something(object, argc, argv)`): convert one or two text arguments, call
   a method or a plain function. Text to number, text to true/false and text to float each have their own
   converter address; the callee's parameter type decides the instruction order (see above).
+  In a command, `push esi; mov esi,argv` with the first conversion before the other loads means that conversion
+  is a **named local** (`int id = atoi(argv[2]); object->Play(id, argv[3]);`), and `mov esi,[global]; test esi,esi`
+  means the global was taken into a local before the test.
 - **Script bindings** (`CScript::Method1/2/3`, `Function1/2/3`): load the stored method pointer first,
   take every argument off the script stack into a **named local**, then call. The class the method
   belongs to must be fully declared before the pointer type.
