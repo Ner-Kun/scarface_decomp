@@ -82,19 +82,14 @@ files that contain it). They do not count toward the verified totals.
 | [0x00065C60](near_misses/xb_00065C60.cpp) om::EntityType<FirearmSound>::vfunc_01 | 41/97 | twin of 0x2D0FF0: same boundary case as 0x065510. 1 build. |
 | [0x00066A60](near_misses/xb_00066A60.cpp) om::EntityType<CollisionSound>::vfunc_01 | 41/96 | twin of 0x2D0FF0: same boundary case as 0x065510. 1 build. |
 | [0x00178210](near_misses/xb_00178210.cpp) Script::CharacterObject_ExitVehicle | 0/12 | twin of 0x2CC370 (C code, /TC): the game is `push; call 0x161B70; pop ecx; ret`, mine tail-jumps. 2 builds. |
-| [0x002ACE90](near_misses/xb_002ACE90.cpp) core::CementLibrary::vfunc_00 | 24/26 | twin of 0x2AC390 (core::Drive): differs at the reference-count base offset (+0x10 here, +0x0C there); needs CementLibrary's base layout. 1 build. |
-| [0x000C2BC0](near_misses/xb_000C2BC0.cpp) sub_000C2BC0 | 33/36 | twin of 0x0C2B90: differs at +0x0D (a constant the value map did not separate). 1 build. |
-| [0x001C8550](near_misses/xb_001C8550.cpp) sub_001C8550 | 34/35 | twin of 0x11D030: one byte differs. 1 build. |
 | [0x001EF310](near_misses/xb_001EF310.cpp) StatePropAttachmentObject (label) | 49/50 | twin of 0x1A5AB0: one byte differs. 1 build. |
-| [0x002AB670](near_misses/xb_002AB670.cpp) sub_002AB670 | 43/47 | twin of 0x2AAE60: differs at +0x19 (an address the map sent to 0). 1 build. |
-| [0x002A9840](near_misses/xb_002A9840.cpp) sub_002A9840 | 46/50 | twin of 0x2AAE60: differs at +0x19 (an address the map sent to 0). 1 build. |
-| [0x00172A80](near_misses/xb_00172A80.cpp) sub_00172A80 | 40/65 | twin of 0x172AD0: differs from +0x37 (constants). 1 build. |
-| [0x002608A0](near_misses/xb_002608A0.cpp) sub_002608A0 | 77/83 | twin of 0x243740: differs at +0x30 (offsets 0x0C / 0x10). 1 build. |
 | [0x00285C10](near_misses/xb_00285C10.cpp) pure3d::HeadTrackingLayer::~HeadTrackingLayer | 55/59 | twin of 0x276250 (AnimationLoader): differs at the base-destructor call (another base class). 2 builds. |
 | [0x00253FD0](near_misses/xb_00253FD0.cpp) pure3d::prop::EffectManager (label) | - | twin of 0x254CD0: the adapted file put the class in pure3d, not pure3d::prop; did not select a function. 1 build. |
-| [0x001676A0](near_misses/xb_001676A0.cpp) sub_001676A0 | 14/16 | twin of 0x0704E0: game `mov ecx,[ecx+0x2AC]; push ecx`, mine uses EAX. Tried: int member, by-value one-word struct. 2 builds. |
 | [0x00195930](near_misses/xb_00195930.cpp) sub_00195930 | 15/16 | twin of 0x2E0A30: the game's `je` goes to 0x195940, one byte past this 16-byte entry: the function continues there (portal boundary). 1 build. |
-| [0x0002DD40](near_misses/xb_0002DD40.cpp) Script::ScriptObject_IsA | 27/29 | twin of 0x119A00: game loads the third argument's +0x08 into EAX, mine into ECX. Tried: a struct with +0x08, an int array [2]. 2 builds. |
-| [0x00070EF0](near_misses/xb_00070EF0.cpp) Script::stricmp | 19/21 | twin of 0x024B40: `sub_002FDD41(argv[1], argv[2])`; one register differs. 1 build. |
 | [0x000C6EE0](near_misses/xb_000C6EE0.cpp) sub_000C6EE0 | 11/26 | twin of 0x0C6EC0: two stores into a 12-byte entry by index; mine computes the address differently. 1 build. |
 | [0x000D81F0](near_misses/xb_000D81F0.cpp) sub_000D81F0 | 24/26 | twin of 0x1C69E0: global non-zero and equal to object->+0x50 -> 1 else 0; one instruction differs. 1 build. |
+| [0x002CF920](near_misses/xb_002CF920.cpp) sub_002CF920 | 16/22 | twin of 0x02E1D0: `mov eax,[esp+8]; mov ecx,[eax]; mov eax,[eax+4]; push eax; push ecx; push 0; call 0x2444A0`; mine loads [eax+4] first into ECX/EDX. 1 build. |
+| [0x00260660](near_misses/xb_00260660.cpp) pure3d::AmbientLight::vfunc_11 | 14/23 | twin of 0x02DDB0: the game ends `push eax; call [edx+0xB0]; ret 4`, mine rewrites the argument slot and tail-jumps. 1 build. |
+| [0x00292320](near_misses/xb_00292320.cpp) pure3d::d3dDevice::vfunc_07 | 29/41 | twin of 0x11E640: the game ends `push ecx; mov ecx,eax; call 0x29B080; pop esi; ret 4`, mine tail-jumps into 0x29B080. 1 build. |
+| [0x000D8660](near_misses/xb_000D8660.cpp) sub_000D8660 | 30/53 | twin of 0x0D8550: same instructions, the store to +0x150 and the load of 0x424EE0 are scheduled in another order. 1 build. |
+| [0x00323790](near_misses/xb_00323790.cpp) sub_00323790 | 49/49 | twin of 0x3224B0: every byte equal, but the function is 50 bytes (its `ret` is the separate queue entry 0x3237C1): portal boundary. 1 build. |
