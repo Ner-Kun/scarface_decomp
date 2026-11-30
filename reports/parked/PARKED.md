@@ -92,3 +92,16 @@ files that contain it). They do not count toward the verified totals.
 | [0x00292320](near_misses/xb_00292320.cpp) pure3d::d3dDevice::vfunc_07 | 29/41 | twin of 0x11E640: the game ends `push ecx; mov ecx,eax; call 0x29B080; pop esi; ret 4`, mine tail-jumps into 0x29B080. 1 build. |
 | [0x000D8660](near_misses/xb_000D8660.cpp) sub_000D8660 | 30/53 | twin of 0x0D8550: same instructions, the store to +0x150 and the load of 0x424EE0 are scheduled in another order. 1 build. |
 | [0x00323790](near_misses/xb_00323790.cpp) sub_00323790 | 49/49 | twin of 0x3224B0: every byte equal, but the function is 50 bytes (its `ret` is the separate queue entry 0x3237C1): portal boundary. 1 build. |
+| [0x0005DB30](near_misses/xb_0005DB30.cpp) renderer::VehiclePrimitive::vfunc_14 | 14/24 | WO14: the game keeps the chain in ECX (`mov ecx,[ecx+5Ch]; mov edx,[esp+4]; mov ecx,[ecx+0Ch]`); mine goes through EAX. 1 build. |
+| [0x00292980](near_misses/xb_00292980.cpp) pure3d::PrimGroup::vfunc_14 | 19/27 | WO14: same ECX-chain shape as 0x05DB30, framed. 1 build. |
+| [0x002929A0](near_misses/xb_002929A0.cpp) pure3d::PrimGroup::vfunc_15 | 19/27 | WO14: same ECX-chain shape as 0x05DB30, framed. 1 build. |
+| [0x0027C200](near_misses/xb_0027C200.cpp) pure3d::BillboardQuadGroup::vfunc_14 | 19/27 | WO14: same ECX-chain shape as 0x05DB30, framed. 1 build. |
+| [0x00077B80](near_misses/xb_00077B80.cpp) sub_00077B80 | 12/23 | WO14: the game loads its first argument, then the third, then `[eax+4]` into ECX; mine loads the arguments in another order. 1 build. |
+| [0x000830C0](near_misses/xb_000830C0.cpp) SoundLoadSequence::vfunc_01 | 15/25 | WO14: the game stores 20000 to +0x34 before it loads the vtable; mine after. 1 build. |
+| [0x0023AE40](near_misses/xb_0023AE40.cpp) sub_0023AE40 | 18/24 | WO14: the game pushes a2, then loads +0x20, then a1; mine loads +0x20 last. 1 build. |
+| [0x002994B0](near_misses/xb_002994B0.cpp) sub_002994B0 | 23/31 | WO14: same instructions; the two stores and `mov ecx,esi` are scheduled in another order. 1 build. |
+| [0x002D62A0](near_misses/xb_002D62A0.cpp) sub_002D62A0 | 15/19 | WO14: register choice for the `[eax]` load and the `lea` differs. 1 build. |
+| [0x002D62C0](near_misses/xb_002D62C0.cpp) sub_002D62C0 | 16/21 | WO14: register choice / order of the argument load and `[eax]` differs. 1 build. |
+| [0x002E0610](near_misses/xb_002E0610.cpp) sub_002E0610 | 24/29 | WO14: same instructions; the game zeroes through ECX with EAX as the object, mine the other way round. 1 build. |
+| [0x0028EA70](near_misses/xb_0028EA70.cpp) sub_0028EA70 | 12/35 | WO14: real destructor of core::MemoryDlAllocator: the compiler deletes the two derived-vtable stores the game keeps (29 bytes vs 35). 1 build. |
+| [0x0028FDA0](near_misses/xb_0028FDA0.cpp) sub_0028FDA0 | 12/35 | WO14: real destructor of core::MemorySmallDlAllocator: same as 0x28EA70. 1 build. |
