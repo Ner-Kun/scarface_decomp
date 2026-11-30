@@ -81,7 +81,6 @@ files that contain it). They do not count toward the verified totals.
 | [0x00065AE0](near_misses/xb_00065AE0.cpp) om::EntityType<StatePropSound>::vfunc_01 | 41/97 | twin of 0x2D0FF0: same boundary case as 0x065510. 1 build. |
 | [0x00065C60](near_misses/xb_00065C60.cpp) om::EntityType<FirearmSound>::vfunc_01 | 41/97 | twin of 0x2D0FF0: same boundary case as 0x065510. 1 build. |
 | [0x00066A60](near_misses/xb_00066A60.cpp) om::EntityType<CollisionSound>::vfunc_01 | 41/96 | twin of 0x2D0FF0: same boundary case as 0x065510. 1 build. |
-| [0x00178210](near_misses/xb_00178210.cpp) Script::CharacterObject_ExitVehicle | 0/12 | twin of 0x2CC370 (C code, /TC): the game is `push; call 0x161B70; pop ecx; ret`, mine tail-jumps. 2 builds. |
 | [0x001EF310](near_misses/xb_001EF310.cpp) StatePropAttachmentObject (label) | 49/50 | twin of 0x1A5AB0: one byte differs. 1 build. |
 | [0x00285C10](near_misses/xb_00285C10.cpp) pure3d::HeadTrackingLayer::~HeadTrackingLayer | 55/59 | twin of 0x276250 (AnimationLoader): differs at the base-destructor call (another base class). 2 builds. |
 | [0x00253FD0](near_misses/xb_00253FD0.cpp) pure3d::prop::EffectManager (label) | - | twin of 0x254CD0: the adapted file put the class in pure3d, not pure3d::prop; did not select a function. 1 build. |
