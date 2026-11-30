@@ -15,10 +15,13 @@ whether it works), `reports/full_remaining_queue.json`, and `pip install capston
 | `script_bindings.py OUT.py [ADDRESS ...]` | Writes specs for the unverified `CScript::Method1/2/3` and `Function1/2/3` bindings. |
 | `class_registrations.py OUT.py ADDRESS ...` | Writes specs for `ConcreteClassRep<T>::vfunc_02`. |
 | `entity_types.py OUT.py ADDRESS ...` | Writes specs for `om::EntityType<T>::vfunc_01`. |
+| `field_tables.py OUT.py ADDRESS ...` | Writes specs for functions that register a script class's fields (pushes and `sub_00073780` calls only); the field names it finds go in comments. |
 
 A spec file is plain Python: `S = [(address, unit_text, what_text, match_text, cpp_source), ...]`. The
 generators read each function's **own** instructions and refuse the ones that do not fit their shape; a
-generated file is still yours to read before you keep it. Set `SCARFACE_TOOL` to what should go in the
+generated file is still yours to read before you keep it. A spec file is code that `build_specs.py` runs: run
+only spec files you made yourself. Scratch files for `probe.py` use made-up names and hold no bytes or addresses
+from the game. Set `SCARFACE_TOOL` to what should go in the
 `// tool:` line (for example the name of the AI model you used).
 
 Example:

@@ -114,3 +114,4 @@ files that contain it). They do not count toward the verified totals.
 | [0x00029A90](near_misses/xb_00029A90.cpp) GameSetBasicIterator::vfunc_00 | 11/30 | WO16: the game loads the table into EDX and sign-extends the index in EAX; mine the other way round. 1 build. |
 | [0x00048260](near_misses/xb_00048260.cpp) sub_00048260 | 17/32 | WO16: 32-byte block copy; the game loads `[eax+1Ch]` into EAX and uses `lea esi,[eax+0ACh]`; mine and the by-value-return probe use ESI + add. 1 build. |
 | [0x000483C0](near_misses/xb_000483C0.cpp) sub_000483C0 | 17/32 | WO16: same shape as 0x048260 (28 bytes at +0x118). 1 build. |
+| [0x002026E0](near_misses/xb_002026E0.cpp) sub_002026E0 | 3230/3230 | WO17: field registration; every byte of the listed 3230 equal, but the function goes on past the listed size (more pushes follow at 0x20337E, into the entry 0x203380): list boundary. 1 build. |
