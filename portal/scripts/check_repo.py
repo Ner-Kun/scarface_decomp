@@ -27,7 +27,7 @@ sys.path.insert(0, str(PORTAL / "tools"))
 
 from cpp_policy import check_genuine_cpp  # noqa: E402
 from registry_outputs import STATUS_END, STATUS_START, write_outputs  # noqa: E402
-from game_files import EXPECTED as ACCEPTED_GAME_FILES  # noqa: E402
+from game_files import EXPECTED as ACCEPTED_GAME_FILES, REFERENCE_COPIES  # noqa: E402
 import names as NAMES  # noqa: E402
 import ps2_overlay  # noqa: E402
 from registry_outputs import BIN_INFO  # noqa: E402
@@ -77,6 +77,11 @@ def check_registry(problems: list) -> dict:
         if name not in ACCEPTED_GAME_FILES or digest not in ACCEPTED_GAME_FILES[name][0]:
             problems.append(f"registry: verified against {name or lane} {digest[:12]}..., which is not an accepted "
                             "game version (docs/GAME_VERSIONS.md)")
+        filled = (info or {}).get("filled_from")
+        if filled is not None and (not isinstance(filled, dict) or filled.get("file") not in REFERENCE_COPIES
+                                   or filled.get("sha256") not in REFERENCE_COPIES[filled["file"]][0]):
+            problems.append(f"registry: {name or lane} was filled in from a copy that is not the accepted one "
+                            "(docs/GAME_VERSIONS.md)")
     withdrawn = withdrawn_matches()
     for key, e in entries.items():
         where = f"registry {key}"
@@ -92,8 +97,10 @@ def check_registry(problems: list) -> dict:
             flags = flags[4:]
         if not flags.startswith(want):
             problems.append(f"{where}: unexpected flags {e.get('flags')!r}")
-        if key in withdrawn:
+        if key in withdrawn and not (withdrawn[key] == "protection" and e.get("ref") == "unprotected"):
             problems.append(f"{where}: this match was withdrawn (reports/reopened_matches.json: {withdrawn[key]})")
+        if "ref" in e and (e.get("bin") != "pc" or e["ref"] != "unprotected"):
+            problems.append(f"{where}: 'ref' can only be \"unprotected\", on a PC function")
         what = e.get("what")
         if what is not None and (not isinstance(what, str) or len(what) > 160 or "\n" in what or what != what.strip()):
             problems.append(f"{where}: 'what' must be one line of at most 160 characters")

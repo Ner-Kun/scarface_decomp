@@ -42,11 +42,20 @@ sys.path.insert(0, str(PORTAL / "tools"))
 from msvc_verify import (CoffObject, compare_function, compile_cpp, compiler_build,  # noqa: E402
                          compiler_version, decorated_hint, find_msvc71_bin, flag_options, select_function)
 from sf_binaries import BinaryImage, collect_call_targets, function_extent  # noqa: E402
-from queue_builder import PC_PLAINTEXT  # noqa: E402
+from queue_builder import PC_PLAINTEXT, pc_range  # noqa: E402
 from registry_outputs import write_outputs  # noqa: E402
 
 RECON = ROOT / "reconstructed_src"
 REPORTS = ROOT / "reports"
+def binary_reference(img) -> dict:
+    """{"filled_from": ...} for the PC image when the protection-removed copy filled in its encrypted code."""
+    ref = getattr(img, "reference", None)
+    if ref is None:
+        return {}
+    import pc_reference
+    return {"filled_from": {"file": pc_reference.COPY_NAME, "sha256": ref.copy_sha256}}
+
+
 BINARIES = {"pc": ROOT / "binaries" / "Scarface.exe", "xb": ROOT / "binaries" / "default.xbe",
             "proto": ROOT / "binaries" / "game.xbe"}
 FLAGS = {
@@ -284,9 +293,13 @@ class Targets:
         img = self.images.get(c.bin)
         if img is None:
             return None, f"binary for '{c.bin}' not present"
-        if c.bin == "pc" and not (PC_PLAINTEXT[0] <= c.va < PC_PLAINTEXT[1]):
+        if c.bin == "pc" and not (pc_range(img)[0] <= c.va < pc_range(img)[1]):
             return None, (f"PC address is outside the readable PC code (0x{PC_PLAINTEXT[0]:08X}-0x{PC_PLAINTEXT[1]:08X}); "
-                          "verify this function against the Xbox build instead")
+                          "the rest can only be checked with the protection-removed copy of the same build beside "
+                          "the official file (docs/GAME_VERSIONS.md)")
+        if c.bin == "pc" and c.extra.get("ref") == "unprotected" and getattr(img, "reference", None) is None:
+            return None, ("this match was checked with the protection-removed copy of the same build, which is not "
+                          "in binaries/ here (docs/GAME_VERSIONS.md)")
         ext = function_extent(img, c.va, self.starts[c.bin])
         note = ""
         recorded = self.recorded.get(c.key)
@@ -494,7 +507,7 @@ def main() -> int:
             continue
         c = Claim("portal", e["bin"], int(e["va"], 16), e["symbol"], e["code"],
                   e.get("match") or match_from_symbol(e["symbol"]), int(e["size"]), e.get("verified_by", ""), "portal")
-        c.extra = {k: e[k] for k in ("verified_at", "tool_used", "ported_from", "revised_by", "revised_at") if k in e}
+        c.extra = {k: e[k] for k in ("verified_at", "tool_used", "ported_from", "revised_by", "revised_at", "ref") if k in e}
         singles.append(c)
 
     if args.limit:
@@ -544,7 +557,7 @@ def main() -> int:
         "schema": "scarface_verified_registry_v1",
         "generated_at": now,
         "compiler": version,
-        "binaries": {k: {"file": v.path.name, "sha256": v.sha256} for k, v in T.images.items()},
+        "binaries": {k: {"file": v.path.name, "sha256": v.sha256, **binary_reference(v)} for k, v in T.images.items()},
         "rules": "exact length + bytes, checked relocations, no hard-coded addresses, genuine C++ policy",
         "entries": {},
     }

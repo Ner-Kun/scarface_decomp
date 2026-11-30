@@ -32,6 +32,8 @@ def rank(tasks: Iterable[dict], limit: Optional[int] = None) -> List[dict]:
     groups_done = {t.get("lookalike_group") for t in tasks if t.get("status") == "VERIFIED" and t.get("lookalike_group")}
     scored = []
     for t in tasks:
+        if t.get("ref"):
+            continue            # needs the optional protection-removed PC copy: not a first function for everyone
         if t.get("bin") not in MAIN_BINS or t.get("status") not in ("UNCLAIMED", "PARTIAL") or t.get("claimed_by"):
             continue
         size = int(t.get("size") or 0)

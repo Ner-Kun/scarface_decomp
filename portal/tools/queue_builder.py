@@ -18,6 +18,7 @@ Differences from the old index builder in portal/decomp_portal_server.py:
 from __future__ import annotations
 
 import json
+import os
 import re
 import struct
 from pathlib import Path
@@ -33,9 +34,18 @@ from sf_binaries import (BinaryImage, Extent, collect_call_targets, decoded_targ
 CODE_CHECK = 4
 
 PC_FLAGS = "/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4"
-# Only this part of the retail PC .text is stored as plaintext (the rest is not readable code),
-# so PC tasks are limited to it. Same bounds as the original index builder.
+# Only this part of the official PC file's .text is stored as plaintext (the rest is encrypted), so with
+# that file alone PC tasks are limited to it. Same bounds as the original index builder.
 PC_PLAINTEXT = (0x006DDC00, 0x0072EADC)
+# All of the PC game's code. Readable when the protection-removed copy of the same build is beside the
+# official file (portal/tools/pc_reference.py, docs/GAME_VERSIONS.md).
+PC_CODE = (0x00401000, 0x0072EADC)
+
+
+def pc_range(img) -> tuple:
+    """The part of the PC code this image can give: all of it with the protection-removed copy, else the
+    part the official file stores as plaintext."""
+    return PC_CODE if getattr(img, "reference", None) is not None else PC_PLAINTEXT
 # The Xbox builds have no C++ exception frames in the game or engine code (examiner, round Q32-Q43;
 # every verified Xbox function still matches without /EHsc), so /EHsc is only given to a function
 # whose bytes show a frame (has_eh_frame).
@@ -226,10 +236,20 @@ def tier(size: int) -> dict:
     return {"tier": "TIER_4_LARGE", "tier_label": "Tier 4: Large (80+ B)", "est_label": "~60+ mins", "lease_minutes": 120}
 
 
+def protection_lifted(bin_dir: Path) -> bool:
+    """Whether the functions the copy protection cut into can be checked here: the protection-removed copy
+    of the same build is beside the official PC file, so the game's own bytes are known for them."""
+    import pc_reference
+    official = Path(bin_dir) / pc_reference.OFFICIAL_NAME
+    return (os.environ.get("SCARFACE_PC_OFFICIAL_ONLY") != "1" and official.is_file()
+            and pc_reference.copy_path(official) is not None)
+
+
 def seed_data(root: Path) -> dict:
     """The tracked inputs that, with the game files, decide the queue: reports/known_functions.json,
     reports/extra_function_starts.json, reports/library_functions.json and reports/queue_exclusions.json. Pass as
-    build_queue(..., **seed_data(root))."""
+    build_queue(..., **seed_data(root)). Rows of kind "protection" (PC functions the copy protection cut
+    into) are left out only when the official file is all there is to check them against."""
     def load(name: str) -> dict:
         p = root / "reports" / name
         try:
@@ -237,8 +257,9 @@ def seed_data(root: Path) -> dict:
         except ValueError:
             return {}
     library = {b: list(v) for b, v in load("library_functions.json").get("functions", {}).items()}
+    lifted = protection_lifted(root / "binaries")
     for b, rows in load("queue_exclusions.json").get("starts", {}).items():   # Bink, and starts that are not functions
-        library.setdefault(b, []).extend(r["va"] for r in rows)
+        library.setdefault(b, []).extend(r["va"] for r in rows if not (lifted and r.get("kind") == "protection"))
     return {"known_functions": load("known_functions.json").get("functions", []),
             "extra_starts": load("extra_function_starts.json").get("starts", {}),
             "library": library}
@@ -282,7 +303,7 @@ def build_queue(binaries: Dict[str, Path], old_queue: Optional[List[dict]] = Non
         if b != "pc":
             starts |= {c for c in calls}
         else:
-            lo, hi = PC_PLAINTEXT
+            lo, hi = pc_range(img)
             starts = {s for s in starts | calls if lo <= s < hi}
         known = set(calls) | set(vt) | set(kf)
         # Starts that are functions beyond doubt: in a vtable, proven by an earlier match, verified, or called
@@ -307,7 +328,7 @@ def build_queue(binaries: Dict[str, Path], old_queue: Optional[List[dict]] = Non
                 # (a short function before padding) and hide the functions that follow
                 e = Extent(va, int(verified_keys[f"{b}:0x{va:08X}"]), True, "size proven by its verified match",
                            has_jump_table=e.has_jump_table if e.ok else False)
-            if b == "pc" and e.ok and va + e.size > PC_PLAINTEXT[1]:
+            if b == "pc" and e.ok and va + e.size > pc_range(img)[1]:
                 continue
             if e.ok and e.size >= 1 and (va in kf or not not_compiled_reason(img, va, e.size)):
                 extents[va] = e
@@ -377,6 +398,9 @@ def build_queue(binaries: Dict[str, Path], old_queue: Optional[List[dict]] = Non
                 "hint": hint,
                 "code_check": CODE_CHECK,
             }
+            if b == "pc" and img.uses_copy(va, e.size):
+                # its bytes are not all in the official file: checked with the protection-removed copy
+                t["ref"] = "unprotected"
             if b == "proto" and va in vt and "xb" in classes and vt[va][0] not in classes["xb"]:
                 # Its class has no virtual methods in the retail Xbox game: cut or renamed before release.
                 t["lane"] += ", class not in retail"

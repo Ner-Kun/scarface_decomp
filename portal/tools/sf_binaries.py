@@ -9,6 +9,7 @@ Nothing here modifies the binaries; they are only read.
 from __future__ import annotations
 
 import hashlib
+import os
 import struct
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -38,6 +39,15 @@ class BinaryImage:
         self.path = Path(path)
         self.data = self.path.read_bytes()
         self.sha256 = hashlib.sha256(self.data).hexdigest()
+        # The official PC file with a protection-removed copy of the same build beside it: its encrypted
+        # code is filled in from the copy (pc_reference.py). sha256 stays the official file's.
+        self.reference = None
+        if self.data[:2] == b"MZ" and os.environ.get("SCARFACE_PC_OFFICIAL_ONLY") != "1":
+            import pc_reference
+            if self.sha256 == pc_reference.OFFICIAL_SHA256:
+                beside = pc_reference.copy_path(self.path)
+                if beside is not None:
+                    self.data, self.reference = pc_reference.build(self.data, beside.read_bytes())
         if self.data[:4] == b"XBEH":
             self.kind = "xbe"
             self.sections = self._xbe_sections()
@@ -59,8 +69,11 @@ class BinaryImage:
         for i in range(nsec):
             name, vsize, vaddr, rawsz, rawptr = struct.unpack_from("<8sIIII", d, so + i * 40)
             chars = struct.unpack_from("<I", d, so + i * 40 + 36)[0]
-            out.append(Section(name.rstrip(b"\0").decode("latin-1"), self.image_base + vaddr, vsize, rawptr, rawsz,
-                               bool(chars & 0x20000000) or bool(chars & 0x20)))
+            text = name.rstrip(b"\0").decode("latin-1")
+            # a section the game's linker did not make (the copy protection's): code, but never the game's
+            out.append(Section(text, self.image_base + vaddr, vsize, rawptr, rawsz,
+                               bool(chars & 0x20000000) or bool(chars & 0x20),
+                               library=text.lower() not in LINKER_SECTIONS))
         return out
 
     def _xbe_sections(self) -> List[Section]:
@@ -105,6 +118,16 @@ class BinaryImage:
         if va + n > s.va + s.raw_size:
             return None
         return self.data[off:off + n]
+
+    def uses_copy(self, va: int, size: int) -> bool:
+        """Whether any of these bytes came from the protection-removed copy (PC only, pc_reference.py)."""
+        return bool(self.reference and self.reference.uses_copy(va, size)
+                    and self.reference.official_differs(va, size))
+
+    def unrestored_in(self, va: int, size: int) -> List[int]:
+        """Addresses in va..va+size where the protection-removed copy does not hold the game's own bytes and
+        nothing can say what they were (pc_reference.py). A function that holds one cannot be checked."""
+        return self.reference.unrestored_in(va, size) if self.reference else []
 
     def code_sections(self) -> List[Section]:
         return [s for s in self.sections if s.is_code]
@@ -173,6 +196,11 @@ def not_compiled_reason(img: "BinaryImage", start: int, size: int) -> str:
     seen: Set[int] = set()
     wrapper = [(sec.va, sec.va + max(sec.vsize, sec.raw_size)) for sec in img.protection_sections()] \
         if hasattr(img, "protection_sections") else []
+    if getattr(img, "reference", None) is not None:
+        lost = img.unrestored_in(start, size)
+        if lost:
+            return (f"at +0x{lost[0] - start:X} the protection-removed copy holds a call or an address of its own "
+                    "in place of the game's bytes, and nothing says what they were: this function cannot be checked")
     while work:
         addr = work.pop()
         if addr in seen or not (start <= addr < end):

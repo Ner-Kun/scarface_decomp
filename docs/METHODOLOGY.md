@@ -186,7 +186,7 @@ A submission counts only if all of the following hold:
 | `COMPILE_ERROR` | does not compile |
 | `UNMAPPED` | the target function could not be picked out of the object file |
 | `NO_CODE` | only a comment, no C++ |
-| `NO_TARGET` | the address cannot be compared (PC address outside the readable range, or no binary) |
+| `NO_TARGET` | the address cannot be compared (a PC address in the encrypted part without the protection-removed copy, or no binary) |
 
 ## 5. Code generation notes (measured with 13.10.3052)
 

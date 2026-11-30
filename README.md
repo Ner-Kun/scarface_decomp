@@ -36,7 +36,8 @@ Plus 3,793 in the PS2 game (`SLUS_211.11` and its overlays), built with its own 
 Every number here is produced by the compiler, not typed by hand: `portal/scripts/reverify_all.py` recompiles
 every claimed function with the real compiler, and the portal adds each new match the moment it
 verifies. The work queue holds every function that can be read: all of the Xbox version's game code
-and the readable tenth of PC 1.00.2 (the rest of the PC file is encrypted), about 21,000 functions;
+and, of PC 1.00.2, the tenth the official file stores unencrypted (all of it for someone who has the
+accepted protection-removed copy of the same build, [docs/GAME_VERSIONS.md](docs/GAME_VERSIONS.md));
 `python portal/verify.py --status` prints the exact numbers, and `reports/reverify_report.md` lists every
 claimed function and why it does or does not count.
 
@@ -103,9 +104,10 @@ starts the portal; it replaces steps 1, 2 and 5 below.
    The portal takes out what it needs when it starts, with nothing to install or unpack first:
    `default.xbe` from the Xbox disc image (`.iso`, `.zip` or `.7z`), `Scarface.exe` from the official
    PC 1.00.2 patch, `game.xbe` from the prototype's `.zip`, and the game's scripts from all of them
-   (see [binaries/README.md](binaries/README.md)). The US Xbox disc is the one that matters: the whole
-   Xbox game can be read, while most of the PC file is encrypted, and both run the same game code. The
-   PC game and the April 20, 2006 Xbox prototype are optional extras. Only the exact US versions are
+   (see [binaries/README.md](binaries/README.md)). The PC game is the main target; the US Xbox disc is
+   where anyone can start, because the whole Xbox game can be read while the official PC file keeps most
+   of its code encrypted, and both run the same game code. The April 20, 2006 Xbox prototype is an
+   optional extra. Only the exact US versions are
    accepted, and the portal checks: see [docs/GAME_VERSIONS.md](docs/GAME_VERSIONS.md). Your files never
    leave your computer. The goal is the released game plus the
    code that never shipped; prototype matches are saved in `reconstructed_src/proto/` and counted on

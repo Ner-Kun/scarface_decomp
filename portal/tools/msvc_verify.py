@@ -1004,6 +1004,12 @@ def verify_submission(cpp_code: str, target: bytes, flags: str, match_substr: st
                       include_dirs: Optional[Sequence[Path]] = None, bin_dir: Optional[Path] = None,
                       known_names: Optional[Dict[str, int]] = None) -> dict:
     """Returns {"ok": False, "compiler_error": ...} or {"ok": True, ...CompareResult fields, compiled_sym, compiled_hex}."""
+    lost = image.unrestored_in(fn_va, len(target)) if fn_va is not None and hasattr(image, "unrestored_in") else []
+    if lost:
+        return {"ok": False, "compiler_error":
+                f"0x{fn_va:08X} cannot be checked: at 0x{lost[0]:08X} the protection-removed copy holds a call or an "
+                "address of its own in place of the game's bytes, and the official file is encrypted there "
+                "(docs/GAME_VERSIONS.md)."}
     cr = compile_cpp(cpp_code, flags, include_dirs=include_dirs, bin_dir=bin_dir)
     if not cr.ok:
         return {"ok": False, "compiler_error": cr.error, "policy_violation": cr.policy_violation}
@@ -1019,4 +1025,6 @@ def verify_submission(cpp_code: str, target: bytes, flags: str, match_substr: st
                            known_names=known_names)
     out = {"ok": True, **res.as_dict(), "compiled_sym": fn.name,
            "compiled_hex": " ".join(f"{b:02X}" for b in fn.code)}
+    if fn_va is not None and hasattr(image, "uses_copy") and image.uses_copy(fn_va, len(target)):
+        out["ref"] = "unprotected"          # bytes the official PC file does not hold (pc_reference.py)
     return out
