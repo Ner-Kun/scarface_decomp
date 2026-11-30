@@ -42,6 +42,9 @@ text stamped out many times: get one right, then copy it and change the addresse
 | `call find` and then, with no clean-up between, `push 0; push OFFSET target; push OFFSET source; push 0; push eax; call ___RTDynamicCast; add esp,1Ch` | The found object is a **named local** before the cast: `ScriptObject* o = Find(name, 0); T* t = dynamic_cast<T*>(o);`. Written in one expression, the cast's constants are pushed before the look-up. Name the cast result too when the game computes the receiving member's address after the cast. |
 | `test esi,esi; je L; lea eax,[esi+64h]; jmp M; L: xor eax,eax; M:` once, and a bare `lea edx,[esi+64h]` later | `this` passed as its **second base class**. The compiler checks for null only until `this` has been read through once; write plain `this` both times. |
 | `lea edx,[esp+4]; push edx; call conv` and later `lea edx,[esp]; push edx` (no copy of three floats) | The vector type has a **declared copy constructor**, so `Vector v = TextToVector(text);` is built in place and `f(TextToVector(text))` passes the returned address. |
+| `cmp argc,3; jle E; ..pushes..; jmp T; E: push 0; ..pushes..; T: call` (two argument set-ups running into one call) | An `if / else` with **two whole calls** that differ in one argument: `if (argc > 3) db->Post(a, b, atoi(argv[3])); else db->Post(a, b, 0);`. A `?:` inside one call computes the value first (`xor eax,eax` .. `push eax`). |
+| `mov eax,[g]; test eax,eax; jne L; push size; call alloc; ..; call ctor; mov [g],eax` in front of the real work, the tail of the function repeated after `xor eax,eax; mov [g],eax` | The object is **made on first use** by an inline getter: `inline T* Get() { if (!g) { void* m = alloc(size); g = m ? ((T*)m)->Init() : 0; } return g; }` then `Get()->Work(n);`. A value converted **before** the test (`call atoi; mov esi,eax; mov eax,[g]`) is a named local declared ahead of the call. |
+| `call alloc; test eax,eax; je Z; mov [eax],edi; mov ecx,eax; jmp N; Z: xor ecx,ecx; N: mov eax,[esi+28h]; cmp eax,[esi+2Ch]; jae E; test eax,eax; lea edx,[eax+4]; mov [esi+28h],edx; je E; mov [eax],ecx` | An item built with placement `new` and appended by an inline member: `T* item = memory ? new (memory) T(value) : 0; list->Add(item);` with `void Add(T* const& x) { if (m_next < m_end) new (m_next++) (T*)(x); }` and `inline void* operator new(unsigned int, void* p) { return p; }`. |
 
 ## Values and tests
 
@@ -63,6 +66,9 @@ text stamped out many times: get one right, then copy it and change the addresse
 | `cmp eax,2; jne A; call f; jmp B; A: test eax,eax; sete al; B: test al,al; je` | `bool ok = (state == 2) ? f() : (state == 0); if (ok) ..` (the test written straight into the `if` drops the `sete`). |
 | `or ebp,0FFFFFFFFh` kept for every exit but one, which ends `mov eax,edi` | One result variable and one `return`: `int result = -1; .. { result = i; break; } .. return result;` (`return i;` inside the loop loses the register). |
 | `fld [c]; fcompi st(1); fstp st(0)` or `fild; fxch; fcompi` after a call that returns a float | The unit was built with `/arch:SSE` (the plain flag row gives `fcomp; fnstsw ax; test ah,..`). See "SSE code" below. |
+| `mov edi,OFFSET text; mov ecx,N; xor edx,edx; repe cmpsb; jne` (N = the text's length + 1) | `strcmp(name, "Text") == 0` against a **string literal**, with `#pragma intrinsic(strcmp)`. `memcmp` of the same length compares words (`repe cmpsd`); a call to the library `strncmp` stays a call. |
+| the same compare followed by `je Z; sbb eax,eax; sbb eax,-1; Z: test eax,eax; jne` | The `strcmp` result is kept in an **int variable** before the test: `int r = strcmp(text, "stereo"); if (r == 0) ..`. A later `push eax` where a 0 is passed is that variable handed on (`SetMode(r)`). |
+| `xor edi,edi` early and one exit `mov eax,edi`, the other exits computing their own value | One result variable set in an `if / else if` chain and a single `return count;` (also when the value is a pointer: `mov eax,[ebx+4]` with EBX still 0 is `return entry->name;` after the chain). |
 | float terms summed in the order z, y, x | The source says `x + y + z`: a sum of float products is evaluated right to left, so the order in the bytes is the source order reversed. This is also why vector lengths and camera distances read "backwards": the game's z, x, y is the source's `y*y + x*x + z*z`. Write the terms in the reverse of the order you read them. |
 
 ## Objects, constructors and destructors
@@ -97,6 +103,11 @@ scripts in [portal/scripts/families](../portal/scripts/families/README.md) write
   In a command, `push esi; mov esi,argv` with the first conversion before the other loads means that conversion
   is a **named local** (`int id = atoi(argv[2]); object->Play(id, argv[3]);`), and `mov esi,[global]; test esi,esi`
   means the global was taken into a local before the test.
+  Optional arguments: `mov edi,500; xor esi,esi; mov byte ptr [flag],0` in that order is the declaration order of the
+  locals (`int time = 500; int a3 = 0; bool flag = false;`), each followed by its own `if (argc > n)`. A `bool` or pointer
+  local whose address is needed lands in a dead parameter slot only when the plain `const char* name = argv[2];` is
+  declared **before** it; declared after, the compiler adds `push ecx` for a slot of its own. Any converter can sit behind
+  an inline wrapper (`mov eax,[esi+8]; push eax` instead of `mov ecx,..`), not only the number and flag ones.
 - **Script bindings** (`CScript::Method1/2/3`, `Function1/2/3`): load the stored method pointer first,
   take every argument off the script stack into a **named local**, then call. The class the method
   belongs to must be fully declared before the pointer type.
