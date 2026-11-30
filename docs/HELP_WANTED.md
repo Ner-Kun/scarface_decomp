@@ -85,7 +85,9 @@ the 2006 Xbox prototype). Three of them read as finished C++.
 ### 1.10 PC: only 1,516 functions can be worked on
 - **Wrong:** most of the PC program is not readable as shipped ([GAME_VERSIONS.md](GAME_VERSIONS.md)).
   Only the plain part is in the queue.
-- **Done:** not something to "fix"; listed so nobody is surprised. PC work is the 1,516.
+- **Done:** not something to "fix"; listed so nobody is surprised. With the official file alone, PC work
+  is the 1,516. Since 29 November 2026 the accepted protection-removed copy of the same build, for those
+  who have it, opens the rest (about 20,700 functions in all).
 
 ### 1.11 Work described by the specs
 One small pull request each, naming the spec and section. Files win over specs; a question the spec does

@@ -43,7 +43,7 @@ if str(HERE) not in sys.path:
 from sf_binaries import BinaryImage, collect_call_targets, function_extent, not_compiled_reason  # noqa: E402
 
 ROOT = HERE.parent.parent
-FILES = {"xb": "default.xbe", "proto": "game.xbe"}
+FILES = {"xb": "default.xbe", "proto": "game.xbe", "pc": "Scarface.exe"}
 EH_MAGIC = 0x19930520
 
 

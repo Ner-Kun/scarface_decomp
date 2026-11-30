@@ -36,6 +36,14 @@ needs_xbox = pytest.mark.skipif(not (ROOT / "binaries" / "default.xbe").exists()
 FLAGS = "/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4"
 
 
+@pytest.fixture(autouse=True)
+def _official_pc_file_only(monkeypatch):
+    """The suite gives the same results whether or not the optional protection-removed PC copy is in
+    binaries/ (portal/tools/pc_reference.py): the tests read the official file alone. test_pc_reference.py
+    builds its own pair of files and turns this off."""
+    monkeypatch.setenv("SCARFACE_PC_OFFICIAL_ONLY", "1")
+
+
 def launch_chromium(p):
     """Chrome from SCARFACE_TEST_CHROME, else the system Chrome on Linux, else Playwright's own Chromium
     (`python -m playwright install chromium`). Skips the test when none of them starts."""

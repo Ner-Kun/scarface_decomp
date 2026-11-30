@@ -1,0 +1,24 @@
+// verify: python portal/verify.py reports/to_submit/pc_0056C6D0.cpp --va 0x0056C6D0 --bin pc --match 'sub_0056C6D0'
+// bin: pc
+// va: 0x0056C6D0
+// unit: byte twin of xb 0x0015EB20 (sub_0015EB20): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: gemini-3.8-flash (the xb match), carried over by port_twins.py
+
+// Same machine code as sub_00023D40 (0x00023D40), which was matched first;
+// its addresses and names were swapped for this function's.
+// sub_0056C6D0 (0x0015EB20, 5 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+extern "C" void __cdecl sub_0056BA20(void);
+
+class Class_0056C6D0
+{
+public:
+    void sub_0056C6D0();
+};
+
+void Class_0056C6D0::sub_0056C6D0()
+{
+    sub_0056BA20();
+}

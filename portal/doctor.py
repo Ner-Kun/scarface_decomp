@@ -154,6 +154,21 @@ def check_game_files(r: Report, bin_dir: Path) -> None:
                      "SLUS_211.11": "Put the US PS2 disc download (with \"ps2\" in its name) in binaries/.",
                      "game.xbe": "Put the April 2006 prototype's .zip in binaries/."}[name]
             r.add("note", f"{label} ({name}): not there (optional)", extra)
+    for name, (_hashes, what) in GF.REFERENCE_COPIES.items():
+        state = GF.check(bin_dir / name)
+        if state == "ok" and GF.check(bin_dir / "Scarface.exe") == "ok":
+            r.add("ok", f"{name}: {what} (accepted): all of the PC game's code can be read")
+        elif state == "ok":
+            r.add("note", f"{name} is there, but the official Scarface.exe 1.00.2 is not",
+                  "It is only used beside the official file. Put the official 1.00.2 patch in binaries/.")
+        elif state == "different":
+            r.add("note", f"{name} is not the accepted copy, so it is ignored", GF.refusal(bin_dir / name) or "")
+        elif GF.check(bin_dir / "Scarface.exe") == "ok":
+            r.add("note", "PC: only the part of the code the official file stores unencrypted can be worked on "
+                          "(about a tenth)",
+                  f"The rest needs a copy of the same 1.00.2 build with the copy protection removed, as "
+                  f"binaries/{name}. The project does not provide one and does not say how one is made; "
+                  "if you have it, the portal checks its SHA-256 (docs/GAME_VERSIONS.md).")
     if not usable and not any(c.state == "fix" and "default.xbe" in c.title for c in r.checks):
         r.add("fix", "No accepted Xbox or PC game file", "The portal needs default.xbe (Xbox) or Scarface.exe (PC 1.00.2).")
 

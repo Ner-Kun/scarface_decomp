@@ -1,0 +1,33 @@
+// verify: python portal/verify.py reports/to_submit/pc_006C6C70.cpp --va 0x006C6C70 --bin pc --match 'sub_006C6C70'
+// bin: pc
+// va: 0x006C6C70
+// unit: byte twin of xb 0x002E9E90 (sub_002E9E90): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: the portal's starter code (no AI) (the xb match), carried over by port_twins.py
+
+// Same machine code as sub_002B7F10 (Proto 0x002B7F10), which was matched first;
+// its addresses and names were swapped for this function's.
+// sub_006C6C70 (Proto 0x002E9E90, 31 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Field1C
+{
+    void sub_00667140(int, int);
+};
+
+class Class_006C6C70
+{
+public:
+    void sub_006C6C70(int a1);
+    void sub_006C6A50();
+    char m_pad00[0x1C];
+    Field1C m_Field1C; // +0x1C
+    char m_pad1D[0xF];
+    int m_Field2C; // +0x2C
+};
+
+void Class_006C6C70::sub_006C6C70(int a1)
+{
+    m_Field1C.sub_00667140(a1, (int)(&m_Field2C));
+    sub_006C6A50();
+}

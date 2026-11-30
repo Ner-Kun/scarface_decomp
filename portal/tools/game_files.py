@@ -5,7 +5,8 @@ Get the game files the portal needs into binaries/, unpacking them from the down
 The portal reads three files (see binaries/README.md):
 
     default.xbe    the retail Xbox game          (most of the work)
-    Scarface.exe   the PC game, version 1.00.2   (the readable part of it)
+    Scarface.exe   the PC game, version 1.00.2   (the readable part of it; all of it when the accepted
+                   protection-removed copy, Scarface_unprotected.exe, is beside it: never fetched or made here)
     game.xbe       the April 20, 2006 Xbox prototype (optional, its own lane)
     SLUS_211.11    the PS2 game, US disc (optional, its own lane; another compiler)
 
@@ -62,6 +63,14 @@ EXPECTED: Dict[str, Tuple[Tuple[str, ...], str]] = {
     "SLUS_211.11": (("42404f03867f507b9c86d77b179b0b354d7c775cb955648b7e0b9a91ac3d5781",),
                     "PS2, US disc (SLUS-21111)"),
 }
+# A copy the portal uses beside an accepted file, when the person already has it: the same PC build with
+# its copy protection removed, which holds the code the official Scarface.exe keeps encrypted
+# (portal/tools/pc_reference.py). Optional. The portal never looks for it anywhere else, never takes it out
+# of a download and never makes it; the project does not provide it or say how one is made.
+REFERENCE_COPIES: Dict[str, Tuple[Tuple[str, ...], str]] = {
+    "Scarface_unprotected.exe": (("aee792ee4552e28c533abab7992dd5ad542e8ff12806cbcedab300842d86f6f5",),
+                                 "PC, US version 1.00.2, copy protection removed"),
+}
 PS2_PROGRAM = "SLUS_211.11"
 PC_EXE_SIZE = 8462848
 GUIDE = "docs/GAME_VERSIONS.md"
@@ -100,7 +109,8 @@ def check(path: Path) -> str:
     """'ok', 'different' (another build) or 'missing'."""
     if not path.exists():
         return "missing"
-    return "ok" if sha256_of(path) in EXPECTED[path.name][0] else "different"
+    accepted = EXPECTED.get(path.name) or REFERENCE_COPIES[path.name]
+    return "ok" if sha256_of(path) in accepted[0] else "different"
 
 
 def describe(path: Path) -> str:
@@ -143,6 +153,10 @@ def describe(path: Path) -> str:
 def refusal(path: Path) -> Optional[str]:
     """None if the file is the accepted one (or isn't there); otherwise why it can't be used."""
     path = Path(path)
+    if path.name in REFERENCE_COPIES and check(path) == "different":
+        return (f"binaries/{path.name} is not the {REFERENCE_COPIES[path.name][1]} copy this project accepts "
+                f"(it is {describe(path)}), so it is ignored: the PC functions are read from the official "
+                f"Scarface.exe alone. See {GUIDE}.")
     if path.name not in EXPECTED or check(path) != "different":
         return None
     want = EXPECTED[path.name][1]
@@ -878,6 +892,17 @@ def _report(status: Dict[str, str], bin_dir: Path, pc_disc, patch, log: Log) -> 
             log(f"  {name:<13} NOT USED: it is not the {what} copy this project uses.")
             log(f"  {'':<13} It is {describe(bin_dir / name)}.")
             log(f"  {'':<13} Only the {what} copy is accepted; see {GUIDE}.")
+    for name, (_hashes, what) in REFERENCE_COPIES.items():
+        state = check(bin_dir / name)
+        if state == "ok" and status.get("Scarface.exe") == "ok":
+            log(f"  {name}")
+            log(f"  {'':<13} ready ({what}): all of the PC game's code can be read")
+        elif state == "ok":
+            log(f"  {name}")
+            log(f"  {'':<13} not used yet: it goes with the official Scarface.exe 1.00.2, which is not here")
+        elif state == "different":
+            log(f"  {name}")
+            log(f"  {'':<13} NOT USED: it is not the accepted copy (see {GUIDE}).")
     if all(status[n] == "missing" for n in REQUIRED_ONE_OF):
         log("")
         log("  No game files yet, so the portal has nothing to show.")

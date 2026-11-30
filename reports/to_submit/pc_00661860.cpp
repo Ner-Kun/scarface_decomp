@@ -1,0 +1,46 @@
+// verify: python portal/verify.py reports/to_submit/pc_00661860.cpp --va 0x00661860 --bin pc --match 'sub_00661860'
+// bin: pc
+// va: 0x00661860
+// what: Sets the matrix's rotation part to a rotation about the x axis built from the direction's y and z.
+// how: twin
+// unit: byte twin of xb 0x00243D00 (sub_00243D00): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude (from the bytes) (the xb match), carried over by port_twins.py
+
+extern "C" double __cdecl sin(double x);
+extern "C" double __cdecl cos(double x);
+extern "C" double __cdecl sqrt(double x);
+#pragma intrinsic(sin, cos, sqrt)
+
+class Matrix;
+
+// A three-number vector.
+class Vector3
+{
+public:
+
+    float x, y, z;
+};
+
+// A 4x4 matrix stored by rows; row 3 is the translation.
+class Matrix
+{
+public:
+    void SetRotationAboutXToward(const Vector3& direction);
+    float m[4][4];
+};
+
+void Matrix::SetRotationAboutXToward(const Vector3& direction)
+{
+    float scale = 1.0f / (float)sqrt(direction.y * direction.y + direction.z * direction.z);
+    float s = scale * direction.y;
+    float c = scale * direction.z;
+    m[0][0] = 1.0f;
+    m[0][1] = 0.0f;
+    m[0][2] = 0.0f;
+    m[1][0] = 0.0f;
+    m[1][1] = c;
+    m[1][2] = -s;
+    m[2][0] = 0.0f;
+    m[2][1] = s;
+    m[2][2] = c;
+}

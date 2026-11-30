@@ -164,6 +164,8 @@ game's own class names and chunk ids; no game bytes):
 
     python portal/tools/triage.py xb                  # unmatched functions, best first (triage_xb.json)
     python portal/tools/pairing.py xb proto           # each function's twin in the other build (pairing_*.json)
+    python portal/scripts/port_twins.py reports/pairing_xb_pc.json   # carry verified matches over to their byte twins
+    python portal/scripts/port_twins.py --locate      # ...and to wherever the same source compiles to in the PC game
     python portal/tools/folds.py                      # one body shared by several classes (folded_functions.json)
     python portal/tools/loader_registry.py            # which class reads which .p3d chunk (loader_registry.json)
     python portal/tools/script_commands.py --json     # every script command and its handler (script_bindings.json)
@@ -177,8 +179,10 @@ and one more prints, without writing anything, the GPU's vertex programs as asse
 `triage_*.json` is the place to start: a function whose twin in another build is already matched comes
 first (port that C++, then rename), then folded bodies (one match counts for every class that shares it),
 then small functions without floating point or many struct fields. Run `pairing.py` before `triage.py`
-after new matches, so the twins are current. The PC's program is packed on disk: only about a tenth of its
-code can be read, so its pairing and triage cover only that part.
+after new matches, so the twins are current. The official PC file keeps most of its code encrypted: with
+it alone only about a tenth can be read, so pairing and triage cover that part; with the accepted
+protection-removed copy beside it ([GAME_VERSIONS.md](GAME_VERSIONS.md#the-pc-games-encrypted-code)) they
+cover all of it.
 
 ## Rules
 

@@ -99,9 +99,14 @@ def test_the_waiting_matches_are_well_formed():
         # a sentence saying what it does, except from the portal's starter code (no AI), which only writes
         # one when the code's shape says it for certain (and marks it "how: shape")
         starter = fields.get("tool", "") == "the portal's starter code (no AI)"
-        assert (fields.get("what") or starter) and len(fields.get("what", "")) <= 160, path.name
+        # ... and except a match carried over to its byte twin in another build by machine
+        # (portal/scripts/port_twins.py): it says what its twin's match says, marked "how: twin", or nothing
+        carried = fields.get("tool", "").endswith("carried over by port_twins.py")
+        assert (fields.get("what") or starter or carried) and len(fields.get("what", "")) <= 160, path.name
         if starter and fields.get("what"):
             assert fields.get("how") == "shape", path.name
+        if carried and fields.get("what"):
+            assert fields.get("how") == "twin", path.name
         # where it came from: a spec, or the tool that wrote it (agent.py keep's own rule); a look-alike
         # names the already matched function it copies
         assert fields.get("spec") or fields.get("tool"), path.name

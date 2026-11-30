@@ -1,0 +1,26 @@
+// verify: python portal/verify.py reports/to_submit/pc_0049AEA0.cpp --va 0x0049AEA0 --bin pc --match 'sub_0049AEA0'
+// bin: pc
+// va: 0x0049AEA0
+// unit: byte twin of xb 0x00077AD0 (sub_00077AD0): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
+
+// sub_0049AEA0 (0x00077AD0, 28 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    bool sub_004A02C0();
+};
+
+extern "C" int DAT_0081CC00;
+
+int __cdecl sub_0049AEA0(void)
+{
+    if (DAT_0081CC00) {
+        if (!((Object*)DAT_0081CC00)->sub_004A02C0()) goto L_19;
+        return 1;
+    }
+L_19:
+    return 0;
+}

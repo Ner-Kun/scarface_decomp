@@ -1,0 +1,45 @@
+// verify: python portal/verify.py reports/to_submit/pc_004F51A0.cpp --va 0x004F51A0 --bin pc --match 'vfunc_00@?$Function2@XPBD_N@CScript@'
+// bin: pc
+// va: 0x004F51A0
+// what: A script binding: takes a text, a true/false off the argument stack, calls the bound function with them.
+// how: twin
+// unit: same source as xb 0x00230A30 (xb_00230A30): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Fable 5.2 (from the bytes, by its verified twin) (the xb match), carried over by port_twins.py
+
+extern "C" const char* __cdecl sub_0041FC20();   // takes the next value off the script's argument stack
+extern "C" bool __cdecl sub_004F50D0();   // takes the next value off the script's argument stack
+
+namespace CScript {
+
+// The object a bound method is called on (no type information here).
+class Object
+{
+};
+
+template <class T> inline T Pop();
+template <> inline const char* Pop<const char*>() { return sub_0041FC20(); }
+template <> inline bool Pop<bool>() { return sub_004F50D0(); }
+
+template <class R, class A, class B> class Function2;
+
+// A script binding for a plain function with 2 arguments and no result.
+template <class A, class B> class Function2<void, A, B>
+{
+public:
+    virtual void vfunc_00(Object* object, void* result);
+    int m_Field04;                  // +0x04
+    int m_Field08;                  // +0x08
+    void (__cdecl* m_Function)(A, B);   // +0x0C
+};
+
+template <class A, class B> void Function2<void, A, B>::vfunc_00(Object* object, void* result)
+{
+    void (__cdecl* function)(A, B) = m_Function;
+    A first = Pop<A>();
+    B second = Pop<B>();
+    function(first, second);
+}
+
+template class Function2<void, const char*, bool>;
+
+}

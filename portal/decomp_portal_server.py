@@ -534,13 +534,19 @@ def never_queued() -> set:
     A queue built before one was listed still holds it; left in, it could be matched again, or have a
     look-alike's code copied onto it."""
     out = set()
+    from queue_builder import protection_lifted
+    lifted = protection_lifted(BASE_DIR / "binaries")      # the game's own bytes are known for them here
     for b, rows in (read_json(REPORTS_DIR / "queue_exclusions.json", {}) or {}).get("starts", {}).items():
         for r in rows:
+            if lifted and isinstance(r, dict) and r.get("kind") == "protection":
+                continue
             try:
                 out.add(f"{b}:0x{int(str(r['va']), 16):08X}")
             except (KeyError, TypeError, ValueError):
                 pass
     for r in (read_json(REPORTS_DIR / "reopened_matches.json", {}) or {}).get("matches", []):
+        if lifted and isinstance(r, dict) and r.get("kind") == "protection":
+            continue
         if isinstance(r, dict) and r.get("key"):
             out.add(r["key"])
     return out
@@ -551,10 +557,18 @@ def load_tasks() -> None:
     tasks = read_json(QUEUE_JSON, None)
     have = accepted_binaries()
     missing_lanes = sorted(b for b in have if not any(t.get("bin") == b for t in tasks or []))
-    if not tasks or missing_lanes:
+    # the PC game's encrypted code became readable (the protection-removed copy was put beside the
+    # official file, portal/tools/pc_reference.py) after this queue was built: its functions are not in it
+    from queue_builder import PC_PLAINTEXT
+    pc_grew = bool(tasks) and "pc" in have and getattr(image_for("pc"), "reference", None) is not None \
+        and not any(t.get("bin") == "pc" and t.get("fva_int", PC_PLAINTEXT[0]) < PC_PLAINTEXT[0] for t in tasks)
+    if not tasks or missing_lanes or pc_grew:
         from queue_builder import build_queue, seed_data
         if not tasks:
             print("[*] Building the work queue from the game files (first run; takes a few minutes)...")
+        elif pc_grew and not missing_lanes:
+            print("[*] All of the PC game's code can be read now; adding its functions to the work queue "
+                  "(several minutes)...")
         else:
             names = ", ".join(BINARIES[b].name for b in missing_lanes)
             print(f"[*] New game files found ({names}); adding their functions to the work queue (a few minutes)...")
@@ -1376,6 +1390,8 @@ def record_verified(t: dict, cpp_code: str, user: str, tool: str, res: dict, por
         "code": cpp_code.strip(),
         "note": f"{res.get('reloc_unverified', 0)} external relocation(s) unchecked" if res.get("reloc_unverified") else "",
     }
+    if res.get("ref"):
+        REGISTRY["entries"][key]["ref"] = res["ref"]       # checked with the protection-removed PC copy
     if ported_from:
         REGISTRY["entries"][key]["ported_from"] = ported_from
     if clean_what(what):

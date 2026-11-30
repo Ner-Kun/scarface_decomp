@@ -62,5 +62,7 @@ A partial match is reported as `matched / total` bytes with a per-byte diff; use
 
 * invent results or claim a match: only the compiler's verdict counts;
 * change the target's name or signature to make it "fit" another function;
-* rely on PC addresses outside `0x006DDC00`–`0x0072EADC` (not readable in the PC file). Use the Xbox
-  copy of the function instead.
+* rely on PC addresses outside `0x006DDC00`–`0x0072EADC` when you have the official PC file alone (the
+  rest is encrypted in it): use the Xbox copy of the function instead. With the accepted
+  protection-removed copy beside it ([GAME_VERSIONS.md](GAME_VERSIONS.md#the-pc-games-encrypted-code))
+  every PC address from `0x00401000` can be worked on.

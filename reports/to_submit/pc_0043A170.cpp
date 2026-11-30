@@ -1,0 +1,36 @@
+// verify: python portal/verify.py reports/to_submit/pc_0043A170.cpp --va 0x0043A170 --bin pc --match 'vfunc_02@?$ConcreteClassRep@VFEGroupObject@@@@|vfunc_02@?$ConcreteClassRep@VFEGroupObject@@@|vfunc_02@?$ConcreteClassRep@UFEGroupObject@@@'
+// bin: pc
+// va: 0x0043A170
+// unit: byte twin of xb 0x00024EF0 (ConcreteClassRep<FEGroupObject>::vfunc_02): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
+
+// ConcreteClassRep<FEGroupObject>::vfunc_02 (0x00024EF0, 64 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+extern "C" int DAT_0080C320;
+extern "C" int DAT_0080C324;
+extern "C" char DAT_007BDE90[];
+extern "C" char DAT_0080EFC0[];
+extern "C" int DAT_0080EFE0;
+extern "C" char sub_00439DE0[];
+extern "C" char sub_00439E00[];
+extern "C" void __cdecl sub_00492600(int, int);
+extern "C" void __cdecl sub_00495A00(int, int, int, int, int, int, int, int, int);
+
+class FEGroupObject;
+
+template <class T0> class ConcreteClassRep
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+};
+
+template <> void ConcreteClassRep<FEGroupObject>::vfunc_02()
+{
+    sub_00492600(DAT_0080EFE0, DAT_0080C320);
+    DAT_0080C324 = (int)DAT_0080EFC0;
+    sub_00495A00((int)DAT_007BDE90, 8, 0, 0, 0, 0, 0, (int)sub_00439DE0, (int)sub_00439E00);
+}
