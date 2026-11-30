@@ -1,0 +1,27 @@
+// verify: python portal/verify.py reports/to_submit/pc_00727C20.cpp --va 0x00727C20 --bin pc --match 'sub_00727C20'
+// bin: pc
+// va: 0x00727C20
+// unit: same source as xb 0x0031D570 (sub_0031D570): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: the portal's starter code (no AI) (the xb match), carried over by port_twins.py
+
+// Same machine code as sub_002E0740 (Proto 0x002E0740), which was matched first;
+// its addresses and names were swapped for this function's.
+
+// sub_00727C20 (Proto 0x0031D570, 32 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    void sub_00491760(int, int, int, int, int, int);
+};
+
+extern "C" char DAT_007E0DF8[];
+extern "C" char DAT_007E0E0C[];
+extern "C" Object DAT_0082D554;
+extern "C" char sub_0061F420[];
+
+void __cdecl sub_00727C20(void)
+{
+    DAT_0082D554.sub_00491760((int)DAT_007E0E0C, (int)DAT_007E0DF8, (int)sub_0061F420, 0, 3, 3);
+}

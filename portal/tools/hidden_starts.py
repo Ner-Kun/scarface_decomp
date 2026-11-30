@@ -207,6 +207,20 @@ def adjustors(im: Img, vts=None) -> Dict[int, Tuple[int, int]]:
     return out
 
 
+def find_frame_handler(im: Img) -> Optional[int]:
+    """__CxxFrameHandler (or the jump to the imported one) when no name gives it: where the handler stubs
+    `mov eax, FuncInfo; jmp handler` go. FuncInfo starts with the compiler's magic number."""
+    from collections import Counter
+    seen: Counter = Counter()
+    for base, code in im.code_blobs():
+        at = code.find(b"\xB8")
+        while 0 <= at <= len(code) - 10:
+            if code[at + 5] == 0xE9 and im.u32(struct.unpack_from("<I", code, at + 1)[0]) == EH_MAGIC:
+                seen[(base + at + 10 + struct.unpack_from("<i", code, at + 6)[0]) & 0xFFFFFFFF] += 1
+            at = code.find(b"\xB8", at + 1)
+    return seen.most_common(1)[0][0] if seen else None
+
+
 def eh(im: Img, frame_handler: Optional[int]) -> Tuple[Set[int], Set[int]]:
     """(handler stubs, unwind funclets and catch blocks): never functions of their own."""
     stubs, funclets = set(), set()
@@ -411,7 +425,7 @@ def scan(bin_dir: Path) -> Dict[str, dict]:
         im = Img(BinaryImage(p))
         named = names_by_address(b)
         atexit = named.get("atexit") or find_atexit(im)
-        stubs, funclets = eh(im, named.get("__CxxFrameHandler"))
+        stubs, funclets = eh(im, named.get("__CxxFrameHandler") or find_frame_handler(im))
         found = {
             "initializers": initializers(im),
             "atexit stubs": atexit_stubs(im, atexit),

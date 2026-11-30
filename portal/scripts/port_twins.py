@@ -22,13 +22,19 @@ reports/pairing_<from>_<to>.json. A pair whose two functions are not byte twins 
 A symbol named for two different addresses, or a name that is not address-named and is not in
 reports/names.json for the target build, is left as it is: the check then decides.
 
+With a table, a pair that is not a byte twin is tried once more as "the same source at the paired address":
+the source is compiled with the other build's flag rows (as it is, then with every `extern "C"` taken off:
+see without_extern_c) and that object is compared with the bytes there.
+
 --locate needs no table and finds twins the tables miss, because the two builds were compiled with
 different options (the PC game has C++ exception frames, the Xbox game does not), so the same source gives
 different bytes in each. Each verified source of the first build is compiled with the second build's flags;
 the bytes that come out, with the relocated operands set aside, are searched for in the second build's
 code. Found exactly once, at a place that is the start of a function, that is where the same source lives
 there: the names are rewritten from the addresses at that place and the result is checked like any other.
-Found more than once (small functions the game has many copies of), nothing is written.
+Found more than once (small functions the game has many copies of), the copy is taken that calls the twins
+of the functions this one calls, where those are known from matches carried over before, and only when
+exactly one copy does; otherwise nothing is written.
 
 The files are proposals like any other in reports/to_submit/ (portal/scripts/submit_matches.py records
 them). Nothing here reads a game file other than the accepted ones in binaries/.
@@ -51,6 +57,8 @@ sys.path.insert(0, str(PORTAL / "tools"))
 
 FILES = {"xb": "default.xbe", "pc": "Scarface.exe", "proto": "game.xbe"}
 ADDRESS_NAME = re.compile(r"\b([A-Za-z][A-Za-z0-9]*_)([0-9A-F]{8})\b")
+NOT_TWINS = "not byte twins"
+CAME_FROM = re.compile(r"^// unit: (?:byte twin of|same source as) (\w+) 0x([0-9A-F]{8})", re.M)
 OWN_HEADER = re.compile(r"^//\s*(verify|bin|va|what|how|spec|tool|unit)\s*:", re.I)
 
 
@@ -65,6 +73,100 @@ def load_table(path: Path) -> Dict[int, Tuple[int, int]]:
         for k, v in data.items():
             out[int(k, 16)] = (int(v[0], 16), int(v[1]))
     return out
+
+
+EXTERN_C_BLOCK = re.compile(r'extern\s+"C"\s*\{')
+EXTERN_C = re.compile(r'extern\s+"C"(?!\s*\{)')
+
+
+def without_extern_c(code: str) -> str:
+    """The source with every `extern "C"` taken off (a block's braces too). The compiler takes an
+    extern "C" function not to throw, so a caller whose callees are all extern "C" gets no exception frame;
+    the PC game was built with C++ exceptions on and has the frame wherever a callee could throw. The Xbox
+    game was built without them, so there both spellings give the same bytes."""
+    out, i = [], 0
+    while True:
+        m = EXTERN_C_BLOCK.search(code, i)
+        if m is None:
+            out.append(code[i:])
+            break
+        depth, j = 1, m.end()
+        while j < len(code) and depth:
+            depth += {"{": 1, "}": -1}.get(code[j], 0)
+            j += 1
+        if depth:
+            out.append(code[i:])                         # unbalanced: leave the rest alone
+            break
+        out += [code[i:m.start()], code[m.end():j - 1]]
+        i = j
+    return EXTERN_C.sub("extern", "".join(out))
+
+
+def variants(code: str):
+    """The spellings of one verified source that are tried in another build: as it is, then without extern "C"."""
+    other = without_extern_c(code)
+    return [code] if other == code else [code, other]
+
+
+def carry_at(entry: dict, b_img, a_va: int, b_va: int, known_a: dict, known_b: dict, to_bin: str,
+             flags_for) -> Tuple[str, Optional[dict]]:
+    """Carry a verified source to a known address in the other build when the two are not byte twins:
+    compile it with each of the other build's flag rows (each spelling of variants()), compare that object's
+    bytes with the image there, the relocated operands set aside, and read the names' addresses from it."""
+    import msvc_verify as MV
+    inc = [ROOT / "reconstructed_src" / "include", ROOT / "reconstructed_src"]
+    own = next((n for n, a in known_a.items() if a == a_va), "")
+    why = "does not compile with the other build's flags"
+    for code in variants(entry.get("code") or ""):
+        for flags in flags_for(to_bin, b_img.read(b_va, 16)):
+            cr = MV.compile_cpp(code, flags, include_dirs=inc)
+            if not cr.ok:
+                continue
+            coff = MV.CoffObject(cr.obj)
+            fn, _why = MV.select_function(coff.functions(), entry.get("match") or "", own)
+            if fn is None:
+                why = "the verified source's function could not be picked out"
+                continue
+            size = len(fn.code)
+            b_bytes = b_img.read(b_va, size)
+            if b_bytes is None or b_img.unrestored_in(b_va, size):
+                why = "no usable bytes at the paired address"
+                continue
+            free = bytearray(size)
+            rename: Dict[int, int] = {a_va: b_va}
+            clash = False
+            for off, si, typ in fn.relocs:
+                if off + 4 > size:
+                    continue
+                free[off:off + 4] = b"\1\1\1\1"
+                sym = coff.symbols.get(si)
+                named = MV.address_named(sym.name) if sym is not None else None
+                if named is None or typ not in (MV.REL_DIR32, MV.REL_REL32):
+                    continue
+                addend = struct.unpack_from("<i", fn.code, off)[0]
+                there = struct.unpack_from("<I", b_bytes, off)[0] if typ == MV.REL_DIR32 else \
+                    b_va + off + 4 + struct.unpack_from("<i", b_bytes, off)[0]
+                clash |= rename.setdefault(named, (there - addend) & 0xFFFFFFFF) != (there - addend) & 0xFFFFFFFF
+            if any(not free[k] and fn.code[k] != b_bytes[k] for k in range(size)):
+                why = "other bytes with the other build's flags"
+                continue
+            if clash:
+                why = "one symbol would need two addresses in the twin"
+                continue
+
+            def swap(m):
+                a = int(m.group(2), 16)
+                return f"{m.group(1)}{rename[a]:08X}" if a in rename else m.group(0)
+
+            new_code = ADDRESS_NAME.sub(swap, code)
+            match = ADDRESS_NAME.sub(swap, entry.get("match") or "")
+            res = MV.verify_submission(new_code, b_bytes, flags, match, fn_va=b_va, image=b_img, known_names=known_b,
+                                       include_dirs=inc)
+            if res.get("ok") and res.get("is_exact") and not res.get("hardcoded_addresses"):
+                return "VERIFIED", {"code": new_code, "flags": flags, "match": match, "ref": res.get("ref", ""),
+                                    "size": size, "same_source": True}
+            why = "the renamed source does not pass the check"
+    return why, None
 
 
 def pending(folder: Path, which: str) -> Dict[int, dict]:
@@ -107,6 +209,11 @@ def port(entry: dict, a_img, b_img, a_va: int, b_va: int, size: int, known_a: di
             break
     if fn is None or len(fn.code) != size:
         return "the verified source's function could not be picked out", None
+    free = bytearray(size)
+    for off, _si, _typ in fn.relocs:
+        free[off:min(off + 4, size)] = b"\1" * (min(off + 4, size) - off)
+    if any(not free[k] and a_bytes[k] != b_bytes[k] for k in range(size)):
+        return NOT_TWINS, None                           # other code there: the offsets below would mean nothing
     rename: Dict[int, int] = {a_va: b_va}
     for off, si, typ in fn.relocs:
         sym = coff.symbols.get(si)
@@ -118,7 +225,7 @@ def port(entry: dict, a_img, b_img, a_va: int, b_va: int, size: int, known_a: di
             b_va + off + 4 + struct.unpack_from("<i", b_bytes, off)[0]
         there = (there - addend) & 0xFFFFFFFF
         if rename.setdefault(named, there) != there:
-            return "one symbol would need two addresses in the twin: not byte twins", None
+            return "byte twins, but one symbol would need two addresses in the twin", None
 
     def swap(m):
         a = int(m.group(2), 16)
@@ -139,7 +246,8 @@ def port(entry: dict, a_img, b_img, a_va: int, b_va: int, size: int, known_a: di
 
 
 def locate(entry: dict, a_va: int, b_img, lo: int, blob: bytes, known_a: dict, known_b: dict, to_bin: str,
-           flags_for, starts: Dict[int, int]) -> Tuple[str, Optional[dict]]:
+           flags_for, starts: Dict[int, int], spelling: int = 0,
+           twins: Optional[Dict[int, int]] = None) -> Tuple[str, Optional[dict]]:
     """Find where this verified source compiles to in the other build's code (blob, starting at address lo).
     ('VERIFIED', {code, flags, match, ref, va, size}) or (why not, None). starts: {address: size} of the
     functions known there; a place that is not one of them must look like a start (after padding, on a
@@ -147,6 +255,8 @@ def locate(entry: dict, a_va: int, b_img, lo: int, blob: bytes, known_a: dict, k
     import msvc_verify as MV
     inc = [ROOT / "reconstructed_src" / "include", ROOT / "reconstructed_src"]
     code = entry.get("code") or ""
+    if spelling:
+        code = without_extern_c(code)
     own = next((n for n, a in known_a.items() if a == a_va), "")
     flags = flags_for(to_bin, None)[0]
     cr = MV.compile_cpp(code, flags, include_dirs=inc)
@@ -174,7 +284,7 @@ def locate(entry: dict, a_va: int, b_img, lo: int, blob: bytes, known_a: dict, k
     needle = bytes(body[at:at + best])
     found = []
     i = blob.find(needle)
-    while i != -1 and len(found) < 2:
+    while i != -1 and len(found) < 200:
         s0 = i - at
         if s0 >= 0 and s0 + size <= len(blob) and all(free[k] or blob[s0 + k] == body[k] for k in range(size)):
             found.append(lo + s0)
@@ -182,7 +292,29 @@ def locate(entry: dict, a_va: int, b_img, lo: int, blob: bytes, known_a: dict, k
     if not found:
         return "not found in the other build", None
     if len(found) > 1:
-        return "found more than once in the other build", None
+        # Several identical copies there. The functions this one calls say which copy is its twin: where a
+        # callee's own twin is already known (carried over before), the copy must call exactly that one.
+        def agrees(va: int) -> int:
+            """How many known callees this copy calls at the right address; -1 when one is another function."""
+            n = 0
+            for off, si, typ in fn.relocs:
+                sym = coff.symbols.get(si)
+                named = MV.address_named(sym.name) if sym is not None else None
+                if named is None or named not in (twins or {}) or typ not in (MV.REL_DIR32, MV.REL_REL32) or off + 4 > size:
+                    continue
+                o = va - lo + off
+                addend = struct.unpack_from("<i", body, off)[0]
+                there = struct.unpack_from("<I", blob, o)[0] if typ == MV.REL_DIR32 else \
+                    va + off + 4 + struct.unpack_from("<i", blob, o)[0]
+                if (there - addend) & 0xFFFFFFFF != twins[named]:
+                    return -1
+                n += 1
+            return n
+        scores = {va: agrees(va) for va in found}
+        good = [va for va, n in scores.items() if n > 0]
+        if len(found) >= 200 or len(good) != 1:
+            return "found more than once in the other build", None
+        found = good
     b_va = found[0]
     if b_va in starts:
         if starts[b_va] != size:
@@ -277,12 +409,12 @@ def main(argv=None) -> int:
             body.pop(0)
         out.write_text("\n".join(head) + "\n\n" + "\n".join(body) + "\n", encoding="utf-8")
 
-    listed_sizes: Dict[int, int] = {}
+    import pairing
+    listed_sizes: Dict[int, int] = {va: n for va, (n, _done) in
+                                    pairing.listed(ROOT / "reconstructed_src" / pairing.LISTS[args.b]).items()}
     if args.locate:
-        import pairing
         from queue_builder import pc_range
         b_img = images[args.b]
-        listed_sizes = {va: n for va, (n, _done) in pairing.listed(ROOT / "reconstructed_src" / pairing.LISTS[args.b]).items()}
         if args.b == "pc":
             lo, hi = pc_range(b_img)
         else:
@@ -294,16 +426,30 @@ def main(argv=None) -> int:
         sources = {int(k.split(":")[1], 16): e for k, e in reg.items() if k.startswith(args.a + ":")}
         sources.update({va: e for va, e in waiting.items() if va not in sources})
         new_starts = []
+        # {address in the first build: its twin's address}, from the matches carried over so far: each file
+        # in reports/to_submit/ names the function it came from in its `// unit:` line
+        twins: Dict[int, int] = {}
+        for p in args.out.glob(f"{args.b}_*.cpp"):
+            m = CAME_FROM.search(p.read_text(encoding="utf-8")[:1500])
+            if m and m.group(1) == args.a:
+                twins[int(m.group(2), 16)] = int(p.stem.split("_")[1], 16)
         for n, (a_va, entry) in enumerate(sorted(sources.items())):
             if args.limit and n >= args.limit:
                 break
-            why, got = locate(entry, a_va, b_img, lo, blob, known[args.a], known[args.b], args.b, flags_for, listed_sizes)
+            why, got = locate(entry, a_va, b_img, lo, blob, known[args.a], known[args.b], args.b, flags_for, listed_sizes,
+                              twins=twins)
+            if got is None and why in ("not found in the other build", "does not compile with the other build's flags") \
+                    and without_extern_c(entry.get("code") or "") != (entry.get("code") or ""):
+                again, got = locate(entry, a_va, b_img, lo, blob, known[args.a], known[args.b], args.b, flags_for,
+                                    listed_sizes, spelling=1, twins=twins)        # without extern "C": the frame comes out
+                why = again if got is not None else why
             if got is not None and got["va"] in taken:
                 why, got = "already matched or waiting", None
             done[why] += 1
             if got is None:
                 continue
             taken.add(got["va"])
+            twins[a_va] = got["va"]
             if got["va"] not in listed_sizes:
                 new_starts.append(got["va"])
             if not args.dry_run:
@@ -332,12 +478,19 @@ def main(argv=None) -> int:
             continue
         why, got = port(entry, images[args.a], images[args.b], a_va, b_va, size, known[args.a], known[args.b],
                         args.b, flags_for)
+        if got is None and why in (NOT_TWINS, "the renamed source does not match the twin"):
+            # the same source, compiled for the other build, at the paired address
+            why, got = carry_at(entry, images[args.b], a_va, b_va, known[args.a], known[args.b], args.b, flags_for)
+            if got is not None and listed_sizes.get(b_va) not in (None, got["size"]):
+                why, got = "the other build's list has another size for the function there", None
+            if got is None:
+                why = "not byte twins; " + why
         done[why] += 1
         if got is None:
             print(f"  {key_a} -> {key_b} ({size} B): {why}")
             continue
         if not args.dry_run:
-            write(entry, a_va, b_va, got, "byte twin of")
+            write(entry, a_va, b_va, got, "same source as" if got.get("same_source") else "byte twin of")
     total = sum(done.values())
     print(f"{total:,} pairs: " + "; ".join(f"{v:,} {k}" for k, v in done.most_common()))
     return 0
