@@ -1,0 +1,34 @@
+// verify: python portal/verify.py reports/to_submit/xb_00186860.cpp --va 0x00186860 --bin xb --match 'vfunc_05@?$ParamFloatConstRange@VTimedFightTrack@@@fight@'
+// bin: xb
+// va: 0x00186860
+// what: Calls the member function stored at +0x08 on the object it is given, with its second argument; false when none is stored.
+// unit: twin of 0x00186840 (same code shape; examiner WO15 list)
+// tool: Claude Fable 5.2 (from the bytes, by its verified twin)
+
+class TimedFightTrack
+{
+};
+
+namespace fight {
+
+template <class T> class ParamFloatConstRange
+{
+public:
+    virtual void vfunc_00(); virtual void vfunc_01(); virtual void vfunc_02(); virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual bool vfunc_05(T* object, int value);
+    int m_Field04;                    // +0x04
+    bool (T::*m_Field08)(int value);  // +0x08
+};
+
+template <class T> bool ParamFloatConstRange<T>::vfunc_05(T* object, int value)
+{
+    if (!m_Field08) {
+        return false;
+    }
+    return (object->*m_Field08)(value);
+}
+
+template class ParamFloatConstRange<TimedFightTrack>;
+
+}
