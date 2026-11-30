@@ -53,7 +53,7 @@ text stamped out many times: get one right, then copy it and change the addresse
 | `xor eax,eax; test edx,edx; je; ..; jmp [eax+N]; ret` (a stray `ret` after the jump) | `int r = 0; if (m) r = m->Get(); return r;` |
 | `movsx edx,word ptr [g1]; xor ecx,ecx; mov cx,[g2]` | `g1` is a `short` passed as `int`; `g2` an `unsigned short` passed as `unsigned short`. |
 | `test ecx,ecx; jl Z; mov eax,1; xor edx,edx; jmp __allshl` | `if (bit >= 0) return (__int64)1 << bit; return 0;` |
-| float terms summed in the order z, y, x | The source says `x + y + z`: a sum of float products is evaluated right to left. |
+| float terms summed in the order z, y, x | The source says `x + y + z`: a sum of float products is evaluated right to left, so the order in the bytes is the source order reversed. This is also why vector lengths and camera distances read "backwards": the game's z, x, y is the source's `y*y + x*x + z*z`. Write the terms in the reverse of the order you read them. |
 
 ## Objects, constructors and destructors
 
@@ -67,6 +67,13 @@ text stamped out many times: get one right, then copy it and change the addresse
 | `mov eax,[ebp+10h]; mov edx,[ebp+0Ch]; ..` three pushes of the three argument slots, no jump | One **12-byte struct passed by value**, its three members passed on. |
 | `rep movsd` of 16 words into `this` | `*this = other;` on a 64-byte class. |
 | a deleting destructor (`test byte ptr [esp+8],1; je; push esi; call free`) | A real `virtual ~Class()` with a class `operator delete` works when the class has run-time type information; match on the `??_G..` name. |
+
+## Start-up tables and once-only blocks
+
+| The game has | The source is |
+| :--- | :--- |
+| a long run of `push constant`, `call f`, `mov [global],constant`, and an `add esp,N` only every few calls | A **registration function**: write it in instruction order, one call per `call` with its arguments in source order (`(int)DAT_x` or `(int)sub_x` for an address, a plain number for a small constant), and each constant store as an assignment placed just before the next call after it. The compiler interleaves the pushes, places the stores and batches the `add esp` clean-ups the game's way without help. |
+| `mov cl,[guard]; mov eax,1; test al,cl; jne L; or [guard],eax; mov [t],7; mov [t+4],OFFSET names; L:` | A **static local with a constructor** (`static Table table(7, names);`), run once. The checker cannot tie the guard and the static to addresses, so write it as `if (!(1 & DAT_guard)) { DAT_guard \|= 1; DAT_t = 7; DAT_t4 = (int)DAT_names; }` with the **bit first** in the test (`DAT_guard & 1` gives `test cl,al`), pass the table as `(int)&DAT_t`, and say in a comment that the block reads as a static local. Further once-only blocks in the same function use bits 2, 4, .. of the same guard. |
 
 ## Families with a ready text
 
