@@ -67,37 +67,37 @@
   },
   "unattributed": 0,
   "queue": {
-    "pc": 620,
+    "pc": 20071,
     "xb": 10264,
     "proto": 10406,
     "ps2": 20504,
-    "total": 10884,
+    "total": 30335,
     "tiers": {
-      "TIER_1_QUICK": 176,
-      "TIER_2_SMALL": 836,
-      "TIER_3_MEDIUM": 2322,
-      "TIER_4_LARGE": 7550
+      "TIER_1_QUICK": 3699,
+      "TIER_2_SMALL": 4504,
+      "TIER_3_MEDIUM": 6018,
+      "TIER_4_LARGE": 16114
     },
-    "bytes": 2582129,
+    "bytes": 5405112,
     "stubs": 105
   },
   "good_first": [
     {
-      "id": "xb_00098BE0",
-      "bin": "xb",
-      "va": "0x00098BE0",
-      "symbol": "sub_00098BE0",
-      "size": 6,
-      "why": "matching it also matches its 4 look-alikes",
+      "id": "pc_0072EA10",
+      "bin": "pc",
+      "va": "PC 0x0072EA10",
+      "symbol": "sub_0072EA10",
+      "size": 1,
+      "why": "matching it also matches its 7 look-alikes",
       "kind": "group"
     },
     {
-      "id": "xb_002FD289",
+      "id": "xb_0016FE60",
       "bin": "xb",
-      "va": "0x002FD289",
-      "symbol": "sub_002FD289",
+      "va": "0x0016FE60",
+      "symbol": "sub_0016FE60",
       "size": 8,
-      "why": "matching it also matches its 3 look-alikes",
+      "why": "matching it also matches its 2 look-alikes",
       "kind": "group"
     },
     {
@@ -137,30 +137,12 @@
       "kind": "named"
     },
     {
-      "id": "xb_0015C6C0",
-      "bin": "xb",
-      "va": "0x0015C6C0",
-      "symbol": "sub_0015C6C0",
-      "size": 10,
+      "id": "pc_0072E930",
+      "bin": "pc",
+      "va": "PC 0x0072E930",
+      "symbol": "sub_0072E930",
+      "size": 11,
       "why": "matching it also matches its 3 look-alikes",
-      "kind": "group"
-    },
-    {
-      "id": "xb_002FE371",
-      "bin": "xb",
-      "va": "0x002FE371",
-      "symbol": "sub_002FE371",
-      "size": 10,
-      "why": "matching it also matches its 2 look-alikes",
-      "kind": "group"
-    },
-    {
-      "id": "xb_00178210",
-      "bin": "xb",
-      "va": "0x00178210",
-      "symbol": "sub_00178210",
-      "size": 12,
-      "why": "matching it also matches its 2 look-alikes",
       "kind": "group"
     },
     {
@@ -169,7 +151,25 @@
       "va": "0x00315AB0",
       "symbol": "sub_00315AB0",
       "size": 15,
-      "why": "matching it also matches its 9 look-alikes",
+      "why": "matching it also matches its 4 look-alikes",
+      "kind": "group"
+    },
+    {
+      "id": "xb_000533C0",
+      "bin": "xb",
+      "va": "0x000533C0",
+      "symbol": "renderer::DecalRenderable::vfunc_09",
+      "size": 16,
+      "why": "matching it also matches its 3 look-alikes",
+      "kind": "group"
+    },
+    {
+      "id": "xb_00070CE0",
+      "bin": "xb",
+      "va": "0x00070CE0",
+      "symbol": "sub_00070CE0",
+      "size": 21,
+      "why": "matching it also matches its 2 look-alikes",
       "kind": "group"
     }
   ]

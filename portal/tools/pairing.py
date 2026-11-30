@@ -20,8 +20,9 @@ often the very C++ of its twin in the others. This pairs them from the code alon
 5. **Loose shape.** Mnemonics only (the register choices of /G6 against /G7 set aside), found once in each.
 
     python portal/tools/pairing.py xb proto          write reports/pairing_xb_proto.json
-    python portal/tools/pairing.py xb pc             (the PC's code is packed on disk: only its readable
-                                                      part, about a tenth, can pair)
+    python portal/tools/pairing.py xb pc             (the official PC file keeps most of its code encrypted:
+                                                      all of it pairs only with the protection-removed
+                                                      copy beside it, portal/tools/pc_reference.py)
 
 Only addresses, sizes and how each pair was found go into the report: no game bytes.
 """
