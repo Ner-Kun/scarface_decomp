@@ -70,7 +70,9 @@ text stamped out many times: get one right, then copy it and change the addresse
 
 ## Families with a ready text
 
-Look at a verified file of the family in `reports/to_submit/` and copy its shape:
+Look at a verified file of the family in `reports/to_submit/` and copy its shape, or let the small
+scripts in [portal/scripts/families](../portal/scripts/families/README.md) write the files for you (they also hold
+`dump.py` and `probe.py` for the method above):
 
 - **Script commands** (`Script::Something(object, argc, argv)`): convert one or two text arguments, call
   a method or a plain function. Text to number, text to true/false and text to float each have their own
