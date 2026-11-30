@@ -577,6 +577,12 @@
    "va": "0x002739A0",
    "value": "0x004D4143",
    "why": "A four-character chunk type id compared in DefaultFrameControllerHandler's slot 4 ('CAM' read as little-endian bytes; one of 14 ids it accepts), not an address."
+  },
+  {
+   "file": "default.xbe",
+   "va": "0x00314180",
+   "value": "0x0002D400",
+   "why": "An amount added to a value: `mov eax,[0x41B1DC]; add eax, 0x2D400; mov [0x47B36C], eax` in a start-up function (an arithmetic immediate, never used as a pointer)."
   }
  ]
 }
