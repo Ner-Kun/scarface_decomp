@@ -1,4 +1,4 @@
-// verify: python portal/verify.py reports/to_submit/xb_002608A0.cpp --va 0x002608A0 --bin xb --match 'TransformDirection'
+// verify: python portal/verify.py reports/to_submit/xb_002608A0.cpp --va 0x002608A0 --bin xb --match 'sub_002608A0@Class_002608A0'
 // bin: xb
 // va: 0x002608A0
 // what: Rotates a direction by a 3x3 matrix (three 12-byte rows) into another vector.
@@ -20,14 +20,14 @@ public:
 };
 
 // A 3x3 matrix stored by rows.
-class Matrix3
+class Class_002608A0
 {
 public:
-    void TransformDirection(const Vector3& in, Vector3& out) const;
+    void sub_002608A0(const Vector3& in, Vector3& out) const;
     float m[3][3];
 };
 
-void Matrix3::TransformDirection(const Vector3& in, Vector3& out) const
+void Class_002608A0::sub_002608A0(const Vector3& in, Vector3& out) const
 {
     float x = in.x * m[0][0] + in.y * m[1][0] + in.z * m[2][0];
     float y = in.x * m[0][1] + in.y * m[1][1] + in.z * m[2][1];
