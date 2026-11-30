@@ -19,7 +19,7 @@ two people don't do the same thing.
 
 For a puzzle: [eight functions that are a few bytes off](../reports/parked/PARKED.md), each with its best source,
 what was tried and the exact difference. Where all of this is heading, step by step: [ROADMAP.md](ROADMAP.md). Working with a coding agent:
-[AGENTS.md](../AGENTS.md).
+[AGENTS.md](../AGENTS.md). Which C++ spelling gives which instructions, and what not to spend time on: [COMPILER_NOTES.md](COMPILER_NOTES.md).
 
 ---
 

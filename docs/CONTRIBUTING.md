@@ -199,6 +199,9 @@ code can be read, so its pairing and triage cover only that part.
 
 ## Tips for medium and large functions
 
+For small ones, and for any line that will not match: [COMPILER_NOTES.md](COMPILER_NOTES.md) lists which C++
+spelling gives which instructions with this compiler, the families that repeat, and what to skip.
+
 Read the code generation notes in [docs/METHODOLOGY.md](METHODOLOGY.md#5-code-generation-notes-measured-with-131003052).
 Most near misses come from:
 

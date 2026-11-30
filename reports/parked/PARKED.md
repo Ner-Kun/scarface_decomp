@@ -110,4 +110,7 @@ files that contain it). They do not count toward the verified totals.
 | [0x00098BE0](near_misses/xb_00098BE0.cpp) sub_00098BE0 | 4/6 | WO15: the game is `call 0x9A620; ret`; mine jumps. 1 build. |
 | [0x00108BE0](near_misses/xb_00108BE0.cpp) AITask_PedTraffic::vfunc_39 | 5/16 | WO15: the game adjusts with `lea ecx,[eax+1B0h]` and jumps; mine is 18 bytes (`mov ecx,eax; add ecx,..`). 1 build. |
 | [0x0008FD60](near_misses/xb_0008FD60.cpp) sub_0008FD60 | 8/11 | WO15: the game is `xor eax,eax; mov al,[0x4232FC]; add eax,5`; unsigned char and bool globals both give another load. 2 builds. |
-| [0x00314180](near_misses/xb_00314180.cpp) sub_00314180 | 16/16 | WO15: every byte equal; refused because the constant 0x2D400 reads as an address (needs a numbers_not_addresses.json entry). 1 build. |
+| [0x00012180](near_misses/xb_00012180.cpp) sub_00012180 | 20/23 | WO16: the game ends `movzx eax,byte ptr [eax+22h]; shr eax,6; and al,1`; mine and 3 probe spellings give `and eax,1` or byte shifts. 1 build. |
+| [0x00029A90](near_misses/xb_00029A90.cpp) GameSetBasicIterator::vfunc_00 | 11/30 | WO16: the game loads the table into EDX and sign-extends the index in EAX; mine the other way round. 1 build. |
+| [0x00048260](near_misses/xb_00048260.cpp) sub_00048260 | 17/32 | WO16: 32-byte block copy; the game loads `[eax+1Ch]` into EAX and uses `lea esi,[eax+0ACh]`; mine and the by-value-return probe use ESI + add. 1 build. |
+| [0x000483C0](near_misses/xb_000483C0.cpp) sub_000483C0 | 17/32 | WO16: same shape as 0x048260 (28 bytes at +0x118). 1 build. |

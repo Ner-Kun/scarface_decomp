@@ -1,0 +1,114 @@
+# Compiler notes: what C++ gives which bytes
+
+For anyone matching functions (by hand or with an AI). The Xbox game was built with Visual C++ 2003
+(cl 13.10.3052), flags `/O2 /Ot /Oy /G6 /Gd /GR /Zp4` for most units. Two spellings of the same idea
+often compile to different instructions, and only one is what the game has. This page lists the cases
+found so far, so nobody has to find them twice.
+
+Every line here was **measured**: the compiler was run on a small test file and the listing read. None
+of it is a guess, and none of it comes from leaked source ([CLEAN_ROOM.md](CLEAN_ROOM.md)).
+
+Before you start: [CONTRIBUTING.md](CONTRIBUTING.md). Open puzzles: [HELP_WANTED.md](HELP_WANTED.md) and
+[the parked list](../reports/parked/PARKED.md).
+
+## The method that works
+
+1. Read the function's instructions (the portal shows them).
+2. If you are unsure how to write a line, **test it first**: put two or three spellings in a scratch
+   file with made-up names, compile it yourself with the same flags and `/FAs`, and read the listing.
+   Keep scratch files out of the repository, and put no addresses from the game in them.
+3. Only then build in the portal, with the spelling whose listing equals the game's.
+4. Two portal builds without a match: write a one-line note in the parked list and move on.
+
+Families repeat. Script commands, script bindings, class registrations and entity types are each one
+text stamped out many times: get one right, then copy it and change the addresses.
+
+## Calls and returns
+
+| The game has | The source is |
+| :--- | :--- |
+| `push ..; call f; add esp,N` or `pop ecx; ret` where a `jmp f` would do, and `f` takes stack arguments | The function has **more parameters than it uses**. A cdecl call is turned into a jump only when caller and callee take the same number of argument bytes. A script command `(object, argc, argv)` that passes on only `object` calls and returns. |
+| `jmp f` from a function with unused parameters | `f` takes **no** stack arguments: then it is always a jump. |
+| `mov eax,[esp+0Ch]; mov eax,[eax+4]; push eax` (the argument register reused for the load) | The value goes through an **inline wrapper**: `inline int TextToInt(const char* s) { return atoi_at_that_address(s); }` then `TextToInt(argv[1])`. A direct call gives `mov ecx,[eax+4]; push ecx`. |
+| `call conv; mov ecx,esi; push eax; call method` (object loaded **before** the push) | The method's parameter is a **1- or 2-byte type** (`bool`, `char`, `short`). With `int` the push comes first. |
+| `mov [esp+N],al; mov eax,[esp+N]; push eax` or `fstp [esp+N]; mov eax,[esp+N]; push eax` | A `bool` or `float` kept in a **named local** before the call: `bool value = conv(text); object->Set(value);` |
+| `fstp [esp]` straight into the pushed slot, then the call | The float is passed directly: `f((float)atof_there(argv[1]))`. |
+| `call atof; fmul dword ptr [c]` | The converter is declared returning **float** and multiplied by a float literal. Declared `double` it becomes `fmul qword ptr`. |
+| `push ecx; mov eax,esp; push a; push eax; call make; add esp,8; mov ecx,esi; call use` | `use(make(a))` where the value's class has a **declared copy constructor** (it is built straight in the argument slot). |
+| `sub esp,0Ch; .. lea edx,[esp+4]; push edx; call f; fld [esp+8]` | A plain local filled through a pointer: `Vector v; f(&v, text); return v.x;` |
+| `xor ecx,ecx; push ecx; mov eax,OFFSET fn; push eax` | A pointer to a member function of a class with **two base classes**, passed by value (two words). |
+
+## Values and tests
+
+| The game has | The source is |
+| :--- | :--- |
+| `test al,al; setne al` after a call | The callee returns `bool`; the caller says `if (f()) return true; return false;` |
+| `cmp ..; setb al` / `seta al` | `if (a < b) return true; return false;` (`return a < b;` gives `xor eax,eax; cmp; sbb; neg`) |
+| `test byte ptr [ecx+N],mask; jne L; xor eax,eax; ret; L: mov eax,1; ret` | Two neighbouring one-bit bitfields: `if (m_FlagA \|\| m_FlagB) return 1; return 0;` |
+| `mov al,[ecx+N]; not al; and al,1` | `if (m_Flag0) return false; return true;` on a one-bit bitfield |
+| `mov al,[ecx+N]; and al,1` | `return m_Flag0;` (a one-bit bitfield returned as `bool`) |
+| `test al,al; mov eax,1; js` | `if (!(c & 0x80))` on a `char` (`c >= 0` gives `jl`) |
+| `mov eax,A; jne L; mov eax,B` | `return flag ? A : B;` (for `je`, write `!flag ? A : B`) |
+| the range check jumps on `jae` | `if (i < 10) return t[i]; return 0;` The game's branch direction is the source's: write the test the way the jump reads. |
+| `xor eax,eax; test edx,edx; je; ..; jmp [eax+N]; ret` (a stray `ret` after the jump) | `int r = 0; if (m) r = m->Get(); return r;` |
+| `movsx edx,word ptr [g1]; xor ecx,ecx; mov cx,[g2]` | `g1` is a `short` passed as `int`; `g2` an `unsigned short` passed as `unsigned short`. |
+| `test ecx,ecx; jl Z; mov eax,1; xor edx,edx; jmp __allshl` | `if (bit >= 0) return (__int64)1 << bit; return 0;` |
+| float terms summed in the order z, y, x | The source says `x + y + z`: a sum of float products is evaluated right to left. |
+
+## Objects, constructors and destructors
+
+| The game has | The source is |
+| :--- | :--- |
+| `mov ecx,[global]; mov eax,[ecx+4] ..` (the global pointer loaded into ECX, not EAX) | The work is an **inline member** of the pointed-to class: `return g_list->Back();` |
+| the vtable store **before** the member work, in a constructor or destructor written with plain stores | Put the member work in an inline member or inline template: `m_Block.Clear();` or `Release(m_Object);` with `template <class T> inline void Release(T*& p) { if (p) { p->vfunc_01(); p = 0; } }`. Plain stores get moved around the vtable store. |
+| `je` skipping only the call, the clear always done | `if (p) p->vfunc_01(); p = 0;` |
+| `mov ecx,[g]; test ecx,ecx; je; push esi; mov esi,ecx; call dtor; push esi; call free` | An inline `void Delete() { Destroy(); Free(this); }` member, used as `if (g) { g->Delete(); g = 0; }` |
+| three `mov reg,[a+k]; mov [b+k],reg` pairs in a row | A vector struct with a **hand-written** `operator=` copying one member at a time. |
+| `mov eax,[ebp+10h]; mov edx,[ebp+0Ch]; ..` three pushes of the three argument slots, no jump | One **12-byte struct passed by value**, its three members passed on. |
+| `rep movsd` of 16 words into `this` | `*this = other;` on a 64-byte class. |
+| a deleting destructor (`test byte ptr [esp+8],1; je; push esi; call free`) | A real `virtual ~Class()` with a class `operator delete` works when the class has run-time type information; match on the `??_G..` name. |
+
+## Families with a ready text
+
+Look at a verified file of the family in `reports/to_submit/` and copy its shape, or let the small
+scripts in [portal/scripts/families](../portal/scripts/families/README.md) write the files for you (they also hold
+`dump.py` and `probe.py` for the method above):
+
+- **Script commands** (`Script::Something(object, argc, argv)`): convert one or two text arguments, call
+  a method or a plain function. Text to number, text to true/false and text to float each have their own
+  converter address; the callee's parameter type decides the instruction order (see above).
+- **Script bindings** (`CScript::Method1/2/3`, `Function1/2/3`): load the stored method pointer first,
+  take every argument off the script stack into a **named local**, then call. The class the method
+  belongs to must be fully declared before the pointer type.
+- **Class registrations** (`ConcreteClassRep<T>::vfunc_02`, and `vfunc_01` which makes one object).
+- **Entity types** (`om::EntityType<T>::vfunc_01`): take memory from the type's pool, run the base
+  set-up, store the vtable, set up members.
+- **Start-up constants**: `global = (float)cos(constant);` with `#pragma intrinsic(cos)`.
+
+## Do not spend time on these (yet)
+
+They cannot match until something else is fixed. Skip them and say why in one word.
+
+- **Half functions.** The function list sometimes records the last instruction or two of a function
+  (`ret`, `xor eax,eax; ret`) as a function of its own. If a conditional jump goes to the entry's end or
+  past it, the entry is one of these: neither half can match.
+- **Register arguments.** A callee that reads EAX, EDX or EDI it was never given on the stack, and the
+  functions that call it. They need whole-program optimisation the portal does not run.
+- **Call-and-return to a callee without arguments** (`call f; ret` with nothing between): every spelling
+  tried turns it into a jump.
+- **Two vtables stored to one slot** with nothing read between (constructors and destructors of classes
+  with an inlined base): the compiler removes the first store, the game keeps it.
+- **SSE code** (`movss`, `comiss`): needs the `/arch:SSE` flag row; ask before building.
+- Addresses that are not on a 16-byte boundary, and anything your function list does not have.
+
+## Open puzzles (solving one unlocks a group)
+
+1. The two-vtable stores above: about a dozen functions, all with known class names.
+2. Twelve `om::MetaAttrib<T>` readers and writers that load a member over `this`
+   (`mov ecx,[ecx+14h]; mov eax,[esp+8]; add ecx,eax`).
+3. Four functions that keep a pointer chain in ECX
+   (`mov ecx,[ecx+A]; mov edx,arg; mov ecx,[ecx+B]; mov eax,[ecx]; call [eax+N]`).
+4. Two thiscall functions that call where a jump is allowed (`push eax; call [edx+N]; ret 4`).
+
+Each has a file and a note in [the parked list](../reports/parked/PARKED.md). If you find the spelling,
+add a row to the tables above.
