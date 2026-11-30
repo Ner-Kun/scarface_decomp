@@ -13,7 +13,8 @@ for v in vas:
     o1,o2=('namespace Script {\n\n','\n}\n') if nm else ('','')
     cmd=('Script command %s: '%fn) if nm else 'A script command: '
     idx=I[1].operands[1].mem.disp//4 if len(I)>1 and I[1].mnemonic=='mov' else None
-    calls=[int(x.op_str,16) for x in I if x.mnemonic=='call']
+    calls=[int(x.op_str,16) for x in I if x.mnemonic=='call' and x.op_str.startswith('0x')]
+    if have(va): continue
     ordn={1:'its text argument',2:'its third text argument',3:'its fourth text argument'}.get(idx,'a text argument')
     if m=='mov mov push call fstp call pop ret' and calls[0]==0x99e50:
         t=calls[1]
