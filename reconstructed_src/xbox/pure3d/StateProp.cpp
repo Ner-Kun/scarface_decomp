@@ -1,13 +1,145 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail Xbox default.xbe, pure3d/StateProp.cpp (7 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail Xbox default.xbe, pure3d/StateProp.cpp (9 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 7 of 13 functions matched (53.85%). NOT COMPLETE YET.
-// The 6 still to do are listed in their place in Original_Binary_Order_Xbox.cpp as "// [TODO] address name (size)"
+// PROGRESS: 9 of 13 functions matched (69.23%). NOT COMPLETE YET.
+// The 4 still to do are listed in their place in Original_Binary_Order_Xbox.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
 // ============================================================================
+
+// ============================================================================
+// [VERIFIED] pure3d::prop::StateProp::vfunc_13 (0x00280A10, 20 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: Passes the call on to slot 13 of the object at +0x98 and returns its answer; 0 when there is none.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/xb_00280A10.cpp --va 0x00280A10 --bin xb --match 'vfunc_13@StateProp@prop@pure3d@'
+// bin: xb
+// va: 0x00280A10
+// what: Passes the call on to slot 13 of the object at +0x98 and returns its answer; 0 when there is none.
+// unit: twin of 0x000AB050 (same code shape; examiner WO13 list)
+// tool: Claude Fable 5.2 (from the bytes, by its verified twin)
+
+namespace pure3d {
+namespace prop {
+
+class Class_00280A10
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual int vfunc_13();      // +0x34
+};
+
+class StateProp
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual int vfunc_13();
+    char m_pad04[0x94];
+    Class_00280A10* m_Field98;   // +0x98
+};
+
+int StateProp::vfunc_13()
+{
+    if (m_Field98) {
+        return m_Field98->vfunc_13();
+    }
+    return 0;
+}
+
+}
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::prop::StateProp::vfunc_12 (0x00280A30, 25 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: Passes the call on to slot 12 of the object at +0x98, when there is one.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/xb_00280A30.cpp --va 0x00280A30 --bin xb --match 'vfunc_12@StateProp@prop@pure3d@'
+// bin: xb
+// va: 0x00280A30
+// what: Passes the call on to slot 12 of the object at +0x98, when there is one.
+// unit: twin of 0x00120920 (same code shape; examiner WO14 list)
+// tool: Claude Fable 5.2 (from the bytes, by its verified twin)
+
+// This function keeps a frame pointer (push ebp; mov ebp, esp), so it is built with them on.
+#pragma optimize("y", off)
+
+class Target_00280A30
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12(int a1);
+};
+
+namespace pure3d {
+namespace prop {
+
+class StateProp
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12(int a1);
+    char m_pad04[0x94];
+    Target_00280A30* m_Field98;   // +0x98
+};
+
+void StateProp::vfunc_12(int a1)
+{
+    if (m_Field98) {
+        m_Field98->vfunc_12(a1);
+    }
+}
+
+}
+}
 
 // ============================================================================
 // [VERIFIED] pure3d::prop::StateProp::vfunc_16 (0x00280C00, 22 B)

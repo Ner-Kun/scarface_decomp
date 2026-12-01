@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail Xbox default.xbe, engine/ConcreteClassRep_AITask_ForcedIntimidation_.cpp (1 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail Xbox default.xbe, engine/ConcreteClassRep_AITask_ForcedIntimidation_.cpp (2 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 1 of 2 functions matched (50.00%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_Xbox.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 2 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -47,5 +45,54 @@ template <> int ConcreteClassRep<AITask_ForcedIntimidation>::vfunc_01()
         return ((Object*)t2)->sub_00126000(0, m_Field28);
     }
     return 0;
+}
+
+// ============================================================================
+// [VERIFIED] ConcreteClassRep<AITask_ForcedIntimidation>::vfunc_02 (0x0011C840, 70 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: Registers the script class AITask_ForcedIntimidation: links it to its parent class, sets its group and adds one method (0x11BE20, method 0x125EE0).
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/xb_0011C840.cpp --va 0x0011C840 --bin xb --match 'vfunc_02@?$ConcreteClassRep@VAITask_ForcedIntimidation@@@'
+// bin: xb
+// va: 0x0011C840
+// what: Registers the script class AITask_ForcedIntimidation: links it to its parent class, sets its group and adds one method (0x11BE20, method 0x125EE0).
+// unit: twin of 0x0002D2E0 (same code shape; examiner WO14 list)
+// tool: Claude Fable 5.2 (from the bytes, by its verified twin)
+
+extern "C" char DAT_0039D520[];
+extern "C" char DAT_00428EA0[];
+extern "C" char DAT_0042AE48[];
+extern "C" char DAT_0042AE64[];
+extern "C" int DAT_00428EC0;
+extern "C" int DAT_00429440;
+extern "C" int DAT_00429444;
+extern "C" void __cdecl sub_00070520(int, int);
+
+// The task has two parts with virtual functions (vtables 0x3AFB84 and 0x3AFB7C), so a pointer to one of
+// its methods is two words: the function and a this-adjustment.
+struct AITask_ForcedIntimidation_Part1 { int m_Field00; };
+struct AITask_ForcedIntimidation_Part2 { int m_Field00; };
+
+class AITask_ForcedIntimidation : public AITask_ForcedIntimidation_Part1, public AITask_ForcedIntimidation_Part2
+{
+public:
+    void sub_00125EE0();
+};
+
+typedef void (AITask_ForcedIntimidation::*Method)();
+
+extern "C" void __cdecl sub_0011BE20(int, int, int, Method, int, int, int);
+
+template <class T0> class ConcreteClassRep
+{
+public:
+    void vfunc_02();
+};
+
+template <> void ConcreteClassRep<AITask_ForcedIntimidation>::vfunc_02()
+{
+    sub_00070520(DAT_00428EC0, DAT_00429440);
+    DAT_00429444 = (int)DAT_00428EA0;
+    sub_0011BE20((int)DAT_0042AE48, (int)DAT_0042AE64, (int)DAT_0039D520, &AITask_ForcedIntimidation::sub_00125EE0, 3, 3, (int)DAT_0039D520);
 }
 

@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — April 2006 prototype game.xbe, pure3d/PrimGroup.cpp (2 verified)
+// SCARFACE: THE WORLD IS YOURS — April 2006 prototype game.xbe, pure3d/PrimGroup.cpp (3 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 2 of 6 functions matched (33.33%). NOT COMPLETE YET.
-// The 4 still to do are listed in their place in Original_Binary_Order_Proto.cpp as "// [TODO] address name (size)"
+// PROGRESS: 3 of 6 functions matched (50.00%). NOT COMPLETE YET.
+// The 3 still to do are listed in their place in Original_Binary_Order_Proto.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -39,6 +39,57 @@ public:
 int PrimGroup::vfunc_09()
 {
     return m_Field38;
+}
+
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::PrimGroup::vfunc_11 (0x0024F290, 18 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as pure3d::PrimGroup::vfunc_11 (PC 0x006A4700), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_0024F290.cpp --va 0x0024F290 --bin pc --match 'vfunc_11@PrimGroup@pure3d'
+// bin: pc
+// va: 0x0024F290
+// what: Returns bit 1 of the flags byte at +0x16 of the object pointed to at +0x38, or false when the pointer is null.
+// how: twin
+// unit: byte twin of xb 0x002929D0 (xb_002929D0): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Fable 5.2 (from the bytes, by its verified twin) (the xb match), carried over by port_twins.py
+
+namespace pure3d {
+
+struct Shader_0024F290
+{
+    char m_pad00[0x16];
+    unsigned char m_Bit0 : 1;
+    unsigned char m_Bit1 : 1;    // +0x16 bit 1
+};
+
+class PrimGroup
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual bool vfunc_11();
+    char m_pad04[0x34];
+    Shader_0024F290* m_Field38;  // +0x38
+};
+
+bool PrimGroup::vfunc_11()
+{
+    if (m_Field38)
+        return m_Field38->m_Bit1;
+    return false;
 }
 
 }

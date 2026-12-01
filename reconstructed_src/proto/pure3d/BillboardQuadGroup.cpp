@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — April 2006 prototype game.xbe, pure3d/BillboardQuadGroup.cpp (3 verified)
+// SCARFACE: THE WORLD IS YOURS — April 2006 prototype game.xbe, pure3d/BillboardQuadGroup.cpp (4 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 3 of 8 functions matched (37.50%). NOT COMPLETE YET.
-// The 5 still to do are listed in their place in Original_Binary_Order_Proto.cpp as "// [TODO] address name (size)"
+// PROGRESS: 4 of 8 functions matched (50.00%). NOT COMPLETE YET.
+// The 4 still to do are listed in their place in Original_Binary_Order_Proto.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -46,6 +46,58 @@ public:
 float BillboardQuadGroup::vfunc_16(int a1, int a2)
 {
     return DAT_0037CE50;
+}
+
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::BillboardQuadGroup::vfunc_12 (0x0022E120, 19 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as pure3d::BillboardQuadGroup::vfunc_12 (PC 0x006988A0), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_0022E120.cpp --va 0x0022E120 --bin pc --match 'vfunc_12@BillboardQuadGroup@pure3d@@'
+// bin: pc
+// va: 0x0022E120
+// what: Returns bit 2 of the flags byte at +0x16 of the object pointed to at +0x7C, or false when the pointer is null.
+// how: twin
+// unit: byte twin of xb 0x0027C220 (xb_0027C220): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Fable 5.2 (from the bytes, by its verified twin) (the xb match), carried over by port_twins.py
+
+namespace pure3d {
+
+struct Shader_0022E120
+{
+    char m_pad00[0x16];
+    unsigned char m_Bits01 : 2;
+    unsigned char m_Bit2 : 1; // +0x16 bit 2
+};
+
+class BillboardQuadGroup
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual bool vfunc_12();
+    char m_pad04[0x78];
+    Shader_0022E120* m_Field7C; // +0x7C
+};
+
+bool BillboardQuadGroup::vfunc_12()
+{
+    if (m_Field7C)
+        return m_Field7C->m_Bit2;
+    return false;
 }
 
 }

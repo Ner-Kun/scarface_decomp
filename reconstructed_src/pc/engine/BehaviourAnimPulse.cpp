@@ -1,0 +1,69 @@
+// ============================================================================
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/BehaviourAnimPulse.cpp (2 verified)
+// GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
+// PROGRESS: 2 of 6 functions matched (33.33%). NOT COMPLETE YET.
+// The 4 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
+// Blocks marked 'excerpt' are cut from the named source file and are built from that file;
+// every other block compiles on its own. The file as a whole is not one translation unit.
+// ============================================================================
+
+// ============================================================================
+// [VERIFIED] BehaviourAnimPulse::vfunc_02 (0x005DB060, 10 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as BehaviourAnimPulse::vfunc_02 (0x001C48E0), which was matched first;
+// its addresses and names were swapped for this function's.
+// BehaviourAnimPulse::vfunc_02 (0x005DB060, 10 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+class BehaviourAnimPulse
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual bool vfunc_02(bool a1);
+    char m_pad04[0x28];
+    bool m_Field2C; // +0x2C
+};
+
+bool BehaviourAnimPulse::vfunc_02(bool a1)
+{
+    m_Field2C = a1;
+    return a1;
+}
+
+// ============================================================================
+// [VERIFIED] BehaviourAnimPulse::vfunc_03 (0x005DB070, 7 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as BehaviourAnimPulse::vfunc_03 (0x001C48F0), which was matched first;
+// its addresses and names were swapped for this function's.
+// BehaviourAnimPulse::vfunc_03 (0x005DB070, 7 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+class BehaviourAnimPulse
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual int vfunc_03();
+    char m_pad04[0x14];
+    int m_Field18; // +0x18
+    char m_pad1C[0x14];
+    int m_Field30; // +0x30
+};
+
+int BehaviourAnimPulse::vfunc_03()
+{
+    int t1;
+
+    t1 = m_Field18;
+    m_Field30 = m_Field18;
+    return t1;
+}
+

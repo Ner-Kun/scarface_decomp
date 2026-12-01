@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail Xbox default.xbe, engine/DecalContainer.cpp (8 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail Xbox default.xbe, engine/DecalContainer.cpp (9 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 8 of 14 functions matched (57.14%). NOT COMPLETE YET.
-// The 6 still to do are listed in their place in Original_Binary_Order_Xbox.cpp as "// [TODO] address name (size)"
+// PROGRESS: 9 of 14 functions matched (64.29%). NOT COMPLETE YET.
+// The 5 still to do are listed in their place in Original_Binary_Order_Xbox.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -243,6 +243,85 @@ int DecalContainer::vfunc_23(int a1)
     }
 L_18:
     return r_eax;
+}
+
+}
+
+// ============================================================================
+// [VERIFIED] renderer::DecalContainer::vfunc_09 (0x0025A600, 132 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: True when slot 24 of every drawable in every group of the decal container says true; false at the first that does not.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/xb_0025A600.cpp --va 0x0025A600 --bin xb --match 'vfunc_09@DecalContainer'
+// bin: xb
+// va: 0x0025A600
+// what: True when slot 24 of every drawable in every group of the decal container says true; false at the first that does not.
+// unit: G (DrawableContainer / DecalContainer, examiner WO3 tail)
+// tool: Claude Opus 5.5 (from the bytes)
+
+// This function keeps a frame pointer (push ebp; mov ebp, esp), so it is built with them on.
+#pragma optimize("y", off)
+
+// A first/last/end array after one other word (as the code reads it; in a group the word is its drawable, 0x25A980).
+template <class T> struct Vector
+{
+    unsigned int size() const { return (unsigned int)(m_Last - m_First); }
+    T& operator[](unsigned int i) { return m_First[i]; }
+    int m_Field00;     // +0x00
+    T* m_First;        // +0x04
+    T* m_Last;         // +0x08
+    T* m_End;          // +0x0C
+};
+
+namespace pure3d {
+
+class Drawable
+{
+public:
+    virtual void vfunc_00(); virtual void vfunc_01(); virtual void vfunc_02(); virtual void vfunc_03();
+    virtual void vfunc_04(); virtual void vfunc_05(); virtual void vfunc_06(); virtual void vfunc_07();
+    virtual void vfunc_08(int a1, int a2);   // +0x20
+    virtual void vfunc_09(); virtual void vfunc_10(); virtual void vfunc_11(); virtual void vfunc_12();
+    virtual void vfunc_13(); virtual void vfunc_14(); virtual void vfunc_15(); virtual void vfunc_16();
+    virtual void vfunc_17(); virtual void vfunc_18(); virtual void vfunc_19(); virtual void vfunc_20();
+    virtual void vfunc_21(); virtual void vfunc_22(); virtual void vfunc_23();
+    virtual bool vfunc_24();                 // +0x60
+};
+
+class DrawableContainer
+{
+public:
+    virtual void vfunc_00(); virtual void vfunc_01(); virtual void vfunc_02(); virtual void vfunc_03();
+    virtual void vfunc_04(); virtual void vfunc_05(); virtual void vfunc_06(); virtual void vfunc_07();
+    virtual void vfunc_08(int a1, int a2);
+    char m_pad04[0x3C];
+    Vector<Vector<Drawable*> > m_Groups;   // +0x40
+};
+
+}
+
+namespace renderer {
+
+class DecalContainer : public pure3d::DrawableContainer
+{
+public:
+    virtual bool vfunc_09();
+};
+
+bool DecalContainer::vfunc_09()
+{
+    unsigned int count = m_Groups.size();
+    for (unsigned int i = 0; i < count; i++)
+    {
+        Vector<pure3d::Drawable*>& group = m_Groups[i];
+        unsigned int n = group.size();
+        for (unsigned int j = 0; j < n; j++)
+        {
+            if (group[j] && !group[j]->vfunc_24())
+                return false;
+        }
+    }
+    return true;
 }
 
 }

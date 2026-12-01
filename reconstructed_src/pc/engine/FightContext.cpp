@@ -1,0 +1,273 @@
+// ============================================================================
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/FightContext.cpp (6 verified)
+// GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
+// PROGRESS: 6 of 9 functions matched (66.67%). NOT COMPLETE YET.
+// The 3 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
+// Blocks marked 'excerpt' are cut from the named source file and are built from that file;
+// every other block compiles on its own. The file as a whole is not one translation unit.
+// ============================================================================
+
+// ============================================================================
+// [VERIFIED] FightContext::vfunc_05 (0x00434A80, 15 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00434A80.cpp --va 0x00434A80 --bin pc --match 'vfunc_05@FightContext@@|vfunc_05@FightContext@'
+// bin: pc
+// va: 0x00434A80
+// unit: byte twin of xb 0x00021930 (FightContext::vfunc_05): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
+
+// FightContext::vfunc_05 (0x00021930, 15 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Field10
+{
+    void sub_0040AAE0(int);
+};
+
+class FightContext
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    char m_pad04[0xC];
+    Field10* m_Field10; // +0x10
+};
+
+void FightContext::vfunc_05()
+{
+    if (m_Field10) {
+        m_Field10->sub_0040AAE0(0);
+    }
+}
+
+// ============================================================================
+// [VERIFIED] FightContext::vfunc_09 (0x00434AD0, 39 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00434AD0.cpp --va 0x00434AD0 --bin pc --match 'vfunc_09@FightContext@@|vfunc_09@FightContext@'
+// bin: pc
+// va: 0x00434AD0
+// unit: byte twin of xb 0x00021980 (FightContext::vfunc_09): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
+
+struct Field0C
+{
+    int sub_00402D20();
+};
+
+extern "C" char DAT_00731054[];
+extern "C" void __cdecl sub_00491A70(int, int, int);
+
+class FightContext
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09(int a1);
+    char m_pad04[0x8];
+    Field0C* m_Field0C; // +0x0C
+};
+
+void FightContext::vfunc_09(int a1)
+{
+    int t1;
+
+    t1 = m_Field0C->sub_00402D20();
+    if (a1) {
+        if (!*(char*)a1) goto L_24;
+        sub_00491A70((int)DAT_00731054, t1, a1);
+    }
+L_24:
+    ;
+}
+
+// ============================================================================
+// [VERIFIED] FightContext::vfunc_10 (0x00434BE0, 75 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00434BE0.cpp --va 0x00434BE0 --bin pc --match 'vfunc_10@FightContext@@|vfunc_10@FightContext@'
+// bin: pc
+// va: 0x00434BE0
+// unit: byte twin of xb 0x00021A60 (FightContext::vfunc_10): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
+
+// FightContext::vfunc_10 (0x00021A60, 75 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    int sub_0041D400();
+};
+
+extern "C" char DAT_00735280[];
+extern "C" int __cdecl sub_006683B0(int);
+
+class FightContext
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual int vfunc_08(int);
+    virtual void vfunc_09(int);
+    virtual void vfunc_10(int a1);
+};
+
+void FightContext::vfunc_10(int a1)
+{
+    int r_edi, t2, t6;
+
+    r_edi = a1;
+    t2 = vfunc_08(a1);
+    if (t2) {
+        vfunc_09(((Object*)t2)->sub_0041D400());
+    }
+    r_edi = *(int*)(r_edi + 12);
+    if (r_edi) {
+        t6 = *(int*)(r_edi + 8);
+        if (t6 == sub_006683B0((int)DAT_00735280)) goto L_45;
+        vfunc_10(r_edi);
+    }
+L_45:
+    ;
+}
+
+// ============================================================================
+// [VERIFIED] FightContext::vfunc_11 (0x00434C30, 79 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00434C30.cpp --va 0x00434C30 --bin pc --match 'vfunc_11@FightContext@@|vfunc_11@FightContext@'
+// bin: pc
+// va: 0x00434C30
+// unit: byte twin of xb 0x00021AB0 (FightContext::vfunc_11): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
+
+// FightContext::vfunc_11 (0x00021AB0, 79 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    int sub_006E6420();
+};
+
+extern "C" char DAT_00735280[];
+extern "C" int __cdecl sub_006683B0(int);
+
+class FightContext
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual int vfunc_08(int);
+    virtual void vfunc_09(int);
+    virtual void vfunc_10();
+    virtual void vfunc_11(int a1);
+};
+
+void FightContext::vfunc_11(int a1)
+{
+    int t1, t2, t5;
+
+    t1 = *(int*)(a1 + 12);
+    if (*(int*)(a1 + 12)) {
+        t2 = *(int*)(t1 + 8);
+        if (t2 == sub_006683B0((int)DAT_00735280)) goto L_2E;
+        vfunc_11(t1);
+    }
+L_2E:
+    t5 = vfunc_08(a1);
+    if (t5) {
+        vfunc_09(((Object*)t5)->sub_006E6420());
+    }
+}
+
+// ============================================================================
+// [VERIFIED] FightContext::vfunc_03 (0x00434CA0, 30 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as Collidable::vfunc_03 (0x00011F20), which was matched first;
+// its addresses and names were swapped for this function's.
+// FightContext::vfunc_03 (0x00434CA0, 30 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+extern "C" void __cdecl sub_00434B00(void);
+extern "C" void __cdecl sub_0043CE70(int);
+
+class FightContext
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual FightContext* vfunc_03(int a1);
+};
+
+FightContext* FightContext::vfunc_03(int a1)
+{
+    sub_00434B00();
+    if (a1 & 1) {
+        sub_0043CE70((int)this);
+    }
+    return this;
+}
+
+// ============================================================================
+// [VERIFIED] FightContext::vfunc_04 (0x004979D0, 4 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_004979D0.cpp --va 0x004979D0 --bin pc --match 'vfunc_04@FightContext@@|vfunc_04@FightContext@'
+// bin: pc
+// va: 0x004979D0
+// unit: byte twin of xb 0x00075710 (FightContext::vfunc_04): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
+
+// FightContext::vfunc_04 (0x00075710, 4 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+class FightContext
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual int vfunc_04();
+    char m_pad04[0x10];
+    int m_Field14; // +0x14
+};
+
+int FightContext::vfunc_04()
+{
+    return m_Field14;
+}
+

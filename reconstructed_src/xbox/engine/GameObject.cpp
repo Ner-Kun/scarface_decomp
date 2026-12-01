@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail Xbox default.xbe, engine/GameObject.cpp (7 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail Xbox default.xbe, engine/GameObject.cpp (9 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 7 of 11 functions matched (63.64%). NOT COMPLETE YET.
-// The 4 still to do are listed in their place in Original_Binary_Order_Xbox.cpp as "// [TODO] address name (size)"
+// PROGRESS: 9 of 11 functions matched (81.82%). NOT COMPLETE YET.
+// The 2 still to do are listed in their place in Original_Binary_Order_Xbox.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -94,6 +94,54 @@ public:
 void GameObject::vfunc_11()
 {
     m_Field1E &= 239;
+}
+
+// ============================================================================
+// [VERIFIED] GameObject::vfunc_19 (0x000294D0, 24 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: Sets bit 3 of the flags byte at +0x1E from a bool and returns true.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/xb_000294D0.cpp --va 0x000294D0 --bin xb --match 'vfunc_19@GameObject@'
+// bin: xb
+// va: 0x000294D0
+// what: Sets bit 3 of the flags byte at +0x1E from a bool and returns true.
+// unit: twin of 0x0002A340 (same code shape; examiner WO13 list)
+// tool: Claude Fable 5.2 (from the bytes, by its verified twin)
+
+class GameObject
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual bool vfunc_19(bool value);
+    char m_pad04[0x1A];
+    unsigned char m_Flag0 : 1;   // +0x1E
+    unsigned char m_Flag1 : 1;
+    unsigned char m_Flag2 : 1;
+    unsigned char m_Flag3 : 1;
+};
+
+bool GameObject::vfunc_19(bool value)
+{
+    m_Flag3 = value;
+    return true;
 }
 
 // ============================================================================
@@ -209,6 +257,75 @@ GameObject* GameObject::vfunc_01(int a1)
         sub_00027600((int)this);
     }
     return this;
+}
+
+// ============================================================================
+// [VERIFIED] GameObject::vfunc_32 (0x00029540, 36 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as GameObject::vfunc_32 (PC 0x00442090), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00029540.cpp --va 0x00029540 --bin pc --match 'vfunc_32@GameObject@'
+// bin: pc
+// va: 0x00029540
+// what: GameObject: copies the 4x4 matrix argument to +0x34 and sets roll (+0x30) to atan2 of its elements +0x04 and +0x14.
+// how: twin
+// unit: byte twin of xb 0x00029540 (xb_00029540): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Fable 5.2 (from the bytes) (the xb match), carried over by port_twins.py
+
+extern "C" double atan2(double, double);
+#pragma intrinsic(atan2)
+
+struct Matrix
+{
+    float m[4][4];
+};
+
+class GameObject
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32(const Matrix& matrix);
+    char m_pad04[0x2C];
+    float m_roll;         // +0x30
+    Matrix m_Field34;     // +0x34
+};
+
+void GameObject::vfunc_32(const Matrix& matrix)
+{
+    m_Field34 = matrix;
+    m_roll = (float)atan2(matrix.m[0][1], matrix.m[1][1]);
 }
 
 // ============================================================================

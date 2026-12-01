@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail Xbox default.xbe, audio/ConcreteClassRep_SoundPoiObject_.cpp (1 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail Xbox default.xbe, audio/ConcreteClassRep_SoundPoiObject_.cpp (2 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 1 of 2 functions matched (50.00%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_Xbox.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 2 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -47,5 +45,45 @@ template <> int ConcreteClassRep<SoundPoiObject>::vfunc_01()
         return ((Object*)t2)->sub_001D7E80(0, m_Field28);
     }
     return 0;
+}
+
+// ============================================================================
+// [VERIFIED] ConcreteClassRep<SoundPoiObject>::vfunc_02 (0x001D7100, 90 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: Registers the script class SoundPoiObject: links it to its parent class, sets its group and adds its fields (0x1D7090, 0x73780).
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/xb_001D7100.cpp --va 0x001D7100 --bin xb --match 'vfunc_02@?$ConcreteClassRep@VSoundPoiObject@'
+// bin: xb
+// va: 0x001D7100
+// what: Registers the script class SoundPoiObject: links it to its parent class, sets its group and adds its fields (0x1D7090, 0x73780).
+// unit: twin of 0x00024EF0 (same code shape; examiner WO14 list)
+// tool: Claude Fable 5.2 (from the bytes, by its verified twin)
+
+extern "C" char sub_001D7010[];
+extern "C" char DAT_0039D520[];
+extern "C" char DAT_0041B6B4[];
+extern "C" char DAT_0043B668[];
+extern "C" char DAT_0043B67C[];
+extern "C" int DAT_0041B6D4;
+extern "C" int DAT_0043B6B0;
+extern "C" int DAT_0043B6B4;
+extern "C" void __cdecl sub_00070520(int, int);
+extern "C" void __cdecl sub_001D7090(int, int, int, int, int, int);
+extern "C" void __cdecl sub_00073780(int, int, int, int, int, int, int, int, int);
+
+class SoundPoiObject;
+
+template <class T0> class ConcreteClassRep
+{
+public:
+    void vfunc_02();
+};
+
+template <> void ConcreteClassRep<SoundPoiObject>::vfunc_02()
+{
+    sub_00070520(DAT_0041B6D4, DAT_0043B6B0);
+    DAT_0043B6B4 = (int)DAT_0041B6B4;
+    sub_001D7090((int)DAT_0043B67C, (int)DAT_0039D520, (int)sub_001D7010, 2, 2, (int)DAT_0039D520);
+    sub_00073780((int)DAT_0043B668, 8, 0, 0, 0x88, 0, 0, 0, 0);
 }
 

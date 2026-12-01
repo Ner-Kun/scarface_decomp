@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — April 2006 prototype game.xbe, core/ControllerInputPointXBox.cpp (7 verified)
+// SCARFACE: THE WORLD IS YOURS — April 2006 prototype game.xbe, core/ControllerInputPointXBox.cpp (8 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 7 of 9 functions matched (77.78%). NOT COMPLETE YET.
-// The 2 still to do are listed in their place in Original_Binary_Order_Proto.cpp as "// [TODO] address name (size)"
+// PROGRESS: 8 of 9 functions matched (88.89%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_Proto.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -47,6 +47,50 @@ int ControllerInputPointXBox::vfunc_14(int a1)
     m_Field18 = 0;
     m_Field1C = a1;
     return a1;
+}
+
+}
+
+// ============================================================================
+// [VERIFIED] core::ControllerInputPointXBox::vfunc_13 (0x002053E0, 20 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as core::ControllerInputPointXBox::vfunc_13 (0x00248030), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/xb_002053E0.cpp --va 0x002053E0 --bin xb --match 'vfunc_13@ControllerInputPointXBox@core@'
+// bin: xb
+// va: 0x002053E0
+// what: Works a number out from its argument (0x248050 of the same object) and stores it at +0x08.
+// unit: twin of 0x00099940 (same code shape; examiner WO13 list)
+// tool: Claude Fable 5.2 (from the bytes, by its verified twin)
+
+namespace core {
+
+class ControllerInputPointXBox
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13(int a1);
+    float sub_00205400(int a1);
+    int m_Field04;               // +0x04
+    float m_Field08;             // +0x08
+};
+
+void ControllerInputPointXBox::vfunc_13(int a1)
+{
+    m_Field08 = sub_00205400(a1);
 }
 
 }

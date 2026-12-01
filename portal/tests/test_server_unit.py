@@ -678,7 +678,11 @@ def test_withdrawn_matches_are_out_of_the_registry_and_stay_out():
     spec.loader.exec_module(CR)
     out = CR.withdrawn_matches()
     real = json.loads((root / "reports" / "verified_registry.json").read_text(encoding="utf-8"))["entries"]
-    assert len(out) == 37 and "pc:0x006DED30" in out and not set(out) & set(real)     # 17 withdrawn + 27 listed, 7 in both
+    assert len(out) == 37 and "pc:0x006DED30" in out                                  # 17 withdrawn + 27 listed, 7 in both
+    # one of them is in the registry only when it was matched again with the protection-removed copy, which
+    # has the game's own bytes where the official file has the protection's jump (docs/GAME_VERSIONS.md)
+    back = set(out) & set(real)
+    assert all(out[k] == "protection" and real[k].get("ref") == "unprotected" for k in back), sorted(back)
 
 
 def test_starts_listed_as_not_functions_cannot_be_recorded(S, tmp_path, monkeypatch):
