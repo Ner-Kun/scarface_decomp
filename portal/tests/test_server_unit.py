@@ -703,3 +703,23 @@ def test_starts_listed_as_not_functions_cannot_be_recorded(S, tmp_path, monkeypa
     with pytest.raises(ValueError, match="not a function to match"):
         S.record_verified(t, "void f() {}", "Someone", "a tool", {}, write=False)
     assert S.REGISTRY["entries"] == {}
+
+
+def test_generated_files_are_not_rewritten_after_every_single_match(S, monkeypatch):
+    """A batch of matches (submit_matches.py) saved the registry AND rewrote every generated file per match:
+    half a minute each. The registry is still saved every time; the generated files follow at most once per
+    OUTPUTS_EVERY seconds, a moment after the last match, and always before a push."""
+    writes, saved = [], []
+    monkeypatch.setattr(S, "write_outputs", lambda *a, **k: writes.append(1))
+    monkeypatch.setattr(S, "write_json", lambda *a, **k: saved.append(1))
+    monkeypatch.setattr(S, "compiler_version", lambda: "13.10.3052")
+    monkeypatch.setattr(S, "OUTPUTS_SETTLE", 3600.0)             # no timer fires inside the test
+    S._OUTPUTS.update(written=0.0, stale=False, timer=None)
+    for _ in range(25):
+        S.save_registry()
+    assert len(saved) == 25 and len(writes) == 1 and S._OUTPUTS["stale"]
+    S.refresh_outputs()                                          # what a push does first
+    assert len(writes) == 2 and not S._OUTPUTS["stale"] and S._OUTPUTS["timer"] is None
+    S._OUTPUTS["written"] = 0.0                                  # long enough ago
+    S.save_registry()
+    assert len(writes) == 3

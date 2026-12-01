@@ -190,7 +190,7 @@ def main() -> int:
             path.unlink()
         else:
             failed += 1
-    print(f"{len(files) - failed} of {len(files)} recorded. Commit reports/ and reconstructed_src/ as the portal left them.")
+    print(f"{len(files) - failed} of {len(files)} recorded. Wait half a minute (the portal writes its lists a moment after the last match), then commit reports/ and reconstructed_src/ as the portal left them.")
     return 1 if failed else 0
 
 
