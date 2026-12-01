@@ -247,7 +247,7 @@ def port(entry: dict, a_img, b_img, a_va: int, b_va: int, size: int, known_a: di
 
 def locate(entry: dict, a_va: int, b_img, lo: int, blob: bytes, known_a: dict, known_b: dict, to_bin: str,
            flags_for, starts: Dict[int, int], spelling: int = 0,
-           twins: Optional[Dict[int, int]] = None) -> Tuple[str, Optional[dict]]:
+           twins: Optional[Dict[int, int]] = None, row: int = 0) -> Tuple[str, Optional[dict]]:
     """Find where this verified source compiles to in the other build's code (blob, starting at address lo).
     ('VERIFIED', {code, flags, match, ref, va, size}) or (why not, None). starts: {address: size} of the
     functions known there; a place that is not one of them must look like a start (after padding, on a
@@ -258,7 +258,8 @@ def locate(entry: dict, a_va: int, b_img, lo: int, blob: bytes, known_a: dict, k
     if spelling:
         code = without_extern_c(code)
     own = next((n for n, a in known_a.items() if a == a_va), "")
-    flags = flags_for(to_bin, None)[0]
+    rows = flags_for(to_bin, None)
+    flags = rows[min(row, len(rows) - 1)]            # the other build's units are not all built with one row
     cr = MV.compile_cpp(code, flags, include_dirs=inc)
     if not cr.ok:
         return "does not compile with the other build's flags", None
@@ -438,6 +439,11 @@ def main(argv=None) -> int:
                 break
             why, got = locate(entry, a_va, b_img, lo, blob, known[args.a], known[args.b], args.b, flags_for, listed_sizes,
                               twins=twins)
+            if got is None and why == "not found in the other build" and len(flags_for(args.b, None)) > 1:
+                # the PC game mixes /G6 and /G7 units: the same source under the second row
+                again, got = locate(entry, a_va, b_img, lo, blob, known[args.a], known[args.b], args.b, flags_for,
+                                    listed_sizes, twins=twins, row=1)
+                why = again if got is not None else why
             if got is None and why in ("not found in the other build", "does not compile with the other build's flags") \
                     and without_extern_c(entry.get("code") or "") != (entry.get("code") or ""):
                 again, got = locate(entry, a_va, b_img, lo, blob, known[args.a], known[args.b], args.b, flags_for,
