@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail Xbox default.xbe, engine/CallForVehicleSpawnObject.cpp (6 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail Xbox default.xbe, engine/CallForVehicleSpawnObject.cpp (7 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 6 of 8 functions matched (75.00%). NOT COMPLETE YET.
-// The 2 still to do are listed in their place in Original_Binary_Order_Xbox.cpp as "// [TODO] address name (size)"
+// PROGRESS: 7 of 8 functions matched (87.50%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_Xbox.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -163,6 +163,64 @@ void CallForVehicleSpawnObject::vfunc_37()
         m_FieldB0->sub_001DE370(64);
         r_eax = m_FieldB4->sub_001DE370(64);
     }
+}
+
+// ============================================================================
+// [VERIFIED] CallForVehicleSpawnObject::vfunc_04 (0x001D8FF0, 104 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as CallForVehicleSpawnObject::vfunc_04 (PC 0x005F2510), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_001D8FF0.cpp --va 0x001D8FF0 --bin pc --match 'vfunc_04@CallForVehicleSpawnObject@'
+// bin: pc
+// va: 0x001D8FF0
+// what: CallForVehicleSpawnObject: looks up vehicleTemplate and driverTemplate (0x1E8630) into +0xB0 / +0xB4, marks both (0x1DE640), sets +0xBC, runs 0x1EA030.
+// how: twin
+// unit: byte twin of xb 0x001D8FF0 (xb_001D8FF0): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Fable 5.2 (from the bytes) (the xb match), carried over by port_twins.py
+
+class Class_001DE640
+{
+public:
+    void sub_001DE640(int a1);
+};
+
+class Class_001E8630
+{
+public:
+    Class_001DE640* sub_001E8630(const char* name, int a2);
+};
+
+extern "C" Class_001E8630* DAT_0048F740;
+
+class CallForVehicleSpawnObject
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04(int a1);
+    void sub_001EA030(int a1);   // the base class step
+    char m_pad04[0x80];
+    const char* m_vehicleTemplate;   // +0x84
+    char m_pad88[0x18];
+    const char* m_driverTemplate;    // +0xA0
+    char m_padA4[0x0C];
+    Class_001DE640* m_FieldB0;       // +0xB0
+    Class_001DE640* m_FieldB4;       // +0xB4
+    char m_padB8[0x04];
+    bool m_FieldBC;                  // +0xBC
+};
+
+void CallForVehicleSpawnObject::vfunc_04(int a1)
+{
+    m_FieldB0 = DAT_0048F740->sub_001E8630(m_vehicleTemplate, 1);
+    m_FieldB4 = DAT_0048F740->sub_001E8630(m_driverTemplate, 0);
+    m_FieldB0->sub_001DE640(0x40);
+    m_FieldB4->sub_001DE640(0x40);
+    m_FieldBC = true;
+    sub_001EA030(a1);
 }
 
 // ============================================================================

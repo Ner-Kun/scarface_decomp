@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail Xbox default.xbe, pure3d/PolySkin.cpp (10 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail Xbox default.xbe, pure3d/PolySkin.cpp (12 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 10 of 14 functions matched (71.43%). NOT COMPLETE YET.
-// The 4 still to do are listed in their place in Original_Binary_Order_Xbox.cpp as "// [TODO] address name (size)"
+// PROGRESS: 12 of 14 functions matched (85.71%). NOT COMPLETE YET.
+// The 2 still to do are listed in their place in Original_Binary_Order_Xbox.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -156,6 +156,164 @@ int PolySkin::vfunc_27()
         r_eax += 1;
     }
     return r_eax;
+}
+
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::PolySkin::vfunc_28 (0x00277D50, 28 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: Finds a drawable by its id: the skin's own one at +0x6C first, then the container's (slot 28 of the base).
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/xb_00277D50.cpp --va 0x00277D50 --bin xb --match 'vfunc_28@PolySkin@pure3d@@'
+// bin: xb
+// va: 0x00277D50
+// what: Finds a drawable by its id: the skin's own one at +0x6C first, then the container's (slot 28 of the base).
+// unit: twin of 0x00254A40 (same code shape; examiner WO12 list)
+// tool: Claude Fable 5.2 (from the bytes, by its verified twin)
+
+
+// This function keeps a frame pointer (push ebp; mov ebp, esp), so it is built with them on.
+#pragma optimize("y", off)
+
+namespace pure3d {
+
+// What a drawable container holds (no type information here).
+class Class_0025A770
+{
+public:
+    virtual void vfunc_00(); virtual void vfunc_01(); virtual void vfunc_02(); virtual void vfunc_03();
+    virtual void vfunc_04(); virtual void vfunc_05(); virtual void vfunc_06(); virtual void vfunc_07();
+    virtual void vfunc_08(int a, char pass);   // +0x20
+    virtual void vfunc_09();                  // +0x24
+    virtual void vfunc_10(); virtual void vfunc_11(); virtual void vfunc_12(); virtual void vfunc_13();
+    virtual void vfunc_14(int a);             // +0x38
+    virtual void vfunc_15(); virtual void vfunc_16(); virtual void vfunc_17(); virtual void vfunc_18();
+    virtual void vfunc_19(); virtual void vfunc_20(); virtual void vfunc_21(); virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual bool vfunc_24();                  // +0x60
+    int m_Field04;
+    unsigned int m_Uid;          // +0x08
+};
+
+class DrawableContainer
+{
+public:
+    virtual void vfunc_00(); virtual void vfunc_01(); virtual void vfunc_02(); virtual void vfunc_03();
+    virtual void vfunc_04(); virtual void vfunc_05(); virtual void vfunc_06(); virtual void vfunc_07();
+    virtual void vfunc_08(int a, char pass);  // 0x25A580
+    virtual bool vfunc_09();                  // 0x25A600
+    virtual void vfunc_10();
+    virtual void vfunc_11();                  // 0x25A770
+    virtual void vfunc_12(); virtual void vfunc_13(); virtual void vfunc_14(); virtual void vfunc_15();
+    virtual void vfunc_16(); virtual void vfunc_17(); virtual void vfunc_18(); virtual void vfunc_19();
+    virtual void vfunc_20(); virtual void vfunc_21(); virtual void vfunc_22(); virtual void vfunc_23();
+    virtual void vfunc_24(); virtual void vfunc_25(); virtual void vfunc_26();
+    virtual unsigned int vfunc_27();
+    virtual Class_0025A770* vfunc_28(unsigned int uid);    // 0x25A810
+    virtual Class_0025A770* vfunc_29(unsigned int index);  // 0x25A880
+    char m_pad04[0x54];
+};
+
+class PolySkin : public DrawableContainer
+{
+public:
+    virtual void vfunc_08(int a, char pass);
+    virtual bool vfunc_09();
+    virtual void vfunc_11();
+    virtual Class_0025A770* vfunc_28(unsigned int uid);
+    virtual Class_0025A770* vfunc_29(unsigned int index);
+    void sub_00254C00();
+    char m_pad58[0x14];
+    Class_0025A770* m_Field6C;   // +0x6C
+};
+
+Class_0025A770* PolySkin::vfunc_28(unsigned int uid)
+{
+    if (m_Field6C && m_Field6C->m_Uid == uid)
+        return m_Field6C;
+    return DrawableContainer::vfunc_28(uid);
+}
+
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::PolySkin::vfunc_29 (0x00277D70, 28 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: Gives a drawable by index: the skin's own one at +0x6C is index 0 when present, then the container's (slot 29 of the base).
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/xb_00277D70.cpp --va 0x00277D70 --bin xb --match 'vfunc_29@PolySkin@pure3d@@'
+// bin: xb
+// va: 0x00277D70
+// what: Gives a drawable by index: the skin's own one at +0x6C is index 0 when present, then the container's (slot 29 of the base).
+// unit: twin of 0x00254A20 (same code shape; examiner WO12 list)
+// tool: Claude Fable 5.2 (from the bytes, by its verified twin)
+
+
+// This function keeps a frame pointer (push ebp; mov ebp, esp), so it is built with them on.
+#pragma optimize("y", off)
+
+namespace pure3d {
+
+// What a drawable container holds (no type information here).
+class Class_0025A770
+{
+public:
+    virtual void vfunc_00(); virtual void vfunc_01(); virtual void vfunc_02(); virtual void vfunc_03();
+    virtual void vfunc_04(); virtual void vfunc_05(); virtual void vfunc_06(); virtual void vfunc_07();
+    virtual void vfunc_08(int a, char pass);   // +0x20
+    virtual void vfunc_09();                  // +0x24
+    virtual void vfunc_10(); virtual void vfunc_11(); virtual void vfunc_12(); virtual void vfunc_13();
+    virtual void vfunc_14(int a);             // +0x38
+    virtual void vfunc_15(); virtual void vfunc_16(); virtual void vfunc_17(); virtual void vfunc_18();
+    virtual void vfunc_19(); virtual void vfunc_20(); virtual void vfunc_21(); virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual bool vfunc_24();                  // +0x60
+    int m_Field04;
+    unsigned int m_Uid;          // +0x08
+};
+
+class DrawableContainer
+{
+public:
+    virtual void vfunc_00(); virtual void vfunc_01(); virtual void vfunc_02(); virtual void vfunc_03();
+    virtual void vfunc_04(); virtual void vfunc_05(); virtual void vfunc_06(); virtual void vfunc_07();
+    virtual void vfunc_08(int a, char pass);  // 0x25A580
+    virtual bool vfunc_09();                  // 0x25A600
+    virtual void vfunc_10();
+    virtual void vfunc_11();                  // 0x25A770
+    virtual void vfunc_12(); virtual void vfunc_13(); virtual void vfunc_14(); virtual void vfunc_15();
+    virtual void vfunc_16(); virtual void vfunc_17(); virtual void vfunc_18(); virtual void vfunc_19();
+    virtual void vfunc_20(); virtual void vfunc_21(); virtual void vfunc_22(); virtual void vfunc_23();
+    virtual void vfunc_24(); virtual void vfunc_25(); virtual void vfunc_26();
+    virtual unsigned int vfunc_27();
+    virtual Class_0025A770* vfunc_28(unsigned int uid);    // 0x25A810
+    virtual Class_0025A770* vfunc_29(unsigned int index);  // 0x25A880
+    char m_pad04[0x54];
+};
+
+class PolySkin : public DrawableContainer
+{
+public:
+    virtual void vfunc_08(int a, char pass);
+    virtual bool vfunc_09();
+    virtual void vfunc_11();
+    virtual Class_0025A770* vfunc_28(unsigned int uid);
+    virtual Class_0025A770* vfunc_29(unsigned int index);
+    void sub_00254C00();
+    char m_pad58[0x14];
+    Class_0025A770* m_Field6C;   // +0x6C
+};
+
+Class_0025A770* PolySkin::vfunc_29(unsigned int index)
+{
+    if (m_Field6C)
+    {
+        if (index == 0)
+            return m_Field6C;
+        index--;
+    }
+    return DrawableContainer::vfunc_29(index);
 }
 
 }

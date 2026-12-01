@@ -1,13 +1,157 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail Xbox default.xbe, pure3d/Image32.cpp (3 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail Xbox default.xbe, pure3d/Image32.cpp (5 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 3 of 7 functions matched (42.86%). NOT COMPLETE YET.
-// The 4 still to do are listed in their place in Original_Binary_Order_Xbox.cpp as "// [TODO] address name (size)"
+// PROGRESS: 5 of 7 functions matched (71.43%). NOT COMPLETE YET.
+// The 2 still to do are listed in their place in Original_Binary_Order_Xbox.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
 // ============================================================================
+
+// ============================================================================
+// [VERIFIED] pure3d::Image32::vfunc_08 (0x002632D0, 56 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: Makes room for a 32-bit image of the given size and copies its pixels in.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/xb_002632D0.cpp --va 0x002632D0 --bin xb --match 'vfunc_08@Image32'
+// bin: xb
+// va: 0x002632D0
+// what: Makes room for a 32-bit image of the given size and copies its pixels in.
+// unit: U25 (Image8, Image32)
+// tool: Claude Opus 5.5 (from the bytes)
+
+// This function keeps a frame pointer (push ebp; mov ebp, esp), so it is built with them on.
+#pragma optimize("y", off)
+
+extern "C" void* __cdecl OperatorNew(unsigned int size);       // 0x27590
+extern "C" void __cdecl OperatorDelete(void* p);               // 0x27600
+extern "C" void* memcpy(void* dst, const void* src, unsigned int size);
+extern "C" void* memset(void* dst, int value, unsigned int size);
+#pragma intrinsic(memcpy, memset)
+
+namespace pure3d {
+
+class Image
+{
+public:
+    virtual void vfunc_00(); virtual void vfunc_01(); virtual void vfunc_02(); virtual void vfunc_03();
+    virtual void vfunc_04(); virtual void vfunc_05(); virtual void vfunc_06();
+    virtual void vfunc_07(int width, int height);                     // +0x1C: makes room for the pixels
+    virtual void vfunc_08(int width, int height, const void* pixels); // +0x20: makes room and copies them in
+    virtual void vfunc_09(); virtual void vfunc_10(); virtual void vfunc_11(); virtual void vfunc_12();
+    virtual void vfunc_13(unsigned char value);                       // +0x34: fills the pixels
+    virtual void vfunc_14(); virtual void vfunc_15(); virtual void vfunc_16(); virtual void vfunc_17();
+    virtual void SetPalette(const unsigned int* palette, int count);  // +0x48
+
+    char m_pad04[0x08];
+    int m_Width;                 // +0x0C
+    int m_Height;                // +0x10
+    int m_Depth;                 // +0x14
+    int m_Field18;               // +0x18
+    int m_Field1C;               // +0x1C
+    unsigned char* m_Bits;       // +0x20
+    bool m_Field24;              // +0x24
+};
+
+class Image8 : public Image
+{
+public:
+    virtual void vfunc_07(int width, int height);
+    virtual void vfunc_08(int width, int height, const void* pixels);
+    virtual void vfunc_13(unsigned char value);
+    virtual void SetPalette(const unsigned int* palette, int count);
+    unsigned int m_Palette[256]; // +0x28
+    int m_UsedColours;           // +0x428
+};
+
+class Image32 : public Image
+{
+public:
+    virtual void vfunc_07(int width, int height);
+    virtual void vfunc_08(int width, int height, const void* pixels);
+};
+
+void Image32::vfunc_08(int width, int height, const void* pixels)
+{
+    vfunc_07(width, height);
+    memcpy(m_Bits, pixels, width * height * 4);
+}
+
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::Image32::vfunc_07 (0x00263310, 54 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: Sets a 32-bit image's size and replaces its pixel buffer with a new one of that size.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/xb_00263310.cpp --va 0x00263310 --bin xb --match 'vfunc_07@Image32'
+// bin: xb
+// va: 0x00263310
+// what: Sets a 32-bit image's size and replaces its pixel buffer with a new one of that size.
+// unit: U25 (Image8, Image32)
+// tool: Claude Opus 5.5 (from the bytes)
+
+// This function keeps a frame pointer (push ebp; mov ebp, esp), so it is built with them on.
+#pragma optimize("y", off)
+
+extern "C" void* __cdecl OperatorNew(unsigned int size);       // 0x27590
+extern "C" void __cdecl OperatorDelete(void* p);               // 0x27600
+extern "C" void* memcpy(void* dst, const void* src, unsigned int size);
+extern "C" void* memset(void* dst, int value, unsigned int size);
+#pragma intrinsic(memcpy, memset)
+
+namespace pure3d {
+
+class Image
+{
+public:
+    virtual void vfunc_00(); virtual void vfunc_01(); virtual void vfunc_02(); virtual void vfunc_03();
+    virtual void vfunc_04(); virtual void vfunc_05(); virtual void vfunc_06();
+    virtual void vfunc_07(int width, int height);                     // +0x1C: makes room for the pixels
+    virtual void vfunc_08(int width, int height, const void* pixels); // +0x20: makes room and copies them in
+    virtual void vfunc_09(); virtual void vfunc_10(); virtual void vfunc_11(); virtual void vfunc_12();
+    virtual void vfunc_13(unsigned char value);                       // +0x34: fills the pixels
+    virtual void vfunc_14(); virtual void vfunc_15(); virtual void vfunc_16(); virtual void vfunc_17();
+    virtual void SetPalette(const unsigned int* palette, int count);  // +0x48
+
+    char m_pad04[0x08];
+    int m_Width;                 // +0x0C
+    int m_Height;                // +0x10
+    int m_Depth;                 // +0x14
+    int m_Field18;               // +0x18
+    int m_Field1C;               // +0x1C
+    unsigned char* m_Bits;       // +0x20
+    bool m_Field24;              // +0x24
+};
+
+class Image8 : public Image
+{
+public:
+    virtual void vfunc_07(int width, int height);
+    virtual void vfunc_08(int width, int height, const void* pixels);
+    virtual void vfunc_13(unsigned char value);
+    virtual void SetPalette(const unsigned int* palette, int count);
+    unsigned int m_Palette[256]; // +0x28
+    int m_UsedColours;           // +0x428
+};
+
+class Image32 : public Image
+{
+public:
+    virtual void vfunc_07(int width, int height);
+    virtual void vfunc_08(int width, int height, const void* pixels);
+};
+
+void Image32::vfunc_07(int width, int height)
+{
+    m_Width = width;
+    m_Height = height;
+    OperatorDelete(m_Bits);
+    m_Bits = (unsigned char*)OperatorNew(m_Height * m_Width * 4);
+}
+
+}
 
 // ============================================================================
 // [VERIFIED] pure3d::Image32::vfunc_11 (0x00263430, 25 B)

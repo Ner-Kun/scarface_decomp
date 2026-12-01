@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail Xbox default.xbe, pure3d/EffectManager.cpp (3 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail Xbox default.xbe, pure3d/EffectManager.cpp (4 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 3 of 4 functions matched (75.00%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_Xbox.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 4 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -59,6 +57,79 @@ void EffectManager::vfunc_09(int a1, int a2, int a3)
 }
 
 } }
+
+// ============================================================================
+// [VERIFIED] pure3d::prop::EffectManager::vfunc_03 (0x00253FD0, 79 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: Destroys an effect manager: drops the objects at +0x0C and +0x18, runs the reference-count base destructor, and frees it when asked (flag bit 0).
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/xb_00253FD0.cpp --va 0x00253FD0 --bin xb --match '??_GEffectManager@prop@pure3d@@UAEPAXI@Z'
+// bin: xb
+// va: 0x00253FD0
+// what: Destroys an effect manager: drops the objects at +0x0C and +0x18, runs the reference-count base destructor, and frees it when asked (flag bit 0).
+// unit: twin of 0x00254CD0 (same code shape; examiner WO13/WO14 list)
+// tool: Claude Fable 5.2 (from the bytes, by its verified twin)
+
+// This function keeps a frame pointer (push ebp; mov ebp, esp), so it is built with them on.
+#pragma optimize("y", off)
+
+extern "C" void __cdecl OperatorDelete_Lib(void* p);           // 0x23F7A0
+
+// What the manager holds (no type information here).
+class Class_00253FD0
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();     // +0x04: drops a reference
+};
+
+// Drops the reference p holds and clears it.
+template <class T> inline void Release(T*& p)
+{
+    if (p)
+    {
+        p->vfunc_01();
+        p = 0;
+    }
+}
+
+namespace core {
+
+class IRefCount
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual ~IRefCount();        // 0x2A6940
+    int m_RefCount;              // +0x04
+};
+
+}
+
+namespace pure3d {
+namespace prop {
+
+class EffectManager : public core::IRefCount
+{
+public:
+    virtual ~EffectManager();
+    static void operator delete(void* p) { OperatorDelete_Lib(p); }
+    int m_Field08;               // +0x08
+    Class_00253FD0* m_Field0C;   // +0x0C
+    int m_Field10;               // +0x10
+    int m_Field14;               // +0x14
+    Class_00253FD0* m_Field18;   // +0x18
+};
+
+EffectManager::~EffectManager()
+{
+    Release(m_Field0C);
+    Release(m_Field18);
+}
+
+}
+}
 
 // ============================================================================
 // [VERIFIED] pure3d::prop::EffectManager::vfunc_07 (0x00254470, 35 B)

@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail Xbox default.xbe, engine/ParamFloatConstRange_TimedFightTrack_.cpp (3 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail Xbox default.xbe, engine/ParamFloatConstRange_TimedFightTrack_.cpp (4 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 3 of 5 functions matched (60.00%). NOT COMPLETE YET.
-// The 2 still to do are listed in their place in Original_Binary_Order_Xbox.cpp as "// [TODO] address name (size)"
+// PROGRESS: 4 of 5 functions matched (80.00%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_Xbox.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -40,6 +40,48 @@ template <> fight::ParamFloatConstRange<TimedFightTrack>* fight::ParamFloatConst
         sub_00027600((int)this);
     }
     return this;
+}
+
+// ============================================================================
+// [VERIFIED] fight::ParamFloatConstRange<TimedFightTrack>::vfunc_05 (0x00186860, 26 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as fight::ParamString<UpperBodyAnimStateCondition>::vfunc_05 (PC 0x0041F170), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00186860.cpp --va 0x00186860 --bin pc --match 'vfunc_05@?$ParamFloatConstRange@VTimedFightTrack@@@fight@'
+// bin: pc
+// va: 0x00186860
+// what: Calls the member function stored at +0x08 on the object it is given, with its second argument; false when none is stored.
+// how: twin
+// unit: byte twin of xb 0x00186860 (xb_00186860): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Fable 5.2 (from the bytes, by its verified twin) (the xb match), carried over by port_twins.py
+
+class TimedFightTrack
+{
+};
+
+namespace fight {
+
+template <class T> class ParamFloatConstRange
+{
+public:
+    virtual void vfunc_00(); virtual void vfunc_01(); virtual void vfunc_02(); virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual bool vfunc_05(T* object, int value);
+    int m_Field04;                    // +0x04
+    bool (T::*m_Field08)(int value);  // +0x08
+};
+
+template <class T> bool ParamFloatConstRange<T>::vfunc_05(T* object, int value)
+{
+    if (!m_Field08) {
+        return false;
+    }
+    return (object->*m_Field08)(value);
+}
+
+template class ParamFloatConstRange<TimedFightTrack>;
+
 }
 
 // ============================================================================

@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail Xbox default.xbe, engine/BufferFileReader.cpp (3 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail Xbox default.xbe, engine/BufferFileReader.cpp (4 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 3 of 6 functions matched (50.00%). NOT COMPLETE YET.
-// The 3 still to do are listed in their place in Original_Binary_Order_Xbox.cpp as "// [TODO] address name (size)"
+// PROGRESS: 4 of 6 functions matched (66.67%). NOT COMPLETE YET.
+// The 2 still to do are listed in their place in Original_Binary_Order_Xbox.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -75,6 +75,45 @@ int BufferFileReader::vfunc_06(int a1)
     t1 = a1 - m_Field20;
     m_Field1C = a1 - m_Field20;
     return t1;
+}
+
+}
+
+// ============================================================================
+// [VERIFIED] fight::BufferFileReader::vfunc_08 (0x0023B940, 16 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as fight::BufferFileReader::vfunc_08 (PC 0x00645D90), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_0023B940.cpp --va 0x0023B940 --bin pc --match 'vfunc_08@BufferFileReader@fight'
+// bin: pc
+// va: 0x0023B940
+// what: Returns whether slot 5 gives a value at or past the field at +0x24 (unsigned).
+// how: twin
+// unit: byte twin of xb 0x0023B940 (xb_0023B940): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Fable 5.2 (from the bytes, by its verified twin) (the xb match), carried over by port_twins.py
+
+namespace fight {
+
+class BufferFileReader
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual unsigned int vfunc_05();   // +0x14
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual bool vfunc_08();
+    char m_pad04[0x20];
+    unsigned int m_Field24;      // +0x24
+};
+
+bool BufferFileReader::vfunc_08()
+{
+    return vfunc_05() >= m_Field24;
 }
 
 }

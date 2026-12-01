@@ -1,13 +1,58 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — April 2006 prototype game.xbe, ai/AIActionSetVehicleSpeedCap.cpp (1 verified)
+// SCARFACE: THE WORLD IS YOURS — April 2006 prototype game.xbe, ai/AIActionSetVehicleSpeedCap.cpp (2 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 1 of 3 functions matched (33.33%). NOT COMPLETE YET.
-// The 2 still to do are listed in their place in Original_Binary_Order_Proto.cpp as "// [TODO] address name (size)"
+// PROGRESS: 2 of 3 functions matched (66.67%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_Proto.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
 // ============================================================================
+
+// ============================================================================
+// [VERIFIED] AIActionSetVehicleSpeedCap::vfunc_02 (0x00105890, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as AIActionSetVehicleSpeedCap::vfunc_02 (PC 0x0052CC80), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00105890.cpp --va 0x00105890 --bin pc --match 'vfunc_02@AIActionSetVehicleSpeedCap@'
+// bin: pc
+// va: 0x00105890
+// what: Gets an object from the one at +0x08 (0x1655C0), has 0x106690 turn it into a vehicle part and hands the value at +0x0C to that part's 0x141060.
+// how: twin
+// unit: byte twin of xb 0x00120E30 (xb_00120E30): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Fable 5.2 (from the bytes, by its verified twin) (the xb match), carried over by port_twins.py
+
+class Class_00125E80
+{
+public:
+    void sub_00125E80(int value);
+};
+
+extern "C" Class_00125E80* __cdecl sub_000EFC30(void* object);
+
+class Class_00148D30
+{
+public:
+    void* sub_00148D30();
+};
+
+class AIActionSetVehicleSpeedCap
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    int m_Field04;               // +0x04
+    Class_00148D30* m_Field08;   // +0x08
+    int m_Field0C;               // +0x0C
+};
+
+void AIActionSetVehicleSpeedCap::vfunc_02()
+{
+    void* object = m_Field08->sub_00148D30();
+    sub_000EFC30(object)->sub_00125E80(m_Field0C);
+}
 
 // ============================================================================
 // [VERIFIED] AIActionSetVehicleSpeedCap::vfunc_08 (0x00105900, 18 B)

@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail Xbox default.xbe, pure3d/Sprite.cpp (11 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail Xbox default.xbe, pure3d/Sprite.cpp (12 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 11 of 17 functions matched (64.71%). NOT COMPLETE YET.
-// The 6 still to do are listed in their place in Original_Binary_Order_Xbox.cpp as "// [TODO] address name (size)"
+// PROGRESS: 12 of 17 functions matched (70.59%). NOT COMPLETE YET.
+// The 5 still to do are listed in their place in Original_Binary_Order_Xbox.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -209,6 +209,95 @@ public:
 int Sprite::vfunc_09()
 {
     return m_Field44;
+}
+
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::Sprite::vfunc_11 (0x0026CF90, 18 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as pure3d::Sprite::vfunc_11 (PC 0x0068D600), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_0026CF90.cpp --va 0x0026CF90 --bin pc --match 'vfunc_11@Sprite'
+// bin: pc
+// va: 0x0026CF90
+// what: Says whether the sprite's shader is lit (false with no shader).
+// how: twin
+// unit: byte twin of xb 0x0026CF90 (xb_0026CF90): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Opus 5.5 (from the bytes) (the xb match), carried over by port_twins.py
+
+extern "C" void __cdecl OperatorDelete(void* p);   // 0x27600
+
+namespace core {
+struct IRefCount
+{
+    virtual void vfunc_00();   // keeps a reference
+    virtual void vfunc_01();   // drops one
+    virtual void vfunc_02();
+    virtual ~IRefCount();      // 0x2A6940
+};
+}
+
+namespace content {
+class LoadObject : public core::IRefCount
+{
+public:
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06(const char* name);   // +0x18: sets its name
+};
+}
+
+namespace pure3d {
+
+class Entity : public content::LoadObject
+{
+public:
+    int m_Field04;   // +0x04
+    int m_Field08;   // +0x08
+};
+
+class DrawablePrimitive : public Entity
+{
+public:
+    virtual ~DrawablePrimitive();   // 0x25D0C0
+};
+
+class Shader : public Entity
+{
+public:
+    char m_pad0C[0x0A];
+    unsigned char m_Flag0 : 1;   // +0x16
+    unsigned char m_Lit : 1;
+};
+
+class Image;
+
+}
+
+extern "C" void __cdecl sub_0026D2D0(pure3d::Shader* shader);   // lets go of a sprite's shader
+
+namespace pure3d {
+
+class Sprite : public DrawablePrimitive
+{
+public:
+    virtual ~Sprite();
+    virtual void vfunc_07(); virtual void vfunc_08(); virtual void vfunc_09(); virtual void vfunc_10();
+    virtual bool vfunc_11();
+    char m_pad0C[0x2C];
+    int m_ImageCount;          // +0x38
+    void* m_Field3C;           // +0x3C
+    Image** m_Images;          // +0x40
+    Shader* m_Shader;          // +0x44
+};
+
+bool Sprite::vfunc_11()
+{
+    if (m_Shader)
+        return m_Shader->m_Lit;
+    return false;
 }
 
 }

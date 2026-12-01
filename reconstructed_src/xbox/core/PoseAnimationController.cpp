@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail Xbox default.xbe, core/PoseAnimationController.cpp (5 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail Xbox default.xbe, core/PoseAnimationController.cpp (6 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 5 of 8 functions matched (62.50%). NOT COMPLETE YET.
-// The 3 still to do are listed in their place in Original_Binary_Order_Xbox.cpp as "// [TODO] address name (size)"
+// PROGRESS: 6 of 8 functions matched (75.00%). NOT COMPLETE YET.
+// The 2 still to do are listed in their place in Original_Binary_Order_Xbox.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -169,6 +169,73 @@ int PoseAnimationController::vfunc_26(int a1, int a2, int a3)
         r_eax = sub_00286520();
     }
     return r_eax;
+}
+
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::PoseAnimationController::vfunc_03 (0x00286F10, 83 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: Deleting destructor: sets the vtable, releases +0x34, frees the buffer at +0x38 (0x27600), runs the base destructor (0x273BE0), frees on request.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/xb_00286F10.cpp --va 0x00286F10 --bin xb --match 'vfunc_03@PoseAnimationController@pure3d@'
+// bin: xb
+// va: 0x00286F10
+// what: Deleting destructor: sets the vtable, releases +0x34, frees the buffer at +0x38 (0x27600), runs the base destructor (0x273BE0), frees on request.
+// unit: twin of 0x0027D540 (same code shape; examiner WO13 list)
+// tool: Claude Fable 5.2 (from the bytes, by its verified twin)
+
+// This function keeps a frame pointer (push ebp; mov ebp, esp), so it is built with them on.
+#pragma optimize("y", off)
+
+extern "C" char DAT_003D8184[];   // this class's vtable
+extern "C" void __cdecl sub_0023F7A0(void* p);   // frees memory
+extern "C" void __cdecl sub_00027600(void* p);   // frees a buffer
+
+class Object
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();     // +0x04: drops a reference
+};
+
+// Drops the reference p holds and clears it.
+template <class T> inline void Release(T*& p)
+{
+    if (p) {
+        p->vfunc_01();
+        p = 0;
+    }
+}
+
+namespace pure3d {
+
+class PoseAnimationController
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual PoseAnimationController* vfunc_03(int flags);
+    void sub_00273BE0();         // the base class destructor
+    char m_pad04[0x30];
+    Object* m_Field34;   // +0x34
+    void* m_Field38;   // +0x38
+};
+
+PoseAnimationController* PoseAnimationController::vfunc_03(int flags)
+{
+    *(int*)this = (int)DAT_003D8184;
+    Release(m_Field34);
+    if (m_Field38) {
+        sub_00027600(m_Field38);
+        m_Field38 = 0;
+    }
+    sub_00273BE0();
+    if (flags & 1) {
+        sub_0023F7A0(this);
+    }
+    return this;
 }
 
 }

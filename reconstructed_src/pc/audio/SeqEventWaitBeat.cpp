@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, audio/SeqEventWaitBeat.cpp (3 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, audio/SeqEventWaitBeat.cpp (4 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 3 of 5 functions matched (60.00%). NOT COMPLETE YET.
-// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 4 of 5 functions matched (80.00%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -124,6 +124,52 @@ SeqEventWaitBeat* SeqEventWaitBeat::vfunc_04(int a1)
         sub_006EE890((int)DAT_007F7470, (int)this);
     }
     return this;
+}
+
+}
+
+// ============================================================================
+// [VERIFIED] audio::SeqEventWaitBeat::vfunc_01 (0x006F7DC0, 67 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Reads this wait-for-beat event from a stream: three reads in a row (0x2D6A20, 0x2CEFF0, 0x2E26B0 on +0x08); 1 when all work, else 0.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_006F7DC0.cpp --va 0x006F7DC0 --bin pc --match 'vfunc_01@SeqEventWaitBeat@audio@'
+// bin: pc
+// va: 0x006F7DC0
+// what: Reads this wait-for-beat event from a stream: three reads in a row (0x2D6A20, 0x2CEFF0, 0x2E26B0 on +0x08); 1 when all work, else 0.
+// how: twin
+// unit: byte twin of xb 0x002DA1E0 (xb_002DA1E0): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Fable 5.2 (from the bytes, by its verified twin) (the xb match), carried over by port_twins.py
+
+struct Field08
+{
+    bool sub_00700D20(int);
+};
+
+extern "C" bool __cdecl sub_006ECBD0(int, int);
+extern "C" int __cdecl sub_006EE9B0();
+
+namespace audio {
+
+class SeqEventWaitBeat
+{
+public:
+    virtual void vfunc_00();
+    virtual int vfunc_01(int a1);
+    bool sub_006F5760(int a1);   // the base class's read
+    char m_pad04[0x4];
+    Field08 m_Field08;           // +0x08
+};
+
+int SeqEventWaitBeat::vfunc_01(int a1)
+{
+    if (sub_006F5760(a1)) {
+        if (!sub_006ECBD0(a1, sub_006EE9B0())) goto L_3C;
+        if (!m_Field08.sub_00700D20(a1)) goto L_3C;
+        return 1;
+    }
+L_3C:
+    return 0;
 }
 
 }

@@ -1,13 +1,229 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail Xbox default.xbe, pure3d/ParticleEmitter.cpp (12 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail Xbox default.xbe, pure3d/ParticleEmitter.cpp (15 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 12 of 17 functions matched (70.59%). NOT COMPLETE YET.
-// The 5 still to do are listed in their place in Original_Binary_Order_Xbox.cpp as "// [TODO] address name (size)"
+// PROGRESS: 15 of 17 functions matched (88.24%). NOT COMPLETE YET.
+// The 2 still to do are listed in their place in Original_Binary_Order_Xbox.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
 // ============================================================================
+
+// ============================================================================
+// [VERIFIED] pure3d::ParticleEmitter::vfunc_22 (0x0025D7D0, 18 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: Calls slot 11 of the object at +0x80 when there is one (a tail jump through its vtable).
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/xb_0025D7D0.cpp --va 0x0025D7D0 --bin xb --match 'vfunc_22@ParticleEmitter@pure3d'
+// bin: xb
+// va: 0x0025D7D0
+// what: Calls slot 11 of the object at +0x80 when there is one (a tail jump through its vtable).
+// unit: twin of 0x000AB050 (same code shape; examiner WO12 list)
+// tool: Claude Fable 5.2 (from the bytes, by its verified twin)
+
+namespace pure3d {
+
+struct Object_0025D7D0
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();     // +0x2C
+};
+
+class ParticleEmitter
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    char m_pad04[0x7C];
+    Object_0025D7D0* m_Field80;  // +0x80
+};
+
+void ParticleEmitter::vfunc_22()
+{
+    if (m_Field80) {
+        m_Field80->vfunc_11();
+    }
+}
+
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::ParticleEmitter::vfunc_23 (0x0025D7F0, 25 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: Passes the call on to slot 9 of the object at +0x80, when there is one.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/xb_0025D7F0.cpp --va 0x0025D7F0 --bin xb --match 'vfunc_23@ParticleEmitter@pure3d@'
+// bin: xb
+// va: 0x0025D7F0
+// what: Passes the call on to slot 9 of the object at +0x80, when there is one.
+// unit: twin of 0x00120920 (same code shape; examiner WO14 list)
+// tool: Claude Fable 5.2 (from the bytes, by its verified twin)
+
+// This function keeps a frame pointer (push ebp; mov ebp, esp), so it is built with them on.
+#pragma optimize("y", off)
+
+class Target_0025D7F0
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09(int a1, int a2);
+};
+
+namespace pure3d {
+
+class ParticleEmitter
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23(int a1, int a2);
+    char m_pad04[0x7C];
+    Target_0025D7F0* m_Field80;   // +0x80
+};
+
+void ParticleEmitter::vfunc_23(int a1, int a2)
+{
+    if (m_Field80) {
+        m_Field80->vfunc_09(a1, a2);
+    }
+}
+
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::ParticleEmitter::vfunc_24 (0x0025D810, 31 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: Passes the call on to slot 10 of the object at +0x80 and returns its number; 0.0 when there is none.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/xb_0025D810.cpp --va 0x0025D810 --bin xb --match 'vfunc_24@ParticleEmitter@pure3d@'
+// bin: xb
+// va: 0x0025D810
+// what: Passes the call on to slot 10 of the object at +0x80 and returns its number; 0.0 when there is none.
+// unit: twin of 0x0025D7F0 (same code shape; examiner WO15 list)
+// tool: Claude Fable 5.2 (from the bytes, by its verified twin)
+
+// This function keeps a frame pointer (push ebp; mov ebp, esp), so it is built with them on.
+#pragma optimize("y", off)
+
+class Target_0025D810
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual float vfunc_10(int a1);   // +0x28
+};
+
+namespace pure3d {
+
+class ParticleEmitter
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual float vfunc_24(int a1);
+    char m_pad04[0x7C];
+    Target_0025D810* m_Field80;  // +0x80
+};
+
+float ParticleEmitter::vfunc_24(int a1)
+{
+    if (m_Field80) {
+        return m_Field80->vfunc_10(a1);
+    }
+    return 0.0f;
+}
+
+}
 
 // ============================================================================
 // [VERIFIED] pure3d::ParticleEmitter::vfunc_26 (0x0025D830, 7 B)

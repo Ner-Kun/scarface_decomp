@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail Xbox default.xbe, fe/ExoticsHUD2.cpp (14 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail Xbox default.xbe, fe/ExoticsHUD2.cpp (17 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 14 of 29 functions matched (48.28%). NOT COMPLETE YET.
-// The 15 still to do are listed in their place in Original_Binary_Order_Xbox.cpp as "// [TODO] address name (size)"
+// PROGRESS: 17 of 29 functions matched (58.62%). NOT COMPLETE YET.
+// The 12 still to do are listed in their place in Original_Binary_Order_Xbox.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -374,6 +374,105 @@ L_74:
 }
 
 // ============================================================================
+// [VERIFIED] ExoticsHUD2::vfunc_30 (0x00193370, 110 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as ExoticsHUD2::vfunc_30 (PC 0x005A3A80), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00193370.cpp --va 0x00193370 --bin pc --match 'vfunc_30@ExoticsHUD2@'
+// bin: pc
+// va: 0x00193370
+// what: ExoticsHUD2: clears bits 2..4 of +0x60, keeps the argument's +0x04 in +0x4C, +0x28 = -1, passes each set flag there to slots 35 / 36 / 37, clears +0x4C.
+// how: twin
+// unit: byte twin of xb 0x00193370 (xb_00193370): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Fable 5.2 (from the bytes) (the xb match), carried over by port_twins.py
+
+struct Class_00193370_Flags
+{
+    char m_pad00[0x04];
+    bool m_Flag0 : 1;   // +0x04
+    bool m_Flag1 : 1;
+    bool m_Flag2 : 1;
+};
+
+struct Class_00193370_Message
+{
+    int m_Field00;
+    Class_00193370_Flags* m_Field04;   // +0x04
+};
+
+class ExoticsHUD2
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30(Class_00193370_Message* message);
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35(bool a1, int a2, int a3);
+    virtual void vfunc_36(bool a1, int a2);
+    virtual void vfunc_37(bool a1, int a2);
+    char m_pad04[0x24];
+    int m_Field28;                     // +0x28
+    char m_pad2C[0x20];
+    Class_00193370_Flags* m_Field4C;   // +0x4C
+    char m_pad50[0x10];
+    unsigned char m_Bits60 : 2;        // +0x60
+    unsigned char m_Flag2 : 1;
+    unsigned char m_Flag3 : 1;
+    unsigned char m_Flag4 : 1;
+};
+
+void ExoticsHUD2::vfunc_30(Class_00193370_Message* message)
+{
+    m_Flag2 = 0;
+    m_Flag3 = 0;
+    m_Flag4 = 0;
+    m_Field4C = message->m_Field04;
+    m_Field28 = -1;
+    if (m_Field4C->m_Flag0) {
+        vfunc_35(m_Field4C->m_Flag0, 0, 0);
+    }
+    if (m_Field4C->m_Flag1) {
+        vfunc_36(m_Field4C->m_Flag1, 0);
+    }
+    if (m_Field4C->m_Flag2) {
+        vfunc_37(m_Field4C->m_Flag2, 0);
+    }
+    m_Field4C = 0;
+}
+
+// ============================================================================
 // [VERIFIED] ExoticsHUD2::vfunc_52 (0x001934B0, 18 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -579,6 +678,180 @@ void ExoticsHUD2::vfunc_34()
         ((Object*)t1)->sub_00195740();
         return;
     }
+}
+
+// ============================================================================
+// [VERIFIED] ExoticsHUD2::vfunc_47 (0x00193500, 53 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: ExoticsHUD2: when project (+0x58) is set, formats it into a 64-byte name (0x3BAD90) and hands it to 0x243C0; then calls 0x64410 with 0x3BAC84.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/xb_00193500.cpp --va 0x00193500 --bin xb --match 'vfunc_47@ExoticsHUD2@'
+// bin: xb
+// va: 0x00193500
+// what: ExoticsHUD2: when project (+0x58) is set, formats it into a 64-byte name (0x3BAD90) and hands it to 0x243C0; then calls 0x64410 with 0x3BAC84.
+// unit: script-visible class virtuals (examiner WO19 list A: named fields from reports/script_fields_xb.json)
+// tool: Claude Fable 5.2 (from the bytes)
+
+extern "C" int __cdecl sub_002FB7E0(char* buffer, const char* format, ...);
+extern "C" void __cdecl sub_000243C0(const char* name);
+extern "C" void __cdecl sub_00064410(const char* text);
+extern "C" char DAT_003BAD90[];
+extern "C" char DAT_003BAC84[];
+
+class ExoticsHUD2
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual void vfunc_44();
+    virtual void vfunc_45();
+    virtual void vfunc_46();
+    virtual void vfunc_47();
+    char m_pad04[0x54];
+    const char* m_project;   // +0x58
+};
+
+void ExoticsHUD2::vfunc_47()
+{
+    char name[64];
+    if (m_project) {
+        sub_002FB7E0(name, DAT_003BAD90, m_project);
+        sub_000243C0(name);
+    }
+    sub_00064410(DAT_003BAC84);
+}
+
+// ============================================================================
+// [VERIFIED] ExoticsHUD2::vfunc_48 (0x00193560, 91 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: ExoticsHUD2: clears bits 5 and 6 of +0x60; when project (+0x58) is set, formats its name (0x3BAD90) and loads it (0x24530); then slots 29 and 44(1).
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/xb_00193560.cpp --va 0x00193560 --bin xb --match 'vfunc_48@ExoticsHUD2@'
+// bin: xb
+// va: 0x00193560
+// what: ExoticsHUD2: clears bits 5 and 6 of +0x60; when project (+0x58) is set, formats its name (0x3BAD90) and loads it (0x24530); then slots 29 and 44(1).
+// unit: script-visible class virtuals (examiner WO19 list A: named fields from reports/script_fields_xb.json)
+// tool: Claude Fable 5.2 (from the bytes)
+
+extern "C" int __cdecl sub_002FB7E0(char* buffer, const char* format, ...);
+extern "C" void __cdecl sub_00024530(const char* name, const char* text, int a3, int a4, int a5);
+extern "C" char DAT_003BAD90[];
+extern "C" char DAT_003BAC84[];
+extern "C" int DAT_00434C78;
+
+class ExoticsHUD2
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual void vfunc_44(int a1);
+    virtual void vfunc_45();
+    virtual void vfunc_46();
+    virtual void vfunc_47();
+    virtual void vfunc_48();
+    char m_pad04[0x54];
+    const char* m_project;       // +0x58
+    char m_pad5C[0x04];
+    unsigned char m_Bits60 : 5;  // +0x60
+    unsigned char m_Flag5 : 1;
+    unsigned char m_Flag6 : 1;
+};
+
+void ExoticsHUD2::vfunc_48()
+{
+    char name[64];
+    m_Flag5 = 0;
+    m_Flag6 = 0;
+    if (m_project) {
+        sub_002FB7E0(name, DAT_003BAD90, m_project);
+        sub_00024530(name, DAT_003BAC84, DAT_00434C78, 2, 1);
+    }
+    vfunc_29();
+    vfunc_44(1);
 }
 
 // ============================================================================

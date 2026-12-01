@@ -1,0 +1,108 @@
+// ============================================================================
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/TextureBuilder.cpp (2 verified)
+// GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
+// PROGRESS: 2 of 7 functions matched (28.57%). NOT COMPLETE YET.
+// The 5 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
+// Blocks marked 'excerpt' are cut from the named source file and are built from that file;
+// every other block compiles on its own. The file as a whole is not one translation unit.
+// ============================================================================
+
+// ============================================================================
+// [VERIFIED] pure3d::TextureBuilder::vfunc_09 (0x0068A6F0, 10 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Stores its argument in the field at +0x28 and returns it.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0068A6F0.cpp --va 0x0068A6F0 --bin pc --match 'sub_0068A6F0'
+// bin: pc
+// va: 0x0068A6F0
+// what: Stores its argument in the field at +0x28 and returns it.
+// how: twin
+// unit: byte twin of xb 0x000DCD10 (xb_000DCD10): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Fable 5.2 (from the bytes, by its verified twin) (the xb match), carried over by port_twins.py
+
+class Class_0068A6F0
+{
+public:
+    int sub_0068A6F0(int a1);
+    char m_pad00[0x28];
+    int m_Field28; // +0x28
+};
+
+int Class_0068A6F0::sub_0068A6F0(int a1)
+{
+    m_Field28 = a1;
+    return a1;
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::TextureBuilder::vfunc_10 (0x0068ADC0, 22 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0068ADC0.cpp --va 0x0068ADC0 --bin pc --match 'vfunc_10@TextureBuilder@pure3d@@|vfunc_10@TextureBuilder@pure3d@'
+// bin: pc
+// va: 0x0068ADC0
+// unit: byte twin of xb 0x00262190 (pure3d::TextureBuilder::vfunc_10): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: the portal's starter code (no AI) (the xb match), carried over by port_twins.py
+
+// Same machine code as pure3d::TextureBuilder::vfunc_10 (Proto 0x0021B7E0), which was matched first;
+// its addresses and names were swapped for this function's.
+// pure3d::TextureBuilder::vfunc_10 (Proto 0x00262190, 22 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual int vfunc_14(int);
+};
+
+namespace pure3d {
+
+class TextureBuilder
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual int vfunc_10();
+    int m_Field04; // +0x04
+    char m_pad08[0x14];
+    int m_Field1C; // +0x1C
+};
+
+int TextureBuilder::vfunc_10()
+{
+    int r_eax;
+
+    r_eax = m_Field04;
+    if (r_eax) {
+        r_eax = *(int*)(r_eax + 12);
+        r_eax = ((Object*)r_eax)->vfunc_14(m_Field1C);
+    }
+    return r_eax;
+}
+
+}
+

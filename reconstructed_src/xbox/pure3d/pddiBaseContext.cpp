@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail Xbox default.xbe, pure3d/pddiBaseContext.cpp (18 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail Xbox default.xbe, pure3d/pddiBaseContext.cpp (19 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 18 of 20 functions matched (90.00%). NOT COMPLETE YET.
-// The 2 still to do are listed in their place in Original_Binary_Order_Xbox.cpp as "// [TODO] address name (size)"
+// PROGRESS: 19 of 20 functions matched (95.00%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_Xbox.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -1859,6 +1859,42 @@ int pddiBaseContext::vfunc_101(int a1)
 {
     return ((a1 != 256) - 1) & (int)DAT_0045EDF0;
 }
+
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::pddiBaseContext::vfunc_102 (0x0029E5C0, 17 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: Returns 1 if the chunk ID parameter is 0x100, otherwise 0.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/xb_0029E5C0.cpp --va 0x0029E5C0 --bin xb --match 'vfunc_102@pddiBaseContext@pure3d@@'
+// bin: xb
+// va: 0x0029E5C0
+// what: Returns 1 if the chunk ID parameter is 0x100, otherwise 0.
+// unit: twin of 0x00270BA0 (same code shape; examiner WO12 list)
+// tool: Claude Fable 5.2 (from the bytes, by its verified twin)
+
+
+#pragma optimize("y", off)
+
+namespace pure3d {
+
+class pddiBaseContext
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual unsigned char vfunc_102(int chunkId);
+};
+
+#pragma optimize("s", on)
+unsigned char pddiBaseContext::vfunc_102(int chunkId)
+{
+    return chunkId == 0x100;
+}
+#pragma optimize("", on)
 
 }
 

@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — April 2006 prototype game.xbe, engine/ConcreteClassRep_AITask_IdleAction_.cpp (1 verified)
+// SCARFACE: THE WORLD IS YOURS — April 2006 prototype game.xbe, engine/ConcreteClassRep_AITask_IdleAction_.cpp (2 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 1 of 2 functions matched (50.00%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_Proto.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 2 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -44,5 +42,55 @@ template <> int ConcreteClassRep<AITask_IdleAction>::vfunc_01()
         return ((Object*)t2)->sub_000F1CB0(0, m_Field1C);
     }
     return 0;
+}
+
+// ============================================================================
+// [VERIFIED] ConcreteClassRep<AITask_IdleAction>::vfunc_02 (0x00101870, 70 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as ConcreteClassRep<AITask_ForcedIntimidation>::vfunc_02 (0x0011C840), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/xb_00101870.cpp --va 0x00101870 --bin xb --match 'vfunc_02@?$ConcreteClassRep@VAITask_ForcedIntimidation@@@'
+// bin: xb
+// va: 0x00101870
+// what: Registers the script class AITask_IdleAction: links it to its parent class, sets its group and adds one method (0x11BE20, method 0x125EE0).
+// unit: twin of 0x0002D2E0 (same code shape; examiner WO14 list)
+// tool: Claude Fable 5.2 (from the bytes, by its verified twin)
+
+extern "C" char DAT_0037CD30[];
+extern "C" char DAT_00403D18[];
+extern "C" char DAT_004056A4[];
+extern "C" char DAT_004056B8[];
+extern "C" int DAT_00403D3C;
+extern "C" int DAT_00403D68;
+extern "C" int DAT_00403D6C;
+extern "C" void __cdecl sub_000660D0(int, int);
+
+// The task has two parts with virtual functions (vtables 0x3AFB84 and 0x3AFB7C), so a pointer to one of
+// its methods is two words: the function and a this-adjustment.
+struct AITask_ForcedIntimidation_Part1 { int m_Field00; };
+struct AITask_ForcedIntimidation_Part2 { int m_Field00; };
+
+class AITask_IdleAction : public AITask_ForcedIntimidation_Part1, public AITask_ForcedIntimidation_Part2
+{
+public:
+    void sub_000F0F10();
+};
+
+typedef void (AITask_IdleAction::*Method)();
+
+extern "C" void __cdecl sub_000FEBD0(int, int, int, Method, int, int, int);
+
+template <class T0> class ConcreteClassRep
+{
+public:
+    void vfunc_02();
+};
+
+template <> void ConcreteClassRep<AITask_IdleAction>::vfunc_02()
+{
+    sub_000660D0(DAT_00403D3C, DAT_00403D68);
+    DAT_00403D6C = (int)DAT_00403D18;
+    sub_000FEBD0((int)DAT_004056A4, (int)DAT_004056B8, (int)DAT_0037CD30, &AITask_IdleAction::sub_000F0F10, 3, 3, (int)DAT_0037CD30);
 }
 

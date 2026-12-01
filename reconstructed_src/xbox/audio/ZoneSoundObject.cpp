@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail Xbox default.xbe, audio/ZoneSoundObject.cpp (2 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail Xbox default.xbe, audio/ZoneSoundObject.cpp (3 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 2 of 3 functions matched (66.67%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_Xbox.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 3 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -31,6 +29,49 @@ public:
 void* ZoneSoundObject::vfunc_00()
 {
     return DAT_0043BC6C;
+}
+
+// ============================================================================
+// [VERIFIED] ZoneSoundObject::vfunc_04 (0x001D8650, 56 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as ZoneSoundObject::vfunc_04 (PC 0x005F1BF0), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_001D8650.cpp --va 0x001D8650 --bin pc --match 'vfunc_04@ZoneSoundObject@'
+// bin: pc
+// va: 0x001D8650
+// what: ZoneSoundObject: runs the base step (0x2B700), 0x77B50, hands collisionSoundName to 0x793A0 and the address of feHudSoundName kept in the argument to 0x79470.
+// how: twin
+// unit: byte twin of xb 0x001D8650 (xb_001D8650): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Fable 5.2 (from the bytes) (the xb match), carried over by port_twins.py
+
+extern "C" void __cdecl sub_00077B50();
+extern "C" void __cdecl sub_000793A0(const char* name);
+extern "C" void __cdecl sub_00079580();
+extern "C" void __cdecl sub_00079470(const char** name);
+
+class ZoneSoundObject
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04(const char* a1);
+    void sub_0002B700(const char* a1);   // the base class step
+    char m_pad04[0x1C];
+    const char* m_collisionSoundName;   // +0x20
+    const char* m_feHudSoundName;       // +0x24
+};
+
+void ZoneSoundObject::vfunc_04(const char* a1)
+{
+    sub_0002B700(a1);
+    sub_00077B50();
+    sub_000793A0(m_collisionSoundName);
+    a1 = m_feHudSoundName;
+    sub_00079580();
+    sub_00079470(&a1);
 }
 
 // ============================================================================
