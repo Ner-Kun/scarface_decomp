@@ -143,3 +143,66 @@ They cannot match until something else is fixed. Skip them and say why in one wo
 
 Each has a file and a note in [the parked list](../reports/parked/PARKED.md). If you find the spelling,
 add a row to the tables above.
+
+## PC build: what was probed (round 1233)
+
+The PC game is built with C++ exceptions on (`/EHsc`) and x87 floats; the Xbox game has neither. Each line below was
+measured with `families/probe.py` by building one source with the Xbox row and with the PC row.
+
+| Idiom (number from the mail rounds) | pc: |
+|---|---|
+| I218 `dynamic_cast` of a found object, named local | holds (same listing) |
+| I230 / I231 `strcmp` against a literal, result tested or kept in an int | holds |
+| I232 object made on first use through an inline getter | holds |
+| I233 placement `new` append | holds |
+| I234 `if / else` with two whole calls joined by a jump | holds |
+| I235 inline wrapper around a converter, I236 parameter slots as locals, I237 one result variable | holds |
+| optional-argument ladders, first-letter ladders, `%d %s %d` result printing | holds |
+| any function with a local that has a destructor | differs: gets an exception frame (below) |
+| function-local `static` with a run-time initializer | differs when the initializer can throw (I239) |
+
+All of the "holds" lines were measured with callees declared `extern "C"` AND with C++ linkage: without a destructible
+local or a guarded static the PC row adds nothing, whatever the callees are.
+
+**The frame rule (pc).** A local whose class has a destructor, plus at least one call that can throw (C++ linkage)
+while it is alive, gives `push -1; push handler; mov eax,fs:[0]; push eax; mov fs:[0],esp` (the first two may come after
+the `mov eax,fs:[0]`), a state store `mov dword ptr [esp+N],0` after the first constructor, `mov byte ptr [esp+N],1`
+after the second (states count up in **declaration order**; the stores are a full dword for state 0 and for -1, a byte
+for the ones between), then on the way out the destructors in reverse order with the state counting back down
+(`mov byte ptr [..],0` before the second-declared object's destructor, `mov dword ptr [..],-1` before the first's), and
+`mov ecx,[esp+N]; mov fs:[0],ecx`. The unwind stubs behind the `ret` (`lea ecx,[ebp-N]; jmp destructor`) follow the
+same declaration order. Swapping two declarations swaps the constructor order, the destructor order and the stubs, and
+nothing else. With every callee `extern "C"` there is no frame at all.
+
+**A local with an empty destructor (both builds).** Declare the destructor and do not define it (`~T();`): the call
+lands on the game's shared one-byte function (xb 0x002A9290, pc 0x005E1BB0, each one byte of `ret`) and the checker
+accepts it. A constructor that takes arguments is written as a plain member call right after the declaration with the
+comment `// ctor-as-call: 0x........`. Two such locals in the two arms of an `if / else`, each used for one call, share
+one slot (often a dead parameter slot) and the calls are joined: `int r; if (..) { T n; n.Init(a); r = o->F(n, x, 0); }
+else { T n; n.Init(a); r = o->F(n, y, 0); } return r;`. Members with destructors inside a plain struct are destroyed
+in reverse member order by the struct's implicit destructor (`lea ecx,[esp+1Ch]; call; lea ecx,[esp+18h]; call`).
+
+**The text-to-vector function is reference-returning (xb 0x0009A6D0).** `Vector& f(Vector& out, const char* text)` with
+a plain three-float `Vector`. At a call site that ignores the result the bytes equal the hidden-return-pointer form, but
+where the vector is then passed **by value** the caller copies through the returned pointer kept in a register
+(`mov edi,eax` .. `mov edx,[edi]; mov eax,[edi+4]; sub esp,0Ch; mov ecx,esp; mov [ecx],edx; ..`):
+`Vector t; g(n, f(t, argv[2]), a, b);`. The reference-returning calls are made first, right to left, before the other
+arguments are evaluated. `Vector p; f(p, text); p.y = ..; o->Set(p, a, b, flag);` copies from the local instead.
+
+## PC build: idioms from the Direct3D context class (rounds 1235, 1236)
+
+All "pc:" (measured on PC functions that VERIFIED; not re-measured on Xbox).
+
+| What the PC bytes show | What was written |
+|---|---|
+| `mov eax,[esp+4]; mov [eax],ecx; ret 4` with EAX = the caller's place on return (an extra first stack argument) | A small class **with a copy constructor** returned by value (`Colour GetClearColour() { return m_state->colour; }`); `return Colour(0);` is `mov dword ptr [eax],0`. |
+| `add eax,14h; mov [eax],edx; mov [eax+4],edx; ..` (the base moved once, small displacements after) | The stores go through a pointer to the sub-object: `Four* f = &p->m_14; f->a = a; f->b = b; ..`. Direct `p->m_14.a = a;` keeps the big displacement on every store. |
+| `lea eax,[edx+1]; mov esi,eax; shl esi,5; sub esi,eax; .. [eax+esi*4]` for element n of an array of 0x7C-byte elements | Plain `block->lights[n].enabled`: the compiler folds the member's offset into the index when offset + array start equals the element size. |
+| `mov [esp+8],0; mov [esp+4],eax; jmp [edx+20Ch]` at the end of a member | An ordinary last statement `vfunc(n, 0);` whose arguments take the same bytes as the member's own: a tail call. With different argument bytes it is `push; push; call [..]; ret N`. |
+| `push args; push obj; call [vtbl+off]` on an interface pointer | COM: the interface is a struct of pure virtual `__stdcall` methods in SDK order (`m_device->SetRenderState(state, value);`). |
+| `fld [esp+8] .. fstp [mem]` for a float argument stored inside an `if`; integer `mov` when the store is unconditional | Both are `member = value;`; nothing to spell. |
+| `mov ecx,[esp+8]; lea eax,[state+idx+4]; mov edx,[eax]; mov [ecx],edx; mov edx,[eax+4]; ..` (address formed first, three loads through it) | A plain three-float struct copied through a **pointer to the source**: `const Vector* from = &block->lights[n].position; *out = *from;`. `*out = block->lights[n].position;` loads the first word with the full address before forming the pointer. |
+| `xor ecx,ecx; mov [eax+8],ecx; mov [eax+4],ecx; mov [eax],ecx` | `out->x = out->y = out->z = 0.0f;` (the chain stores right to left). |
+| `mov [g],eax` after `test eax,eax; je Z; mov ecx,eax; call init` with the rest of the function emitted twice | The made-on-first-use shape also appears for a plain create: `g = memory ? ((T*)memory)->Init() : 0; Use(this); return g;`. |
+| `fnstcw word ptr [esp+8]; fld ..; movzx eax,word ptr [esp+8]; or ah,0Ch; mov [esp],eax; fldcw word ptr [esp]; fistp dword ptr [esp]; mov eax,[esp]; fldcw word ptr [esp+8]` | NOT reproduced: `(int)f` gives `call __ftol2`; an inline function made of `__asm` statements is inlined but passes the float through a temporary (`fstp; fld`) and keeps separate slots. Skip class "inline-ftol" until the examiner rules. |
+

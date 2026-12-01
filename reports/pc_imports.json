@@ -1,0 +1,805 @@
+{
+ "note": "The PC game's own import table (Scarface.exe 1.00.2, official file): the address of each slot and the function it holds. Read from the official file's import descriptors by portal/tools/pc_reference.py; a PC source names an import by its function name (__declspec(dllimport)).",
+ "slots": {
+  "0x0072F000": {
+   "dll": "advapi32.dll",
+   "name": "RegQueryValueExA"
+  },
+  "0x0072F004": {
+   "dll": "advapi32.dll",
+   "name": "RegOpenKeyExA"
+  },
+  "0x0072F008": {
+   "dll": "advapi32.dll",
+   "name": "RegCreateKeyExA"
+  },
+  "0x0072F00C": {
+   "dll": "advapi32.dll",
+   "name": "RegCloseKey"
+  },
+  "0x0072F010": {
+   "dll": "advapi32.dll",
+   "name": "RegSetValueExA"
+  },
+  "0x0072F018": {
+   "dll": "gdi32.dll",
+   "name": "GetStockObject"
+  },
+  "0x0072F01C": {
+   "dll": "gdi32.dll",
+   "name": "GetDeviceGammaRamp"
+  },
+  "0x0072F024": {
+   "dll": "kernel32.dll",
+   "name": "CreateSemaphoreA"
+  },
+  "0x0072F028": {
+   "dll": "kernel32.dll",
+   "name": "WaitForSingleObject"
+  },
+  "0x0072F02C": {
+   "dll": "kernel32.dll",
+   "name": "GetStartupInfoA"
+  },
+  "0x0072F030": {
+   "dll": "kernel32.dll",
+   "name": "CreateEventA"
+  },
+  "0x0072F034": {
+   "dll": "kernel32.dll",
+   "name": "SetEvent"
+  },
+  "0x0072F038": {
+   "dll": "kernel32.dll",
+   "name": "ReleaseSemaphore"
+  },
+  "0x0072F03C": {
+   "dll": "kernel32.dll",
+   "name": "GetCurrentThread"
+  },
+  "0x0072F040": {
+   "dll": "kernel32.dll",
+   "name": "GetModuleHandleA"
+  },
+  "0x0072F044": {
+   "dll": "kernel32.dll",
+   "name": "GetModuleFileNameA"
+  },
+  "0x0072F048": {
+   "dll": "kernel32.dll",
+   "name": "SetCurrentDirectoryA"
+  },
+  "0x0072F04C": {
+   "dll": "kernel32.dll",
+   "name": "CloseHandle"
+  },
+  "0x0072F050": {
+   "dll": "kernel32.dll",
+   "name": "CreateMutexA"
+  },
+  "0x0072F054": {
+   "dll": "kernel32.dll",
+   "name": "GetLastError"
+  },
+  "0x0072F058": {
+   "dll": "kernel32.dll",
+   "name": "VirtualFree"
+  },
+  "0x0072F05C": {
+   "dll": "kernel32.dll",
+   "name": "VirtualAlloc"
+  },
+  "0x0072F060": {
+   "dll": "kernel32.dll",
+   "name": "DeleteFileA"
+  },
+  "0x0072F064": {
+   "dll": "kernel32.dll",
+   "name": "RemoveDirectoryA"
+  },
+  "0x0072F068": {
+   "dll": "kernel32.dll",
+   "name": "CreateDirectoryA"
+  },
+  "0x0072F06C": {
+   "dll": "kernel32.dll",
+   "name": "FindNextFileA"
+  },
+  "0x0072F070": {
+   "dll": "kernel32.dll",
+   "name": "FindFirstFileA"
+  },
+  "0x0072F074": {
+   "dll": "kernel32.dll",
+   "name": "SetEndOfFile"
+  },
+  "0x0072F078": {
+   "dll": "kernel32.dll",
+   "name": "WriteFile"
+  },
+  "0x0072F07C": {
+   "dll": "kernel32.dll",
+   "name": "SetFilePointer"
+  },
+  "0x0072F080": {
+   "dll": "kernel32.dll",
+   "name": "ReadFile"
+  },
+  "0x0072F084": {
+   "dll": "kernel32.dll",
+   "name": "CreateFileA"
+  },
+  "0x0072F088": {
+   "dll": "kernel32.dll",
+   "name": "GetFileSize"
+  },
+  "0x0072F08C": {
+   "dll": "kernel32.dll",
+   "name": "GetDriveTypeA"
+  },
+  "0x0072F090": {
+   "dll": "kernel32.dll",
+   "name": "GetFullPathNameA"
+  },
+  "0x0072F094": {
+   "dll": "kernel32.dll",
+   "name": "EnterCriticalSection"
+  },
+  "0x0072F098": {
+   "dll": "kernel32.dll",
+   "name": "LeaveCriticalSection"
+  },
+  "0x0072F09C": {
+   "dll": "kernel32.dll",
+   "name": "DeleteCriticalSection"
+  },
+  "0x0072F0A0": {
+   "dll": "kernel32.dll",
+   "name": "InitializeCriticalSection"
+  },
+  "0x0072F0A4": {
+   "dll": "kernel32.dll",
+   "name": "DeleteFiber"
+  },
+  "0x0072F0A8": {
+   "dll": "kernel32.dll",
+   "name": "ResumeThread"
+  },
+  "0x0072F0AC": {
+   "dll": "kernel32.dll",
+   "name": "SetThreadPriority"
+  },
+  "0x0072F0B0": {
+   "dll": "kernel32.dll",
+   "name": "ConvertThreadToFiber"
+  },
+  "0x0072F0B4": {
+   "dll": "kernel32.dll",
+   "name": "GetCurrentThreadId"
+  },
+  "0x0072F0B8": {
+   "dll": "kernel32.dll",
+   "name": "GetCurrentProcess"
+  },
+  "0x0072F0BC": {
+   "dll": "kernel32.dll",
+   "name": "GetProcessAffinityMask"
+  },
+  "0x0072F0C0": {
+   "dll": "kernel32.dll",
+   "name": "SetProcessAffinityMask"
+  },
+  "0x0072F0C4": {
+   "dll": "kernel32.dll",
+   "name": "CreateThread"
+  },
+  "0x0072F0C8": {
+   "dll": "kernel32.dll",
+   "name": "GetExitCodeThread"
+  },
+  "0x0072F0CC": {
+   "dll": "kernel32.dll",
+   "name": "GetTickCount"
+  },
+  "0x0072F0D0": {
+   "dll": "kernel32.dll",
+   "name": "GetUserDefaultLangID"
+  },
+  "0x0072F0D4": {
+   "dll": "kernel32.dll",
+   "name": "GetLocalTime"
+  },
+  "0x0072F0D8": {
+   "dll": "kernel32.dll",
+   "name": "Sleep"
+  },
+  "0x0072F0DC": {
+   "dll": "kernel32.dll",
+   "name": "QueryPerformanceFrequency"
+  },
+  "0x0072F0E0": {
+   "dll": "kernel32.dll",
+   "name": "QueryPerformanceCounter"
+  },
+  "0x0072F0E4": {
+   "dll": "kernel32.dll",
+   "name": "OutputDebugStringA"
+  },
+  "0x0072F0E8": {
+   "dll": "kernel32.dll",
+   "name": "ExitThread"
+  },
+  "0x0072F0EC": {
+   "dll": "kernel32.dll",
+   "name": "SwitchToFiber"
+  },
+  "0x0072F0F0": {
+   "dll": "kernel32.dll",
+   "name": "CreateFiber"
+  },
+  "0x0072F0F4": {
+   "dll": "kernel32.dll",
+   "name": "GetCurrentDirectoryA"
+  },
+  "0x0072F0F8": {
+   "dll": "kernel32.dll",
+   "name": "GetLogicalDrives"
+  },
+  "0x0072F0FC": {
+   "dll": "kernel32.dll",
+   "name": "SetErrorMode"
+  },
+  "0x0072F100": {
+   "dll": "kernel32.dll",
+   "name": "TerminateThread"
+  },
+  "0x0072F104": {
+   "dll": "kernel32.dll",
+   "name": "FindClose"
+  },
+  "0x0072F108": {
+   "dll": "kernel32.dll",
+   "name": "GetDiskFreeSpaceExA"
+  },
+  "0x0072F10C": {
+   "dll": "kernel32.dll",
+   "name": "GetVolumeInformationA"
+  },
+  "0x0072F114": {
+   "dll": "msvcr71.dll",
+   "name": "toupper"
+  },
+  "0x0072F118": {
+   "dll": "msvcr71.dll",
+   "name": "isdigit"
+  },
+  "0x0072F11C": {
+   "dll": "msvcr71.dll",
+   "name": "_isnan"
+  },
+  "0x0072F120": {
+   "dll": "msvcr71.dll",
+   "name": "_CIpow"
+  },
+  "0x0072F124": {
+   "dll": "msvcr71.dll",
+   "name": "strtoul"
+  },
+  "0x0072F128": {
+   "dll": "msvcr71.dll",
+   "name": "isalnum"
+  },
+  "0x0072F12C": {
+   "dll": "msvcr71.dll",
+   "name": "isalpha"
+  },
+  "0x0072F130": {
+   "dll": "msvcr71.dll",
+   "name": "isspace"
+  },
+  "0x0072F134": {
+   "dll": "msvcr71.dll",
+   "name": "_vsnprintf"
+  },
+  "0x0072F138": {
+   "dll": "msvcr71.dll",
+   "name": "__RTtypeid"
+  },
+  "0x0072F13C": {
+   "dll": "msvcr71.dll",
+   "name": "fwrite"
+  },
+  "0x0072F140": {
+   "dll": "msvcr71.dll",
+   "name": "fclose"
+  },
+  "0x0072F144": {
+   "dll": "msvcr71.dll",
+   "name": "fopen"
+  },
+  "0x0072F148": {
+   "dll": "msvcr71.dll",
+   "name": "abort"
+  },
+  "0x0072F14C": {
+   "dll": "msvcr71.dll",
+   "name": "_setjmp3"
+  },
+  "0x0072F150": {
+   "dll": "msvcr71.dll",
+   "name": "fread"
+  },
+  "0x0072F154": {
+   "dll": "msvcr71.dll",
+   "name": "longjmp"
+  },
+  "0x0072F158": {
+   "dll": "msvcr71.dll",
+   "name": "malloc"
+  },
+  "0x0072F15C": {
+   "dll": "msvcr71.dll",
+   "name": "free"
+  },
+  "0x0072F160": {
+   "dll": "msvcr71.dll",
+   "name": "strtod"
+  },
+  "0x0072F164": {
+   "dll": "msvcr71.dll",
+   "name": "__dllonexit"
+  },
+  "0x0072F168": {
+   "dll": "msvcr71.dll",
+   "name": "_onexit"
+  },
+  "0x0072F16C": {
+   "dll": "msvcr71.dll",
+   "name": "??1type_info@@UAE@XZ"
+  },
+  "0x0072F170": {
+   "dll": "msvcr71.dll",
+   "name": "_except_handler3"
+  },
+  "0x0072F174": {
+   "dll": "msvcr71.dll",
+   "name": "?terminate@@YAXXZ"
+  },
+  "0x0072F178": {
+   "dll": "msvcr71.dll",
+   "name": "_c_exit"
+  },
+  "0x0072F17C": {
+   "dll": "msvcr71.dll",
+   "name": "_XcptFilter"
+  },
+  "0x0072F180": {
+   "dll": "msvcr71.dll",
+   "name": "_ismbblead"
+  },
+  "0x0072F184": {
+   "dll": "msvcr71.dll",
+   "name": "_cexit"
+  },
+  "0x0072F188": {
+   "dll": "msvcr71.dll",
+   "name": "_acmdln"
+  },
+  "0x0072F18C": {
+   "dll": "msvcr71.dll",
+   "name": "_amsg_exit"
+  },
+  "0x0072F190": {
+   "dll": "msvcr71.dll",
+   "name": "__getmainargs"
+  },
+  "0x0072F194": {
+   "dll": "msvcr71.dll",
+   "name": "_initterm"
+  },
+  "0x0072F198": {
+   "dll": "msvcr71.dll",
+   "name": "__setusermatherr"
+  },
+  "0x0072F19C": {
+   "dll": "msvcr71.dll",
+   "name": "_adjust_fdiv"
+  },
+  "0x0072F1A0": {
+   "dll": "msvcr71.dll",
+   "name": "__p__commode"
+  },
+  "0x0072F1A4": {
+   "dll": "msvcr71.dll",
+   "name": "__p__fmode"
+  },
+  "0x0072F1A8": {
+   "dll": "msvcr71.dll",
+   "name": "__set_app_type"
+  },
+  "0x0072F1AC": {
+   "dll": "msvcr71.dll",
+   "name": "_controlfp"
+  },
+  "0x0072F1B0": {
+   "dll": "msvcr71.dll",
+   "name": "_CIfmod"
+  },
+  "0x0072F1B4": {
+   "dll": "msvcr71.dll",
+   "name": "?name@type_info@@QBEPBDXZ"
+  },
+  "0x0072F1B8": {
+   "dll": "msvcr71.dll",
+   "name": "_iob"
+  },
+  "0x0072F1BC": {
+   "dll": "msvcr71.dll",
+   "name": "fprintf"
+  },
+  "0x0072F1C0": {
+   "dll": "msvcr71.dll",
+   "name": "exit"
+  },
+  "0x0072F1C4": {
+   "dll": "msvcr71.dll",
+   "name": "memmove"
+  },
+  "0x0072F1C8": {
+   "dll": "msvcr71.dll",
+   "name": "sscanf"
+  },
+  "0x0072F1CC": {
+   "dll": "msvcr71.dll",
+   "name": "strtol"
+  },
+  "0x0072F1D0": {
+   "dll": "msvcr71.dll",
+   "name": "strcspn"
+  },
+  "0x0072F1D4": {
+   "dll": "msvcr71.dll",
+   "name": "vsprintf"
+  },
+  "0x0072F1D8": {
+   "dll": "msvcr71.dll",
+   "name": "bsearch"
+  },
+  "0x0072F1DC": {
+   "dll": "msvcr71.dll",
+   "name": "printf"
+  },
+  "0x0072F1E0": {
+   "dll": "msvcr71.dll",
+   "name": "atof"
+  },
+  "0x0072F1E4": {
+   "dll": "msvcr71.dll",
+   "name": "strrchr"
+  },
+  "0x0072F1E8": {
+   "dll": "msvcr71.dll",
+   "name": "strtok"
+  },
+  "0x0072F1EC": {
+   "dll": "msvcr71.dll",
+   "name": "qsort"
+  },
+  "0x0072F1F0": {
+   "dll": "msvcr71.dll",
+   "name": "atoi"
+  },
+  "0x0072F1F4": {
+   "dll": "msvcr71.dll",
+   "name": "strstr"
+  },
+  "0x0072F1F8": {
+   "dll": "msvcr71.dll",
+   "name": "strncmp"
+  },
+  "0x0072F1FC": {
+   "dll": "msvcr71.dll",
+   "name": "strchr"
+  },
+  "0x0072F200": {
+   "dll": "msvcr71.dll",
+   "name": "sprintf"
+  },
+  "0x0072F204": {
+   "dll": "msvcr71.dll",
+   "name": "strncpy"
+  },
+  "0x0072F208": {
+   "dll": "msvcr71.dll",
+   "name": "_CIacos"
+  },
+  "0x0072F20C": {
+   "dll": "msvcr71.dll",
+   "name": "floor"
+  },
+  "0x0072F210": {
+   "dll": "msvcr71.dll",
+   "name": "_CIasin"
+  },
+  "0x0072F214": {
+   "dll": "msvcr71.dll",
+   "name": "_purecall"
+  },
+  "0x0072F218": {
+   "dll": "msvcr71.dll",
+   "name": "__CxxFrameHandler"
+  },
+  "0x0072F21C": {
+   "dll": "msvcr71.dll",
+   "name": "ceil"
+  },
+  "0x0072F220": {
+   "dll": "msvcr71.dll",
+   "name": "__RTDynamicCast"
+  },
+  "0x0072F224": {
+   "dll": "msvcr71.dll",
+   "name": "srand"
+  },
+  "0x0072F228": {
+   "dll": "msvcr71.dll",
+   "name": "rand"
+  },
+  "0x0072F22C": {
+   "dll": "msvcr71.dll",
+   "name": "_exit"
+  },
+  "0x0072F230": {
+   "dll": "msvcr71.dll",
+   "name": "_stricmp"
+  },
+  "0x0072F234": {
+   "dll": "msvcr71.dll",
+   "name": "_strnicmp"
+  },
+  "0x0072F238": {
+   "dll": "msvcr71.dll",
+   "name": "_strupr"
+  },
+  "0x0072F23C": {
+   "dll": "msvcr71.dll",
+   "name": "_strlwr"
+  },
+  "0x0072F240": {
+   "dll": "msvcr71.dll",
+   "name": "putc"
+  },
+  "0x0072F244": {
+   "dll": "msvcr71.dll",
+   "name": "_strcmpi"
+  },
+  "0x0072F24C": {
+   "dll": "user32.dll",
+   "name": "FindWindowA"
+  },
+  "0x0072F250": {
+   "dll": "user32.dll",
+   "name": "ShowWindow"
+  },
+  "0x0072F254": {
+   "dll": "user32.dll",
+   "name": "TranslateMessage"
+  },
+  "0x0072F258": {
+   "dll": "user32.dll",
+   "name": "DestroyWindow"
+  },
+  "0x0072F25C": {
+   "dll": "user32.dll",
+   "name": "DispatchMessageA"
+  },
+  "0x0072F260": {
+   "dll": "user32.dll",
+   "name": "PeekMessageA"
+  },
+  "0x0072F264": {
+   "dll": "user32.dll",
+   "name": "GetDC"
+  },
+  "0x0072F268": {
+   "dll": "user32.dll",
+   "name": "GetDesktopWindow"
+  },
+  "0x0072F26C": {
+   "dll": "user32.dll",
+   "name": "PostQuitMessage"
+  },
+  "0x0072F270": {
+   "dll": "user32.dll",
+   "name": "DefWindowProcA"
+  },
+  "0x0072F274": {
+   "dll": "user32.dll",
+   "name": "ShowCursor"
+  },
+  "0x0072F278": {
+   "dll": "user32.dll",
+   "name": "CreateWindowExA"
+  },
+  "0x0072F27C": {
+   "dll": "user32.dll",
+   "name": "AdjustWindowRect"
+  },
+  "0x0072F280": {
+   "dll": "user32.dll",
+   "name": "GetSystemMetrics"
+  },
+  "0x0072F284": {
+   "dll": "user32.dll",
+   "name": "CallWindowProcA"
+  },
+  "0x0072F288": {
+   "dll": "user32.dll",
+   "name": "GetForegroundWindow"
+  },
+  "0x0072F28C": {
+   "dll": "user32.dll",
+   "name": "SetWindowLongA"
+  },
+  "0x0072F290": {
+   "dll": "user32.dll",
+   "name": "GetWindowLongA"
+  },
+  "0x0072F294": {
+   "dll": "user32.dll",
+   "name": "SetWindowPos"
+  },
+  "0x0072F298": {
+   "dll": "user32.dll",
+   "name": "MessageBoxA"
+  },
+  "0x0072F29C": {
+   "dll": "user32.dll",
+   "name": "LoadImageA"
+  },
+  "0x0072F2A0": {
+   "dll": "user32.dll",
+   "name": "LoadCursorA"
+  },
+  "0x0072F2A4": {
+   "dll": "user32.dll",
+   "name": "RegisterClassA"
+  },
+  "0x0072F2A8": {
+   "dll": "user32.dll",
+   "name": "SendMessageA"
+  },
+  "0x0072F2AC": {
+   "dll": "user32.dll",
+   "name": "EndPaint"
+  },
+  "0x0072F2B0": {
+   "dll": "user32.dll",
+   "name": "BeginPaint"
+  },
+  "0x0072F2B4": {
+   "dll": "user32.dll",
+   "name": "GetUpdateRect"
+  },
+  "0x0072F2B8": {
+   "dll": "user32.dll",
+   "name": "GetClientRect"
+  },
+  "0x0072F2C0": {
+   "dll": "winmm.dll",
+   "name": "timeSetEvent"
+  },
+  "0x0072F2C4": {
+   "dll": "winmm.dll",
+   "name": "timeKillEvent"
+  },
+  "0x0072F2CC": {
+   "dll": "binkw32.dll",
+   "name": "_BinkOpen@8"
+  },
+  "0x0072F2D0": {
+   "dll": "binkw32.dll",
+   "name": "_BinkSetIO@4"
+  },
+  "0x0072F2D4": {
+   "dll": "binkw32.dll",
+   "name": "_BinkSetSoundTrack@8"
+  },
+  "0x0072F2D8": {
+   "dll": "binkw32.dll",
+   "name": "_BinkSetSoundSystem@8"
+  },
+  "0x0072F2DC": {
+   "dll": "binkw32.dll",
+   "name": "_BinkOpenDirectSound@4"
+  },
+  "0x0072F2E0": {
+   "dll": "binkw32.dll",
+   "name": "_BinkPause@8"
+  },
+  "0x0072F2E4": {
+   "dll": "binkw32.dll",
+   "name": "_BinkNextFrame@4"
+  },
+  "0x0072F2E8": {
+   "dll": "binkw32.dll",
+   "name": "_BinkCopyToBufferRect@44"
+  },
+  "0x0072F2EC": {
+   "dll": "binkw32.dll",
+   "name": "_BinkDoFrame@4"
+  },
+  "0x0072F2F0": {
+   "dll": "binkw32.dll",
+   "name": "_BinkWait@4"
+  },
+  "0x0072F2F4": {
+   "dll": "binkw32.dll",
+   "name": "_RADTimerRead@0"
+  },
+  "0x0072F2F8": {
+   "dll": "binkw32.dll",
+   "name": "_BinkSetMemory@8"
+  },
+  "0x0072F2FC": {
+   "dll": "binkw32.dll",
+   "name": "_BinkClose@4"
+  },
+  "0x0072F300": {
+   "dll": "binkw32.dll",
+   "name": "_BinkSetVolume@12"
+  },
+  "0x0072F308": {
+   "dll": "d3d9.dll",
+   "name": "Direct3DCreate9"
+  },
+  "0x0072F310": {
+   "dll": "d3dx9_29.dll",
+   "name": "D3DXMatrixPerspectiveOffCenterLH"
+  },
+  "0x0072F314": {
+   "dll": "d3dx9_29.dll",
+   "name": "D3DXMatrixOrthoOffCenterLH"
+  },
+  "0x0072F318": {
+   "dll": "d3dx9_29.dll",
+   "name": "D3DXAssembleShader"
+  },
+  "0x0072F320": {
+   "dll": "ole32.dll",
+   "name": "CoInitialize"
+  },
+  "0x0072F324": {
+   "dll": "ole32.dll",
+   "name": "CoUninitialize"
+  },
+  "0x0072F328": {
+   "dll": "ole32.dll",
+   "name": "CoCreateInstance"
+  },
+  "0x0072F330": {
+   "dll": "vorbisfile.dll",
+   "name": "ov_open_callbacks"
+  },
+  "0x0072F334": {
+   "dll": "vorbisfile.dll",
+   "name": "ov_info"
+  },
+  "0x0072F338": {
+   "dll": "vorbisfile.dll",
+   "name": "ov_pcm_total"
+  },
+  "0x0072F33C": {
+   "dll": "vorbisfile.dll",
+   "name": "ov_pcm_seek"
+  },
+  "0x0072F340": {
+   "dll": "vorbisfile.dll",
+   "name": "ov_clear"
+  },
+  "0x0072F344": {
+   "dll": "vorbisfile.dll",
+   "name": "ov_read"
+  }
+ }
+}

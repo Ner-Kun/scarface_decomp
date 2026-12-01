@@ -1349,8 +1349,8 @@ def submission_task(t: dict, body: dict) -> Tuple[dict, str]:
         return t, ""
     t2 = dict(t)
     if match:
-        if not isinstance(match, str) or len(match) > 200 or not match.isprintable():
-            return t, "match: part of a symbol, at most 200 printable characters."
+        if not isinstance(match, str) or len(match) > 400 or not match.isprintable():
+            return t, "match: part of a symbol, at most 400 printable characters."
         t2["match_substr"] = match
     if flags:
         bad = MV.allowed_flags(t.get("flags") or "", flags if isinstance(flags, str) else "")

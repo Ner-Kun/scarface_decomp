@@ -971,12 +971,16 @@ C_FLAG = "/TC"
 
 
 def allowed_flags(own: str, asked: str) -> str:
-    """'' when the flags asked for are the function's own flags, fewer of them, or /arch:SSE added (a unit
-    built without /EHsc, say) or /TC added (a C library); otherwise why not. Nothing else may reach the compiler from a submission."""
+    """'' when the flags asked for are the function's own flags, fewer of them, /G7 in place of /G6, or
+    /arch:SSE added (a unit built without /EHsc, say) or /TC added (a C library); otherwise why not. Nothing else may reach the compiler from a submission."""
     words = str(asked).split()
     ok = set(str(own).split()) | {SSE_FLAG, C_FLAG}
-    if not words or len(set(words)) != len(words) or any(w not in ok for w in words):
-        return f"flags: only the function's own flags ({own}), fewer of them, {SSE_FLAG} or {C_FLAG}."
+    if "/G6" in ok:
+        ok.add("/G7")           # the other processor tuning: some PC functions only match with it (flag_options)
+    if not words or len(set(words)) != len(words) or any(w not in ok for w in words) \
+            or ("/G6" in words and "/G7" in words):
+        return (f"flags: only the function's own flags ({own}), fewer of them, /G7 in place of /G6, "
+                f"{SSE_FLAG} or {C_FLAG}.")
     return ""
 
 

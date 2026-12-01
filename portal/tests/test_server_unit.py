@@ -564,7 +564,7 @@ def test_a_submission_can_pick_its_function_and_drop_flags(S):
     assert not S.submission_task(t, {"flags": t["flags"] + " /arch:SSE"})[1]
     for flags in ("/O2 /Fo..\\x.obj", "/O2 /O2", " ", "/FI evil.h"):
         assert S.submission_task(t, {"flags": flags})[1], flags
-    assert S.submission_task(t, {"match": "x" * 201})[1]
+    assert S.submission_task(t, {"match": "x" * 401})[1] and not S.submission_task(t, {"match": "x" * 400})[1]
 
 
 def test_cmov_and_fcomi_also_mean_arch_sse():
@@ -581,6 +581,9 @@ def test_cmov_and_fcomi_also_mean_arch_sse():
     assert MV.allowed_flags("/O2 /G6 /EHsc", "/O2 /G6") == "" and MV.allowed_flags("/O2", "/O2 /Fo x")
     assert MV.allowed_flags("/O2 /G6 /GR", "/TC /O2 /G6") == ""      # a public C library, compiled as C
     assert MV.allowed_flags("/O2 /G6", "/TP /O2 /G6") and MV.allowed_flags("/O2 /G6", "/O2 /G6 /Ob1")
+    # the other processor tuning in place of the function's own (some PC functions only match with /G7)
+    assert MV.allowed_flags("/O2 /G6 /EHsc", "/O2 /G7 /EHsc") == "" and MV.allowed_flags("/O2 /G6", "/O2 /G6 /G7")
+    assert MV.allowed_flags("/O2 /EHsc", "/O2 /G7 /EHsc")            # only where the function's own row has /G6
     # /EHsc: tried without it when the function has no exception frame at fs:[0]; kept when it has one
     frame = bytes.fromhex("6AFF68000000006" "4A10000000050C3")    # push -1; push h; mov eax, fs:[0]; push eax; ret
     assert MV.has_eh_frame(frame) and not MV.has_eh_frame(bytes.fromhex("C3"))
