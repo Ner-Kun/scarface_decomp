@@ -188,3 +188,21 @@ where the vector is then passed **by value** the caller copies through the retur
 (`mov edi,eax` .. `mov edx,[edi]; mov eax,[edi+4]; sub esp,0Ch; mov ecx,esp; mov [ecx],edx; ..`):
 `Vector t; g(n, f(t, argv[2]), a, b);`. The reference-returning calls are made first, right to left, before the other
 arguments are evaluated. `Vector p; f(p, text); p.y = ..; o->Set(p, a, b, flag);` copies from the local instead.
+
+## PC build: idioms from the Direct3D context class (rounds 1235, 1236)
+
+All "pc:" (measured on PC functions that VERIFIED; not re-measured on Xbox).
+
+| What the PC bytes show | What was written |
+|---|---|
+| `mov eax,[esp+4]; mov [eax],ecx; ret 4` with EAX = the caller's place on return (an extra first stack argument) | A small class **with a copy constructor** returned by value (`Colour GetClearColour() { return m_state->colour; }`); `return Colour(0);` is `mov dword ptr [eax],0`. |
+| `add eax,14h; mov [eax],edx; mov [eax+4],edx; ..` (the base moved once, small displacements after) | The stores go through a pointer to the sub-object: `Four* f = &p->m_14; f->a = a; f->b = b; ..`. Direct `p->m_14.a = a;` keeps the big displacement on every store. |
+| `lea eax,[edx+1]; mov esi,eax; shl esi,5; sub esi,eax; .. [eax+esi*4]` for element n of an array of 0x7C-byte elements | Plain `block->lights[n].enabled`: the compiler folds the member's offset into the index when offset + array start equals the element size. |
+| `mov [esp+8],0; mov [esp+4],eax; jmp [edx+20Ch]` at the end of a member | An ordinary last statement `vfunc(n, 0);` whose arguments take the same bytes as the member's own: a tail call. With different argument bytes it is `push; push; call [..]; ret N`. |
+| `push args; push obj; call [vtbl+off]` on an interface pointer | COM: the interface is a struct of pure virtual `__stdcall` methods in SDK order (`m_device->SetRenderState(state, value);`). |
+| `fld [esp+8] .. fstp [mem]` for a float argument stored inside an `if`; integer `mov` when the store is unconditional | Both are `member = value;`; nothing to spell. |
+| `mov ecx,[esp+8]; lea eax,[state+idx+4]; mov edx,[eax]; mov [ecx],edx; mov edx,[eax+4]; ..` (address formed first, three loads through it) | A plain three-float struct copied through a **pointer to the source**: `const Vector* from = &block->lights[n].position; *out = *from;`. `*out = block->lights[n].position;` loads the first word with the full address before forming the pointer. |
+| `xor ecx,ecx; mov [eax+8],ecx; mov [eax+4],ecx; mov [eax],ecx` | `out->x = out->y = out->z = 0.0f;` (the chain stores right to left). |
+| `mov [g],eax` after `test eax,eax; je Z; mov ecx,eax; call init` with the rest of the function emitted twice | The made-on-first-use shape also appears for a plain create: `g = memory ? ((T*)memory)->Init() : 0; Use(this); return g;`. |
+| `fnstcw word ptr [esp+8]; fld ..; movzx eax,word ptr [esp+8]; or ah,0Ch; mov [esp],eax; fldcw word ptr [esp]; fistp dword ptr [esp]; mov eax,[esp]; fldcw word ptr [esp+8]` | NOT reproduced: `(int)f` gives `call __ftol2`; an inline function made of `__asm` statements is inlined but passes the float through a temporary (`fstp; fld`) and keeps separate slots. Skip class "inline-ftol" until the examiner rules. |
+
