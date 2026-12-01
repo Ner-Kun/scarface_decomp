@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — April 2006 prototype game.xbe, core/SimpleFrameController.cpp (6 verified)
+// SCARFACE: THE WORLD IS YOURS — April 2006 prototype game.xbe, core/SimpleFrameController.cpp (7 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 6 of 14 functions matched (42.86%). NOT COMPLETE YET.
-// The 8 still to do are listed in their place in Original_Binary_Order_Proto.cpp as "// [TODO] address name (size)"
+// PROGRESS: 7 of 14 functions matched (50.00%). NOT COMPLETE YET.
+// The 7 still to do are listed in their place in Original_Binary_Order_Proto.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -284,6 +284,127 @@ int SimpleFrameController::vfunc_24()
         return 1;
     }
     return 0;
+}
+
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::SimpleFrameController::vfunc_25 (0x00225A80, 73 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as pure3d::SimpleFrameController::vfunc_25 (PC 0x0066A960), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00225A80.cpp --va 0x00225A80 --bin pc --match 'vfunc_25@SimpleFrameController'
+// bin: pc
+// va: 0x00225A80
+// what: Resets a simple frame controller: no mode, its range from 0 to its animation's last frame (at least 0), the frame at the largest float, looping, rate 1.
+// how: twin
+// unit: byte twin of xb 0x00273D80 (xb_00273D80): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Opus 5.5 (from the bytes) (the xb match), carried over by port_twins.py
+
+extern "C" void __cdecl OperatorDelete(void* p);   // 0x27600
+extern "C" void* __cdecl OperatorNew(unsigned int size);   // 0x27590
+extern "C" void* __cdecl OperatorNew_Lib(unsigned int size);   // 0x23F760
+extern "C" void __cdecl OperatorDelete_Lib(void* p);           // 0x23F7A0
+
+namespace core {
+struct IRefCount
+{
+    virtual void vfunc_00();   // keeps a reference
+    virtual void vfunc_01();   // drops one
+    virtual void vfunc_02();
+    virtual ~IRefCount();      // 0x2A6940
+};
+}
+
+namespace content {
+class LoadObject : public core::IRefCount
+{
+public:
+    static void* operator new(unsigned int size) { return OperatorNew_Lib(size); }
+    virtual void vfunc_04();
+    virtual LoadObject* vfunc_05();            // +0x14: a copy
+    virtual void vfunc_06(const char* name);   // +0x18: sets its name
+};
+}
+
+namespace pure3d {
+
+class Entity : public content::LoadObject
+{
+public:
+    Entity();   // 0x242DA0
+    int m_Field04;   // +0x04
+    int m_Field08;   // +0x08
+};
+
+class FrameController : public Entity
+{
+public:
+    FrameController() : m_Field0C(false), m_Field0D(true) {}   // also out of line at 0x2731A0
+    virtual ~FrameController();   // 0x2731F0
+    virtual void vfunc_07();
+    virtual void vfunc_08(float delta, bool a);   // +0x20
+    virtual void vfunc_09();                      // +0x24: advances
+    virtual void vfunc_10(); virtual void vfunc_11();
+    virtual float vfunc_12();                     // +0x30: its length
+    virtual void vfunc_13();
+    virtual void vfunc_14(float frame);           // +0x38: sets the frame
+    virtual void vfunc_15();
+    virtual void vfunc_16(float start, float end);   // +0x40
+    virtual void vfunc_17();
+    virtual void vfunc_18(unsigned int cycle);   // +0x48
+    virtual void vfunc_19();
+    virtual void vfunc_20(unsigned int frames);  // +0x50
+    virtual int vfunc_21();                      // +0x54
+    virtual float vfunc_22();                    // +0x58
+    virtual void vfunc_23();
+    virtual bool vfunc_24();                     // +0x60
+    virtual void vfunc_25();                     // +0x64: resets
+    bool m_Field0C;       // +0x0C
+    bool m_Field0D;       // +0x0D
+};
+
+class Animation
+{
+public:
+    char m_pad00[0x0C];
+    float m_NumFrames;           // +0x0C
+};
+
+class AnimationFrameController : public FrameController
+{
+public:
+    AnimationFrameController() : m_Field10(1.0f) {}
+    float m_Field10;      // +0x10
+};
+
+class SimpleFrameController : public AnimationFrameController
+{
+public:
+    SimpleFrameController();
+    virtual void vfunc_25();
+    int m_Mode;           // +0x14
+    int m_Field18;        // +0x18
+    float m_Frame;        // +0x1C
+    float m_Start;        // +0x20
+    float m_End;          // +0x24
+    float m_Field28;      // +0x28
+    bool m_Field2C;       // +0x2C
+    Animation* m_Animation;   // +0x30
+};
+
+void SimpleFrameController::vfunc_25()
+{
+    m_Mode = 0;
+    m_Field18 = 0;
+    m_Start = 0;
+    float end = m_Animation ? m_Animation->m_NumFrames - 1.0f : 0.0f;
+    m_End = end < 0.0f ? 0.0f : end;
+    m_Field28 = 0;
+    m_Frame = 3.402823466e+38f;
+    m_Field2C = true;
+    m_Field10 = 1.0f;
 }
 
 }

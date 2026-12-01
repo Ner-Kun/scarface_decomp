@@ -1,13 +1,44 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail Xbox default.xbe, pure3d/d3dExtAntialiasControl.cpp (3 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail Xbox default.xbe, pure3d/d3dExtAntialiasControl.cpp (4 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 3 of 4 functions matched (75.00%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_Xbox.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 4 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
 // ============================================================================
+
+// ============================================================================
+// [VERIFIED] pure3d::d3dExtAntialiasControl::vfunc_01 (0x00267E60, 17 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: Hands its one-byte argument on to 0x32DE10.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/xb_00267E60.cpp --va 0x00267E60 --bin xb --match 'vfunc_01@d3dExtAntialiasControl@pure3d@'
+// bin: xb
+// va: 0x00267E60
+// what: Hands its one-byte argument on to 0x32DE10.
+// unit: twin of 0x001670F0 (same code shape; examiner WO14 list)
+// tool: Claude Fable 5.2 (from the bytes, by its verified twin)
+
+// This function keeps a frame pointer (push ebp; mov ebp, esp), so it is built with them on.
+#pragma optimize("y", off)
+
+extern "C" void __stdcall sub_0032DE10(int value);
+
+namespace pure3d {
+
+class d3dExtAntialiasControl
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01(unsigned char value);
+};
+
+void d3dExtAntialiasControl::vfunc_01(unsigned char value)
+{
+    sub_0032DE10(value);
+}
+
+}
 
 // ============================================================================
 // [VERIFIED] pure3d::d3dExtAntialiasControl::vfunc_02 (0x00267E80, 15 B)

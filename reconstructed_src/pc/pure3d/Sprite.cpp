@@ -1,0 +1,571 @@
+// ============================================================================
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/Sprite.cpp (11 verified)
+// GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
+// PROGRESS: 11 of 17 functions matched (64.71%). NOT COMPLETE YET.
+// The 6 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
+// Blocks marked 'excerpt' are cut from the named source file and are built from that file;
+// every other block compiles on its own. The file as a whole is not one translation unit.
+// ============================================================================
+
+// ============================================================================
+// [VERIFIED] pure3d::frontend::Sprite::vfunc_16 (0x006759D0, 20 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_006759D0.cpp --va 0x006759D0 --bin pc --match 'vfunc_16@Sprite@frontend@pure3d@@|vfunc_16@Sprite@frontend@pure3d@'
+// bin: pc
+// va: 0x006759D0
+// unit: byte twin of xb 0x0024AF70 (pure3d::frontend::Sprite::vfunc_16): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: the portal's starter code (no AI) (the xb match), carried over by port_twins.py
+
+// Same machine code as pure3d::frontend::Sprite::vfunc_16 (Proto 0x002086F0), which was matched first;
+// its addresses and names were swapped for this function's.
+// pure3d::frontend::Sprite::vfunc_16 (Proto 0x0024AF70, 20 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Field48
+{
+    void sub_006608C0();
+};
+
+namespace pure3d { namespace frontend {
+
+class Sprite
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    char m_pad04[0x44];
+    Field48 m_Field48; // +0x48
+    char m_pad49[0x41];
+    unsigned char m_Field8A; // +0x8A
+};
+
+void Sprite::vfunc_16()
+{
+    m_Field48.sub_006608C0();
+    m_Field8A &= 247;
+}
+
+} }
+
+// ============================================================================
+// [VERIFIED] pure3d::frontend::Sprite::vfunc_15 (0x00675A50, 8 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00675A50.cpp --va 0x00675A50 --bin pc --match 'vfunc_15@Sprite@frontend@pure3d@@|vfunc_15@Sprite@frontend@pure3d@'
+// bin: pc
+// va: 0x00675A50
+// unit: byte twin of xb 0x0024AFE0 (pure3d::frontend::Sprite::vfunc_15): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: the portal's starter code (no AI) (the xb match), carried over by port_twins.py
+
+// Same machine code as pure3d::frontend::Sprite::vfunc_15 (Proto 0x002087C0), which was matched first;
+// its addresses and names were swapped for this function's.
+// pure3d::frontend::Sprite::vfunc_15 (Proto 0x0024AFE0, 8 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+namespace pure3d { namespace frontend {
+
+class Sprite
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    char m_pad04[0x86];
+    unsigned char m_Field8A; // +0x8A
+};
+
+void Sprite::vfunc_15()
+{
+    m_Field8A |= 1;
+}
+
+} }
+
+// ============================================================================
+// [VERIFIED] pure3d::frontend::Sprite::vfunc_17 (0x00675BF0, 15 B)
+// By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as pure3d::frontend::Sprite::vfunc_17 (Proto 0x00208900), which was matched first;
+// its addresses and names were swapped for this function's.
+// pure3d::frontend::Sprite::vfunc_17 (Proto 0x00675BF0, 15 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+extern "C" void __stdcall sub_00675B20(int, int, int);
+
+namespace pure3d { namespace frontend {
+
+class Sprite
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17(int a1);
+};
+
+void Sprite::vfunc_17(int a1)
+{
+    sub_00675B20(a1, a1, a1);
+}
+
+} }
+
+// ============================================================================
+// [VERIFIED] pure3d::frontend::Sprite::vfunc_03 (0x006762C0, 30 B)
+// By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as pure3d::frontend::Text::vfunc_03 (Proto 0x00206FC0), which was matched first;
+// its addresses and names were swapped for this function's.
+// pure3d::frontend::Sprite::vfunc_03 (Proto 0x006762C0, 30 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+extern "C" void __cdecl sub_006E9810(int);
+extern "C" void __cdecl sub_00676210(void);
+
+namespace pure3d { namespace frontend {
+
+class Sprite
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual Sprite* vfunc_03(int a1);
+};
+
+Sprite* Sprite::vfunc_03(int a1)
+{
+    sub_00676210();
+    if (a1 & 1) {
+        sub_006E9810((int)this);
+    }
+    return this;
+}
+
+} }
+
+// ============================================================================
+// [VERIFIED] pure3d::Sprite::vfunc_09 (0x0068D5F0, 4 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0068D5F0.cpp --va 0x0068D5F0 --bin pc --match 'vfunc_09@Sprite@pure3d@@|vfunc_09@Sprite@pure3d@'
+// bin: pc
+// va: 0x0068D5F0
+// unit: byte twin of xb 0x0026CF80 (pure3d::Sprite::vfunc_09): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: the portal's starter code (no AI) (the xb match), carried over by port_twins.py
+
+// Same machine code as pure3d::Sprite::vfunc_09 (Proto 0x00020D30), which was matched first;
+// its addresses and names were swapped for this function's.
+// pure3d::Sprite::vfunc_09 (Proto 0x0026CF80, 4 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+namespace pure3d {
+
+class Sprite
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual int vfunc_09();
+    char m_pad04[0x40];
+    int m_Field44; // +0x44
+};
+
+int Sprite::vfunc_09()
+{
+    return m_Field44;
+}
+
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::Sprite::vfunc_11 (0x0068D600, 18 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Says whether the sprite's shader is lit (false with no shader).
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0068D600.cpp --va 0x0068D600 --bin pc --match 'vfunc_11@Sprite'
+// bin: pc
+// va: 0x0068D600
+// what: Says whether the sprite's shader is lit (false with no shader).
+// how: twin
+// unit: byte twin of xb 0x0026CF90 (xb_0026CF90): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Opus 5.5 (from the bytes) (the xb match), carried over by port_twins.py
+
+extern "C" void __cdecl OperatorDelete(void* p);   // 0x27600
+
+namespace core {
+struct IRefCount
+{
+    virtual void vfunc_00();   // keeps a reference
+    virtual void vfunc_01();   // drops one
+    virtual void vfunc_02();
+    virtual ~IRefCount();      // 0x2A6940
+};
+}
+
+namespace content {
+class LoadObject : public core::IRefCount
+{
+public:
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06(const char* name);   // +0x18: sets its name
+};
+}
+
+namespace pure3d {
+
+class Entity : public content::LoadObject
+{
+public:
+    int m_Field04;   // +0x04
+    int m_Field08;   // +0x08
+};
+
+class DrawablePrimitive : public Entity
+{
+public:
+    virtual ~DrawablePrimitive();   // 0x25D0C0
+};
+
+class Shader : public Entity
+{
+public:
+    char m_pad0C[0x0A];
+    unsigned char m_Flag0 : 1;   // +0x16
+    unsigned char m_Lit : 1;
+};
+
+class Image;
+
+}
+
+extern "C" void __cdecl sub_0026D2D0(pure3d::Shader* shader);   // lets go of a sprite's shader
+
+namespace pure3d {
+
+class Sprite : public DrawablePrimitive
+{
+public:
+    virtual ~Sprite();
+    virtual void vfunc_07(); virtual void vfunc_08(); virtual void vfunc_09(); virtual void vfunc_10();
+    virtual bool vfunc_11();
+    char m_pad0C[0x2C];
+    int m_ImageCount;          // +0x38
+    void* m_Field3C;           // +0x3C
+    Image** m_Images;          // +0x40
+    Shader* m_Shader;          // +0x44
+};
+
+bool Sprite::vfunc_11()
+{
+    if (m_Shader)
+        return m_Shader->m_Lit;
+    return false;
+}
+
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::Sprite::vfunc_12 (0x0068D620, 19 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Returns bit 2 of the flags byte at +0x16 of the object pointed to by +0x44, or false if null.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0068D620.cpp --va 0x0068D620 --bin pc --match 'vfunc_12@Sprite@pure3d@@|vfunc_12@Sprite@pure3d@'
+// bin: pc
+// va: 0x0068D620
+// what: Returns bit 2 of the flags byte at +0x16 of the object pointed to by +0x44, or false if null.
+// how: twin
+// unit: byte twin of xb 0x0026CFB0 (pure3d::Sprite::vfunc_12): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Gemini 4 Neon (the xb match), carried over by port_twins.py
+
+struct Field44_0068D620
+{
+    char m_pad00[0x16];
+    unsigned char m_Flag0 : 1;
+    unsigned char m_Flag1 : 1;
+    unsigned char m_Flag2 : 1;
+};
+
+namespace pure3d {
+
+class Sprite
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual bool vfunc_12();
+    char m_pad04[0x40];
+    Field44_0068D620* m_Field44; // +0x44
+};
+
+bool Sprite::vfunc_12()
+{
+    if (m_Field44) {
+        return m_Field44->m_Flag2;
+    }
+    return false;
+}
+
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::Sprite::vfunc_17 (0x0068DEE0, 16 B)
+// By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as pure3d::Sprite::vfunc_16 (Proto 0x0021E9B0), which was matched first;
+// its addresses and names were swapped for this function's.
+// pure3d::Sprite::vfunc_17 (Proto 0x0068DEE0, 16 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    void sub_00427260(int);
+};
+
+namespace pure3d {
+
+class Sprite
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17(int a1);
+};
+
+void Sprite::vfunc_17(int a1)
+{
+    ((Object*)a1)->sub_00427260((int)this + 112);
+}
+
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::Sprite::vfunc_18 (0x0068DEF0, 42 B)
+// By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as pure3d::Sprite::vfunc_17 (Proto 0x0021E9C0), which was matched first;
+// its addresses and names were swapped for this function's.
+// pure3d::Sprite::vfunc_18 (Proto 0x0068DEF0, 42 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+namespace pure3d {
+
+class Sprite
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual int vfunc_18(int a1);
+    char m_pad04[0x84];
+    int m_Field88; // +0x88
+    int m_Field8C; // +0x8C
+    int m_Field90; // +0x90
+    int m_Field94; // +0x94
+};
+
+int Sprite::vfunc_18(int a1)
+{
+    *(int*)a1 = m_Field88;
+    *(int*)(a1 + 4) = m_Field8C;
+    *(int*)(a1 + 8) = m_Field90;
+    *(int*)(a1 + 12) = m_Field94;
+    return a1;
+}
+
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::Sprite::vfunc_10 (0x0068E050, 61 B)
+// By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as pure3d::Sprite::vfunc_10 (Proto 0x0021EB30), which was matched first;
+// its addresses and names were swapped for this function's.
+// pure3d::Sprite::vfunc_10 (Proto 0x0068E050, 61 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+};
+
+extern "C" void __stdcall sub_0068D890(int);
+
+namespace pure3d {
+
+class Sprite
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10(int a1);
+    char m_pad04[0x8];
+    int m_Field0C; // +0x0C
+    char m_pad10[0x34];
+    int m_Field44; // +0x44
+};
+
+void Sprite::vfunc_10(int a1)
+{
+    int t3;
+
+    sub_0068D890(m_Field44);
+    m_Field44 = 0;
+    if (a1) {
+        ((Object*)a1)->vfunc_00();
+    }
+    t3 = m_Field44;
+    if (m_Field44) {
+        ((Object*)t3)->vfunc_01();
+    }
+    m_Field44 = a1;
+    m_Field0C = 1;
+}
+
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::Sprite::vfunc_03 (0x0068E100, 30 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as CollisionManager::CollisionManagerFlowClient::vfunc_00 (0x00016060), which was matched first;
+// its addresses and names were swapped for this function's.
+// pure3d::Sprite::vfunc_03 (0x0068E100, 30 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+extern "C" void __cdecl sub_0068DE80(void);
+extern "C" void __cdecl sub_006E9810(int);
+
+namespace pure3d {
+
+class Sprite
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual Sprite* vfunc_03(int a1);
+};
+
+Sprite* Sprite::vfunc_03(int a1)
+{
+    sub_0068DE80();
+    if (a1 & 1) {
+        sub_006E9810((int)this);
+    }
+    return this;
+}
+
+}
+

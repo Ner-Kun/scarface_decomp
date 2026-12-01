@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — April 2006 prototype game.xbe, engine/GlobalFunctions.cpp (7015 verified)
+// SCARFACE: THE WORLD IS YOURS — April 2006 prototype game.xbe, engine/GlobalFunctions.cpp (7199 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 7,015 of 15,074 functions matched (46.54%). NOT COMPLETE YET.
-// The 8,059 still to do are listed in their place in Original_Binary_Order_Proto.cpp as "// [TODO] address name (size)"
+// PROGRESS: 7,199 of 15,072 functions matched (47.76%). NOT COMPLETE YET.
+// The 7,873 still to do are listed in their place in Original_Binary_Order_Proto.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -770,6 +770,27 @@ int __cdecl sub_000125C0(int a1)
         return DAT_0043D910[a1];
     }
 L_15:
+    return 0;
+}
+
+// ============================================================================
+// [VERIFIED] sub_000125E0 (0x000125E0, 25 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_00012110 (0x00012110), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/xb_000125E0.cpp --va 0x000125E0 --bin xb --match 'sub_000125E0'
+// bin: xb
+// va: 0x000125E0
+// what: Returns the 64-bit value with only the given bit set; 0 for a negative bit number.
+// unit: size-only list (examiner WO16 list, tier S: written from its own bytes)
+// tool: Claude Fable 5.2 (from the bytes)
+
+__int64 __cdecl sub_000125E0(int bit)
+{
+    if (bit >= 0) {
+        return (__int64)1 << bit;
+    }
     return 0;
 }
 
@@ -1840,6 +1861,35 @@ int Class_00018310::sub_00018310()
 }
 
 // ============================================================================
+// [VERIFIED] sub_00018330 (0x00018330, 17 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_00018540 (0x00018540), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: xb
+// va: 0x00018330
+// what: Returns the block pointer plus 0x0C when the flag byte at +0x0C is set, plus 0x24 when it is not.
+// unit: twin of 0x000185A0 (same code shape; examiner WO12 list)
+// tool: Claude Fable 5.2 (from the bytes, by its verified twin)
+
+class Class_00018330
+{
+public:
+    char* sub_00018330();
+    char* m_Field00;             // +0x00
+    char m_pad04[0x8];
+    bool m_Field0C;              // +0x0C
+};
+
+char* Class_00018330::sub_00018330()
+{
+    if (m_Field0C) {
+        return m_Field00 + 0x0C;
+    }
+    return m_Field00 + 0x24;
+}
+
+// ============================================================================
 // [VERIFIED] sub_00018350 (0x00018350, 17 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -1974,6 +2024,64 @@ int Class_000185F0::sub_000185F0()
     }
     r_ecx = *(int*)r_ecx;
     return *(unsigned short*)(r_ecx + 48);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00018610 (0x00018610, 17 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_00018840 (0x00018840), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: xb
+// va: 0x00018610
+// what: Returns the block pointer plus 0x0C when the flag byte at +0x08 is set, plus 0x24 when it is not.
+// unit: twin of 0x000185A0 (same code shape; examiner WO12 list)
+// tool: Claude Fable 5.2 (from the bytes, by its verified twin)
+
+class Class_00018610
+{
+public:
+    char* sub_00018610();
+    char* m_Field00;             // +0x00
+    char m_pad04[0x4];
+    bool m_Field08;              // +0x08
+};
+
+char* Class_00018610::sub_00018610()
+{
+    if (m_Field08) {
+        return m_Field00 + 0x0C;
+    }
+    return m_Field00 + 0x24;
+}
+
+// ============================================================================
+// [VERIFIED] sub_00018630 (0x00018630, 17 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_00018860 (0x00018860), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: xb
+// va: 0x00018630
+// what: Returns the block pointer plus 0x24 when the flag byte at +0x08 is set, plus 0x0C when it is not.
+// unit: twin of 0x000185A0 (same code shape; examiner WO12 list)
+// tool: Claude Fable 5.2 (from the bytes, by its verified twin)
+
+class Class_00018630
+{
+public:
+    char* sub_00018630();
+    char* m_Field00;             // +0x00
+    char m_pad04[0x4];
+    bool m_Field08;              // +0x08
+};
+
+char* Class_00018630::sub_00018630()
+{
+    if (m_Field08) {
+        return m_Field00 + 0x24;
+    }
+    return m_Field00 + 0x0C;
 }
 
 // ============================================================================
@@ -3377,6 +3485,62 @@ void Class_0001EEF0::sub_0001EEF0()
 }
 
 // ============================================================================
+// [VERIFIED] sub_0001F190 (0x0001F190, 85 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_00021390 (0x00021390), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/xb_0001F190.cpp --va 0x0001F190 --bin xb --match 'sub_0001F190'
+// bin: xb
+// va: 0x0001F190
+// what: Hands the distance from its position to a point to the object at +0x5C (when there is one and the global switch is on); 0 otherwise.
+// unit: game-side (0x021390)
+// tool: Claude Opus 5.5 (from the bytes)
+
+extern "C" double sqrt(double);
+#pragma intrinsic(sqrt)
+
+namespace math {
+struct Vector
+{
+    float x, y, z;
+};
+}
+
+extern "C" bool DAT_003F4F50;
+
+// The object at +0x5C (no type information here): turns a distance into a value.
+class Class_0001F520
+{
+public:
+    float sub_0001F520(float distance);
+};
+
+// The owner (no type information here).
+class Class_0001F190
+{
+public:
+    float sub_0001F190(const math::Vector& point);
+
+    char m_pad00[0x34];
+    math::Vector m_Position;     // +0x34
+    char m_pad40[0x1C];
+    Class_0001F520* m_Field5C;   // +0x5C
+};
+
+float Class_0001F190::sub_0001F190(const math::Vector& point)
+{
+    if (m_Field5C && DAT_003F4F50)
+    {
+        float dx = point.x - m_Position.x;
+        float dy = point.y - m_Position.y;
+        float dz = point.z - m_Position.z;
+        return m_Field5C->sub_0001F520((float)sqrt(dx * dx + dy * dy + dz * dz));
+    }
+    return 0.0f;
+}
+
+// ============================================================================
 // [VERIFIED] sub_0001F390 (0x0001F390, 44 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 /arch:SSE
 // ============================================================================
@@ -3835,6 +3999,46 @@ void Class_0001F9E0::sub_0001F9E0(int a1, float a2)
 }
 
 // ============================================================================
+// [VERIFIED] sub_0001FA10 (0x0001FA10, 17 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_00021BE0 (0x00021BE0), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/xb_0001FA10.cpp --va 0x0001FA10 --bin xb --match 'sub_0001FA10@Class_0001FA10'
+// bin: xb
+// va: 0x0001FA10
+// what: Returns what slot 4 of the object at +0x08 answers, or 0 when there is none.
+// unit: twin of 0x0004D5B0 (same code shape; examiner WO14 list)
+// tool: Claude Fable 5.2 (from the bytes, by its verified twin)
+
+class Object_0001FA10
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual int vfunc_04();      // +0x10
+};
+
+class Class_0001FA10
+{
+public:
+    int sub_0001FA10();
+    char m_pad00[0x08];
+    Object_0001FA10* m_Field08;  // +0x08
+};
+
+int Class_0001FA10::sub_0001FA10()
+{
+    int result = 0;
+    if (m_Field08) {
+        result = m_Field08->vfunc_04();
+    }
+    return result;
+}
+
+// ============================================================================
 // [VERIFIED] sub_0001FA30 (0x0001FA30, 12 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -3966,6 +4170,103 @@ int Class_0001FD80::sub_0001FD80(int a1)
         }
     }
     return r_eax;
+}
+
+// ============================================================================
+// [VERIFIED] sub_0001FE80 (0x0001FE80, 25 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_00435340 (PC 0x00435340), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_0001FE80.cpp --va 0x0001FE80 --bin pc --match 'sub_0001FE80@Class_0001FE80'
+// bin: pc
+// va: 0x0001FE80
+// what: When the object at +0x08 exists and has something at +0x18, hands the object to that thing's 0x23A310 and returns true; otherwise false.
+// how: twin
+// unit: byte twin of xb 0x00022110 (xb_00022110): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Fable 5.2 (from the bytes) (the xb match), carried over by port_twins.py
+
+struct Object_0001FE80;
+
+class Class_001F7D80
+{
+public:
+    void sub_001F7D80(Object_0001FE80* object);
+};
+
+struct Object_0001FE80
+{
+    char m_pad00[0x18];
+    Class_001F7D80* m_Field18;   // +0x18
+};
+
+class Class_0001FE80
+{
+public:
+    bool sub_0001FE80();
+    char m_pad00[0x08];
+    Object_0001FE80* m_Field08;  // +0x08
+};
+
+bool Class_0001FE80::sub_0001FE80()
+{
+    bool result = false;
+    Object_0001FE80* object = m_Field08;
+    if (object) {
+        if (object->m_Field18) {
+            object->m_Field18->sub_001F7D80(object);
+            result = true;
+        }
+    }
+    return result;
+}
+
+// ============================================================================
+// [VERIFIED] sub_0001FEA0 (0x0001FEA0, 25 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_00022130 (0x00022130), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/xb_0001FEA0.cpp --va 0x0001FEA0 --bin xb --match 'sub_0001FEA0@Class_0001FEA0'
+// bin: xb
+// va: 0x0001FEA0
+// what: Asks slot 4 of the object at +0x08 for another object and returns that one's value at +0x10; 0 when either is missing.
+// unit: twin of 0x000554D0 (same code shape; examiner WO14 list)
+// tool: Claude Fable 5.2 (from the bytes, by its verified twin)
+
+struct Found_0001FEA0
+{
+    char m_pad00[0x10];
+    int m_Field10;               // +0x10
+};
+
+class Object_0001FEA0
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual Found_0001FEA0* vfunc_04();   // +0x10
+};
+
+class Class_0001FEA0
+{
+public:
+    int sub_0001FEA0();
+    char m_pad00[0x08];
+    Object_0001FEA0* m_Field08;  // +0x08
+};
+
+int Class_0001FEA0::sub_0001FEA0()
+{
+    if (m_Field08) {
+        Found_0001FEA0* found = m_Field08->vfunc_04();
+        if (found) {
+            return found->m_Field10;
+        }
+    }
+    return 0;
 }
 
 // ============================================================================
@@ -8624,6 +8925,65 @@ void __cdecl sub_0002B8D0(int a1, int a2, int a3, int a4, int a5, int a6, int a7
 }
 
 // ============================================================================
+// [VERIFIED] sub_0002B950 (0x0002B950, 310 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_0002E3B0 (0x0002E3B0), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/xb_0002B950.cpp --va 0x0002B950 --bin xb --match 'sub_0002B950'
+// bin: xb
+// va: 0x0002B950
+// what: Registers 2 script fields (0x73780): name, scriptClass.
+// unit: script field registration
+// tool: Claude Fable 5.2 (from the bytes)
+
+extern "C" char sub_000206B0[];
+extern "C" char sub_00028680[];
+extern "C" char sub_00028CF0[];
+extern "C" char sub_0002B2E0[];
+extern "C" char sub_0002B2F0[];
+extern "C" char sub_0002B300[];
+extern "C" char sub_000206A0[];
+extern "C" char sub_0002B6A0[];
+extern "C" char sub_0002B690[];
+extern "C" char sub_0002B6B0[];
+extern "C" char sub_0002AD90[];
+extern "C" char DAT_0037CD30[];
+extern "C" char DAT_003F6DF4[];
+extern "C" char DAT_003F6E04[];
+extern "C" char DAT_003F6E10[];
+extern "C" char DAT_003F6E20[];
+extern "C" char DAT_003F6E2C[];
+extern "C" char DAT_003F6E3C[];
+extern "C" char DAT_003F6E48[];
+extern "C" char DAT_003F6E58[];
+extern "C" char DAT_003F6E64[];
+extern "C" char DAT_003F6E74[];
+extern "C" char DAT_003F6E80[];
+extern "C" char DAT_003F6E90[];
+extern "C" char DAT_003F6E9C[];
+extern "C" char DAT_003F6EA8[];
+extern "C" char DAT_003F6EB4[];
+extern "C" void __cdecl sub_00069130(int, int, int, int, int, int, int, int, int);
+extern "C" void __cdecl sub_0002B860(int, int, int, int, int, int);
+extern "C" void __cdecl sub_0002B8D0(int, int, int, int, int, int, int);
+extern "C" void __cdecl sub_001591E0(int, int, int, int, int, int, int);
+extern "C" void __cdecl sub_0002AF80(int, int, int, int, int, int, int);
+
+void __cdecl sub_0002B950()
+{
+    sub_00069130((int)DAT_003F6EB4, 8, 0, 0, 0, 0, 0, (int)sub_0002B2E0, (int)sub_0002B2F0);   // "name"
+    sub_00069130((int)DAT_003F6EA8, 8, 0, 0, 0, 0, 0, (int)sub_0002B300, (int)sub_0002B6B0);   // "scriptClass"
+    sub_0002B860((int)DAT_003F6E9C, (int)DAT_0037CD30, (int)sub_00028CF0, 2, 2, (int)DAT_0037CD30);
+    sub_0002B8D0((int)DAT_003F6E80, (int)DAT_003F6E90, (int)DAT_0037CD30, (int)sub_00028680, 4, 0xa, (int)DAT_0037CD30);
+    sub_001591E0((int)DAT_003F6E64, (int)DAT_003F6E74, (int)DAT_0037CD30, (int)sub_0002B6A0, 2, 2, (int)DAT_0037CD30);
+    sub_001591E0((int)DAT_003F6E48, (int)DAT_003F6E58, (int)DAT_0037CD30, (int)sub_0002B690, 2, 2, (int)DAT_0037CD30);
+    sub_001591E0((int)DAT_003F6E2C, (int)DAT_003F6E3C, (int)DAT_0037CD30, (int)sub_000206A0, 2, 2, (int)DAT_0037CD30);
+    sub_001591E0((int)DAT_003F6E10, (int)DAT_003F6E20, (int)DAT_0037CD30, (int)sub_000206B0, 2, 2, (int)DAT_0037CD30);
+    sub_0002AF80((int)DAT_003F6DF4, (int)DAT_003F6E04, (int)DAT_0037CD30, (int)sub_0002AD90, 3, 3, (int)DAT_0037CD30);
+}
+
+// ============================================================================
 // [VERIFIED] sub_0002BB80 (0x0002BB80, 63 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 /arch:SSE
 // ============================================================================
@@ -9407,6 +9767,76 @@ Class_0002CBD0* Class_0002CBD0::sub_0002CBD0(int a1)
     m_Field0C = *(int*)a1;
     sub_001FEE30();
     return this;
+}
+
+// ============================================================================
+// [VERIFIED] sub_0002CBF0 (0x0002CBF0, 29 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_00449500 (PC 0x00449500), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_0002CBF0.cpp --va 0x0002CBF0 --bin pc --match 'sub_0002CBF0@Class_0002CBF0'
+// bin: pc
+// va: 0x0002CBF0
+// what: Reads one 16-bit value from the stream at +0x284 and returns it.
+// how: twin
+// unit: byte twin of xb 0x0002FA10 (xb_0002FA10): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Fable 5.2 (from the bytes, by its verified twin) (the xb match), carried over by port_twins.py
+
+class LoadStream
+{
+public:
+    void sub_001FDA90(void* buffer, int count, int size, int swap);   // reads count items of size bytes
+};
+
+class Class_0002CBF0
+{
+public:
+    unsigned short sub_0002CBF0();
+    char m_pad00[0x284];
+    LoadStream* m_Field284;      // +0x284
+};
+
+unsigned short Class_0002CBF0::sub_0002CBF0()
+{
+    unsigned short value;
+    m_Field284->sub_001FDA90(&value, 1, 2, 1);
+    return value;
+}
+
+// ============================================================================
+// [VERIFIED] sub_0002CC10 (0x0002CC10, 28 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_00449520 (PC 0x00449520), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_0002CC10.cpp --va 0x0002CC10 --bin pc
+// bin: pc
+// va: 0x0002CC10
+// what: Reads a 4-byte decimal number from the file and returns it.
+// how: twin
+// unit: byte twin of xb 0x0002FA30 (xb_0002FA30): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Opus 5.5 (from the bytes) (the xb match), carried over by port_twins.py
+
+class DataStream
+{
+public:
+    void sub_001FDA90(void* buffer, int count, int size, int swap);
+};
+
+class ChunkFile
+{
+public:
+    float sub_0002CC10();
+    char m_pad000[0x284];
+    DataStream* stream; // +0x284
+};
+
+float ChunkFile::sub_0002CC10()
+{
+    float value;
+    stream->sub_001FDA90(&value, 1, 4, 1);
+    return value;
 }
 
 // ============================================================================
@@ -10318,6 +10748,41 @@ extern "C" int DAT_00449EE4;
 int __cdecl sub_00036CF0(void)
 {
     return DAT_00449EE4;
+}
+
+// ============================================================================
+// [VERIFIED] sub_00036D00 (0x00036D00, 28 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_004494E0 (PC 0x004494E0), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00036D00.cpp --va 0x00036D00 --bin pc
+// bin: pc
+// va: 0x00036D00
+// what: Reads a 4-byte number from the file and returns it.
+// how: twin
+// unit: byte twin of xb 0x0003AEF0 (xb_0003AEF0): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Opus 5.5 (from the bytes) (the xb match), carried over by port_twins.py
+
+class DataStream
+{
+public:
+    void sub_001FDA90(void* buffer, int count, int size, int swap);
+};
+
+class ChunkFile
+{
+public:
+    unsigned int sub_00036D00();
+    char m_pad000[0x284];
+    DataStream* stream; // +0x284
+};
+
+unsigned int ChunkFile::sub_00036D00()
+{
+    unsigned int value;
+    stream->sub_001FDA90(&value, 1, 4, 1);
+    return value;
 }
 
 // ============================================================================
@@ -14285,6 +14750,56 @@ Class_00042640* Class_00042640::sub_00042640(int a1, int a2)
 }
 
 // ============================================================================
+// [VERIFIED] sub_000426C0 (0x000426C0, 43 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_00049D50 (0x00049D50), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/xb_000426C0.cpp --va 0x000426C0 --bin xb --match 'sub_000426C0@Class_000426C0'
+// bin: xb
+// va: 0x000426C0
+// what: Destructor body: sets the vtable, clears +0x04, releases the object at +0x10 and goes on to the base destructor (0x47D70).
+// unit: twin of 0x00280750 (same code shape; examiner WO13 list)
+// tool: Claude Fable 5.2 (from the bytes, by its verified twin)
+
+extern "C" char DAT_0037F764[];   // this class's vtable
+
+class Object_000426C0
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();     // +0x04: drops a reference
+};
+
+// Drops the reference p holds and clears it.
+template <class T> inline void Release(T*& p)
+{
+    if (p) {
+        p->vfunc_01();
+        p = 0;
+    }
+}
+
+class Class_000426C0
+{
+public:
+    void sub_000426C0();
+    void sub_00040B80();         // the base class destructor
+    int m_Field00;               // +0x00
+    int m_Field04;               // +0x04
+    char m_pad08[0x08];
+    Object_000426C0* m_Field10;  // +0x10
+};
+
+void Class_000426C0::sub_000426C0()
+{
+    m_Field00 = (int)DAT_0037F764;
+    m_Field04 = 0;
+    Release(m_Field10);
+    sub_00040B80();
+}
+
+// ============================================================================
 // [VERIFIED] sub_000426F0 (0x000426F0, 85 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -14336,6 +14851,56 @@ Class_000426F0* Class_000426F0::sub_000426F0(int a1, int a2)
     }
     m_Field10 = a2;
     return this;
+}
+
+// ============================================================================
+// [VERIFIED] sub_00042770 (0x00042770, 43 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_00049D50 (0x00049D50), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/xb_00042770.cpp --va 0x00042770 --bin xb --match 'sub_00042770@Class_00042770'
+// bin: xb
+// va: 0x00042770
+// what: Destructor body: sets the vtable, clears +0x04, releases the object at +0x10 and goes on to the base destructor (0x47D70).
+// unit: twin of 0x00280750 (same code shape; examiner WO13 list)
+// tool: Claude Fable 5.2 (from the bytes, by its verified twin)
+
+extern "C" char DAT_0037F76C[];   // this class's vtable
+
+class Object_00042770
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();     // +0x04: drops a reference
+};
+
+// Drops the reference p holds and clears it.
+template <class T> inline void Release(T*& p)
+{
+    if (p) {
+        p->vfunc_01();
+        p = 0;
+    }
+}
+
+class Class_00042770
+{
+public:
+    void sub_00042770();
+    void sub_00040B80();         // the base class destructor
+    int m_Field00;               // +0x00
+    int m_Field04;               // +0x04
+    char m_pad08[0x08];
+    Object_00042770* m_Field10;  // +0x10
+};
+
+void Class_00042770::sub_00042770()
+{
+    m_Field00 = (int)DAT_0037F76C;
+    m_Field04 = 0;
+    Release(m_Field10);
+    sub_00040B80();
 }
 
 // ============================================================================
@@ -14935,6 +15500,36 @@ Class_00045170* Class_00045170::sub_00045170()
 }
 
 // ============================================================================
+// [VERIFIED] sub_00045EB0 (0x00045EB0, 40 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_0004D580 (0x0004D580), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/xb_00045EB0.cpp --va 0x00045EB0 --bin xb --match 'sub_00045EB0@Class_00045EB0'
+// bin: xb
+// va: 0x00045EB0
+// what: Sets (first argument true) or clears the given mask bits in the flags word at +0x18.
+// unit: twin of 0x0002A210 (same code shape; examiner WO13 list)
+// tool: Claude Fable 5.2 (from the bytes, by its verified twin)
+
+class Class_00045EB0
+{
+public:
+    void sub_00045EB0(bool set, unsigned int mask);
+    char m_pad00[0x18];
+    unsigned int m_Field18;      // +0x18
+};
+
+void Class_00045EB0::sub_00045EB0(bool set, unsigned int mask)
+{
+    if (set) {
+        m_Field18 |= mask;
+    } else {
+        m_Field18 &= ~mask;
+    }
+}
+
+// ============================================================================
 // [VERIFIED] sub_00045EE0 (0x00045EE0, 20 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -15255,6 +15850,66 @@ void Class_00046F90::sub_00046F90(int a1, int a2)
 {
     if (a1 >= 0) {
         *(int*)((int)this + (a1 * 4) + 476) = sub_00046F60(a2);
+    }
+}
+
+// ============================================================================
+// [VERIFIED] sub_00047090 (0x00047090, 27 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_0004EB10 (0x0004EB10), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/xb_00047090.cpp --va 0x00047090 --bin xb --match 'sub_00047090@Class_00047090'
+// bin: xb
+// va: 0x00047090
+// what: Stores a value in the first field when the flag argument is set, in the second when it is not.
+// unit: twin of 0x00018520 (same code shape; examiner WO13 list)
+// tool: Claude Fable 5.2 (from the bytes, by its verified twin)
+
+class Class_00047090
+{
+public:
+    void sub_00047090(int value, bool first);
+    int m_Field00;               // +0x00
+    int m_Field04;               // +0x04
+};
+
+void Class_00047090::sub_00047090(int value, bool first)
+{
+    if (first) {
+        m_Field00 = value;
+    } else {
+        m_Field04 = value;
+    }
+}
+
+// ============================================================================
+// [VERIFIED] sub_000470B0 (0x000470B0, 27 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_0004EB30 (0x0004EB30), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/xb_000470B0.cpp --va 0x000470B0 --bin xb --match 'sub_000470B0@Class_000470B0'
+// bin: xb
+// va: 0x000470B0
+// what: Clears the first field when the flag argument is set, the second when it is not.
+// unit: twin of 0x00217600 (same code shape; examiner WO13 list)
+// tool: Claude Fable 5.2 (from the bytes, by its verified twin)
+
+class Class_000470B0
+{
+public:
+    void sub_000470B0(int unused, bool first);
+    int m_Field00;               // +0x00
+    int m_Field04;               // +0x04
+};
+
+void Class_000470B0::sub_000470B0(int unused, bool first)
+{
+    if (first) {
+        m_Field00 = 0;
+    } else {
+        m_Field04 = 0;
     }
 }
 
@@ -15677,6 +16332,44 @@ Class_00049490* Class_00049490::sub_00049490()
     m_Field10 = 0;
     m_Field00 = (int)DAT_0037FAC8;
     return this;
+}
+
+// ============================================================================
+// [VERIFIED] sub_000494D0 (0x000494D0, 39 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_000511F0 (0x000511F0), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/xb_000494D0.cpp --va 0x000494D0 --bin xb --match 'sub_000494D0'
+// bin: xb
+// va: 0x000494D0
+// what: Looks its second argument up (0x28E510) and hands the result, with a small visitor object (vtable 0x3A0460), to slot 4 of its first.
+// unit: twin of 0x00015AE0 (same code shape; examiner WO13 list)
+// tool: Claude Fable 5.2 (from the bytes, by its verified twin)
+
+extern "C" char DAT_0037F794[];
+extern "C" int __cdecl sub_00200280(int a1);
+
+struct Visitor
+{
+    void* vtable;
+};
+
+struct Target
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04(Visitor* visitor, int key);
+};
+
+void __cdecl sub_000494D0(Target* target, int a2)
+{
+    int key = sub_00200280(a2);
+    Visitor visitor;
+    visitor.vtable = DAT_0037F794;
+    target->vfunc_04(&visitor, key);
 }
 
 // ============================================================================
@@ -16538,6 +17231,44 @@ Class_0004D690* Class_0004D690::sub_0004D690()
 }
 
 // ============================================================================
+// [VERIFIED] sub_0004D6D0 (0x0004D6D0, 39 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_000511F0 (0x000511F0), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/xb_0004D6D0.cpp --va 0x0004D6D0 --bin xb --match 'sub_0004D6D0'
+// bin: xb
+// va: 0x0004D6D0
+// what: Looks its second argument up (0x28E510) and hands the result, with a small visitor object (vtable 0x3A0460), to slot 4 of its first.
+// unit: twin of 0x00015AE0 (same code shape; examiner WO13 list)
+// tool: Claude Fable 5.2 (from the bytes, by its verified twin)
+
+extern "C" char DAT_0037F79C[];
+extern "C" int __cdecl sub_00200280(int a1);
+
+struct Visitor
+{
+    void* vtable;
+};
+
+struct Target
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04(Visitor* visitor, int key);
+};
+
+void __cdecl sub_0004D6D0(Target* target, int a2)
+{
+    int key = sub_00200280(a2);
+    Visitor visitor;
+    visitor.vtable = DAT_0037F79C;
+    target->vfunc_04(&visitor, key);
+}
+
+// ============================================================================
 // [VERIFIED] sub_0004DE90 (0x0004DE90, 102 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 /arch:SSE
 // ============================================================================
@@ -16799,6 +17530,47 @@ void Class_0004EA40::sub_0004EA40(float a1)
     m_Field6C = 0.0f;
     m_Field68 = a1;
     m_Field7C = (unsigned char)(t1 | 4);
+}
+
+// ============================================================================
+// [VERIFIED] sub_0004EC10 (0x0004EC10, 51 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4 /arch:SSE
+// ============================================================================
+// Same machine code as sub_00058660 (0x00058660), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/xb_0004EC10.cpp --va 0x0004EC10 --bin xb --match 'sub_0004EC10'
+// bin: xb
+// va: 0x0004EC10
+// what: Sets a drawable container's value at +0x3C (0.5 when it is made), kept between 0 and 1.
+// unit: twin of 0x00052450 (same code shape; examiner WO12 list)
+// tool: Claude Fable 5.2 (from the bytes, by its verified twin)
+
+
+extern "C" float DAT_0037CE50;   // 1.0f
+
+namespace pure3d {
+
+// The geometry and skin loaders call this on what they build (0x122000 chunks).
+class DrawableContainer
+{
+public:
+    void sub_0004EC10(float value);
+    char m_pad00[0x70];
+    float m_Field70;   // +0x70
+};
+
+void DrawableContainer::sub_0004EC10(float value)
+{
+    float v;
+    if (value >= 0.0f && value <= DAT_0037CE50)
+        v = value;
+    else if (value > DAT_0037CE50)
+        v = DAT_0037CE50;
+    else
+        v = 0.0f;
+    m_Field70 = v;
+}
+
 }
 
 // ============================================================================
@@ -18198,6 +18970,30 @@ Class_00056B80* Class_00056B80::sub_00056B80()
 }
 
 // ============================================================================
+// [VERIFIED] sub_00056DA0 (0x00056DA0, 30 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_0047C900 (PC 0x0047C900), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00056DA0.cpp --va 0x00056DA0 --bin pc --match 'sub_00056DA0'
+// bin: pc
+// va: 0x00056DA0
+// what: Returns the entry with the given index in the 256-entry table at 0x475EC8; 0 when the index is out of range.
+// how: twin
+// unit: byte twin of xb 0x000615C0 (xb_000615C0): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Fable 5.2 (from the bytes, by its verified twin) (the xb match), carried over by port_twins.py
+
+extern "C" int DAT_0044A9C8[256];
+
+int __cdecl sub_00056DA0(short index)
+{
+    if (index < 0 || index >= 256) {
+        return 0;
+    }
+    return DAT_0044A9C8[index];
+}
+
+// ============================================================================
 // [VERIFIED] sub_00057150 (0x00057150, 6 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -18547,6 +19343,29 @@ void Class_00058B10::sub_00058B10()
 }
 
 // ============================================================================
+// [VERIFIED] sub_00058B20 (0x00058B20, 28 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_0047E710 (PC 0x0047E710), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00058B20.cpp --va 0x00058B20 --bin pc --match 'sub_00058B20'
+// bin: pc
+// va: 0x00058B20
+// what: Turns its argument into a table index (0x61640, with what 0xCB9A0 returns) and goes on to the table look-up 0x615C0.
+// how: twin
+// unit: byte twin of xb 0x000631B0 (xb_000631B0): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Fable 5.2 (from the bytes, by its verified twin) (the xb match), carried over by port_twins.py
+
+extern "C" int __cdecl sub_000BBC90();
+extern "C" int __cdecl sub_00056E20(int a1, int a2);
+extern "C" int __cdecl sub_00056F40(int index);
+
+int __cdecl sub_00058B20(int a1)
+{
+    return sub_00056F40(sub_00056E20(sub_000BBC90(), a1));
+}
+
+// ============================================================================
 // [VERIFIED] sub_00058B40 (0x00058B40, 5 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -18567,6 +19386,29 @@ public:
 void Class_00058B40::sub_00058B40()
 {
     sub_00056DA0();
+}
+
+// ============================================================================
+// [VERIFIED] sub_00058B50 (0x00058B50, 28 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_0047E710 (PC 0x0047E710), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00058B50.cpp --va 0x00058B50 --bin pc --match 'sub_00058B50'
+// bin: pc
+// va: 0x00058B50
+// what: Turns its argument into a table index (0x61640, with what 0xCB9A0 returns) and goes on to the table look-up 0x615C0.
+// how: twin
+// unit: byte twin of xb 0x000631B0 (xb_000631B0): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Fable 5.2 (from the bytes, by its verified twin) (the xb match), carried over by port_twins.py
+
+extern "C" int __cdecl sub_000BBC90();
+extern "C" int __cdecl sub_00056E20(int a1, int a2);
+extern "C" int __cdecl sub_00056DA0(int index);
+
+int __cdecl sub_00058B50(int a1)
+{
+    return sub_00056DA0(sub_00056E20(sub_000BBC90(), a1));
 }
 
 // ============================================================================
@@ -18825,6 +19667,38 @@ void __cdecl sub_00059A80(int a1)
     if (sub_00058DB0(a1, 1)) {
         sub_00059450(a1);
     }
+}
+
+// ============================================================================
+// [VERIFIED] sub_0005A520 (0x0005A520, 42 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_00480220 (PC 0x00480220), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_0005A520.cpp --va 0x0005A520 --bin pc --match 'sub_0005A520'
+// bin: pc
+// va: 0x0005A520
+// what: Runs 0x64C30, then makes a 4-byte object (0x275B0, set up by 0x63E10) and stores it in the global 0x476318; 0 when out of memory.
+// how: twin
+// unit: same source as xb 0x00064C90 (xb_00064C90): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Fable 5.2 (from the bytes, by its verified twin) (the xb match), carried over by port_twins.py
+
+struct Made
+{
+    Made* sub_00059680();   // constructor
+};
+
+extern "C" Made* DAT_0044AE18;
+extern "C" void* __cdecl sub_00025140(unsigned int a1, unsigned int a2);
+extern "C" void __cdecl sub_0005A4C0();
+
+extern "C" Made* __cdecl sub_0005A520(void)
+{
+    sub_0005A4C0();
+    void* memory = sub_00025140(4, 15);
+    Made* made = memory ? ((Made*)memory)->sub_00059680() : 0;
+    DAT_0044AE18 = made;
+    return made;
 }
 
 // ============================================================================
@@ -23078,6 +23952,54 @@ void __cdecl sub_000691B0(int a1, int a2, int a3)
 }
 
 // ============================================================================
+// [VERIFIED] sub_00069210 (0x00069210, 34 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_00495B30 (PC 0x00495B30), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00069210.cpp --va 0x00069210 --bin pc --match 'sub_00069210'
+// bin: pc
+// va: 0x00069210
+// what: Gets a 256-byte text buffer (0x694E0), has 0x9A270 fill it from the unsigned byte it is pointed at, and returns it.
+// how: twin
+// unit: byte twin of xb 0x000738B0 (xb_000738B0): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Fable 5.2 (from the bytes, by its verified twin) (the xb match), carried over by port_twins.py
+
+extern "C" void* __cdecl sub_0005F150(int size);
+extern "C" void __cdecl sub_0008ECB0(void* buffer, int value);
+
+extern "C" void* __cdecl sub_00069210(unsigned char* source)
+{
+    void* made = sub_0005F150(256);
+    sub_0008ECB0(made, *source);
+    return made;
+}
+
+// ============================================================================
+// [VERIFIED] sub_00069240 (0x00069240, 34 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_00495B60 (PC 0x00495B60), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00069240.cpp --va 0x00069240 --bin pc --match 'sub_00069240'
+// bin: pc
+// va: 0x00069240
+// what: Gets a 256-byte text buffer (0x694E0), has 0x9A270 fill it from the signed 16-bit value it is pointed at, and returns it.
+// how: twin
+// unit: byte twin of xb 0x000738E0 (xb_000738E0): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Fable 5.2 (from the bytes, by its verified twin) (the xb match), carried over by port_twins.py
+
+extern "C" void* __cdecl sub_0005F150(int size);
+extern "C" void __cdecl sub_0008ECB0(void* buffer, int value);
+
+extern "C" void* __cdecl sub_00069240(short* source)
+{
+    void* made = sub_0005F150(256);
+    sub_0008ECB0(made, *source);
+    return made;
+}
+
+// ============================================================================
 // [VERIFIED] sub_00069270 (0x00069270, 33 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
 // ============================================================================
@@ -23112,6 +24034,71 @@ extern "C" void* __cdecl sub_000692A0(int* source)
 }
 
 // ============================================================================
+// [VERIFIED] sub_000692D0 (0x000692D0, 20 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_00495BF0 (PC 0x00495BF0), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_000692D0.cpp --va 0x000692D0 --bin pc
+// bin: pc
+// va: 0x000692D0
+// what: Returns the text "1" when the byte it is given is non-zero and "0" when it is zero.
+// how: twin
+// unit: byte twin of xb 0x00073970 (xb_00073970): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Fable 5.2 (from the bytes, by its verified twin) (the xb match), carried over by port_twins.py
+
+const char* __cdecl sub_000692D0(const char* value)
+{
+    return *value ? "1" : "0";
+}
+
+// ============================================================================
+// [VERIFIED] sub_000692F0 (0x000692F0, 31 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_00073990 (0x00073990), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/xb_000692F0.cpp --va 0x000692F0 --bin xb --match 'sub_000692F0'
+// bin: xb
+// va: 0x000692F0
+// what: Gets a 256-byte text buffer (0x694E0), has 0x9A8E0 fill it from the value it is pointed at, and returns it.
+// unit: twin of 0x000738B0 (same code shape; examiner WO14 list)
+// tool: Claude Fable 5.2 (from the bytes, by its verified twin)
+
+extern "C" void* __cdecl sub_0005F150(int size);
+extern "C" void __cdecl sub_0008F060(void* buffer, void* source);
+
+extern "C" void* __cdecl sub_000692F0(void* source)
+{
+    void* made = sub_0005F150(256);
+    sub_0008F060(made, source);
+    return made;
+}
+
+// ============================================================================
+// [VERIFIED] sub_00069310 (0x00069310, 31 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_00073990 (0x00073990), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/xb_00069310.cpp --va 0x00069310 --bin xb --match 'sub_00069310'
+// bin: xb
+// va: 0x00069310
+// what: Gets a 256-byte text buffer (0x694E0), has 0x9A8E0 fill it from the value it is pointed at, and returns it.
+// unit: twin of 0x000738B0 (same code shape; examiner WO14 list)
+// tool: Claude Fable 5.2 (from the bytes, by its verified twin)
+
+extern "C" void* __cdecl sub_0005F150(int size);
+extern "C" void __cdecl sub_0008EF80(void* buffer, void* source);
+
+extern "C" void* __cdecl sub_00069310(void* source)
+{
+    void* made = sub_0005F150(256);
+    sub_0008EF80(made, source);
+    return made;
+}
+
+// ============================================================================
 // [VERIFIED] sub_00069340 (0x00069340, 43 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
 // ============================================================================
@@ -23132,6 +24119,32 @@ void __cdecl sub_00069340(int a1, int a2, int a3)
         return;
     }
     sub_000656C0((int)DAT_00382308);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00069370 (0x00069370, 17 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_00073A00 (0x00073A00), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/xb_00069370.cpp --va 0x00069370 --bin xb --match 'sub_00069370'
+// bin: xb
+// va: 0x00069370
+// what: A script type reader: hands the 16-bit value it is pointed at to 0x63240 and returns its answer (takes a second argument it does not use).
+// unit: twin of 0x00023EC0 (same code shape; examiner WO14 list)
+// tool: Claude Fable 5.2 (from the bytes, by its verified twin)
+
+extern "C" int __cdecl sub_00058BE0(int value);
+
+// The engine's own name for the call, kept inline.
+inline int Lookup(int value)
+{
+    return sub_00058BE0(value);
+}
+
+int __cdecl sub_00069370(unsigned short* source, int a2)
+{
+    return Lookup(*source);
 }
 
 // ============================================================================
@@ -23180,6 +24193,103 @@ extern "C" void __cdecl sub_00069450(unsigned char* out, int argc, const char** 
 }
 
 // ============================================================================
+// [VERIFIED] sub_00069480 (0x00069480, 42 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_00073B10 (0x00073B10), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/xb_00069480.cpp --va 0x00069480 --bin xb --match 'sub_00069480'
+// bin: xb
+// va: 0x00069480
+// what: A script type setter: with exactly one text argument, stores its number as a 16-bit value; otherwise reports the error text at 0x3A2E60.
+// unit: twin of 0x00073A20 (same code shape; examiner WO13 list)
+// tool: Claude Fable 5.2 (from the bytes, by its verified twin)
+
+extern "C" int __cdecl sub_002C96FE(const char* text);     // text to number
+extern "C" void __cdecl sub_000656C0(const char* text);
+extern "C" char DAT_00382388[];
+
+// The engine's own name for the text-to-number call, kept inline.
+inline int TextToInt(const char* text)
+{
+    return sub_002C96FE(text);
+}
+
+void __cdecl sub_00069480(unsigned short* out, int argc, const char** argv)
+{
+    if (argc == 1) {
+        *out = (unsigned short)TextToInt(argv[0]);
+        return;
+    }
+    sub_000656C0(DAT_00382388);
+}
+
+// ============================================================================
+// [VERIFIED] sub_000694B0 (0x000694B0, 41 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_00073B40 (0x00073B40), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/xb_000694B0.cpp --va 0x000694B0 --bin xb --match 'sub_000694B0'
+// bin: xb
+// va: 0x000694B0
+// what: A script type setter: with exactly one text argument, stores its number as a 32-bit value; otherwise reports the error text at 0x3A2E94.
+// unit: twin of 0x00073A20 (same code shape; examiner WO13 list)
+// tool: Claude Fable 5.2 (from the bytes, by its verified twin)
+
+extern "C" int __cdecl sub_002C96FE(const char* text);     // text to number
+extern "C" void __cdecl sub_000656C0(const char* text);
+extern "C" char DAT_003823BC[];
+
+// The engine's own name for the text-to-number call, kept inline.
+inline int TextToInt(const char* text)
+{
+    return sub_002C96FE(text);
+}
+
+void __cdecl sub_000694B0(int* out, int argc, const char** argv)
+{
+    if (argc == 1) {
+        *out = TextToInt(argv[0]);
+        return;
+    }
+    sub_000656C0(DAT_003823BC);
+}
+
+// ============================================================================
+// [VERIFIED] sub_000694E0 (0x000694E0, 41 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_00495E00 (PC 0x00495E00), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_000694E0.cpp --va 0x000694E0 --bin pc --match 'sub_000694E0'
+// bin: pc
+// va: 0x000694E0
+// what: A script type setter: with exactly one text argument, stores its number as a float; otherwise reports the error text at 0x3A2EC8.
+// how: twin
+// unit: byte twin of xb 0x00073B70 (xb_00073B70): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Fable 5.2 (from the bytes, by its verified twin) (the xb match), carried over by port_twins.py
+
+extern "C" double __cdecl sub_0008E890(const char* text);  // text to number
+extern "C" void __cdecl sub_000656C0(const char* text);
+extern "C" char DAT_003823F0[];
+
+// The engine's own name for the text-to-number call, kept inline.
+inline float TextToFloat(const char* text)
+{
+    return (float)sub_0008E890(text);
+}
+
+void __cdecl sub_000694E0(float* out, int argc, const char** argv)
+{
+    if (argc == 1) {
+        *out = TextToFloat(argv[0]);
+        return;
+    }
+    sub_000656C0(DAT_003823F0);
+}
+
+// ============================================================================
 // [VERIFIED] sub_00069510 (0x00069510, 41 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
 // ============================================================================
@@ -23199,6 +24309,30 @@ extern "C" void __cdecl sub_00069510(unsigned char* out, int argc, const char** 
         return;
     }
     sub_000656C0(DAT_00382424);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00069740 (0x00069740, 34 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_00496070 (PC 0x00496070), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00069740.cpp --va 0x00069740 --bin pc --match 'sub_00069740'
+// bin: pc
+// va: 0x00069740
+// what: Gets a 256-byte text buffer (0x694E0), has 0x9A270 fill it from the fifth value of the record it is given, and returns it.
+// how: twin
+// unit: byte twin of xb 0x00073DD0 (xb_00073DD0): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Fable 5.2 (from the bytes, by its verified twin) (the xb match), carried over by port_twins.py
+
+extern "C" void* __cdecl sub_0005F150(int size);
+extern "C" void __cdecl sub_0008ECB0(void* buffer, int value);
+
+extern "C" void* __cdecl sub_00069740(int* source)
+{
+    void* made = sub_0005F150(256);
+    sub_0008ECB0(made, source[4]);
+    return made;
 }
 
 // ============================================================================
@@ -29190,6 +30324,35 @@ Class_0007DA60* Class_0007DA60::sub_0007DA60()
 }
 
 // ============================================================================
+// [VERIFIED] sub_0007DA70 (0x0007DA70, 25 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_00087EB0 (0x00087EB0), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/xb_0007DA70.cpp --va 0x0007DA70 --bin xb --match 'sub_0007DA70@Class_0007DA70'
+// bin: xb
+// va: 0x0007DA70
+// what: Adds a value to the four-slot table at +0x00 (count at +0x10) when the value is not 0 and there is room.
+// unit: size-only list (examiner WO16 list, tier S: written from its own bytes)
+// tool: Claude Fable 5.2 (from the bytes)
+
+class Class_0007DA70
+{
+public:
+    void sub_0007DA70(int value);
+    int m_Field00[4];            // +0x00
+    unsigned int m_Field10;      // +0x10
+};
+
+void Class_0007DA70::sub_0007DA70(int value)
+{
+    if (value && m_Field10 < 4) {
+        m_Field00[m_Field10] = value;
+        m_Field10++;
+    }
+}
+
+// ============================================================================
 // [VERIFIED] sub_0007DA90 (0x0007DA90, 47 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -29517,6 +30680,54 @@ extern "C" int DAT_003FDC58;
 int __cdecl sub_0007DCA0(void)
 {
     return DAT_003FDC58;
+}
+
+// ============================================================================
+// [VERIFIED] sub_0007DCB0 (0x0007DCB0, 18 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_004ACCB0 (PC 0x004ACCB0), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_0007DCB0.cpp --va 0x0007DCB0 --bin pc
+// bin: pc
+// va: 0x0007DCB0
+// what: Calls slot 16 of the object the global 0x481170 points to and returns its answer; 0 when there is none.
+// how: twin
+// unit: byte twin of xb 0x00088110 (xb_00088110): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Fable 5.2 (from the bytes, by its verified twin) (the xb match), carried over by port_twins.py
+
+class Class_0007DCB0
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual int vfunc_16();      // +0x40
+};
+
+extern "C" Class_0007DCB0* DAT_004539D8;
+
+int __cdecl sub_0007DCB0()
+{
+    int result = 0;
+    Class_0007DCB0* p = DAT_004539D8;
+    if (p) {
+        result = p->vfunc_16();
+    }
+    return result;
 }
 
 // ============================================================================
@@ -31152,6 +32363,40 @@ extern "C" int DAT_00453F08;
 int __cdecl sub_00085480(int a1)
 {
     return *(int*)*(int*)(*(int*)DAT_00453F08 + (a1 * 4));
+}
+
+// ============================================================================
+// [VERIFIED] sub_000854A0 (0x000854A0, 20 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_004B4CE0 (PC 0x004B4CE0), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_000854A0.cpp --va 0x000854A0 --bin pc --match 'sub_000854A0'
+// bin: pc
+// va: 0x000854A0
+// what: Returns the last entry of the pointer list the global 0x481B20 points to, or 0 when the list is empty.
+// how: twin
+// unit: same source as xb 0x000905E0 (xb_000905E0): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Fable 5.2 (from the bytes, by its verified twin) (the xb match), carried over by port_twins.py
+
+struct List_000854A0
+{
+    int Back()
+    {
+        if (m_Begin == m_End) {
+            return 0;
+        }
+        return m_End[-1];
+    }
+    int* m_Begin;                // +0x00
+    int* m_End;                  // +0x04
+};
+
+extern "C" List_000854A0* DAT_00453F2C;
+
+int __cdecl sub_000854A0()
+{
+    return DAT_00453F2C->Back();
 }
 
 // ============================================================================
@@ -33488,6 +34733,27 @@ L_48:
 }
 
 // ============================================================================
+// [VERIFIED] sub_0008E650 (0x0008E650, 19 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_00099C10 (0x00099C10), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/xb_0008E650.cpp --va 0x0008E650 --bin xb --match 'sub_0008E650'
+// bin: xb
+// va: 0x0008E650
+// what: Returns the text at 0x3A40CC when its flag is set, otherwise the text at 0x39E2B8 (the two spellings of a true/false value).
+// unit: twin of 0x00073970 (same code shape; examiner WO14 list)
+// tool: Claude Fable 5.2 (from the bytes, by its verified twin)
+
+extern "C" char DAT_00383680[];
+extern "C" char DAT_0037D8E8[];
+
+const char* __cdecl sub_0008E650(bool value)
+{
+    return value ? DAT_00383680 : DAT_0037D8E8;
+}
+
+// ============================================================================
 // [VERIFIED] sub_0008ECF0 (0x0008ECF0, 57 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -35157,6 +36423,37 @@ int Class_00092A70::sub_00092A70()
         r_eax = 0;
     }
     return r_eax;
+}
+
+// ============================================================================
+// [VERIFIED] sub_00092A90 (0x00092A90, 15 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_004C4F30 (PC 0x004C4F30), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00092A90.cpp --va 0x00092A90 --bin pc --match 'sub_00092A90@Class_00092A90'
+// bin: pc
+// va: 0x00092A90
+// what: Sets the field at +0x18 to the cosine of the angle in degrees at +0x14.
+// how: twin
+// unit: byte twin of xb 0x0009E860 (xb_0009E860): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Fable 5.2 (from the bytes, by its verified twin) (the xb match), carried over by port_twins.py
+
+extern "C" double cos(double);
+#pragma intrinsic(cos)
+
+class Class_00092A90
+{
+public:
+    void sub_00092A90();
+    char m_pad00[0x14];
+    float m_AngleDeg;            // +0x14
+    float m_CosAngle;            // +0x18
+};
+
+void Class_00092A90::sub_00092A90()
+{
+    m_CosAngle = (float)cos(m_AngleDeg * 0.017453292f);
 }
 
 // ============================================================================
@@ -37012,6 +38309,35 @@ Class_0009AE70 *Class_0009AE70::sub_0009AE70()
         m_Field00[i] = 0;
     }
     return this;
+}
+
+// ============================================================================
+// [VERIFIED] sub_0009AED0 (0x0009AED0, 28 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_004CC770 (PC 0x004CC770), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_0009AED0.cpp --va 0x0009AED0 --bin pc --match 'sub_0009AED0@Class_0009AED0'
+// bin: pc
+// va: 0x0009AED0
+// what: Returns the number with the given index (0 to 29) in the table at +0x00; 0.0 when out of range.
+// how: twin
+// unit: byte twin of xb 0x000A6DA0 (xb_000A6DA0): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Fable 5.2 (from the bytes) (the xb match), carried over by port_twins.py
+
+class Class_0009AED0
+{
+public:
+    float sub_0009AED0(int index);
+    float m_Field00[30];         // +0x00
+};
+
+float Class_0009AED0::sub_0009AED0(int index)
+{
+    if (index < 0 || index >= 30) {
+        return 0.0f;
+    }
+    return m_Field00[index];
 }
 
 // ============================================================================
@@ -40679,6 +42005,53 @@ Class_000A4C90* Class_000A4C90::sub_000A4C90()
     m_Field04 = 0;
     m_Field08 = 0;
     return this;
+}
+
+// ============================================================================
+// [VERIFIED] sub_000A4CB0 (0x000A4CB0, 30 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_004D6F10 (PC 0x004D6F10), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_000A4CB0.cpp --va 0x000A4CB0 --bin pc --match 'sub_000A4CB0@Class_000A4CB0'
+// bin: pc
+// va: 0x000A4CB0
+// what: Destructor body: sets the vtable, then releases (slot 1) the object at +0x08, if any, and clears the pointer.
+// how: twin
+// unit: byte twin of xb 0x000B21A0 (xb_000B21A0): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Fable 5.2 (from the bytes, by its verified twin) (the xb match), carried over by port_twins.py
+
+extern "C" char DAT_0038450C[];   // this class's vtable
+
+class Object_000A4CB0
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();     // +0x04: drops a reference
+};
+
+// Drops the reference p holds and clears it.
+template <class T> inline void Release(T*& p)
+{
+    if (p) {
+        p->vfunc_01();
+        p = 0;
+    }
+}
+
+class Class_000A4CB0
+{
+public:
+    void sub_000A4CB0();
+    int m_Field00;               // +0x00
+    int m_Field04;               // +0x04
+    Object_000A4CB0* m_Field08;  // +0x08
+};
+
+void Class_000A4CB0::sub_000A4CB0()
+{
+    m_Field00 = (int)DAT_0038450C;
+    Release(m_Field08);
 }
 
 // ============================================================================
@@ -44788,6 +46161,46 @@ void Class_000B52C0::sub_000B52C0()
 }
 
 // ============================================================================
+// [VERIFIED] sub_000B52F0 (0x000B52F0, 36 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_004E65D0 (PC 0x004E65D0), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_000B52F0.cpp --va 0x000B52F0 --bin pc --match 'sub_000B52F0'
+// bin: pc
+// va: 0x000B52F0
+// what: Runs 0xB8540 on each of the four 8-byte members at +0x08, +0x10, +0x18 and +0x20.
+// how: twin
+// unit: byte twin of xb 0x000C2BC0 (xb_000C2BC0): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Fable 5.2 (from the bytes, by its verified twin) (the xb match), carried over by port_twins.py
+
+struct Member_000AAE40
+{
+    void sub_000AAE40();
+    int m_Field00;
+    int m_Field04;
+};
+
+class Class_000B52F0
+{
+public:
+    void sub_000B52F0();
+    char m_pad00[0x08];
+    Member_000AAE40 m_Field08;   // +0x08
+    Member_000AAE40 m_Field10;   // +0x10
+    Member_000AAE40 m_Field18;   // +0x18
+    Member_000AAE40 m_Field20;   // +0x20
+};
+
+void Class_000B52F0::sub_000B52F0()
+{
+    m_Field08.sub_000AAE40();
+    m_Field10.sub_000AAE40();
+    m_Field18.sub_000AAE40();
+    m_Field20.sub_000AAE40();
+}
+
+// ============================================================================
 // [VERIFIED] sub_000B5320 (0x000B5320, 10 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -45461,6 +46874,42 @@ public:
 int Class_000B6D20::sub_000B6D20()
 {
     return sub_00028120(m_Field00) != 0;
+}
+
+// ============================================================================
+// [VERIFIED] sub_000B6FB0 (0x000B6FB0, 13 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_004DC870 (PC 0x004DC870), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_000B6FB0.cpp --va 0x000B6FB0 --bin pc --match 'sub_000B6FB0'
+// bin: pc
+// va: 0x000B6FB0
+// unit: same source as xb 0x000B7EC0 (sub_000B7EC0): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: the portal's starter code (no AI) (the xb match), carried over by port_twins.py
+
+// Same machine code as sub_000AA810 (Proto 0x000AA810), which was matched first;
+// its addresses and names were swapped for this function's.
+
+// sub_000B6FB0 (Proto 0x000B7EC0, 19 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+class Class_000B6FB0
+{
+public:
+    Class_000B6FB0* sub_000B6FB0();
+    float m_Field00; // +0x00
+    float m_Field04; // +0x04
+    bool m_Field08; // +0x08
+};
+
+Class_000B6FB0* Class_000B6FB0::sub_000B6FB0()
+{
+    m_Field00 = 0.0f;
+    m_Field04 = 0.0f;
+    m_Field08 = false;
+    return this;
 }
 
 // ============================================================================
@@ -52084,6 +53533,43 @@ void Class_000C6E30::sub_000C6E30(bool value)
 }
 
 // ============================================================================
+// [VERIFIED] sub_000C6ED0 (0x000C6ED0, 29 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_0040B3F0 (PC 0x0040B3F0), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_000C6ED0.cpp --va 0x000C6ED0 --bin pc --match 'sub_000C6ED0'
+// bin: pc
+// va: 0x000C6ED0
+// what: Deletes the object the global 0x4875FC points to (torn down by 0x2A9290, then freed); nothing when there is none.
+// how: twin
+// unit: byte twin of xb 0x000D8AC0 (xb_000D8AC0): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Fable 5.2 (from the bytes, by its verified twin) (the xb match), carried over by port_twins.py
+
+extern "C" void __cdecl sub_00025160(void* p);   // frees memory
+
+class Class_001B7A10
+{
+public:
+    void sub_001B7A10();         // the destructor body
+    // What `delete` does for this class, kept inline.
+    void Delete()
+    {
+        sub_001B7A10();
+        sub_00025160(this);
+    }
+};
+
+extern "C" Class_001B7A10* DAT_00459CE0;
+
+void __cdecl sub_000C6ED0(void)
+{
+    if (DAT_00459CE0) {
+        DAT_00459CE0->Delete();
+    }
+}
+
+// ============================================================================
 // [VERIFIED] sub_000C6EF0 (0x000C6EF0, 101 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -54995,6 +56481,34 @@ bool Class_000D52D0::sub_000D52D0(bool a1)
 }
 
 // ============================================================================
+// [VERIFIED] sub_000D52F0 (0x000D52F0, 12 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_0041D360 (PC 0x0041D360), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_000D52F0.cpp --va 0x000D52F0 --bin pc --match 'sub_000D52F0'
+// bin: pc
+// va: 0x000D52F0
+// what: Stores a number at +0x30 and returns true.
+// how: twin
+// unit: same source as xb 0x000E8870 (sub_000E8870): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Opus 5.5 (generated from the shape 'set float field, return true', checked on decomp.me preset 266 by example) (the xb match), carried over by port_twins.py
+
+class Class_000D52F0
+{
+public:
+    bool sub_000D52F0(float value);
+    char m_pad00[0x30];
+    float m_Field30; // +0x30
+};
+
+bool Class_000D52F0::sub_000D52F0(float value)
+{
+    m_Field30 = value;
+    return true;
+}
+
+// ============================================================================
 // [VERIFIED] sub_000D5300 (0x000D5300, 4 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -55090,6 +56604,34 @@ public:
 int Class_000D5360::sub_000D5360()
 {
     return m_Field48;
+}
+
+// ============================================================================
+// [VERIFIED] sub_000D5370 (0x000D5370, 12 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_0041D3C0 (PC 0x0041D3C0), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_000D5370.cpp --va 0x000D5370 --bin pc --match 'sub_000D5370'
+// bin: pc
+// va: 0x000D5370
+// what: Stores a number at +0x48 and returns true.
+// how: twin
+// unit: same source as xb 0x000E88E0 (sub_000E88E0): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Opus 5.5 (generated from the shape 'set float field, return true', checked on decomp.me preset 266 by example) (the xb match), carried over by port_twins.py
+
+class Class_000D5370
+{
+public:
+    bool sub_000D5370(float value);
+    char m_pad00[0x48];
+    float m_Field48; // +0x48
+};
+
+bool Class_000D5370::sub_000D5370(float value)
+{
+    m_Field48 = value;
+    return true;
 }
 
 // ============================================================================
@@ -55909,6 +57451,33 @@ bool Class_000D6330::sub_000D6330(bool a1)
 }
 
 // ============================================================================
+// [VERIFIED] sub_000D6340 (0x000D6340, 4 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_000E8970 (0x000E8970), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/xb_000D6340.cpp --va 0x000D6340 --bin xb --match 'sub_000D6340'
+// bin: xb
+// va: 0x000D6340
+// what: Returns the address of the member at +0x64.
+// unit: twin of 0x000A6B90 (same code shape; examiner WO12 list)
+// tool: Claude Fable 5.2 (from the bytes, by its verified twin)
+
+
+class Class_000D6340
+{
+public:
+    void* sub_000D6340();
+    char m_pad00[0x64];
+    int m_Field64; // +0x64
+};
+
+void* Class_000D6340::sub_000D6340()
+{
+    return &m_Field64;
+}
+
+// ============================================================================
 // [VERIFIED] sub_000D6350 (0x000D6350, 16 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4 /arch:SSE
 // ============================================================================
@@ -55973,6 +57542,113 @@ extern "C" void __cdecl sub_001FC310(int, int);
 void __cdecl sub_000D63A0(void)
 {
     sub_001FC310((int)DAT_00459FB8, (int)DAT_00459FBC);
+}
+
+// ============================================================================
+// [VERIFIED] sub_000D6400 (0x000D6400, 28 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_0041D580 (PC 0x0041D580), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_000D6400.cpp --va 0x000D6400 --bin pc --match 'sub_000D6400@Class_000D6400'
+// bin: pc
+// va: 0x000D6400
+// what: Returns the address of the entry with the given index (0 to 3) in the table of 16-byte entries at +0x34; 0 when out of range.
+// how: twin
+// unit: byte twin of xb 0x000E8A30 (xb_000E8A30): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Fable 5.2 (from the bytes, by its verified twin) (the xb match), carried over by port_twins.py
+
+struct Entry_000D6400
+{
+    char m_pad00[0x10];
+};
+
+class Class_000D6400
+{
+public:
+    Entry_000D6400* sub_000D6400(int index);
+    char m_pad00[0x34];
+    Entry_000D6400 m_Field34[4]; // +0x34
+};
+
+Entry_000D6400* Class_000D6400::sub_000D6400(int index)
+{
+    if (index < 0 || index >= 4) {
+        return 0;
+    }
+    return &m_Field34[index];
+}
+
+// ============================================================================
+// [VERIFIED] sub_000D6460 (0x000D6460, 30 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_0041D5E0 (PC 0x0041D5E0), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_000D6460.cpp --va 0x000D6460 --bin pc --match 'sub_000D6460@Class_000D6460'
+// bin: pc
+// va: 0x000D6460
+// what: Returns the first byte of the 16-byte entry (index + 4) counted from the start of the object, for index 0 to 3; false when out of range.
+// how: twin
+// unit: byte twin of xb 0x000E8A90 (xb_000E8A90): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Fable 5.2 (from the bytes, by its verified twin) (the xb match), carried over by port_twins.py
+
+struct Entry_000D6460
+{
+    bool m_Field00;              // +0x00
+    char m_pad01[0x0F];
+};
+
+class Class_000D6460
+{
+public:
+    bool sub_000D6460(int index);
+    Entry_000D6460 m_Entries[8]; // +0x00 (the function reads entries 4 to 7: +0x40 on)
+};
+
+bool Class_000D6460::sub_000D6460(int index)
+{
+    if (index < 0 || index >= 4) {
+        return false;
+    }
+    return m_Entries[index + 4].m_Field00;
+}
+
+// ============================================================================
+// [VERIFIED] sub_000D6480 (0x000D6480, 28 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_0041D600 (PC 0x0041D600), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_000D6480.cpp --va 0x000D6480 --bin pc --match 'sub_000D6480@Class_000D6480'
+// bin: pc
+// va: 0x000D6480
+// what: Returns the byte at +0x01 of the entry with the given index (0 to 3) in the table of 16-byte entries at +0x40; false when out of range.
+// how: twin
+// unit: byte twin of xb 0x000E8AB0 (xb_000E8AB0): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Fable 5.2 (from the bytes, by its verified twin) (the xb match), carried over by port_twins.py
+
+struct Entry_000D6480
+{
+    char m_Field00;
+    bool m_Field01;              // +0x01
+    char m_pad02[0x0E];
+};
+
+class Class_000D6480
+{
+public:
+    bool sub_000D6480(int index);
+    char m_pad00[0x40];
+    Entry_000D6480 m_Field40[4]; // +0x40
+};
+
+bool Class_000D6480::sub_000D6480(int index)
+{
+    if (index < 0 || index >= 4) {
+        return false;
+    }
+    return m_Field40[index].m_Field01;
 }
 
 // ============================================================================
@@ -56391,6 +58067,34 @@ public:
 bool Class_000D7360::sub_000D7360()
 {
     return m_Flag1;
+}
+
+// ============================================================================
+// [VERIFIED] sub_000D7370 (0x000D7370, 23 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_000E99F0 (0x000E99F0), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/xb_000D7370.cpp --va 0x000D7370 --bin xb --match 'sub_000D7370@Class_000D7370'
+// bin: xb
+// va: 0x000D7370
+// what: Sets bit 1 of the flags byte at +0x1C from a bool and returns true.
+// unit: twin of 0x0002A340 (same code shape; examiner WO13 list)
+// tool: Claude Fable 5.2 (from the bytes, by its verified twin)
+
+class Class_000D7370
+{
+public:
+    bool sub_000D7370(bool value);
+    char m_pad00[0x1C];
+    unsigned char m_Flag0 : 1;   // +0x1C
+    unsigned char m_Flag1 : 1;
+};
+
+bool Class_000D7370::sub_000D7370(bool value)
+{
+    m_Flag1 = value;
+    return true;
 }
 
 // ============================================================================
@@ -56994,6 +58698,30 @@ int Class_000D7DB0::sub_000D7DB0()
 }
 
 // ============================================================================
+// [VERIFIED] sub_000D7E20 (0x000D7E20, 16 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_004367D0 (PC 0x004367D0), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_000D7E20.cpp --va 0x000D7E20 --bin pc
+// bin: pc
+// va: 0x000D7E20
+// what: Compares two items by their first field: true when the first is less than the second.
+// how: twin
+// unit: byte twin of xb 0x000EA540 (xb_000EA540): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Fable 5.2 (from the bytes, by its verified twin) (the xb match), carried over by port_twins.py
+
+struct Item_000D7E20
+{
+    int m_Field00;               // +0x00
+};
+
+unsigned char __cdecl sub_000D7E20(const Item_000D7E20* a, const Item_000D7E20* b)
+{
+    return a->m_Field00 < b->m_Field00;
+}
+
+// ============================================================================
 // [VERIFIED] sub_000D7E50 (0x000D7E50, 18 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
 // ============================================================================
@@ -57351,6 +59079,59 @@ public:
 void Class_000D8FC0::sub_000D8FC0()
 {
     m_Field14->sub_000DAC00();
+}
+
+// ============================================================================
+// [VERIFIED] sub_000D9050 (0x000D9050, 18 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_00430630 (PC 0x00430630), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_000D9050.cpp --va 0x000D9050 --bin pc --match 'sub_000D9050'
+// bin: pc
+// va: 0x000D9050
+// what: Gives a block back to heap 7 (sub_002444F0) and returns true.
+// how: twin
+// unit: byte twin of xb 0x000EB740 (xb_000EB740): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Fable 5.2 (from the bytes, by its verified twin) (the xb match), carried over by port_twins.py
+
+extern "C" void __cdecl sub_00201990(int, int);
+
+bool __cdecl sub_000D9050(int a1)
+{
+    sub_00201990(7, a1);
+    return true;
+}
+
+// ============================================================================
+// [VERIFIED] sub_000D9210 (0x000D9210, 37 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_004308F0 (PC 0x004308F0), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_000D9210.cpp --va 0x000D9210 --bin pc --match 'sub_000D9210'
+// bin: pc
+// va: 0x000D9210
+// what: Makes the one object of its kind: 28 bytes from heap 7, constructed by sub_000EB7D0, kept in the global DAT_0048900C and returned.
+// how: twin
+// unit: same source as xb 0x000EB900 (xb_000EB900): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Fable 5.2 (from the bytes, by its verified twin) (the xb match), carried over by port_twins.py
+
+struct Made
+{
+    Made* sub_000D90E0();   // constructor
+};
+
+extern "C" Made* DAT_0045B4FC;
+extern "C" void* __cdecl sub_00025140(unsigned int a1, unsigned int a2);
+
+// Creates the single instance and keeps it in a global (null if the allocation fails).
+extern "C" Made* __cdecl sub_000D9210(void)
+{
+    void* memory = sub_00025140(28, 7);
+    Made* made = memory ? ((Made*)memory)->sub_000D90E0() : 0;
+    DAT_0045B4FC = made;
+    return made;
 }
 
 // ============================================================================
@@ -66292,6 +68073,102 @@ void __cdecl sub_00101030(int a1, int a2, int a3, int a4, int unused, int a5, in
 }
 
 // ============================================================================
+// [VERIFIED] sub_001010B0 (0x001010B0, 271 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_0011BFA0 (0x0011BFA0), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/xb_001010B0.cpp --va 0x001010B0 --bin xb --match 'sub_001010B0'
+// bin: xb
+// va: 0x001010B0
+// what: Registers 6 script fields (0x73780): weight, character, disabled, maxWeight, minAlertStatus, maxAlertStatus.
+// unit: script field registration
+// tool: Claude Fable 5.2 (from the bytes)
+
+extern "C" char sub_001B7A10[];
+extern "C" char DAT_0037CD30[];
+extern "C" char DAT_004053BC[];
+extern "C" char DAT_004053C4[];
+extern "C" char DAT_004053CC[];
+extern "C" char DAT_004053D4[];
+extern "C" char DAT_004053DC[];
+extern "C" char DAT_004053E4[];
+extern "C" char DAT_004053EC[];
+extern "C" char DAT_004053FC[];
+extern "C" char DAT_0040540C[];
+extern "C" char DAT_00405418[];
+extern "C" char DAT_00405424[];
+extern "C" char DAT_00405430[];
+extern "C" void __cdecl sub_00069130(int, int, int, int, int, int, int, int, int);
+extern "C" void __cdecl sub_001591E0(int, int, int, int, int, int, int);
+
+void __cdecl sub_001010B0()
+{
+    sub_00069130((int)DAT_00405430, 2, 0, 0, 0x28, 0, 0, 0, 0);   // "weight"
+    sub_00069130((int)DAT_00405424, 2, 0, 0, 0x30, 0, 0, 0, 0);   // "character"
+    sub_00069130((int)DAT_00405418, 4, 0, 0, 0x34, 0, 0, 0, 0);   // "disabled"
+    sub_00069130((int)DAT_0040540C, 2, 0, 0, 0x2c, 0, 0, 0, 0);   // "maxWeight"
+    sub_00069130((int)DAT_004053FC, 0, 0, 0, 0x36, 0, 0, 0, 0);   // "minAlertStatus"
+    sub_00069130((int)DAT_004053EC, 0, 0, 0, 0x35, 0, 0, 0, 0);   // "maxAlertStatus"
+    sub_001591E0((int)DAT_004053DC, (int)DAT_004053E4, (int)DAT_0037CD30, (int)sub_001B7A10, 2, 2, (int)DAT_0037CD30);
+    sub_001591E0((int)DAT_004053CC, (int)DAT_004053D4, (int)DAT_0037CD30, (int)sub_001B7A10, 2, 2, (int)DAT_0037CD30);
+    sub_001591E0((int)DAT_004053BC, (int)DAT_004053C4, (int)DAT_0037CD30, (int)sub_001B7A10, 2, 2, (int)DAT_0037CD30);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00101B50 (0x00101B50, 23 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_00527CA0 (PC 0x00527CA0), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00101B50.cpp --va 0x00101B50 --bin pc --match 'sub_00101B50'
+// bin: pc
+// va: 0x00101B50
+// what: Turns the text it is given into a number (0x99E50) and hands it to 0x113450 of the object.
+// how: twin
+// unit: same source as xb 0x0011CA40 (xb_0011CA40): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Fable 5.2 (from the bytes, by its verified twin) (the xb match), carried over by port_twins.py
+
+extern "C" double __cdecl sub_0008E890(const char* text);  // text to number
+
+class Class_000FB060
+{
+public:
+    void sub_000FB060(float value);
+};
+
+void __cdecl sub_00101B50(Class_000FB060* object, const char* text)
+{
+    object->sub_000FB060((float)sub_0008E890(text));
+}
+
+// ============================================================================
+// [VERIFIED] sub_00101B70 (0x00101B70, 22 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_0011CA60 (0x0011CA60), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/xb_00101B70.cpp --va 0x00101B70 --bin xb --match 'sub_00101B70'
+// bin: xb
+// va: 0x00101B70
+// what: Gets a number from the object (0x113490) and returns what 0x9A760 makes of it.
+// unit: twin of 0x00027590 (same code shape; examiner WO14 list)
+// tool: Claude Fable 5.2 (from the bytes, by its verified twin)
+
+extern "C" int __cdecl sub_0008EEF0(float value);
+
+class Class_000FB090
+{
+public:
+    float sub_000FB090();
+};
+
+int __cdecl sub_00101B70(Class_000FB090* object)
+{
+    return sub_0008EEF0(object->sub_000FB090());
+}
+
+// ============================================================================
 // [VERIFIED] sub_00101BF0 (0x00101BF0, 45 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
 // ============================================================================
@@ -66371,6 +68248,50 @@ extern "C" void __cdecl sub_0008EC60(int);
 void __cdecl sub_00101C40(Object_00101C40* obj)
 {
     sub_0008EC60(obj->sub_000FAB90());
+}
+
+// ============================================================================
+// [VERIFIED] sub_00101E90 (0x00101E90, 202 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_00528000 (PC 0x00528000), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00101E90.cpp --va 0x00101E90 --bin pc --match 'sub_00101E90'
+// bin: pc
+// va: 0x00101E90
+// what: Registers 6 script fields (0x73780): type, angleRange, minDist, propObject, instanceObject, instanceIndex.
+// how: twin
+// unit: byte twin of xb 0x0011CDA0 (xb_0011CDA0): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Fable 5.2 (from the bytes) (the xb match), carried over by port_twins.py
+
+extern "C" char sub_00101B50[];
+extern "C" char sub_00101B70[];
+extern "C" char sub_00101B90[];
+extern "C" char sub_00101BF0[];
+extern "C" char sub_00101C20[];
+extern "C" char sub_00101C40[];
+extern "C" char sub_00101C60[];
+extern "C" char sub_00101CE0[];
+extern "C" char sub_00101D40[];
+extern "C" char sub_00101D60[];
+extern "C" char sub_00101DC0[];
+extern "C" char sub_00101DE0[];
+extern "C" char DAT_00405C9C[];
+extern "C" char DAT_00405CAC[];
+extern "C" char DAT_00405CBC[];
+extern "C" char DAT_00405CC8[];
+extern "C" char DAT_00405CD0[];
+extern "C" char DAT_00405CDC[];
+extern "C" void __cdecl sub_00069130(int, int, int, int, int, int, int, int, int);
+
+void __cdecl sub_00101E90()
+{
+    sub_00069130((int)DAT_00405CDC, 8, 0, 0, 0, 0, 0, (int)sub_00101B90, (int)sub_00101BF0);   // "type"
+    sub_00069130((int)DAT_00405CD0, 8, 0, 0, 0, 0, 0, (int)sub_00101C60, (int)sub_00101DE0);   // "angleRange"
+    sub_00069130((int)DAT_00405CC8, 6, 0, 0, 0, 0, 0, (int)sub_00101B50, (int)sub_00101B70);   // "minDist"
+    sub_00069130((int)DAT_00405CBC, 2, 0, 0, 0, 0, 0, (int)sub_00101CE0, (int)sub_00101D40);   // "propObject"
+    sub_00069130((int)DAT_00405CAC, 2, 0, 0, 0, 0, 0, (int)sub_00101D60, (int)sub_00101DC0);   // "instanceObject"
+    sub_00069130((int)DAT_00405C9C, 2, 0, 0, 0, 0, 0, (int)sub_00101C20, (int)sub_00101C40);   // "instanceIndex"
 }
 
 // ============================================================================
@@ -67619,6 +69540,41 @@ void Class_00103C40::sub_00103C40(int a1, int a2)
 }
 
 // ============================================================================
+// [VERIFIED] sub_00103E20 (0x00103E20, 31 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_0011F150 (0x0011F150), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/xb_00103E20.cpp --va 0x00103E20 --bin xb --match 'sub_00103E20@Class_00103E20'
+// bin: xb
+// va: 0x00103E20
+// what: Has 0x122200 make a one-word value from its argument, straight into the argument slot, and hands it to 0x11EC60 of the same object.
+// unit: twin of 0x00073910 (same code shape; examiner WO14 list)
+// tool: Claude Fable 5.2 (from the bytes, by its verified twin)
+
+// A one-word value with its own constructors, so it is made in place and passed in memory.
+struct Value_00106B70
+{
+    Value_00106B70();
+    Value_00106B70(const Value_00106B70& other);
+    int m_Value;
+};
+
+Value_00106B70 __cdecl sub_00106B70(int a1);
+
+class Class_00103E20
+{
+public:
+    void sub_00103E20(int a1);
+    void sub_00103940(Value_00106B70 value);
+};
+
+void Class_00103E20::sub_00103E20(int a1)
+{
+    sub_00103940(sub_00106B70(a1));
+}
+
+// ============================================================================
 // [VERIFIED] sub_001042B0 (0x001042B0, 43 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -68033,6 +69989,42 @@ void Class_00105190::sub_00105190()
     m_Field00 = *(unsigned short*)(*(int*)t1 + (m_Field00 * 8));
     *(unsigned char*)(*(int*)t1 + (((short)t3) * 8) + 4) = (unsigned char)(*(bool*)(*(int*)t1 + (((short)t3) * 8) + 4) + 1);
     ((Object*)t1)->sub_00105010(t2);
+}
+
+// ============================================================================
+// [VERIFIED] sub_001053B0 (0x001053B0, 34 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_0052C560 (PC 0x0052C560), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_001053B0.cpp --va 0x001053B0 --bin pc --match 'sub_001053B0@Class_001053B0'
+// bin: pc
+// va: 0x001053B0
+// what: Constructor: runs the base constructor (0x11E180), then stores its bool at +0x08, the vtable and its value at +0x0C.
+// how: twin
+// unit: byte twin of xb 0x00120940 (xb_00120940): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Fable 5.2 (from the bytes, by its verified twin) (the xb match), carried over by port_twins.py
+
+extern "C" char DAT_0038C7CC[];   // this class's vtable
+
+class Class_001053B0
+{
+public:
+    Class_001053B0* sub_001053B0(int a1, bool a2);
+    void sub_00102F80();         // the base class constructor
+    int m_Field00;               // +0x00
+    int m_Field04;               // +0x04
+    bool m_Field08;              // +0x08
+    int m_Field0C;               // +0x0C
+};
+
+Class_001053B0* Class_001053B0::sub_001053B0(int a1, bool a2)
+{
+    sub_00102F80();
+    m_Field08 = a2;
+    m_Field00 = (int)DAT_0038C7CC;
+    m_Field0C = a1;
+    return this;
 }
 
 // ============================================================================
@@ -68686,6 +70678,54 @@ L_37:
         ((Object*)a1)->vfunc_01();
     }
     return this;
+}
+
+// ============================================================================
+// [VERIFIED] sub_00106790 (0x00106790, 49 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_00121E20 (0x00121E20), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/xb_00106790.cpp --va 0x00106790 --bin xb --match 'sub_00106790@Class_00106790'
+// bin: xb
+// va: 0x00106790
+// what: Releases the objects at +0x0C and +0x08 (when set), clears both pointers and sets the base vtable (0x39E22C).
+// unit: twin of 0x000206C0 (same code shape; examiner WO13 list)
+// tool: Claude Fable 5.2 (from the bytes, by its verified twin)
+
+extern "C" char DAT_0037D85C[];   // the base class's vtable
+
+class Object
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();     // +0x04: drops a reference
+};
+
+// Drops the reference p holds and clears it.
+template <class T> inline void Release(T*& p)
+{
+    if (p) {
+        p->vfunc_01();
+    }
+    p = 0;
+}
+
+class Class_00106790
+{
+public:
+    void sub_00106790();
+    int m_Field00;               // +0x00
+    int m_Field04;               // +0x04
+    Object* m_Field08;           // +0x08
+    Object* m_Field0C;           // +0x0C
+};
+
+void Class_00106790::sub_00106790()
+{
+    Release(m_Field0C);
+    Release(m_Field08);
+    m_Field00 = (int)DAT_0037D85C;
 }
 
 // ============================================================================
@@ -74103,6 +76143,43 @@ Class_00121770* Class_00121770::sub_00121770(int a1, int a2)
 }
 
 // ============================================================================
+// [VERIFIED] sub_00121930 (0x00121930, 27 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_0054BD50 (PC 0x0054BD50), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00121930.cpp --va 0x00121930 --bin pc --match 'sub_00121930@Class_00121930'
+// bin: pc
+// va: 0x00121930
+// what: Stores at +0x30 the value at +0x10 of the object it is given, or 0 when it is given none.
+// how: twin
+// unit: byte twin of xb 0x0013CCF0 (xb_0013CCF0): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Fable 5.2 (from the bytes, by its verified twin) (the xb match), carried over by port_twins.py
+
+struct Source_00121930
+{
+    char m_pad00[0x10];
+    int m_Field10;               // +0x10
+};
+
+class Class_00121930
+{
+public:
+    void sub_00121930(Source_00121930* source);
+    char m_pad00[0x30];
+    int m_Field30;               // +0x30
+};
+
+void Class_00121930::sub_00121930(Source_00121930* source)
+{
+    if (source) {
+        m_Field30 = source->m_Field10;
+    } else {
+        m_Field30 = 0;
+    }
+}
+
+// ============================================================================
 // [VERIFIED] sub_00121B30 (0x00121B30, 64 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 /arch:SSE
 // ============================================================================
@@ -75175,6 +77252,35 @@ int __cdecl sub_0012D7E0(int a1)
 {
     DAT_004094FC = a1;
     return a1;
+}
+
+// ============================================================================
+// [VERIFIED] sub_0012D950 (0x0012D950, 93 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_0014A180 (0x0014A180), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/xb_0012D950.cpp --va 0x0012D950 --bin xb --match 'sub_0012D950'
+// bin: xb
+// va: 0x0012D950
+// what: Registers 2 script fields (0x73780): weight, vehicle.
+// unit: script field registration
+// tool: Claude Fable 5.2 (from the bytes)
+
+extern "C" char sub_0012D8D0[];
+extern "C" char DAT_0037CD30[];
+extern "C" char DAT_00409608[];
+extern "C" char DAT_00409618[];
+extern "C" char DAT_00409620[];
+extern "C" char DAT_00409628[];
+extern "C" void __cdecl sub_00069130(int, int, int, int, int, int, int, int, int);
+extern "C" void __cdecl sub_001591E0(int, int, int, int, int, int, int);
+
+void __cdecl sub_0012D950()
+{
+    sub_00069130((int)DAT_00409628, 2, 0, 0, 0x20, 0, 0, 0, 0);   // "weight"
+    sub_00069130((int)DAT_00409620, 2, 0, 0, 0x24, 0, 0, 0, 0);   // "vehicle"
+    sub_001591E0((int)DAT_00409608, (int)DAT_00409618, (int)DAT_0037CD30, (int)sub_0012D8D0, 2, 2, (int)DAT_0037CD30);
 }
 
 // ============================================================================
@@ -77001,6 +79107,34 @@ bool Class_0013F220::sub_0013F220(bool a1)
 {
     m_FieldBB = a1;
     return a1;
+}
+
+// ============================================================================
+// [VERIFIED] sub_00140ED0 (0x00140ED0, 19 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_0056A340 (PC 0x0056A340), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00140ED0.cpp --va 0x00140ED0 --bin pc --match 'sub_00140ED0@Class_00140ED0'
+// bin: pc
+// va: 0x00140ED0
+// what: Calls sub_0015C2E0 with its argument and the global at 0x42E6E8.
+// how: twin
+// unit: byte twin of xb 0x0015C340 (xb_0015C340): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Fable 5.2 (from the bytes, by its verified twin) (the xb match), carried over by port_twins.py
+
+extern "C" int DAT_004099F0;
+
+class Class_00140ED0
+{
+public:
+    void sub_00140ED0(int a1);
+    void sub_00140E70(int a1, int a2);
+};
+
+void Class_00140ED0::sub_00140ED0(int a1)
+{
+    sub_00140E70(a1, DAT_004099F0);
 }
 
 // ============================================================================
@@ -80109,6 +82243,36 @@ bool __cdecl sub_00147D40(void)
     t1 = sub_00145FE0();
     if (t1) {
         return ((Object*)t1)->sub_00142DE0();
+    }
+    return false;
+}
+
+// ============================================================================
+// [VERIFIED] sub_00147D60 (0x00147D60, 25 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_00164090 (0x00164090), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/xb_00147D60.cpp --va 0x00147D60 --bin xb --match 'sub_00147D60'
+// bin: xb
+// va: 0x00147D60
+// what: Says whether the time stamp at 0x0045CC64 plus 10000 is above the clock value at +0x2C of the object at the global 0x4879E8.
+// unit: twin of 0x001E8360 (same code shape; examiner WO15 list)
+// tool: Claude Fable 5.2 (from the bytes, by its verified twin)
+
+struct Clock_00147D60
+{
+    char m_pad00[0x2C];
+    unsigned int m_Field2C;      // +0x2C
+};
+
+extern "C" unsigned int DAT_0045CC64;
+extern "C" Clock_00147D60* DAT_0045A0EC;
+
+bool __cdecl sub_00147D60()
+{
+    if (DAT_0045CC64 + 10000 > DAT_0045A0EC->m_Field2C) {
+        return true;
     }
     return false;
 }
@@ -84665,6 +86829,36 @@ int __cdecl sub_00157BF0(int a1)
 }
 
 // ============================================================================
+// [VERIFIED] sub_00157CE0 (0x00157CE0, 102 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_00586F00 (PC 0x00586F00), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00157CE0.cpp --va 0x00157CE0 --bin pc --match 'sub_00157CE0'
+// bin: pc
+// va: 0x00157CE0
+// what: Registers 3 script fields (0x73780): MaxStaminaSec, StaminaRecoveryRate, MinimumStartSprintSec.
+// how: twin
+// unit: byte twin of xb 0x00177E10 (xb_00177E10): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Fable 5.2 (from the bytes) (the xb match), carried over by port_twins.py
+
+extern "C" char DAT_003934F8[];
+extern "C" char DAT_0040AF40[];
+extern "C" char DAT_0040AF58[];
+extern "C" char DAT_0040AF6C[];
+extern "C" char DAT_0045CF8C[];
+extern "C" void __cdecl sub_00069130(int, int, int, int, int, int, int, int, int);
+extern "C" void __cdecl sub_000657D0(int, int, int);
+
+void __cdecl sub_00157CE0()
+{
+    sub_00069130((int)DAT_0040AF6C, 6, 0, 0, 0x34, 0, 0, 0, 0);   // "MaxStaminaSec"
+    sub_00069130((int)DAT_0040AF58, 6, 0, 0, 0x38, 0, 0, 0, 0);   // "StaminaRecoveryRate"
+    sub_00069130((int)DAT_0040AF40, 6, 0, 0, 0x3c, 0, 0, 0, 0);   // "MinimumStartSprintSec"
+    sub_000657D0((int)DAT_003934F8, 4, (int)DAT_0045CF8C);
+}
+
+// ============================================================================
 // [VERIFIED] sub_00157EA0 (0x00157EA0, 13 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -85635,6 +87829,35 @@ void __cdecl sub_001587C0(int a1)
 {
     ((Object*)a1)->sub_000279D0(0x453B8000);
     *(bool*)(a1 + 997) = true;
+}
+
+// ============================================================================
+// [VERIFIED] sub_001587E0 (0x001587E0, 45 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_001786E0 (0x001786E0), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/xb_001587E0.cpp --va 0x001587E0 --bin xb --match 'sub_001587E0'
+// bin: xb
+// va: 0x001587E0
+// what: A script command: looks up its second text argument (0x244040) and hands that and the number in its third to 0x164BE0 of the object.
+// unit: twin of 0x001C84F0 (same code shape; examiner WO13 list)
+// tool: Claude Fable 5.2 (from the bytes, by its verified twin)
+
+extern "C" int __cdecl sub_002014E0(int text, int a2);
+extern "C" int __cdecl sub_002C96FE(int text);     // text to number
+
+class Class_001486D0
+{
+public:
+    void sub_001486D0(int a1, int a2);
+};
+
+void __cdecl sub_001587E0(Class_001486D0* object, int argc, int* argv)
+{
+    int t2;
+    t2 = sub_002014E0(argv[2], 0);
+    object->sub_001486D0(t2, sub_002C96FE(argv[3]));
 }
 
 // ============================================================================
@@ -87629,6 +89852,33 @@ L_44:
     }
     ((Object*)r_edi)->sub_0008D4C0(a1);
     m_Field20 = *(int*)(a1 + 16);
+}
+
+// ============================================================================
+// [VERIFIED] sub_0015DD50 (0x0015DD50, 7 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_0058E820 (PC 0x0058E820), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_0015DD50.cpp --va 0x0015DD50 --bin pc --match 'sub_0015DD50'
+// bin: pc
+// va: 0x0015DD50
+// what: Returns the address of the member at +0x94.
+// how: twin
+// unit: byte twin of xb 0x0017E710 (xb_0017E710): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Fable 5.2 (from the bytes, by its verified twin) (the xb match), carried over by port_twins.py
+
+class Class_0015DD50
+{
+public:
+    void* sub_0015DD50();
+    char m_pad00[0x94];
+    int m_Field94; // +0x94
+};
+
+void* Class_0015DD50::sub_0015DD50()
+{
+    return &m_Field94;
 }
 
 // ============================================================================
@@ -91161,6 +93411,40 @@ void __cdecl sub_00166910(int a1, int a2, int a3, int a4, int a5, int a6)
         object = 0;
     }
     sub_000657F0(a1, a2, object, a6, a4, a5);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00166A80 (0x00166A80, 195 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_0059C8B0 (PC 0x0059C8B0), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00166A80.cpp --va 0x00166A80 --bin pc --match 'sub_00166A80'
+// bin: pc
+// va: 0x00166A80
+// what: Registers 7 script fields (0x73780): InventoryOverride, DrawableName, Radius, CollidableName, CollisionObjectName, DamagePerSecondAtCentre, ... .
+// how: twin
+// unit: byte twin of xb 0x00188BD0 (xb_00188BD0): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Fable 5.2 (from the bytes) (the xb match), carried over by port_twins.py
+
+extern "C" char DAT_0040EF24[];
+extern "C" char DAT_0040EF40[];
+extern "C" char DAT_0040EF58[];
+extern "C" char DAT_0040EF6C[];
+extern "C" char DAT_0040EF7C[];
+extern "C" char DAT_0040EF84[];
+extern "C" char DAT_0040EF94[];
+extern "C" void __cdecl sub_00069130(int, int, int, int, int, int, int, int, int);
+
+void __cdecl sub_00166A80()
+{
+    sub_00069130((int)DAT_0040EF94, 8, 0, 0, 0x34, 0, 0, 0, 0);   // "InventoryOverride"
+    sub_00069130((int)DAT_0040EF84, 8, 0, 0, 0x38, 0, 0, 0, 0);   // "DrawableName"
+    sub_00069130((int)DAT_0040EF7C, 6, 0, 0, 0x24, 0, 0, 0, 0);   // "Radius"
+    sub_00069130((int)DAT_0040EF6C, 8, 0, 0, 0x2c, 0, 0, 0, 0);   // "CollidableName"
+    sub_00069130((int)DAT_0040EF58, 8, 0, 0, 0x28, 0, 0, 0, 0);   // "CollisionObjectName"
+    sub_00069130((int)DAT_0040EF40, 6, 0, 0, 0x44, 0, 0, 0, 0);   // "DamagePerSecondAtCentre"
+    sub_00069130((int)DAT_0040EF24, 6, 0, 0, 0x48, 0, 0, 0, 0);   // "DamagePerSecondAtPerimeter"
 }
 
 // ============================================================================
@@ -98464,6 +100748,36 @@ void Class_0018F700::sub_0018F700()
 }
 
 // ============================================================================
+// [VERIFIED] sub_0018F710 (0x0018F710, 8 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_005DAE30 (PC 0x005DAE30), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_0018F710.cpp --va 0x0018F710 --bin pc --match 'sub_0018F710@Class_0018F710'
+// bin: pc
+// va: 0x0018F710
+// what: Returns true when bit 0 of the flags byte at +0x24 is clear.
+// how: twin
+// unit: byte twin of xb 0x001C4670 (xb_001C4670): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Fable 5.2 (from the bytes, by its verified twin) (the xb match), carried over by port_twins.py
+
+class Class_0018F710
+{
+public:
+    bool sub_0018F710();
+    char m_pad00[0x24];
+    unsigned char m_Flag0 : 1;   // +0x24
+};
+
+bool Class_0018F710::sub_0018F710()
+{
+    if (m_Flag0) {
+        return false;
+    }
+    return true;
+}
+
+// ============================================================================
 // [VERIFIED] sub_0018F790 (0x0018F790, 110 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 /arch:SSE
 // ============================================================================
@@ -99449,6 +101763,32 @@ public:
 int Class_00192000::sub_00192000()
 {
     return m_Field8C;
+}
+
+// ============================================================================
+// [VERIFIED] sub_00192010 (0x00192010, 22 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_005DFA30 (PC 0x005DFA30), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00192010.cpp --va 0x00192010 --bin pc
+// bin: pc
+// va: 0x00192010
+// what: Asks the object it is given for a value (0x26CF80) and hands that back to the same object (0x1C8140).
+// how: twin
+// unit: same source as xb 0x001C8820 (xb_001C8820): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Fable 5.2 (from the bytes, by its verified twin) (the xb match), carried over by port_twins.py
+
+class Class_00192010
+{
+public:
+    int sub_00020D30();
+    int sub_00191D50(int a1);
+};
+
+int __cdecl sub_00192010(Class_00192010* object)
+{
+    return object->sub_00191D50(object->sub_00020D30());
 }
 
 // ============================================================================
@@ -100828,6 +103168,104 @@ void __cdecl sub_0019B030(Object* object)
 }
 
 // ============================================================================
+// [VERIFIED] sub_0019B460 (0x0019B460, 1132 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_005EBD70 (PC 0x005EBD70), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_0019B460.cpp --va 0x0019B460 --bin pc --match 'sub_0019B460'
+// bin: pc
+// va: 0x0019B460
+// what: Registers 39 script fields (0x73780): ApplyEnvDataOnly, PauseTimeOfDay, TimeOfDaySpeed, SetTimeOfDayHour, SetTimeOfDayMinute, PrelitLuminanceTime_0, ... .
+// how: twin
+// unit: byte twin of xb 0x001D2F40 (xb_001D2F40): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Fable 5.2 (from the bytes) (the xb match), carried over by port_twins.py
+
+extern "C" char DAT_00414300[];
+extern "C" char DAT_00414318[];
+extern "C" char DAT_00414330[];
+extern "C" char DAT_00414340[];
+extern "C" char DAT_00414350[];
+extern "C" char DAT_0041436C[];
+extern "C" char DAT_00414388[];
+extern "C" char DAT_00414398[];
+extern "C" char DAT_004143A8[];
+extern "C" char DAT_004143C0[];
+extern "C" char DAT_004143DC[];
+extern "C" char DAT_004143F8[];
+extern "C" char DAT_00414408[];
+extern "C" char DAT_00414418[];
+extern "C" char DAT_00414430[];
+extern "C" char DAT_0041444C[];
+extern "C" char DAT_00414468[];
+extern "C" char DAT_00414478[];
+extern "C" char DAT_00414488[];
+extern "C" char DAT_004144A0[];
+extern "C" char DAT_004144BC[];
+extern "C" char DAT_004144D8[];
+extern "C" char DAT_004144E8[];
+extern "C" char DAT_004144F8[];
+extern "C" char DAT_00414510[];
+extern "C" char DAT_0041452C[];
+extern "C" char DAT_00414548[];
+extern "C" char DAT_00414558[];
+extern "C" char DAT_00414568[];
+extern "C" char DAT_00414580[];
+extern "C" char DAT_0041459C[];
+extern "C" char DAT_004145B8[];
+extern "C" char DAT_004145C8[];
+extern "C" char DAT_004145D8[];
+extern "C" char DAT_004145F0[];
+extern "C" char DAT_00414604[];
+extern "C" char DAT_00414618[];
+extern "C" char DAT_00414628[];
+extern "C" char DAT_00414638[];
+extern "C" void __cdecl sub_00069130(int, int, int, int, int, int, int, int, int);
+
+void __cdecl sub_0019B460()
+{
+    sub_00069130((int)DAT_00414638, 4, 0, 0, 0xc8, 0, 0, 0, 0);   // "ApplyEnvDataOnly"
+    sub_00069130((int)DAT_00414628, 4, 0, 0, 0x30, 0, 0, 0, 0);   // "PauseTimeOfDay"
+    sub_00069130((int)DAT_00414618, 6, 0, 0, 0x34, 0, 0, 0, 0);   // "TimeOfDaySpeed"
+    sub_00069130((int)DAT_00414604, 2, 0, 0, 0x38, 0, 0, 0, 0);   // "SetTimeOfDayHour"
+    sub_00069130((int)DAT_004145F0, 2, 0, 0, 0x3c, 0, 0, 0, 0);   // "SetTimeOfDayMinute"
+    sub_00069130((int)DAT_004145D8, 6, 0, 0, 0x40, 0, 0, 0, 0);   // "PrelitLuminanceTime_0"
+    sub_00069130((int)DAT_004145C8, 2, 0, 0, 0x58, 0, 0, 0, 0);   // "TimeToHold_0"
+    sub_00069130((int)DAT_004145B8, 2, 0, 0, 0x70, 0, 0, 0, 0);   // "TimeToTransit_0"
+    sub_00069130((int)DAT_0041459C, 8, 0, 0, 0x88, 0, 0, 0, 0);   // "AttachedClearEnvParamName_0"
+    sub_00069130((int)DAT_00414580, 8, 0, 0, 0xa0, 0, 0, 0, 0);   // "AttachedRainyEnvParamName_0"
+    sub_00069130((int)DAT_00414568, 6, 0, 0, 0x44, 0, 0, 0, 0);   // "PrelitLuminanceTime_1"
+    sub_00069130((int)DAT_00414558, 2, 0, 0, 0x5c, 0, 0, 0, 0);   // "TimeToHold_1"
+    sub_00069130((int)DAT_00414548, 2, 0, 0, 0x74, 0, 0, 0, 0);   // "TimeToTransit_1"
+    sub_00069130((int)DAT_0041452C, 8, 0, 0, 0x8c, 0, 0, 0, 0);   // "AttachedClearEnvParamName_1"
+    sub_00069130((int)DAT_00414510, 8, 0, 0, 0xa4, 0, 0, 0, 0);   // "AttachedRainyEnvParamName_1"
+    sub_00069130((int)DAT_004144F8, 6, 0, 0, 0x48, 0, 0, 0, 0);   // "PrelitLuminanceTime_2"
+    sub_00069130((int)DAT_004144E8, 2, 0, 0, 0x60, 0, 0, 0, 0);   // "TimeToHold_2"
+    sub_00069130((int)DAT_004144D8, 2, 0, 0, 0x78, 0, 0, 0, 0);   // "TimeToTransit_2"
+    sub_00069130((int)DAT_004144BC, 8, 0, 0, 0x90, 0, 0, 0, 0);   // "AttachedClearEnvParamName_2"
+    sub_00069130((int)DAT_004144A0, 8, 0, 0, 0xa8, 0, 0, 0, 0);   // "AttachedRainyEnvParamName_2"
+    sub_00069130((int)DAT_00414488, 6, 0, 0, 0x4c, 0, 0, 0, 0);   // "PrelitLuminanceTime_3"
+    sub_00069130((int)DAT_00414478, 2, 0, 0, 0x64, 0, 0, 0, 0);   // "TimeToHold_3"
+    sub_00069130((int)DAT_00414468, 2, 0, 0, 0x7c, 0, 0, 0, 0);   // "TimeToTransit_3"
+    sub_00069130((int)DAT_0041444C, 8, 0, 0, 0x94, 0, 0, 0, 0);   // "AttachedClearEnvParamName_3"
+    sub_00069130((int)DAT_00414430, 8, 0, 0, 0xac, 0, 0, 0, 0);   // "AttachedRainyEnvParamName_3"
+    sub_00069130((int)DAT_00414418, 6, 0, 0, 0x50, 0, 0, 0, 0);   // "PrelitLuminanceTime_4"
+    sub_00069130((int)DAT_00414408, 2, 0, 0, 0x68, 0, 0, 0, 0);   // "TimeToHold_4"
+    sub_00069130((int)DAT_004143F8, 2, 0, 0, 0x80, 0, 0, 0, 0);   // "TimeToTransit_4"
+    sub_00069130((int)DAT_004143DC, 8, 0, 0, 0x98, 0, 0, 0, 0);   // "AttachedClearEnvParamName_4"
+    sub_00069130((int)DAT_004143C0, 8, 0, 0, 0xb0, 0, 0, 0, 0);   // "AttachedRainyEnvParamName_4"
+    sub_00069130((int)DAT_004143A8, 6, 0, 0, 0x54, 0, 0, 0, 0);   // "PrelitLuminanceTime_5"
+    sub_00069130((int)DAT_00414398, 2, 0, 0, 0x6c, 0, 0, 0, 0);   // "TimeToHold_5"
+    sub_00069130((int)DAT_00414388, 2, 0, 0, 0x84, 0, 0, 0, 0);   // "TimeToTransit_5"
+    sub_00069130((int)DAT_0041436C, 8, 0, 0, 0x9c, 0, 0, 0, 0);   // "AttachedClearEnvParamName_5"
+    sub_00069130((int)DAT_00414350, 8, 0, 0, 0xb4, 0, 0, 0, 0);   // "AttachedRainyEnvParamName_5"
+    sub_00069130((int)DAT_00414340, 4, 0, 0, 0xb8, 0, 0, 0, 0);   // "EnableRaining"
+    sub_00069130((int)DAT_00414330, 6, 0, 0, 0xbc, 0, 0, 0, 0);   // "RainPercentage"
+    sub_00069130((int)DAT_00414318, 2, 0, 0, 0xc0, 0, 0, 0, 0);   // "RainStartTransitFrames"
+    sub_00069130((int)DAT_00414300, 2, 0, 0, 0xc4, 0, 0, 0, 0);   // "RainEndTransitFrames"
+}
+
+// ============================================================================
 // [VERIFIED] sub_0019B990 (0x0019B990, 44 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -101691,6 +104129,57 @@ void __cdecl sub_0019ECF0(int a1, int a2, int* a3)
 }
 
 // ============================================================================
+// [VERIFIED] sub_0019ED10 (0x0019ED10, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_001D6CF0 (0x001D6CF0), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/xb_0019ED10.cpp --va 0x0019ED10 --bin xb --match 'sub_0019ED10'
+// bin: xb
+// va: 0x0019ED10
+// what: Start-up code: registers the entry at 0x43B3E8 with 0x11540 (text 0x39D520 twice, the function 0x1D5790, and 2, 2).
+// unit: twin of 0x003118A0 (same code shape; examiner WO13 list)
+// tool: Claude Fable 5.2 (from the bytes, by its verified twin)
+
+extern "C" char DAT_00414A54[];
+extern "C" char DAT_0037CD30[];
+extern "C" char sub_0019DA60[];
+extern "C" void __cdecl sub_00011AA0(int a1, int a2, int a3, int a4, int a5, int a6);
+
+void __cdecl sub_0019ED10(void)
+{
+    sub_00011AA0((int)DAT_00414A54, (int)DAT_0037CD30, (int)sub_0019DA60, 2, 2, (int)DAT_0037CD30);
+}
+
+// ============================================================================
+// [VERIFIED] sub_0019EE50 (0x0019EE50, 111 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_005EFD70 (PC 0x005EFD70), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_0019EE50.cpp --va 0x0019EE50 --bin pc --match 'sub_0019EE50'
+// bin: pc
+// va: 0x0019EE50
+// what: Registers 4 script fields (0x73780): SoundName, PoiName, DayTrack, NightTrack.
+// how: twin
+// unit: byte twin of xb 0x001D6E30 (xb_001D6E30): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Fable 5.2 (from the bytes) (the xb match), carried over by port_twins.py
+
+extern "C" char DAT_00414B34[];
+extern "C" char DAT_00414B40[];
+extern "C" char DAT_00414B4C[];
+extern "C" char DAT_00414B54[];
+extern "C" void __cdecl sub_00069130(int, int, int, int, int, int, int, int, int);
+
+void __cdecl sub_0019EE50()
+{
+    sub_00069130((int)DAT_00414B54, 8, 0, 0, 0x24, 0, 0, 0, 0);   // "SoundName"
+    sub_00069130((int)DAT_00414B4C, 8, 0, 0, 0x28, 0, 0, 0, 0);   // "PoiName"
+    sub_00069130((int)DAT_00414B40, 8, 0, 0, 0x2c, 0, 0, 0, 0);   // "DayTrack"
+    sub_00069130((int)DAT_00414B34, 8, 0, 0, 0x30, 0, 0, 0, 0);   // "NightTrack"
+}
+
+// ============================================================================
 // [VERIFIED] sub_0019EF20 (0x0019EF20, 16 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -101779,6 +104268,36 @@ void __cdecl sub_0019F0B0(int a1, int a2, int a3, int a4, int a5, int a6)
 }
 
 // ============================================================================
+// [VERIFIED] sub_0019F310 (0x0019F310, 140 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_005F04A0 (PC 0x005F04A0), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_0019F310.cpp --va 0x0019F310 --bin pc --match 'sub_0019F310'
+// bin: pc
+// va: 0x0019F310
+// what: Registers 5 script fields (0x73780): WasPlayed, IsUnlocked, UnlockList, Title, LayerName.
+// how: twin
+// unit: byte twin of xb 0x001D72F0 (xb_001D72F0): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Fable 5.2 (from the bytes) (the xb match), carried over by port_twins.py
+
+extern "C" char DAT_004150C4[];
+extern "C" char DAT_004150D0[];
+extern "C" char DAT_004150D8[];
+extern "C" char DAT_004150E4[];
+extern "C" char DAT_004150F0[];
+extern "C" void __cdecl sub_00069130(int, int, int, int, int, int, int, int, int);
+
+void __cdecl sub_0019F310()
+{
+    sub_00069130((int)DAT_004150F0, 4, 0, 0, 0x20, 0, 0, 0, 0);   // "WasPlayed"
+    sub_00069130((int)DAT_004150E4, 4, 0, 0, 0x21, 0, 0, 0, 0);   // "IsUnlocked"
+    sub_00069130((int)DAT_004150D8, 1, 0, 0, 0x22, 0, 0, 0, 0);   // "UnlockList"
+    sub_00069130((int)DAT_004150D0, 8, 0, 0, 0x24, 0, 0, 0, 0);   // "Title"
+    sub_00069130((int)DAT_004150C4, 8, 0, 0, 0x28, 0, 0, 0, 0);   // "LayerName"
+}
+
+// ============================================================================
 // [VERIFIED] sub_0019F3B0 (0x0019F3B0, 27 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -101798,6 +104317,54 @@ extern "C" int __cdecl sub_002C96FE(int);
 void __cdecl sub_0019F3B0(int a1, int a2, int a3)
 {
     ((Object*)a1)->sub_001A0320(sub_002C96FE(*(int*)(a3 + 8)));
+}
+
+// ============================================================================
+// [VERIFIED] sub_0019F3D0 (0x0019F3D0, 386 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_005F0560 (PC 0x005F0560), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_0019F3D0.cpp --va 0x0019F3D0 --bin pc --match 'sub_0019F3D0'
+// bin: pc
+// va: 0x0019F3D0
+// what: Registers 14 script fields (0x73780): Editable, Title, TrackIndex0, TrackIndex1, TrackIndex2, TrackIndex3, TrackIndex4, TrackIndex5, TrackIndex6, ... .
+// how: twin
+// unit: byte twin of xb 0x001D73B0 (xb_001D73B0): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Fable 5.2 (from the bytes) (the xb match), carried over by port_twins.py
+
+extern "C" char DAT_004150FC[];
+extern "C" char DAT_0041510C[];
+extern "C" char DAT_0041511C[];
+extern "C" char DAT_00415128[];
+extern "C" char DAT_00415134[];
+extern "C" char DAT_00415140[];
+extern "C" char DAT_0041514C[];
+extern "C" char DAT_00415158[];
+extern "C" char DAT_00415164[];
+extern "C" char DAT_00415170[];
+extern "C" char DAT_0041517C[];
+extern "C" char DAT_00415188[];
+extern "C" char DAT_00415194[];
+extern "C" char DAT_0041519C[];
+extern "C" void __cdecl sub_00069130(int, int, int, int, int, int, int, int, int);
+
+void __cdecl sub_0019F3D0()
+{
+    sub_00069130((int)DAT_0041519C, 4, 0, 0, 0x3c, 0, 0, 0, 0);   // "Editable"
+    sub_00069130((int)DAT_00415194, 8, 0, 0, 0x40, 0, 0, 0, 0);   // "Title"
+    sub_00069130((int)DAT_00415188, 1, 0, 0, 0x24, 0, 0, 0, 0);   // "TrackIndex0"
+    sub_00069130((int)DAT_0041517C, 1, 0, 0, 0x26, 0, 0, 0, 0);   // "TrackIndex1"
+    sub_00069130((int)DAT_00415170, 1, 0, 0, 0x28, 0, 0, 0, 0);   // "TrackIndex2"
+    sub_00069130((int)DAT_00415164, 1, 0, 0, 0x2a, 0, 0, 0, 0);   // "TrackIndex3"
+    sub_00069130((int)DAT_00415158, 1, 0, 0, 0x2c, 0, 0, 0, 0);   // "TrackIndex4"
+    sub_00069130((int)DAT_0041514C, 1, 0, 0, 0x2e, 0, 0, 0, 0);   // "TrackIndex5"
+    sub_00069130((int)DAT_00415140, 1, 0, 0, 0x30, 0, 0, 0, 0);   // "TrackIndex6"
+    sub_00069130((int)DAT_00415134, 1, 0, 0, 0x32, 0, 0, 0, 0);   // "TrackIndex7"
+    sub_00069130((int)DAT_00415128, 1, 0, 0, 0x34, 0, 0, 0, 0);   // "TrackIndex8"
+    sub_00069130((int)DAT_0041511C, 1, 0, 0, 0x36, 0, 0, 0, 0);   // "TrackIndex9"
+    sub_00069130((int)DAT_0041510C, 1, 0, 0, 0x38, 0, 0, 0, 0);   // "TrackIndex10"
+    sub_00069130((int)DAT_004150FC, 1, 0, 0, 0x3a, 0, 0, 0, 0);   // "TrackIndex11"
 }
 
 // ============================================================================
@@ -106137,6 +108704,64 @@ void __cdecl sub_001B4000(int a1, int a2, int a3, int a4, int a5, int a6, int a7
 }
 
 // ============================================================================
+// [VERIFIED] sub_001B4080 (0x001B4080, 303 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_001EDF40 (0x001EDF40), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/xb_001B4080.cpp --va 0x001B4080 --bin xb --match 'sub_001B4080'
+// bin: xb
+// va: 0x001B4080
+// what: Registers 2 script fields (0x73780): speed, objectName.
+// unit: script field registration
+// tool: Claude Fable 5.2 (from the bytes)
+
+extern "C" char sub_001B1F70[];
+extern "C" char sub_001B1F80[];
+extern "C" char sub_001B20A0[];
+extern "C" char sub_001B20B0[];
+extern "C" char sub_001B20D0[];
+extern "C" char sub_001B2100[];
+extern "C" char sub_001B28F0[];
+extern "C" char DAT_0037CD30[];
+extern "C" char DAT_00417870[];
+extern "C" char DAT_00417880[];
+extern "C" char DAT_00417894[];
+extern "C" char DAT_004178A4[];
+extern "C" char DAT_004178B4[];
+extern "C" char DAT_004178C4[];
+extern "C" char DAT_004178D8[];
+extern "C" char DAT_004178E8[];
+extern "C" char DAT_004178F4[];
+extern "C" char DAT_00417904[];
+extern "C" char DAT_0041790C[];
+extern "C" char DAT_0041791C[];
+extern "C" char DAT_00417924[];
+extern "C" char DAT_00417934[];
+extern "C" char DAT_00417940[];
+extern "C" char DAT_0041794C[];
+extern "C" void __cdecl sub_00069130(int, int, int, int, int, int, int, int, int);
+extern "C" void __cdecl sub_00159160(int, int, int, int, int, int, int);
+extern "C" void __cdecl sub_001B3F00(int, int, int, int, int, int, int);
+extern "C" void __cdecl sub_001591E0(int, int, int, int, int, int, int);
+extern "C" void __cdecl sub_001B3F80(int, int, int, int, int, int, int);
+extern "C" void __cdecl sub_001DAF60(int, int, int, int, int, int, int);
+extern "C" void __cdecl sub_001B4000(int, int, int, int, int, int, int);
+
+void __cdecl sub_001B4080()
+{
+    sub_00069130((int)DAT_0041794C, 6, 0, 0, 0x20, 0, 0, 0, 0);   // "speed"
+    sub_00069130((int)DAT_00417940, 8, 0, 0, 0x24, 0, 0, 0, 0);   // "objectName"
+    sub_00159160((int)DAT_00417924, (int)DAT_00417934, (int)DAT_0037CD30, (int)sub_001B1F70, 2, 2, (int)DAT_0037CD30);
+    sub_001B3F00((int)DAT_0041790C, (int)DAT_0041791C, (int)DAT_0037CD30, (int)sub_001B20D0, 3, 3, (int)DAT_0037CD30);
+    sub_001591E0((int)DAT_004178F4, (int)DAT_00417904, (int)DAT_0037CD30, (int)sub_001B20B0, 2, 2, (int)DAT_0037CD30);
+    sub_001B3F80((int)DAT_004178D8, (int)DAT_004178E8, (int)DAT_0037CD30, (int)sub_001B2100, 4, 5, (int)DAT_0037CD30);
+    sub_001DAF60((int)DAT_004178B4, (int)DAT_004178C4, (int)DAT_0037CD30, (int)sub_001B1F80, 3, 3, (int)DAT_0037CD30);
+    sub_001B4000((int)DAT_00417894, (int)DAT_004178A4, (int)DAT_0037CD30, (int)sub_001B28F0, 5, 5, (int)DAT_0037CD30);
+    sub_001591E0((int)DAT_00417870, (int)DAT_00417880, (int)DAT_0037CD30, (int)sub_001B20A0, 2, 2, (int)DAT_0037CD30);
+}
+
+// ============================================================================
 // [VERIFIED] sub_001B4260 (0x001B4260, 9 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -106282,6 +108907,34 @@ struct Object
 void __cdecl sub_001B4390(int a1)
 {
     ((Object*)a1)->sub_001B5E20(0);
+}
+
+// ============================================================================
+// [VERIFIED] sub_001B46B0 (0x001B46B0, 111 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_00608E20 (PC 0x00608E20), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_001B46B0.cpp --va 0x001B46B0 --bin pc --match 'sub_001B46B0'
+// bin: pc
+// va: 0x001B46B0
+// what: Registers 4 script fields (0x73780): CollisionTestOffsetHeight, DestroyDelayAfterWaterCollision, WaterSnapOffsetHeight, SplashTemplate.
+// how: twin
+// unit: byte twin of xb 0x001EE660 (xb_001EE660): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Fable 5.2 (from the bytes) (the xb match), carried over by port_twins.py
+
+extern "C" char DAT_00417D5C[];
+extern "C" char DAT_00417D6C[];
+extern "C" char DAT_00417D84[];
+extern "C" char DAT_00417DA4[];
+extern "C" void __cdecl sub_00069130(int, int, int, int, int, int, int, int, int);
+
+void __cdecl sub_001B46B0()
+{
+    sub_00069130((int)DAT_00417DA4, 6, 0, 0, 0x24, 0, 0, 0, 0);   // "CollisionTestOffsetHeight"
+    sub_00069130((int)DAT_00417D84, 6, 0, 0, 0x28, 0, 0, 0, 0);   // "DestroyDelayAfterWaterCollision"
+    sub_00069130((int)DAT_00417D6C, 6, 0, 0, 0x2c, 0, 0, 0, 0);   // "WaterSnapOffsetHeight"
+    sub_00069130((int)DAT_00417D5C, 8, 0, 0, 0x34, 0, 0, 0, 0);   // "SplashTemplate"
 }
 
 // ============================================================================
@@ -109530,6 +112183,352 @@ Class_001C0D50* Class_001C0D50::sub_001C0D50(int a1, int a2)
 }
 
 // ============================================================================
+// [VERIFIED] sub_001C10B0 (0x001C10B0, 111 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_005EFD70 (PC 0x005EFD70), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_001C10B0.cpp --va 0x001C10B0 --bin pc --match 'sub_001C10B0'
+// bin: pc
+// va: 0x001C10B0
+// what: Registers 4 script fields (0x73780): SoundName, PoiName, DayTrack, NightTrack.
+// how: twin
+// unit: byte twin of xb 0x001D6E30 (xb_001D6E30): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Fable 5.2 (from the bytes) (the xb match), carried over by port_twins.py
+
+extern "C" char DAT_00418B24[];
+extern "C" char DAT_00418B40[];
+extern "C" char DAT_00418B58[];
+extern "C" char DAT_00418B70[];
+extern "C" void __cdecl sub_00069130(int, int, int, int, int, int, int, int, int);
+
+void __cdecl sub_001C10B0()
+{
+    sub_00069130((int)DAT_00418B70, 8, 0, 0, 0x24, 0, 0, 0, 0);   // "SoundName"
+    sub_00069130((int)DAT_00418B58, 8, 0, 0, 0x28, 0, 0, 0, 0);   // "PoiName"
+    sub_00069130((int)DAT_00418B40, 8, 0, 0, 0x2c, 0, 0, 0, 0);   // "DayTrack"
+    sub_00069130((int)DAT_00418B24, 8, 0, 0, 0x30, 0, 0, 0, 0);   // "NightTrack"
+}
+
+// ============================================================================
+// [VERIFIED] sub_001C1120 (0x001C1120, 496 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_00616D50 (PC 0x00616D50), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_001C1120.cpp --va 0x001C1120 --bin pc --match 'sub_001C1120'
+// bin: pc
+// va: 0x001C1120
+// what: Registers 18 script fields (0x73780): LocomotionRotationMaxSpeed, LocomotionRotationMaxSpeedOverflowRatio, LocomotionPositionDeacceleration, ... .
+// how: twin
+// unit: byte twin of xb 0x001FC640 (xb_001FC640): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Fable 5.2 (from the bytes) (the xb match), carried over by port_twins.py
+
+extern "C" char DAT_00418B98[];
+extern "C" char DAT_00418BB4[];
+extern "C" char DAT_00418BD4[];
+extern "C" char DAT_00418BEC[];
+extern "C" char DAT_00418C04[];
+extern "C" char DAT_00418C1C[];
+extern "C" char DAT_00418C3C[];
+extern "C" char DAT_00418C58[];
+extern "C" char DAT_00418C70[];
+extern "C" char DAT_00418C8C[];
+extern "C" char DAT_00418CA4[];
+extern "C" char DAT_00418CBC[];
+extern "C" char DAT_00418CD4[];
+extern "C" char DAT_00418CF4[];
+extern "C" char DAT_00418D18[];
+extern "C" char DAT_00418D38[];
+extern "C" char DAT_00418D5C[];
+extern "C" char DAT_00418D84[];
+extern "C" void __cdecl sub_00069130(int, int, int, int, int, int, int, int, int);
+
+void __cdecl sub_001C1120()
+{
+    sub_00069130((int)DAT_00418D84, 6, 0, 0, 0x20, 0, 0, 0, 0);   // "LocomotionRotationMaxSpeed"
+    sub_00069130((int)DAT_00418D5C, 6, 0, 0, 0x24, 0, 0, 0, 0);   // "LocomotionRotationMaxSpeedOverflowRatio"
+    sub_00069130((int)DAT_00418D38, 6, 0, 0, 0x28, 0, 0, 0, 0);   // "LocomotionPositionDeacceleration"
+    sub_00069130((int)DAT_00418D18, 6, 0, 0, 0x2c, 0, 0, 0, 0);   // "LocomotionPositionAcceleration"
+    sub_00069130((int)DAT_00418CF4, 6, 0, 0, 0x30, 0, 0, 0, 0);   // "LocomotionAnimationDeacceleration"
+    sub_00069130((int)DAT_00418CD4, 6, 0, 0, 0x34, 0, 0, 0, 0);   // "LocomotionAnimationAcceleration"
+    sub_00069130((int)DAT_00418CBC, 6, 0, 0, 0x38, 0, 0, 0, 0);   // "Blend_UpperBody_Default"
+    sub_00069130((int)DAT_00418CA4, 6, 0, 0, 0x3c, 0, 0, 0, 0);   // "Blend_UpperBody_Crouch"
+    sub_00069130((int)DAT_00418C8C, 6, 0, 0, 0x40, 0, 0, 0, 0);   // "Blend_UpperBody_Fire"
+    sub_00069130((int)DAT_00418C70, 6, 0, 0, 0x44, 0, 0, 0, 0);   // "Blend_UpperBody_GunsDown"
+    sub_00069130((int)DAT_00418C58, 6, 0, 0, 0x48, 0, 0, 0, 0);   // "Blend_UpperBody_GunsUp"
+    sub_00069130((int)DAT_00418C3C, 6, 0, 0, 0x4c, 0, 0, 0, 0);   // "Blend_UpperBody_LockedOn"
+    sub_00069130((int)DAT_00418C1C, 6, 0, 0, 0x50, 0, 0, 0, 0);   // "Blend_UpperBody_LockedOnFire"
+    sub_00069130((int)DAT_00418C04, 6, 0, 0, 0x54, 0, 0, 0, 0);   // "Blend_UpperBody_NoGun"
+    sub_00069130((int)DAT_00418BEC, 6, 0, 0, 0x58, 0, 0, 0, 0);   // "Blend_UpperBody_Mortar"
+    sub_00069130((int)DAT_00418BD4, 6, 0, 0, 0x5c, 0, 0, 0, 0);   // "Blend_UpperBody_Reload"
+    sub_00069130((int)DAT_00418BB4, 6, 0, 0, 0x60, 0, 0, 0, 0);   // "Blend_UpperBody_VehicleCombat"
+    sub_00069130((int)DAT_00418B98, 6, 0, 0, 0x64, 0, 0, 0, 0);   // "MaxIdleUpperBodyRotation"
+}
+
+// ============================================================================
+// [VERIFIED] sub_001C19E0 (0x001C19E0, 415 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_00617910 (PC 0x00617910), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_001C19E0.cpp --va 0x001C19E0 --bin pc --match 'sub_001C19E0'
+// bin: pc
+// va: 0x001C19E0
+// what: Registers 15 script fields (0x73780): GoreBloodExplosionParticleEffectName, GrenadeExplosionParticleEffectName, HeadShotParticleEffectName, ... .
+// how: twin
+// unit: byte twin of xb 0x001FCF00 (xb_001FCF00): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Fable 5.2 (from the bytes) (the xb match), carried over by port_twins.py
+
+extern "C" char DAT_004192A8[];
+extern "C" char DAT_004192C0[];
+extern "C" char DAT_004192D4[];
+extern "C" char DAT_004192E8[];
+extern "C" char DAT_004192FC[];
+extern "C" char DAT_00419310[];
+extern "C" char DAT_00419328[];
+extern "C" char DAT_00419344[];
+extern "C" char DAT_0041935C[];
+extern "C" char DAT_00419378[];
+extern "C" char DAT_00419394[];
+extern "C" char DAT_004193B0[];
+extern "C" char DAT_004193C4[];
+extern "C" char DAT_004193E0[];
+extern "C" char DAT_00419404[];
+extern "C" void __cdecl sub_00069130(int, int, int, int, int, int, int, int, int);
+
+void __cdecl sub_001C19E0()
+{
+    sub_00069130((int)DAT_00419404, 8, 0, 0, 0x24, 0, 0, 0, 0);   // "GoreBloodExplosionParticleEffectName"
+    sub_00069130((int)DAT_004193E0, 8, 0, 0, 0x28, 0, 0, 0, 0);   // "GrenadeExplosionParticleEffectName"
+    sub_00069130((int)DAT_004193C4, 8, 0, 0, 0x2c, 0, 0, 0, 0);   // "HeadShotParticleEffectName"
+    sub_00069130((int)DAT_004193B0, 8, 0, 0, 0x30, 0, 0, 0, 0);   // "BloodPoolShaderName"
+    sub_00069130((int)DAT_00419394, 8, 0, 0, 0x34, 0, 0, 0, 0);   // "BloodFootPrintShaderName"
+    sub_00069130((int)DAT_00419378, 8, 0, 0, 0x38, 0, 0, 0, 0);   // "HeavyShotParticleEffectName"
+    sub_00069130((int)DAT_0041935C, 8, 0, 0, 0x3c, 0, 0, 0, 0);   // "LightShotParticleEffectName"
+    sub_00069130((int)DAT_00419344, 8, 0, 0, 0x4c, 0, 0, 0, 0);   // "FlyUpBirdsEffectName"
+    sub_00069130((int)DAT_00419328, 8, 0, 0, 0x50, 0, 0, 0, 0);   // "FlyStraightBirdsEffectName"
+    sub_00069130((int)DAT_00419310, 8, 0, 0, 0x54, 0, 0, 0, 0);   // "CircleBirdsEffectName"
+    sub_00069130((int)DAT_004192FC, 8, 0, 0, 0x58, 0, 0, 0, 0);   // "LittersEffectName"
+    sub_00069130((int)DAT_004192E8, 8, 0, 0, 0x5c, 0, 0, 0, 0);   // "FishesEffectName"
+    sub_00069130((int)DAT_004192D4, 8, 0, 0, 0x40, 0, 0, 0, 0);   // "SandFootPrintEffect"
+    sub_00069130((int)DAT_004192C0, 8, 0, 0, 0x44, 0, 0, 0, 0);   // "DustFootPrintEffect"
+    sub_00069130((int)DAT_004192A8, 8, 0, 0, 0x48, 0, 0, 0, 0);   // "WaterFootPrintEffect"
+}
+
+// ============================================================================
+// [VERIFIED] sub_001C1F70 (0x001C1F70, 85 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_00617F70 (PC 0x00617F70), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_001C1F70.cpp --va 0x001C1F70 --bin pc --match 'sub_001C1F70'
+// bin: pc
+// va: 0x001C1F70
+// what: Registers 3 fields of a class with the script system (sub_00073780 once per field, with the field's record, kind and offset).
+// how: twin
+// unit: byte twin of xb 0x001FD460 (xb_001FD460): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Fable 5.2 (from the bytes, by its verified twin) (the xb match), carried over by port_twins.py
+
+extern "C" char DAT_004196C0[];
+extern "C" char DAT_004196D0[];
+extern "C" char DAT_004196DC[];
+extern "C" void __cdecl sub_00069130(int, int, int, int, int, int, int, int, int);
+
+void __cdecl sub_001C1F70(void)
+{
+    sub_00069130((int)DAT_004196DC, 8, 0, 0, 36, 0, 0, 0, 0);
+    sub_00069130((int)DAT_004196D0, 8, 0, 0, 40, 0, 0, 0, 0);
+    sub_00069130((int)DAT_004196C0, 8, 0, 0, 44, 0, 0, 0, 0);
+}
+
+// ============================================================================
+// [VERIFIED] sub_001C21D0 (0x001C21D0, 85 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_006182D0 (PC 0x006182D0), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_001C21D0.cpp --va 0x001C21D0 --bin pc --match 'sub_001C21D0'
+// bin: pc
+// va: 0x001C21D0
+// what: Registers 3 fields of a class with the script system (sub_00073780 once per field, with the field's record, kind and offset).
+// how: twin
+// unit: byte twin of xb 0x001FD6C0 (xb_001FD6C0): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Fable 5.2 (from the bytes, by its verified twin) (the xb match), carried over by port_twins.py
+
+extern "C" char DAT_0041985C[];
+extern "C" char DAT_0041986C[];
+extern "C" char DAT_0041987C[];
+extern "C" void __cdecl sub_00069130(int, int, int, int, int, int, int, int, int);
+
+void __cdecl sub_001C21D0(void)
+{
+    sub_00069130((int)DAT_0041987C, 8, 0, 0, 36, 0, 0, 0, 0);
+    sub_00069130((int)DAT_0041986C, 8, 0, 0, 40, 0, 0, 0, 0);
+    sub_00069130((int)DAT_0041985C, 6, 0, 0, 48, 0, 0, 0, 0);
+}
+
+// ============================================================================
+// [VERIFIED] sub_001C2300 (0x001C2300, 111 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_005EFD70 (PC 0x005EFD70), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_001C2300.cpp --va 0x001C2300 --bin pc --match 'sub_001C2300'
+// bin: pc
+// va: 0x001C2300
+// what: Registers 4 script fields (0x73780): SoundName, PoiName, DayTrack, NightTrack.
+// how: twin
+// unit: byte twin of xb 0x001D6E30 (xb_001D6E30): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Fable 5.2 (from the bytes) (the xb match), carried over by port_twins.py
+
+extern "C" char DAT_00419968[];
+extern "C" char DAT_00419980[];
+extern "C" char DAT_00419998[];
+extern "C" char DAT_004199A4[];
+extern "C" void __cdecl sub_00069130(int, int, int, int, int, int, int, int, int);
+
+void __cdecl sub_001C2300()
+{
+    sub_00069130((int)DAT_004199A4, 8, 0, 0, 0x24, 0, 0, 0, 0);   // "SoundName"
+    sub_00069130((int)DAT_00419998, 8, 0, 0, 0x28, 0, 0, 0, 0);   // "PoiName"
+    sub_00069130((int)DAT_00419980, 8, 0, 0, 0x2c, 0, 0, 0, 0);   // "DayTrack"
+    sub_00069130((int)DAT_00419968, 8, 0, 0, 0x30, 0, 0, 0, 0);   // "NightTrack"
+}
+
+// ============================================================================
+// [VERIFIED] sub_001C2460 (0x001C2460, 305 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_00618760 (PC 0x00618760), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_001C2460.cpp --va 0x001C2460 --bin pc --match 'sub_001C2460'
+// bin: pc
+// va: 0x001C2460
+// what: Registers 11 script fields (0x73780): AllowRun, AllowSprint, WalkForwardSpeedScale, RunForwardSpeedScale, SprintForwardSpeedScale, ... .
+// how: twin
+// unit: byte twin of xb 0x001FD950 (xb_001FD950): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Fable 5.2 (from the bytes) (the xb match), carried over by port_twins.py
+
+extern "C" char DAT_00419A8C[];
+extern "C" char DAT_00419AA8[];
+extern "C" char DAT_00419AC0[];
+extern "C" char DAT_00419AD8[];
+extern "C" char DAT_00419AF4[];
+extern "C" char DAT_00419B0C[];
+extern "C" char DAT_00419B24[];
+extern "C" char DAT_00419B3C[];
+extern "C" char DAT_00419B54[];
+extern "C" char DAT_00419B6C[];
+extern "C" char DAT_00419B78[];
+extern "C" void __cdecl sub_00069130(int, int, int, int, int, int, int, int, int);
+
+void __cdecl sub_001C2460()
+{
+    sub_00069130((int)DAT_00419B78, 4, 0, 0, 0x24, 0, 0, 0, 0);   // "AllowRun"
+    sub_00069130((int)DAT_00419B6C, 4, 0, 0, 0x25, 0, 0, 0, 0);   // "AllowSprint"
+    sub_00069130((int)DAT_00419B54, 6, 0, 0, 0x38, 0, 0, 0, 0);   // "WalkForwardSpeedScale"
+    sub_00069130((int)DAT_00419B3C, 6, 0, 0, 0x48, 0, 0, 0, 0);   // "RunForwardSpeedScale"
+    sub_00069130((int)DAT_00419B24, 6, 0, 0, 0x58, 0, 0, 0, 0);   // "SprintForwardSpeedScale"
+    sub_00069130((int)DAT_00419B0C, 6, 0, 0, 0x3c, 0, 0, 0, 0);   // "WalkBackwardSpeedScale"
+    sub_00069130((int)DAT_00419AF4, 6, 0, 0, 0x4c, 0, 0, 0, 0);   // "RunBackwardSpeedScale"
+    sub_00069130((int)DAT_00419AD8, 6, 0, 0, 0x5c, 0, 0, 0, 0);   // "SprintBackwardSpeedScale"
+    sub_00069130((int)DAT_00419AC0, 6, 0, 0, 0x40, 0, 0, 0, 0);   // "WalkSidestepSpeedScale"
+    sub_00069130((int)DAT_00419AA8, 6, 0, 0, 0x50, 0, 0, 0, 0);   // "RunSidestepSpeedScale"
+    sub_00069130((int)DAT_00419A8C, 6, 0, 0, 0x60, 0, 0, 0, 0);   // "SprintSidestepSpeedScale"
+}
+
+// ============================================================================
+// [VERIFIED] sub_001C2600 (0x001C2600, 85 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_00618980 (PC 0x00618980), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_001C2600.cpp --va 0x001C2600 --bin pc --match 'sub_001C2600'
+// bin: pc
+// va: 0x001C2600
+// what: Registers 3 fields of a class with the script system (sub_00073780 once per field, with the field's record, kind and offset).
+// how: twin
+// unit: byte twin of xb 0x001FDAF0 (xb_001FDAF0): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Fable 5.2 (from the bytes, by its verified twin) (the xb match), carried over by port_twins.py
+
+extern "C" char DAT_00419BE8[];
+extern "C" char DAT_00419BF8[];
+extern "C" char DAT_00419C08[];
+extern "C" void __cdecl sub_00069130(int, int, int, int, int, int, int, int, int);
+
+void __cdecl sub_001C2600(void)
+{
+    sub_00069130((int)DAT_00419C08, 8, 0, 0, 40, 0, 0, 0, 0);
+    sub_00069130((int)DAT_00419BF8, 8, 0, 0, 44, 0, 0, 0, 0);
+    sub_00069130((int)DAT_00419BE8, 2, 0, 0, 48, 0, 0, 0, 0);
+}
+
+// ============================================================================
+// [VERIFIED] sub_001C26C0 (0x001C26C0, 111 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_00618AC0 (PC 0x00618AC0), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_001C26C0.cpp --va 0x001C26C0 --bin pc --match 'sub_001C26C0'
+// bin: pc
+// va: 0x001C26C0
+// what: Registers 4 script fields (0x73780): Width_Base, Width_Top, Height_Base, Height_Top.
+// how: twin
+// unit: byte twin of xb 0x001FDBB0 (xb_001FDBB0): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Fable 5.2 (from the bytes) (the xb match), carried over by port_twins.py
+
+extern "C" char DAT_00419C78[];
+extern "C" char DAT_00419C84[];
+extern "C" char DAT_00419C90[];
+extern "C" char DAT_00419C9C[];
+extern "C" void __cdecl sub_00069130(int, int, int, int, int, int, int, int, int);
+
+void __cdecl sub_001C26C0()
+{
+    sub_00069130((int)DAT_00419C9C, 6, 0, 0, 0x24, 0, 0, 0, 0);   // "Width_Base"
+    sub_00069130((int)DAT_00419C90, 6, 0, 0, 0x28, 0, 0, 0, 0);   // "Width_Top"
+    sub_00069130((int)DAT_00419C84, 6, 0, 0, 0x2c, 0, 0, 0, 0);   // "Height_Base"
+    sub_00069130((int)DAT_00419C78, 6, 0, 0, 0x30, 0, 0, 0, 0);   // "Height_Top"
+}
+
+// ============================================================================
+// [VERIFIED] sub_001C2790 (0x001C2790, 221 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_00618C10 (PC 0x00618C10), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_001C2790.cpp --va 0x001C2790 --bin pc --match 'sub_001C2790'
+// bin: pc
+// va: 0x001C2790
+// what: Registers 8 script fields (0x73780): Priority, Pulse1TimeMS, Pulse1Gain1, Pulse1Gain2, Pulse2TimeMS, Pulse2Gain1, Pulse2Gain2, Loop.
+// how: twin
+// unit: byte twin of xb 0x001FDC80 (xb_001FDC80): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Fable 5.2 (from the bytes) (the xb match), carried over by port_twins.py
+
+extern "C" char DAT_00419D0C[];
+extern "C" char DAT_00419D14[];
+extern "C" char DAT_00419D20[];
+extern "C" char DAT_00419D2C[];
+extern "C" char DAT_00419D3C[];
+extern "C" char DAT_00419D48[];
+extern "C" char DAT_00419D54[];
+extern "C" char DAT_00419D64[];
+extern "C" void __cdecl sub_00069130(int, int, int, int, int, int, int, int, int);
+
+void __cdecl sub_001C2790()
+{
+    sub_00069130((int)DAT_00419D64, 2, 0, 0, 0x24, 0, 0, 0, 0);   // "Priority"
+    sub_00069130((int)DAT_00419D54, 2, 0, 0, 0x28, 0, 0, 0, 0);   // "Pulse1TimeMS"
+    sub_00069130((int)DAT_00419D48, 6, 0, 0, 0x2c, 0, 0, 0, 0);   // "Pulse1Gain1"
+    sub_00069130((int)DAT_00419D3C, 6, 0, 0, 0x30, 0, 0, 0, 0);   // "Pulse1Gain2"
+    sub_00069130((int)DAT_00419D2C, 2, 0, 0, 0x34, 0, 0, 0, 0);   // "Pulse2TimeMS"
+    sub_00069130((int)DAT_00419D20, 6, 0, 0, 0x38, 0, 0, 0, 0);   // "Pulse2Gain1"
+    sub_00069130((int)DAT_00419D14, 6, 0, 0, 0x3c, 0, 0, 0, 0);   // "Pulse2Gain2"
+    sub_00069130((int)DAT_00419D0C, 4, 0, 0, 0x40, 0, 0, 0, 0);   // "Loop"
+}
+
+// ============================================================================
 // [VERIFIED] sub_001C38D0 (0x001C38D0, 49 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -110169,6 +113168,80 @@ Class_001C4A40* Class_001C4A40::sub_001C4A40(int a1, int a2)
     m_Field22 = false;
     m_Field00 = (int)DAT_003A56B4;
     return this;
+}
+
+// ============================================================================
+// [VERIFIED] sub_001C4AC0 (0x001C4AC0, 140 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_0061B190 (PC 0x0061B190), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_001C4AC0.cpp --va 0x001C4AC0 --bin pc --match 'sub_001C4AC0'
+// bin: pc
+// va: 0x001C4AC0
+// what: Registers 5 script fields (0x73780): ModelInventory, OceanModelName, ReflectionTextureName, DetailTextureName, FoamTextureName.
+// how: twin
+// unit: byte twin of xb 0x002000A0 (xb_002000A0): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Fable 5.2 (from the bytes) (the xb match), carried over by port_twins.py
+
+extern "C" char DAT_0041ACDC[];
+extern "C" char DAT_0041ACEC[];
+extern "C" char DAT_0041AD00[];
+extern "C" char DAT_0041AD18[];
+extern "C" char DAT_0041AD28[];
+extern "C" void __cdecl sub_00069130(int, int, int, int, int, int, int, int, int);
+
+void __cdecl sub_001C4AC0()
+{
+    sub_00069130((int)DAT_0041AD28, 8, 0, 0, 0x24, 0, 0, 0, 0);   // "ModelInventory"
+    sub_00069130((int)DAT_0041AD18, 8, 0, 0, 0x28, 0, 0, 0, 0);   // "OceanModelName"
+    sub_00069130((int)DAT_0041AD00, 8, 0, 0, 0x2c, 0, 0, 0, 0);   // "ReflectionTextureName"
+    sub_00069130((int)DAT_0041ACEC, 8, 0, 0, 0x30, 0, 0, 0, 0);   // "DetailTextureName"
+    sub_00069130((int)DAT_0041ACDC, 8, 0, 0, 0x34, 0, 0, 0, 0);   // "FoamTextureName"
+}
+
+// ============================================================================
+// [VERIFIED] sub_001C4BB0 (0x001C4BB0, 331 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_0061B300 (PC 0x0061B300), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_001C4BB0.cpp --va 0x001C4BB0 --bin pc --match 'sub_001C4BB0'
+// bin: pc
+// va: 0x001C4BB0
+// what: Registers 12 script fields (0x73780): MinWaveLength, MaxWaveLength, AmplitudeRatio, WindDirectionMean, WindDirectionVariance, SpeedScaleFactor, ... .
+// how: twin
+// unit: byte twin of xb 0x00200190 (xb_00200190): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Fable 5.2 (from the bytes) (the xb match), carried over by port_twins.py
+
+extern "C" char DAT_0041AD98[];
+extern "C" char DAT_0041ADAC[];
+extern "C" char DAT_0041ADBC[];
+extern "C" char DAT_0041ADD4[];
+extern "C" char DAT_0041ADE8[];
+extern "C" char DAT_0041AE00[];
+extern "C" char DAT_0041AE14[];
+extern "C" char DAT_0041AE28[];
+extern "C" char DAT_0041AE40[];
+extern "C" char DAT_0041AE54[];
+extern "C" char DAT_0041AE64[];
+extern "C" char DAT_0041AE74[];
+extern "C" void __cdecl sub_00069130(int, int, int, int, int, int, int, int, int);
+
+void __cdecl sub_001C4BB0()
+{
+    sub_00069130((int)DAT_0041AE74, 6, 0, 0, 0x24, 0, 0, 0, 0);   // "MinWaveLength"
+    sub_00069130((int)DAT_0041AE64, 6, 0, 0, 0x28, 0, 0, 0, 0);   // "MaxWaveLength"
+    sub_00069130((int)DAT_0041AE54, 6, 0, 0, 0x2c, 0, 0, 0, 0);   // "AmplitudeRatio"
+    sub_00069130((int)DAT_0041AE40, 6, 0, 0, 0x30, 0, 0, 0, 0);   // "WindDirectionMean"
+    sub_00069130((int)DAT_0041AE28, 6, 0, 0, 0x34, 0, 0, 0, 0);   // "WindDirectionVariance"
+    sub_00069130((int)DAT_0041AE14, 6, 0, 0, 0x38, 0, 0, 0, 0);   // "SpeedScaleFactor"
+    sub_00069130((int)DAT_0041AE00, 6, 0, 0, 0x3c, 0, 0, 0, 0);   // "ReflectionRedScale"
+    sub_00069130((int)DAT_0041ADE8, 6, 0, 0, 0x40, 0, 0, 0, 0);   // "ReflectionGreenScale"
+    sub_00069130((int)DAT_0041ADD4, 6, 0, 0, 0x44, 0, 0, 0, 0);   // "ReflectionBlueScale"
+    sub_00069130((int)DAT_0041ADBC, 6, 0, 0, 0x48, 0, 0, 0, 0);   // "ReflectionAlphaScale"
+    sub_00069130((int)DAT_0041ADAC, 6, 0, 0, 0x58, 0, 0, 0, 0);   // "DetailOpacity"
+    sub_00069130((int)DAT_0041AD98, 6, 0, 0, 0x5c, 0, 0, 0, 0);   // "DetailTextureScale"
 }
 
 // ============================================================================
@@ -111030,6 +114103,1221 @@ Class_001C6280* Class_001C6280::sub_001C6280(int a1, int a2)
     m_Field00 = (int)DAT_003A5E6C;
     m_FieldE0.sub_000AABF0();
     return this;
+}
+
+// ============================================================================
+// [VERIFIED] sub_001C6CF0 (0x001C6CF0, 221 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_0061D8E0 (PC 0x0061D8E0), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_001C6CF0.cpp --va 0x001C6CF0 --bin pc --match 'sub_001C6CF0'
+// bin: pc
+// va: 0x001C6CF0
+// what: Registers 8 script fields (0x73780): noticeDistance, patrolEngageDistance, defendEngageDistance, defendWithdrawDistance, attackDistanceClose, ... .
+// how: twin
+// unit: byte twin of xb 0x002022D0 (xb_002022D0): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Fable 5.2 (from the bytes) (the xb match), carried over by port_twins.py
+
+extern "C" char DAT_0041BAC0[];
+extern "C" char DAT_0041BAD8[];
+extern "C" char DAT_0041BAF4[];
+extern "C" char DAT_0041BB08[];
+extern "C" char DAT_0041BB1C[];
+extern "C" char DAT_0041BB34[];
+extern "C" char DAT_0041BB4C[];
+extern "C" char DAT_0041BB64[];
+extern "C" void __cdecl sub_00069130(int, int, int, int, int, int, int, int, int);
+
+void __cdecl sub_001C6CF0()
+{
+    sub_00069130((int)DAT_0041BB64, 6, 0, 0, 0x24, 0, 0, 0, 0);   // "noticeDistance"
+    sub_00069130((int)DAT_0041BB4C, 6, 0, 0, 0x28, 0, 0, 0, 0);   // "patrolEngageDistance"
+    sub_00069130((int)DAT_0041BB34, 6, 0, 0, 0x2c, 0, 0, 0, 0);   // "defendEngageDistance"
+    sub_00069130((int)DAT_0041BB1C, 6, 0, 0, 0x30, 0, 0, 0, 0);   // "defendWithdrawDistance"
+    sub_00069130((int)DAT_0041BB08, 6, 0, 0, 0x34, 0, 0, 0, 0);   // "attackDistanceClose"
+    sub_00069130((int)DAT_0041BAF4, 6, 0, 0, 0x38, 0, 0, 0, 0);   // "attackDistanceFar"
+    sub_00069130((int)DAT_0041BAD8, 6, 0, 0, 0x3c, 0, 0, 0, 0);   // "attackCircleDistanceClose"
+    sub_00069130((int)DAT_0041BAC0, 6, 0, 0, 0x40, 0, 0, 0, 0);   // "attackCircleDistanceFar"
+}
+
+// ============================================================================
+// [VERIFIED] sub_001C8600 (0x001C8600, 166 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_0061F370 (PC 0x0061F370), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_001C8600.cpp --va 0x001C8600 --bin pc --match 'sub_001C8600'
+// bin: pc
+// va: 0x001C8600
+// what: Registers 6 script fields (0x73780): MaxPitchUpAngle, MaxPitchDownAngle, PitchClampHardSpringConstant, PitchClampHardDampingConstant, ... .
+// how: twin
+// unit: byte twin of xb 0x00203BE0 (xb_00203BE0): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Fable 5.2 (from the bytes) (the xb match), carried over by port_twins.py
+
+extern "C" char DAT_0041D244[];
+extern "C" char DAT_0041D264[];
+extern "C" char DAT_0041D284[];
+extern "C" char DAT_0041D2A4[];
+extern "C" char DAT_0041D2C4[];
+extern "C" char DAT_0041D2D8[];
+extern "C" void __cdecl sub_00069130(int, int, int, int, int, int, int, int, int);
+
+void __cdecl sub_001C8600()
+{
+    sub_00069130((int)DAT_0041D2D8, 6, 0, 0, 0x20, 0, 0, 0, 0);   // "MaxPitchUpAngle"
+    sub_00069130((int)DAT_0041D2C4, 6, 0, 0, 0x28, 0, 0, 0, 0);   // "MaxPitchDownAngle"
+    sub_00069130((int)DAT_0041D2A4, 6, 0, 0, 0x30, 0, 0, 0, 0);   // "PitchClampHardSpringConstant"
+    sub_00069130((int)DAT_0041D284, 6, 0, 0, 0x34, 0, 0, 0, 0);   // "PitchClampHardDampingConstant"
+    sub_00069130((int)DAT_0041D264, 6, 0, 0, 0x38, 0, 0, 0, 0);   // "PitchClampSoftSpringConstant"
+    sub_00069130((int)DAT_0041D244, 6, 0, 0, 0x3c, 0, 0, 0, 0);   // "PitchClampSoftDampingConstant"
+}
+
+// ============================================================================
+// [VERIFIED] sub_001C9180 (0x001C9180, 445 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_00620370 (PC 0x00620370), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_001C9180.cpp --va 0x001C9180 --bin pc --match 'sub_001C9180'
+// bin: pc
+// va: 0x001C9180
+// what: Registers 15 script fields (0x73780): VehicleModel1, ShadowModelName, CollidableName, CollidableBehaviourType, CollisionObjectName, ... .
+// how: twin
+// unit: byte twin of xb 0x00204760 (xb_00204760): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Fable 5.2 (from the bytes) (the xb match), carried over by port_twins.py
+
+extern "C" char DAT_0041DBDC[];
+extern "C" char DAT_0041DBEC[];
+extern "C" char DAT_0041DBFC[];
+extern "C" char DAT_0041DC0C[];
+extern "C" char DAT_0041DC1C[];
+extern "C" char DAT_0041DC2C[];
+extern "C" char DAT_0041DC40[];
+extern "C" char DAT_0041DC58[];
+extern "C" char DAT_0041DC74[];
+extern "C" char DAT_0041DC8C[];
+extern "C" char DAT_0041DCA0[];
+extern "C" char DAT_0041DCB4[];
+extern "C" char DAT_0041DCCC[];
+extern "C" char DAT_0041DCDC[];
+extern "C" char DAT_0041DCEC[];
+extern "C" void __cdecl sub_00069130(int, int, int, int, int, int, int, int, int);
+
+void __cdecl sub_001C9180()
+{
+    sub_00069130((int)DAT_0041DCEC, 8, 0, 0, 0xb4, 0, 0, 0, 0);   // "VehicleModel1"
+    sub_00069130((int)DAT_0041DCDC, 8, 0, 0, 0x4c, 0, 0, 0, 0);   // "ShadowModelName"
+    sub_00069130((int)DAT_0041DCCC, 8, 0, 0, 0x50, 0, 0, 0, 0);   // "CollidableName"
+    sub_00069130((int)DAT_0041DCB4, 8, 0, 0, 0x54, 0, 0, 0, 0);   // "CollidableBehaviourType"
+    sub_00069130((int)DAT_0041DCA0, 8, 0, 0, 0x58, 0, 0, 0, 0);   // "CollisionObjectName"
+    sub_00069130((int)DAT_0041DC8C, 8, 0, 0, 0x68, 0, 0, 0, 0);   // "LocatorSkeletonName"
+    sub_00069130((int)DAT_0041DC74, 8, 0, 0, 0xfc, 0, 0, 0, 0);   // "ShaderPropertiesName"
+    sub_00069130((int)DAT_0041DC58, 8, 0, 0, 0x100, 0, 0, 0, 0);   // "DullShaderPropertiesName"
+    sub_00069130((int)DAT_0041DC40, 8, 0, 0, 0x10c, 0, 0, 0, 0);   // "TargetingLocatorsName"
+    sub_00069130((int)DAT_0041DC2C, 8, 0, 0, 0x128, 0, 0, 0, 0);   // "ZoneMeshProperties"
+    sub_00069130((int)DAT_0041DC1C, 8, 0, 0, 0x114, 0, 0, 0, 0);   // "PluginTemplate1"
+    sub_00069130((int)DAT_0041DC0C, 8, 0, 0, 0x118, 0, 0, 0, 0);   // "PluginTemplate2"
+    sub_00069130((int)DAT_0041DBFC, 8, 0, 0, 0x11c, 0, 0, 0, 0);   // "PluginTemplate3"
+    sub_00069130((int)DAT_0041DBEC, 8, 0, 0, 0x120, 0, 0, 0, 0);   // "PluginTemplate4"
+    sub_00069130((int)DAT_0041DBDC, 8, 0, 0, 0x124, 0, 0, 0, 0);   // "PluginTemplate5"
+}
+
+// ============================================================================
+// [VERIFIED] sub_001C9540 (0x001C9540, 815 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_006208B0 (PC 0x006208B0), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_001C9540.cpp --va 0x001C9540 --bin pc --match 'sub_001C9540'
+// bin: pc
+// va: 0x001C9540
+// what: Registers 29 script fields (0x73780): GenericADamageFactor, GenericBDamageFactor, GenericCDamageFactor, GenericDDamageFactor, GenericEDamageFactor, ... .
+// how: twin
+// unit: byte twin of xb 0x00204B20 (xb_00204B20): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Fable 5.2 (from the bytes) (the xb match), carried over by port_twins.py
+
+extern "C" char DAT_0041DFF4[];
+extern "C" char DAT_0041E008[];
+extern "C" char DAT_0041E020[];
+extern "C" char DAT_0041E038[];
+extern "C" char DAT_0041E050[];
+extern "C" char DAT_0041E068[];
+extern "C" char DAT_0041E080[];
+extern "C" char DAT_0041E098[];
+extern "C" char DAT_0041E0AC[];
+extern "C" char DAT_0041E0C0[];
+extern "C" char DAT_0041E0D4[];
+extern "C" char DAT_0041E0E8[];
+extern "C" char DAT_0041E100[];
+extern "C" char DAT_0041E118[];
+extern "C" char DAT_0041E130[];
+extern "C" char DAT_0041E148[];
+extern "C" char DAT_0041E160[];
+extern "C" char DAT_0041E178[];
+extern "C" char DAT_0041E190[];
+extern "C" char DAT_0041E1A8[];
+extern "C" char DAT_0041E1C0[];
+extern "C" char DAT_0041E1D8[];
+extern "C" char DAT_0041E1F0[];
+extern "C" char DAT_0041E208[];
+extern "C" char DAT_0041E220[];
+extern "C" char DAT_0041E238[];
+extern "C" char DAT_0041E250[];
+extern "C" char DAT_0041E268[];
+extern "C" char DAT_0041E280[];
+extern "C" void __cdecl sub_00069130(int, int, int, int, int, int, int, int, int);
+
+void __cdecl sub_001C9540()
+{
+    sub_00069130((int)DAT_0041E280, 6, 0, 0, 0x20, 0, 0, 0, 0);   // "GenericADamageFactor"
+    sub_00069130((int)DAT_0041E268, 6, 0, 0, 0x24, 0, 0, 0, 0);   // "GenericBDamageFactor"
+    sub_00069130((int)DAT_0041E250, 6, 0, 0, 0x28, 0, 0, 0, 0);   // "GenericCDamageFactor"
+    sub_00069130((int)DAT_0041E238, 6, 0, 0, 0x2c, 0, 0, 0, 0);   // "GenericDDamageFactor"
+    sub_00069130((int)DAT_0041E220, 6, 0, 0, 0x30, 0, 0, 0, 0);   // "GenericEDamageFactor"
+    sub_00069130((int)DAT_0041E208, 6, 0, 0, 0x34, 0, 0, 0, 0);   // "GenericFDamageFactor"
+    sub_00069130((int)DAT_0041E1F0, 6, 0, 0, 0x38, 0, 0, 0, 0);   // "GenericGDamageFactor"
+    sub_00069130((int)DAT_0041E1D8, 6, 0, 0, 0x3c, 0, 0, 0, 0);   // "GenericHDamageFactor"
+    sub_00069130((int)DAT_0041E1C0, 6, 0, 0, 0x40, 0, 0, 0, 0);   // "GenericIDamageFactor"
+    sub_00069130((int)DAT_0041E1A8, 6, 0, 0, 0x44, 0, 0, 0, 0);   // "GenericJDamageFactor"
+    sub_00069130((int)DAT_0041E190, 6, 0, 0, 0x48, 0, 0, 0, 0);   // "GenericKDamageFactor"
+    sub_00069130((int)DAT_0041E178, 6, 0, 0, 0x4c, 0, 0, 0, 0);   // "GenericLDamageFactor"
+    sub_00069130((int)DAT_0041E160, 6, 0, 0, 0x50, 0, 0, 0, 0);   // "FDQuarterDamageFactor"
+    sub_00069130((int)DAT_0041E148, 6, 0, 0, 0x54, 0, 0, 0, 0);   // "RDQuarterDamageFactor"
+    sub_00069130((int)DAT_0041E130, 6, 0, 0, 0x58, 0, 0, 0, 0);   // "FPQuarterDamageFactor"
+    sub_00069130((int)DAT_0041E118, 6, 0, 0, 0x5c, 0, 0, 0, 0);   // "RPQuarterDamageFactor"
+    sub_00069130((int)DAT_0041E100, 6, 0, 0, 0x60, 0, 0, 0, 0);   // "FrontBumperDamageFactor"
+    sub_00069130((int)DAT_0041E0E8, 6, 0, 0, 0x64, 0, 0, 0, 0);   // "RearBumperDamageFactor"
+    sub_00069130((int)DAT_0041E0D4, 6, 0, 0, 0x68, 0, 0, 0, 0);   // "DDoorDamageFactor"
+    sub_00069130((int)DAT_0041E0C0, 6, 0, 0, 0x6c, 0, 0, 0, 0);   // "PDoorDamageFactor"
+    sub_00069130((int)DAT_0041E0AC, 6, 0, 0, 0x70, 0, 0, 0, 0);   // "HoodDamageFactor"
+    sub_00069130((int)DAT_0041E098, 6, 0, 0, 0x74, 0, 0, 0, 0);   // "TrunkDamageFactor"
+    sub_00069130((int)DAT_0041E080, 6, 0, 0, 0x78, 0, 0, 0, 0);   // "FDWindowDamageFactor"
+    sub_00069130((int)DAT_0041E068, 6, 0, 0, 0x7c, 0, 0, 0, 0);   // "FPWindowDamageFactor"
+    sub_00069130((int)DAT_0041E050, 6, 0, 0, 0x80, 0, 0, 0, 0);   // "RDWindowDamageFactor"
+    sub_00069130((int)DAT_0041E038, 6, 0, 0, 0x84, 0, 0, 0, 0);   // "RPWindowDamageFactor"
+    sub_00069130((int)DAT_0041E020, 6, 0, 0, 0x88, 0, 0, 0, 0);   // "WindshieldDamageFactor"
+    sub_00069130((int)DAT_0041E008, 6, 0, 0, 0x8c, 0, 0, 0, 0);   // "RearWindowDamageFactor"
+    sub_00069130((int)DAT_0041DFF4, 6, 0, 0, 0x90, 0, 0, 0, 0);   // "RoofDamageFactor"
+}
+
+// ============================================================================
+// [VERIFIED] sub_001CA8C0 (0x001CA8C0, 140 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_00621DF0 (PC 0x00621DF0), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_001CA8C0.cpp --va 0x001CA8C0 --bin pc --match 'sub_001CA8C0'
+// bin: pc
+// va: 0x001CA8C0
+// what: Registers 5 script fields (0x73780): FrictionCoefficient, RestitutionCoefficient, TangentialRestitutionCoefficient, LinearRestDetectionThreshold, ... .
+// how: twin
+// unit: byte twin of xb 0x00205E60 (xb_00205E60): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Fable 5.2 (from the bytes) (the xb match), carried over by port_twins.py
+
+extern "C" char DAT_0041EEB0[];
+extern "C" char DAT_0041EED0[];
+extern "C" char DAT_0041EEF0[];
+extern "C" char DAT_0041EF14[];
+extern "C" char DAT_0041EF2C[];
+extern "C" void __cdecl sub_00069130(int, int, int, int, int, int, int, int, int);
+
+void __cdecl sub_001CA8C0()
+{
+    sub_00069130((int)DAT_0041EF2C, 6, 0, 0, 0x24, 0, 0, 0, 0);   // "FrictionCoefficient"
+    sub_00069130((int)DAT_0041EF14, 6, 0, 0, 0x28, 0, 0, 0, 0);   // "RestitutionCoefficient"
+    sub_00069130((int)DAT_0041EEF0, 6, 0, 0, 0x2c, 0, 0, 0, 0);   // "TangentialRestitutionCoefficient"
+    sub_00069130((int)DAT_0041EED0, 6, 0, 0, 0x30, 0, 0, 0, 0);   // "LinearRestDetectionThreshold"
+    sub_00069130((int)DAT_0041EEB0, 6, 0, 0, 0x34, 0, 0, 0, 0);   // "AngularRestDetectionThreshold"
+}
+
+// ============================================================================
+// [VERIFIED] sub_001CA950 (0x001CA950, 195 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_00621E80 (PC 0x00621E80), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_001CA950.cpp --va 0x001CA950 --bin pc --match 'sub_001CA950'
+// bin: pc
+// va: 0x001CA950
+// what: Registers 7 script fields (0x73780): MaxForwardSpeedKmh, MaxReverseSpeedKmh, MaxForwardThrustScale, MaxReverseThrustScale, MaxBrakeScale, ... .
+// how: twin
+// unit: byte twin of xb 0x00205EF0 (xb_00205EF0): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Fable 5.2 (from the bytes) (the xb match), carried over by port_twins.py
+
+extern "C" char DAT_0041EF40[];
+extern "C" char DAT_0041EF54[];
+extern "C" char DAT_0041EF68[];
+extern "C" char DAT_0041EF78[];
+extern "C" char DAT_0041EF90[];
+extern "C" char DAT_0041EFA8[];
+extern "C" char DAT_0041EFBC[];
+extern "C" void __cdecl sub_00069130(int, int, int, int, int, int, int, int, int);
+
+void __cdecl sub_001CA950()
+{
+    sub_00069130((int)DAT_0041EFBC, 6, 0, 0, 0x24, 0, 0, 0, 0);   // "MaxForwardSpeedKmh"
+    sub_00069130((int)DAT_0041EFA8, 6, 0, 0, 0x2c, 0, 0, 0, 0);   // "MaxReverseSpeedKmh"
+    sub_00069130((int)DAT_0041EF90, 6, 0, 0, 0x30, 0, 0, 0, 0);   // "MaxForwardThrustScale"
+    sub_00069130((int)DAT_0041EF78, 6, 0, 0, 0x34, 0, 0, 0, 0);   // "MaxReverseThrustScale"
+    sub_00069130((int)DAT_0041EF68, 6, 0, 0, 0x38, 0, 0, 0, 0);   // "MaxBrakeScale"
+    sub_00069130((int)DAT_0041EF54, 6, 0, 0, 0x40, 0, 0, 0, 0);   // "MaxYawSpeedDegrees"
+    sub_00069130((int)DAT_0041EF40, 6, 0, 0, 0x44, 0, 0, 0, 0);   // "SteeringTorqueScale"
+}
+
+// ============================================================================
+// [VERIFIED] sub_001CAA20 (0x001CAA20, 221 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_00621F50 (PC 0x00621F50), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_001CAA20.cpp --va 0x001CAA20 --bin pc --match 'sub_001CAA20'
+// bin: pc
+// va: 0x001CAA20
+// what: Registers 8 script fields (0x73780): UpwardImpulseScale, ForwardImpulseScale, PitchImpulseScale, MinRollImpulseScale, MaxRollImpulseScale, ... .
+// how: twin
+// unit: byte twin of xb 0x00205FC0 (xb_00205FC0): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Fable 5.2 (from the bytes) (the xb match), carried over by port_twins.py
+
+extern "C" char DAT_0041F00C[];
+extern "C" char DAT_0041F024[];
+extern "C" char DAT_0041F040[];
+extern "C" char DAT_0041F05C[];
+extern "C" char DAT_0041F070[];
+extern "C" char DAT_0041F084[];
+extern "C" char DAT_0041F098[];
+extern "C" char DAT_0041F0AC[];
+extern "C" void __cdecl sub_00069130(int, int, int, int, int, int, int, int, int);
+
+void __cdecl sub_001CAA20()
+{
+    sub_00069130((int)DAT_0041F0AC, 6, 0, 0, 0x20, 0, 0, 0, 0);   // "UpwardImpulseScale"
+    sub_00069130((int)DAT_0041F098, 6, 0, 0, 0x24, 0, 0, 0, 0);   // "ForwardImpulseScale"
+    sub_00069130((int)DAT_0041F084, 6, 0, 0, 0x28, 0, 0, 0, 0);   // "PitchImpulseScale"
+    sub_00069130((int)DAT_0041F070, 6, 0, 0, 0x2c, 0, 0, 0, 0);   // "MinRollImpulseScale"
+    sub_00069130((int)DAT_0041F05C, 6, 0, 0, 0x30, 0, 0, 0, 0);   // "MaxRollImpulseScale"
+    sub_00069130((int)DAT_0041F040, 6, 0, 0, 0x34, 0, 0, 0, 0);   // "ExplosionForwardOffsetScale"
+    sub_00069130((int)DAT_0041F024, 6, 0, 0, 0x38, 0, 0, 0, 0);   // "ExplosionUpwardOffsetScale"
+    sub_00069130((int)DAT_0041F00C, 6, 0, 0, 0x3c, 0, 0, 0, 0);   // "SeveredPartImpulseScale"
+}
+
+// ============================================================================
+// [VERIFIED] sub_001CAB00 (0x001CAB00, 360 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_00622030 (PC 0x00622030), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_001CAB00.cpp --va 0x001CAB00 --bin pc --match 'sub_001CAB00'
+// bin: pc
+// va: 0x001CAB00
+// what: Registers 13 script fields (0x73780): SuspensionLimit, SuspensionYOffset, MaxCompressedSpringScale, CompressPoint, StretchPoint, ... .
+// how: twin
+// unit: byte twin of xb 0x002060A0 (xb_002060A0): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Fable 5.2 (from the bytes) (the xb match), carried over by port_twins.py
+
+extern "C" char DAT_0041F0C0[];
+extern "C" char DAT_0041F0D4[];
+extern "C" char DAT_0041F0E8[];
+extern "C" char DAT_0041F0FC[];
+extern "C" char DAT_0041F114[];
+extern "C" char DAT_0041F134[];
+extern "C" char DAT_0041F154[];
+extern "C" char DAT_0041F170[];
+extern "C" char DAT_0041F18C[];
+extern "C" char DAT_0041F19C[];
+extern "C" char DAT_0041F1AC[];
+extern "C" char DAT_0041F1C8[];
+extern "C" char DAT_0041F1DC[];
+extern "C" void __cdecl sub_00069130(int, int, int, int, int, int, int, int, int);
+
+void __cdecl sub_001CAB00()
+{
+    sub_00069130((int)DAT_0041F1DC, 6, 0, 0, 0x20, 0, 0, 0, 0);   // "SuspensionLimit"
+    sub_00069130((int)DAT_0041F1C8, 6, 0, 0, 0x24, 0, 0, 0, 0);   // "SuspensionYOffset"
+    sub_00069130((int)DAT_0041F1AC, 6, 0, 0, 0x28, 0, 0, 0, 0);   // "MaxCompressedSpringScale"
+    sub_00069130((int)DAT_0041F19C, 6, 0, 0, 0x2c, 0, 0, 0, 0);   // "CompressPoint"
+    sub_00069130((int)DAT_0041F18C, 6, 0, 0, 0x30, 0, 0, 0, 0);   // "StretchPoint"
+    sub_00069130((int)DAT_0041F170, 6, 0, 0, 0x34, 0, 0, 0, 0);   // "SpringScaleAtCompressPoint"
+    sub_00069130((int)DAT_0041F154, 6, 0, 0, 0x38, 0, 0, 0, 0);   // "SpringScaleAtStretchPoint"
+    sub_00069130((int)DAT_0041F134, 6, 0, 0, 0x3c, 0, 0, 0, 0);   // "SuspensionCompressDampingScale"
+    sub_00069130((int)DAT_0041F114, 6, 0, 0, 0x40, 0, 0, 0, 0);   // "SuspensionStretchDampingScale"
+    sub_00069130((int)DAT_0041F0FC, 6, 0, 0, 0x44, 0, 0, 0, 0);   // "SuspensionPitchScale"
+    sub_00069130((int)DAT_0041F0E8, 6, 0, 0, 0x48, 0, 0, 0, 0);   // "SuspensionRollScale"
+    sub_00069130((int)DAT_0041F0D4, 6, 0, 0, 0x4c, 0, 0, 0, 0);   // "PitchDampingScale"
+    sub_00069130((int)DAT_0041F0C0, 6, 0, 0, 0x50, 0, 0, 0, 0);   // "RollDampingScale"
+}
+
+// ============================================================================
+// [VERIFIED] sub_001CAC70 (0x001CAC70, 166 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_006221A0 (PC 0x006221A0), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_001CAC70.cpp --va 0x001CAC70 --bin pc --match 'sub_001CAC70'
+// bin: pc
+// va: 0x001CAC70
+// what: Registers 6 script fields (0x73780): MaxDepth, TimeDelayBeforeSinking, TimeToReachMaxDepth, MaxPitchAngleDegrees, MaxRollAngleDegrees, ... .
+// how: twin
+// unit: byte twin of xb 0x00206210 (xb_00206210): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Fable 5.2 (from the bytes) (the xb match), carried over by port_twins.py
+
+extern "C" char DAT_0041F1EC[];
+extern "C" char DAT_0041F208[];
+extern "C" char DAT_0041F21C[];
+extern "C" char DAT_0041F234[];
+extern "C" char DAT_0041F248[];
+extern "C" char DAT_0041F260[];
+extern "C" void __cdecl sub_00069130(int, int, int, int, int, int, int, int, int);
+
+void __cdecl sub_001CAC70()
+{
+    sub_00069130((int)DAT_0041F260, 6, 0, 0, 0x20, 0, 0, 0, 0);   // "MaxDepth"
+    sub_00069130((int)DAT_0041F248, 6, 0, 0, 0x24, 0, 0, 0, 0);   // "TimeDelayBeforeSinking"
+    sub_00069130((int)DAT_0041F234, 6, 0, 0, 0x28, 0, 0, 0, 0);   // "TimeToReachMaxDepth"
+    sub_00069130((int)DAT_0041F21C, 6, 0, 0, 0x30, 0, 0, 0, 0);   // "MaxPitchAngleDegrees"
+    sub_00069130((int)DAT_0041F208, 6, 0, 0, 0x34, 0, 0, 0, 0);   // "MaxRollAngleDegrees"
+    sub_00069130((int)DAT_0041F1EC, 6, 0, 0, 0x38, 0, 0, 0, 0);   // "TimeToReachMaxPitchAndRoll"
+}
+
+// ============================================================================
+// [VERIFIED] sub_001CAD20 (0x001CAD20, 111 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_00622250 (PC 0x00622250), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_001CAD20.cpp --va 0x001CAD20 --bin pc --match 'sub_001CAD20'
+// bin: pc
+// va: 0x001CAD20
+// what: Registers 4 script fields (0x73780): BuoyancySuspensionProperties, BuoyancyFeedbackProperties, MaxHorizontalDragScale, MaxHorizontalSpeed.
+// how: twin
+// unit: byte twin of xb 0x002062C0 (xb_002062C0): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Fable 5.2 (from the bytes) (the xb match), carried over by port_twins.py
+
+extern "C" char DAT_0041F26C[];
+extern "C" char DAT_0041F280[];
+extern "C" char DAT_0041F298[];
+extern "C" char DAT_0041F2B4[];
+extern "C" void __cdecl sub_00069130(int, int, int, int, int, int, int, int, int);
+
+void __cdecl sub_001CAD20()
+{
+    sub_00069130((int)DAT_0041F2B4, 8, 0, 0, 0x34, 0, 0, 0, 0);   // "BuoyancySuspensionProperties"
+    sub_00069130((int)DAT_0041F298, 8, 0, 0, 0x3c, 0, 0, 0, 0);   // "BuoyancyFeedbackProperties"
+    sub_00069130((int)DAT_0041F280, 6, 0, 0, 0x28, 0, 0, 0, 0);   // "MaxHorizontalDragScale"
+    sub_00069130((int)DAT_0041F26C, 6, 0, 0, 0x2c, 0, 0, 0, 0);   // "MaxHorizontalSpeed"
+}
+
+// ============================================================================
+// [VERIFIED] sub_001CB0F0 (0x001CB0F0, 148 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_00206600 (0x00206600), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/xb_001CB0F0.cpp --va 0x001CB0F0 --bin xb --match 'sub_001CB0F0'
+// bin: xb
+// va: 0x001CB0F0
+// what: Registers 4 script fields (0x73780): MinFeedbackScale, MinFeedbackName, MaxFeedbackScale, MaxFeedbackName.
+// unit: script field registration
+// tool: Claude Fable 5.2 (from the bytes)
+
+extern "C" char sub_001D1A50[];
+extern "C" char DAT_0037CD30[];
+extern "C" char DAT_0041F534[];
+extern "C" char DAT_0041F55C[];
+extern "C" char DAT_0041F568[];
+extern "C" char DAT_0041F578[];
+extern "C" char DAT_0041F58C[];
+extern "C" char DAT_0041F59C[];
+extern "C" void __cdecl sub_00069130(int, int, int, int, int, int, int, int, int);
+extern "C" void __cdecl sub_0002B000(int, int, int, int, int, int, int);
+
+void __cdecl sub_001CB0F0()
+{
+    sub_00069130((int)DAT_0041F59C, 6, 0, 0, 0x28, 0, 0, 0, 0);   // "MinFeedbackScale"
+    sub_00069130((int)DAT_0041F58C, 8, 0, 0, 0x30, 0, 0, 0, 0);   // "MinFeedbackName"
+    sub_00069130((int)DAT_0041F578, 6, 0, 0, 0x2c, 0, 0, 0, 0);   // "MaxFeedbackScale"
+    sub_00069130((int)DAT_0041F568, 8, 0, 0, 0x34, 0, 0, 0, 0);   // "MaxFeedbackName"
+    sub_0002B000((int)DAT_0041F534, (int)DAT_0041F55C, (int)DAT_0037CD30, (int)sub_001D1A50, 3, 3, (int)DAT_0037CD30);
+}
+
+// ============================================================================
+// [VERIFIED] sub_001CB340 (0x001CB340, 166 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_00622BF0 (PC 0x00622BF0), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_001CB340.cpp --va 0x001CB340 --bin pc --match 'sub_001CB340'
+// bin: pc
+// va: 0x001CB340
+// what: Registers 6 script fields (0x73780): flappingOffsetAngle, minFlappingAngle, maxFlappingAngle, momentOfInertia, springConstant, dampingConstant.
+// how: twin
+// unit: byte twin of xb 0x00206850 (xb_00206850): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Fable 5.2 (from the bytes) (the xb match), carried over by port_twins.py
+
+extern "C" char DAT_0041F81C[];
+extern "C" char DAT_0041F82C[];
+extern "C" char DAT_0041F83C[];
+extern "C" char DAT_0041F84C[];
+extern "C" char DAT_0041F860[];
+extern "C" char DAT_0041F874[];
+extern "C" void __cdecl sub_00069130(int, int, int, int, int, int, int, int, int);
+
+void __cdecl sub_001CB340()
+{
+    sub_00069130((int)DAT_0041F874, 6, 0, 0, 0x24, 0, 0, 0, 0);   // "flappingOffsetAngle"
+    sub_00069130((int)DAT_0041F860, 6, 0, 0, 0x2c, 0, 0, 0, 0);   // "minFlappingAngle"
+    sub_00069130((int)DAT_0041F84C, 6, 0, 0, 0x34, 0, 0, 0, 0);   // "maxFlappingAngle"
+    sub_00069130((int)DAT_0041F83C, 6, 0, 0, 0x38, 0, 0, 0, 0);   // "momentOfInertia"
+    sub_00069130((int)DAT_0041F82C, 6, 0, 0, 0x3c, 0, 0, 0, 0);   // "springConstant"
+    sub_00069130((int)DAT_0041F81C, 6, 0, 0, 0x40, 0, 0, 0, 0);   // "dampingConstant"
+}
+
+// ============================================================================
+// [VERIFIED] sub_001CB520 (0x001CB520, 276 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_00622DD0 (PC 0x00622DD0), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_001CB520.cpp --va 0x001CB520 --bin pc --match 'sub_001CB520'
+// bin: pc
+// va: 0x001CB520
+// what: Registers 10 script fields (0x73780): maxDamageValue, percentDamageInterval, HeadOnDamageMinSpeed, HeadOnMinDamage, HeadOnDamageMaxSpeed, ... .
+// how: twin
+// unit: byte twin of xb 0x00206A30 (xb_00206A30): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Fable 5.2 (from the bytes) (the xb match), carried over by port_twins.py
+
+extern "C" char DAT_0041F9D0[];
+extern "C" char DAT_0041F9E8[];
+extern "C" char DAT_0041FA00[];
+extern "C" char DAT_0041FA18[];
+extern "C" char DAT_0041FA30[];
+extern "C" char DAT_0041FA40[];
+extern "C" char DAT_0041FA58[];
+extern "C" char DAT_0041FA68[];
+extern "C" char DAT_0041FA80[];
+extern "C" char DAT_0041FA98[];
+extern "C" void __cdecl sub_00069130(int, int, int, int, int, int, int, int, int);
+
+void __cdecl sub_001CB520()
+{
+    sub_00069130((int)DAT_0041FA98, 6, 0, 0, 0x20, 0, 0, 0, 0);   // "maxDamageValue"
+    sub_00069130((int)DAT_0041FA80, 6, 0, 0, 0x28, 0, 0, 0, 0);   // "percentDamageInterval"
+    sub_00069130((int)DAT_0041FA68, 6, 0, 0, 0x2c, 0, 0, 0, 0);   // "HeadOnDamageMinSpeed"
+    sub_00069130((int)DAT_0041FA58, 6, 0, 0, 0x34, 0, 0, 0, 0);   // "HeadOnMinDamage"
+    sub_00069130((int)DAT_0041FA40, 6, 0, 0, 0x38, 0, 0, 0, 0);   // "HeadOnDamageMaxSpeed"
+    sub_00069130((int)DAT_0041FA30, 6, 0, 0, 0x40, 0, 0, 0, 0);   // "HeadOnMaxDamage"
+    sub_00069130((int)DAT_0041FA18, 6, 0, 0, 0x44, 0, 0, 0, 0);   // "SlidingDamageMinSpeed"
+    sub_00069130((int)DAT_0041FA00, 6, 0, 0, 0x4c, 0, 0, 0, 0);   // "SlidingMinDamageRate"
+    sub_00069130((int)DAT_0041F9E8, 6, 0, 0, 0x50, 0, 0, 0, 0);   // "SlidingDamageMaxSpeed"
+    sub_00069130((int)DAT_0041F9D0, 6, 0, 0, 0x58, 0, 0, 0, 0);   // "SlidingMaxDamageRate"
+}
+
+// ============================================================================
+// [VERIFIED] sub_001CB9A0 (0x001CB9A0, 166 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_00623250 (PC 0x00623250), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_001CB9A0.cpp --va 0x001CB9A0 --bin pc --match 'sub_001CB9A0'
+// bin: pc
+// va: 0x001CB9A0
+// what: Registers 6 script fields (0x73780): mass, severeAtHealth, verticalImpulseOnSevere, horizontalImpulseOnSevere, angularImpulseOnSevere, physicsTemplate.
+// how: twin
+// unit: byte twin of xb 0x00206EB0 (xb_00206EB0): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Fable 5.2 (from the bytes) (the xb match), carried over by port_twins.py
+
+extern "C" char DAT_0041FDC0[];
+extern "C" char DAT_0041FDD0[];
+extern "C" char DAT_0041FDE8[];
+extern "C" char DAT_0041FE04[];
+extern "C" char DAT_0041FE1C[];
+extern "C" char DAT_0041FE2C[];
+extern "C" void __cdecl sub_00069130(int, int, int, int, int, int, int, int, int);
+
+void __cdecl sub_001CB9A0()
+{
+    sub_00069130((int)DAT_0041FE2C, 6, 0, 0, 0x20, 0, 0, 0, 0);   // "mass"
+    sub_00069130((int)DAT_0041FE1C, 6, 0, 0, 0x38, 0, 0, 0, 0);   // "severeAtHealth"
+    sub_00069130((int)DAT_0041FE04, 6, 0, 0, 0x3c, 0, 0, 0, 0);   // "verticalImpulseOnSevere"
+    sub_00069130((int)DAT_0041FDE8, 6, 0, 0, 0x40, 0, 0, 0, 0);   // "horizontalImpulseOnSevere"
+    sub_00069130((int)DAT_0041FDD0, 6, 0, 0, 0x44, 0, 0, 0, 0);   // "angularImpulseOnSevere"
+    sub_00069130((int)DAT_0041FDC0, 8, 0, 0, 0x48, 0, 0, 0, 0);   // "physicsTemplate"
+}
+
+// ============================================================================
+// [VERIFIED] sub_001CC1D0 (0x001CC1D0, 2632 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_00623A80 (PC 0x00623A80), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_001CC1D0.cpp --va 0x001CC1D0 --bin pc --match 'sub_001CC1D0'
+// bin: pc
+// va: 0x001CC1D0
+// what: Registers 87 script fields (0x73780): GenericADestroyEffect, GenericBDestroyEffect, GenericCDestroyEffect, GenericDDestroyEffect, ... .
+// how: twin
+// unit: byte twin of xb 0x002076E0 (xb_002076E0): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Fable 5.2 (from the bytes) (the xb match), carried over by port_twins.py
+
+extern "C" char DAT_00420378[];
+extern "C" char DAT_00420394[];
+extern "C" char DAT_004203B4[];
+extern "C" char DAT_004203D4[];
+extern "C" char DAT_004203F4[];
+extern "C" char DAT_00420414[];
+extern "C" char DAT_00420434[];
+extern "C" char DAT_00420454[];
+extern "C" char DAT_00420470[];
+extern "C" char DAT_0042048C[];
+extern "C" char DAT_004204A8[];
+extern "C" char DAT_004204C4[];
+extern "C" char DAT_004204E4[];
+extern "C" char DAT_00420504[];
+extern "C" char DAT_00420524[];
+extern "C" char DAT_00420544[];
+extern "C" char DAT_00420564[];
+extern "C" char DAT_00420584[];
+extern "C" char DAT_004205A4[];
+extern "C" char DAT_004205C4[];
+extern "C" char DAT_004205E4[];
+extern "C" char DAT_00420604[];
+extern "C" char DAT_00420624[];
+extern "C" char DAT_00420644[];
+extern "C" char DAT_00420664[];
+extern "C" char DAT_00420684[];
+extern "C" char DAT_004206A4[];
+extern "C" char DAT_004206C4[];
+extern "C" char DAT_004206E4[];
+extern "C" char DAT_00420704[];
+extern "C" char DAT_00420718[];
+extern "C" char DAT_00420730[];
+extern "C" char DAT_00420748[];
+extern "C" char DAT_00420760[];
+extern "C" char DAT_00420778[];
+extern "C" char DAT_00420790[];
+extern "C" char DAT_004207A8[];
+extern "C" char DAT_004207BC[];
+extern "C" char DAT_004207D0[];
+extern "C" char DAT_004207E4[];
+extern "C" char DAT_004207F8[];
+extern "C" char DAT_00420810[];
+extern "C" char DAT_00420828[];
+extern "C" char DAT_00420840[];
+extern "C" char DAT_00420858[];
+extern "C" char DAT_00420870[];
+extern "C" char DAT_00420888[];
+extern "C" char DAT_004208A0[];
+extern "C" char DAT_004208B8[];
+extern "C" char DAT_004208D0[];
+extern "C" char DAT_004208E8[];
+extern "C" char DAT_00420900[];
+extern "C" char DAT_00420918[];
+extern "C" char DAT_00420930[];
+extern "C" char DAT_00420948[];
+extern "C" char DAT_00420960[];
+extern "C" char DAT_00420978[];
+extern "C" char DAT_00420990[];
+extern "C" char DAT_004209A8[];
+extern "C" char DAT_004209BC[];
+extern "C" char DAT_004209D4[];
+extern "C" char DAT_004209EC[];
+extern "C" char DAT_00420A04[];
+extern "C" char DAT_00420A1C[];
+extern "C" char DAT_00420A34[];
+extern "C" char DAT_00420A4C[];
+extern "C" char DAT_00420A60[];
+extern "C" char DAT_00420A74[];
+extern "C" char DAT_00420A88[];
+extern "C" char DAT_00420A9C[];
+extern "C" char DAT_00420AB4[];
+extern "C" char DAT_00420AD0[];
+extern "C" char DAT_00420AE8[];
+extern "C" char DAT_00420B00[];
+extern "C" char DAT_00420B18[];
+extern "C" char DAT_00420B30[];
+extern "C" char DAT_00420B48[];
+extern "C" char DAT_00420B60[];
+extern "C" char DAT_00420B78[];
+extern "C" char DAT_00420B90[];
+extern "C" char DAT_00420BA8[];
+extern "C" char DAT_00420BC0[];
+extern "C" char DAT_00420BD8[];
+extern "C" char DAT_00420BF0[];
+extern "C" char DAT_00420C08[];
+extern "C" char DAT_00420C20[];
+extern "C" char DAT_00420C38[];
+extern "C" void __cdecl sub_00069130(int, int, int, int, int, int, int, int, int);
+
+void __cdecl sub_001CC1D0()
+{
+    sub_00069130((int)DAT_00420C38, 8, 0, 0, 0x188, 0, 0, 0, 0);   // "GenericADestroyEffect"
+    sub_00069130((int)DAT_00420C20, 8, 0, 0, 0x198, 0, 0, 0, 0);   // "GenericBDestroyEffect"
+    sub_00069130((int)DAT_00420C08, 8, 0, 0, 0x1a8, 0, 0, 0, 0);   // "GenericCDestroyEffect"
+    sub_00069130((int)DAT_00420BF0, 8, 0, 0, 0x1b8, 0, 0, 0, 0);   // "GenericDDestroyEffect"
+    sub_00069130((int)DAT_00420BD8, 8, 0, 0, 0x1c8, 0, 0, 0, 0);   // "GenericEDestroyEffect"
+    sub_00069130((int)DAT_00420BC0, 8, 0, 0, 0x1d8, 0, 0, 0, 0);   // "GenericFDestroyEffect"
+    sub_00069130((int)DAT_00420BA8, 8, 0, 0, 0x1e8, 0, 0, 0, 0);   // "GenericGDestroyEffect"
+    sub_00069130((int)DAT_00420B90, 8, 0, 0, 0x1f8, 0, 0, 0, 0);   // "GenericHDestroyEffect"
+    sub_00069130((int)DAT_00420B78, 8, 0, 0, 0x208, 0, 0, 0, 0);   // "GenericIDestroyEffect"
+    sub_00069130((int)DAT_00420B60, 8, 0, 0, 0x218, 0, 0, 0, 0);   // "GenericJDestroyEffect"
+    sub_00069130((int)DAT_00420B48, 8, 0, 0, 0x228, 0, 0, 0, 0);   // "GenericKDestroyEffect"
+    sub_00069130((int)DAT_00420B30, 8, 0, 0, 0x238, 0, 0, 0, 0);   // "GenericLDestroyEffect"
+    sub_00069130((int)DAT_00420B18, 8, 0, 0, 0x248, 0, 0, 0, 0);   // "FDQuarterDestroyEffect"
+    sub_00069130((int)DAT_00420B00, 8, 0, 0, 0x258, 0, 0, 0, 0);   // "RDQuarterDestroyEffect"
+    sub_00069130((int)DAT_00420AE8, 8, 0, 0, 0x268, 0, 0, 0, 0);   // "FPQuarterDestroyEffect"
+    sub_00069130((int)DAT_00420AD0, 8, 0, 0, 0x278, 0, 0, 0, 0);   // "RPQuarterDestroyEffect"
+    sub_00069130((int)DAT_00420AB4, 8, 0, 0, 0x288, 0, 0, 0, 0);   // "FrontBumperDestroyEffect"
+    sub_00069130((int)DAT_00420A9C, 8, 0, 0, 0x298, 0, 0, 0, 0);   // "RearBumperDestroyEffect"
+    sub_00069130((int)DAT_00420A88, 8, 0, 0, 0x2a8, 0, 0, 0, 0);   // "DDoorDestroyEffect"
+    sub_00069130((int)DAT_00420A74, 8, 0, 0, 0x2b8, 0, 0, 0, 0);   // "PDoorDestroyEffect"
+    sub_00069130((int)DAT_00420A60, 8, 0, 0, 0x2c8, 0, 0, 0, 0);   // "HoodDestroyEffect"
+    sub_00069130((int)DAT_00420A4C, 8, 0, 0, 0x2d8, 0, 0, 0, 0);   // "TrunkDestroyEffect"
+    sub_00069130((int)DAT_00420A34, 8, 0, 0, 0x2e8, 0, 0, 0, 0);   // "FDWindowDestroyEffect"
+    sub_00069130((int)DAT_00420A1C, 8, 0, 0, 0x2f8, 0, 0, 0, 0);   // "FPWindowDestroyEffect"
+    sub_00069130((int)DAT_00420A04, 8, 0, 0, 0x308, 0, 0, 0, 0);   // "RDWindowDestroyEffect"
+    sub_00069130((int)DAT_004209EC, 8, 0, 0, 0x318, 0, 0, 0, 0);   // "RPWindowDestroyEffect"
+    sub_00069130((int)DAT_004209D4, 8, 0, 0, 0x328, 0, 0, 0, 0);   // "WindshieldDestroyEffect"
+    sub_00069130((int)DAT_004209BC, 8, 0, 0, 0x338, 0, 0, 0, 0);   // "RearWindowDestroyEffect"
+    sub_00069130((int)DAT_004209A8, 8, 0, 0, 0x348, 0, 0, 0, 0);   // "RoofDestroyEffect"
+    sub_00069130((int)DAT_00420990, 8, 0, 0, 0x190, 0, 0, 0, 0);   // "GenericADamageEffect"
+    sub_00069130((int)DAT_00420978, 8, 0, 0, 0x1a0, 0, 0, 0, 0);   // "GenericBDamageEffect"
+    sub_00069130((int)DAT_00420960, 8, 0, 0, 0x1b0, 0, 0, 0, 0);   // "GenericCDamageEffect"
+    sub_00069130((int)DAT_00420948, 8, 0, 0, 0x1c0, 0, 0, 0, 0);   // "GenericDDamageEffect"
+    sub_00069130((int)DAT_00420930, 8, 0, 0, 0x1d0, 0, 0, 0, 0);   // "GenericEDamageEffect"
+    sub_00069130((int)DAT_00420918, 8, 0, 0, 0x1e0, 0, 0, 0, 0);   // "GenericFDamageEffect"
+    sub_00069130((int)DAT_00420900, 8, 0, 0, 0x1f0, 0, 0, 0, 0);   // "GenericGDamageEffect"
+    sub_00069130((int)DAT_004208E8, 8, 0, 0, 0x200, 0, 0, 0, 0);   // "GenericHDamageEffect"
+    sub_00069130((int)DAT_004208D0, 8, 0, 0, 0x210, 0, 0, 0, 0);   // "GenericIDamageEffect"
+    sub_00069130((int)DAT_004208B8, 8, 0, 0, 0x220, 0, 0, 0, 0);   // "GenericJDamageEffect"
+    sub_00069130((int)DAT_004208A0, 8, 0, 0, 0x230, 0, 0, 0, 0);   // "GenericKDamageEffect"
+    sub_00069130((int)DAT_00420888, 8, 0, 0, 0x240, 0, 0, 0, 0);   // "GenericLDamageEffect"
+    sub_00069130((int)DAT_00420870, 8, 0, 0, 0x250, 0, 0, 0, 0);   // "FDQuarterDamageEffect"
+    sub_00069130((int)DAT_00420858, 8, 0, 0, 0x260, 0, 0, 0, 0);   // "RDQuarterDamageEffect"
+    sub_00069130((int)DAT_00420840, 8, 0, 0, 0x270, 0, 0, 0, 0);   // "FPQuarterDamageEffect"
+    sub_00069130((int)DAT_00420828, 8, 0, 0, 0x280, 0, 0, 0, 0);   // "RPQuarterDamageEffect"
+    sub_00069130((int)DAT_00420810, 8, 0, 0, 0x290, 0, 0, 0, 0);   // "FrontBumperDamageEffect"
+    sub_00069130((int)DAT_004207F8, 8, 0, 0, 0x2a0, 0, 0, 0, 0);   // "RearBumperDamageEffect"
+    sub_00069130((int)DAT_004207E4, 8, 0, 0, 0x2b0, 0, 0, 0, 0);   // "DDoorDamageEffect"
+    sub_00069130((int)DAT_004207D0, 8, 0, 0, 0x2c0, 0, 0, 0, 0);   // "PDoorDamageEffect"
+    sub_00069130((int)DAT_004207BC, 8, 0, 0, 0x2d0, 0, 0, 0, 0);   // "HoodDamageEffect"
+    sub_00069130((int)DAT_004207A8, 8, 0, 0, 0x2e0, 0, 0, 0, 0);   // "TrunkDamageEffect"
+    sub_00069130((int)DAT_00420790, 8, 0, 0, 0x2f0, 0, 0, 0, 0);   // "FDWindowDamageEffect"
+    sub_00069130((int)DAT_00420778, 8, 0, 0, 0x300, 0, 0, 0, 0);   // "FPWindowDamageEffect"
+    sub_00069130((int)DAT_00420760, 8, 0, 0, 0x310, 0, 0, 0, 0);   // "RDWindowDamageEffect"
+    sub_00069130((int)DAT_00420748, 8, 0, 0, 0x320, 0, 0, 0, 0);   // "RPWindowDamageEffect"
+    sub_00069130((int)DAT_00420730, 8, 0, 0, 0x330, 0, 0, 0, 0);   // "WindshieldDamageEffect"
+    sub_00069130((int)DAT_00420718, 8, 0, 0, 0x340, 0, 0, 0, 0);   // "RearWindowDamageEffect"
+    sub_00069130((int)DAT_00420704, 8, 0, 0, 0x350, 0, 0, 0, 0);   // "RoofDamageEffect"
+    sub_00069130((int)DAT_004206E4, 6, 0, 0, 0x28, 0, 0, 0, 0);   // "GenericADamageEffectAtHealth"
+    sub_00069130((int)DAT_004206C4, 6, 0, 0, 0x34, 0, 0, 0, 0);   // "GenericBDamageEffectAtHealth"
+    sub_00069130((int)DAT_004206A4, 6, 0, 0, 0x40, 0, 0, 0, 0);   // "GenericCDamageEffectAtHealth"
+    sub_00069130((int)DAT_00420684, 6, 0, 0, 0x4c, 0, 0, 0, 0);   // "GenericDDamageEffectAtHealth"
+    sub_00069130((int)DAT_00420664, 6, 0, 0, 0x58, 0, 0, 0, 0);   // "GenericEDamageEffectAtHealth"
+    sub_00069130((int)DAT_00420644, 6, 0, 0, 0x64, 0, 0, 0, 0);   // "GenericFDamageEffectAtHealth"
+    sub_00069130((int)DAT_00420624, 6, 0, 0, 0x70, 0, 0, 0, 0);   // "GenericGDamageEffectAtHealth"
+    sub_00069130((int)DAT_00420604, 6, 0, 0, 0x7c, 0, 0, 0, 0);   // "GenericHDamageEffectAtHealth"
+    sub_00069130((int)DAT_004205E4, 6, 0, 0, 0x88, 0, 0, 0, 0);   // "GenericIDamageEffectAtHealth"
+    sub_00069130((int)DAT_004205C4, 6, 0, 0, 0x94, 0, 0, 0, 0);   // "GenericJDamageEffectAtHealth"
+    sub_00069130((int)DAT_004205A4, 6, 0, 0, 0xa0, 0, 0, 0, 0);   // "GenericKDamageEffectAtHealth"
+    sub_00069130((int)DAT_00420584, 6, 0, 0, 0xac, 0, 0, 0, 0);   // "GenericLDamageEffectAtHealth"
+    sub_00069130((int)DAT_00420564, 6, 0, 0, 0xb8, 0, 0, 0, 0);   // "FDQuarterDamageEffectAtHealth"
+    sub_00069130((int)DAT_00420544, 6, 0, 0, 0xc4, 0, 0, 0, 0);   // "RDQuarterDamageEffectAtHealth"
+    sub_00069130((int)DAT_00420524, 6, 0, 0, 0xd0, 0, 0, 0, 0);   // "FPQuarterDamageEffectAtHealth"
+    sub_00069130((int)DAT_00420504, 6, 0, 0, 0xdc, 0, 0, 0, 0);   // "RPQuarterDamageEffectAtHealth"
+    sub_00069130((int)DAT_004204E4, 6, 0, 0, 0xe8, 0, 0, 0, 0);   // "FrontBumperDamageEffectAtHealth"
+    sub_00069130((int)DAT_004204C4, 6, 0, 0, 0xf4, 0, 0, 0, 0);   // "RearBumperDamageEffectAtHealth"
+    sub_00069130((int)DAT_004204A8, 6, 0, 0, 0x100, 0, 0, 0, 0);   // "DDoorDamageEffectAtHealth"
+    sub_00069130((int)DAT_0042048C, 6, 0, 0, 0x10c, 0, 0, 0, 0);   // "PDoorDamageEffectAtHealth"
+    sub_00069130((int)DAT_00420470, 6, 0, 0, 0x118, 0, 0, 0, 0);   // "HoodDamageEffectAtHealth"
+    sub_00069130((int)DAT_00420454, 6, 0, 0, 0x124, 0, 0, 0, 0);   // "TrunkDamageEffectAtHealth"
+    sub_00069130((int)DAT_00420434, 6, 0, 0, 0x130, 0, 0, 0, 0);   // "FDWindowDamageEffectAtHealth"
+    sub_00069130((int)DAT_00420414, 6, 0, 0, 0x13c, 0, 0, 0, 0);   // "FPWindowDamageEffectAtHealth"
+    sub_00069130((int)DAT_004203F4, 6, 0, 0, 0x148, 0, 0, 0, 0);   // "RDWindowDamageEffectAtHealth"
+    sub_00069130((int)DAT_004203D4, 6, 0, 0, 0x154, 0, 0, 0, 0);   // "RPWindowDamageEffectAtHealth"
+    sub_00069130((int)DAT_004203B4, 6, 0, 0, 0x160, 0, 0, 0, 0);   // "WindshieldDamageEffectAtHealth"
+    sub_00069130((int)DAT_00420394, 6, 0, 0, 0x16c, 0, 0, 0, 0);   // "RearWindowDamageEffectAtHealth"
+    sub_00069130((int)DAT_00420378, 6, 0, 0, 0x178, 0, 0, 0, 0);   // "RoofDamageEffectAtHealth"
+}
+
+// ============================================================================
+// [VERIFIED] sub_001CD550 (0x001CD550, 166 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_00625680 (PC 0x00625680), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_001CD550.cpp --va 0x001CD550 --bin pc --match 'sub_001CD550'
+// bin: pc
+// va: 0x001CD550
+// what: Registers 6 script fields (0x73780): pulse1DurationMS, pulse1SmallMotorGain, pulse1LargeMotorGain, pulse2DurationMS, pulse2SmallMotorGain, pulse2LargeMotorGain.
+// how: twin
+// unit: byte twin of xb 0x00208A60 (xb_00208A60): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Fable 5.2 (from the bytes) (the xb match), carried over by port_twins.py
+
+extern "C" char DAT_004218A0[];
+extern "C" char DAT_004218B8[];
+extern "C" char DAT_004218D0[];
+extern "C" char DAT_004218E4[];
+extern "C" char DAT_004218FC[];
+extern "C" char DAT_00421914[];
+extern "C" void __cdecl sub_00069130(int, int, int, int, int, int, int, int, int);
+
+void __cdecl sub_001CD550()
+{
+    sub_00069130((int)DAT_00421914, 6, 0, 0, 0x20, 0, 0, 0, 0);   // "pulse1DurationMS"
+    sub_00069130((int)DAT_004218FC, 6, 0, 0, 0x28, 0, 0, 0, 0);   // "pulse1SmallMotorGain"
+    sub_00069130((int)DAT_004218E4, 6, 0, 0, 0x30, 0, 0, 0, 0);   // "pulse1LargeMotorGain"
+    sub_00069130((int)DAT_004218D0, 6, 0, 0, 0x24, 0, 0, 0, 0);   // "pulse2DurationMS"
+    sub_00069130((int)DAT_004218B8, 6, 0, 0, 0x2c, 0, 0, 0, 0);   // "pulse2SmallMotorGain"
+    sub_00069130((int)DAT_004218A0, 6, 0, 0, 0x34, 0, 0, 0, 0);   // "pulse2LargeMotorGain"
+}
+
+// ============================================================================
+// [VERIFIED] sub_001CD800 (0x001CD800, 468 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_00625980 (PC 0x00625980), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_001CD800.cpp --va 0x001CD800 --bin pc --match 'sub_001CD800'
+// bin: pc
+// va: 0x001CD800
+// what: Registers 16 script fields (0x73780): ExplosionRenderScale, ExplosionTemplate, WaterExplosionTemplate, DamageScaleProperties, ... .
+// how: twin
+// unit: byte twin of xb 0x00208D60 (xb_00208D60): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Fable 5.2 (from the bytes) (the xb match), carried over by port_twins.py
+
+extern "C" char DAT_00421A8C[];
+extern "C" char DAT_00421AA0[];
+extern "C" char DAT_00421AB0[];
+extern "C" char DAT_00421ACC[];
+extern "C" char DAT_00421AE0[];
+extern "C" char DAT_00421AF4[];
+extern "C" char DAT_00421B0C[];
+extern "C" char DAT_00421B20[];
+extern "C" char DAT_00421B3C[];
+extern "C" char DAT_00421B58[];
+extern "C" char DAT_00421B78[];
+extern "C" char DAT_00421B90[];
+extern "C" char DAT_00421BAC[];
+extern "C" char DAT_00421BC4[];
+extern "C" char DAT_00421BDC[];
+extern "C" char DAT_00421BF0[];
+extern "C" void __cdecl sub_00069130(int, int, int, int, int, int, int, int, int);
+
+void __cdecl sub_001CD800()
+{
+    sub_00069130((int)DAT_00421BF0, 6, 0, 0, 0x5c, 0, 0, 0, 0);   // "ExplosionRenderScale"
+    sub_00069130((int)DAT_00421BDC, 8, 0, 0, 0x68, 0, 0, 0, 0);   // "ExplosionTemplate"
+    sub_00069130((int)DAT_00421BC4, 8, 0, 0, 0x6c, 0, 0, 0, 0);   // "WaterExplosionTemplate"
+    sub_00069130((int)DAT_00421BAC, 8, 0, 0, 0x70, 0, 0, 0, 0);   // "DamageScaleProperties"
+    sub_00069130((int)DAT_00421B90, 8, 0, 0, 0x74, 0, 0, 0, 0);   // "CollisionResponseProperties"
+    sub_00069130((int)DAT_00421B78, 8, 0, 0, 0x7c, 0, 0, 0, 0);   // "DamageEffectProperties"
+    sub_00069130((int)DAT_00421B58, 8, 0, 0, 0x78, 0, 0, 0, 0);   // "SlideEffectTriggerProperties"
+    sub_00069130((int)DAT_00421B3C, 8, 0, 0, 0x80, 0, 0, 0, 0);   // "DamageFeedbackProperties"
+    sub_00069130((int)DAT_00421B20, 8, 0, 0, 0x84, 0, 0, 0, 0);   // "CollisionFeedbackProperties"
+    sub_00069130((int)DAT_00421B0C, 8, 0, 0, 0x88, 0, 0, 0, 0);   // "KamikazeProperties"
+    sub_00069130((int)DAT_00421AF4, 8, 0, 0, 0x8c, 0, 0, 0, 0);   // "WaterSprayProperties"
+    sub_00069130((int)DAT_00421AE0, 8, 0, 0, 0x90, 0, 0, 0, 0);   // "ExhaustProperties"
+    sub_00069130((int)DAT_00421ACC, 8, 0, 0, 0x94, 0, 0, 0, 0);   // "SinkingProperties"
+    sub_00069130((int)DAT_00421AB0, 8, 0, 0, 0x98, 0, 0, 0, 0);   // "DirtAccumulationProperties"
+    sub_00069130((int)DAT_00421AA0, 8, 0, 0, 0x9c, 0, 0, 0, 0);   // "LightsTemplate"
+    sub_00069130((int)DAT_00421A8C, 8, 0, 0, 0xa0, 0, 0, 0, 0);   // "InWaterProperties"
+}
+
+// ============================================================================
+// [VERIFIED] sub_001CD9E0 (0x001CD9E0, 140 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_00625B60 (PC 0x00625B60), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_001CD9E0.cpp --va 0x001CD9E0 --bin pc --match 'sub_001CD9E0'
+// bin: pc
+// va: 0x001CD9E0
+// what: Registers 5 script fields (0x73780): MinimumParticleTriggerSpeedKmh, MediumParticleTriggerSpeedKmh, HighParticleTriggerSpeedKmh, ... .
+// how: twin
+// unit: byte twin of xb 0x00208F40 (xb_00208F40): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Fable 5.2 (from the bytes) (the xb match), carried over by port_twins.py
+
+extern "C" char DAT_00421C08[];
+extern "C" char DAT_00421C20[];
+extern "C" char DAT_00421C40[];
+extern "C" char DAT_00421C5C[];
+extern "C" char DAT_00421C7C[];
+extern "C" void __cdecl sub_00069130(int, int, int, int, int, int, int, int, int);
+
+void __cdecl sub_001CD9E0()
+{
+    sub_00069130((int)DAT_00421C7C, 6, 0, 0, 0x20, 0, 0, 0, 0);   // "MinimumParticleTriggerSpeedKmh"
+    sub_00069130((int)DAT_00421C5C, 6, 0, 0, 0x28, 0, 0, 0, 0);   // "MediumParticleTriggerSpeedKmh"
+    sub_00069130((int)DAT_00421C40, 6, 0, 0, 0x30, 0, 0, 0, 0);   // "HighParticleTriggerSpeedKmh"
+    sub_00069130((int)DAT_00421C20, 6, 0, 0, 0x38, 0, 0, 0, 0);   // "ParticleEmissionToSpeedScale"
+    sub_00069130((int)DAT_00421C08, 6, 0, 0, 0x3c, 0, 0, 0, 0);   // "TriggerBufferDuration"
+}
+
+// ============================================================================
+// [VERIFIED] sub_001CDBC0 (0x001CDBC0, 85 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_00625D40 (PC 0x00625D40), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_001CDBC0.cpp --va 0x001CDBC0 --bin pc --match 'sub_001CDBC0'
+// bin: pc
+// va: 0x001CDBC0
+// what: Registers 3 fields of a class with the script system (sub_00073780 once per field, with the field's record, kind and offset).
+// how: twin
+// unit: byte twin of xb 0x00209120 (xb_00209120): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Fable 5.2 (from the bytes, by its verified twin) (the xb match), carried over by port_twins.py
+
+extern "C" char DAT_00421DA8[];
+extern "C" char DAT_00421DBC[];
+extern "C" char DAT_00421DDC[];
+extern "C" void __cdecl sub_00069130(int, int, int, int, int, int, int, int, int);
+
+void __cdecl sub_001CDBC0(void)
+{
+    sub_00069130((int)DAT_00421DDC, 6, 0, 0, 32, 0, 0, 0, 0);
+    sub_00069130((int)DAT_00421DBC, 6, 0, 0, 40, 0, 0, 0, 0);
+    sub_00069130((int)DAT_00421DA8, 6, 0, 0, 48, 0, 0, 0, 0);
+}
+
+// ============================================================================
+// [VERIFIED] sub_001CDC20 (0x001CDC20, 195 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_00625DA0 (PC 0x00625DA0), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_001CDC20.cpp --va 0x001CDC20 --bin pc --match 'sub_001CDC20'
+// bin: pc
+// va: 0x001CDC20
+// what: Registers 7 script fields (0x73780): PlayerBulletDamageScale, NPCBulletDamageScale, BulletShootThroughDamageScale, ExplosionDamageScale, ... .
+// how: twin
+// unit: byte twin of xb 0x00209180 (xb_00209180): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Fable 5.2 (from the bytes) (the xb match), carried over by port_twins.py
+
+extern "C" char DAT_00421DF0[];
+extern "C" char DAT_00421E0C[];
+extern "C" char DAT_00421E28[];
+extern "C" char DAT_00421E40[];
+extern "C" char DAT_00421E58[];
+extern "C" char DAT_00421E78[];
+extern "C" char DAT_00421E90[];
+extern "C" void __cdecl sub_00069130(int, int, int, int, int, int, int, int, int);
+
+void __cdecl sub_001CDC20()
+{
+    sub_00069130((int)DAT_00421E90, 6, 0, 0, 0x20, 0, 0, 0, 0);   // "PlayerBulletDamageScale"
+    sub_00069130((int)DAT_00421E78, 6, 0, 0, 0x24, 0, 0, 0, 0);   // "NPCBulletDamageScale"
+    sub_00069130((int)DAT_00421E58, 6, 0, 0, 0x28, 0, 0, 0, 0);   // "BulletShootThroughDamageScale"
+    sub_00069130((int)DAT_00421E40, 6, 0, 0, 0x2c, 0, 0, 0, 0);   // "ExplosionDamageScale"
+    sub_00069130((int)DAT_00421E28, 6, 0, 0, 0x34, 0, 0, 0, 0);   // "ExplosionImpulseScale"
+    sub_00069130((int)DAT_00421E0C, 6, 0, 0, 0x30, 0, 0, 0, 0);   // "PlayerExplosionDamageScale"
+    sub_00069130((int)DAT_00421DF0, 6, 0, 0, 0x38, 0, 0, 0, 0);   // "PlayerExplosionImpulseScale"
+}
+
+// ============================================================================
+// [VERIFIED] sub_001CDCF0 (0x001CDCF0, 331 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_00625E70 (PC 0x00625E70), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_001CDCF0.cpp --va 0x001CDCF0 --bin pc --match 'sub_001CDCF0'
+// bin: pc
+// va: 0x001CDCF0
+// what: Registers 12 script fields (0x73780): MinImpactSpeedKmh, MaxImpactSpeedKmh, CMToCollisionPointVerticalScale, CMToCollisionPointHorizontalScale, ... .
+// how: twin
+// unit: byte twin of xb 0x00209250 (xb_00209250): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Fable 5.2 (from the bytes) (the xb match), carried over by port_twins.py
+
+extern "C" char DAT_00421EA8[];
+extern "C" char DAT_00421EC8[];
+extern "C" char DAT_00421EE8[];
+extern "C" char DAT_00421F08[];
+extern "C" char DAT_00421F28[];
+extern "C" char DAT_00421F4C[];
+extern "C" char DAT_00421F70[];
+extern "C" char DAT_00421F90[];
+extern "C" char DAT_00421FB0[];
+extern "C" char DAT_00421FD4[];
+extern "C" char DAT_00421FF4[];
+extern "C" char DAT_00422008[];
+extern "C" void __cdecl sub_00069130(int, int, int, int, int, int, int, int, int);
+
+void __cdecl sub_001CDCF0()
+{
+    sub_00069130((int)DAT_00422008, 6, 0, 0, 0x20, 0, 0, 0, 0);   // "MinImpactSpeedKmh"
+    sub_00069130((int)DAT_00421FF4, 6, 0, 0, 0x28, 0, 0, 0, 0);   // "MaxImpactSpeedKmh"
+    sub_00069130((int)DAT_00421FD4, 6, 0, 0, 0x30, 0, 0, 0, 0);   // "CMToCollisionPointVerticalScale"
+    sub_00069130((int)DAT_00421FB0, 6, 0, 0, 0x34, 0, 0, 0, 0);   // "CMToCollisionPointHorizontalScale"
+    sub_00069130((int)DAT_00421F90, 6, 0, 0, 0x38, 0, 0, 0, 0);   // "MinVerticalAngularImpulseScale"
+    sub_00069130((int)DAT_00421F70, 6, 0, 0, 0x3c, 0, 0, 0, 0);   // "MaxVerticalAngularImpulseScale"
+    sub_00069130((int)DAT_00421F4C, 6, 0, 0, 0x40, 0, 0, 0, 0);   // "MinHorizontalAngularImpulseScale"
+    sub_00069130((int)DAT_00421F28, 6, 0, 0, 0x44, 0, 0, 0, 0);   // "MaxHorizontalAngularImpulseScale"
+    sub_00069130((int)DAT_00421F08, 6, 0, 0, 0x48, 0, 0, 0, 0);   // "MinVerticalLinearImpulseScale"
+    sub_00069130((int)DAT_00421EE8, 6, 0, 0, 0x4c, 0, 0, 0, 0);   // "MaxVerticalLinearImpulseScale"
+    sub_00069130((int)DAT_00421EC8, 6, 0, 0, 0x50, 0, 0, 0, 0);   // "MinHorizontalLinearImpulseScale"
+    sub_00069130((int)DAT_00421EA8, 6, 0, 0, 0x54, 0, 0, 0, 0);   // "MaxHorizontalLinearImpulseScale"
+}
+
+// ============================================================================
+// [VERIFIED] sub_001CDE40 (0x001CDE40, 854 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_00625FC0 (PC 0x00625FC0), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_001CDE40.cpp --va 0x001CDE40 --bin pc --match 'sub_001CDE40'
+// bin: pc
+// va: 0x001CDE40
+// what: Registers 29 script fields (0x73780): MinSlopeForWall, WallWorldImpulseProperties, NonWallWorldImpulseProperties, NonWallSoftWorldImpulseProperties, ... .
+// how: twin
+// unit: byte twin of xb 0x002093A0 (xb_002093A0): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Fable 5.2 (from the bytes) (the xb match), carried over by port_twins.py
+
+extern "C" char DAT_0042201C[];
+extern "C" char DAT_00422040[];
+extern "C" char DAT_00422064[];
+extern "C" char DAT_00422084[];
+extern "C" char DAT_004220A0[];
+extern "C" char DAT_004220C4[];
+extern "C" char DAT_004220E0[];
+extern "C" char DAT_004220FC[];
+extern "C" char DAT_0042211C[];
+extern "C" char DAT_00422138[];
+extern "C" char DAT_00422154[];
+extern "C" char DAT_00422170[];
+extern "C" char DAT_0042218C[];
+extern "C" char DAT_004221A4[];
+extern "C" char DAT_004221BC[];
+extern "C" char DAT_004221E8[];
+extern "C" char DAT_00422214[];
+extern "C" char DAT_00422238[];
+extern "C" char DAT_00422258[];
+extern "C" char DAT_00422280[];
+extern "C" char DAT_004222A4[];
+extern "C" char DAT_004222C8[];
+extern "C" char DAT_004222F0[];
+extern "C" char DAT_00422314[];
+extern "C" char DAT_00422338[];
+extern "C" char DAT_0042235C[];
+extern "C" char DAT_00422380[];
+extern "C" char DAT_004223A0[];
+extern "C" char DAT_004223BC[];
+extern "C" void __cdecl sub_00069130(int, int, int, int, int, int, int, int, int);
+
+void __cdecl sub_001CDE40()
+{
+    sub_00069130((int)DAT_004223BC, 6, 0, 0, 0x20, 0, 0, 0, 0);   // "MinSlopeForWall"
+    sub_00069130((int)DAT_004223A0, 8, 0, 0, 0x9c, 0, 0, 0, 0);   // "WallWorldImpulseProperties"
+    sub_00069130((int)DAT_00422380, 8, 0, 0, 0xa4, 0, 0, 0, 0);   // "NonWallWorldImpulseProperties"
+    sub_00069130((int)DAT_0042235C, 8, 0, 0, 0xac, 0, 0, 0, 0);   // "NonWallSoftWorldImpulseProperties"
+    sub_00069130((int)DAT_00422338, 8, 0, 0, 0xb4, 0, 0, 0, 0);   // "HighImpactWorldImpulseProperties"
+    sub_00069130((int)DAT_00422314, 8, 0, 0, 0xbc, 0, 0, 0, 0);   // "PlayerToTrafficImpulseProperties"
+    sub_00069130((int)DAT_004222F0, 8, 0, 0, 0xc4, 0, 0, 0, 0);   // "TrafficToPlayerImpulseProperties"
+    sub_00069130((int)DAT_004222C8, 8, 0, 0, 0xcc, 0, 0, 0, 0);   // "PlayerAgainstMissionImpulseProperties"
+    sub_00069130((int)DAT_004222A4, 8, 0, 0, 0xd4, 0, 0, 0, 0);   // "MissionToTrafficImpulseProperties"
+    sub_00069130((int)DAT_00422280, 8, 0, 0, 0xdc, 0, 0, 0, 0);   // "TrafficToMissionImpulseProperties"
+    sub_00069130((int)DAT_00422258, 8, 0, 0, 0xe4, 0, 0, 0, 0);   // "TrafficAgainstTrafficImpulseProperties"
+    sub_00069130((int)DAT_00422238, 8, 0, 0, 0xec, 0, 0, 0, 0);   // "PropToVehicleImpulseProperties"
+    sub_00069130((int)DAT_00422214, 8, 0, 0, 0xf4, 0, 0, 0, 0);   // "CharacterToVehicleImpulseProperties"
+    sub_00069130((int)DAT_004221E8, 8, 0, 0, 0xfc, 0, 0, 0, 0);   // "NormalToDestroyedVehicleImpulseProperties"
+    sub_00069130((int)DAT_004221BC, 8, 0, 0, 0x104, 0, 0, 0, 0);   // "DestroyedToNormalVehicleImpulseProperties"
+    sub_00069130((int)DAT_004221A4, 6, 0, 0, 0x30, 0, 0, 0, 0);   // "WallWorldDamageScale"
+    sub_00069130((int)DAT_0042218C, 6, 0, 0, 0x38, 0, 0, 0, 0);   // "NonWallWorldDamageScale"
+    sub_00069130((int)DAT_00422170, 6, 0, 0, 0x40, 0, 0, 0, 0);   // "NonWallSoftWorldDamageScale"
+    sub_00069130((int)DAT_00422154, 6, 0, 0, 0x48, 0, 0, 0, 0);   // "HighImpactWorldDamageScale"
+    sub_00069130((int)DAT_00422138, 6, 0, 0, 0x50, 0, 0, 0, 0);   // "PlayerToTrafficDamageScale"
+    sub_00069130((int)DAT_0042211C, 6, 0, 0, 0x58, 0, 0, 0, 0);   // "TrafficToPlayerDamageScale"
+    sub_00069130((int)DAT_004220FC, 6, 0, 0, 0x60, 0, 0, 0, 0);   // "PlayerAgainstMissionDamageScale"
+    sub_00069130((int)DAT_004220E0, 6, 0, 0, 0x68, 0, 0, 0, 0);   // "MissionToTrafficDamageScale"
+    sub_00069130((int)DAT_004220C4, 6, 0, 0, 0x70, 0, 0, 0, 0);   // "TrafficToMissionDamageScale"
+    sub_00069130((int)DAT_004220A0, 6, 0, 0, 0x78, 0, 0, 0, 0);   // "TrafficAgainstTrafficDamageScale"
+    sub_00069130((int)DAT_00422084, 6, 0, 0, 0x80, 0, 0, 0, 0);   // "PropToVehicleDamageScale"
+    sub_00069130((int)DAT_00422064, 6, 0, 0, 0x88, 0, 0, 0, 0);   // "CharacterToVehicleDamageScale"
+    sub_00069130((int)DAT_00422040, 6, 0, 0, 0x90, 0, 0, 0, 0);   // "NormalToDestroyedVehicleDamageScale"
+    sub_00069130((int)DAT_0042201C, 6, 0, 0, 0x98, 0, 0, 0, 0);   // "DestroyedToNormalVehicleDamageScale"
+}
+
+// ============================================================================
+// [VERIFIED] sub_001CE7E0 (0x001CE7E0, 111 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_00626960 (PC 0x00626960), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_001CE7E0.cpp --va 0x001CE7E0 --bin pc --match 'sub_001CE7E0'
+// bin: pc
+// va: 0x001CE7E0
+// what: Registers 4 script fields (0x73780): EffectName1, EffectName2, EffectName3, EffectDuration.
+// how: twin
+// unit: byte twin of xb 0x00209D40 (xb_00209D40): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Fable 5.2 (from the bytes) (the xb match), carried over by port_twins.py
+
+extern "C" char DAT_00422984[];
+extern "C" char DAT_00422994[];
+extern "C" char DAT_004229A0[];
+extern "C" char DAT_004229AC[];
+extern "C" void __cdecl sub_00069130(int, int, int, int, int, int, int, int, int);
+
+void __cdecl sub_001CE7E0()
+{
+    sub_00069130((int)DAT_004229AC, 8, 0, 0, 0x34, 0, 0, 0, 0);   // "EffectName1"
+    sub_00069130((int)DAT_004229A0, 8, 0, 0, 0x3c, 0, 0, 0, 0);   // "EffectName2"
+    sub_00069130((int)DAT_00422994, 8, 0, 0, 0x44, 0, 0, 0, 0);   // "EffectName3"
+    sub_00069130((int)DAT_00422984, 6, 0, 0, 0x30, 0, 0, 0, 0);   // "EffectDuration"
+}
+
+// ============================================================================
+// [VERIFIED] sub_001CE850 (0x001CE850, 85 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_006269D0 (PC 0x006269D0), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_001CE850.cpp --va 0x001CE850 --bin pc --match 'sub_001CE850'
+// bin: pc
+// va: 0x001CE850
+// what: Registers 3 fields of a class with the script system (sub_00073780 once per field, with the field's record, kind and offset).
+// how: twin
+// unit: byte twin of xb 0x00209DB0 (xb_00209DB0): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Fable 5.2 (from the bytes, by its verified twin) (the xb match), carried over by port_twins.py
+
+extern "C" char DAT_004229B8[];
+extern "C" char DAT_004229CC[];
+extern "C" char DAT_004229E4[];
+extern "C" void __cdecl sub_00069130(int, int, int, int, int, int, int, int, int);
+
+void __cdecl sub_001CE850(void)
+{
+    sub_00069130((int)DAT_004229E4, 6, 0, 0, 32, 0, 0, 0, 0);
+    sub_00069130((int)DAT_004229CC, 6, 0, 0, 36, 0, 0, 0, 0);
+    sub_00069130((int)DAT_004229B8, 6, 0, 0, 40, 0, 0, 0, 0);
+}
+
+// ============================================================================
+// [VERIFIED] sub_001D0570 (0x001D0570, 305 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_00628F40 (PC 0x00628F40), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_001D0570.cpp --va 0x001D0570 --bin pc --match 'sub_001D0570'
+// bin: pc
+// va: 0x001D0570
+// what: Registers 11 script fields (0x73780): MaxDamageValue, BulletDamageScale, ExplosionDamageScale, DamagedWheelRadius, DamagedWheelDrag, ... .
+// how: twin
+// unit: byte twin of xb 0x0020BAA0 (xb_0020BAA0): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Fable 5.2 (from the bytes) (the xb match), carried over by port_twins.py
+
+extern "C" char DAT_00424150[];
+extern "C" char DAT_00424164[];
+extern "C" char DAT_00424180[];
+extern "C" char DAT_004241A0[];
+extern "C" char DAT_004241BC[];
+extern "C" char DAT_004241DC[];
+extern "C" char DAT_004241F4[];
+extern "C" char DAT_00424208[];
+extern "C" char DAT_0042421C[];
+extern "C" char DAT_00424234[];
+extern "C" char DAT_00424248[];
+extern "C" void __cdecl sub_00069130(int, int, int, int, int, int, int, int, int);
+
+void __cdecl sub_001D0570()
+{
+    sub_00069130((int)DAT_00424248, 6, 0, 0, 0x20, 0, 0, 0, 0);   // "MaxDamageValue"
+    sub_00069130((int)DAT_00424234, 6, 0, 0, 0x28, 0, 0, 0, 0);   // "BulletDamageScale"
+    sub_00069130((int)DAT_0042421C, 6, 0, 0, 0x2c, 0, 0, 0, 0);   // "ExplosionDamageScale"
+    sub_00069130((int)DAT_00424208, 6, 0, 0, 0x30, 0, 0, 0, 0);   // "DamagedWheelRadius"
+    sub_00069130((int)DAT_004241F4, 6, 0, 0, 0x34, 0, 0, 0, 0);   // "DamagedWheelDrag"
+    sub_00069130((int)DAT_004241DC, 6, 0, 0, 0x38, 0, 0, 0, 0);   // "DamagedWheelYawFactor"
+    sub_00069130((int)DAT_004241BC, 6, 0, 0, 0x3c, 0, 0, 0, 0);   // "MinImpulseForWheelSeparation"
+    sub_00069130((int)DAT_004241A0, 6, 0, 0, 0x40, 0, 0, 0, 0);   // "WheelSeparationImpulseScale"
+    sub_00069130((int)DAT_00424180, 6, 0, 0, 0x44, 0, 0, 0, 0);   // "HorizontalSpeedOnVehicleExplode"
+    sub_00069130((int)DAT_00424164, 6, 0, 0, 0x48, 0, 0, 0, 0);   // "UpwardSpeedOnVehicleExplode"
+    sub_00069130((int)DAT_00424150, 8, 0, 0, 0x50, 0, 0, 0, 0);   // "DestroyEffectName"
+}
+
+// ============================================================================
+// [VERIFIED] sub_001D06B0 (0x001D06B0, 166 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_00629080 (PC 0x00629080), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_001D06B0.cpp --va 0x001D06B0 --bin pc --match 'sub_001D06B0'
+// bin: pc
+// va: 0x001D06B0
+// what: Registers 6 script fields (0x73780): AutoBrakeForwardSpeed, AutoBrakeForwardFactorLowSpeed, AutoBrakeForwardFactorHighSpeed, AutoBrakeReverseSpeedKmh, ... .
+// how: twin
+// unit: byte twin of xb 0x0020BBE0 (xb_0020BBE0): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Fable 5.2 (from the bytes) (the xb match), carried over by port_twins.py
+
+extern "C" char DAT_00424258[];
+extern "C" char DAT_00424278[];
+extern "C" char DAT_00424298[];
+extern "C" char DAT_004242B4[];
+extern "C" char DAT_004242D4[];
+extern "C" char DAT_004242F4[];
+extern "C" void __cdecl sub_00069130(int, int, int, int, int, int, int, int, int);
+
+void __cdecl sub_001D06B0()
+{
+    sub_00069130((int)DAT_004242F4, 6, 0, 0, 0x20, 0, 0, 0, 0);   // "AutoBrakeForwardSpeed"
+    sub_00069130((int)DAT_004242D4, 6, 0, 0, 0x28, 0, 0, 0, 0);   // "AutoBrakeForwardFactorLowSpeed"
+    sub_00069130((int)DAT_004242B4, 6, 0, 0, 0x2c, 0, 0, 0, 0);   // "AutoBrakeForwardFactorHighSpeed"
+    sub_00069130((int)DAT_00424298, 6, 0, 0, 0x30, 0, 0, 0, 0);   // "AutoBrakeReverseSpeedKmh"
+    sub_00069130((int)DAT_00424278, 6, 0, 0, 0x38, 0, 0, 0, 0);   // "AutoBrakeReverseFactorLowSpeed"
+    sub_00069130((int)DAT_00424258, 6, 0, 0, 0x3c, 0, 0, 0, 0);   // "AutoBrakeReverseFactorHighSpeed"
+}
+
+// ============================================================================
+// [VERIFIED] sub_001D0760 (0x001D0760, 140 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_00629130 (PC 0x00629130), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_001D0760.cpp --va 0x001D0760 --bin pc --match 'sub_001D0760'
+// bin: pc
+// va: 0x001D0760
+// what: Registers 5 script fields (0x73780): InertialFrictionScale, InertialFrictionTorqueScale, SteeringYawScale, FrictionRollScale, SuspensionRollScale.
+// how: twin
+// unit: byte twin of xb 0x0020BC90 (xb_0020BC90): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Fable 5.2 (from the bytes) (the xb match), carried over by port_twins.py
+
+extern "C" char DAT_0042430C[];
+extern "C" char DAT_00424320[];
+extern "C" char DAT_00424334[];
+extern "C" char DAT_00424348[];
+extern "C" char DAT_00424364[];
+extern "C" void __cdecl sub_00069130(int, int, int, int, int, int, int, int, int);
+
+void __cdecl sub_001D0760()
+{
+    sub_00069130((int)DAT_00424364, 6, 0, 0, 0x20, 0, 0, 0, 0);   // "InertialFrictionScale"
+    sub_00069130((int)DAT_00424348, 6, 0, 0, 0x24, 0, 0, 0, 0);   // "InertialFrictionTorqueScale"
+    sub_00069130((int)DAT_00424334, 6, 0, 0, 0x28, 0, 0, 0, 0);   // "SteeringYawScale"
+    sub_00069130((int)DAT_00424320, 6, 0, 0, 0x2c, 0, 0, 0, 0);   // "FrictionRollScale"
+    sub_00069130((int)DAT_0042430C, 6, 0, 0, 0x30, 0, 0, 0, 0);   // "SuspensionRollScale"
+}
+
+// ============================================================================
+// [VERIFIED] sub_001D0BA0 (0x001D0BA0, 123 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_00629830 (PC 0x00629830), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_001D0BA0.cpp --va 0x001D0BA0 --bin pc --match 'sub_001D0BA0'
+// bin: pc
+// va: 0x001D0BA0
+// what: Registers 4 script fields (0x73780): flippedOverDamageRate, SkidEffectTriggerProperties, WheeledLightsTemplate, SuspensionFeedbackProperties.
+// how: twin
+// unit: byte twin of xb 0x0020C0C0 (xb_0020C0C0): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Fable 5.2 (from the bytes) (the xb match), carried over by port_twins.py
+
+extern "C" char DAT_00424700[];
+extern "C" char DAT_00424720[];
+extern "C" char DAT_00424738[];
+extern "C" char DAT_00424754[];
+extern "C" void __cdecl sub_00069130(int, int, int, int, int, int, int, int, int);
+
+void __cdecl sub_001D0BA0()
+{
+    sub_00069130((int)DAT_00424754, 6, 0, 0, 0xd4, 0, 0, 0, 0);   // "flippedOverDamageRate"
+    sub_00069130((int)DAT_00424738, 8, 0, 0, 0xe4, 0, 0, 0, 0);   // "SkidEffectTriggerProperties"
+    sub_00069130((int)DAT_00424720, 8, 0, 0, 0xec, 0, 0, 0, 0);   // "WheeledLightsTemplate"
+    sub_00069130((int)DAT_00424700, 8, 0, 0, 0xf4, 0, 0, 0, 0);   // "SuspensionFeedbackProperties"
 }
 
 // ============================================================================
@@ -114496,6 +118784,36 @@ Class_001D7050* Class_001D7050::sub_001D7050(int a1, int a2)
 }
 
 // ============================================================================
+// [VERIFIED] sub_001D73B0 (0x001D73B0, 140 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_00630FC0 (PC 0x00630FC0), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_001D73B0.cpp --va 0x001D73B0 --bin pc --match 'sub_001D73B0'
+// bin: pc
+// va: 0x001D73B0
+// what: Registers 5 script fields (0x73780): countDownOnce, resetOnActivate, countDownTime, functionName, object.
+// how: twin
+// unit: byte twin of xb 0x00212580 (xb_00212580): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Fable 5.2 (from the bytes) (the xb match), carried over by port_twins.py
+
+extern "C" char DAT_004256D8[];
+extern "C" char DAT_004256E0[];
+extern "C" char DAT_004256F0[];
+extern "C" char DAT_00425700[];
+extern "C" char DAT_00425710[];
+extern "C" void __cdecl sub_00069130(int, int, int, int, int, int, int, int, int);
+
+void __cdecl sub_001D73B0()
+{
+    sub_00069130((int)DAT_00425710, 4, 0, 0, 0x20, 0, 0, 0, 0);   // "countDownOnce"
+    sub_00069130((int)DAT_00425700, 4, 0, 0, 0x21, 0, 0, 0, 0);   // "resetOnActivate"
+    sub_00069130((int)DAT_004256F0, 2, 0, 0, 0x24, 0, 0, 0, 0);   // "countDownTime"
+    sub_00069130((int)DAT_004256E0, 8, 0, 0, 0x28, 0, 0, 0, 0);   // "functionName"
+    sub_00069130((int)DAT_004256D8, 8, 0, 0, 0x2c, 0, 0, 0, 0);   // "object"
+}
+
+// ============================================================================
 // [VERIFIED] sub_001D74A0 (0x001D74A0, 50 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -114590,6 +118908,35 @@ public:
 void Class_001D7560::sub_001D7560()
 {
     m_Field20->sub_0008B0F0();
+}
+
+// ============================================================================
+// [VERIFIED] sub_001D7800 (0x001D7800, 93 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_002129F0 (0x002129F0), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/xb_001D7800.cpp --va 0x001D7800 --bin xb --match 'sub_001D7800'
+// bin: xb
+// va: 0x001D7800
+// what: Registers 2 script fields (0x73780): enterFunction, exitFunction.
+// unit: script field registration
+// tool: Claude Fable 5.2 (from the bytes)
+
+extern "C" char sub_001E5E10[];
+extern "C" char DAT_0037CD30[];
+extern "C" char DAT_004257F0[];
+extern "C" char DAT_00425804[];
+extern "C" char DAT_00425818[];
+extern "C" char DAT_00425828[];
+extern "C" void __cdecl sub_00069130(int, int, int, int, int, int, int, int, int);
+extern "C" void __cdecl sub_0002AF80(int, int, int, int, int, int, int);
+
+void __cdecl sub_001D7800()
+{
+    sub_00069130((int)DAT_00425828, 8, 0, 0, 0x24, 0, 0, 0, 0);   // "enterFunction"
+    sub_00069130((int)DAT_00425818, 8, 0, 0, 0x28, 0, 0, 0, 0);   // "exitFunction"
+    sub_0002AF80((int)DAT_004257F0, (int)DAT_00425804, (int)DAT_0037CD30, (int)sub_001E5E10, 3, 3, (int)DAT_0037CD30);
 }
 
 // ============================================================================
@@ -115634,6 +119981,30 @@ int __cdecl sub_001DB690(void)
         DAT_00461DC0 = 0;
     }
     return r_eax;
+}
+
+// ============================================================================
+// [VERIFIED] sub_001DB6D0 (0x001DB6D0, 27 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_006364A0 (PC 0x006364A0), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_001DB6D0.cpp --va 0x001DB6D0 --bin pc --match 'sub_001DB6D0'
+// bin: pc
+// va: 0x001DB6D0
+// what: Returns the entry with the given 16-bit index (below 10) in the table the global 0x490BB4 points to; 0 when out of range.
+// how: twin
+// unit: byte twin of xb 0x002171B0 (xb_002171B0): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Fable 5.2 (from the bytes, by its verified twin) (the xb match), carried over by port_twins.py
+
+extern "C" int* DAT_00461DC0;
+
+int __cdecl sub_001DB6D0(unsigned short index)
+{
+    if (index < 10) {
+        return DAT_00461DC0[index];
+    }
+    return 0;
 }
 
 // ============================================================================
@@ -118460,6 +122831,33 @@ void __cdecl sub_001E5640(int a1, int a2, int a3, int a4, int a5, int a6, int a7
 }
 
 // ============================================================================
+// [VERIFIED] sub_001E5780 (0x001E5780, 88 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_00641F30 (PC 0x00641F30), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_001E5780.cpp --va 0x001E5780 --bin pc --match 'sub_001E5780'
+// bin: pc
+// va: 0x001E5780
+// what: Registers 3 fields of a class with the script system (sub_00073780 once per field, with the field's record, kind and offset).
+// how: twin
+// unit: byte twin of xb 0x00222830 (xb_00222830): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Fable 5.2 (from the bytes, by its verified twin) (the xb match), carried over by port_twins.py
+
+extern "C" char DAT_00427230[];
+extern "C" char DAT_0042723C[];
+extern "C" char DAT_00427244[];
+extern "C" char sub_001E2D80[];
+extern "C" void __cdecl sub_00069130(int, int, int, int, int, int, int, int, int);
+
+void __cdecl sub_001E5780(void)
+{
+    sub_00069130((int)DAT_00427244, 8, 0, 0, 0, 0, 0, (int)sub_001E2D80, 0);
+    sub_00069130((int)DAT_0042723C, 8, 0, 0, 32, 0, 0, 0, 0);
+    sub_00069130((int)DAT_00427230, 4, 0, 0, 36, 0, 0, 0, 0);
+}
+
+// ============================================================================
 // [VERIFIED] sub_001E5840 (0x001E5840, 15 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -118860,6 +123258,35 @@ void __cdecl sub_001E5C60(int a1, int a2, int a3)
 }
 
 // ============================================================================
+// [VERIFIED] sub_001E5D40 (0x001E5D40, 93 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_00222FC0 (0x00222FC0), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/xb_001E5D40.cpp --va 0x001E5D40 --bin xb --match 'sub_001E5D40'
+// bin: xb
+// va: 0x001E5D40
+// what: Registers 2 script fields (0x73780): visibilityScale, visibilityTriggerType.
+// unit: script field registration
+// tool: Claude Fable 5.2 (from the bytes)
+
+extern "C" char sub_001E5E10[];
+extern "C" char DAT_0037CD30[];
+extern "C" char DAT_00427664[];
+extern "C" char DAT_0042767C[];
+extern "C" char DAT_00427690[];
+extern "C" char DAT_004276A8[];
+extern "C" void __cdecl sub_00069130(int, int, int, int, int, int, int, int, int);
+extern "C" void __cdecl sub_0002AF80(int, int, int, int, int, int, int);
+
+void __cdecl sub_001E5D40()
+{
+    sub_00069130((int)DAT_004276A8, 6, 0, 0, 0x28, 0, 0, 0, 0);   // "visibilityScale"
+    sub_00069130((int)DAT_00427690, 2, 0, 0, 0x24, 0, 0, 0, 0);   // "visibilityTriggerType"
+    sub_0002AF80((int)DAT_00427664, (int)DAT_0042767C, (int)DAT_0037CD30, (int)sub_001E5E10, 3, 3, (int)DAT_0037CD30);
+}
+
+// ============================================================================
 // [VERIFIED] sub_001E5DD0 (0x001E5DD0, 48 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 /arch:SSE
 // ============================================================================
@@ -119126,6 +123553,37 @@ Class_001E6630* Class_001E6630::sub_001E6630(int a1, int a2, int a3)
     m_Field08 = a1;
     m_Field0C = a2;
     return this;
+}
+
+// ============================================================================
+// [VERIFIED] sub_001E6750 (0x001E6750, 37 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_004E8490 (PC 0x004E8490), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_001E6750.cpp --va 0x001E6750 --bin pc --match 'sub_001E6750'
+// bin: pc
+// va: 0x001E6750
+// what: Makes the one object of its kind: 4 bytes from heap 10, constructed by sub_00223C20, kept in the global DAT_00491EE0 and returned.
+// how: twin
+// unit: same source as xb 0x00223CE0 (xb_00223CE0): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Fable 5.2 (from the bytes, by its verified twin) (the xb match), carried over by port_twins.py
+
+struct Made
+{
+    Made* sub_001E6690();   // constructor
+};
+
+extern "C" Made* DAT_00462EB8;
+extern "C" void* __cdecl sub_00025140(unsigned int a1, unsigned int a2);
+
+// Creates the single instance and keeps it in a global (null if the allocation fails).
+extern "C" Made* __cdecl sub_001E6750(void)
+{
+    void* memory = sub_00025140(4, 10);
+    Made* made = memory ? ((Made*)memory)->sub_001E6690() : 0;
+    DAT_00462EB8 = made;
+    return made;
 }
 
 // ============================================================================
@@ -119529,6 +123987,36 @@ public:
 int Class_001E6A80::sub_001E6A80()
 {
     return (*(int*)(*(int*)m_Field18 + 32) & (int)sub_0007FFFF) == 64;
+}
+
+// ============================================================================
+// [VERIFIED] sub_001E6AA0 (0x001E6AA0, 15 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_004E8AD0 (PC 0x004E8AD0), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_001E6AA0.cpp --va 0x001E6AA0 --bin pc --match 'sub_001E6AA0@Class_001E6AA0'
+// bin: pc
+// va: 0x001E6AA0
+// what: Returns the value two pointers down from +0x18, or 0 when +0x18 is not set.
+// how: twin
+// unit: same source as xb 0x002242F0 (xb_002242F0): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Fable 5.2 (from the bytes, by its verified twin) (the xb match), carried over by port_twins.py
+
+class Class_001E6AA0
+{
+public:
+    int sub_001E6AA0();
+    char m_pad00[0x18];
+    int** m_Field18;             // +0x18
+};
+
+int Class_001E6AA0::sub_001E6AA0()
+{
+    if (m_Field18) {
+        return **m_Field18;
+    }
+    return 0;
 }
 
 // ============================================================================
@@ -120240,6 +124728,45 @@ int Class_001ECB40::sub_001ECB40(int a1)
     }
 L_11:
     return a1;
+}
+
+// ============================================================================
+// [VERIFIED] sub_001ECB60 (0x001ECB60, 23 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_0022D750 (0x0022D750), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/xb_001ECB60.cpp --va 0x001ECB60 --bin xb --match 'sub_001ECB60@Class_001ECB60'
+// bin: xb
+// va: 0x001ECB60
+// what: Calls slot 3 of the current entry (index at +0x44) of the pointer table at +0x4C, when that entry is set.
+// unit: twin of 0x00027490 (same code shape; examiner WO14 list)
+// tool: Claude Fable 5.2 (from the bytes, by its verified twin)
+
+class Object_001ECB60
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();     // +0x0C
+};
+
+class Class_001ECB60
+{
+public:
+    void sub_001ECB60();
+    char m_pad00[0x44];
+    int m_Field44;               // +0x44
+    int m_Field48;               // +0x48
+    Object_001ECB60* m_Field4C[1];   // +0x4C
+};
+
+void Class_001ECB60::sub_001ECB60()
+{
+    if (m_Field4C[m_Field44]) {
+        m_Field4C[m_Field44]->vfunc_03();
+    }
 }
 
 // ============================================================================
@@ -122492,6 +127019,56 @@ void Class_001F8710::sub_001F8710()
 }
 
 // ============================================================================
+// [VERIFIED] sub_001F8ED0 (0x001F8ED0, 32 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_00644230 (PC 0x00644230), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_001F8ED0.cpp --va 0x001F8ED0 --bin pc --match 'sub_001F8ED0@Class_001F8ED0'
+// bin: pc
+// va: 0x001F8ED0
+// what: Constructor: runs the base constructor (0x23AD30), sets the vtable and clears the four values at +0x28 to +0x34.
+// how: twin
+// unit: byte twin of xb 0x0023B460 (xb_0023B460): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Fable 5.2 (from the bytes, by its verified twin) (the xb match), carried over by port_twins.py
+
+extern "C" char DAT_003ACFD4[];   // this class's vtable
+
+// Four values cleared together (a member with its own inline set-up).
+struct Block_001F8ED0
+{
+    void Clear()
+    {
+        m_Field00 = 0;
+        m_Field04 = 0;
+        m_Field08 = 0;
+        m_Field0C = 0;
+    }
+    int m_Field00;
+    int m_Field04;
+    int m_Field08;
+    int m_Field0C;
+};
+
+class Class_001F8ED0
+{
+public:
+    Class_001F8ED0* sub_001F8ED0();
+    void sub_001F86E0();         // the base class constructor
+    int m_Field00;               // +0x00
+    char m_pad04[0x24];
+    Block_001F8ED0 m_Field28;    // +0x28
+};
+
+Class_001F8ED0* Class_001F8ED0::sub_001F8ED0()
+{
+    sub_001F86E0();
+    m_Field00 = (int)DAT_003ACFD4;
+    m_Field28.Clear();
+    return this;
+}
+
+// ============================================================================
 // [VERIFIED] sub_001F9A80 (0x001F9A80, 39 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -124431,6 +129008,66 @@ int Class_001FDB50::sub_001FDB50()
 }
 
 // ============================================================================
+// [VERIFIED] sub_001FDB90 (0x001FDB90, 245 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_00240670 (0x00240670), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: xb
+// va: 0x001FDB90
+// what: Starts the next chunk in a chunk file: skips what is left of the parent chunk's own data, then reads the new chunk's id and sizes and returns its id.
+// tool: Claude Opus 5.5 (from the bytes)
+
+class DataStream
+{
+public:
+    void sub_001FDA90(void* buffer, int count, int size, int swap);
+    void sub_001FD9E0(unsigned int size);   // skips size bytes
+    unsigned int sub_000DC5C0();            // where it is
+};
+
+// One open chunk: its header, and where it starts.
+struct Chunk
+{
+    unsigned int m_Id;        // +0x00
+    unsigned int m_DataSize;  // +0x04: its own data, before its sub-chunks
+    unsigned int m_Size;      // +0x08: everything
+    unsigned int m_Start;     // +0x0C
+};
+
+class ChunkFile
+{
+public:
+    unsigned int sub_001FDB90();
+    char m_pad000[0x80];
+    Chunk m_Chunks[32];       // +0x080
+    int m_Depth;              // +0x280
+    DataStream* stream;       // +0x284
+
+    unsigned int GetUInt()
+    {
+        unsigned int value;
+        stream->sub_001FDA90(&value, 1, 4, 1);
+        return value;
+    }
+};
+
+unsigned int ChunkFile::sub_001FDB90()
+{
+    if (++m_Depth != 0)
+    {
+        unsigned int end = m_Chunks[m_Depth - 1].m_Start + m_Chunks[m_Depth - 1].m_DataSize;
+        if (stream->sub_000DC5C0() < end)
+            stream->sub_001FD9E0(end - stream->sub_000DC5C0());
+    }
+    m_Chunks[m_Depth].m_Start = stream->sub_000DC5C0();
+    m_Chunks[m_Depth].m_Id = GetUInt();
+    m_Chunks[m_Depth].m_DataSize = GetUInt();
+    m_Chunks[m_Depth].m_Size = GetUInt();
+    return m_Chunks[m_Depth].m_Id;
+}
+
+// ============================================================================
 // [VERIFIED] sub_001FDC90 (0x001FDC90, 168 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -124793,6 +129430,33 @@ void __cdecl sub_001FEB40(void)
     DAT_00463B68 = 0;
     ((Object*)DAT_00463B64)->sub_001FEAB0();
     DAT_00463B64 = 0;
+}
+
+// ============================================================================
+// [VERIFIED] sub_001FEC10 (0x001FEC10, 8 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_006EB480 (PC 0x006EB480), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_001FEC10.cpp --va 0x001FEC10 --bin pc --match 'sub_001FEC10'
+// bin: pc
+// va: 0x001FEC10
+// what: Sets the field at +0x14 to 4.
+// how: twin
+// unit: byte twin of xb 0x00241760 (xb_00241760): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Fable 5.2 (from the bytes, by its verified twin) (the xb match), carried over by port_twins.py
+
+class Class_001FEC10
+{
+public:
+    void sub_001FEC10();
+    char m_pad00[0x14];
+    int m_Field14; // +0x14
+};
+
+void Class_001FEC10::sub_001FEC10()
+{
+    m_Field14 = 4;
 }
 
 // ============================================================================
@@ -125214,6 +129878,36 @@ int Class_001FF300::sub_001FF300()
     m_Field10 = false;
     m_Field14 = 0;
     return 0;
+}
+
+// ============================================================================
+// [VERIFIED] sub_001FF690 (0x001FF690, 25 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_006E9160 (PC 0x006E9160), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_001FF690.cpp --va 0x001FF690 --bin pc --match 'sub_001FF690@Class_001FF690'
+// bin: pc
+// va: 0x001FF690
+// what: Frees (0x27600) the two buffers at +0x00 and +0x04.
+// how: twin
+// unit: byte twin of xb 0x00242190 (xb_00242190): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Fable 5.2 (from the bytes, by its verified twin) (the xb match), carried over by port_twins.py
+
+extern "C" void __cdecl sub_00025160(void* p);   // frees memory
+
+class Class_001FF690
+{
+public:
+    void sub_001FF690();
+    void* m_Field00;             // +0x00
+    void* m_Field04;             // +0x04
+};
+
+void Class_001FF690::sub_001FF690()
+{
+    sub_00025160(m_Field00);
+    sub_00025160(m_Field04);
 }
 
 // ============================================================================
@@ -130886,6 +135580,60 @@ bool __cdecl sub_00212A60(bool a1)
 }
 
 // ============================================================================
+// [VERIFIED] sub_00213C20 (0x00213C20, 66 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_00680530 (PC 0x00680530), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00213C20.cpp --va 0x00213C20 --bin pc --match 'sub_00213C20@Class_00213C20'
+// bin: pc
+// va: 0x00213C20
+// what: Releases (slot 1) and clears three object pointers: the global 0x4BC068, then +0x00 and +0x08 of this object.
+// how: twin
+// unit: byte twin of xb 0x00257920 (xb_00257920): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Fable 5.2 (from the bytes, by its verified twin) (the xb match), carried over by port_twins.py
+
+class Object_00213C20
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();     // +0x04: drops a reference
+};
+
+extern "C" Object_00213C20* DAT_0048CCF8;
+
+class Class_00213C20
+{
+public:
+    void sub_00213C20();
+    Object_00213C20* m_Field00;  // +0x00
+    int m_Field04;               // +0x04
+    Object_00213C20* m_Field08;  // +0x08
+};
+
+void Class_00213C20::sub_00213C20()
+{
+    Object_00213C20* t1;
+    Object_00213C20* t3;
+    Object_00213C20* t5;
+    t1 = DAT_0048CCF8;
+    if (DAT_0048CCF8) {
+        t1->vfunc_01();
+        DAT_0048CCF8 = 0;
+    }
+    t3 = m_Field00;
+    if (m_Field00) {
+        t3->vfunc_01();
+        m_Field00 = 0;
+    }
+    t5 = m_Field08;
+    if (m_Field08) {
+        t5->vfunc_01();
+        m_Field08 = 0;
+    }
+}
+
+// ============================================================================
 // [VERIFIED] sub_00213DF0 (0x00213DF0, 107 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -132235,6 +136983,42 @@ Class_0021A0C0* Class_0021A0C0::sub_0021A0C0()
 }
 
 // ============================================================================
+// [VERIFIED] sub_0021A140 (0x0021A140, 19 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_00689750 (PC 0x00689750), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_0021A140.cpp --va 0x0021A140 --bin pc --match 'sub_0021A140@Class_0021A140'
+// bin: pc
+// va: 0x0021A140
+// what: Returns what 0x295920 of the object at +0x0C answers, or 0.0 when there is none.
+// how: twin
+// unit: byte twin of xb 0x00260B00 (xb_00260B00): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Fable 5.2 (from the bytes, by its verified twin) (the xb match), carried over by port_twins.py
+
+class Class_002521A0
+{
+public:
+    float sub_002521A0();
+};
+
+class Class_0021A140
+{
+public:
+    float sub_0021A140();
+    char m_pad00[0x0C];
+    Class_002521A0* m_Field0C;   // +0x0C
+};
+
+float Class_0021A140::sub_0021A140()
+{
+    if (m_Field0C) {
+        return m_Field0C->sub_002521A0();
+    }
+    return 0.0f;
+}
+
+// ============================================================================
 // [VERIFIED] sub_0021A160 (0x0021A160, 21 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Returns the number at +0x184 of the object pointed to at +0xC, or the constant at 0x0039D584 when there is none.
@@ -133136,6 +137920,175 @@ int __cdecl sub_00221CD0(int a1)
 }
 
 // ============================================================================
+// [VERIFIED] sub_00221D30 (0x00221D30, 61 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_00270BD0 (0x00270BD0), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: xb
+// va: 0x00221D30
+// what: Takes apart a particle-generator loader: drops each of the handlers it holds, then resets it to the base part.
+// tool: Claude Opus 5.5 (from the bytes)
+
+extern "C" char DAT_003AF8C4[];   // pure3d::ParticleGeneratorLoader's vtable
+extern "C" char DAT_0037D85C[];   // core::IRefCount's vtable
+
+namespace core {
+struct IRefCount
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();   // drops a reference
+};
+}
+
+// Drops the reference p holds and clears it.
+template <class T> inline void Release(T*& p)
+{
+    if (p)
+    {
+        p->vfunc_01();
+        p = 0;
+    }
+}
+
+namespace pure3d {
+
+class ParticleGeneratorLoader
+{
+public:
+    void sub_00221D30();
+    void sub_002A6940();   // core::IRefCount's part of the destructor
+    void* m_vtable;                     // +0x00
+    char m_pad04[0x04];
+    unsigned int m_HandlerCount;        // +0x08
+    core::IRefCount* m_Handlers[8];     // +0x0C
+};
+
+void ParticleGeneratorLoader::sub_00221D30()
+{
+    m_vtable = DAT_003AF8C4;
+    for (unsigned int i = 0; i < m_HandlerCount; i++)
+        Release(m_Handlers[i]);
+    m_vtable = DAT_0037D85C;
+}
+
+}
+
+// ============================================================================
+// [VERIFIED] sub_00221D70 (0x00221D70, 80 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_00270C10 (0x00270C10), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: xb
+// va: 0x00221D70
+// what: Takes apart a particle-emitter loader: drops each of the handlers it holds and the object at +0x2C, then runs the base part.
+// tool: Claude Opus 5.5 (from the bytes)
+
+extern "C" char DAT_003AF924[];   // pure3d::ParticleEmitterLoader's vtable
+extern "C" char DAT_0039E22C[];   // core::IRefCount's vtable
+
+namespace core {
+struct IRefCount
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();   // drops a reference
+};
+}
+
+// Drops the reference p holds and clears it.
+template <class T> inline void Release(T*& p)
+{
+    if (p)
+    {
+        p->vfunc_01();
+        p = 0;
+    }
+}
+
+namespace pure3d {
+
+class ParticleEmitterLoader
+{
+public:
+    void sub_00221D70();
+    void sub_001F7E30();   // core::IRefCount's part of the destructor
+    void* m_vtable;                     // +0x00
+    char m_pad04[0x04];
+    unsigned int m_HandlerCount;        // +0x08
+    core::IRefCount* m_Handlers[8];     // +0x0C
+    core::IRefCount* m_Field2C;         // +0x2C
+};
+
+void ParticleEmitterLoader::sub_00221D70()
+{
+    m_vtable = DAT_003AF924;
+    for (unsigned int i = 0; i < m_HandlerCount; i++)
+        Release(m_Handlers[i]);
+    Release(m_Field2C);
+    sub_001F7E30();
+}
+
+}
+
+// ============================================================================
+// [VERIFIED] sub_002221C0 (0x002221C0, 80 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_00270C90 (0x00270C90), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: xb
+// va: 0x002221C0
+// what: Takes apart a particle-system loader: drops each of the handlers it holds and the object at +0x38, then resets it to the base part.
+// tool: Claude Opus 5.5 (from the bytes)
+
+extern "C" char DAT_003AF954[];   // pure3d::ParticleSystemLoader's vtable
+extern "C" char DAT_0037D85C[];   // core::IRefCount's vtable
+
+namespace core {
+struct IRefCount
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();   // drops a reference
+};
+}
+
+// Drops the reference p holds and clears it.
+template <class T> inline void Release(T*& p)
+{
+    if (p)
+    {
+        p->vfunc_01();
+        p = 0;
+    }
+}
+
+namespace pure3d {
+
+class ParticleSystemLoader
+{
+public:
+    void sub_002221C0();
+    void sub_002A6940();   // core::IRefCount's part of the destructor
+    void* m_vtable;                     // +0x00
+    char m_pad04[0x10];
+    unsigned int m_HandlerCount;        // +0x14
+    core::IRefCount* m_Handlers[8];     // +0x18
+    core::IRefCount* m_Field38;         // +0x38
+};
+
+void ParticleSystemLoader::sub_002221C0()
+{
+    m_vtable = DAT_003AF954;
+    for (unsigned int i = 0; i < m_HandlerCount; i++)
+        Release(m_Handlers[i]);
+    Release(m_Field38);
+    m_vtable = DAT_0037D85C;
+}
+
+}
+
+// ============================================================================
 // [VERIFIED] sub_00223260 (0x00223260, 27 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -133199,6 +138152,44 @@ Class_00224870* Class_00224870::sub_00224870()
     m_Field10 = 0;
     m_Field00 = (int)DAT_003AFA28;
     return this;
+}
+
+// ============================================================================
+// [VERIFIED] sub_00224AE0 (0x00224AE0, 39 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_000511F0 (0x000511F0), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/xb_00224AE0.cpp --va 0x00224AE0 --bin xb --match 'sub_00224AE0'
+// bin: xb
+// va: 0x00224AE0
+// what: Looks its second argument up (0x28E510) and hands the result, with a small visitor object (vtable 0x3A0460), to slot 4 of its first.
+// unit: twin of 0x00015AE0 (same code shape; examiner WO13 list)
+// tool: Claude Fable 5.2 (from the bytes, by its verified twin)
+
+extern "C" char DAT_003AF9E0[];
+extern "C" int __cdecl sub_00200280(int a1);
+
+struct Visitor
+{
+    void* vtable;
+};
+
+struct Target
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04(Visitor* visitor, int key);
+};
+
+void __cdecl sub_00224AE0(Target* target, int a2)
+{
+    int key = sub_00200280(a2);
+    Visitor visitor;
+    visitor.vtable = DAT_003AF9E0;
+    target->vfunc_04(&visitor, key);
 }
 
 // ============================================================================
@@ -133331,6 +138322,211 @@ bool Class_00225680::sub_00225680()
 }
 
 // ============================================================================
+// [VERIFIED] sub_002258E0 (0x002258E0, 42 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_0066A7C0 (PC 0x0066A7C0), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_002258E0.cpp --va 0x002258E0 --bin pc --match 'sub_002258E0@Class_002258E0'
+// bin: pc
+// va: 0x002258E0
+// what: Destructor body: sets the vtable, releases the object at +0x30, sets the base vtable and goes on to the base destructor (0x2A6940).
+// how: twin
+// unit: byte twin of xb 0x00273BE0 (xb_00273BE0): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Fable 5.2 (from the bytes, by its verified twin) (the xb match), carried over by port_twins.py
+
+extern "C" char DAT_003AFBC4[];   // this class's vtable
+extern "C" char DAT_003AFADC[];   // the base class's vtable
+
+class Object_002258E0
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();     // +0x04: drops a reference
+};
+
+// Drops the reference p holds and clears it.
+template <class T> inline void Release(T*& p)
+{
+    if (p) {
+        p->vfunc_01();
+        p = 0;
+    }
+}
+
+class Class_002258E0
+{
+public:
+    void sub_002258E0();
+    void sub_001F7E30();         // the base class destructor
+    int m_Field00;               // +0x00
+    char m_pad04[0x2C];
+    Object_002258E0* m_Field30;  // +0x30
+};
+
+void Class_002258E0::sub_002258E0()
+{
+    m_Field00 = (int)DAT_003AFBC4;
+    Release(m_Field30);
+    m_Field00 = (int)DAT_003AFADC;
+    sub_001F7E30();
+}
+
+// ============================================================================
+// [VERIFIED] sub_00225AD0 (0x00225AD0, 78 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_0066A9B0 (PC 0x0066A9B0), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00225AD0.cpp --va 0x00225AD0 --bin pc --match 'sub_00225AD0'
+// bin: pc
+// va: 0x00225AD0
+// what: Resets one layer of a blend controller: no mode, its end at its animation's last frame (at least 0), rate 1 and the frame at the largest float.
+// how: twin
+// unit: byte twin of xb 0x00273DD0 (xb_00273DD0): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Opus 5.5 (from the bytes) (the xb match), carried over by port_twins.py
+
+extern "C" void __cdecl OperatorDelete(void* p);   // 0x27600
+extern "C" void* __cdecl OperatorNew(unsigned int size);   // 0x27590
+extern "C" void* __cdecl OperatorNew_Lib(unsigned int size);   // 0x23F760
+extern "C" void __cdecl OperatorDelete_Lib(void* p);           // 0x23F7A0
+
+namespace core {
+struct IRefCount
+{
+    virtual void vfunc_00();   // keeps a reference
+    virtual void vfunc_01();   // drops one
+    virtual void vfunc_02();
+    virtual ~IRefCount();      // 0x2A6940
+};
+}
+
+namespace content {
+class LoadObject : public core::IRefCount
+{
+public:
+    static void* operator new(unsigned int size) { return OperatorNew_Lib(size); }
+    virtual void vfunc_04();
+    virtual LoadObject* vfunc_05();            // +0x14: a copy
+    virtual void vfunc_06(const char* name);   // +0x18: sets its name
+};
+}
+
+namespace pure3d {
+
+class Entity : public content::LoadObject
+{
+public:
+    Entity();   // 0x242DA0
+    int m_Field04;   // +0x04
+    int m_Field08;   // +0x08
+};
+
+class FrameController : public Entity
+{
+public:
+    FrameController() : m_Field0C(false), m_Field0D(true) {}   // also out of line at 0x2731A0
+    virtual ~FrameController();   // 0x2731F0
+    virtual void vfunc_07();
+    virtual void vfunc_08(float delta, bool a);   // +0x20
+    virtual void vfunc_09();                      // +0x24: advances
+    virtual void vfunc_10(); virtual void vfunc_11();
+    virtual float vfunc_12();                     // +0x30: its length
+    virtual float vfunc_13();                     // +0x34
+    virtual void vfunc_14(float frame);           // +0x38: sets the frame
+    virtual void vfunc_15();
+    virtual void vfunc_16(float start, float end);   // +0x40
+    virtual void vfunc_17(int* a, float* b);       // +0x44
+    virtual void vfunc_18(unsigned int cycle);   // +0x48
+    virtual void vfunc_19();
+    virtual void vfunc_20(unsigned int frames);  // +0x50
+    virtual int vfunc_21();                      // +0x54
+    virtual float vfunc_22();                    // +0x58
+    virtual float vfunc_23();                     // +0x5C
+    virtual bool vfunc_24();                     // +0x60
+    virtual void vfunc_25();                     // +0x64: resets
+    bool m_Field0C;       // +0x0C
+    bool m_Field0D;       // +0x0D
+};
+
+class Animation
+{
+public:
+    char m_pad00[0x0C];
+    float m_NumFrames;           // +0x0C
+    float m_FrameRate;           // +0x10
+    bool m_Cyclic;               // +0x14
+    char m_pad15[0x1B];
+    char m_Field30;              // +0x30
+};
+
+class AnimationFrameController : public FrameController
+{
+public:
+    float m_Field10;      // +0x10
+    int m_Field14;        // +0x14
+    int m_Field18;        // +0x18
+};
+
+class BlendFrameController : public AnimationFrameController
+{
+public:
+    // One layer of the blend (no type information; named by its first use).
+    struct Struct_00273560
+    {
+        void sub_00225AD0();     // resets it
+        int m_Field00;           // +0x00
+        int m_Field04;           // +0x04
+        float m_End;             // +0x08
+        int m_Field0C;           // +0x0C
+        float m_Start;           // +0x10
+        float m_Rate;            // +0x14
+        float m_Weight;          // +0x18
+        int m_Field1C;           // +0x1C
+        int m_Field20;           // +0x20
+        bool m_Field24;          // +0x24
+        Animation* m_Animation;  // +0x28
+    };
+
+    virtual void vfunc_09();
+    virtual float vfunc_12();
+    virtual void vfunc_17(int* a, float* b);
+    virtual void vfunc_25();
+    virtual float vfunc_13();
+    virtual int vfunc_21();
+    virtual float vfunc_23();
+    virtual bool vfunc_24();
+    virtual void vfunc_26();
+    virtual Animation* vfunc_27();
+    virtual void vfunc_28(); virtual void vfunc_29();
+    virtual void vfunc_30() = 0;   // +0x78
+    virtual void vfunc_31() = 0;   // +0x7C
+    virtual void vfunc_32();       // +0x80
+    bool sub_00273920(int state);
+    bool sub_00273960();
+
+    unsigned int m_Count;        // +0x1C
+    Struct_00273560 m_Layers[3]; // +0x20 (three: the destructor 0x274170 runs three member destructors)
+};
+
+void BlendFrameController::Struct_00273560::sub_00225AD0()
+{
+    m_Field00 = 0;
+    m_Field04 = 0;
+    float end = m_Animation ? m_Animation->m_NumFrames - 1.0f : 0.0f;
+    m_End = end < 0.0f ? 0.0f : end;
+    m_Field0C = 0;
+    m_Start = 0;
+    m_Rate = 1.0f;
+    m_Weight = 3.402823466e+38f;
+    m_Field1C = 0;
+    m_Field20 = 0;
+    m_Field24 = true;
+}
+
+}
+
+// ============================================================================
 // [VERIFIED] sub_002262F0 (0x002262F0, 52 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -133373,6 +138569,196 @@ void Class_002262F0::sub_002262F0()
         r_edi -= 1;
     } while (r_edi);
     m_Field00 = (int)DAT_0037D85C;
+}
+
+// ============================================================================
+// [VERIFIED] sub_00226490 (0x00226490, 39 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_000511F0 (0x000511F0), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/xb_00226490.cpp --va 0x00226490 --bin xb --match 'sub_00226490'
+// bin: xb
+// va: 0x00226490
+// what: Looks its second argument up (0x28E510) and hands the result, with a small visitor object (vtable 0x3A0460), to slot 4 of its first.
+// unit: twin of 0x00015AE0 (same code shape; examiner WO13 list)
+// tool: Claude Fable 5.2 (from the bytes, by its verified twin)
+
+extern "C" char DAT_003AFCFC[];
+extern "C" int __cdecl sub_00200280(int a1);
+
+struct Visitor
+{
+    void* vtable;
+};
+
+struct Target
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04(Visitor* visitor, int key);
+};
+
+void __cdecl sub_00226490(Target* target, int a2)
+{
+    int key = sub_00200280(a2);
+    Visitor visitor;
+    visitor.vtable = DAT_003AFCFC;
+    target->vfunc_04(&visitor, key);
+}
+
+// ============================================================================
+// [VERIFIED] sub_002264C0 (0x002264C0, 39 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_000511F0 (0x000511F0), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/xb_002264C0.cpp --va 0x002264C0 --bin xb --match 'sub_002264C0'
+// bin: xb
+// va: 0x002264C0
+// what: Looks its second argument up (0x28E510) and hands the result, with a small visitor object (vtable 0x3A0460), to slot 4 of its first.
+// unit: twin of 0x00015AE0 (same code shape; examiner WO13 list)
+// tool: Claude Fable 5.2 (from the bytes, by its verified twin)
+
+extern "C" char DAT_00393FD8[];
+extern "C" int __cdecl sub_00200280(int a1);
+
+struct Visitor
+{
+    void* vtable;
+};
+
+struct Target
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04(Visitor* visitor, int key);
+};
+
+void __cdecl sub_002264C0(Target* target, int a2)
+{
+    int key = sub_00200280(a2);
+    Visitor visitor;
+    visitor.vtable = DAT_00393FD8;
+    target->vfunc_04(&visitor, key);
+}
+
+// ============================================================================
+// [VERIFIED] sub_002264F0 (0x002264F0, 39 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_000511F0 (0x000511F0), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/xb_002264F0.cpp --va 0x002264F0 --bin xb --match 'sub_002264F0'
+// bin: xb
+// va: 0x002264F0
+// what: Looks its second argument up (0x28E510) and hands the result, with a small visitor object (vtable 0x3A0460), to slot 4 of its first.
+// unit: twin of 0x00015AE0 (same code shape; examiner WO13 list)
+// tool: Claude Fable 5.2 (from the bytes, by its verified twin)
+
+extern "C" char DAT_003AFD04[];
+extern "C" int __cdecl sub_00200280(int a1);
+
+struct Visitor
+{
+    void* vtable;
+};
+
+struct Target
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04(Visitor* visitor, int key);
+};
+
+void __cdecl sub_002264F0(Target* target, int a2)
+{
+    int key = sub_00200280(a2);
+    Visitor visitor;
+    visitor.vtable = DAT_003AFD04;
+    target->vfunc_04(&visitor, key);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00226520 (0x00226520, 39 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_000511F0 (0x000511F0), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/xb_00226520.cpp --va 0x00226520 --bin xb --match 'sub_00226520'
+// bin: xb
+// va: 0x00226520
+// what: Looks its second argument up (0x28E510) and hands the result, with a small visitor object (vtable 0x3A0460), to slot 4 of its first.
+// unit: twin of 0x00015AE0 (same code shape; examiner WO13 list)
+// tool: Claude Fable 5.2 (from the bytes, by its verified twin)
+
+extern "C" char DAT_003AFD0C[];
+extern "C" int __cdecl sub_00200280(int a1);
+
+struct Visitor
+{
+    void* vtable;
+};
+
+struct Target
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04(Visitor* visitor, int key);
+};
+
+void __cdecl sub_00226520(Target* target, int a2)
+{
+    int key = sub_00200280(a2);
+    Visitor visitor;
+    visitor.vtable = DAT_003AFD0C;
+    target->vfunc_04(&visitor, key);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00226550 (0x00226550, 39 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_000511F0 (0x000511F0), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/xb_00226550.cpp --va 0x00226550 --bin xb --match 'sub_00226550'
+// bin: xb
+// va: 0x00226550
+// what: Looks its second argument up (0x28E510) and hands the result, with a small visitor object (vtable 0x3A0460), to slot 4 of its first.
+// unit: twin of 0x00015AE0 (same code shape; examiner WO13 list)
+// tool: Claude Fable 5.2 (from the bytes, by its verified twin)
+
+extern "C" char DAT_0037F7E4[];
+extern "C" int __cdecl sub_00200280(int a1);
+
+struct Visitor
+{
+    void* vtable;
+};
+
+struct Target
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04(Visitor* visitor, int key);
+};
+
+void __cdecl sub_00226550(Target* target, int a2)
+{
+    int key = sub_00200280(a2);
+    Visitor visitor;
+    visitor.vtable = DAT_0037F7E4;
+    target->vfunc_04(&visitor, key);
 }
 
 // ============================================================================
@@ -133481,6 +138867,196 @@ void __cdecl sub_00228CF0(int a1, int a2)
             r_esi += 8;
         } while (r_esi != r_edi);
     }
+}
+
+// ============================================================================
+// [VERIFIED] sub_00228D40 (0x00228D40, 39 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_000511F0 (0x000511F0), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/xb_00228D40.cpp --va 0x00228D40 --bin xb --match 'sub_00228D40'
+// bin: xb
+// va: 0x00228D40
+// what: Looks its second argument up (0x28E510) and hands the result, with a small visitor object (vtable 0x3A0460), to slot 4 of its first.
+// unit: twin of 0x00015AE0 (same code shape; examiner WO13 list)
+// tool: Claude Fable 5.2 (from the bytes, by its verified twin)
+
+extern "C" char DAT_0037E630[];
+extern "C" int __cdecl sub_00200280(int a1);
+
+struct Visitor
+{
+    void* vtable;
+};
+
+struct Target
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04(Visitor* visitor, int key);
+};
+
+void __cdecl sub_00228D40(Target* target, int a2)
+{
+    int key = sub_00200280(a2);
+    Visitor visitor;
+    visitor.vtable = DAT_0037E630;
+    target->vfunc_04(&visitor, key);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00228D70 (0x00228D70, 39 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_000511F0 (0x000511F0), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/xb_00228D70.cpp --va 0x00228D70 --bin xb --match 'sub_00228D70'
+// bin: xb
+// va: 0x00228D70
+// what: Looks its second argument up (0x28E510) and hands the result, with a small visitor object (vtable 0x3A0460), to slot 4 of its first.
+// unit: twin of 0x00015AE0 (same code shape; examiner WO13 list)
+// tool: Claude Fable 5.2 (from the bytes, by its verified twin)
+
+extern "C" char DAT_003AFE0C[];
+extern "C" int __cdecl sub_00200280(int a1);
+
+struct Visitor
+{
+    void* vtable;
+};
+
+struct Target
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04(Visitor* visitor, int key);
+};
+
+void __cdecl sub_00228D70(Target* target, int a2)
+{
+    int key = sub_00200280(a2);
+    Visitor visitor;
+    visitor.vtable = DAT_003AFE0C;
+    target->vfunc_04(&visitor, key);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00228DA0 (0x00228DA0, 39 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_000511F0 (0x000511F0), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/xb_00228DA0.cpp --va 0x00228DA0 --bin xb --match 'sub_00228DA0'
+// bin: xb
+// va: 0x00228DA0
+// what: Looks its second argument up (0x28E510) and hands the result, with a small visitor object (vtable 0x3A0460), to slot 4 of its first.
+// unit: twin of 0x00015AE0 (same code shape; examiner WO13 list)
+// tool: Claude Fable 5.2 (from the bytes, by its verified twin)
+
+extern "C" char DAT_003AFE14[];
+extern "C" int __cdecl sub_00200280(int a1);
+
+struct Visitor
+{
+    void* vtable;
+};
+
+struct Target
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04(Visitor* visitor, int key);
+};
+
+void __cdecl sub_00228DA0(Target* target, int a2)
+{
+    int key = sub_00200280(a2);
+    Visitor visitor;
+    visitor.vtable = DAT_003AFE14;
+    target->vfunc_04(&visitor, key);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00228DD0 (0x00228DD0, 39 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_000511F0 (0x000511F0), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/xb_00228DD0.cpp --va 0x00228DD0 --bin xb --match 'sub_00228DD0'
+// bin: xb
+// va: 0x00228DD0
+// what: Looks its second argument up (0x28E510) and hands the result, with a small visitor object (vtable 0x3A0460), to slot 4 of its first.
+// unit: twin of 0x00015AE0 (same code shape; examiner WO13 list)
+// tool: Claude Fable 5.2 (from the bytes, by its verified twin)
+
+extern "C" char DAT_003AFE1C[];
+extern "C" int __cdecl sub_00200280(int a1);
+
+struct Visitor
+{
+    void* vtable;
+};
+
+struct Target
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04(Visitor* visitor, int key);
+};
+
+void __cdecl sub_00228DD0(Target* target, int a2)
+{
+    int key = sub_00200280(a2);
+    Visitor visitor;
+    visitor.vtable = DAT_003AFE1C;
+    target->vfunc_04(&visitor, key);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00228E00 (0x00228E00, 39 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_000511F0 (0x000511F0), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/xb_00228E00.cpp --va 0x00228E00 --bin xb --match 'sub_00228E00'
+// bin: xb
+// va: 0x00228E00
+// what: Looks its second argument up (0x28E510) and hands the result, with a small visitor object (vtable 0x3A0460), to slot 4 of its first.
+// unit: twin of 0x00015AE0 (same code shape; examiner WO13 list)
+// tool: Claude Fable 5.2 (from the bytes, by its verified twin)
+
+extern "C" char DAT_003AFE24[];
+extern "C" int __cdecl sub_00200280(int a1);
+
+struct Visitor
+{
+    void* vtable;
+};
+
+struct Target
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04(Visitor* visitor, int key);
+};
+
+void __cdecl sub_00228E00(Target* target, int a2)
+{
+    int key = sub_00200280(a2);
+    Visitor visitor;
+    visitor.vtable = DAT_003AFE24;
+    target->vfunc_04(&visitor, key);
 }
 
 // ============================================================================
@@ -136051,6 +141627,51 @@ int Class_00240540::sub_00240540()
 }
 
 // ============================================================================
+// [VERIFIED] sub_00240570 (0x00240570, 83 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_00666EF0 (PC 0x00666EF0), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00240570.cpp --va 0x00240570 --bin pc --match 'sub_00240570@Class_00240570'
+// bin: pc
+// va: 0x00240570
+// what: Rotates a direction by a 3x3 matrix (three 12-byte rows) into another vector.
+// how: twin
+// unit: byte twin of xb 0x002608A0 (xb_002608A0): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Fable 5.2 (from the bytes, by its verified twin) (the xb match), carried over by port_twins.py
+
+extern "C" double __cdecl sin(double x);
+extern "C" double __cdecl cos(double x);
+extern "C" double __cdecl sqrt(double x);
+#pragma intrinsic(sin, cos, sqrt)
+
+// A three-number vector.
+class Vector3
+{
+public:
+
+    float x, y, z;
+};
+
+// A 3x3 matrix stored by rows.
+class Class_00240570
+{
+public:
+    void sub_00240570(const Vector3& in, Vector3& out) const;
+    float m[3][3];
+};
+
+void Class_00240570::sub_00240570(const Vector3& in, Vector3& out) const
+{
+    float x = in.x * m[0][0] + in.y * m[1][0] + in.z * m[2][0];
+    float y = in.x * m[0][1] + in.y * m[1][1] + in.z * m[2][1];
+    float z = in.x * m[0][2] + in.y * m[1][2] + in.z * m[2][2];
+    out.x = x;
+    out.y = y;
+    out.z = z;
+}
+
+// ============================================================================
 // [VERIFIED] sub_002406E0 (0x002406E0, 59 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -136351,6 +141972,39 @@ int __cdecl sub_002408E0(int a1)
         return -10;
     }
     return ((Object*)DAT_0048CEC0)->sub_0026A8E0(a1);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00240910 (0x00240910, 18 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_00284F40 (0x00284F40), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/xb_00240910.cpp --va 0x00240910 --bin xb --match 'sub_00240910'
+// bin: xb
+// va: 0x00240910
+// what: Clears the byte at +0x08 of the object the global 0x4BC284 points to and calls its slot 3 with 0.
+// unit: twin of 0x001199E0 (same code shape; examiner WO13 list)
+// tool: Claude Fable 5.2 (from the bytes, by its verified twin)
+
+class Class_00240910
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03(int a1);   // +0x0C
+    char m_pad04[4];
+    unsigned char m_Field08;         // +0x08
+};
+
+extern "C" Class_00240910* DAT_0048CED8;
+
+void __cdecl sub_00240910()
+{
+    Class_00240910* p = DAT_0048CED8;
+    p->m_Field08 = 0;
+    p->vfunc_03(0);
 }
 
 // ============================================================================
@@ -137033,6 +142687,34 @@ void Class_00248C70::sub_00248C70(int a1)
 }
 
 // ============================================================================
+// [VERIFIED] sub_00248EC0 (0x00248EC0, 14 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_0028D030 (0x0028D030), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: xb
+// va: 0x00248EC0
+// what: Calls slot 3 of the object the global 0x4BC294 points to, with 0.
+// unit: twin of 0x00024A40 (same code shape; examiner WO13 list)
+// tool: Claude Fable 5.2 (from the bytes, by its verified twin)
+
+class Class_00248EC0
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual int vfunc_03(int a1);   // +0x0C
+};
+
+extern "C" Class_00248EC0* DAT_0048CEE8;
+
+int __cdecl sub_00248EC0()
+{
+    return DAT_0048CEE8->vfunc_03(0);
+}
+
+// ============================================================================
 // [VERIFIED] sub_00249220 (0x00249220, 82 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -137228,6 +142910,69 @@ void Class_002494D0::sub_002494D0(int a1)
     }
 L_24:
     ((Object*)a1)->vfunc_00();
+}
+
+// ============================================================================
+// [VERIFIED] sub_00249530 (0x00249530, 98 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_0028D930 (0x0028D930), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/xb_00249530.cpp --va 0x00249530 --bin xb --match 'sub_00249530@Class_00249530'
+// bin: xb
+// va: 0x00249530
+// what: Destructor body: sets the vtable, releases every object in the list at +0x14..+0x18, empties and frees the list, then the base destructor (0x28D470).
+// unit: twin of 0x00291FD0 (same code shape; examiner WO13 list)
+// tool: Claude Fable 5.2 (from the bytes, by its verified twin)
+
+extern "C" char DAT_003B1898[];   // this class's vtable
+extern "C" void __cdecl sub_00025160(void* p);   // frees memory
+
+class Object
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();     // +0x04: drops a reference
+};
+
+// Drops the reference p holds and clears it.
+template <class T> inline void Release(T*& p)
+{
+    if (p) {
+        p->vfunc_01();
+        p = 0;
+    }
+}
+
+// A growable list of object pointers.
+struct List
+{
+    unsigned int Size() const { return m_End - m_Begin; }
+    Object** m_Begin;
+    Object** m_End;
+};
+
+class Class_00249530
+{
+public:
+    void sub_00249530();
+    void sub_00249300();         // the base class destructor
+    int m_Field00;               // +0x00
+    char m_pad04[0x10];
+    List m_List;                 // +0x14
+};
+
+void Class_00249530::sub_00249530()
+{
+    m_Field00 = (int)DAT_003B1898;
+    for (unsigned int i = 0; i < m_List.Size(); ++i) {
+        Release(m_List.m_Begin[i]);
+    }
+    m_List.m_End = m_List.m_Begin;
+    if (m_List.m_Begin) {
+        sub_00025160(m_List.m_Begin);
+    }
+    sub_00249300();
 }
 
 // ============================================================================
@@ -137473,6 +143218,30 @@ int __cdecl sub_0024B330(int a1)
 L_29:
     r_eax = 0;
     return r_eax;
+}
+
+// ============================================================================
+// [VERIFIED] sub_0024C070 (0x0024C070, 27 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_006E1730 (PC 0x006E1730), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_0024C070.cpp --va 0x0024C070 --bin pc --match 'sub_0024C070'
+// bin: pc
+// va: 0x0024C070
+// what: Returns the address of entry (index - 1) in the table the global 0x4BC2E4 points to; 0 for index 0.
+// how: twin
+// unit: byte twin of xb 0x0028F750 (xb_0028F750): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Fable 5.2 (from the bytes, by its verified twin) (the xb match), carried over by port_twins.py
+
+extern "C" int* DAT_0048CF38;
+
+int* __cdecl sub_0024C070(unsigned short index)
+{
+    if (index == 0) {
+        return 0;
+    }
+    return &DAT_0048CF38[index - 1];
 }
 
 // ============================================================================
@@ -137950,6 +143719,33 @@ void Class_0024FD60::sub_0024FD60(int a1)
         ((Object*)t2)->vfunc_01();
     }
     m_Field54 = a1;
+}
+
+// ============================================================================
+// [VERIFIED] sub_00250BE0 (0x00250BE0, 27 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_004242F0 (PC 0x004242F0), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00250BE0.cpp --va 0x00250BE0 --bin pc --match 'sub_00250BE0@Class_00250BE0'
+// bin: pc
+// va: 0x00250BE0
+// what: Hands its argument and the address of a local zero to 0x4D960 of the same object.
+// how: twin
+// unit: byte twin of xb 0x000160D0 (xb_000160D0): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Fable 5.2 (from the bytes, by its verified twin) (the xb match), carried over by port_twins.py
+
+class Class_00250BE0
+{
+public:
+    void sub_00250BE0(int a1);
+    void sub_00250B80(int a1, int* out);
+};
+
+void Class_00250BE0::sub_00250BE0(int a1)
+{
+    int value = 0;
+    sub_00250B80(a1, &value);
 }
 
 // ============================================================================
@@ -138635,6 +144431,63 @@ void Class_00258100::sub_00258100()
 }
 
 // ============================================================================
+// [VERIFIED] sub_002586C0 (0x002586C0, 114 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_00686F80 (PC 0x00686F80), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_002586C0.cpp --va 0x002586C0 --bin pc --match 'sub_002586C0@Class_002586C0'
+// bin: pc
+// va: 0x002586C0
+// what: Destructor body: sets the vtable, releases the five objects at +0x78 to +0x88 and goes on to the base destructor (0x25D0C0).
+// how: twin
+// unit: byte twin of xb 0x0025E120 (xb_0025E120): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Fable 5.2 (from the bytes, by its verified twin) (the xb match), carried over by port_twins.py
+
+extern "C" char DAT_003B27B4[];   // this class's vtable
+
+class Object
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();     // +0x04: drops a reference
+};
+
+// Drops the reference p holds and clears it.
+template <class T> inline void Release(T*& p)
+{
+    if (p) {
+        p->vfunc_01();
+        p = 0;
+    }
+}
+
+class Class_002586C0
+{
+public:
+    void sub_002586C0();
+    void sub_00217400();         // the base class destructor
+    int m_Field00;               // +0x00
+    char m_pad04[0x74];
+    Object* m_Field78;           // +0x78
+    Object* m_Field7C;           // +0x7C
+    Object* m_Field80;           // +0x80
+    Object* m_Field84;           // +0x84
+    Object* m_Field88;           // +0x88
+};
+
+void Class_002586C0::sub_002586C0()
+{
+    m_Field00 = (int)DAT_003B27B4;
+    Release(m_Field78);
+    Release(m_Field7C);
+    Release(m_Field80);
+    Release(m_Field84);
+    Release(m_Field88);
+    sub_00217400();
+}
+
+// ============================================================================
 // [VERIFIED] sub_0025A640 (0x0025A640, 73 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -138810,6 +144663,57 @@ int __cdecl sub_0025B3B0(int a1, int a2, int a3)
     }
     r_eax = a1;
     return r_eax;
+}
+
+// ============================================================================
+// [VERIFIED] sub_0025B440 (0x0025B440, 35 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_006A19E0 (PC 0x006A19E0), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_0025B440.cpp --va 0x0025B440 --bin pc --match 'sub_0025B440@Class_0025B440'
+// bin: pc
+// va: 0x0025B440
+// what: Constructor: runs the base constructor (0x273350), sets the vtable and clears the values at +0x34, +0x38, +0x3C, +0x44 and +0x48.
+// how: twin
+// unit: byte twin of xb 0x002A7030 (xb_002A7030): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Fable 5.2 (from the bytes, by its verified twin) (the xb match), carried over by port_twins.py
+
+extern "C" char DAT_003B2B4C[];   // this class's vtable
+
+// Two values cleared together (a member with its own inline set-up).
+struct Pair_0025B440
+{
+    void Clear()
+    {
+        m_Field00 = 0;
+        m_Field04 = 0;
+    }
+    int m_Field00;
+    int m_Field04;
+};
+
+class Class_0025B440
+{
+public:
+    Class_0025B440* sub_0025B440();
+    void sub_002250E0();         // the base class constructor
+    int m_Field00;               // +0x00
+    char m_pad04[0x30];
+    int m_Field34;               // +0x34
+    Pair_0025B440 m_Field38;     // +0x38
+    int m_Field40;               // +0x40
+    Pair_0025B440 m_Field44;     // +0x44
+};
+
+Class_0025B440* Class_0025B440::sub_0025B440()
+{
+    sub_002250E0();
+    m_Field34 = 0;
+    m_Field00 = (int)DAT_003B2B4C;
+    m_Field38.Clear();
+    m_Field44.Clear();
+    return this;
 }
 
 // ============================================================================
@@ -143127,6 +149031,27 @@ void __cdecl sub_0026E760(void)
 }
 
 // ============================================================================
+// [VERIFIED] sub_0026E890 (0x0026E890, 24 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_002AC1E0 (0x002AC1E0), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/xb_0026E890.cpp --va 0x0026E890 --bin xb --match 'sub_0026E890'
+// bin: xb
+// va: 0x0026E890
+// what: Copies the text "D:" into the buffer it is given.
+// unit: twin of 0x0002F8A0 (same code shape; examiner WO13 list)
+// tool: Claude Fable 5.2 (from the bytes, by its verified twin)
+
+extern "C" char* __cdecl strcpy(char* dst, const char* src);
+#pragma intrinsic(strcpy)
+
+void __cdecl sub_0026E890(char* buffer)
+{
+    strcpy(buffer, "D:");
+}
+
+// ============================================================================
 // [VERIFIED] sub_0026EB60 (0x0026EB60, 32 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
 // ============================================================================
@@ -146049,6 +151974,72 @@ int __cdecl sub_0027FC90(int a1)
 }
 
 // ============================================================================
+// [VERIFIED] sub_00280560 (0x00280560, 29 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_0065F610 (PC 0x0065F610), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00280560.cpp --va 0x00280560 --bin pc --match 'sub_00280560@Class_00280560'
+// bin: pc
+// va: 0x00280560
+// what: Asks slot 32 of the object at +0x00 with (0, 2, 0x2020, 0, 0) and stores the answer in the global 0x4BDDA8.
+// how: twin
+// unit: byte twin of xb 0x002BE480 (xb_002BE480): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Fable 5.2 (from the bytes, by its verified twin) (the xb match), carried over by port_twins.py
+
+class Object_00280560
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual int vfunc_32(int a1, int a2, int a3, int a4, int a5);   // +0x80
+};
+
+extern "C" int DAT_0048E9D8;
+
+class Class_00280560
+{
+public:
+    void sub_00280560();
+    Object_00280560* m_Field00;  // +0x00
+};
+
+void Class_00280560::sub_00280560()
+{
+    DAT_0048E9D8 = m_Field00->vfunc_32(0, 2, 0x2020, 0, 0);
+}
+
+// ============================================================================
 // [VERIFIED] sub_00280780 (0x00280780, 28 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -146599,6 +152590,38 @@ int ReadCache::sub_00281790(Drive* drive, int a1, int a2, int a3, unsigned int p
     m_Delivered = delivered;
     *bytesRead = size;
     return 1;
+}
+
+// ============================================================================
+// [VERIFIED] sub_002832D0 (0x002832D0, 60 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_002BF660 (0x002BF660), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/xb_002832D0.cpp --va 0x002832D0 --bin xb --match 'sub_002832D0'
+// bin: xb
+// va: 0x002832D0
+// what: Creates the Xbox save drive: remembers the allocator, allocates the object from it and constructs it with the drive's name.
+// unit: twin of 0x002C0090 (same code shape; examiner WO12 list)
+// tool: Claude Fable 5.2 (from the bytes, by its verified twin)
+
+
+extern "C" void* DAT_00429338;      // the allocator the save drive was made with
+void* __cdecl sub_002018F0(void* allocator, unsigned int size);     // AllocateFromHeap
+
+class XboxSaveDrive
+{
+public:
+    XboxSaveDrive* sub_00282B30(const char* name, void* allocator);    // the constructor
+    char m_Data[0x200];
+};
+
+// What `new (allocator) XboxSaveDrive(name, allocator)` compiles to, with the constructor called by its address name.
+void __cdecl sub_002832D0(XboxSaveDrive** result, const char* name, void* allocator)
+{
+    DAT_00429338 = allocator;
+    XboxSaveDrive* memory = (XboxSaveDrive*)sub_002018F0(allocator, sizeof(XboxSaveDrive));
+    *result = memory ? memory->sub_00282B30(name, allocator) : 0;
 }
 
 // ============================================================================
@@ -149614,6 +155637,36 @@ void __cdecl sub_002913D0(int a1)
 }
 
 // ============================================================================
+// [VERIFIED] sub_002913F0 (0x002913F0, 14 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_0047C680 (PC 0x0047C680), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_002913F0.cpp --va 0x002913F0 --bin pc --match 'sub_002913F0'
+// bin: pc
+// va: 0x002913F0
+// what: Calls sub_00240F70 with 3 on the object the global 0x492EC8 points to.
+// how: twin
+// unit: byte twin of xb 0x002CEA60 (xb_002CEA60): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Fable 5.2 (from the bytes, by its verified twin) (the xb match), carried over by port_twins.py
+
+// sub_002913F0 (0x002CEA60, 14 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    void sub_001FE230(int);
+};
+
+extern "C" int DAT_00463B64;
+
+void __cdecl sub_002913F0(void)
+{
+    ((Object*)DAT_00463B64)->sub_001FE230(3);
+}
+
+// ============================================================================
 // [VERIFIED] sub_00291400 (0x00291400, 25 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -150515,6 +156568,34 @@ void Class_00293690::sub_00293690()
 }
 
 // ============================================================================
+// [VERIFIED] sub_002937C0 (0x002937C0, 23 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_006EDB40 (PC 0x006EDB40), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_002937C0.cpp --va 0x002937C0 --bin pc --match 'sub_002937C0'
+// bin: pc
+// va: 0x002937C0
+// what: Runs 0x2CE3C0 on the object it is given, with the text at 0x3DFDC4 and 0, and returns the object.
+// how: twin
+// unit: byte twin of xb 0x002D00E0 (xb_002D00E0): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Fable 5.2 (from the bytes, by its verified twin) (the xb match), carried over by port_twins.py
+
+extern "C" char DAT_003B9284[];
+
+class Class_00290E20
+{
+public:
+    void sub_00290E20(const char* text, int a2);
+};
+
+Class_00290E20* __cdecl sub_002937C0(Class_00290E20* object)
+{
+    object->sub_00290E20(DAT_003B9284, 0);
+    return object;
+}
+
+// ============================================================================
 // [VERIFIED] sub_002937E0 (0x002937E0, 36 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -150551,6 +156632,97 @@ void Class_002937E0::sub_002937E0()
 }
 
 // ============================================================================
+// [VERIFIED] sub_002938C0 (0x002938C0, 30 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_006EDAA0 (PC 0x006EDAA0), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_002938C0.cpp --va 0x002938C0 --bin pc --match 'sub_002938C0'
+// bin: pc
+// va: 0x002938C0
+// what: Passes its second, third and fourth arguments, with 1 put in before the last, to 0x240570 of the object at +0x20 of its first.
+// how: twin
+// unit: byte twin of xb 0x002D0040 (xb_002D0040): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Fable 5.2 (from the bytes, by its verified twin) (the xb match), carried over by port_twins.py
+
+class Class_001FDA90
+{
+public:
+    void sub_001FDA90(int a1, int a2, int a3, int a4);
+};
+
+struct Holder_002938C0
+{
+    char m_pad00[0x20];
+    Class_001FDA90* m_Field20;   // +0x20
+};
+
+void __cdecl sub_002938C0(Holder_002938C0* holder, int a2, int a3, int a4)
+{
+    holder->m_Field20->sub_001FDA90(a2, a3, 1, a4);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00293910 (0x00293910, 21 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_006EDAF0 (PC 0x006EDAF0), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00293910.cpp --va 0x00293910 --bin pc --match 'sub_00293910'
+// bin: pc
+// va: 0x00293910
+// what: Stores what 0xEFDA0 of the object at +0x20 of its first argument answers through its second, and returns true.
+// how: twin
+// unit: byte twin of xb 0x002D0090 (xb_002D0090): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Fable 5.2 (from the bytes, by its verified twin) (the xb match), carried over by port_twins.py
+
+class Class_000DC5C0
+{
+public:
+    int sub_000DC5C0();
+};
+
+struct Holder_00293910
+{
+    char m_pad00[0x20];
+    Class_000DC5C0* m_Field20;   // +0x20
+};
+
+bool __cdecl sub_00293910(Holder_00293910* holder, int* out)
+{
+    *out = holder->m_Field20->sub_000DC5C0();
+    return true;
+}
+
+// ============================================================================
+// [VERIFIED] sub_00293960 (0x00293960, 23 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_006EDB40 (PC 0x006EDB40), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00293960.cpp --va 0x00293960 --bin pc --match 'sub_00293960'
+// bin: pc
+// va: 0x00293960
+// what: Runs 0x2CE3C0 on the object it is given, with the text at 0x3DFDC4 and 0, and returns the object.
+// how: twin
+// unit: byte twin of xb 0x002D00E0 (xb_002D00E0): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Fable 5.2 (from the bytes, by its verified twin) (the xb match), carried over by port_twins.py
+
+extern "C" char DAT_003B92A8[];
+
+class Class_00290E20
+{
+public:
+    void sub_00290E20(const char* text, int a2);
+};
+
+Class_00290E20* __cdecl sub_00293960(Class_00290E20* object)
+{
+    object->sub_00290E20(DAT_003B92A8, 0);
+    return object;
+}
+
+// ============================================================================
 // [VERIFIED] sub_00293980 (0x00293980, 25 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -150584,6 +156756,61 @@ void Class_00293980::sub_00293980()
     m_Field00 = (int)DAT_003B92CC;
     ((Object*)t1)->vfunc_01();
     m_Field00 = (int)DAT_003834C4;
+}
+
+// ============================================================================
+// [VERIFIED] sub_00293A80 (0x00293A80, 17 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_006EDC60 (PC 0x006EDC60), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00293A80.cpp --va 0x00293A80 --bin pc --match 'sub_00293A80'
+// bin: pc
+// va: 0x00293A80
+// what: Stores at +0x28 of its first argument the value at +0x24 there plus its second argument, and returns true.
+// how: twin
+// unit: byte twin of xb 0x002D0200 (xb_002D0200): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Fable 5.2 (from the bytes, by its verified twin) (the xb match), carried over by port_twins.py
+
+struct Object_00293A80
+{
+    char m_pad00[0x24];
+    int m_Field24;               // +0x24
+    int m_Field28;               // +0x28
+};
+
+bool __cdecl sub_00293A80(Object_00293A80* object, int offset)
+{
+    object->m_Field28 = object->m_Field24 + offset;
+    return true;
+}
+
+// ============================================================================
+// [VERIFIED] sub_00293AA0 (0x00293AA0, 23 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_006EDB40 (PC 0x006EDB40), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00293AA0.cpp --va 0x00293AA0 --bin pc --match 'sub_00293AA0'
+// bin: pc
+// va: 0x00293AA0
+// what: Runs 0x2CE3C0 on the object it is given, with the text at 0x3DFDC4 and 0, and returns the object.
+// how: twin
+// unit: byte twin of xb 0x002D00E0 (xb_002D00E0): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Fable 5.2 (from the bytes, by its verified twin) (the xb match), carried over by port_twins.py
+
+extern "C" char DAT_003B92D0[];
+
+class Class_00290E20
+{
+public:
+    void sub_00290E20(const char* text, int a2);
+};
+
+Class_00290E20* __cdecl sub_00293AA0(Class_00290E20* object)
+{
+    object->sub_00290E20(DAT_003B92D0, 0);
+    return object;
 }
 
 // ============================================================================
@@ -150624,6 +156851,38 @@ Class_00293BF0* Class_00293BF0::sub_00293BF0(int a1, bool a2)
     m_Field00 = a1;
     m_Field04 = a2;
     return this;
+}
+
+// ============================================================================
+// [VERIFIED] sub_00293CF0 (0x00293CF0, 22 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_006EDDD0 (PC 0x006EDDD0), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00293CF0.cpp --va 0x00293CF0 --bin pc --match 'sub_00293CF0@Class_00293CF0'
+// bin: pc
+// va: 0x00293CF0
+// what: Calls the second function in the table at +0x00, passing the table and its two arguments.
+// how: twin
+// unit: byte twin of xb 0x002D0350 (xb_002D0350): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Fable 5.2 (from the bytes, by its verified twin) (the xb match), carried over by port_twins.py
+
+struct Table_00293CF0
+{
+    void* m_Field00;
+    void (__cdecl* m_Field04)(Table_00293CF0* table, int a1, int a2);   // +0x04
+};
+
+class Class_00293CF0
+{
+public:
+    void sub_00293CF0(int a1, int a2);
+    Table_00293CF0* m_Field00;   // +0x00
+};
+
+void Class_00293CF0::sub_00293CF0(int a1, int a2)
+{
+    m_Field00->m_Field04(m_Field00, a1, a2);
 }
 
 // ============================================================================
@@ -152430,6 +158689,33 @@ int Class_00299030::sub_00299030(int a1, int a2)
 int __cdecl sub_0029A110(int a1)
 {
     return *(int*)(a1 + 192);
+}
+
+// ============================================================================
+// [VERIFIED] sub_0029A120 (0x0029A120, 16 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_006F16E0 (PC 0x006F16E0), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_0029A120.cpp --va 0x0029A120 --bin pc
+// bin: pc
+// va: 0x0029A120
+// what: Calls sub_002D51B0 with the field at +0x0C of the object it is given (a tail jump).
+// how: twin
+// unit: byte twin of xb 0x002D3790 (xb_002D3790): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Fable 5.2 (from the bytes, by its verified twin) (the xb match), carried over by port_twins.py
+
+struct Class_0029A120
+{
+    char m_pad00[0x0C];
+    int m_Field0C;               // +0x0C
+};
+
+extern "C" void __cdecl sub_0029AFB0(int a1);
+
+void __cdecl sub_0029A120(Class_0029A120* object)
+{
+    sub_0029AFB0(object->m_Field0C);
 }
 
 // ============================================================================
@@ -156966,6 +163252,28 @@ void Class_002AFD00::sub_002AFD00()
 }
 
 // ============================================================================
+// [VERIFIED] sub_002AFD10 (0x002AFD10, 25 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_00700FA0 (PC 0x00700FA0), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_002AFD10.cpp --va 0x002AFD10 --bin pc --match 'sub_002AFD10'
+// bin: pc
+// va: 0x002AFD10
+// what: Hands the global 0x4C0534, its argument and 16 to 0x2444A0.
+// how: twin
+// unit: byte twin of xb 0x002E2960 (xb_002E2960): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Fable 5.2 (from the bytes, by its verified twin) (the xb match), carried over by port_twins.py
+
+extern "C" void __cdecl sub_00201940(int a1, int a2, int a3);
+extern "C" int DAT_004915C8;
+
+void __stdcall sub_002AFD10(int a1)
+{
+    sub_00201940(DAT_004915C8, a1, 0x10);
+}
+
+// ============================================================================
 // [VERIFIED] sub_002AFD30 (0x002AFD30, 14 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
 // ============================================================================
@@ -157059,6 +163367,37 @@ int Class_002B03B0::sub_002B03B0()
     m_Field04 = (int)DAT_0037E6E4;
     m_Field00 = (int)DAT_0037D85C;
     return t5;
+}
+
+// ============================================================================
+// [VERIFIED] sub_002B0AF0 (0x002B0AF0, 27 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_00701EE0 (PC 0x00701EE0), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_002B0AF0.cpp --va 0x002B0AF0 --bin pc --match 'sub_002B0AF0'
+// bin: pc
+// va: 0x002B0AF0
+// what: Releases the object the global 0x4C053C points to (slot 0 with 1), if there is one, then clears the global.
+// how: twin
+// unit: byte twin of xb 0x002E3880 (xb_002E3880): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Fable 5.2 (from the bytes, by its verified twin) (the xb match), carried over by port_twins.py
+
+class Class_002B0AF0
+{
+public:
+    virtual void vfunc_00(int a1);
+};
+
+extern "C" Class_002B0AF0* DAT_004915D0;
+
+void __cdecl sub_002B0AF0()
+{
+    Class_002B0AF0* p = DAT_004915D0;
+    if (p) {
+        p->vfunc_00(1);
+    }
+    DAT_004915D0 = 0;
 }
 
 // ============================================================================
@@ -158382,6 +164721,43 @@ void Class_002B8940::sub_002B8940(int a1, int a2)
 }
 
 // ============================================================================
+// [VERIFIED] sub_002B8960 (0x002B8960, 20 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_006CD7E0 (PC 0x006CD7E0), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_002B8960.cpp --va 0x002B8960 --bin pc --match 'sub_002B8960'
+// bin: pc
+// va: 0x002B8960
+// what: Hands its first argument to slot 5 of the object at +0x18 of its second, and returns true.
+// how: twin
+// unit: byte twin of xb 0x002EB140 (xb_002EB140): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Fable 5.2 (from the bytes, by its verified twin) (the xb match), carried over by port_twins.py
+
+class Object_002B8960
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05(int a1);   // +0x14
+};
+
+struct Holder_002B8960
+{
+    char m_pad00[0x18];
+    Object_002B8960* m_Field18;  // +0x18
+};
+
+bool __cdecl sub_002B8960(int a1, Holder_002B8960* holder)
+{
+    holder->m_Field18->vfunc_05(a1);
+    return true;
+}
+
+// ============================================================================
 // [VERIFIED] sub_002B8A70 (0x002B8A70, 95 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -159063,6 +165439,34 @@ int __cdecl sub_002C3C90(void)
     t1 = DAT_004916E0;
     *(int*)*(int*)(DAT_004916E0 + 36) = DAT_004916E4;
     return t1;
+}
+
+// ============================================================================
+// [VERIFIED] sub_002C4070 (0x002C4070, 10 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_006D8430 (PC 0x006D8430), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_002C4070.cpp --va 0x002C4070 --bin pc --match 'sub_002C4070@Class_002C4070'
+// bin: pc
+// va: 0x002C4070
+// what: Stores 10 at +0x40 and returns the object.
+// how: twin
+// unit: same source as xb 0x002F68D0 (xb_002F68D0): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Fable 5.2 (from the bytes, by its verified twin) (the xb match), carried over by port_twins.py
+
+class Class_002C4070
+{
+public:
+    Class_002C4070* sub_002C4070();
+    char m_pad00[0x40];
+    int m_Field40;               // +0x40
+};
+
+Class_002C4070* Class_002C4070::sub_002C4070()
+{
+    m_Field40 = 10;
+    return this;
 }
 
 // ============================================================================
@@ -171938,6 +178342,144 @@ void __cdecl sub_002E3BB0(void)
 }
 
 // ============================================================================
+// [VERIFIED] sub_002E3BD0 (0x002E3BD0, 15 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_00315AB0 (0x00315AB0), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/xb_002E3BD0.cpp --va 0x002E3BD0 --bin xb --match 'sub_002E3BD0'
+// bin: xb
+// va: 0x002E3BD0
+// what: Start-up code: stores the cosine of the constant 1.8762290477752686 (0x3A64F0) in the global 0x48760C.
+// unit: twin of 0x00315B00 (same code shape; examiner WO15 list)
+// tool: Claude Fable 5.2 (from the bytes, by its verified twin)
+
+extern "C" double __cdecl cos(double value);
+#pragma intrinsic(cos)
+
+extern "C" float DAT_00459CF0;
+
+void __cdecl sub_002E3BD0()
+{
+    DAT_00459CF0 = (float)cos(1.8762290477752686);
+}
+
+// ============================================================================
+// [VERIFIED] sub_002E3BE0 (0x002E3BE0, 15 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_00315AC0 (0x00315AC0), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/xb_002E3BE0.cpp --va 0x002E3BE0 --bin xb --match 'sub_002E3BE0'
+// bin: xb
+// va: 0x002E3BE0
+// what: Start-up code: stores the cosine of the constant 1.7453292608261108 (0x3A64F8) in the global 0x487610.
+// unit: twin of 0x00315B00 (same code shape; examiner WO15 list)
+// tool: Claude Fable 5.2 (from the bytes, by its verified twin)
+
+extern "C" double __cdecl cos(double value);
+#pragma intrinsic(cos)
+
+extern "C" float DAT_00459CF4;
+
+void __cdecl sub_002E3BE0()
+{
+    DAT_00459CF4 = (float)cos(1.7453292608261108);
+}
+
+// ============================================================================
+// [VERIFIED] sub_002E3BF0 (0x002E3BF0, 15 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_00315AD0 (0x00315AD0), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/xb_002E3BF0.cpp --va 0x002E3BF0 --bin xb --match 'sub_002E3BF0'
+// bin: xb
+// va: 0x002E3BF0
+// what: Start-up code: stores the cosine of the constant -1.7453292608261108 (0x3A6500) in the global 0x487614.
+// unit: twin of 0x00315B00 (same code shape; examiner WO15 list)
+// tool: Claude Fable 5.2 (from the bytes, by its verified twin)
+
+extern "C" double __cdecl cos(double value);
+#pragma intrinsic(cos)
+
+extern "C" float DAT_00459CF8;
+
+void __cdecl sub_002E3BF0()
+{
+    DAT_00459CF8 = (float)cos(-1.7453292608261108);
+}
+
+// ============================================================================
+// [VERIFIED] sub_002E3C00 (0x002E3C00, 15 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_00315AE0 (0x00315AE0), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/xb_002E3C00.cpp --va 0x002E3C00 --bin xb --match 'sub_002E3C00'
+// bin: xb
+// va: 0x002E3C00
+// what: Start-up code: stores the cosine of the constant 0.5235987901687622 (0x3A4F10) in the global 0x487618.
+// unit: twin of 0x00315B00 (same code shape; examiner WO15 list)
+// tool: Claude Fable 5.2 (from the bytes, by its verified twin)
+
+extern "C" double __cdecl cos(double value);
+#pragma intrinsic(cos)
+
+extern "C" float DAT_00459CFC;
+
+void __cdecl sub_002E3C00()
+{
+    DAT_00459CFC = (float)cos(0.5235987901687622);
+}
+
+// ============================================================================
+// [VERIFIED] sub_002E3C10 (0x002E3C10, 15 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_00315AF0 (0x00315AF0), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/xb_002E3C10.cpp --va 0x002E3C10 --bin xb --match 'sub_002E3C10'
+// bin: xb
+// va: 0x002E3C10
+// what: Start-up code: stores the cosine of the constant -0.5235987901687622 (0x3A6508) in the global 0x48761C.
+// unit: twin of 0x00315B00 (same code shape; examiner WO15 list)
+// tool: Claude Fable 5.2 (from the bytes, by its verified twin)
+
+extern "C" double __cdecl cos(double value);
+#pragma intrinsic(cos)
+
+extern "C" float DAT_00459D00;
+
+void __cdecl sub_002E3C10()
+{
+    DAT_00459D00 = (float)cos(-0.5235987901687622);
+}
+
+// ============================================================================
+// [VERIFIED] sub_002E3C20 (0x002E3C20, 28 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_00315B00 (0x00315B00), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/xb_002E3C20.cpp --va 0x002E3C20 --bin xb --match 'sub_002E3C20'
+// bin: xb
+// va: 0x002E3C20
+// what: Start-up code: works a number out from the globals 0x423C3C and 0x423C44 (0x983E0) and stores it in the global 0x487620.
+// unit: twin of 0x00011400 (same code shape; examiner WO13 list)
+// tool: Claude Fable 5.2 (from the bytes, by its verified twin)
+
+extern "C" float __cdecl sub_0008CB10(int a1, int a2);
+extern "C" int DAT_003FE92C;
+extern "C" int DAT_003FE934;
+extern "C" float DAT_00459D04;
+
+void __cdecl sub_002E3C20()
+{
+    DAT_00459D04 = sub_0008CB10(DAT_003FE92C, DAT_003FE934);
+}
+
+// ============================================================================
 // [VERIFIED] sub_002E3C40 (0x002E3C40, 20 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -174064,6 +180606,29 @@ extern "C" Object DAT_0045BB48;
 void __cdecl sub_002E4970(void)
 {
     DAT_0045BB48.sub_001FFCE0(0);
+}
+
+// ============================================================================
+// [VERIFIED] sub_002E4980 (0x002E4980, 15 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_00316890 (0x00316890), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/xb_002E4980.cpp --va 0x002E4980 --bin xb --match 'sub_002E4980'
+// bin: xb
+// va: 0x002E4980
+// what: Start-up code: stores the square root of the constant 10.0 (0x3AC7A8) in the global 0x4896B4.
+// unit: twin of 0x00315B00 (same code shape; examiner WO15 list)
+// tool: Claude Fable 5.2 (from the bytes, by its verified twin)
+
+extern "C" double __cdecl sqrt(double value);
+#pragma intrinsic(sqrt)
+
+extern "C" float DAT_0045BB54;
+
+void __cdecl sub_002E4980()
+{
+    DAT_0045BB54 = (float)sqrt(10.0);
 }
 
 // ============================================================================
@@ -201461,6 +208026,29 @@ void Class_002ED600::sub_002ED600()
 }
 
 // ============================================================================
+// [VERIFIED] sub_002ED840 (0x002ED840, 15 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_00320C10 (0x00320C10), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/xb_002ED840.cpp --va 0x002ED840 --bin xb --match 'sub_002ED840'
+// bin: xb
+// va: 0x002ED840
+// what: Start-up code: stores the square root of the constant 0.5 (0x3D6DB0) in the global 0x4BC268.
+// unit: twin of 0x00315B00 (same code shape; examiner WO15 list)
+// tool: Claude Fable 5.2 (from the bytes, by its verified twin)
+
+extern "C" double __cdecl sqrt(double value);
+#pragma intrinsic(sqrt)
+
+extern "C" float DAT_0048CEB4;
+
+void __cdecl sub_002ED840()
+{
+    DAT_0048CEB4 = (float)sqrt(0.5);
+}
+
+// ============================================================================
 // [VERIFIED] sub_002ED850 (0x002ED850, 17 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -216745,6 +223333,142 @@ int __cdecl sub_002F4D40(void)
     DAT_00415312 = 0;
     DAT_00415316 = 0;
     return 0;
+}
+
+// ============================================================================
+// [VERIFIED] sub_002F4D80 (0x002F4D80, 26 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_003269C0 (0x003269C0), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/xb_002F4D80.cpp --va 0x002F4D80 --bin xb --match 'sub_002F4D80'
+// bin: xb
+// va: 0x002F4D80
+// what: Shutdown code (an atexit stub): destroys one of the game's static objects when the game exits.
+// unit: twin of 0x00325170 (same code shape; examiner WO12 list)
+// tool: Claude Fable 5.2 (from the bytes, by its verified twin)
+
+
+// sub_002F4D80 (0x002F4D80, 26 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+extern "C" int DAT_00460B00;
+extern "C" int DAT_00460B04;
+extern "C" int __cdecl sub_00201990(int, int);
+
+int __cdecl sub_002F4D80(void)
+{
+    int r_eax;
+
+    r_eax = DAT_00460B00;
+    DAT_00460B04 = r_eax;
+    if (r_eax) {
+        r_eax = sub_00201990(9, r_eax);
+    }
+    return r_eax;
+}
+
+// ============================================================================
+// [VERIFIED] sub_002F4DA0 (0x002F4DA0, 26 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_003269C0 (0x003269C0), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/xb_002F4DA0.cpp --va 0x002F4DA0 --bin xb --match 'sub_002F4DA0'
+// bin: xb
+// va: 0x002F4DA0
+// what: Shutdown code (an atexit stub): destroys one of the game's static objects when the game exits.
+// unit: twin of 0x00325170 (same code shape; examiner WO12 list)
+// tool: Claude Fable 5.2 (from the bytes, by its verified twin)
+
+
+// sub_002F4DA0 (0x002F4DA0, 26 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+extern "C" int DAT_00460B14;
+extern "C" int DAT_00460B18;
+extern "C" int __cdecl sub_00201990(int, int);
+
+int __cdecl sub_002F4DA0(void)
+{
+    int r_eax;
+
+    r_eax = DAT_00460B14;
+    DAT_00460B18 = r_eax;
+    if (r_eax) {
+        r_eax = sub_00201990(9, r_eax);
+    }
+    return r_eax;
+}
+
+// ============================================================================
+// [VERIFIED] sub_002F4DC0 (0x002F4DC0, 26 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_003269C0 (0x003269C0), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/xb_002F4DC0.cpp --va 0x002F4DC0 --bin xb --match 'sub_002F4DC0'
+// bin: xb
+// va: 0x002F4DC0
+// what: Shutdown code (an atexit stub): destroys one of the game's static objects when the game exits.
+// unit: twin of 0x00325170 (same code shape; examiner WO12 list)
+// tool: Claude Fable 5.2 (from the bytes, by its verified twin)
+
+
+// sub_002F4DC0 (0x002F4DC0, 26 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+extern "C" int DAT_00460B28;
+extern "C" int DAT_00460B2C;
+extern "C" int __cdecl sub_00201990(int, int);
+
+int __cdecl sub_002F4DC0(void)
+{
+    int r_eax;
+
+    r_eax = DAT_00460B28;
+    DAT_00460B2C = r_eax;
+    if (r_eax) {
+        r_eax = sub_00201990(9, r_eax);
+    }
+    return r_eax;
+}
+
+// ============================================================================
+// [VERIFIED] sub_002F4DE0 (0x002F4DE0, 26 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_003269C0 (0x003269C0), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/xb_002F4DE0.cpp --va 0x002F4DE0 --bin xb --match 'sub_002F4DE0'
+// bin: xb
+// va: 0x002F4DE0
+// what: Shutdown code (an atexit stub): destroys one of the game's static objects when the game exits.
+// unit: twin of 0x00325170 (same code shape; examiner WO12 list)
+// tool: Claude Fable 5.2 (from the bytes, by its verified twin)
+
+
+// sub_002F4DE0 (0x002F4DE0, 26 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+extern "C" int DAT_00460B3C;
+extern "C" int DAT_00460B40;
+extern "C" int __cdecl sub_00201990(int, int);
+
+int __cdecl sub_002F4DE0(void)
+{
+    int r_eax;
+
+    r_eax = DAT_00460B3C;
+    DAT_00460B40 = r_eax;
+    if (r_eax) {
+        r_eax = sub_00201990(9, r_eax);
+    }
+    return r_eax;
 }
 
 // ============================================================================

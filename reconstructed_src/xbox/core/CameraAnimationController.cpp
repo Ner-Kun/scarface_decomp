@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail Xbox default.xbe, core/CameraAnimationController.cpp (3 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail Xbox default.xbe, core/CameraAnimationController.cpp (4 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 3 of 6 functions matched (50.00%). NOT COMPLETE YET.
-// The 3 still to do are listed in their place in Original_Binary_Order_Xbox.cpp as "// [TODO] address name (size)"
+// PROGRESS: 4 of 6 functions matched (66.67%). NOT COMPLETE YET.
+// The 2 still to do are listed in their place in Original_Binary_Order_Xbox.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -64,6 +64,71 @@ bool CameraAnimationController::vfunc_28(int a1)
     }
 L_25:
     return false;
+}
+
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::CameraAnimationController::vfunc_03 (0x0028CBD0, 66 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: Destroys the object: drops the reference kept at +0xAC, runs BlendFrameController's destructor, and frees the memory when asked (flag bit 0).
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/xb_0028CBD0.cpp --va 0x0028CBD0 --bin xb --match '??_GCameraAnimationController@pure3d'
+// bin: xb
+// va: 0x0028CBD0
+// what: Destroys the object: drops the reference kept at +0xAC, runs BlendFrameController's destructor, and frees the memory when asked (flag bit 0).
+// unit: twin of 0x00255F80 (same code shape; examiner WO12 list)
+// tool: Claude Fable 5.2 (from the bytes, by its verified twin)
+
+// This function keeps a frame pointer (push ebp; mov ebp, esp), so it is built with them on.
+#pragma optimize("y", off)
+
+extern "C" void __cdecl OperatorDelete_Lib(void* p);   // 0x23F7A0
+
+namespace core {
+struct IRefCount
+{
+    virtual void vfunc_00();   // keeps a reference
+    virtual void vfunc_01();   // drops one
+    virtual void vfunc_02();
+    virtual ~IRefCount();      // 0x2A6940
+};
+}
+
+// Drops the reference p holds and clears it.
+template <class T> inline void Release(T*& p)
+{
+    if (p)
+    {
+        p->vfunc_01();
+        p = 0;
+    }
+}
+
+namespace pure3d {
+
+// The base class, as far as this function needs it: its destructor is out of line.
+class BlendFrameController
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual ~BlendFrameController();
+};
+
+class CameraAnimationController : public BlendFrameController
+{
+public:
+    virtual ~CameraAnimationController();
+    static void operator delete(void* p) { OperatorDelete_Lib(p); }
+    char m_pad04[0xA8];
+    core::IRefCount* m_FieldAC;   // +0xAC
+};
+
+CameraAnimationController::~CameraAnimationController()
+{
+    Release(m_FieldAC);
 }
 
 }

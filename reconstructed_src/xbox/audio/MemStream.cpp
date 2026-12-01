@@ -1,13 +1,45 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail Xbox default.xbe, audio/MemStream.cpp (1 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail Xbox default.xbe, audio/MemStream.cpp (2 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 1 of 7 functions matched (14.29%). NOT COMPLETE YET.
-// The 6 still to do are listed in their place in Original_Binary_Order_Xbox.cpp as "// [TODO] address name (size)"
+// PROGRESS: 2 of 7 functions matched (28.57%). NOT COMPLETE YET.
+// The 5 still to do are listed in their place in Original_Binary_Order_Xbox.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
 // ============================================================================
+
+// ============================================================================
+// [VERIFIED] MemStream::vfunc_03 (0x000756F0, 32 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: Says whether any of the given mask bits is set in the flags at +0x10 (bit 2 counted as always set); false when the state at +0x04 is 4.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/xb_000756F0.cpp --va 0x000756F0 --bin xb --match 'vfunc_03@MemStream@'
+// bin: xb
+// va: 0x000756F0
+// what: Says whether any of the given mask bits is set in the flags at +0x10 (bit 2 counted as always set); false when the state at +0x04 is 4.
+// unit: size-only list (examiner WO16 list, tier S: written from its own bytes)
+// tool: Claude Fable 5.2 (from the bytes)
+
+class MemStream
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual bool vfunc_03(unsigned int mask);
+    int m_Field04;               // +0x04
+    char m_pad08[0x08];
+    unsigned int m_Field10;      // +0x10
+};
+
+bool MemStream::vfunc_03(unsigned int mask)
+{
+    if (m_Field04 == 4) {
+        return false;
+    }
+    return ((m_Field10 | 4) & mask) != 0;
+}
 
 // ============================================================================
 // [VERIFIED] MemStream::vfunc_00 (0x00075860, 51 B)

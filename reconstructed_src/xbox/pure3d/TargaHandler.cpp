@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail Xbox default.xbe, pure3d/TargaHandler.cpp (5 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail Xbox default.xbe, pure3d/TargaHandler.cpp (6 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 5 of 8 functions matched (62.50%). NOT COMPLETE YET.
-// The 3 still to do are listed in their place in Original_Binary_Order_Xbox.cpp as "// [TODO] address name (size)"
+// PROGRESS: 6 of 8 functions matched (75.00%). NOT COMPLETE YET.
+// The 2 still to do are listed in their place in Original_Binary_Order_Xbox.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -190,6 +190,50 @@ public:
 bool TargaHandler::vfunc_09(int a1)
 {
     return a1 == 2;
+}
+
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::TargaHandler::vfunc_08 (0x00262200, 82 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: Says whether a file name ends with this image handler's extension (case ignored).
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/xb_00262200.cpp --va 0x00262200 --bin xb --match 'vfunc_08@ImageHandler'
+// bin: xb
+// va: 0x00262200
+// what: Says whether a file name ends with this image handler's extension (case ignored).
+// unit: U7 (ImageHandler)
+// tool: Claude Opus 5.5 (from the bytes)
+
+// This function keeps a frame pointer (push ebp; mov ebp, esp), so it is built with them on.
+#pragma optimize("y", off)
+
+extern "C" int __cdecl _stricmp(const char* a, const char* b);   // 0x2FDD41
+extern "C" unsigned int __cdecl strlen(const char* s);
+#pragma intrinsic(strlen)
+
+namespace pure3d {
+
+class ImageHandler
+{
+public:
+    virtual void vfunc_00(); virtual void vfunc_01(); virtual void vfunc_02(); virtual void vfunc_03();
+    virtual void vfunc_04(); virtual void vfunc_05(); virtual void vfunc_06();
+    virtual const char* vfunc_07();                 // +0x1C: the handler's file extension
+    virtual bool vfunc_08(const char* fileName);
+};
+
+bool ImageHandler::vfunc_08(const char* fileName)
+{
+    const char* extension = vfunc_07();
+    unsigned int length = strlen(fileName);
+    unsigned int extensionLength = strlen(extension);
+    if (length < extensionLength)
+        return false;
+    if (_stricmp(extension, fileName + length - extensionLength) == 0)
+        return true;
+    return false;
 }
 
 }

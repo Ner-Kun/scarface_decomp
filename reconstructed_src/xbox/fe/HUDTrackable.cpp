@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail Xbox default.xbe, fe/HUDTrackable.cpp (5 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail Xbox default.xbe, fe/HUDTrackable.cpp (7 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 5 of 11 functions matched (45.45%). NOT COMPLETE YET.
-// The 6 still to do are listed in their place in Original_Binary_Order_Xbox.cpp as "// [TODO] address name (size)"
+// PROGRESS: 7 of 11 functions matched (63.64%). NOT COMPLETE YET.
+// The 4 still to do are listed in their place in Original_Binary_Order_Xbox.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -140,6 +140,106 @@ void HUDTrackable::vfunc_04(int a1)
 }
 
 // ============================================================================
+// [VERIFIED] HUDTrackable::vfunc_45 (0x001A2B40, 83 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as HUDTrackable::vfunc_45 (PC 0x005CF670), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_001A2B40.cpp --va 0x001A2B40 --bin pc --match 'vfunc_45@HUDTrackable@'
+// bin: pc
+// va: 0x001A2B40
+// what: HUDTrackable: unless the base step (0x193D50) says yes, registers its second base (+0x64) under valueDBKey and valueMaxDBKey (0xEBA00); false.
+// how: twin
+// unit: byte twin of xb 0x001A2B40 (xb_001A2B40): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Fable 5.2 (from the bytes) (the xb match), carried over by port_twins.py
+
+class Class_000EBA00
+{
+public:
+    virtual void vfunc_00();
+};
+
+class Class_000EB680
+{
+public:
+    void sub_000EBA00(int key, Class_000EBA00* listener);
+};
+
+extern "C" Class_000EB680* __cdecl sub_000EB680();
+
+class Class_00193D50
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual void vfunc_44();
+    virtual bool vfunc_45(int a1);
+    bool sub_00193D50(int a1);
+    char m_pad04[0x60];
+};
+
+class HUDTrackable : public Class_00193D50, public Class_000EBA00
+{
+public:
+    virtual bool vfunc_45(int a1);
+    char m_pad68[0x28];
+    int m_valueDBKey;      // +0x90
+    int m_valueMaxDBKey;   // +0x94
+};
+
+bool HUDTrackable::vfunc_45(int a1)
+{
+    if (sub_00193D50(a1)) {
+        return true;
+    }
+    sub_000EB680()->sub_000EBA00(m_valueDBKey, this);
+    sub_000EB680()->sub_000EBA00(m_valueMaxDBKey, this);
+    return false;
+}
+
+// ============================================================================
 // [VERIFIED] HUDTrackable::vfunc_37 (0x001A2BA0, 20 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Calls sub_00193DE0(a1, 0) on this trackable HUD element and returns whether the result is non-zero.
@@ -237,6 +337,121 @@ void HUDTrackable::vfunc_00(int a1, int a2)
         r_eax = ((Object*)t1)->vfunc_03(r_eax);
         *(unsigned char*)((char*)this - 0x4) |= 1;
     }
+}
+
+// ============================================================================
+// [VERIFIED] HUDTrackable::vfunc_44 (0x001A3110, 123 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: HUDTrackable: unless the base step (0x193620) says yes, reads valueDBKey into +0x68 (0xEB690), gives it to +0x84, sets bit 0 of +0x60, registers for both keys.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/xb_001A3110.cpp --va 0x001A3110 --bin xb --match 'vfunc_44@HUDTrackable@'
+// bin: xb
+// va: 0x001A3110
+// what: HUDTrackable: unless the base step (0x193620) says yes, reads valueDBKey into +0x68 (0xEB690), gives it to +0x84, sets bit 0 of +0x60, registers for both keys.
+// unit: script-visible class virtuals (examiner WO19 list A: named fields from reports/script_fields_xb.json)
+// tool: Claude Fable 5.2 (from the bytes)
+
+class Class_000EB930
+{
+public:
+    virtual void vfunc_00();
+};
+
+class Class_000EB680
+{
+public:
+    int sub_000EB690(int key, int a2);
+    void sub_000EB930(int key, Class_000EB930* listener, int a3);
+};
+
+extern "C" Class_000EB680* __cdecl sub_000EB680();
+
+class Class_001A3110
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04(int value);
+};
+
+class Class_00193620
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual bool vfunc_44(int a1);
+    bool sub_00193620(int a1);
+    char m_pad04[0x5C];
+    unsigned char m_Flag60_0 : 1;   // +0x60
+};
+
+class HUDTrackable : public Class_00193620, public Class_000EB930
+{
+public:
+    virtual bool vfunc_44(int a1);
+    int m_Field68;                // +0x68
+    char m_pad6C[0x18];
+    Class_001A3110* m_Field84;    // +0x84
+    char m_pad88[0x08];
+    int m_valueDBKey;             // +0x90
+    int m_valueMaxDBKey;          // +0x94
+};
+
+bool HUDTrackable::vfunc_44(int a1)
+{
+    if (sub_00193620(a1)) {
+        return true;
+    }
+    m_Field68 = sub_000EB680()->sub_000EB690(m_valueDBKey, 0);
+    m_Field84->vfunc_04(m_Field68);
+    m_Flag60_0 = 1;
+    sub_000EB680()->sub_000EB930(m_valueDBKey, this, 0);
+    sub_000EB680()->sub_000EB930(m_valueMaxDBKey, this, 0);
+    return false;
 }
 
 // ============================================================================
