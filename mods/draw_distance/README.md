@@ -49,7 +49,7 @@ Only the three numbers at `0x007C076C`. It changes no code and hooks nothing.
 How it stays safe:
 
 - At start it checks that the size table holds exactly 0.6, 1 and 20. On any other build of the game it does nothing.
-- Four times a second it looks at the three distances. If they are one of the game's three stock sets (the game
+- Every 5 ms for the first minute, then ten times a second, it looks at the three distances. If they are one of the game's three stock sets (the game
   writes one whenever the setting changes), it replaces them with yours. If they are already yours, it leaves
   them. If they are anything else, it stops for good.
 - Values under 15 or over 5000 in the ini are ignored.
@@ -57,10 +57,46 @@ How it stays safe:
 Why a timer and not a hook: the game rewrites the numbers itself when the setting changes, so the values have to
 be put back afterwards. Watching three numbers does that without touching the game's code.
 
+## Traffic and pedestrians (second part, not tested)
+
+How far away cars and people appear is a separate system. The game's spawn manager is made by `0x004EC520`
+(read, not matched yet) and kept at `0x00822AF8`. It owns one small "range" object per kind, and `0x004EC520`
+fills each with fixed numbers:
+
+| Kind | Range is at manager + | Near | Far | Third value |
+|---|---|---|---|---|
+| Pedestrians | `0x64` | 40 m | 70 m | 10 |
+| Cars | `0x68` | 80 m | 85 m | 35 |
+| Boats | `0x6C` | 200 m | 250 m | 100 |
+| Planes | `0x70` | 250 m | 270 m | 100 |
+| Helicopters | `0x74` | 250 m | 270 m | 100 |
+
+In a range, near is at `+0x0C` and far at `+0x10`. `0x004E8CE0` (read, not matched yet) works out the distances
+actually used from those two on every update, and `0x004E8D60` (read, not matched yet) tests a position against
+the far one; the two functions that remove far-away cars and people (`0x004EB360`, `0x004EB610`) call it.
+That far is the removal distance is read from the code. That near is where new ones may appear is taken from
+the layout and the numbers, **not confirmed**.
+
+The plug-in changes near and far for pedestrians and cars only, and only while the range still holds exactly the
+game's three numbers. Supplied settings: pedestrians 60 / 100, cars 130 / 150. Set them back to 40 / 70 and
+80 / 85 in the ini to leave this part off.
+
+What to expect, untested: the game keeps a fixed number of cars and people alive, so spreading them over a wider
+ring can make the streets near you emptier. Roads and pavements that are not loaded cannot receive anything.
+The plug-in reads the manager from its own thread while the game runs; it checks that each address is readable
+first, but a crash while a level is being unloaded cannot be ruled out.
+
+The numbers come from instructions inside `0x004EC520`, not from a settings table, so changing them for boats
+and aircraft, or changing them before the objects exist, would need a code change. Not done.
+
+## Known limit
+
+The game copies the distance into each object when the object is set up (`0x005E9EC0`). Objects set up before the
+plug-in's first write, or between a change of the setting and the next look, keep the game's own distance until
+they are set up again (for example when their area is reloaded).
+
 ## What it does not change
 
-- **Traffic and pedestrians.** How far away cars and people are created and removed is a separate system that does
-  not use these tables. Not found yet.
 - **What is loaded.** The city is loaded by area. If an area is not loaded, nothing in it can be drawn, whatever
   the draw distance says. Not measured yet whether 250 m is inside the loaded area.
 - **Objects without a size.** Those get a fixed 20 m inside `0x005E9EC0`; this plug-in leaves that alone.

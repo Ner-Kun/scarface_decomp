@@ -51,6 +51,18 @@ const float kStock[3][3] = {
 };
 
 float gWanted[3] = { 200.0f, 300.0f, 800.0f };
+
+// Traffic and pedestrians. The game's spawn manager (made by 0x004EC520, kept at 0x00822AF8) owns one small
+// "range" object per kind. In a range: +0x0C near distance, +0x10 far distance, +0x14 a third value.
+// 0x004E8CE0 works the distances in use (+0x18, +0x1C) out from those two every update, and 0x004E8D60
+// tests a position against the far one. The values below are the ones 0x004EC520 stores.
+void*** const kSpawnManager = (void***)0x00822AF8;
+struct Range { float centre[3]; float nearDistance; float farDistance; float third; float nearNow; float farNow; };
+struct Kind { const char* key; unsigned int offset; float stockNear; float stockFar; float stockThird; float wantedNear; float wantedFar; };
+Kind gKinds[2] = {
+    { "Pedestrians", 0x64, 40.0f, 70.0f, 10.0f, 40.0f, 70.0f },
+    { "Cars",        0x68, 80.0f, 85.0f, 35.0f, 80.0f, 85.0f },
+};
 void* gModule = 0;
 
 bool Same(const float* a, const float* b)
@@ -72,16 +84,57 @@ bool TablesAreThere()
     return (const char*)(kDistances + 3) <= end;
 }
 
+bool Readable(const void* address, unsigned int bytes)
+{
+    MEMORY_BASIC_INFORMATION info;
+    if (!address || VirtualQuery(address, &info, sizeof(info)) != sizeof(info)) {
+        return false;
+    }
+    if (info.State != MEM_COMMIT_ || (info.Protect != PAGE_READWRITE_ && info.Protect != PAGE_WRITECOPY_)) {
+        return false;
+    }
+    return (const char*)address + bytes <= (const char*)info.BaseAddress + info.RegionSize;
+}
+
+// Replaces the near and far distance of one kind, only while the range still holds the game's own values.
+void SetRange(const Kind& kind)
+{
+    if (kind.wantedNear == kind.stockNear && kind.wantedFar == kind.stockFar) {
+        return;
+    }
+    if (!Readable(kSpawnManager, 4)) {
+        return;
+    }
+    char* manager = (char*)*kSpawnManager;
+    if (!Readable(manager, 0x3D8)) {
+        return;
+    }
+    Range* range = *(Range**)(manager + kind.offset);
+    if (!Readable(range, sizeof(Range))) {
+        return;
+    }
+    if (range->nearDistance == kind.stockNear && range->farDistance == kind.stockFar && range->third == kind.stockThird) {
+        range->nearDistance = kind.wantedNear;
+        range->farDistance = kind.wantedFar;
+    }
+}
+
+float ReadValue(const char* file, const char* section, const char* key, float fallback, float low, float high);
+
 float ReadSetting(const char* file, const char* key, float fallback)
 {
+    return ReadValue(file, "DrawDistance", key, fallback, 15.0f, 5000.0f);
+}
+
+float ReadValue(const char* file, const char* section, const char* key, float fallback, float low, float high)
+{
     char text[32];
-    GetPrivateProfileStringA("DrawDistance", key, "", text, sizeof(text), file);
+    GetPrivateProfileStringA(section, key, "", text, sizeof(text), file);
     if (!text[0]) {
         return fallback;
     }
     float value = (float)atof(text);
-    // Nothing shorter than the game's own longest distance, nothing absurd.
-    if (value < 15.0f || value > 5000.0f) {
+    if (value < low || value > high) {      // nothing below the game's own value, nothing absurd
         return fallback;
     }
     return value;
@@ -100,6 +153,14 @@ void ReadIni()
     gWanted[0] = ReadSetting(path, "Small", gWanted[0]);
     gWanted[1] = ReadSetting(path, "Medium", gWanted[1]);
     gWanted[2] = ReadSetting(path, "Large", gWanted[2]);
+    for (int i = 0; i < 2; i++) {
+        Kind& kind = gKinds[i];
+        kind.wantedNear = ReadValue(path, kind.key, "Near", kind.stockNear, kind.stockNear, 1000.0f);
+        kind.wantedFar = ReadValue(path, kind.key, "Far", kind.stockFar, kind.stockFar, 1000.0f);
+        if (kind.wantedFar < kind.wantedNear + 5.0f) {      // keep the game's own gap as the smallest
+            kind.wantedFar = kind.wantedNear + 5.0f;
+        }
+    }
 }
 
 DWORD __stdcall Run(void*)
@@ -109,7 +170,10 @@ DWORD __stdcall Run(void*)
         return 0;
     }
     ReadIni();
-    for (;;) {
+    // The game copies a distance into each object when the object is set up, so a stock set must not
+    // stay in the table for long: look every 5 ms for the first minute (start-up and the first load),
+    // then every 100 ms.
+    for (unsigned int polls = 0;; polls++) {
         // The game writes one of its three stock sets whenever the DrawDistance setting changes;
         // replace a stock set when it shows up, leave our own alone, stop on anything else.
         if (Same(kDistances, kStock[0]) || Same(kDistances, kStock[1]) || Same(kDistances, kStock[2])) {
@@ -119,7 +183,11 @@ DWORD __stdcall Run(void*)
         } else if (!Same(kDistances, gWanted)) {
             return 0;
         }
-        Sleep(250);
+        if (polls % 20 == 0) {      // the spawn manager is made during loading: keep looking
+            SetRange(gKinds[0]);
+            SetRange(gKinds[1]);
+        }
+        Sleep(polls < 12000 ? 5 : 100);
     }
 }
 
