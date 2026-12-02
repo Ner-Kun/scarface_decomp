@@ -1,13 +1,50 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/UpperBodyAnimStateCondition.cpp (9 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/UpperBodyAnimStateCondition.cpp (10 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 9 of 15 functions matched (60.00%). NOT COMPLETE YET.
-// The 6 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 10 of 15 functions matched (66.67%). NOT COMPLETE YET.
+// The 5 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
 // ============================================================================
+
+// ============================================================================
+// [VERIFIED] UpperBodyAnimStateCondition::vfunc_01 (0x0040F3A0, 30 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Releases one reference to a loaded object; at the last one it marks it and deletes it.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0040F3A0.cpp --va 0x0040F3A0 --bin pc --match 'vfunc_01@Collidable@@|vfunc_01@Collidable@' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x0040F3A0
+// what: Releases one reference to a loaded object; at the last one it marks it and deletes it.
+// how: twin
+// unit: same source as xb 0x00011930 (Collidable::vfunc_01): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Opus 5.5 (examiner listing A5 and J10.6 R1; decomp.me preset 266 score 0) (the xb match), carried over by port_twins.py
+
+class LoadObject_0040F3A0
+{
+public:
+    virtual void vfunc_00();
+    virtual void sub_0040F3A0();
+    virtual unsigned int vfunc_02();
+    virtual ~LoadObject_0040F3A0();
+
+    unsigned int m_Count; // +0x04
+};
+
+void LoadObject_0040F3A0::sub_0040F3A0()
+{
+    if (m_Count < 2)
+    {
+        m_Count = 0x08000000;
+        delete this;
+    }
+    else
+    {
+        m_Count--;
+    }
+}
 
 // ============================================================================
 // [VERIFIED] UpperBodyAnimStateCondition::vfunc_08 (0x0040F420, 25 B)

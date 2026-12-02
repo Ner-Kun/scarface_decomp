@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, world/WheelCollisionCalculator.cpp (1 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, world/WheelCollisionCalculator.cpp (2 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 1 of 3 functions matched (33.33%). NOT COMPLETE YET.
-// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 2 of 3 functions matched (66.67%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -32,5 +32,34 @@ public:
 int WheelCollisionCalculator::vfunc_02()
 {
     return m_Field28;
+}
+
+// ============================================================================
+// [VERIFIED] WheelCollisionCalculator::vfunc_00 (0x004D6DF0, 21 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: If m_Field04 is non-null, calls sub_000BCAD0 and stores its negated float result at +0x08.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_004D6DF0.cpp --va 0x004D6DF0 --bin pc --match 'vfunc_00@WheelCollisionCalculator@@|vfunc_00@WheelCollisionCalculator@' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x004D6DF0
+// what: If m_Field04 is non-null, calls sub_000BCAD0 and stores its negated float result at +0x08.
+// how: twin
+// unit: same source as xb 0x000B2080 (WheelCollisionCalculator::vfunc_00): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Gemini 4 Neon (the xb match), carried over by port_twins.py
+
+class WheelCollisionCalculator
+{
+public:
+    virtual void vfunc_00();
+    float sub_004E1200();
+    int m_Field04; // +0x04
+    float m_Field08; // +0x08
+};
+
+void WheelCollisionCalculator::vfunc_00()
+{
+    if (m_Field04) {
+        m_Field08 = -sub_004E1200();
+    }
 }
 

@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/CharacterObject.cpp (19 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/CharacterObject.cpp (23 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 19 of 35 functions matched (54.29%). NOT COMPLETE YET.
-// The 16 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 23 of 35 functions matched (65.71%). NOT COMPLETE YET.
+// The 12 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -181,6 +181,139 @@ void CharacterObject::vfunc_56()
 }
 
 // ============================================================================
+// [VERIFIED] CharacterObject::vfunc_17 (0x005715D0, 23 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Sets flag bit 1 of the byte at +0xA5.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_005715D0.cpp --va 0x005715D0 --bin pc --match 'vfunc_17@CharacterObject@@|vfunc_17@CharacterObject@' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x005715D0
+// what: Sets flag bit 1 of the byte at +0xA5.
+// how: twin
+// unit: same source as xb 0x001632B0 (CharacterObject::vfunc_17): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Opus 5.5 (generated from the shape 'set one flag bit', checked on decomp.me preset 266 by example) (the xb match), carried over by port_twins.py
+
+class Class_005715D0
+{
+public:
+    void sub_005715D0(bool value);
+    char m_pad00[0xA5];
+    unsigned char m_Flag0 : 1;
+    unsigned char m_Flag1 : 1;
+};
+
+void Class_005715D0::sub_005715D0(bool value)
+{
+    m_Flag1 = value;
+}
+
+// ============================================================================
+// [VERIFIED] CharacterObject::vfunc_69 (0x005715F0, 36 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_005715F0.cpp --va 0x005715F0 --bin pc --match 'vfunc_69@CharacterObject@@|vfunc_69@CharacterObject@' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x005715F0
+// unit: same source as xb 0x001632D0 (CharacterObject::vfunc_69): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
+
+// CharacterObject::vfunc_69 (0x001632D0, 37 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+extern "C" int DAT_00825A78;
+extern "C" int DAT_00822AF8;
+
+class CharacterObject
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual void vfunc_44();
+    virtual void vfunc_45();
+    virtual void vfunc_46();
+    virtual void vfunc_47();
+    virtual void vfunc_48();
+    virtual void vfunc_49();
+    virtual void vfunc_50();
+    virtual void vfunc_51();
+    virtual void vfunc_52();
+    virtual void vfunc_53();
+    virtual void vfunc_54();
+    virtual void vfunc_55();
+    virtual void vfunc_56();
+    virtual void vfunc_57();
+    virtual void vfunc_58();
+    virtual void vfunc_59();
+    virtual void vfunc_60();
+    virtual void vfunc_61();
+    virtual void vfunc_62();
+    virtual void vfunc_63();
+    virtual void vfunc_64();
+    virtual void vfunc_65();
+    virtual void vfunc_66();
+    virtual void vfunc_67();
+    virtual void vfunc_68();
+    virtual int vfunc_69();
+};
+
+int CharacterObject::vfunc_69()
+{
+    int t1;
+
+    t1 = DAT_00825A78;
+    if (DAT_00825A78) {
+        if ((int)this != t1) goto L_1F;
+        if (*(bool*)(DAT_00822AF8 + 928)) goto L_1F;
+        return 0;
+    }
+L_1F:
+    return 1;
+}
+
+// ============================================================================
 // [VERIFIED] CharacterObject::vfunc_05 (0x00571810, 24 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -274,6 +407,72 @@ void CharacterObject::vfunc_32(int a1)
     if (m_Field1AC) {
         m_Field1AC->sub_00402F80(a1);
     }
+}
+
+// ============================================================================
+// [VERIFIED] CharacterObject::vfunc_36 (0x00572C50, 45 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: CharacterObject: true when alertStatus (+0xAC) is set and the count at +0x15C is above zero (through an inline that answers the opposite).
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00572C50.cpp --va 0x00572C50 --bin pc --match 'vfunc_36@CharacterObject@' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x00572C50
+// what: CharacterObject: true when alertStatus (+0xAC) is set and the count at +0x15C is above zero (through an inline that answers the opposite).
+// how: twin
+// unit: same source as xb 0x001646B0 (xb_001646B0): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Fable 5.2 (from the bytes) (the xb match), carried over by port_twins.py
+
+class CharacterObject
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual bool vfunc_36();
+    // The inline answers "not alerted"; the virtual turns it round.
+    bool IsCalm() { return !(m_alertStatus != 0 && m_Field15C > 0); }
+    char m_pad04[0xA8];
+    int m_alertStatus;    // +0xAC
+    char m_padB0[0xAC];
+    int m_Field15C;       // +0x15C
+};
+
+bool CharacterObject::vfunc_36()
+{
+    return !IsCalm();
 }
 
 // ============================================================================
@@ -947,6 +1146,99 @@ void CharacterObject::vfunc_11()
     if (m_Field1E & 16) {
         m_Field1E = (unsigned char)(t1 & 239);
         vfunc_04(1);
+    }
+}
+
+// ============================================================================
+// [VERIFIED] CharacterObject::vfunc_53 (0x00573D80, 80 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: CharacterObject: when slot 54 differs from the argument, stores it in bit 2 of +0xA5 and tells the object in 0x491EF8 (0x224300) 1 or -1 by slot 54.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00573D80.cpp --va 0x00573D80 --bin pc --match 'vfunc_53@CharacterObject@' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x00573D80
+// what: CharacterObject: when slot 54 differs from the argument, stores it in bit 2 of +0xA5 and tells the object in 0x491EF8 (0x224300) 1 or -1 by slot 54.
+// how: twin
+// unit: same source as xb 0x00165350 (xb_00165350): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Fable 5.2 (from the bytes) (the xb match), carried over by port_twins.py
+
+class Class_004E8AF0
+{
+public:
+    void sub_004E8AF0(int a1, int a2);
+};
+
+extern "C" Class_004E8AF0* DAT_00822AF8;
+
+class CharacterObject
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual void vfunc_44();
+    virtual void vfunc_45();
+    virtual void vfunc_46();
+    virtual void vfunc_47();
+    virtual void vfunc_48();
+    virtual void vfunc_49();
+    virtual void vfunc_50();
+    virtual void vfunc_51();
+    virtual void vfunc_52();
+    virtual void vfunc_53(bool value);
+    virtual bool vfunc_54();
+    char m_pad04[0xA1];
+    unsigned char m_BitsA5 : 2;   // +0xA5
+    bool m_FlagA5_2 : 1;
+};
+
+void CharacterObject::vfunc_53(bool value)
+{
+    if (vfunc_54() != value) {
+        m_FlagA5_2 = value;
+        Class_004E8AF0* target = DAT_00822AF8;
+        target->sub_004E8AF0(0, vfunc_54() ? 1 : -1);
     }
 }
 

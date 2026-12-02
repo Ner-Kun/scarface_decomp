@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, audio/GlobalVehicleSound.cpp (5 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, audio/GlobalVehicleSound.cpp (6 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 5 of 9 functions matched (55.56%). NOT COMPLETE YET.
-// The 4 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 6 of 9 functions matched (66.67%). NOT COMPLETE YET.
+// The 3 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -68,6 +68,43 @@ public:
 void GlobalVehicleSound::vfunc_00()
 {
     m_Field20 += 1;
+}
+
+// ============================================================================
+// [VERIFIED] GlobalVehicleSound::vfunc_01 (0x006ECCC0, 26 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Releases one reference to an om::Entity; at the last one it destroys it.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_006ECCC0.cpp --va 0x006ECCC0 --bin pc --match 'vfunc_01@GlobalVehicleSound@@|vfunc_01@GlobalVehicleSound@' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x006ECCC0
+// what: Releases one reference to an om::Entity; at the last one it destroys it.
+// how: twin
+// unit: same source as xb 0x002CF0E0 (GlobalVehicleSound::vfunc_01): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Opus 5.5 (examiner listing A5 and J10.6 R1; decomp.me preset 266 score 0) (the xb match), carried over by port_twins.py
+
+class Entity_006ECCC0
+{
+public:
+    virtual void vfunc_00();
+    virtual void sub_006ECCC0();
+    virtual unsigned int vfunc_02();
+    virtual void vfunc_03(int flags);
+
+    char m_pad04[0x1C];
+    unsigned short m_Count; // +0x20
+};
+
+void Entity_006ECCC0::sub_006ECCC0()
+{
+    if (m_Count == 1)
+    {
+        vfunc_03(1);
+    }
+    else
+    {
+        m_Count--;
+    }
 }
 
 // ============================================================================

@@ -1,13 +1,773 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/d3dContext.cpp (28 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/d3dContext.cpp (86 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 28 of 122 functions matched (22.95%). NOT COMPLETE YET.
-// The 94 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 86 of 122 functions matched (70.49%). NOT COMPLETE YET.
+// The 36 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
 // ============================================================================
+
+// ============================================================================
+// [VERIFIED] pure3d::d3dContext::vfunc_05 (0x0064B1B0, 43 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: pure3d::d3dContext slot 5: ends the frame: 0x652BC0, 0x649640 of the part +0x218, 0x658E60, then device EndScene.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0064B1B0.cpp --va 0x0064B1B0 --bin pc --match sub_0064B1B0
+// bin: pc
+// va: 0x0064B1B0
+// what: pure3d::d3dContext slot 5: ends the frame: 0x652BC0, 0x649640 of the part +0x218, 0x658E60, then device EndScene.
+// unit: pure3d::d3dContext (PC only code: Direct3D 9); class from RTTI, slot as in the PC list
+// tool: claude-fable-5-2
+
+// The part of the Direct3D 9 device interface these functions use; method numbers as in the DirectX 9 SDK header.
+struct IDirect3DDevice9
+{
+    virtual long __stdcall Slot00() = 0;
+    virtual long __stdcall Slot01() = 0;
+    virtual long __stdcall Slot02() = 0;
+    virtual long __stdcall Slot03() = 0;
+    virtual long __stdcall Slot04() = 0;
+    virtual long __stdcall Slot05() = 0;
+    virtual long __stdcall Slot06() = 0;
+    virtual long __stdcall Slot07() = 0;
+    virtual long __stdcall Slot08() = 0;
+    virtual long __stdcall Slot09() = 0;
+    virtual long __stdcall Slot10() = 0;
+    virtual long __stdcall Slot11() = 0;
+    virtual long __stdcall Slot12() = 0;
+    virtual long __stdcall Slot13() = 0;
+    virtual long __stdcall Slot14() = 0;
+    virtual long __stdcall Slot15() = 0;
+    virtual long __stdcall Slot16() = 0;
+    virtual long __stdcall Slot17() = 0;
+    virtual long __stdcall Slot18() = 0;
+    virtual long __stdcall Slot19() = 0;
+    virtual long __stdcall Slot20() = 0;
+    virtual long __stdcall Slot21() = 0;
+    virtual long __stdcall Slot22() = 0;
+    virtual long __stdcall Slot23() = 0;
+    virtual long __stdcall Slot24() = 0;
+    virtual long __stdcall Slot25() = 0;
+    virtual long __stdcall Slot26() = 0;
+    virtual long __stdcall Slot27() = 0;
+    virtual long __stdcall Slot28() = 0;
+    virtual long __stdcall Slot29() = 0;
+    virtual long __stdcall Slot30() = 0;
+    virtual long __stdcall Slot31() = 0;
+    virtual long __stdcall Slot32() = 0;
+    virtual long __stdcall Slot33() = 0;
+    virtual long __stdcall Slot34() = 0;
+    virtual long __stdcall Slot35() = 0;
+    virtual long __stdcall Slot36() = 0;
+    virtual long __stdcall Slot37() = 0;
+    virtual long __stdcall Slot38() = 0;
+    virtual long __stdcall Slot39() = 0;
+    virtual long __stdcall Slot40() = 0;
+    virtual long __stdcall Slot41() = 0;
+    virtual long __stdcall EndScene() = 0;
+    virtual long __stdcall Slot43() = 0;
+    virtual long __stdcall Slot44() = 0;
+    virtual long __stdcall Slot45() = 0;
+    virtual long __stdcall Slot46() = 0;
+    virtual long __stdcall Slot47() = 0;
+    virtual long __stdcall Slot48() = 0;
+    virtual long __stdcall Slot49() = 0;
+    virtual long __stdcall Slot50() = 0;
+    virtual long __stdcall Slot51() = 0;
+    virtual long __stdcall Slot52() = 0;
+    virtual long __stdcall Slot53() = 0;
+    virtual long __stdcall Slot54() = 0;
+    virtual long __stdcall Slot55() = 0;
+    virtual long __stdcall Slot56() = 0;
+    virtual long __stdcall SetRenderState(unsigned int state, unsigned int value) = 0;
+};
+
+namespace pure3d
+{
+    struct d3dContext_Colour
+    {
+        d3dContext_Colour(const d3dContext_Colour& other) : m_Field00(other.m_Field00) {}
+        unsigned int m_Field00;
+    };
+
+    struct d3dContext_Matrix
+    {
+        void sub_006614D0(const d3dContext_Matrix* a, const d3dContext_Matrix* b);
+        float m_Field00[16];
+    };
+
+    // One matrix stack: +8 the index of the top, +0xC the matrices.
+    struct d3dContext_MatrixStack
+    {
+        char m_pad00[8];
+        int m_Field08;                 // +0x08
+        d3dContext_Matrix* m_Field0C;  // +0x0C
+    };
+
+    // One of the eight lights, 0x7C bytes.
+    struct d3dContext_Light
+    {
+        char m_pad00[0x54];
+        float m_Field54;      // +0x54 range
+        char m_pad58[0x18];
+        int m_Field70;        // +0x70 type
+        char m_pad74[4];
+        bool m_Field78;       // +0x78 enabled
+    };
+
+    // What +0x154 points at: eight lights from +4, the ambient colour behind them.
+    struct d3dContext_LightState
+    {
+        int m_Field00;
+        d3dContext_Light m_Field04[8];     // +0x04
+        d3dContext_Colour m_Field3E4;      // +0x3E4
+    };
+
+    struct d3dContext_ClearState
+    {
+        char m_pad00[0x10];
+        int m_Field10;   // +0x10
+    };
+
+    class d3dContext_Part218
+    {
+    public:
+        void sub_00649640();
+    };
+
+    // The Direct3D 9 drawing context of the PC build (class name from the game's type information).
+    class d3dContext
+    {
+    public:
+        virtual void vfunc_00();
+        void sub_0064B1B0();
+        void sub_00652BC0();
+        void sub_00658E60();
+        char m_pad04[8];
+        d3dContext_Matrix m_Field0C;            // +0x0C
+        d3dContext_Matrix m_Field4C;            // +0x4C
+        d3dContext_Matrix m_Field8C;            // +0x8C
+        char m_padCC[0x58];
+        d3dContext_MatrixStack* m_Field124[10]; // +0x124
+        d3dContext_ClearState* m_Field14C;      // +0x14C
+        char m_pad150[4];
+        d3dContext_LightState* m_Field154;      // +0x154
+        char m_pad158[0xB0];
+        unsigned int m_Field208;                // +0x208
+        char m_pad20C[0xC];
+        d3dContext_Part218* m_Field218;         // +0x218
+        char m_pad21C[0x14];
+        IDirect3DDevice9* m_Field230;           // +0x230 the device
+        char m_pad234[0x2B4];
+        __int64 m_Field4E8;                     // +0x4E8
+    };
+}
+
+void pure3d::d3dContext::sub_0064B1B0()
+{
+    sub_00652BC0();
+    m_Field218->sub_00649640();
+    sub_00658E60();
+    m_Field230->EndScene();
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::d3dContext::vfunc_131 (0x0064B1E0, 61 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: pure3d::d3dContext: marks light n changed (+0x4E0, +0x4D8[n]); with the flag copies the matrix of slot 22 to +0x2D8[n] (label: mark context light dirty).
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0064B1E0.cpp --va 0x0064B1E0 --bin pc --match sub_0064B1E0
+// bin: pc
+// va: 0x0064B1E0
+// what: pure3d::d3dContext: marks light n changed (+0x4E0, +0x4D8[n]); with the flag copies the matrix of slot 22 to +0x2D8[n] (label: mark context light dirty).
+// unit: pure3d::d3dContext (PC only code: Direct3D 9); class from RTTI, slot as in the PC list
+// names: ScarfaceRecomp Pure3D recovery (DXcool223_DX)
+// tool: claude-fable-5-2
+
+// The part of the Direct3D 9 device interface these functions use; method numbers as in the DirectX 9 SDK header.
+struct IDirect3DDevice9
+{
+    virtual long __stdcall Slot00() = 0;
+    virtual long __stdcall Slot01() = 0;
+    virtual long __stdcall Slot02() = 0;
+    virtual long __stdcall Slot03() = 0;
+    virtual long __stdcall Slot04() = 0;
+    virtual long __stdcall Slot05() = 0;
+    virtual long __stdcall Slot06() = 0;
+    virtual long __stdcall Slot07() = 0;
+    virtual long __stdcall Slot08() = 0;
+    virtual long __stdcall Slot09() = 0;
+    virtual long __stdcall Slot10() = 0;
+    virtual long __stdcall Slot11() = 0;
+    virtual long __stdcall Slot12() = 0;
+    virtual long __stdcall Slot13() = 0;
+    virtual long __stdcall Slot14() = 0;
+    virtual long __stdcall Slot15() = 0;
+    virtual long __stdcall Slot16() = 0;
+    virtual long __stdcall Slot17() = 0;
+    virtual long __stdcall Slot18() = 0;
+    virtual long __stdcall Slot19() = 0;
+    virtual long __stdcall Slot20() = 0;
+    virtual long __stdcall Slot21() = 0;
+    virtual long __stdcall Slot22() = 0;
+    virtual long __stdcall Slot23() = 0;
+    virtual long __stdcall Slot24() = 0;
+    virtual long __stdcall Slot25() = 0;
+    virtual long __stdcall Slot26() = 0;
+    virtual long __stdcall Slot27() = 0;
+    virtual long __stdcall Slot28() = 0;
+    virtual long __stdcall Slot29() = 0;
+    virtual long __stdcall Slot30() = 0;
+    virtual long __stdcall Slot31() = 0;
+    virtual long __stdcall Slot32() = 0;
+    virtual long __stdcall Slot33() = 0;
+    virtual long __stdcall Slot34() = 0;
+    virtual long __stdcall Slot35() = 0;
+    virtual long __stdcall Slot36() = 0;
+    virtual long __stdcall Slot37() = 0;
+    virtual long __stdcall Slot38() = 0;
+    virtual long __stdcall Slot39() = 0;
+    virtual long __stdcall Slot40() = 0;
+    virtual long __stdcall Slot41() = 0;
+    virtual long __stdcall EndScene() = 0;
+    virtual long __stdcall Slot43() = 0;
+    virtual long __stdcall SetTransform(unsigned int state, const void* matrix) = 0;
+    virtual long __stdcall Slot45() = 0;
+    virtual long __stdcall Slot46() = 0;
+    virtual long __stdcall SetViewport(const void* viewport) = 0;
+    virtual long __stdcall Slot48() = 0;
+    virtual long __stdcall Slot49() = 0;
+    virtual long __stdcall Slot50() = 0;
+    virtual long __stdcall Slot51() = 0;
+    virtual long __stdcall Slot52() = 0;
+    virtual long __stdcall Slot53() = 0;
+    virtual long __stdcall Slot54() = 0;
+    virtual long __stdcall Slot55() = 0;
+    virtual long __stdcall Slot56() = 0;
+    virtual long __stdcall SetRenderState(unsigned int state, unsigned int value) = 0;
+};
+
+namespace pure3d
+{
+    struct d3dContext_Colour
+    {
+        d3dContext_Colour(unsigned int value) : m_Field00(value) {}
+        d3dContext_Colour(const d3dContext_Colour& other) : m_Field00(other.m_Field00) {}
+        unsigned int m_Field00;
+    };
+
+    struct d3dContext_Matrix
+    {
+        void sub_006614D0(const d3dContext_Matrix* a, const d3dContext_Matrix* b);
+        void sub_006608C0();   // identity
+        float m_Field00[16];
+    };
+
+    // One matrix stack: +8 the index of the top, +0xC the matrices.
+    struct d3dContext_MatrixStack
+    {
+        char m_pad00[8];
+        int m_Field08;                 // +0x08
+        d3dContext_Matrix* m_Field0C;  // +0x0C
+    };
+
+    // One of the eight lights, 0x7C bytes.
+    struct d3dContext_Vector
+    {
+        float x, y, z;
+    };
+
+    struct d3dContext_Light
+    {
+        d3dContext_Vector m_Field00;   // +0x00 position
+        char m_pad0C[0x14];
+        d3dContext_Vector m_Field20;   // +0x20 direction
+        char m_pad2C[0x28];
+        float m_Field54;      // +0x54 range
+        float m_Field58, m_Field5C, m_Field60;   // +0x58 attenuation
+        float m_Field64, m_Field68, m_Field6C;   // +0x64 cone
+        int m_Field70;        // +0x70 type
+        d3dContext_Colour m_Field74;   // +0x74 colour
+        bool m_Field78;       // +0x78 enabled
+    };
+
+    // What +0x154 points at: eight lights from +4, the ambient colour behind them.
+    struct d3dContext_LightState
+    {
+        int m_Field00;
+        d3dContext_Light m_Field04[8];     // +0x04
+        d3dContext_Colour m_Field3E4;      // +0x3E4
+    };
+
+    struct d3dContext_Four
+    {
+        float m_Field00, m_Field04, m_Field08, m_Field0C;
+    };
+
+    struct d3dContext_ClearState
+    {
+        char m_pad00[0x10];
+        int m_Field10;              // +0x10
+        d3dContext_Four m_Field14;  // +0x14 camera window
+        d3dContext_Four m_Field24;  // +0x24 camera frustum
+    };
+
+    struct d3dContext_Bytes
+    {
+        char m_pad00[0x18];
+        unsigned char m_Field18, m_Field19, m_Field1A, m_Field1B;   // +0x18
+    };
+
+    struct d3dContext_Three
+    {
+        char m_pad00[8];
+        int m_Field08, m_Field0C, m_Field10;   // +0x08
+        char m_pad14[4];
+        int m_Field18, m_Field1C, m_Field20;   // +0x18
+    };
+
+    // The viewport handed to the device: x, y, width, height, nearest and farthest depth.
+    struct d3dContext_Viewport
+    {
+        unsigned int m_Field00[4];
+        float m_Field10;   // +0x10
+        float m_Field14;   // +0x14
+    };
+
+    class d3dContext_Part218
+    {
+    public:
+        void sub_00649640();
+    };
+
+    // The Direct3D 9 drawing context of the PC build (class name from the game's type information).
+    class d3dContext
+    {
+    public:
+        virtual void vfunc_00();
+        virtual void vfunc_01();
+        virtual void vfunc_02();
+        virtual void vfunc_03();
+        virtual void vfunc_04();
+        virtual void vfunc_05();
+        virtual void vfunc_06();
+        virtual void vfunc_07();
+        virtual void vfunc_08();
+        virtual void vfunc_09();
+        virtual void vfunc_10();
+        virtual void vfunc_11();
+        virtual void vfunc_12();
+        virtual void vfunc_13();
+        virtual void vfunc_14();
+        virtual void vfunc_15();
+        virtual void vfunc_16();
+        virtual void vfunc_17();
+        virtual void vfunc_18();
+        virtual void vfunc_19();
+        virtual void vfunc_20();
+        virtual void vfunc_21();
+        virtual d3dContext_Matrix* vfunc_22();
+        void sub_0064B1E0(int light, bool copy);
+        char m_pad04[8];
+        d3dContext_Matrix m_Field0C;            // +0x0C
+        d3dContext_Matrix m_Field4C;            // +0x4C
+        d3dContext_Matrix m_Field8C;            // +0x8C
+        d3dContext_Matrix m_FieldCC;            // +0xCC
+        char m_pad10C[0x18];
+        d3dContext_MatrixStack* m_Field124[10]; // +0x124
+        d3dContext_ClearState* m_Field14C;      // +0x14C
+        d3dContext_Bytes* m_Field150;           // +0x150
+        d3dContext_LightState* m_Field154;      // +0x154
+        d3dContext_Three* m_Field158;           // +0x158 fog
+        d3dContext_Three* m_Field15C;           // +0x15C
+        char m_pad160[0xA8];
+        unsigned int m_Field208;                // +0x208
+        char m_pad20C;
+        bool m_Field20D;                        // +0x20D
+        char m_pad20E[2];
+        float m_Field210;                       // +0x210
+        char m_pad214[4];
+        d3dContext_Part218* m_Field218;         // +0x218
+        char m_pad21C[0x14];
+        IDirect3DDevice9* m_Field230;           // +0x230 the device
+        char m_pad234[4];
+        d3dContext_Viewport m_Field238;         // +0x238
+        char m_pad250[0x88];
+        d3dContext_Matrix m_Field2D8[8];        // +0x2D8 one per light
+        bool m_Field4D8[8];                     // +0x4D8
+        bool m_Field4E0;                        // +0x4E0
+        char m_pad4E1[7];
+        __int64 m_Field4E8;                     // +0x4E8
+        float m_Field4F0;                       // +0x4F0
+    };
+}
+
+void pure3d::d3dContext::sub_0064B1E0(int light, bool copy)
+{
+    m_Field4E0 = true;
+    m_Field4D8[light] = true;
+    if (copy) {
+        m_Field2D8[light] = *vfunc_22();
+    }
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::d3dContext::vfunc_127 (0x0064B440, 14 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 1 external relocation(s) unchecked
+// What it does: pure3d::d3dContext: reads the performance counter (QueryPerformanceCounter) into the 64-bit member at +0x4E8.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0064B440.cpp --va 0x0064B440 --bin pc --match sub_0064B440
+// bin: pc
+// va: 0x0064B440
+// what: pure3d::d3dContext: reads the performance counter (QueryPerformanceCounter) into the 64-bit member at +0x4E8.
+// unit: pure3d::d3dContext (PC only code: Direct3D 9); class from RTTI, slot as in the PC list
+// tool: claude-fable-5-2
+
+// The part of the Direct3D 9 device interface these functions use; method numbers as in the DirectX 9 SDK header.
+struct IDirect3DDevice9
+{
+    virtual long __stdcall Slot00() = 0;
+    virtual long __stdcall Slot01() = 0;
+    virtual long __stdcall Slot02() = 0;
+    virtual long __stdcall Slot03() = 0;
+    virtual long __stdcall Slot04() = 0;
+    virtual long __stdcall Slot05() = 0;
+    virtual long __stdcall Slot06() = 0;
+    virtual long __stdcall Slot07() = 0;
+    virtual long __stdcall Slot08() = 0;
+    virtual long __stdcall Slot09() = 0;
+    virtual long __stdcall Slot10() = 0;
+    virtual long __stdcall Slot11() = 0;
+    virtual long __stdcall Slot12() = 0;
+    virtual long __stdcall Slot13() = 0;
+    virtual long __stdcall Slot14() = 0;
+    virtual long __stdcall Slot15() = 0;
+    virtual long __stdcall Slot16() = 0;
+    virtual long __stdcall Slot17() = 0;
+    virtual long __stdcall Slot18() = 0;
+    virtual long __stdcall Slot19() = 0;
+    virtual long __stdcall Slot20() = 0;
+    virtual long __stdcall Slot21() = 0;
+    virtual long __stdcall Slot22() = 0;
+    virtual long __stdcall Slot23() = 0;
+    virtual long __stdcall Slot24() = 0;
+    virtual long __stdcall Slot25() = 0;
+    virtual long __stdcall Slot26() = 0;
+    virtual long __stdcall Slot27() = 0;
+    virtual long __stdcall Slot28() = 0;
+    virtual long __stdcall Slot29() = 0;
+    virtual long __stdcall Slot30() = 0;
+    virtual long __stdcall Slot31() = 0;
+    virtual long __stdcall Slot32() = 0;
+    virtual long __stdcall Slot33() = 0;
+    virtual long __stdcall Slot34() = 0;
+    virtual long __stdcall Slot35() = 0;
+    virtual long __stdcall Slot36() = 0;
+    virtual long __stdcall Slot37() = 0;
+    virtual long __stdcall Slot38() = 0;
+    virtual long __stdcall Slot39() = 0;
+    virtual long __stdcall Slot40() = 0;
+    virtual long __stdcall Slot41() = 0;
+    virtual long __stdcall EndScene() = 0;
+    virtual long __stdcall Slot43() = 0;
+    virtual long __stdcall Slot44() = 0;
+    virtual long __stdcall Slot45() = 0;
+    virtual long __stdcall Slot46() = 0;
+    virtual long __stdcall Slot47() = 0;
+    virtual long __stdcall Slot48() = 0;
+    virtual long __stdcall Slot49() = 0;
+    virtual long __stdcall Slot50() = 0;
+    virtual long __stdcall Slot51() = 0;
+    virtual long __stdcall Slot52() = 0;
+    virtual long __stdcall Slot53() = 0;
+    virtual long __stdcall Slot54() = 0;
+    virtual long __stdcall Slot55() = 0;
+    virtual long __stdcall Slot56() = 0;
+    virtual long __stdcall SetRenderState(unsigned int state, unsigned int value) = 0;
+};
+
+namespace pure3d
+{
+    struct d3dContext_Colour
+    {
+        d3dContext_Colour(const d3dContext_Colour& other) : m_Field00(other.m_Field00) {}
+        unsigned int m_Field00;
+    };
+
+    struct d3dContext_Matrix
+    {
+        void sub_006614D0(const d3dContext_Matrix* a, const d3dContext_Matrix* b);
+        float m_Field00[16];
+    };
+
+    // One matrix stack: +8 the index of the top, +0xC the matrices.
+    struct d3dContext_MatrixStack
+    {
+        char m_pad00[8];
+        int m_Field08;                 // +0x08
+        d3dContext_Matrix* m_Field0C;  // +0x0C
+    };
+
+    // One of the eight lights, 0x7C bytes.
+    struct d3dContext_Light
+    {
+        char m_pad00[0x54];
+        float m_Field54;      // +0x54 range
+        char m_pad58[0x18];
+        int m_Field70;        // +0x70 type
+        char m_pad74[4];
+        bool m_Field78;       // +0x78 enabled
+    };
+
+    // What +0x154 points at: eight lights from +4, the ambient colour behind them.
+    struct d3dContext_LightState
+    {
+        int m_Field00;
+        d3dContext_Light m_Field04[8];     // +0x04
+        d3dContext_Colour m_Field3E4;      // +0x3E4
+    };
+
+    struct d3dContext_ClearState
+    {
+        char m_pad00[0x10];
+        int m_Field10;   // +0x10
+    };
+
+    class d3dContext_Part218
+    {
+    public:
+        void sub_00649640();
+    };
+
+    // The Direct3D 9 drawing context of the PC build (class name from the game's type information).
+    class d3dContext
+    {
+    public:
+        virtual void vfunc_00();
+        int sub_0064B440();
+        char m_pad04[8];
+        d3dContext_Matrix m_Field0C;            // +0x0C
+        d3dContext_Matrix m_Field4C;            // +0x4C
+        d3dContext_Matrix m_Field8C;            // +0x8C
+        char m_padCC[0x58];
+        d3dContext_MatrixStack* m_Field124[10]; // +0x124
+        d3dContext_ClearState* m_Field14C;      // +0x14C
+        char m_pad150[4];
+        d3dContext_LightState* m_Field154;      // +0x154
+        char m_pad158[0xB0];
+        unsigned int m_Field208;                // +0x208
+        char m_pad20C[0xC];
+        d3dContext_Part218* m_Field218;         // +0x218
+        char m_pad21C[0x14];
+        IDirect3DDevice9* m_Field230;           // +0x230 the device
+        char m_pad234[0x2B4];
+        __int64 m_Field4E8;                     // +0x4E8
+    };
+}
+
+union _LARGE_INTEGER;
+extern "C" __declspec(dllimport) int __stdcall QueryPerformanceCounter(_LARGE_INTEGER* count);
+
+int pure3d::d3dContext::sub_0064B440()
+{
+    return QueryPerformanceCounter((_LARGE_INTEGER*)&m_Field4E8);
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::d3dContext::vfunc_128 (0x0064B450, 60 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4 | 1 external relocation(s) unchecked
+// What it does: pure3d::d3dContext: returns the time since the counter stored at +0x4E8 (QueryPerformanceCounter) times the scale at +0x4F0.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0064B450.cpp --va 0x0064B450 --bin pc --match sub_0064B450
+// bin: pc
+// va: 0x0064B450
+// what: pure3d::d3dContext: returns the time since the counter stored at +0x4E8 (QueryPerformanceCounter) times the scale at +0x4F0.
+// unit: pure3d::d3dContext (PC only code: Direct3D 9); class from RTTI, slot as in the PC list
+// tool: claude-fable-5-2
+
+// The part of the Direct3D 9 device interface these functions use; method numbers as in the DirectX 9 SDK header.
+struct IDirect3DDevice9
+{
+    virtual long __stdcall Slot00() = 0;
+    virtual long __stdcall Slot01() = 0;
+    virtual long __stdcall Slot02() = 0;
+    virtual long __stdcall Slot03() = 0;
+    virtual long __stdcall Slot04() = 0;
+    virtual long __stdcall Slot05() = 0;
+    virtual long __stdcall Slot06() = 0;
+    virtual long __stdcall Slot07() = 0;
+    virtual long __stdcall Slot08() = 0;
+    virtual long __stdcall Slot09() = 0;
+    virtual long __stdcall Slot10() = 0;
+    virtual long __stdcall Slot11() = 0;
+    virtual long __stdcall Slot12() = 0;
+    virtual long __stdcall Slot13() = 0;
+    virtual long __stdcall Slot14() = 0;
+    virtual long __stdcall Slot15() = 0;
+    virtual long __stdcall Slot16() = 0;
+    virtual long __stdcall Slot17() = 0;
+    virtual long __stdcall Slot18() = 0;
+    virtual long __stdcall Slot19() = 0;
+    virtual long __stdcall Slot20() = 0;
+    virtual long __stdcall Slot21() = 0;
+    virtual long __stdcall Slot22() = 0;
+    virtual long __stdcall Slot23() = 0;
+    virtual long __stdcall Slot24() = 0;
+    virtual long __stdcall Slot25() = 0;
+    virtual long __stdcall Slot26() = 0;
+    virtual long __stdcall Slot27() = 0;
+    virtual long __stdcall Slot28() = 0;
+    virtual long __stdcall Slot29() = 0;
+    virtual long __stdcall Slot30() = 0;
+    virtual long __stdcall Slot31() = 0;
+    virtual long __stdcall Slot32() = 0;
+    virtual long __stdcall Slot33() = 0;
+    virtual long __stdcall Slot34() = 0;
+    virtual long __stdcall Slot35() = 0;
+    virtual long __stdcall Slot36() = 0;
+    virtual long __stdcall Slot37() = 0;
+    virtual long __stdcall Slot38() = 0;
+    virtual long __stdcall Slot39() = 0;
+    virtual long __stdcall Slot40() = 0;
+    virtual long __stdcall Slot41() = 0;
+    virtual long __stdcall EndScene() = 0;
+    virtual long __stdcall Slot43() = 0;
+    virtual long __stdcall SetTransform(unsigned int state, const void* matrix) = 0;
+    virtual long __stdcall Slot45() = 0;
+    virtual long __stdcall Slot46() = 0;
+    virtual long __stdcall SetViewport(const void* viewport) = 0;
+    virtual long __stdcall Slot48() = 0;
+    virtual long __stdcall Slot49() = 0;
+    virtual long __stdcall Slot50() = 0;
+    virtual long __stdcall Slot51() = 0;
+    virtual long __stdcall Slot52() = 0;
+    virtual long __stdcall Slot53() = 0;
+    virtual long __stdcall Slot54() = 0;
+    virtual long __stdcall Slot55() = 0;
+    virtual long __stdcall Slot56() = 0;
+    virtual long __stdcall SetRenderState(unsigned int state, unsigned int value) = 0;
+};
+
+namespace pure3d
+{
+    struct d3dContext_Colour
+    {
+        d3dContext_Colour(unsigned int value) : m_Field00(value) {}
+        d3dContext_Colour(const d3dContext_Colour& other) : m_Field00(other.m_Field00) {}
+        unsigned int m_Field00;
+    };
+
+    struct d3dContext_Matrix
+    {
+        void sub_006614D0(const d3dContext_Matrix* a, const d3dContext_Matrix* b);
+        void sub_006608C0();   // identity
+        float m_Field00[16];
+    };
+
+    // One matrix stack: +8 the index of the top, +0xC the matrices.
+    struct d3dContext_MatrixStack
+    {
+        char m_pad00[8];
+        int m_Field08;                 // +0x08
+        d3dContext_Matrix* m_Field0C;  // +0x0C
+    };
+
+    // One of the eight lights, 0x7C bytes.
+    struct d3dContext_Light
+    {
+        char m_pad00[0x54];
+        float m_Field54;      // +0x54 range
+        char m_pad58[0x18];
+        int m_Field70;        // +0x70 type
+        d3dContext_Colour m_Field74;   // +0x74 colour
+        bool m_Field78;       // +0x78 enabled
+    };
+
+    // What +0x154 points at: eight lights from +4, the ambient colour behind them.
+    struct d3dContext_LightState
+    {
+        int m_Field00;
+        d3dContext_Light m_Field04[8];     // +0x04
+        d3dContext_Colour m_Field3E4;      // +0x3E4
+    };
+
+    struct d3dContext_Four
+    {
+        float m_Field00, m_Field04, m_Field08, m_Field0C;
+    };
+
+    struct d3dContext_ClearState
+    {
+        char m_pad00[0x10];
+        int m_Field10;              // +0x10
+        d3dContext_Four m_Field14;  // +0x14 camera window
+        d3dContext_Four m_Field24;  // +0x24 camera frustum
+    };
+
+    struct d3dContext_Three
+    {
+        char m_pad00[8];
+        int m_Field08, m_Field0C, m_Field10;   // +0x08
+        char m_pad14[4];
+        int m_Field18, m_Field1C, m_Field20;   // +0x18
+    };
+
+    // The viewport handed to the device: x, y, width, height, nearest and farthest depth.
+    struct d3dContext_Viewport
+    {
+        unsigned int m_Field00[4];
+        float m_Field10;   // +0x10
+        float m_Field14;   // +0x14
+    };
+
+    class d3dContext_Part218
+    {
+    public:
+        void sub_00649640();
+    };
+
+    // The Direct3D 9 drawing context of the PC build (class name from the game's type information).
+    class d3dContext
+    {
+    public:
+        virtual void vfunc_00();
+        float sub_0064B450();
+        char m_pad04[8];
+        d3dContext_Matrix m_Field0C;            // +0x0C
+        d3dContext_Matrix m_Field4C;            // +0x4C
+        d3dContext_Matrix m_Field8C;            // +0x8C
+        char m_padCC[0x58];
+        d3dContext_MatrixStack* m_Field124[10]; // +0x124
+        d3dContext_ClearState* m_Field14C;      // +0x14C
+        char m_pad150[4];
+        d3dContext_LightState* m_Field154;      // +0x154
+        d3dContext_Three* m_Field158;           // +0x158 fog
+        d3dContext_Three* m_Field15C;           // +0x15C
+        char m_pad160[0xA8];
+        unsigned int m_Field208;                // +0x208
+        char m_pad20C[0xC];
+        d3dContext_Part218* m_Field218;         // +0x218
+        char m_pad21C[0x14];
+        IDirect3DDevice9* m_Field230;           // +0x230 the device
+        char m_pad234[4];
+        d3dContext_Viewport m_Field238;         // +0x238
+        char m_pad250[0x298];
+        __int64 m_Field4E8;                     // +0x4E8
+        float m_Field4F0;                       // +0x4F0
+    };
+}
+
+union _LARGE_INTEGER;
+extern "C" __declspec(dllimport) int __stdcall QueryPerformanceCounter(_LARGE_INTEGER* count);
+
+float pure3d::d3dContext::sub_0064B450()
+{
+    __int64 now;
+    QueryPerformanceCounter((_LARGE_INTEGER*)&now);
+    return (float)(now - m_Field4E8) * m_Field4F0;
+}
 
 // ============================================================================
 // [VERIFIED] pure3d::d3dContext::vfunc_132 (0x0064B580, 5 B)
@@ -169,6 +929,233 @@ void d3dContext::vfunc_132()
 }
 
 // ============================================================================
+// [VERIFIED] pure3d::d3dContext::vfunc_133 (0x0064B590, 74 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: pure3d::d3dContext: allocates 0x484 bytes (0x43CE00), sets it up (0x6A0FB0), keeps it in 0x8309FC, calls 0x69F8C0; returns it.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0064B590.cpp --va 0x0064B590 --bin pc --match sub_0064B590
+// bin: pc
+// va: 0x0064B590
+// what: pure3d::d3dContext: allocates 0x484 bytes (0x43CE00), sets it up (0x6A0FB0), keeps it in 0x8309FC, calls 0x69F8C0; returns it.
+// unit: pure3d::d3dContext (PC only code: Direct3D 9); class from RTTI, slot as in the PC list
+// tool: claude-fable-5-2
+
+// The part of the Direct3D 9 device interface these functions use; method numbers as in the DirectX 9 SDK header.
+struct IDirect3DDevice9
+{
+    virtual long __stdcall Slot00() = 0;
+    virtual long __stdcall Slot01() = 0;
+    virtual long __stdcall Slot02() = 0;
+    virtual long __stdcall Slot03() = 0;
+    virtual long __stdcall Slot04() = 0;
+    virtual long __stdcall Slot05() = 0;
+    virtual long __stdcall Slot06() = 0;
+    virtual long __stdcall Slot07() = 0;
+    virtual long __stdcall Slot08() = 0;
+    virtual long __stdcall Slot09() = 0;
+    virtual long __stdcall Slot10() = 0;
+    virtual long __stdcall Slot11() = 0;
+    virtual long __stdcall Slot12() = 0;
+    virtual long __stdcall Slot13() = 0;
+    virtual long __stdcall Slot14() = 0;
+    virtual long __stdcall Slot15() = 0;
+    virtual long __stdcall Slot16() = 0;
+    virtual long __stdcall Slot17() = 0;
+    virtual long __stdcall Slot18() = 0;
+    virtual long __stdcall Slot19() = 0;
+    virtual long __stdcall Slot20() = 0;
+    virtual long __stdcall Slot21() = 0;
+    virtual long __stdcall Slot22() = 0;
+    virtual long __stdcall Slot23() = 0;
+    virtual long __stdcall Slot24() = 0;
+    virtual long __stdcall Slot25() = 0;
+    virtual long __stdcall Slot26() = 0;
+    virtual long __stdcall Slot27() = 0;
+    virtual long __stdcall Slot28() = 0;
+    virtual long __stdcall Slot29() = 0;
+    virtual long __stdcall Slot30() = 0;
+    virtual long __stdcall Slot31() = 0;
+    virtual long __stdcall Slot32() = 0;
+    virtual long __stdcall Slot33() = 0;
+    virtual long __stdcall Slot34() = 0;
+    virtual long __stdcall Slot35() = 0;
+    virtual long __stdcall Slot36() = 0;
+    virtual long __stdcall Slot37() = 0;
+    virtual long __stdcall Slot38() = 0;
+    virtual long __stdcall Slot39() = 0;
+    virtual long __stdcall Slot40() = 0;
+    virtual long __stdcall Slot41() = 0;
+    virtual long __stdcall EndScene() = 0;
+    virtual long __stdcall Slot43() = 0;
+    virtual long __stdcall SetTransform(unsigned int state, const void* matrix) = 0;
+    virtual long __stdcall Slot45() = 0;
+    virtual long __stdcall Slot46() = 0;
+    virtual long __stdcall SetViewport(const void* viewport) = 0;
+    virtual long __stdcall Slot48() = 0;
+    virtual long __stdcall Slot49() = 0;
+    virtual long __stdcall Slot50() = 0;
+    virtual long __stdcall Slot51() = 0;
+    virtual long __stdcall Slot52() = 0;
+    virtual long __stdcall Slot53() = 0;
+    virtual long __stdcall Slot54() = 0;
+    virtual long __stdcall Slot55() = 0;
+    virtual long __stdcall Slot56() = 0;
+    virtual long __stdcall SetRenderState(unsigned int state, unsigned int value) = 0;
+};
+
+namespace pure3d
+{
+    struct d3dContext_Colour
+    {
+        d3dContext_Colour(unsigned int value) : m_Field00(value) {}
+        d3dContext_Colour(const d3dContext_Colour& other) : m_Field00(other.m_Field00) {}
+        unsigned int m_Field00;
+    };
+
+    struct d3dContext_Matrix
+    {
+        void sub_006614D0(const d3dContext_Matrix* a, const d3dContext_Matrix* b);
+        void sub_006608C0();   // identity
+        float m_Field00[16];
+    };
+
+    // One matrix stack: +8 the index of the top, +0xC the matrices.
+    struct d3dContext_MatrixStack
+    {
+        char m_pad00[8];
+        int m_Field08;                 // +0x08
+        d3dContext_Matrix* m_Field0C;  // +0x0C
+    };
+
+    // One of the eight lights, 0x7C bytes.
+    struct d3dContext_Vector
+    {
+        float x, y, z;
+    };
+
+    struct d3dContext_Light
+    {
+        d3dContext_Vector m_Field00;   // +0x00 position
+        char m_pad0C[0x14];
+        d3dContext_Vector m_Field20;   // +0x20 direction
+        char m_pad2C[0x28];
+        float m_Field54;      // +0x54 range
+        float m_Field58, m_Field5C, m_Field60;   // +0x58 attenuation
+        float m_Field64, m_Field68, m_Field6C;   // +0x64 cone
+        int m_Field70;        // +0x70 type
+        d3dContext_Colour m_Field74;   // +0x74 colour
+        bool m_Field78;       // +0x78 enabled
+    };
+
+    // What +0x154 points at: eight lights from +4, the ambient colour behind them.
+    struct d3dContext_LightState
+    {
+        int m_Field00;
+        d3dContext_Light m_Field04[8];     // +0x04
+        d3dContext_Colour m_Field3E4;      // +0x3E4
+    };
+
+    struct d3dContext_Four
+    {
+        float m_Field00, m_Field04, m_Field08, m_Field0C;
+    };
+
+    struct d3dContext_ClearState
+    {
+        char m_pad00[0x10];
+        int m_Field10;              // +0x10
+        d3dContext_Four m_Field14;  // +0x14 camera window
+        d3dContext_Four m_Field24;  // +0x24 camera frustum
+    };
+
+    struct d3dContext_Bytes
+    {
+        char m_pad00[0x18];
+        unsigned char m_Field18, m_Field19, m_Field1A, m_Field1B;   // +0x18
+    };
+
+    struct d3dContext_Three
+    {
+        char m_pad00[8];
+        int m_Field08, m_Field0C, m_Field10;   // +0x08
+        char m_pad14[4];
+        int m_Field18, m_Field1C, m_Field20;   // +0x18
+    };
+
+    // The viewport handed to the device: x, y, width, height, nearest and farthest depth.
+    struct d3dContext_Viewport
+    {
+        unsigned int m_Field00[4];
+        float m_Field10;   // +0x10
+        float m_Field14;   // +0x14
+    };
+
+    class d3dContext_Part218
+    {
+    public:
+        void sub_00649640();
+    };
+
+    // The Direct3D 9 drawing context of the PC build (class name from the game's type information).
+    class d3dContext
+    {
+    public:
+        virtual void vfunc_00();
+        void* sub_0064B590();
+        char m_pad04[8];
+        d3dContext_Matrix m_Field0C;            // +0x0C
+        d3dContext_Matrix m_Field4C;            // +0x4C
+        d3dContext_Matrix m_Field8C;            // +0x8C
+        d3dContext_Matrix m_FieldCC;            // +0xCC
+        char m_pad10C[0x18];
+        d3dContext_MatrixStack* m_Field124[10]; // +0x124
+        d3dContext_ClearState* m_Field14C;      // +0x14C
+        d3dContext_Bytes* m_Field150;           // +0x150
+        d3dContext_LightState* m_Field154;      // +0x154
+        d3dContext_Three* m_Field158;           // +0x158 fog
+        d3dContext_Three* m_Field15C;           // +0x15C
+        char m_pad160[0xA8];
+        unsigned int m_Field208;                // +0x208
+        char m_pad20C;
+        bool m_Field20D;                        // +0x20D
+        char m_pad20E[2];
+        float m_Field210;                       // +0x210
+        char m_pad214[4];
+        d3dContext_Part218* m_Field218;         // +0x218
+        char m_pad21C[0x14];
+        IDirect3DDevice9* m_Field230;           // +0x230 the device
+        char m_pad234[4];
+        d3dContext_Viewport m_Field238;         // +0x238
+        char m_pad250[0x88];
+        d3dContext_Matrix m_Field2D8[8];        // +0x2D8 one per light
+        bool m_Field4D8[8];                     // +0x4D8
+        bool m_Field4E0;                        // +0x4E0
+        char m_pad4E1[7];
+        __int64 m_Field4E8;                     // +0x4E8
+        float m_Field4F0;                       // +0x4F0
+    };
+}
+
+extern "C" void* __cdecl sub_0043CE00(unsigned int size);   // allocate
+
+class Class_006A0FB0
+{
+public:
+    Class_006A0FB0* sub_006A0FB0();
+};
+
+extern "C" Class_006A0FB0* DAT_008309FC;
+extern "C" void __cdecl sub_0069F8C0(pure3d::d3dContext* context);
+
+void* pure3d::d3dContext::sub_0064B590()
+{
+    void* memory = sub_0043CE00(0x484);
+    DAT_008309FC = memory ? ((Class_006A0FB0*)memory)->sub_006A0FB0() : 0;
+    sub_0069F8C0(this);
+    return DAT_008309FC;
+}
+
+// ============================================================================
 // [VERIFIED] pure3d::d3dContext::vfunc_33 (0x0064B640, 14 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -231,6 +1218,2106 @@ void d3dContext::vfunc_33(int a1)
     m_Field2D0->sub_00657E30();
 }
 
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::d3dContext::vfunc_43 (0x0064B850, 40 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: pure3d::d3dContext slot 43: base version 0x659410, then device SetRenderState(139, value) (label: set context ambient light).
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0064B850.cpp --va 0x0064B850 --bin pc --match sub_0064B850
+// bin: pc
+// va: 0x0064B850
+// what: pure3d::d3dContext slot 43: base version 0x659410, then device SetRenderState(139, value) (label: set context ambient light).
+// unit: pure3d::d3dContext (PC only code: Direct3D 9); class from RTTI, slot as in the PC list
+// names: ScarfaceRecomp Pure3D recovery (DXcool223_DX)
+// tool: claude-fable-5-2
+
+// The part of the Direct3D 9 device interface these functions use; method numbers as in the DirectX 9 SDK header.
+struct IDirect3DDevice9
+{
+    virtual long __stdcall Slot00() = 0;
+    virtual long __stdcall Slot01() = 0;
+    virtual long __stdcall Slot02() = 0;
+    virtual long __stdcall Slot03() = 0;
+    virtual long __stdcall Slot04() = 0;
+    virtual long __stdcall Slot05() = 0;
+    virtual long __stdcall Slot06() = 0;
+    virtual long __stdcall Slot07() = 0;
+    virtual long __stdcall Slot08() = 0;
+    virtual long __stdcall Slot09() = 0;
+    virtual long __stdcall Slot10() = 0;
+    virtual long __stdcall Slot11() = 0;
+    virtual long __stdcall Slot12() = 0;
+    virtual long __stdcall Slot13() = 0;
+    virtual long __stdcall Slot14() = 0;
+    virtual long __stdcall Slot15() = 0;
+    virtual long __stdcall Slot16() = 0;
+    virtual long __stdcall Slot17() = 0;
+    virtual long __stdcall Slot18() = 0;
+    virtual long __stdcall Slot19() = 0;
+    virtual long __stdcall Slot20() = 0;
+    virtual long __stdcall Slot21() = 0;
+    virtual long __stdcall Slot22() = 0;
+    virtual long __stdcall Slot23() = 0;
+    virtual long __stdcall Slot24() = 0;
+    virtual long __stdcall Slot25() = 0;
+    virtual long __stdcall Slot26() = 0;
+    virtual long __stdcall Slot27() = 0;
+    virtual long __stdcall Slot28() = 0;
+    virtual long __stdcall Slot29() = 0;
+    virtual long __stdcall Slot30() = 0;
+    virtual long __stdcall Slot31() = 0;
+    virtual long __stdcall Slot32() = 0;
+    virtual long __stdcall Slot33() = 0;
+    virtual long __stdcall Slot34() = 0;
+    virtual long __stdcall Slot35() = 0;
+    virtual long __stdcall Slot36() = 0;
+    virtual long __stdcall Slot37() = 0;
+    virtual long __stdcall Slot38() = 0;
+    virtual long __stdcall Slot39() = 0;
+    virtual long __stdcall Slot40() = 0;
+    virtual long __stdcall Slot41() = 0;
+    virtual long __stdcall EndScene() = 0;
+    virtual long __stdcall Slot43() = 0;
+    virtual long __stdcall Slot44() = 0;
+    virtual long __stdcall Slot45() = 0;
+    virtual long __stdcall Slot46() = 0;
+    virtual long __stdcall Slot47() = 0;
+    virtual long __stdcall Slot48() = 0;
+    virtual long __stdcall Slot49() = 0;
+    virtual long __stdcall Slot50() = 0;
+    virtual long __stdcall Slot51() = 0;
+    virtual long __stdcall Slot52() = 0;
+    virtual long __stdcall Slot53() = 0;
+    virtual long __stdcall Slot54() = 0;
+    virtual long __stdcall Slot55() = 0;
+    virtual long __stdcall Slot56() = 0;
+    virtual long __stdcall SetRenderState(unsigned int state, unsigned int value) = 0;
+};
+
+namespace pure3d
+{
+    struct d3dContext_Colour
+    {
+        d3dContext_Colour(const d3dContext_Colour& other) : m_Field00(other.m_Field00) {}
+        unsigned int m_Field00;
+    };
+
+    struct d3dContext_Matrix
+    {
+        void sub_006614D0(const d3dContext_Matrix* a, const d3dContext_Matrix* b);
+        float m_Field00[16];
+    };
+
+    // One matrix stack: +8 the index of the top, +0xC the matrices.
+    struct d3dContext_MatrixStack
+    {
+        char m_pad00[8];
+        int m_Field08;                 // +0x08
+        d3dContext_Matrix* m_Field0C;  // +0x0C
+    };
+
+    // One of the eight lights, 0x7C bytes.
+    struct d3dContext_Light
+    {
+        char m_pad00[0x54];
+        float m_Field54;      // +0x54 range
+        char m_pad58[0x18];
+        int m_Field70;        // +0x70 type
+        char m_pad74[4];
+        bool m_Field78;       // +0x78 enabled
+    };
+
+    // What +0x154 points at: eight lights from +4, the ambient colour behind them.
+    struct d3dContext_LightState
+    {
+        int m_Field00;
+        d3dContext_Light m_Field04[8];     // +0x04
+        d3dContext_Colour m_Field3E4;      // +0x3E4
+    };
+
+    struct d3dContext_ClearState
+    {
+        char m_pad00[0x10];
+        int m_Field10;   // +0x10
+    };
+
+    class d3dContext_Part218
+    {
+    public:
+        void sub_00649640();
+    };
+
+    // The Direct3D 9 drawing context of the PC build (class name from the game's type information).
+    class d3dContext
+    {
+    public:
+        virtual void vfunc_00();
+        void sub_0064B850(unsigned int value);
+        void sub_00659410(unsigned int value);
+        char m_pad04[8];
+        d3dContext_Matrix m_Field0C;            // +0x0C
+        d3dContext_Matrix m_Field4C;            // +0x4C
+        d3dContext_Matrix m_Field8C;            // +0x8C
+        char m_padCC[0x58];
+        d3dContext_MatrixStack* m_Field124[10]; // +0x124
+        d3dContext_ClearState* m_Field14C;      // +0x14C
+        char m_pad150[4];
+        d3dContext_LightState* m_Field154;      // +0x154
+        char m_pad158[0xB0];
+        unsigned int m_Field208;                // +0x208
+        char m_pad20C[0xC];
+        d3dContext_Part218* m_Field218;         // +0x218
+        char m_pad21C[0x14];
+        IDirect3DDevice9* m_Field230;           // +0x230 the device
+        char m_pad234[0x2B4];
+        __int64 m_Field4E8;                     // +0x4E8
+    };
+}
+
+void pure3d::d3dContext::sub_0064B850(unsigned int value)
+{
+    sub_00659410(value);
+    m_Field230->SetRenderState(139, value);
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::d3dContext::vfunc_111 (0x0064B8C0, 13 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: pure3d::d3dContext: stores a flag at +0x538.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0064B8C0.cpp --va 0x0064B8C0 --bin pc --match sub_0064B8C0
+// bin: pc
+// va: 0x0064B8C0
+// what: pure3d::d3dContext: stores a flag at +0x538.
+// unit: pure3d::d3dContext (PC only code: Direct3D 9); class from RTTI, slot / member as in the PC list
+// tool: claude-fable-5-2
+
+namespace pure3d
+{
+    // What +0x14C points at: the values the next clear uses.
+    struct d3dContext_ClearState
+    {
+        int m_Field00;
+        unsigned int m_Field04;   // +0x04 colour
+        float m_Field08;          // +0x08 depth
+        unsigned int m_Field0C;   // +0x0C stencil
+    };
+
+    class d3dContext_Declarations
+    {
+    public:
+        void* sub_00656C50();
+    };
+
+    // The Direct3D 9 drawing context of the PC build (class name from the game's type information).
+    class d3dContext
+    {
+    public:
+        void sub_0064B8C0(bool value);
+        void sub_00652BC0();
+
+        char m_pad00[0x4C];
+        int m_Field4C;                          // +0x4C
+        char m_pad50[0xFC];
+        d3dContext_ClearState* m_Field14C;      // +0x14C
+        char m_pad150[0x10];
+        float m_Field160[0x29];                 // +0x160
+        bool m_Field204;                        // +0x204
+        char m_pad205[7];
+        bool m_Field20C;                        // +0x20C
+        char m_pad20D[0xC7];
+        d3dContext_Declarations* m_Field2D4;    // +0x2D4
+        char m_pad2D8[0x260];
+        bool m_Field538;                        // +0x538
+        char m_pad539[3];
+        float m_Field53C;                       // +0x53C
+    };
+}
+
+void pure3d::d3dContext::sub_0064B8C0(bool value)
+{
+    m_Field538 = value;
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::d3dContext::vfunc_66 (0x0064B930, 40 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: pure3d::d3dContext slot 66: base version 0x659BB0, then device SetRenderState(7, value) (label: set context depth test).
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0064B930.cpp --va 0x0064B930 --bin pc --match sub_0064B930
+// bin: pc
+// va: 0x0064B930
+// what: pure3d::d3dContext slot 66: base version 0x659BB0, then device SetRenderState(7, value) (label: set context depth test).
+// unit: pure3d::d3dContext (PC only code: Direct3D 9); class from RTTI, slot as in the PC list
+// names: ScarfaceRecomp Pure3D recovery (DXcool223_DX)
+// tool: claude-fable-5-2
+
+// The part of the Direct3D 9 device interface these functions use; method numbers as in the DirectX 9 SDK header.
+struct IDirect3DDevice9
+{
+    virtual long __stdcall Slot00() = 0;
+    virtual long __stdcall Slot01() = 0;
+    virtual long __stdcall Slot02() = 0;
+    virtual long __stdcall Slot03() = 0;
+    virtual long __stdcall Slot04() = 0;
+    virtual long __stdcall Slot05() = 0;
+    virtual long __stdcall Slot06() = 0;
+    virtual long __stdcall Slot07() = 0;
+    virtual long __stdcall Slot08() = 0;
+    virtual long __stdcall Slot09() = 0;
+    virtual long __stdcall Slot10() = 0;
+    virtual long __stdcall Slot11() = 0;
+    virtual long __stdcall Slot12() = 0;
+    virtual long __stdcall Slot13() = 0;
+    virtual long __stdcall Slot14() = 0;
+    virtual long __stdcall Slot15() = 0;
+    virtual long __stdcall Slot16() = 0;
+    virtual long __stdcall Slot17() = 0;
+    virtual long __stdcall Slot18() = 0;
+    virtual long __stdcall Slot19() = 0;
+    virtual long __stdcall Slot20() = 0;
+    virtual long __stdcall Slot21() = 0;
+    virtual long __stdcall Slot22() = 0;
+    virtual long __stdcall Slot23() = 0;
+    virtual long __stdcall Slot24() = 0;
+    virtual long __stdcall Slot25() = 0;
+    virtual long __stdcall Slot26() = 0;
+    virtual long __stdcall Slot27() = 0;
+    virtual long __stdcall Slot28() = 0;
+    virtual long __stdcall Slot29() = 0;
+    virtual long __stdcall Slot30() = 0;
+    virtual long __stdcall Slot31() = 0;
+    virtual long __stdcall Slot32() = 0;
+    virtual long __stdcall Slot33() = 0;
+    virtual long __stdcall Slot34() = 0;
+    virtual long __stdcall Slot35() = 0;
+    virtual long __stdcall Slot36() = 0;
+    virtual long __stdcall Slot37() = 0;
+    virtual long __stdcall Slot38() = 0;
+    virtual long __stdcall Slot39() = 0;
+    virtual long __stdcall Slot40() = 0;
+    virtual long __stdcall Slot41() = 0;
+    virtual long __stdcall EndScene() = 0;
+    virtual long __stdcall Slot43() = 0;
+    virtual long __stdcall Slot44() = 0;
+    virtual long __stdcall Slot45() = 0;
+    virtual long __stdcall Slot46() = 0;
+    virtual long __stdcall Slot47() = 0;
+    virtual long __stdcall Slot48() = 0;
+    virtual long __stdcall Slot49() = 0;
+    virtual long __stdcall Slot50() = 0;
+    virtual long __stdcall Slot51() = 0;
+    virtual long __stdcall Slot52() = 0;
+    virtual long __stdcall Slot53() = 0;
+    virtual long __stdcall Slot54() = 0;
+    virtual long __stdcall Slot55() = 0;
+    virtual long __stdcall Slot56() = 0;
+    virtual long __stdcall SetRenderState(unsigned int state, unsigned int value) = 0;
+};
+
+namespace pure3d
+{
+    struct d3dContext_Colour
+    {
+        d3dContext_Colour(const d3dContext_Colour& other) : m_Field00(other.m_Field00) {}
+        unsigned int m_Field00;
+    };
+
+    struct d3dContext_Matrix
+    {
+        void sub_006614D0(const d3dContext_Matrix* a, const d3dContext_Matrix* b);
+        float m_Field00[16];
+    };
+
+    // One matrix stack: +8 the index of the top, +0xC the matrices.
+    struct d3dContext_MatrixStack
+    {
+        char m_pad00[8];
+        int m_Field08;                 // +0x08
+        d3dContext_Matrix* m_Field0C;  // +0x0C
+    };
+
+    // One of the eight lights, 0x7C bytes.
+    struct d3dContext_Light
+    {
+        char m_pad00[0x54];
+        float m_Field54;      // +0x54 range
+        char m_pad58[0x18];
+        int m_Field70;        // +0x70 type
+        char m_pad74[4];
+        bool m_Field78;       // +0x78 enabled
+    };
+
+    // What +0x154 points at: eight lights from +4, the ambient colour behind them.
+    struct d3dContext_LightState
+    {
+        int m_Field00;
+        d3dContext_Light m_Field04[8];     // +0x04
+        d3dContext_Colour m_Field3E4;      // +0x3E4
+    };
+
+    struct d3dContext_ClearState
+    {
+        char m_pad00[0x10];
+        int m_Field10;   // +0x10
+    };
+
+    class d3dContext_Part218
+    {
+    public:
+        void sub_00649640();
+    };
+
+    // The Direct3D 9 drawing context of the PC build (class name from the game's type information).
+    class d3dContext
+    {
+    public:
+        virtual void vfunc_00();
+        void sub_0064B930(bool on);
+        void sub_00659BB0(bool on);
+        char m_pad04[8];
+        d3dContext_Matrix m_Field0C;            // +0x0C
+        d3dContext_Matrix m_Field4C;            // +0x4C
+        d3dContext_Matrix m_Field8C;            // +0x8C
+        char m_padCC[0x58];
+        d3dContext_MatrixStack* m_Field124[10]; // +0x124
+        d3dContext_ClearState* m_Field14C;      // +0x14C
+        char m_pad150[4];
+        d3dContext_LightState* m_Field154;      // +0x154
+        char m_pad158[0xB0];
+        unsigned int m_Field208;                // +0x208
+        char m_pad20C[0xC];
+        d3dContext_Part218* m_Field218;         // +0x218
+        char m_pad21C[0x14];
+        IDirect3DDevice9* m_Field230;           // +0x230 the device
+        char m_pad234[0x2B4];
+        __int64 m_Field4E8;                     // +0x4E8
+    };
+}
+
+void pure3d::d3dContext::sub_0064B930(bool on)
+{
+    sub_00659BB0(on);
+    m_Field230->SetRenderState(7, on);
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::d3dContext::vfunc_68 (0x0064B960, 44 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: pure3d::d3dContext slot 68: base version 0x659BD0, then device SetRenderState(23, value) (label: set context depth compare).
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0064B960.cpp --va 0x0064B960 --bin pc --match sub_0064B960
+// bin: pc
+// va: 0x0064B960
+// what: pure3d::d3dContext slot 68: base version 0x659BD0, then device SetRenderState(23, value) (label: set context depth compare).
+// unit: pure3d::d3dContext (PC only code: Direct3D 9); class from RTTI, slot as in the PC list
+// names: ScarfaceRecomp Pure3D recovery (DXcool223_DX)
+// tool: claude-fable-5-2
+
+// The part of the Direct3D 9 device interface these functions use; method numbers as in the DirectX 9 SDK header.
+struct IDirect3DDevice9
+{
+    virtual long __stdcall Slot00() = 0;
+    virtual long __stdcall Slot01() = 0;
+    virtual long __stdcall Slot02() = 0;
+    virtual long __stdcall Slot03() = 0;
+    virtual long __stdcall Slot04() = 0;
+    virtual long __stdcall Slot05() = 0;
+    virtual long __stdcall Slot06() = 0;
+    virtual long __stdcall Slot07() = 0;
+    virtual long __stdcall Slot08() = 0;
+    virtual long __stdcall Slot09() = 0;
+    virtual long __stdcall Slot10() = 0;
+    virtual long __stdcall Slot11() = 0;
+    virtual long __stdcall Slot12() = 0;
+    virtual long __stdcall Slot13() = 0;
+    virtual long __stdcall Slot14() = 0;
+    virtual long __stdcall Slot15() = 0;
+    virtual long __stdcall Slot16() = 0;
+    virtual long __stdcall Slot17() = 0;
+    virtual long __stdcall Slot18() = 0;
+    virtual long __stdcall Slot19() = 0;
+    virtual long __stdcall Slot20() = 0;
+    virtual long __stdcall Slot21() = 0;
+    virtual long __stdcall Slot22() = 0;
+    virtual long __stdcall Slot23() = 0;
+    virtual long __stdcall Slot24() = 0;
+    virtual long __stdcall Slot25() = 0;
+    virtual long __stdcall Slot26() = 0;
+    virtual long __stdcall Slot27() = 0;
+    virtual long __stdcall Slot28() = 0;
+    virtual long __stdcall Slot29() = 0;
+    virtual long __stdcall Slot30() = 0;
+    virtual long __stdcall Slot31() = 0;
+    virtual long __stdcall Slot32() = 0;
+    virtual long __stdcall Slot33() = 0;
+    virtual long __stdcall Slot34() = 0;
+    virtual long __stdcall Slot35() = 0;
+    virtual long __stdcall Slot36() = 0;
+    virtual long __stdcall Slot37() = 0;
+    virtual long __stdcall Slot38() = 0;
+    virtual long __stdcall Slot39() = 0;
+    virtual long __stdcall Slot40() = 0;
+    virtual long __stdcall Slot41() = 0;
+    virtual long __stdcall EndScene() = 0;
+    virtual long __stdcall Slot43() = 0;
+    virtual long __stdcall Slot44() = 0;
+    virtual long __stdcall Slot45() = 0;
+    virtual long __stdcall Slot46() = 0;
+    virtual long __stdcall Slot47() = 0;
+    virtual long __stdcall Slot48() = 0;
+    virtual long __stdcall Slot49() = 0;
+    virtual long __stdcall Slot50() = 0;
+    virtual long __stdcall Slot51() = 0;
+    virtual long __stdcall Slot52() = 0;
+    virtual long __stdcall Slot53() = 0;
+    virtual long __stdcall Slot54() = 0;
+    virtual long __stdcall Slot55() = 0;
+    virtual long __stdcall Slot56() = 0;
+    virtual long __stdcall SetRenderState(unsigned int state, unsigned int value) = 0;
+};
+
+namespace pure3d
+{
+    struct d3dContext_Colour
+    {
+        d3dContext_Colour(const d3dContext_Colour& other) : m_Field00(other.m_Field00) {}
+        unsigned int m_Field00;
+    };
+
+    struct d3dContext_Matrix
+    {
+        void sub_006614D0(const d3dContext_Matrix* a, const d3dContext_Matrix* b);
+        float m_Field00[16];
+    };
+
+    // One matrix stack: +8 the index of the top, +0xC the matrices.
+    struct d3dContext_MatrixStack
+    {
+        char m_pad00[8];
+        int m_Field08;                 // +0x08
+        d3dContext_Matrix* m_Field0C;  // +0x0C
+    };
+
+    // One of the eight lights, 0x7C bytes.
+    struct d3dContext_Light
+    {
+        char m_pad00[0x54];
+        float m_Field54;      // +0x54 range
+        char m_pad58[0x18];
+        int m_Field70;        // +0x70 type
+        char m_pad74[4];
+        bool m_Field78;       // +0x78 enabled
+    };
+
+    // What +0x154 points at: eight lights from +4, the ambient colour behind them.
+    struct d3dContext_LightState
+    {
+        int m_Field00;
+        d3dContext_Light m_Field04[8];     // +0x04
+        d3dContext_Colour m_Field3E4;      // +0x3E4
+    };
+
+    struct d3dContext_ClearState
+    {
+        char m_pad00[0x10];
+        int m_Field10;   // +0x10
+    };
+
+    class d3dContext_Part218
+    {
+    public:
+        void sub_00649640();
+    };
+
+    // The Direct3D 9 drawing context of the PC build (class name from the game's type information).
+    class d3dContext
+    {
+    public:
+        virtual void vfunc_00();
+        void sub_0064B960(int compare);
+        void sub_00659BD0(int compare);
+        char m_pad04[8];
+        d3dContext_Matrix m_Field0C;            // +0x0C
+        d3dContext_Matrix m_Field4C;            // +0x4C
+        d3dContext_Matrix m_Field8C;            // +0x8C
+        char m_padCC[0x58];
+        d3dContext_MatrixStack* m_Field124[10]; // +0x124
+        d3dContext_ClearState* m_Field14C;      // +0x14C
+        char m_pad150[4];
+        d3dContext_LightState* m_Field154;      // +0x154
+        char m_pad158[0xB0];
+        unsigned int m_Field208;                // +0x208
+        char m_pad20C[0xC];
+        d3dContext_Part218* m_Field218;         // +0x218
+        char m_pad21C[0x14];
+        IDirect3DDevice9* m_Field230;           // +0x230 the device
+        char m_pad234[0x2B4];
+        __int64 m_Field4E8;                     // +0x4E8
+    };
+}
+
+extern "C" unsigned int DAT_007EBF00[];   // compare mode -> Direct3D compare function
+
+void pure3d::d3dContext::sub_0064B960(int compare)
+{
+    sub_00659BD0(compare);
+    m_Field230->SetRenderState(23, DAT_007EBF00[compare]);
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::d3dContext::vfunc_70 (0x0064B990, 40 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: pure3d::d3dContext slot 70: base version 0x659BF0, then device SetRenderState(14, value) (label: SetZWrite).
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0064B990.cpp --va 0x0064B990 --bin pc --match sub_0064B990
+// bin: pc
+// va: 0x0064B990
+// what: pure3d::d3dContext slot 70: base version 0x659BF0, then device SetRenderState(14, value) (label: SetZWrite).
+// unit: pure3d::d3dContext (PC only code: Direct3D 9); class from RTTI, slot as in the PC list
+// names: ScarfaceRecomp Pure3D recovery (DXcool223_DX)
+// tool: claude-fable-5-2
+
+// The part of the Direct3D 9 device interface these functions use; method numbers as in the DirectX 9 SDK header.
+struct IDirect3DDevice9
+{
+    virtual long __stdcall Slot00() = 0;
+    virtual long __stdcall Slot01() = 0;
+    virtual long __stdcall Slot02() = 0;
+    virtual long __stdcall Slot03() = 0;
+    virtual long __stdcall Slot04() = 0;
+    virtual long __stdcall Slot05() = 0;
+    virtual long __stdcall Slot06() = 0;
+    virtual long __stdcall Slot07() = 0;
+    virtual long __stdcall Slot08() = 0;
+    virtual long __stdcall Slot09() = 0;
+    virtual long __stdcall Slot10() = 0;
+    virtual long __stdcall Slot11() = 0;
+    virtual long __stdcall Slot12() = 0;
+    virtual long __stdcall Slot13() = 0;
+    virtual long __stdcall Slot14() = 0;
+    virtual long __stdcall Slot15() = 0;
+    virtual long __stdcall Slot16() = 0;
+    virtual long __stdcall Slot17() = 0;
+    virtual long __stdcall Slot18() = 0;
+    virtual long __stdcall Slot19() = 0;
+    virtual long __stdcall Slot20() = 0;
+    virtual long __stdcall Slot21() = 0;
+    virtual long __stdcall Slot22() = 0;
+    virtual long __stdcall Slot23() = 0;
+    virtual long __stdcall Slot24() = 0;
+    virtual long __stdcall Slot25() = 0;
+    virtual long __stdcall Slot26() = 0;
+    virtual long __stdcall Slot27() = 0;
+    virtual long __stdcall Slot28() = 0;
+    virtual long __stdcall Slot29() = 0;
+    virtual long __stdcall Slot30() = 0;
+    virtual long __stdcall Slot31() = 0;
+    virtual long __stdcall Slot32() = 0;
+    virtual long __stdcall Slot33() = 0;
+    virtual long __stdcall Slot34() = 0;
+    virtual long __stdcall Slot35() = 0;
+    virtual long __stdcall Slot36() = 0;
+    virtual long __stdcall Slot37() = 0;
+    virtual long __stdcall Slot38() = 0;
+    virtual long __stdcall Slot39() = 0;
+    virtual long __stdcall Slot40() = 0;
+    virtual long __stdcall Slot41() = 0;
+    virtual long __stdcall EndScene() = 0;
+    virtual long __stdcall Slot43() = 0;
+    virtual long __stdcall Slot44() = 0;
+    virtual long __stdcall Slot45() = 0;
+    virtual long __stdcall Slot46() = 0;
+    virtual long __stdcall Slot47() = 0;
+    virtual long __stdcall Slot48() = 0;
+    virtual long __stdcall Slot49() = 0;
+    virtual long __stdcall Slot50() = 0;
+    virtual long __stdcall Slot51() = 0;
+    virtual long __stdcall Slot52() = 0;
+    virtual long __stdcall Slot53() = 0;
+    virtual long __stdcall Slot54() = 0;
+    virtual long __stdcall Slot55() = 0;
+    virtual long __stdcall Slot56() = 0;
+    virtual long __stdcall SetRenderState(unsigned int state, unsigned int value) = 0;
+};
+
+namespace pure3d
+{
+    struct d3dContext_Colour
+    {
+        d3dContext_Colour(const d3dContext_Colour& other) : m_Field00(other.m_Field00) {}
+        unsigned int m_Field00;
+    };
+
+    struct d3dContext_Matrix
+    {
+        void sub_006614D0(const d3dContext_Matrix* a, const d3dContext_Matrix* b);
+        float m_Field00[16];
+    };
+
+    // One matrix stack: +8 the index of the top, +0xC the matrices.
+    struct d3dContext_MatrixStack
+    {
+        char m_pad00[8];
+        int m_Field08;                 // +0x08
+        d3dContext_Matrix* m_Field0C;  // +0x0C
+    };
+
+    // One of the eight lights, 0x7C bytes.
+    struct d3dContext_Light
+    {
+        char m_pad00[0x54];
+        float m_Field54;      // +0x54 range
+        char m_pad58[0x18];
+        int m_Field70;        // +0x70 type
+        char m_pad74[4];
+        bool m_Field78;       // +0x78 enabled
+    };
+
+    // What +0x154 points at: eight lights from +4, the ambient colour behind them.
+    struct d3dContext_LightState
+    {
+        int m_Field00;
+        d3dContext_Light m_Field04[8];     // +0x04
+        d3dContext_Colour m_Field3E4;      // +0x3E4
+    };
+
+    struct d3dContext_ClearState
+    {
+        char m_pad00[0x10];
+        int m_Field10;   // +0x10
+    };
+
+    class d3dContext_Part218
+    {
+    public:
+        void sub_00649640();
+    };
+
+    // The Direct3D 9 drawing context of the PC build (class name from the game's type information).
+    class d3dContext
+    {
+    public:
+        virtual void vfunc_00();
+        void sub_0064B990(bool on);
+        void sub_00659BF0(bool on);
+        char m_pad04[8];
+        d3dContext_Matrix m_Field0C;            // +0x0C
+        d3dContext_Matrix m_Field4C;            // +0x4C
+        d3dContext_Matrix m_Field8C;            // +0x8C
+        char m_padCC[0x58];
+        d3dContext_MatrixStack* m_Field124[10]; // +0x124
+        d3dContext_ClearState* m_Field14C;      // +0x14C
+        char m_pad150[4];
+        d3dContext_LightState* m_Field154;      // +0x154
+        char m_pad158[0xB0];
+        unsigned int m_Field208;                // +0x208
+        char m_pad20C[0xC];
+        d3dContext_Part218* m_Field218;         // +0x218
+        char m_pad21C[0x14];
+        IDirect3DDevice9* m_Field230;           // +0x230 the device
+        char m_pad234[0x2B4];
+        __int64 m_Field4E8;                     // +0x4E8
+    };
+}
+
+void pure3d::d3dContext::sub_0064B990(bool on)
+{
+    sub_00659BF0(on);
+    m_Field230->SetRenderState(14, on);
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::d3dContext::vfunc_117 (0x0064B9C0, 48 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: pure3d::d3dContext: stores the nearest and farthest depth in the viewport +0x238 and hands it to device SetViewport.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0064B9C0.cpp --va 0x0064B9C0 --bin pc --match sub_0064B9C0
+// bin: pc
+// va: 0x0064B9C0
+// what: pure3d::d3dContext: stores the nearest and farthest depth in the viewport +0x238 and hands it to device SetViewport.
+// unit: pure3d::d3dContext (PC only code: Direct3D 9); class from RTTI, slot as in the PC list
+// tool: claude-fable-5-2
+
+// The part of the Direct3D 9 device interface these functions use; method numbers as in the DirectX 9 SDK header.
+struct IDirect3DDevice9
+{
+    virtual long __stdcall Slot00() = 0;
+    virtual long __stdcall Slot01() = 0;
+    virtual long __stdcall Slot02() = 0;
+    virtual long __stdcall Slot03() = 0;
+    virtual long __stdcall Slot04() = 0;
+    virtual long __stdcall Slot05() = 0;
+    virtual long __stdcall Slot06() = 0;
+    virtual long __stdcall Slot07() = 0;
+    virtual long __stdcall Slot08() = 0;
+    virtual long __stdcall Slot09() = 0;
+    virtual long __stdcall Slot10() = 0;
+    virtual long __stdcall Slot11() = 0;
+    virtual long __stdcall Slot12() = 0;
+    virtual long __stdcall Slot13() = 0;
+    virtual long __stdcall Slot14() = 0;
+    virtual long __stdcall Slot15() = 0;
+    virtual long __stdcall Slot16() = 0;
+    virtual long __stdcall Slot17() = 0;
+    virtual long __stdcall Slot18() = 0;
+    virtual long __stdcall Slot19() = 0;
+    virtual long __stdcall Slot20() = 0;
+    virtual long __stdcall Slot21() = 0;
+    virtual long __stdcall Slot22() = 0;
+    virtual long __stdcall Slot23() = 0;
+    virtual long __stdcall Slot24() = 0;
+    virtual long __stdcall Slot25() = 0;
+    virtual long __stdcall Slot26() = 0;
+    virtual long __stdcall Slot27() = 0;
+    virtual long __stdcall Slot28() = 0;
+    virtual long __stdcall Slot29() = 0;
+    virtual long __stdcall Slot30() = 0;
+    virtual long __stdcall Slot31() = 0;
+    virtual long __stdcall Slot32() = 0;
+    virtual long __stdcall Slot33() = 0;
+    virtual long __stdcall Slot34() = 0;
+    virtual long __stdcall Slot35() = 0;
+    virtual long __stdcall Slot36() = 0;
+    virtual long __stdcall Slot37() = 0;
+    virtual long __stdcall Slot38() = 0;
+    virtual long __stdcall Slot39() = 0;
+    virtual long __stdcall Slot40() = 0;
+    virtual long __stdcall Slot41() = 0;
+    virtual long __stdcall EndScene() = 0;
+    virtual long __stdcall Slot43() = 0;
+    virtual long __stdcall SetTransform(unsigned int state, const void* matrix) = 0;
+    virtual long __stdcall Slot45() = 0;
+    virtual long __stdcall Slot46() = 0;
+    virtual long __stdcall SetViewport(const void* viewport) = 0;
+    virtual long __stdcall Slot48() = 0;
+    virtual long __stdcall Slot49() = 0;
+    virtual long __stdcall Slot50() = 0;
+    virtual long __stdcall Slot51() = 0;
+    virtual long __stdcall Slot52() = 0;
+    virtual long __stdcall Slot53() = 0;
+    virtual long __stdcall Slot54() = 0;
+    virtual long __stdcall Slot55() = 0;
+    virtual long __stdcall Slot56() = 0;
+    virtual long __stdcall SetRenderState(unsigned int state, unsigned int value) = 0;
+};
+
+namespace pure3d
+{
+    struct d3dContext_Colour
+    {
+        d3dContext_Colour(unsigned int value) : m_Field00(value) {}
+        d3dContext_Colour(const d3dContext_Colour& other) : m_Field00(other.m_Field00) {}
+        unsigned int m_Field00;
+    };
+
+    struct d3dContext_Matrix
+    {
+        void sub_006614D0(const d3dContext_Matrix* a, const d3dContext_Matrix* b);
+        void sub_006608C0();   // identity
+        float m_Field00[16];
+    };
+
+    // One matrix stack: +8 the index of the top, +0xC the matrices.
+    struct d3dContext_MatrixStack
+    {
+        char m_pad00[8];
+        int m_Field08;                 // +0x08
+        d3dContext_Matrix* m_Field0C;  // +0x0C
+    };
+
+    // One of the eight lights, 0x7C bytes.
+    struct d3dContext_Light
+    {
+        char m_pad00[0x54];
+        float m_Field54;      // +0x54 range
+        char m_pad58[0x18];
+        int m_Field70;        // +0x70 type
+        d3dContext_Colour m_Field74;   // +0x74 colour
+        bool m_Field78;       // +0x78 enabled
+    };
+
+    // What +0x154 points at: eight lights from +4, the ambient colour behind them.
+    struct d3dContext_LightState
+    {
+        int m_Field00;
+        d3dContext_Light m_Field04[8];     // +0x04
+        d3dContext_Colour m_Field3E4;      // +0x3E4
+    };
+
+    struct d3dContext_Four
+    {
+        float m_Field00, m_Field04, m_Field08, m_Field0C;
+    };
+
+    struct d3dContext_ClearState
+    {
+        char m_pad00[0x10];
+        int m_Field10;              // +0x10
+        d3dContext_Four m_Field14;  // +0x14 camera window
+        d3dContext_Four m_Field24;  // +0x24 camera frustum
+    };
+
+    struct d3dContext_Three
+    {
+        char m_pad00[8];
+        int m_Field08, m_Field0C, m_Field10;   // +0x08
+        char m_pad14[4];
+        int m_Field18, m_Field1C, m_Field20;   // +0x18
+    };
+
+    // The viewport handed to the device: x, y, width, height, nearest and farthest depth.
+    struct d3dContext_Viewport
+    {
+        unsigned int m_Field00[4];
+        float m_Field10;   // +0x10
+        float m_Field14;   // +0x14
+    };
+
+    class d3dContext_Part218
+    {
+    public:
+        void sub_00649640();
+    };
+
+    // The Direct3D 9 drawing context of the PC build (class name from the game's type information).
+    class d3dContext
+    {
+    public:
+        virtual void vfunc_00();
+        long sub_0064B9C0(float nearest, float farthest);
+        char m_pad04[8];
+        d3dContext_Matrix m_Field0C;            // +0x0C
+        d3dContext_Matrix m_Field4C;            // +0x4C
+        d3dContext_Matrix m_Field8C;            // +0x8C
+        char m_padCC[0x58];
+        d3dContext_MatrixStack* m_Field124[10]; // +0x124
+        d3dContext_ClearState* m_Field14C;      // +0x14C
+        char m_pad150[4];
+        d3dContext_LightState* m_Field154;      // +0x154
+        d3dContext_Three* m_Field158;           // +0x158 fog
+        d3dContext_Three* m_Field15C;           // +0x15C
+        char m_pad160[0xA8];
+        unsigned int m_Field208;                // +0x208
+        char m_pad20C[0xC];
+        d3dContext_Part218* m_Field218;         // +0x218
+        char m_pad21C[0x14];
+        IDirect3DDevice9* m_Field230;           // +0x230 the device
+        char m_pad234[4];
+        d3dContext_Viewport m_Field238;         // +0x238
+        char m_pad250[0x298];
+        __int64 m_Field4E8;                     // +0x4E8
+        float m_Field4F0;                       // +0x4F0
+    };
+}
+
+long pure3d::d3dContext::sub_0064B9C0(float nearest, float farthest)
+{
+    m_Field238.m_Field10 = nearest;
+    m_Field238.m_Field14 = farthest;
+    return m_Field230->SetViewport(&m_Field238);
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::d3dContext::vfunc_72 (0x0064B9F0, 40 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: pure3d::d3dContext slot 72: base version 0x659C10, then device SetRenderState(52, value) (label: set context stencil test).
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0064B9F0.cpp --va 0x0064B9F0 --bin pc --match sub_0064B9F0
+// bin: pc
+// va: 0x0064B9F0
+// what: pure3d::d3dContext slot 72: base version 0x659C10, then device SetRenderState(52, value) (label: set context stencil test).
+// unit: pure3d::d3dContext (PC only code: Direct3D 9); class from RTTI, slot as in the PC list
+// names: ScarfaceRecomp Pure3D recovery (DXcool223_DX)
+// tool: claude-fable-5-2
+
+// The part of the Direct3D 9 device interface these functions use; method numbers as in the DirectX 9 SDK header.
+struct IDirect3DDevice9
+{
+    virtual long __stdcall Slot00() = 0;
+    virtual long __stdcall Slot01() = 0;
+    virtual long __stdcall Slot02() = 0;
+    virtual long __stdcall Slot03() = 0;
+    virtual long __stdcall Slot04() = 0;
+    virtual long __stdcall Slot05() = 0;
+    virtual long __stdcall Slot06() = 0;
+    virtual long __stdcall Slot07() = 0;
+    virtual long __stdcall Slot08() = 0;
+    virtual long __stdcall Slot09() = 0;
+    virtual long __stdcall Slot10() = 0;
+    virtual long __stdcall Slot11() = 0;
+    virtual long __stdcall Slot12() = 0;
+    virtual long __stdcall Slot13() = 0;
+    virtual long __stdcall Slot14() = 0;
+    virtual long __stdcall Slot15() = 0;
+    virtual long __stdcall Slot16() = 0;
+    virtual long __stdcall Slot17() = 0;
+    virtual long __stdcall Slot18() = 0;
+    virtual long __stdcall Slot19() = 0;
+    virtual long __stdcall Slot20() = 0;
+    virtual long __stdcall Slot21() = 0;
+    virtual long __stdcall Slot22() = 0;
+    virtual long __stdcall Slot23() = 0;
+    virtual long __stdcall Slot24() = 0;
+    virtual long __stdcall Slot25() = 0;
+    virtual long __stdcall Slot26() = 0;
+    virtual long __stdcall Slot27() = 0;
+    virtual long __stdcall Slot28() = 0;
+    virtual long __stdcall Slot29() = 0;
+    virtual long __stdcall Slot30() = 0;
+    virtual long __stdcall Slot31() = 0;
+    virtual long __stdcall Slot32() = 0;
+    virtual long __stdcall Slot33() = 0;
+    virtual long __stdcall Slot34() = 0;
+    virtual long __stdcall Slot35() = 0;
+    virtual long __stdcall Slot36() = 0;
+    virtual long __stdcall Slot37() = 0;
+    virtual long __stdcall Slot38() = 0;
+    virtual long __stdcall Slot39() = 0;
+    virtual long __stdcall Slot40() = 0;
+    virtual long __stdcall Slot41() = 0;
+    virtual long __stdcall EndScene() = 0;
+    virtual long __stdcall Slot43() = 0;
+    virtual long __stdcall Slot44() = 0;
+    virtual long __stdcall Slot45() = 0;
+    virtual long __stdcall Slot46() = 0;
+    virtual long __stdcall Slot47() = 0;
+    virtual long __stdcall Slot48() = 0;
+    virtual long __stdcall Slot49() = 0;
+    virtual long __stdcall Slot50() = 0;
+    virtual long __stdcall Slot51() = 0;
+    virtual long __stdcall Slot52() = 0;
+    virtual long __stdcall Slot53() = 0;
+    virtual long __stdcall Slot54() = 0;
+    virtual long __stdcall Slot55() = 0;
+    virtual long __stdcall Slot56() = 0;
+    virtual long __stdcall SetRenderState(unsigned int state, unsigned int value) = 0;
+};
+
+namespace pure3d
+{
+    struct d3dContext_Colour
+    {
+        d3dContext_Colour(const d3dContext_Colour& other) : m_Field00(other.m_Field00) {}
+        unsigned int m_Field00;
+    };
+
+    struct d3dContext_Matrix
+    {
+        void sub_006614D0(const d3dContext_Matrix* a, const d3dContext_Matrix* b);
+        float m_Field00[16];
+    };
+
+    // One matrix stack: +8 the index of the top, +0xC the matrices.
+    struct d3dContext_MatrixStack
+    {
+        char m_pad00[8];
+        int m_Field08;                 // +0x08
+        d3dContext_Matrix* m_Field0C;  // +0x0C
+    };
+
+    // One of the eight lights, 0x7C bytes.
+    struct d3dContext_Light
+    {
+        char m_pad00[0x54];
+        float m_Field54;      // +0x54 range
+        char m_pad58[0x18];
+        int m_Field70;        // +0x70 type
+        char m_pad74[4];
+        bool m_Field78;       // +0x78 enabled
+    };
+
+    // What +0x154 points at: eight lights from +4, the ambient colour behind them.
+    struct d3dContext_LightState
+    {
+        int m_Field00;
+        d3dContext_Light m_Field04[8];     // +0x04
+        d3dContext_Colour m_Field3E4;      // +0x3E4
+    };
+
+    struct d3dContext_ClearState
+    {
+        char m_pad00[0x10];
+        int m_Field10;   // +0x10
+    };
+
+    class d3dContext_Part218
+    {
+    public:
+        void sub_00649640();
+    };
+
+    // The Direct3D 9 drawing context of the PC build (class name from the game's type information).
+    class d3dContext
+    {
+    public:
+        virtual void vfunc_00();
+        void sub_0064B9F0(bool on);
+        void sub_00659C10(bool on);
+        char m_pad04[8];
+        d3dContext_Matrix m_Field0C;            // +0x0C
+        d3dContext_Matrix m_Field4C;            // +0x4C
+        d3dContext_Matrix m_Field8C;            // +0x8C
+        char m_padCC[0x58];
+        d3dContext_MatrixStack* m_Field124[10]; // +0x124
+        d3dContext_ClearState* m_Field14C;      // +0x14C
+        char m_pad150[4];
+        d3dContext_LightState* m_Field154;      // +0x154
+        char m_pad158[0xB0];
+        unsigned int m_Field208;                // +0x208
+        char m_pad20C[0xC];
+        d3dContext_Part218* m_Field218;         // +0x218
+        char m_pad21C[0x14];
+        IDirect3DDevice9* m_Field230;           // +0x230 the device
+        char m_pad234[0x2B4];
+        __int64 m_Field4E8;                     // +0x4E8
+    };
+}
+
+void pure3d::d3dContext::sub_0064B9F0(bool on)
+{
+    sub_00659C10(on);
+    m_Field230->SetRenderState(52, on);
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::d3dContext::vfunc_74 (0x0064BA20, 44 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: pure3d::d3dContext slot 74: base version 0x659C30, then device SetRenderState(56, value) (label: set context stencil compare).
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0064BA20.cpp --va 0x0064BA20 --bin pc --match sub_0064BA20
+// bin: pc
+// va: 0x0064BA20
+// what: pure3d::d3dContext slot 74: base version 0x659C30, then device SetRenderState(56, value) (label: set context stencil compare).
+// unit: pure3d::d3dContext (PC only code: Direct3D 9); class from RTTI, slot as in the PC list
+// names: ScarfaceRecomp Pure3D recovery (DXcool223_DX)
+// tool: claude-fable-5-2
+
+// The part of the Direct3D 9 device interface these functions use; method numbers as in the DirectX 9 SDK header.
+struct IDirect3DDevice9
+{
+    virtual long __stdcall Slot00() = 0;
+    virtual long __stdcall Slot01() = 0;
+    virtual long __stdcall Slot02() = 0;
+    virtual long __stdcall Slot03() = 0;
+    virtual long __stdcall Slot04() = 0;
+    virtual long __stdcall Slot05() = 0;
+    virtual long __stdcall Slot06() = 0;
+    virtual long __stdcall Slot07() = 0;
+    virtual long __stdcall Slot08() = 0;
+    virtual long __stdcall Slot09() = 0;
+    virtual long __stdcall Slot10() = 0;
+    virtual long __stdcall Slot11() = 0;
+    virtual long __stdcall Slot12() = 0;
+    virtual long __stdcall Slot13() = 0;
+    virtual long __stdcall Slot14() = 0;
+    virtual long __stdcall Slot15() = 0;
+    virtual long __stdcall Slot16() = 0;
+    virtual long __stdcall Slot17() = 0;
+    virtual long __stdcall Slot18() = 0;
+    virtual long __stdcall Slot19() = 0;
+    virtual long __stdcall Slot20() = 0;
+    virtual long __stdcall Slot21() = 0;
+    virtual long __stdcall Slot22() = 0;
+    virtual long __stdcall Slot23() = 0;
+    virtual long __stdcall Slot24() = 0;
+    virtual long __stdcall Slot25() = 0;
+    virtual long __stdcall Slot26() = 0;
+    virtual long __stdcall Slot27() = 0;
+    virtual long __stdcall Slot28() = 0;
+    virtual long __stdcall Slot29() = 0;
+    virtual long __stdcall Slot30() = 0;
+    virtual long __stdcall Slot31() = 0;
+    virtual long __stdcall Slot32() = 0;
+    virtual long __stdcall Slot33() = 0;
+    virtual long __stdcall Slot34() = 0;
+    virtual long __stdcall Slot35() = 0;
+    virtual long __stdcall Slot36() = 0;
+    virtual long __stdcall Slot37() = 0;
+    virtual long __stdcall Slot38() = 0;
+    virtual long __stdcall Slot39() = 0;
+    virtual long __stdcall Slot40() = 0;
+    virtual long __stdcall Slot41() = 0;
+    virtual long __stdcall EndScene() = 0;
+    virtual long __stdcall Slot43() = 0;
+    virtual long __stdcall Slot44() = 0;
+    virtual long __stdcall Slot45() = 0;
+    virtual long __stdcall Slot46() = 0;
+    virtual long __stdcall Slot47() = 0;
+    virtual long __stdcall Slot48() = 0;
+    virtual long __stdcall Slot49() = 0;
+    virtual long __stdcall Slot50() = 0;
+    virtual long __stdcall Slot51() = 0;
+    virtual long __stdcall Slot52() = 0;
+    virtual long __stdcall Slot53() = 0;
+    virtual long __stdcall Slot54() = 0;
+    virtual long __stdcall Slot55() = 0;
+    virtual long __stdcall Slot56() = 0;
+    virtual long __stdcall SetRenderState(unsigned int state, unsigned int value) = 0;
+};
+
+namespace pure3d
+{
+    struct d3dContext_Colour
+    {
+        d3dContext_Colour(const d3dContext_Colour& other) : m_Field00(other.m_Field00) {}
+        unsigned int m_Field00;
+    };
+
+    struct d3dContext_Matrix
+    {
+        void sub_006614D0(const d3dContext_Matrix* a, const d3dContext_Matrix* b);
+        float m_Field00[16];
+    };
+
+    // One matrix stack: +8 the index of the top, +0xC the matrices.
+    struct d3dContext_MatrixStack
+    {
+        char m_pad00[8];
+        int m_Field08;                 // +0x08
+        d3dContext_Matrix* m_Field0C;  // +0x0C
+    };
+
+    // One of the eight lights, 0x7C bytes.
+    struct d3dContext_Light
+    {
+        char m_pad00[0x54];
+        float m_Field54;      // +0x54 range
+        char m_pad58[0x18];
+        int m_Field70;        // +0x70 type
+        char m_pad74[4];
+        bool m_Field78;       // +0x78 enabled
+    };
+
+    // What +0x154 points at: eight lights from +4, the ambient colour behind them.
+    struct d3dContext_LightState
+    {
+        int m_Field00;
+        d3dContext_Light m_Field04[8];     // +0x04
+        d3dContext_Colour m_Field3E4;      // +0x3E4
+    };
+
+    struct d3dContext_ClearState
+    {
+        char m_pad00[0x10];
+        int m_Field10;   // +0x10
+    };
+
+    class d3dContext_Part218
+    {
+    public:
+        void sub_00649640();
+    };
+
+    // The Direct3D 9 drawing context of the PC build (class name from the game's type information).
+    class d3dContext
+    {
+    public:
+        virtual void vfunc_00();
+        void sub_0064BA20(int compare);
+        void sub_00659C30(int compare);
+        char m_pad04[8];
+        d3dContext_Matrix m_Field0C;            // +0x0C
+        d3dContext_Matrix m_Field4C;            // +0x4C
+        d3dContext_Matrix m_Field8C;            // +0x8C
+        char m_padCC[0x58];
+        d3dContext_MatrixStack* m_Field124[10]; // +0x124
+        d3dContext_ClearState* m_Field14C;      // +0x14C
+        char m_pad150[4];
+        d3dContext_LightState* m_Field154;      // +0x154
+        char m_pad158[0xB0];
+        unsigned int m_Field208;                // +0x208
+        char m_pad20C[0xC];
+        d3dContext_Part218* m_Field218;         // +0x218
+        char m_pad21C[0x14];
+        IDirect3DDevice9* m_Field230;           // +0x230 the device
+        char m_pad234[0x2B4];
+        __int64 m_Field4E8;                     // +0x4E8
+    };
+}
+
+extern "C" unsigned int DAT_007EBF00[];   // compare mode -> Direct3D compare function
+
+void pure3d::d3dContext::sub_0064BA20(int compare)
+{
+    sub_00659C30(compare);
+    m_Field230->SetRenderState(56, DAT_007EBF00[compare]);
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::d3dContext::vfunc_76 (0x0064BA50, 37 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: pure3d::d3dContext slot 76: base version 0x659C50, then device SetRenderState(57, value) (label: set context stencil reference).
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0064BA50.cpp --va 0x0064BA50 --bin pc --match sub_0064BA50
+// bin: pc
+// va: 0x0064BA50
+// what: pure3d::d3dContext slot 76: base version 0x659C50, then device SetRenderState(57, value) (label: set context stencil reference).
+// unit: pure3d::d3dContext (PC only code: Direct3D 9); class from RTTI, slot as in the PC list
+// names: ScarfaceRecomp Pure3D recovery (DXcool223_DX)
+// tool: claude-fable-5-2
+
+// The part of the Direct3D 9 device interface these functions use; method numbers as in the DirectX 9 SDK header.
+struct IDirect3DDevice9
+{
+    virtual long __stdcall Slot00() = 0;
+    virtual long __stdcall Slot01() = 0;
+    virtual long __stdcall Slot02() = 0;
+    virtual long __stdcall Slot03() = 0;
+    virtual long __stdcall Slot04() = 0;
+    virtual long __stdcall Slot05() = 0;
+    virtual long __stdcall Slot06() = 0;
+    virtual long __stdcall Slot07() = 0;
+    virtual long __stdcall Slot08() = 0;
+    virtual long __stdcall Slot09() = 0;
+    virtual long __stdcall Slot10() = 0;
+    virtual long __stdcall Slot11() = 0;
+    virtual long __stdcall Slot12() = 0;
+    virtual long __stdcall Slot13() = 0;
+    virtual long __stdcall Slot14() = 0;
+    virtual long __stdcall Slot15() = 0;
+    virtual long __stdcall Slot16() = 0;
+    virtual long __stdcall Slot17() = 0;
+    virtual long __stdcall Slot18() = 0;
+    virtual long __stdcall Slot19() = 0;
+    virtual long __stdcall Slot20() = 0;
+    virtual long __stdcall Slot21() = 0;
+    virtual long __stdcall Slot22() = 0;
+    virtual long __stdcall Slot23() = 0;
+    virtual long __stdcall Slot24() = 0;
+    virtual long __stdcall Slot25() = 0;
+    virtual long __stdcall Slot26() = 0;
+    virtual long __stdcall Slot27() = 0;
+    virtual long __stdcall Slot28() = 0;
+    virtual long __stdcall Slot29() = 0;
+    virtual long __stdcall Slot30() = 0;
+    virtual long __stdcall Slot31() = 0;
+    virtual long __stdcall Slot32() = 0;
+    virtual long __stdcall Slot33() = 0;
+    virtual long __stdcall Slot34() = 0;
+    virtual long __stdcall Slot35() = 0;
+    virtual long __stdcall Slot36() = 0;
+    virtual long __stdcall Slot37() = 0;
+    virtual long __stdcall Slot38() = 0;
+    virtual long __stdcall Slot39() = 0;
+    virtual long __stdcall Slot40() = 0;
+    virtual long __stdcall Slot41() = 0;
+    virtual long __stdcall EndScene() = 0;
+    virtual long __stdcall Slot43() = 0;
+    virtual long __stdcall Slot44() = 0;
+    virtual long __stdcall Slot45() = 0;
+    virtual long __stdcall Slot46() = 0;
+    virtual long __stdcall Slot47() = 0;
+    virtual long __stdcall Slot48() = 0;
+    virtual long __stdcall Slot49() = 0;
+    virtual long __stdcall Slot50() = 0;
+    virtual long __stdcall Slot51() = 0;
+    virtual long __stdcall Slot52() = 0;
+    virtual long __stdcall Slot53() = 0;
+    virtual long __stdcall Slot54() = 0;
+    virtual long __stdcall Slot55() = 0;
+    virtual long __stdcall Slot56() = 0;
+    virtual long __stdcall SetRenderState(unsigned int state, unsigned int value) = 0;
+};
+
+namespace pure3d
+{
+    struct d3dContext_Colour
+    {
+        d3dContext_Colour(const d3dContext_Colour& other) : m_Field00(other.m_Field00) {}
+        unsigned int m_Field00;
+    };
+
+    struct d3dContext_Matrix
+    {
+        void sub_006614D0(const d3dContext_Matrix* a, const d3dContext_Matrix* b);
+        float m_Field00[16];
+    };
+
+    // One matrix stack: +8 the index of the top, +0xC the matrices.
+    struct d3dContext_MatrixStack
+    {
+        char m_pad00[8];
+        int m_Field08;                 // +0x08
+        d3dContext_Matrix* m_Field0C;  // +0x0C
+    };
+
+    // One of the eight lights, 0x7C bytes.
+    struct d3dContext_Light
+    {
+        char m_pad00[0x54];
+        float m_Field54;      // +0x54 range
+        char m_pad58[0x18];
+        int m_Field70;        // +0x70 type
+        char m_pad74[4];
+        bool m_Field78;       // +0x78 enabled
+    };
+
+    // What +0x154 points at: eight lights from +4, the ambient colour behind them.
+    struct d3dContext_LightState
+    {
+        int m_Field00;
+        d3dContext_Light m_Field04[8];     // +0x04
+        d3dContext_Colour m_Field3E4;      // +0x3E4
+    };
+
+    struct d3dContext_ClearState
+    {
+        char m_pad00[0x10];
+        int m_Field10;   // +0x10
+    };
+
+    class d3dContext_Part218
+    {
+    public:
+        void sub_00649640();
+    };
+
+    // The Direct3D 9 drawing context of the PC build (class name from the game's type information).
+    class d3dContext
+    {
+    public:
+        virtual void vfunc_00();
+        void sub_0064BA50(unsigned int value);
+        void sub_00659C50(unsigned int value);
+        char m_pad04[8];
+        d3dContext_Matrix m_Field0C;            // +0x0C
+        d3dContext_Matrix m_Field4C;            // +0x4C
+        d3dContext_Matrix m_Field8C;            // +0x8C
+        char m_padCC[0x58];
+        d3dContext_MatrixStack* m_Field124[10]; // +0x124
+        d3dContext_ClearState* m_Field14C;      // +0x14C
+        char m_pad150[4];
+        d3dContext_LightState* m_Field154;      // +0x154
+        char m_pad158[0xB0];
+        unsigned int m_Field208;                // +0x208
+        char m_pad20C[0xC];
+        d3dContext_Part218* m_Field218;         // +0x218
+        char m_pad21C[0x14];
+        IDirect3DDevice9* m_Field230;           // +0x230 the device
+        char m_pad234[0x2B4];
+        __int64 m_Field4E8;                     // +0x4E8
+    };
+}
+
+void pure3d::d3dContext::sub_0064BA50(unsigned int value)
+{
+    sub_00659C50(value);
+    m_Field230->SetRenderState(57, value);
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::d3dContext::vfunc_78 (0x0064BA80, 37 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: pure3d::d3dContext slot 78: base version 0x659C70, then device SetRenderState(58, value) (label: set context stencil read mask).
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0064BA80.cpp --va 0x0064BA80 --bin pc --match sub_0064BA80
+// bin: pc
+// va: 0x0064BA80
+// what: pure3d::d3dContext slot 78: base version 0x659C70, then device SetRenderState(58, value) (label: set context stencil read mask).
+// unit: pure3d::d3dContext (PC only code: Direct3D 9); class from RTTI, slot as in the PC list
+// names: ScarfaceRecomp Pure3D recovery (DXcool223_DX)
+// tool: claude-fable-5-2
+
+// The part of the Direct3D 9 device interface these functions use; method numbers as in the DirectX 9 SDK header.
+struct IDirect3DDevice9
+{
+    virtual long __stdcall Slot00() = 0;
+    virtual long __stdcall Slot01() = 0;
+    virtual long __stdcall Slot02() = 0;
+    virtual long __stdcall Slot03() = 0;
+    virtual long __stdcall Slot04() = 0;
+    virtual long __stdcall Slot05() = 0;
+    virtual long __stdcall Slot06() = 0;
+    virtual long __stdcall Slot07() = 0;
+    virtual long __stdcall Slot08() = 0;
+    virtual long __stdcall Slot09() = 0;
+    virtual long __stdcall Slot10() = 0;
+    virtual long __stdcall Slot11() = 0;
+    virtual long __stdcall Slot12() = 0;
+    virtual long __stdcall Slot13() = 0;
+    virtual long __stdcall Slot14() = 0;
+    virtual long __stdcall Slot15() = 0;
+    virtual long __stdcall Slot16() = 0;
+    virtual long __stdcall Slot17() = 0;
+    virtual long __stdcall Slot18() = 0;
+    virtual long __stdcall Slot19() = 0;
+    virtual long __stdcall Slot20() = 0;
+    virtual long __stdcall Slot21() = 0;
+    virtual long __stdcall Slot22() = 0;
+    virtual long __stdcall Slot23() = 0;
+    virtual long __stdcall Slot24() = 0;
+    virtual long __stdcall Slot25() = 0;
+    virtual long __stdcall Slot26() = 0;
+    virtual long __stdcall Slot27() = 0;
+    virtual long __stdcall Slot28() = 0;
+    virtual long __stdcall Slot29() = 0;
+    virtual long __stdcall Slot30() = 0;
+    virtual long __stdcall Slot31() = 0;
+    virtual long __stdcall Slot32() = 0;
+    virtual long __stdcall Slot33() = 0;
+    virtual long __stdcall Slot34() = 0;
+    virtual long __stdcall Slot35() = 0;
+    virtual long __stdcall Slot36() = 0;
+    virtual long __stdcall Slot37() = 0;
+    virtual long __stdcall Slot38() = 0;
+    virtual long __stdcall Slot39() = 0;
+    virtual long __stdcall Slot40() = 0;
+    virtual long __stdcall Slot41() = 0;
+    virtual long __stdcall EndScene() = 0;
+    virtual long __stdcall Slot43() = 0;
+    virtual long __stdcall Slot44() = 0;
+    virtual long __stdcall Slot45() = 0;
+    virtual long __stdcall Slot46() = 0;
+    virtual long __stdcall Slot47() = 0;
+    virtual long __stdcall Slot48() = 0;
+    virtual long __stdcall Slot49() = 0;
+    virtual long __stdcall Slot50() = 0;
+    virtual long __stdcall Slot51() = 0;
+    virtual long __stdcall Slot52() = 0;
+    virtual long __stdcall Slot53() = 0;
+    virtual long __stdcall Slot54() = 0;
+    virtual long __stdcall Slot55() = 0;
+    virtual long __stdcall Slot56() = 0;
+    virtual long __stdcall SetRenderState(unsigned int state, unsigned int value) = 0;
+};
+
+namespace pure3d
+{
+    struct d3dContext_Colour
+    {
+        d3dContext_Colour(const d3dContext_Colour& other) : m_Field00(other.m_Field00) {}
+        unsigned int m_Field00;
+    };
+
+    struct d3dContext_Matrix
+    {
+        void sub_006614D0(const d3dContext_Matrix* a, const d3dContext_Matrix* b);
+        float m_Field00[16];
+    };
+
+    // One matrix stack: +8 the index of the top, +0xC the matrices.
+    struct d3dContext_MatrixStack
+    {
+        char m_pad00[8];
+        int m_Field08;                 // +0x08
+        d3dContext_Matrix* m_Field0C;  // +0x0C
+    };
+
+    // One of the eight lights, 0x7C bytes.
+    struct d3dContext_Light
+    {
+        char m_pad00[0x54];
+        float m_Field54;      // +0x54 range
+        char m_pad58[0x18];
+        int m_Field70;        // +0x70 type
+        char m_pad74[4];
+        bool m_Field78;       // +0x78 enabled
+    };
+
+    // What +0x154 points at: eight lights from +4, the ambient colour behind them.
+    struct d3dContext_LightState
+    {
+        int m_Field00;
+        d3dContext_Light m_Field04[8];     // +0x04
+        d3dContext_Colour m_Field3E4;      // +0x3E4
+    };
+
+    struct d3dContext_ClearState
+    {
+        char m_pad00[0x10];
+        int m_Field10;   // +0x10
+    };
+
+    class d3dContext_Part218
+    {
+    public:
+        void sub_00649640();
+    };
+
+    // The Direct3D 9 drawing context of the PC build (class name from the game's type information).
+    class d3dContext
+    {
+    public:
+        virtual void vfunc_00();
+        void sub_0064BA80(unsigned int value);
+        void sub_00659C70(unsigned int value);
+        char m_pad04[8];
+        d3dContext_Matrix m_Field0C;            // +0x0C
+        d3dContext_Matrix m_Field4C;            // +0x4C
+        d3dContext_Matrix m_Field8C;            // +0x8C
+        char m_padCC[0x58];
+        d3dContext_MatrixStack* m_Field124[10]; // +0x124
+        d3dContext_ClearState* m_Field14C;      // +0x14C
+        char m_pad150[4];
+        d3dContext_LightState* m_Field154;      // +0x154
+        char m_pad158[0xB0];
+        unsigned int m_Field208;                // +0x208
+        char m_pad20C[0xC];
+        d3dContext_Part218* m_Field218;         // +0x218
+        char m_pad21C[0x14];
+        IDirect3DDevice9* m_Field230;           // +0x230 the device
+        char m_pad234[0x2B4];
+        __int64 m_Field4E8;                     // +0x4E8
+    };
+}
+
+void pure3d::d3dContext::sub_0064BA80(unsigned int value)
+{
+    sub_00659C70(value);
+    m_Field230->SetRenderState(58, value);
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::d3dContext::vfunc_80 (0x0064BAB0, 37 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: pure3d::d3dContext slot 80: base version 0x659C90, then device SetRenderState(59, value) (label: set context stencil write mask).
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0064BAB0.cpp --va 0x0064BAB0 --bin pc --match sub_0064BAB0
+// bin: pc
+// va: 0x0064BAB0
+// what: pure3d::d3dContext slot 80: base version 0x659C90, then device SetRenderState(59, value) (label: set context stencil write mask).
+// unit: pure3d::d3dContext (PC only code: Direct3D 9); class from RTTI, slot as in the PC list
+// names: ScarfaceRecomp Pure3D recovery (DXcool223_DX)
+// tool: claude-fable-5-2
+
+// The part of the Direct3D 9 device interface these functions use; method numbers as in the DirectX 9 SDK header.
+struct IDirect3DDevice9
+{
+    virtual long __stdcall Slot00() = 0;
+    virtual long __stdcall Slot01() = 0;
+    virtual long __stdcall Slot02() = 0;
+    virtual long __stdcall Slot03() = 0;
+    virtual long __stdcall Slot04() = 0;
+    virtual long __stdcall Slot05() = 0;
+    virtual long __stdcall Slot06() = 0;
+    virtual long __stdcall Slot07() = 0;
+    virtual long __stdcall Slot08() = 0;
+    virtual long __stdcall Slot09() = 0;
+    virtual long __stdcall Slot10() = 0;
+    virtual long __stdcall Slot11() = 0;
+    virtual long __stdcall Slot12() = 0;
+    virtual long __stdcall Slot13() = 0;
+    virtual long __stdcall Slot14() = 0;
+    virtual long __stdcall Slot15() = 0;
+    virtual long __stdcall Slot16() = 0;
+    virtual long __stdcall Slot17() = 0;
+    virtual long __stdcall Slot18() = 0;
+    virtual long __stdcall Slot19() = 0;
+    virtual long __stdcall Slot20() = 0;
+    virtual long __stdcall Slot21() = 0;
+    virtual long __stdcall Slot22() = 0;
+    virtual long __stdcall Slot23() = 0;
+    virtual long __stdcall Slot24() = 0;
+    virtual long __stdcall Slot25() = 0;
+    virtual long __stdcall Slot26() = 0;
+    virtual long __stdcall Slot27() = 0;
+    virtual long __stdcall Slot28() = 0;
+    virtual long __stdcall Slot29() = 0;
+    virtual long __stdcall Slot30() = 0;
+    virtual long __stdcall Slot31() = 0;
+    virtual long __stdcall Slot32() = 0;
+    virtual long __stdcall Slot33() = 0;
+    virtual long __stdcall Slot34() = 0;
+    virtual long __stdcall Slot35() = 0;
+    virtual long __stdcall Slot36() = 0;
+    virtual long __stdcall Slot37() = 0;
+    virtual long __stdcall Slot38() = 0;
+    virtual long __stdcall Slot39() = 0;
+    virtual long __stdcall Slot40() = 0;
+    virtual long __stdcall Slot41() = 0;
+    virtual long __stdcall EndScene() = 0;
+    virtual long __stdcall Slot43() = 0;
+    virtual long __stdcall Slot44() = 0;
+    virtual long __stdcall Slot45() = 0;
+    virtual long __stdcall Slot46() = 0;
+    virtual long __stdcall Slot47() = 0;
+    virtual long __stdcall Slot48() = 0;
+    virtual long __stdcall Slot49() = 0;
+    virtual long __stdcall Slot50() = 0;
+    virtual long __stdcall Slot51() = 0;
+    virtual long __stdcall Slot52() = 0;
+    virtual long __stdcall Slot53() = 0;
+    virtual long __stdcall Slot54() = 0;
+    virtual long __stdcall Slot55() = 0;
+    virtual long __stdcall Slot56() = 0;
+    virtual long __stdcall SetRenderState(unsigned int state, unsigned int value) = 0;
+};
+
+namespace pure3d
+{
+    struct d3dContext_Colour
+    {
+        d3dContext_Colour(const d3dContext_Colour& other) : m_Field00(other.m_Field00) {}
+        unsigned int m_Field00;
+    };
+
+    struct d3dContext_Matrix
+    {
+        void sub_006614D0(const d3dContext_Matrix* a, const d3dContext_Matrix* b);
+        float m_Field00[16];
+    };
+
+    // One matrix stack: +8 the index of the top, +0xC the matrices.
+    struct d3dContext_MatrixStack
+    {
+        char m_pad00[8];
+        int m_Field08;                 // +0x08
+        d3dContext_Matrix* m_Field0C;  // +0x0C
+    };
+
+    // One of the eight lights, 0x7C bytes.
+    struct d3dContext_Light
+    {
+        char m_pad00[0x54];
+        float m_Field54;      // +0x54 range
+        char m_pad58[0x18];
+        int m_Field70;        // +0x70 type
+        char m_pad74[4];
+        bool m_Field78;       // +0x78 enabled
+    };
+
+    // What +0x154 points at: eight lights from +4, the ambient colour behind them.
+    struct d3dContext_LightState
+    {
+        int m_Field00;
+        d3dContext_Light m_Field04[8];     // +0x04
+        d3dContext_Colour m_Field3E4;      // +0x3E4
+    };
+
+    struct d3dContext_ClearState
+    {
+        char m_pad00[0x10];
+        int m_Field10;   // +0x10
+    };
+
+    class d3dContext_Part218
+    {
+    public:
+        void sub_00649640();
+    };
+
+    // The Direct3D 9 drawing context of the PC build (class name from the game's type information).
+    class d3dContext
+    {
+    public:
+        virtual void vfunc_00();
+        void sub_0064BAB0(unsigned int value);
+        void sub_00659C90(unsigned int value);
+        char m_pad04[8];
+        d3dContext_Matrix m_Field0C;            // +0x0C
+        d3dContext_Matrix m_Field4C;            // +0x4C
+        d3dContext_Matrix m_Field8C;            // +0x8C
+        char m_padCC[0x58];
+        d3dContext_MatrixStack* m_Field124[10]; // +0x124
+        d3dContext_ClearState* m_Field14C;      // +0x14C
+        char m_pad150[4];
+        d3dContext_LightState* m_Field154;      // +0x154
+        char m_pad158[0xB0];
+        unsigned int m_Field208;                // +0x208
+        char m_pad20C[0xC];
+        d3dContext_Part218* m_Field218;         // +0x218
+        char m_pad21C[0x14];
+        IDirect3DDevice9* m_Field230;           // +0x230 the device
+        char m_pad234[0x2B4];
+        __int64 m_Field4E8;                     // +0x4E8
+    };
+}
+
+void pure3d::d3dContext::sub_0064BAB0(unsigned int value)
+{
+    sub_00659C90(value);
+    m_Field230->SetRenderState(59, value);
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::d3dContext::vfunc_84 (0x0064BB50, 44 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: pure3d::d3dContext slot 84: base version 0x659D10, then device SetRenderState(8, value) (label: set context fill mode).
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0064BB50.cpp --va 0x0064BB50 --bin pc --match sub_0064BB50
+// bin: pc
+// va: 0x0064BB50
+// what: pure3d::d3dContext slot 84: base version 0x659D10, then device SetRenderState(8, value) (label: set context fill mode).
+// unit: pure3d::d3dContext (PC only code: Direct3D 9); class from RTTI, slot as in the PC list
+// names: ScarfaceRecomp Pure3D recovery (DXcool223_DX)
+// tool: claude-fable-5-2
+
+// The part of the Direct3D 9 device interface these functions use; method numbers as in the DirectX 9 SDK header.
+struct IDirect3DDevice9
+{
+    virtual long __stdcall Slot00() = 0;
+    virtual long __stdcall Slot01() = 0;
+    virtual long __stdcall Slot02() = 0;
+    virtual long __stdcall Slot03() = 0;
+    virtual long __stdcall Slot04() = 0;
+    virtual long __stdcall Slot05() = 0;
+    virtual long __stdcall Slot06() = 0;
+    virtual long __stdcall Slot07() = 0;
+    virtual long __stdcall Slot08() = 0;
+    virtual long __stdcall Slot09() = 0;
+    virtual long __stdcall Slot10() = 0;
+    virtual long __stdcall Slot11() = 0;
+    virtual long __stdcall Slot12() = 0;
+    virtual long __stdcall Slot13() = 0;
+    virtual long __stdcall Slot14() = 0;
+    virtual long __stdcall Slot15() = 0;
+    virtual long __stdcall Slot16() = 0;
+    virtual long __stdcall Slot17() = 0;
+    virtual long __stdcall Slot18() = 0;
+    virtual long __stdcall Slot19() = 0;
+    virtual long __stdcall Slot20() = 0;
+    virtual long __stdcall Slot21() = 0;
+    virtual long __stdcall Slot22() = 0;
+    virtual long __stdcall Slot23() = 0;
+    virtual long __stdcall Slot24() = 0;
+    virtual long __stdcall Slot25() = 0;
+    virtual long __stdcall Slot26() = 0;
+    virtual long __stdcall Slot27() = 0;
+    virtual long __stdcall Slot28() = 0;
+    virtual long __stdcall Slot29() = 0;
+    virtual long __stdcall Slot30() = 0;
+    virtual long __stdcall Slot31() = 0;
+    virtual long __stdcall Slot32() = 0;
+    virtual long __stdcall Slot33() = 0;
+    virtual long __stdcall Slot34() = 0;
+    virtual long __stdcall Slot35() = 0;
+    virtual long __stdcall Slot36() = 0;
+    virtual long __stdcall Slot37() = 0;
+    virtual long __stdcall Slot38() = 0;
+    virtual long __stdcall Slot39() = 0;
+    virtual long __stdcall Slot40() = 0;
+    virtual long __stdcall Slot41() = 0;
+    virtual long __stdcall EndScene() = 0;
+    virtual long __stdcall Slot43() = 0;
+    virtual long __stdcall SetTransform(unsigned int state, const void* matrix) = 0;
+    virtual long __stdcall Slot45() = 0;
+    virtual long __stdcall Slot46() = 0;
+    virtual long __stdcall SetViewport(const void* viewport) = 0;
+    virtual long __stdcall Slot48() = 0;
+    virtual long __stdcall Slot49() = 0;
+    virtual long __stdcall Slot50() = 0;
+    virtual long __stdcall Slot51() = 0;
+    virtual long __stdcall Slot52() = 0;
+    virtual long __stdcall Slot53() = 0;
+    virtual long __stdcall Slot54() = 0;
+    virtual long __stdcall Slot55() = 0;
+    virtual long __stdcall Slot56() = 0;
+    virtual long __stdcall SetRenderState(unsigned int state, unsigned int value) = 0;
+};
+
+namespace pure3d
+{
+    struct d3dContext_Colour
+    {
+        d3dContext_Colour(unsigned int value) : m_Field00(value) {}
+        d3dContext_Colour(const d3dContext_Colour& other) : m_Field00(other.m_Field00) {}
+        unsigned int m_Field00;
+    };
+
+    struct d3dContext_Matrix
+    {
+        void sub_006614D0(const d3dContext_Matrix* a, const d3dContext_Matrix* b);
+        void sub_006608C0();   // identity
+        float m_Field00[16];
+    };
+
+    // One matrix stack: +8 the index of the top, +0xC the matrices.
+    struct d3dContext_MatrixStack
+    {
+        char m_pad00[8];
+        int m_Field08;                 // +0x08
+        d3dContext_Matrix* m_Field0C;  // +0x0C
+    };
+
+    // One of the eight lights, 0x7C bytes.
+    struct d3dContext_Light
+    {
+        char m_pad00[0x54];
+        float m_Field54;      // +0x54 range
+        char m_pad58[0x18];
+        int m_Field70;        // +0x70 type
+        d3dContext_Colour m_Field74;   // +0x74 colour
+        bool m_Field78;       // +0x78 enabled
+    };
+
+    // What +0x154 points at: eight lights from +4, the ambient colour behind them.
+    struct d3dContext_LightState
+    {
+        int m_Field00;
+        d3dContext_Light m_Field04[8];     // +0x04
+        d3dContext_Colour m_Field3E4;      // +0x3E4
+    };
+
+    struct d3dContext_Four
+    {
+        float m_Field00, m_Field04, m_Field08, m_Field0C;
+    };
+
+    struct d3dContext_ClearState
+    {
+        char m_pad00[0x10];
+        int m_Field10;              // +0x10
+        d3dContext_Four m_Field14;  // +0x14 camera window
+        d3dContext_Four m_Field24;  // +0x24 camera frustum
+    };
+
+    struct d3dContext_Three
+    {
+        char m_pad00[8];
+        int m_Field08, m_Field0C, m_Field10;   // +0x08
+        char m_pad14[4];
+        int m_Field18, m_Field1C, m_Field20;   // +0x18
+    };
+
+    // The viewport handed to the device: x, y, width, height, nearest and farthest depth.
+    struct d3dContext_Viewport
+    {
+        unsigned int m_Field00[4];
+        float m_Field10;   // +0x10
+        float m_Field14;   // +0x14
+    };
+
+    class d3dContext_Part218
+    {
+    public:
+        void sub_00649640();
+    };
+
+    // The Direct3D 9 drawing context of the PC build (class name from the game's type information).
+    class d3dContext
+    {
+    public:
+        virtual void vfunc_00();
+        void sub_0064BB50(int compare);
+        void sub_00659D10(int compare);
+        char m_pad04[8];
+        d3dContext_Matrix m_Field0C;            // +0x0C
+        d3dContext_Matrix m_Field4C;            // +0x4C
+        d3dContext_Matrix m_Field8C;            // +0x8C
+        char m_padCC[0x58];
+        d3dContext_MatrixStack* m_Field124[10]; // +0x124
+        d3dContext_ClearState* m_Field14C;      // +0x14C
+        char m_pad150[4];
+        d3dContext_LightState* m_Field154;      // +0x154
+        d3dContext_Three* m_Field158;           // +0x158 fog
+        d3dContext_Three* m_Field15C;           // +0x15C
+        char m_pad160[0xA8];
+        unsigned int m_Field208;                // +0x208
+        char m_pad20C[0xC];
+        d3dContext_Part218* m_Field218;         // +0x218
+        char m_pad21C[0x14];
+        IDirect3DDevice9* m_Field230;           // +0x230 the device
+        char m_pad234[4];
+        d3dContext_Viewport m_Field238;         // +0x238
+        char m_pad250[0x298];
+        __int64 m_Field4E8;                     // +0x4E8
+        float m_Field4F0;                       // +0x4F0
+    };
+}
+
+extern "C" unsigned int DAT_007EBF20[];   // our mode -> the Direct3D value
+
+void pure3d::d3dContext::sub_0064BB50(int compare)
+{
+    sub_00659D10(compare);
+    m_Field230->SetRenderState(8, DAT_007EBF20[compare]);
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::d3dContext::vfunc_86 (0x0064BB80, 47 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: pure3d::d3dContext slot 86: 0x652BC0, base version 0x659D30, then device SetRenderState(28, on) (label: set context fog enabled).
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0064BB80.cpp --va 0x0064BB80 --bin pc --match sub_0064BB80
+// bin: pc
+// va: 0x0064BB80
+// what: pure3d::d3dContext slot 86: 0x652BC0, base version 0x659D30, then device SetRenderState(28, on) (label: set context fog enabled).
+// unit: pure3d::d3dContext (PC only code: Direct3D 9); class from RTTI, slot as in the PC list
+// names: ScarfaceRecomp Pure3D recovery (DXcool223_DX)
+// tool: claude-fable-5-2
+
+// The part of the Direct3D 9 device interface these functions use; method numbers as in the DirectX 9 SDK header.
+struct IDirect3DDevice9
+{
+    virtual long __stdcall Slot00() = 0;
+    virtual long __stdcall Slot01() = 0;
+    virtual long __stdcall Slot02() = 0;
+    virtual long __stdcall Slot03() = 0;
+    virtual long __stdcall Slot04() = 0;
+    virtual long __stdcall Slot05() = 0;
+    virtual long __stdcall Slot06() = 0;
+    virtual long __stdcall Slot07() = 0;
+    virtual long __stdcall Slot08() = 0;
+    virtual long __stdcall Slot09() = 0;
+    virtual long __stdcall Slot10() = 0;
+    virtual long __stdcall Slot11() = 0;
+    virtual long __stdcall Slot12() = 0;
+    virtual long __stdcall Slot13() = 0;
+    virtual long __stdcall Slot14() = 0;
+    virtual long __stdcall Slot15() = 0;
+    virtual long __stdcall Slot16() = 0;
+    virtual long __stdcall Slot17() = 0;
+    virtual long __stdcall Slot18() = 0;
+    virtual long __stdcall Slot19() = 0;
+    virtual long __stdcall Slot20() = 0;
+    virtual long __stdcall Slot21() = 0;
+    virtual long __stdcall Slot22() = 0;
+    virtual long __stdcall Slot23() = 0;
+    virtual long __stdcall Slot24() = 0;
+    virtual long __stdcall Slot25() = 0;
+    virtual long __stdcall Slot26() = 0;
+    virtual long __stdcall Slot27() = 0;
+    virtual long __stdcall Slot28() = 0;
+    virtual long __stdcall Slot29() = 0;
+    virtual long __stdcall Slot30() = 0;
+    virtual long __stdcall Slot31() = 0;
+    virtual long __stdcall Slot32() = 0;
+    virtual long __stdcall Slot33() = 0;
+    virtual long __stdcall Slot34() = 0;
+    virtual long __stdcall Slot35() = 0;
+    virtual long __stdcall Slot36() = 0;
+    virtual long __stdcall Slot37() = 0;
+    virtual long __stdcall Slot38() = 0;
+    virtual long __stdcall Slot39() = 0;
+    virtual long __stdcall Slot40() = 0;
+    virtual long __stdcall Slot41() = 0;
+    virtual long __stdcall EndScene() = 0;
+    virtual long __stdcall Slot43() = 0;
+    virtual long __stdcall SetTransform(unsigned int state, const void* matrix) = 0;
+    virtual long __stdcall Slot45() = 0;
+    virtual long __stdcall Slot46() = 0;
+    virtual long __stdcall SetViewport(const void* viewport) = 0;
+    virtual long __stdcall Slot48() = 0;
+    virtual long __stdcall Slot49() = 0;
+    virtual long __stdcall Slot50() = 0;
+    virtual long __stdcall Slot51() = 0;
+    virtual long __stdcall Slot52() = 0;
+    virtual long __stdcall Slot53() = 0;
+    virtual long __stdcall Slot54() = 0;
+    virtual long __stdcall Slot55() = 0;
+    virtual long __stdcall Slot56() = 0;
+    virtual long __stdcall SetRenderState(unsigned int state, unsigned int value) = 0;
+};
+
+namespace pure3d
+{
+    struct d3dContext_Colour
+    {
+        d3dContext_Colour(unsigned int value) : m_Field00(value) {}
+        d3dContext_Colour(const d3dContext_Colour& other) : m_Field00(other.m_Field00) {}
+        unsigned int m_Field00;
+    };
+
+    struct d3dContext_Matrix
+    {
+        void sub_006614D0(const d3dContext_Matrix* a, const d3dContext_Matrix* b);
+        void sub_006608C0();   // identity
+        float m_Field00[16];
+    };
+
+    // One matrix stack: +8 the index of the top, +0xC the matrices.
+    struct d3dContext_MatrixStack
+    {
+        char m_pad00[8];
+        int m_Field08;                 // +0x08
+        d3dContext_Matrix* m_Field0C;  // +0x0C
+    };
+
+    // One of the eight lights, 0x7C bytes.
+    struct d3dContext_Light
+    {
+        char m_pad00[0x54];
+        float m_Field54;      // +0x54 range
+        char m_pad58[0x18];
+        int m_Field70;        // +0x70 type
+        d3dContext_Colour m_Field74;   // +0x74 colour
+        bool m_Field78;       // +0x78 enabled
+    };
+
+    // What +0x154 points at: eight lights from +4, the ambient colour behind them.
+    struct d3dContext_LightState
+    {
+        int m_Field00;
+        d3dContext_Light m_Field04[8];     // +0x04
+        d3dContext_Colour m_Field3E4;      // +0x3E4
+    };
+
+    struct d3dContext_Four
+    {
+        float m_Field00, m_Field04, m_Field08, m_Field0C;
+    };
+
+    struct d3dContext_ClearState
+    {
+        char m_pad00[0x10];
+        int m_Field10;              // +0x10
+        d3dContext_Four m_Field14;  // +0x14 camera window
+        d3dContext_Four m_Field24;  // +0x24 camera frustum
+    };
+
+    struct d3dContext_Three
+    {
+        char m_pad00[8];
+        int m_Field08, m_Field0C, m_Field10;   // +0x08
+        char m_pad14[4];
+        int m_Field18, m_Field1C, m_Field20;   // +0x18
+    };
+
+    // The viewport handed to the device: x, y, width, height, nearest and farthest depth.
+    struct d3dContext_Viewport
+    {
+        unsigned int m_Field00[4];
+        float m_Field10;   // +0x10
+        float m_Field14;   // +0x14
+    };
+
+    class d3dContext_Part218
+    {
+    public:
+        void sub_00649640();
+    };
+
+    // The Direct3D 9 drawing context of the PC build (class name from the game's type information).
+    class d3dContext
+    {
+    public:
+        virtual void vfunc_00();
+        void sub_0064BB80(bool on);
+        void sub_00652BC0();
+        void sub_00659D30(bool on);
+        char m_pad04[8];
+        d3dContext_Matrix m_Field0C;            // +0x0C
+        d3dContext_Matrix m_Field4C;            // +0x4C
+        d3dContext_Matrix m_Field8C;            // +0x8C
+        char m_padCC[0x58];
+        d3dContext_MatrixStack* m_Field124[10]; // +0x124
+        d3dContext_ClearState* m_Field14C;      // +0x14C
+        char m_pad150[4];
+        d3dContext_LightState* m_Field154;      // +0x154
+        d3dContext_Three* m_Field158;           // +0x158 fog
+        d3dContext_Three* m_Field15C;           // +0x15C
+        char m_pad160[0xA8];
+        unsigned int m_Field208;                // +0x208
+        char m_pad20C[0xC];
+        d3dContext_Part218* m_Field218;         // +0x218
+        char m_pad21C[0x14];
+        IDirect3DDevice9* m_Field230;           // +0x230 the device
+        char m_pad234[4];
+        d3dContext_Viewport m_Field238;         // +0x238
+        char m_pad250[0x298];
+        __int64 m_Field4E8;                     // +0x4E8
+        float m_Field4F0;                       // +0x4F0
+    };
+}
+
+void pure3d::d3dContext::sub_0064BB80(bool on)
+{
+    sub_00652BC0();
+    sub_00659D30(on);
+    m_Field230->SetRenderState(28, on);
 }
 
 // ============================================================================
@@ -351,6 +3438,436 @@ int d3dContext::vfunc_95()
     return 2048;
 }
 
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::d3dContext::vfunc_134 (0x0064BD30, 11 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: pure3d::d3dContext: returns what 0x656C50 of the object at +0x2D4 gives (label: get context vertex declaration).
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0064BD30.cpp --va 0x0064BD30 --bin pc --match sub_0064BD30
+// bin: pc
+// va: 0x0064BD30
+// what: pure3d::d3dContext: returns what 0x656C50 of the object at +0x2D4 gives (label: get context vertex declaration).
+// unit: pure3d::d3dContext (PC only code: Direct3D 9); class from RTTI, slot / member as in the PC list
+// names: ScarfaceRecomp Pure3D recovery (DXcool223_DX)
+// tool: claude-fable-5-2
+
+namespace pure3d
+{
+    // What +0x14C points at: the values the next clear uses.
+    struct d3dContext_ClearState
+    {
+        int m_Field00;
+        unsigned int m_Field04;   // +0x04 colour
+        float m_Field08;          // +0x08 depth
+        unsigned int m_Field0C;   // +0x0C stencil
+    };
+
+    class d3dContext_Declarations
+    {
+    public:
+        void* sub_00656C50();
+    };
+
+    // The Direct3D 9 drawing context of the PC build (class name from the game's type information).
+    class d3dContext
+    {
+    public:
+        void* sub_0064BD30();
+        void sub_00652BC0();
+
+        char m_pad00[0x4C];
+        int m_Field4C;                          // +0x4C
+        char m_pad50[0xFC];
+        d3dContext_ClearState* m_Field14C;      // +0x14C
+        char m_pad150[0x10];
+        float m_Field160[0x29];                 // +0x160
+        bool m_Field204;                        // +0x204
+        char m_pad205[7];
+        bool m_Field20C;                        // +0x20C
+        char m_pad20D[0xC7];
+        d3dContext_Declarations* m_Field2D4;    // +0x2D4
+        char m_pad2D8[0x260];
+        bool m_Field538;                        // +0x538
+        char m_pad539[3];
+        float m_Field53C;                       // +0x53C
+    };
+}
+
+void* pure3d::d3dContext::sub_0064BD30()
+{
+    return m_Field2D4->sub_00656C50();
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::d3dContext::vfunc_109 (0x0064BFA0, 13 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: pure3d::d3dContext: stores a float at +0x53C.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0064BFA0.cpp --va 0x0064BFA0 --bin pc --match sub_0064BFA0
+// bin: pc
+// va: 0x0064BFA0
+// what: pure3d::d3dContext: stores a float at +0x53C.
+// unit: pure3d::d3dContext (PC only code: Direct3D 9); class from RTTI, slot / member as in the PC list
+// tool: claude-fable-5-2
+
+namespace pure3d
+{
+    // What +0x14C points at: the values the next clear uses.
+    struct d3dContext_ClearState
+    {
+        int m_Field00;
+        unsigned int m_Field04;   // +0x04 colour
+        float m_Field08;          // +0x08 depth
+        unsigned int m_Field0C;   // +0x0C stencil
+    };
+
+    class d3dContext_Declarations
+    {
+    public:
+        void* sub_00656C50();
+    };
+
+    // The Direct3D 9 drawing context of the PC build (class name from the game's type information).
+    class d3dContext
+    {
+    public:
+        void sub_0064BFA0(float value);
+        void sub_00652BC0();
+
+        char m_pad00[0x4C];
+        int m_Field4C;                          // +0x4C
+        char m_pad50[0xFC];
+        d3dContext_ClearState* m_Field14C;      // +0x14C
+        char m_pad150[0x10];
+        float m_Field160[0x29];                 // +0x160
+        bool m_Field204;                        // +0x204
+        char m_pad205[7];
+        bool m_Field20C;                        // +0x20C
+        char m_pad20D[0xC7];
+        d3dContext_Declarations* m_Field2D4;    // +0x2D4
+        char m_pad2D8[0x260];
+        bool m_Field538;                        // +0x538
+        char m_pad539[3];
+        float m_Field53C;                       // +0x53C
+    };
+}
+
+void pure3d::d3dContext::sub_0064BFA0(float value)
+{
+    m_Field53C = value;
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::d3dContext::vfunc_110 (0x0064BFB0, 7 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: pure3d::d3dContext: returns the float at +0x53C.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0064BFB0.cpp --va 0x0064BFB0 --bin pc --match sub_0064BFB0
+// bin: pc
+// va: 0x0064BFB0
+// what: pure3d::d3dContext: returns the float at +0x53C.
+// unit: pure3d::d3dContext (PC only code: Direct3D 9); class from RTTI, slot / member as in the PC list
+// tool: claude-fable-5-2
+
+namespace pure3d
+{
+    // What +0x14C points at: the values the next clear uses.
+    struct d3dContext_ClearState
+    {
+        int m_Field00;
+        unsigned int m_Field04;   // +0x04 colour
+        float m_Field08;          // +0x08 depth
+        unsigned int m_Field0C;   // +0x0C stencil
+    };
+
+    class d3dContext_Declarations
+    {
+    public:
+        void* sub_00656C50();
+    };
+
+    // The Direct3D 9 drawing context of the PC build (class name from the game's type information).
+    class d3dContext
+    {
+    public:
+        float sub_0064BFB0();
+        void sub_00652BC0();
+
+        char m_pad00[0x4C];
+        int m_Field4C;                          // +0x4C
+        char m_pad50[0xFC];
+        d3dContext_ClearState* m_Field14C;      // +0x14C
+        char m_pad150[0x10];
+        float m_Field160[0x29];                 // +0x160
+        bool m_Field204;                        // +0x204
+        char m_pad205[7];
+        bool m_Field20C;                        // +0x20C
+        char m_pad20D[0xC7];
+        d3dContext_Declarations* m_Field2D4;    // +0x2D4
+        char m_pad2D8[0x260];
+        bool m_Field538;                        // +0x538
+        char m_pad539[3];
+        float m_Field53C;                       // +0x53C
+    };
+}
+
+float pure3d::d3dContext::sub_0064BFB0()
+{
+    return m_Field53C;
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::d3dContext::vfunc_92 (0x0064F930, 13 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: pure3d::d3dContext slot 92: stores a flag at +0x20C.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0064F930.cpp --va 0x0064F930 --bin pc --match sub_0064F930
+// bin: pc
+// va: 0x0064F930
+// what: pure3d::d3dContext slot 92: stores a flag at +0x20C.
+// unit: pure3d::d3dContext (PC only code: Direct3D 9); class from RTTI, slot / member as in the PC list
+// tool: claude-fable-5-2
+
+namespace pure3d
+{
+    // What +0x14C points at: the values the next clear uses.
+    struct d3dContext_ClearState
+    {
+        int m_Field00;
+        unsigned int m_Field04;   // +0x04 colour
+        float m_Field08;          // +0x08 depth
+        unsigned int m_Field0C;   // +0x0C stencil
+    };
+
+    class d3dContext_Declarations
+    {
+    public:
+        void* sub_00656C50();
+    };
+
+    // The Direct3D 9 drawing context of the PC build (class name from the game's type information).
+    class d3dContext
+    {
+    public:
+        void sub_0064F930(bool value);
+        void sub_00652BC0();
+
+        char m_pad00[0x4C];
+        int m_Field4C;                          // +0x4C
+        char m_pad50[0xFC];
+        d3dContext_ClearState* m_Field14C;      // +0x14C
+        char m_pad150[0x10];
+        float m_Field160[0x29];                 // +0x160
+        bool m_Field204;                        // +0x204
+        char m_pad205[7];
+        bool m_Field20C;                        // +0x20C
+        char m_pad20D[0xC7];
+        d3dContext_Declarations* m_Field2D4;    // +0x2D4
+        char m_pad2D8[0x260];
+        bool m_Field538;                        // +0x538
+        char m_pad539[3];
+        float m_Field53C;                       // +0x53C
+    };
+}
+
+void pure3d::d3dContext::sub_0064F930(bool value)
+{
+    m_Field20C = value;
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::d3dContext::vfunc_129 (0x0064F9E0, 51 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: pure3d::d3dContext: hands the top of the chosen matrix stack to device SetTransform with the state from table 0x7EBEC8 (MatrixChanged).
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0064F9E0.cpp --va 0x0064F9E0 --bin pc --match sub_0064F9E0
+// bin: pc
+// va: 0x0064F9E0
+// what: pure3d::d3dContext: hands the top of the chosen matrix stack to device SetTransform with the state from table 0x7EBEC8 (MatrixChanged).
+// unit: pure3d::d3dContext (PC only code: Direct3D 9); class from RTTI, slot as in the PC list
+// names: ScarfaceRecomp Pure3D recovery (DXcool223_DX)
+// tool: claude-fable-5-2
+
+// The part of the Direct3D 9 device interface these functions use; method numbers as in the DirectX 9 SDK header.
+struct IDirect3DDevice9
+{
+    virtual long __stdcall Slot00() = 0;
+    virtual long __stdcall Slot01() = 0;
+    virtual long __stdcall Slot02() = 0;
+    virtual long __stdcall Slot03() = 0;
+    virtual long __stdcall Slot04() = 0;
+    virtual long __stdcall Slot05() = 0;
+    virtual long __stdcall Slot06() = 0;
+    virtual long __stdcall Slot07() = 0;
+    virtual long __stdcall Slot08() = 0;
+    virtual long __stdcall Slot09() = 0;
+    virtual long __stdcall Slot10() = 0;
+    virtual long __stdcall Slot11() = 0;
+    virtual long __stdcall Slot12() = 0;
+    virtual long __stdcall Slot13() = 0;
+    virtual long __stdcall Slot14() = 0;
+    virtual long __stdcall Slot15() = 0;
+    virtual long __stdcall Slot16() = 0;
+    virtual long __stdcall Slot17() = 0;
+    virtual long __stdcall Slot18() = 0;
+    virtual long __stdcall Slot19() = 0;
+    virtual long __stdcall Slot20() = 0;
+    virtual long __stdcall Slot21() = 0;
+    virtual long __stdcall Slot22() = 0;
+    virtual long __stdcall Slot23() = 0;
+    virtual long __stdcall Slot24() = 0;
+    virtual long __stdcall Slot25() = 0;
+    virtual long __stdcall Slot26() = 0;
+    virtual long __stdcall Slot27() = 0;
+    virtual long __stdcall Slot28() = 0;
+    virtual long __stdcall Slot29() = 0;
+    virtual long __stdcall Slot30() = 0;
+    virtual long __stdcall Slot31() = 0;
+    virtual long __stdcall Slot32() = 0;
+    virtual long __stdcall Slot33() = 0;
+    virtual long __stdcall Slot34() = 0;
+    virtual long __stdcall Slot35() = 0;
+    virtual long __stdcall Slot36() = 0;
+    virtual long __stdcall Slot37() = 0;
+    virtual long __stdcall Slot38() = 0;
+    virtual long __stdcall Slot39() = 0;
+    virtual long __stdcall Slot40() = 0;
+    virtual long __stdcall Slot41() = 0;
+    virtual long __stdcall EndScene() = 0;
+    virtual long __stdcall Slot43() = 0;
+    virtual long __stdcall SetTransform(unsigned int state, const void* matrix) = 0;
+    virtual long __stdcall Slot45() = 0;
+    virtual long __stdcall Slot46() = 0;
+    virtual long __stdcall SetViewport(const void* viewport) = 0;
+    virtual long __stdcall Slot48() = 0;
+    virtual long __stdcall Slot49() = 0;
+    virtual long __stdcall Slot50() = 0;
+    virtual long __stdcall Slot51() = 0;
+    virtual long __stdcall Slot52() = 0;
+    virtual long __stdcall Slot53() = 0;
+    virtual long __stdcall Slot54() = 0;
+    virtual long __stdcall Slot55() = 0;
+    virtual long __stdcall Slot56() = 0;
+    virtual long __stdcall SetRenderState(unsigned int state, unsigned int value) = 0;
+};
+
+namespace pure3d
+{
+    struct d3dContext_Colour
+    {
+        d3dContext_Colour(unsigned int value) : m_Field00(value) {}
+        d3dContext_Colour(const d3dContext_Colour& other) : m_Field00(other.m_Field00) {}
+        unsigned int m_Field00;
+    };
+
+    struct d3dContext_Matrix
+    {
+        void sub_006614D0(const d3dContext_Matrix* a, const d3dContext_Matrix* b);
+        void sub_006608C0();   // identity
+        float m_Field00[16];
+    };
+
+    // One matrix stack: +8 the index of the top, +0xC the matrices.
+    struct d3dContext_MatrixStack
+    {
+        char m_pad00[8];
+        int m_Field08;                 // +0x08
+        d3dContext_Matrix* m_Field0C;  // +0x0C
+    };
+
+    // One of the eight lights, 0x7C bytes.
+    struct d3dContext_Light
+    {
+        char m_pad00[0x54];
+        float m_Field54;      // +0x54 range
+        char m_pad58[0x18];
+        int m_Field70;        // +0x70 type
+        d3dContext_Colour m_Field74;   // +0x74 colour
+        bool m_Field78;       // +0x78 enabled
+    };
+
+    // What +0x154 points at: eight lights from +4, the ambient colour behind them.
+    struct d3dContext_LightState
+    {
+        int m_Field00;
+        d3dContext_Light m_Field04[8];     // +0x04
+        d3dContext_Colour m_Field3E4;      // +0x3E4
+    };
+
+    struct d3dContext_Four
+    {
+        float m_Field00, m_Field04, m_Field08, m_Field0C;
+    };
+
+    struct d3dContext_ClearState
+    {
+        char m_pad00[0x10];
+        int m_Field10;              // +0x10
+        d3dContext_Four m_Field14;  // +0x14 camera window
+        d3dContext_Four m_Field24;  // +0x24 camera frustum
+    };
+
+    struct d3dContext_Three
+    {
+        char m_pad00[8];
+        int m_Field08, m_Field0C, m_Field10;   // +0x08
+        char m_pad14[4];
+        int m_Field18, m_Field1C, m_Field20;   // +0x18
+    };
+
+    // The viewport handed to the device: x, y, width, height, nearest and farthest depth.
+    struct d3dContext_Viewport
+    {
+        unsigned int m_Field00[4];
+        float m_Field10;   // +0x10
+        float m_Field14;   // +0x14
+    };
+
+    class d3dContext_Part218
+    {
+    public:
+        void sub_00649640();
+    };
+
+    // The Direct3D 9 drawing context of the PC build (class name from the game's type information).
+    class d3dContext
+    {
+    public:
+        virtual void vfunc_00();
+        void sub_0064F9E0(int which);
+        char m_pad04[8];
+        d3dContext_Matrix m_Field0C;            // +0x0C
+        d3dContext_Matrix m_Field4C;            // +0x4C
+        d3dContext_Matrix m_Field8C;            // +0x8C
+        char m_padCC[0x58];
+        d3dContext_MatrixStack* m_Field124[10]; // +0x124
+        d3dContext_ClearState* m_Field14C;      // +0x14C
+        char m_pad150[4];
+        d3dContext_LightState* m_Field154;      // +0x154
+        d3dContext_Three* m_Field158;           // +0x158 fog
+        d3dContext_Three* m_Field15C;           // +0x15C
+        char m_pad160[0xA8];
+        unsigned int m_Field208;                // +0x208
+        char m_pad20C[0xC];
+        d3dContext_Part218* m_Field218;         // +0x218
+        char m_pad21C[0x14];
+        IDirect3DDevice9* m_Field230;           // +0x230 the device
+        char m_pad234[4];
+        d3dContext_Viewport m_Field238;         // +0x238
+        char m_pad250[0x298];
+        __int64 m_Field4E8;                     // +0x4E8
+        float m_Field4F0;                       // +0x4F0
+    };
+}
+
+extern "C" unsigned int DAT_007EBEC8[];   // matrix stack -> Direct3D transform state
+
+void pure3d::d3dContext::sub_0064F9E0(int which)
+{
+    d3dContext_MatrixStack* stack = m_Field124[which];
+    m_Field230->SetTransform(DAT_007EBEC8[which], &stack->m_Field0C[stack->m_Field08]);
 }
 
 // ============================================================================
@@ -794,6 +4311,173 @@ int d3dContext::vfunc_124()
 }
 
 // ============================================================================
+// [VERIFIED] pure3d::d3dContext::vfunc_06 (0x00658E90, 16 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: pure3d::d3dContext slot 6: stores the clear colour at +4 of the block +0x14C (label: set context clear colour).
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00658E90.cpp --va 0x00658E90 --bin pc --match sub_00658E90
+// bin: pc
+// va: 0x00658E90
+// what: pure3d::d3dContext slot 6: stores the clear colour at +4 of the block +0x14C (label: set context clear colour).
+// unit: pure3d::d3dContext (PC only code: Direct3D 9); class from RTTI, slot / member as in the PC list
+// names: ScarfaceRecomp Pure3D recovery (DXcool223_DX)
+// tool: claude-fable-5-2
+
+namespace pure3d
+{
+    // What +0x14C points at: the values the next clear uses.
+    struct d3dContext_ClearState
+    {
+        int m_Field00;
+        unsigned int m_Field04;   // +0x04 colour
+        float m_Field08;          // +0x08 depth
+        unsigned int m_Field0C;   // +0x0C stencil
+    };
+
+    class d3dContext_Declarations
+    {
+    public:
+        void* sub_00656C50();
+    };
+
+    // The Direct3D 9 drawing context of the PC build (class name from the game's type information).
+    class d3dContext
+    {
+    public:
+        void sub_00658E90(unsigned int colour);
+        void sub_00652BC0();
+
+        char m_pad00[0x4C];
+        int m_Field4C;                          // +0x4C
+        char m_pad50[0xFC];
+        d3dContext_ClearState* m_Field14C;      // +0x14C
+        char m_pad150[0x10];
+        float m_Field160[0x29];                 // +0x160
+        bool m_Field204;                        // +0x204
+        char m_pad205[7];
+        bool m_Field20C;                        // +0x20C
+        char m_pad20D[0xC7];
+        d3dContext_Declarations* m_Field2D4;    // +0x2D4
+        char m_pad2D8[0x260];
+        bool m_Field538;                        // +0x538
+        char m_pad539[3];
+        float m_Field53C;                       // +0x53C
+    };
+}
+
+void pure3d::d3dContext::sub_00658E90(unsigned int colour)
+{
+    m_Field14C->m_Field04 = colour;
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::d3dContext::vfunc_07 (0x00658EA0, 18 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: pure3d::d3dContext slot 7: returns the clear colour (+4 of the block +0x14C) by value (label: get context clear colour).
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00658EA0.cpp --va 0x00658EA0 --bin pc --match sub_00658EA0
+// bin: pc
+// va: 0x00658EA0
+// what: pure3d::d3dContext slot 7: returns the clear colour (+4 of the block +0x14C) by value (label: get context clear colour).
+// unit: pure3d::d3dContext (PC only code: Direct3D 9); class from RTTI, slot as in the PC list
+// names: ScarfaceRecomp Pure3D recovery (DXcool223_DX)
+// tool: claude-fable-5-2
+
+namespace pure3d
+{
+    // A packed colour that is handed back through a caller-supplied place (it has a copy constructor).
+    struct d3dContext_Colour
+    {
+        d3dContext_Colour(const d3dContext_Colour& other) : m_Field00(other.m_Field00) {}
+        unsigned int m_Field00;
+    };
+
+    // What +0x14C points at: the values the next clear uses.
+    struct d3dContext_ClearState
+    {
+        int m_Field00;
+        d3dContext_Colour m_Field04;   // +0x04 colour
+        float m_Field08;               // +0x08 depth
+        unsigned int m_Field0C;        // +0x0C stencil
+    };
+
+    // The Direct3D 9 drawing context of the PC build (class name from the game's type information).
+    class d3dContext
+    {
+    public:
+        d3dContext_Colour sub_00658EA0();
+
+        char m_pad00[0x14C];
+        d3dContext_ClearState* m_Field14C;      // +0x14C
+    };
+}
+
+pure3d::d3dContext_Colour pure3d::d3dContext::sub_00658EA0()
+{
+    return m_Field14C->m_Field04;
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::d3dContext::vfunc_08 (0x00658EC0, 16 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: pure3d::d3dContext slot 8: stores the clear depth at +8 of the block +0x14C (label: set context clear depth).
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00658EC0.cpp --va 0x00658EC0 --bin pc --match sub_00658EC0
+// bin: pc
+// va: 0x00658EC0
+// what: pure3d::d3dContext slot 8: stores the clear depth at +8 of the block +0x14C (label: set context clear depth).
+// unit: pure3d::d3dContext (PC only code: Direct3D 9); class from RTTI, slot / member as in the PC list
+// names: ScarfaceRecomp Pure3D recovery (DXcool223_DX)
+// tool: claude-fable-5-2
+
+namespace pure3d
+{
+    // What +0x14C points at: the values the next clear uses.
+    struct d3dContext_ClearState
+    {
+        int m_Field00;
+        unsigned int m_Field04;   // +0x04 colour
+        float m_Field08;          // +0x08 depth
+        unsigned int m_Field0C;   // +0x0C stencil
+    };
+
+    class d3dContext_Declarations
+    {
+    public:
+        void* sub_00656C50();
+    };
+
+    // The Direct3D 9 drawing context of the PC build (class name from the game's type information).
+    class d3dContext
+    {
+    public:
+        void sub_00658EC0(float depth);
+        void sub_00652BC0();
+
+        char m_pad00[0x4C];
+        int m_Field4C;                          // +0x4C
+        char m_pad50[0xFC];
+        d3dContext_ClearState* m_Field14C;      // +0x14C
+        char m_pad150[0x10];
+        float m_Field160[0x29];                 // +0x160
+        bool m_Field204;                        // +0x204
+        char m_pad205[7];
+        bool m_Field20C;                        // +0x20C
+        char m_pad20D[0xC7];
+        d3dContext_Declarations* m_Field2D4;    // +0x2D4
+        char m_pad2D8[0x260];
+        bool m_Field538;                        // +0x538
+        char m_pad539[3];
+        float m_Field53C;                       // +0x53C
+    };
+}
+
+void pure3d::d3dContext::sub_00658EC0(float depth)
+{
+    m_Field14C->m_Field08 = depth;
+}
+
+// ============================================================================
 // [VERIFIED] pure3d::d3dContext::vfunc_09 (0x00658ED0, 10 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -820,6 +4504,66 @@ public:
 float Class_00658ED0::sub_00658ED0()
 {
     return m_Field14C->m_Field8;
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::d3dContext::vfunc_10 (0x00658EE0, 16 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: pure3d::d3dContext slot 10: stores the clear stencil at +0xC of the block +0x14C (label: set context clear stencil).
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00658EE0.cpp --va 0x00658EE0 --bin pc --match sub_00658EE0
+// bin: pc
+// va: 0x00658EE0
+// what: pure3d::d3dContext slot 10: stores the clear stencil at +0xC of the block +0x14C (label: set context clear stencil).
+// unit: pure3d::d3dContext (PC only code: Direct3D 9); class from RTTI, slot / member as in the PC list
+// names: ScarfaceRecomp Pure3D recovery (DXcool223_DX)
+// tool: claude-fable-5-2
+
+namespace pure3d
+{
+    // What +0x14C points at: the values the next clear uses.
+    struct d3dContext_ClearState
+    {
+        int m_Field00;
+        unsigned int m_Field04;   // +0x04 colour
+        float m_Field08;          // +0x08 depth
+        unsigned int m_Field0C;   // +0x0C stencil
+    };
+
+    class d3dContext_Declarations
+    {
+    public:
+        void* sub_00656C50();
+    };
+
+    // The Direct3D 9 drawing context of the PC build (class name from the game's type information).
+    class d3dContext
+    {
+    public:
+        void sub_00658EE0(unsigned int stencil);
+        void sub_00652BC0();
+
+        char m_pad00[0x4C];
+        int m_Field4C;                          // +0x4C
+        char m_pad50[0xFC];
+        d3dContext_ClearState* m_Field14C;      // +0x14C
+        char m_pad150[0x10];
+        float m_Field160[0x29];                 // +0x160
+        bool m_Field204;                        // +0x204
+        char m_pad205[7];
+        bool m_Field20C;                        // +0x20C
+        char m_pad20D[0xC7];
+        d3dContext_Declarations* m_Field2D4;    // +0x2D4
+        char m_pad2D8[0x260];
+        bool m_Field538;                        // +0x538
+        char m_pad539[3];
+        float m_Field53C;                       // +0x53C
+    };
+}
+
+void pure3d::d3dContext::sub_00658EE0(unsigned int stencil)
+{
+    m_Field14C->m_Field0C = stencil;
 }
 
 // ============================================================================
@@ -858,6 +4602,1100 @@ int d3dContext::vfunc_11()
     return *(int*)(m_Field14C + 12);
 }
 
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::d3dContext::vfunc_15 (0x00658F00, 45 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: pure3d::d3dContext slot 15: makes the top of the chosen matrix stack the identity (0x6608C0), then slot 129 (label: load an identity context matrix).
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00658F00.cpp --va 0x00658F00 --bin pc --match sub_00658F00
+// bin: pc
+// va: 0x00658F00
+// what: pure3d::d3dContext slot 15: makes the top of the chosen matrix stack the identity (0x6608C0), then slot 129 (label: load an identity context matrix).
+// unit: pure3d::d3dContext (PC only code: Direct3D 9); class from RTTI, slot as in the PC list
+// names: ScarfaceRecomp Pure3D recovery (DXcool223_DX)
+// tool: claude-fable-5-2
+
+// The part of the Direct3D 9 device interface these functions use; method numbers as in the DirectX 9 SDK header.
+struct IDirect3DDevice9
+{
+    virtual long __stdcall Slot00() = 0;
+    virtual long __stdcall Slot01() = 0;
+    virtual long __stdcall Slot02() = 0;
+    virtual long __stdcall Slot03() = 0;
+    virtual long __stdcall Slot04() = 0;
+    virtual long __stdcall Slot05() = 0;
+    virtual long __stdcall Slot06() = 0;
+    virtual long __stdcall Slot07() = 0;
+    virtual long __stdcall Slot08() = 0;
+    virtual long __stdcall Slot09() = 0;
+    virtual long __stdcall Slot10() = 0;
+    virtual long __stdcall Slot11() = 0;
+    virtual long __stdcall Slot12() = 0;
+    virtual long __stdcall Slot13() = 0;
+    virtual long __stdcall Slot14() = 0;
+    virtual long __stdcall Slot15() = 0;
+    virtual long __stdcall Slot16() = 0;
+    virtual long __stdcall Slot17() = 0;
+    virtual long __stdcall Slot18() = 0;
+    virtual long __stdcall Slot19() = 0;
+    virtual long __stdcall Slot20() = 0;
+    virtual long __stdcall Slot21() = 0;
+    virtual long __stdcall Slot22() = 0;
+    virtual long __stdcall Slot23() = 0;
+    virtual long __stdcall Slot24() = 0;
+    virtual long __stdcall Slot25() = 0;
+    virtual long __stdcall Slot26() = 0;
+    virtual long __stdcall Slot27() = 0;
+    virtual long __stdcall Slot28() = 0;
+    virtual long __stdcall Slot29() = 0;
+    virtual long __stdcall Slot30() = 0;
+    virtual long __stdcall Slot31() = 0;
+    virtual long __stdcall Slot32() = 0;
+    virtual long __stdcall Slot33() = 0;
+    virtual long __stdcall Slot34() = 0;
+    virtual long __stdcall Slot35() = 0;
+    virtual long __stdcall Slot36() = 0;
+    virtual long __stdcall Slot37() = 0;
+    virtual long __stdcall Slot38() = 0;
+    virtual long __stdcall Slot39() = 0;
+    virtual long __stdcall Slot40() = 0;
+    virtual long __stdcall Slot41() = 0;
+    virtual long __stdcall EndScene() = 0;
+    virtual long __stdcall Slot43() = 0;
+    virtual long __stdcall SetTransform(unsigned int state, const void* matrix) = 0;
+    virtual long __stdcall Slot45() = 0;
+    virtual long __stdcall Slot46() = 0;
+    virtual long __stdcall SetViewport(const void* viewport) = 0;
+    virtual long __stdcall Slot48() = 0;
+    virtual long __stdcall Slot49() = 0;
+    virtual long __stdcall Slot50() = 0;
+    virtual long __stdcall Slot51() = 0;
+    virtual long __stdcall Slot52() = 0;
+    virtual long __stdcall Slot53() = 0;
+    virtual long __stdcall Slot54() = 0;
+    virtual long __stdcall Slot55() = 0;
+    virtual long __stdcall Slot56() = 0;
+    virtual long __stdcall SetRenderState(unsigned int state, unsigned int value) = 0;
+};
+
+namespace pure3d
+{
+    struct d3dContext_Colour
+    {
+        d3dContext_Colour(unsigned int value) : m_Field00(value) {}
+        d3dContext_Colour(const d3dContext_Colour& other) : m_Field00(other.m_Field00) {}
+        unsigned int m_Field00;
+    };
+
+    struct d3dContext_Matrix
+    {
+        void sub_006614D0(const d3dContext_Matrix* a, const d3dContext_Matrix* b);
+        void sub_006608C0();   // identity
+        float m_Field00[16];
+    };
+
+    // One matrix stack: +8 the index of the top, +0xC the matrices.
+    struct d3dContext_MatrixStack
+    {
+        char m_pad00[8];
+        int m_Field08;                 // +0x08
+        d3dContext_Matrix* m_Field0C;  // +0x0C
+    };
+
+    // One of the eight lights, 0x7C bytes.
+    struct d3dContext_Light
+    {
+        char m_pad00[0x54];
+        float m_Field54;      // +0x54 range
+        char m_pad58[0x18];
+        int m_Field70;        // +0x70 type
+        d3dContext_Colour m_Field74;   // +0x74 colour
+        bool m_Field78;       // +0x78 enabled
+    };
+
+    // What +0x154 points at: eight lights from +4, the ambient colour behind them.
+    struct d3dContext_LightState
+    {
+        int m_Field00;
+        d3dContext_Light m_Field04[8];     // +0x04
+        d3dContext_Colour m_Field3E4;      // +0x3E4
+    };
+
+    struct d3dContext_Four
+    {
+        float m_Field00, m_Field04, m_Field08, m_Field0C;
+    };
+
+    struct d3dContext_ClearState
+    {
+        char m_pad00[0x10];
+        int m_Field10;              // +0x10
+        d3dContext_Four m_Field14;  // +0x14 camera window
+        d3dContext_Four m_Field24;  // +0x24 camera frustum
+    };
+
+    struct d3dContext_Three
+    {
+        char m_pad00[8];
+        int m_Field08, m_Field0C, m_Field10;   // +0x08
+        char m_pad14[4];
+        int m_Field18, m_Field1C, m_Field20;   // +0x18
+    };
+
+    // The viewport handed to the device: x, y, width, height, nearest and farthest depth.
+    struct d3dContext_Viewport
+    {
+        unsigned int m_Field00[4];
+        float m_Field10;   // +0x10
+        float m_Field14;   // +0x14
+    };
+
+    class d3dContext_Part218
+    {
+    public:
+        void sub_00649640();
+    };
+
+    // The Direct3D 9 drawing context of the PC build (class name from the game's type information).
+    class d3dContext
+    {
+    public:
+        virtual void vfunc_00();
+        virtual void vfunc_01();
+        virtual void vfunc_02();
+        virtual void vfunc_03();
+        virtual void vfunc_04();
+        virtual void vfunc_05();
+        virtual void vfunc_06();
+        virtual void vfunc_07();
+        virtual void vfunc_08();
+        virtual void vfunc_09();
+        virtual void vfunc_10();
+        virtual void vfunc_11();
+        virtual void vfunc_12();
+        virtual void vfunc_13();
+        virtual void vfunc_14();
+        virtual void vfunc_15();
+        virtual void vfunc_16();
+        virtual void vfunc_17();
+        virtual void vfunc_18();
+        virtual void vfunc_19();
+        virtual void vfunc_20();
+        virtual void vfunc_21();
+        virtual void vfunc_22();
+        virtual void vfunc_23();
+        virtual void vfunc_24();
+        virtual void vfunc_25();
+        virtual void vfunc_26();
+        virtual void vfunc_27();
+        virtual void vfunc_28();
+        virtual void vfunc_29();
+        virtual void vfunc_30();
+        virtual void vfunc_31();
+        virtual void vfunc_32();
+        virtual void vfunc_33();
+        virtual void vfunc_34();
+        virtual void vfunc_35();
+        virtual void vfunc_36();
+        virtual void vfunc_37();
+        virtual void vfunc_38();
+        virtual void vfunc_39();
+        virtual void vfunc_40();
+        virtual void vfunc_41();
+        virtual void vfunc_42();
+        virtual void vfunc_43();
+        virtual void vfunc_44();
+        virtual void vfunc_45();
+        virtual void vfunc_46();
+        virtual void vfunc_47();
+        virtual void vfunc_48();
+        virtual void vfunc_49();
+        virtual void vfunc_50();
+        virtual void vfunc_51();
+        virtual void vfunc_52();
+        virtual void vfunc_53();
+        virtual void vfunc_54();
+        virtual void vfunc_55();
+        virtual void vfunc_56();
+        virtual void vfunc_57();
+        virtual void vfunc_58();
+        virtual void vfunc_59();
+        virtual void vfunc_60();
+        virtual void vfunc_61();
+        virtual void vfunc_62();
+        virtual void vfunc_63();
+        virtual void vfunc_64();
+        virtual void vfunc_65();
+        virtual void vfunc_66();
+        virtual void vfunc_67();
+        virtual void vfunc_68();
+        virtual void vfunc_69();
+        virtual void vfunc_70();
+        virtual void vfunc_71();
+        virtual void vfunc_72();
+        virtual void vfunc_73();
+        virtual void vfunc_74();
+        virtual void vfunc_75();
+        virtual void vfunc_76();
+        virtual void vfunc_77();
+        virtual void vfunc_78();
+        virtual void vfunc_79();
+        virtual void vfunc_80();
+        virtual void vfunc_81();
+        virtual void vfunc_82();
+        virtual void vfunc_83();
+        virtual void vfunc_84();
+        virtual void vfunc_85();
+        virtual void vfunc_86();
+        virtual void vfunc_87();
+        virtual void vfunc_88();
+        virtual void vfunc_89();
+        virtual void vfunc_90();
+        virtual void vfunc_91();
+        virtual void vfunc_92();
+        virtual void vfunc_93();
+        virtual void vfunc_94();
+        virtual void vfunc_95();
+        virtual void vfunc_96();
+        virtual void vfunc_97();
+        virtual void vfunc_98();
+        virtual void vfunc_99();
+        virtual void vfunc_100();
+        virtual void vfunc_101();
+        virtual void vfunc_102();
+        virtual void vfunc_103();
+        virtual void vfunc_104();
+        virtual void vfunc_105();
+        virtual void vfunc_106();
+        virtual void vfunc_107();
+        virtual void vfunc_108();
+        virtual void vfunc_109();
+        virtual void vfunc_110();
+        virtual void vfunc_111();
+        virtual void vfunc_112();
+        virtual void vfunc_113();
+        virtual void vfunc_114();
+        virtual void vfunc_115();
+        virtual void vfunc_116();
+        virtual void vfunc_117();
+        virtual void vfunc_118();
+        virtual void vfunc_119();
+        virtual void vfunc_120();
+        virtual void vfunc_121();
+        virtual void vfunc_122();
+        virtual void vfunc_123();
+        virtual void vfunc_124();
+        virtual void vfunc_125();
+        virtual void vfunc_126();
+        virtual void vfunc_127();
+        virtual void vfunc_128();
+        virtual void vfunc_129(int which);
+        void sub_00658F00(int which);
+        char m_pad04[8];
+        d3dContext_Matrix m_Field0C;            // +0x0C
+        d3dContext_Matrix m_Field4C;            // +0x4C
+        d3dContext_Matrix m_Field8C;            // +0x8C
+        char m_padCC[0x58];
+        d3dContext_MatrixStack* m_Field124[10]; // +0x124
+        d3dContext_ClearState* m_Field14C;      // +0x14C
+        char m_pad150[4];
+        d3dContext_LightState* m_Field154;      // +0x154
+        d3dContext_Three* m_Field158;           // +0x158 fog
+        d3dContext_Three* m_Field15C;           // +0x15C
+        char m_pad160[0xA8];
+        unsigned int m_Field208;                // +0x208
+        char m_pad20C[0xC];
+        d3dContext_Part218* m_Field218;         // +0x218
+        char m_pad21C[0x14];
+        IDirect3DDevice9* m_Field230;           // +0x230 the device
+        char m_pad234[4];
+        d3dContext_Viewport m_Field238;         // +0x238
+        char m_pad250[0x298];
+        __int64 m_Field4E8;                     // +0x4E8
+        float m_Field4F0;                       // +0x4F0
+    };
+}
+
+void pure3d::d3dContext::sub_00658F00(int which)
+{
+    d3dContext_MatrixStack* stack = m_Field124[which];
+    stack->m_Field0C[stack->m_Field08].sub_006608C0();
+    vfunc_129(which);
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::d3dContext::vfunc_16 (0x00658F30, 51 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: pure3d::d3dContext slot 16: copies a matrix onto the top of the chosen matrix stack, then slot 129 (label: load a context matrix).
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00658F30.cpp --va 0x00658F30 --bin pc --match sub_00658F30
+// bin: pc
+// va: 0x00658F30
+// what: pure3d::d3dContext slot 16: copies a matrix onto the top of the chosen matrix stack, then slot 129 (label: load a context matrix).
+// unit: pure3d::d3dContext (PC only code: Direct3D 9); class from RTTI, slot as in the PC list
+// names: ScarfaceRecomp Pure3D recovery (DXcool223_DX)
+// tool: claude-fable-5-2
+
+// The part of the Direct3D 9 device interface these functions use; method numbers as in the DirectX 9 SDK header.
+struct IDirect3DDevice9
+{
+    virtual long __stdcall Slot00() = 0;
+    virtual long __stdcall Slot01() = 0;
+    virtual long __stdcall Slot02() = 0;
+    virtual long __stdcall Slot03() = 0;
+    virtual long __stdcall Slot04() = 0;
+    virtual long __stdcall Slot05() = 0;
+    virtual long __stdcall Slot06() = 0;
+    virtual long __stdcall Slot07() = 0;
+    virtual long __stdcall Slot08() = 0;
+    virtual long __stdcall Slot09() = 0;
+    virtual long __stdcall Slot10() = 0;
+    virtual long __stdcall Slot11() = 0;
+    virtual long __stdcall Slot12() = 0;
+    virtual long __stdcall Slot13() = 0;
+    virtual long __stdcall Slot14() = 0;
+    virtual long __stdcall Slot15() = 0;
+    virtual long __stdcall Slot16() = 0;
+    virtual long __stdcall Slot17() = 0;
+    virtual long __stdcall Slot18() = 0;
+    virtual long __stdcall Slot19() = 0;
+    virtual long __stdcall Slot20() = 0;
+    virtual long __stdcall Slot21() = 0;
+    virtual long __stdcall Slot22() = 0;
+    virtual long __stdcall Slot23() = 0;
+    virtual long __stdcall Slot24() = 0;
+    virtual long __stdcall Slot25() = 0;
+    virtual long __stdcall Slot26() = 0;
+    virtual long __stdcall Slot27() = 0;
+    virtual long __stdcall Slot28() = 0;
+    virtual long __stdcall Slot29() = 0;
+    virtual long __stdcall Slot30() = 0;
+    virtual long __stdcall Slot31() = 0;
+    virtual long __stdcall Slot32() = 0;
+    virtual long __stdcall Slot33() = 0;
+    virtual long __stdcall Slot34() = 0;
+    virtual long __stdcall Slot35() = 0;
+    virtual long __stdcall Slot36() = 0;
+    virtual long __stdcall Slot37() = 0;
+    virtual long __stdcall Slot38() = 0;
+    virtual long __stdcall Slot39() = 0;
+    virtual long __stdcall Slot40() = 0;
+    virtual long __stdcall Slot41() = 0;
+    virtual long __stdcall EndScene() = 0;
+    virtual long __stdcall Slot43() = 0;
+    virtual long __stdcall SetTransform(unsigned int state, const void* matrix) = 0;
+    virtual long __stdcall Slot45() = 0;
+    virtual long __stdcall Slot46() = 0;
+    virtual long __stdcall SetViewport(const void* viewport) = 0;
+    virtual long __stdcall Slot48() = 0;
+    virtual long __stdcall Slot49() = 0;
+    virtual long __stdcall Slot50() = 0;
+    virtual long __stdcall Slot51() = 0;
+    virtual long __stdcall Slot52() = 0;
+    virtual long __stdcall Slot53() = 0;
+    virtual long __stdcall Slot54() = 0;
+    virtual long __stdcall Slot55() = 0;
+    virtual long __stdcall Slot56() = 0;
+    virtual long __stdcall SetRenderState(unsigned int state, unsigned int value) = 0;
+};
+
+namespace pure3d
+{
+    struct d3dContext_Colour
+    {
+        d3dContext_Colour(unsigned int value) : m_Field00(value) {}
+        d3dContext_Colour(const d3dContext_Colour& other) : m_Field00(other.m_Field00) {}
+        unsigned int m_Field00;
+    };
+
+    struct d3dContext_Matrix
+    {
+        void sub_006614D0(const d3dContext_Matrix* a, const d3dContext_Matrix* b);
+        void sub_006608C0();   // identity
+        float m_Field00[16];
+    };
+
+    // One matrix stack: +8 the index of the top, +0xC the matrices.
+    struct d3dContext_MatrixStack
+    {
+        char m_pad00[8];
+        int m_Field08;                 // +0x08
+        d3dContext_Matrix* m_Field0C;  // +0x0C
+    };
+
+    // One of the eight lights, 0x7C bytes.
+    struct d3dContext_Light
+    {
+        char m_pad00[0x54];
+        float m_Field54;      // +0x54 range
+        char m_pad58[0x18];
+        int m_Field70;        // +0x70 type
+        d3dContext_Colour m_Field74;   // +0x74 colour
+        bool m_Field78;       // +0x78 enabled
+    };
+
+    // What +0x154 points at: eight lights from +4, the ambient colour behind them.
+    struct d3dContext_LightState
+    {
+        int m_Field00;
+        d3dContext_Light m_Field04[8];     // +0x04
+        d3dContext_Colour m_Field3E4;      // +0x3E4
+    };
+
+    struct d3dContext_Four
+    {
+        float m_Field00, m_Field04, m_Field08, m_Field0C;
+    };
+
+    struct d3dContext_ClearState
+    {
+        char m_pad00[0x10];
+        int m_Field10;              // +0x10
+        d3dContext_Four m_Field14;  // +0x14 camera window
+        d3dContext_Four m_Field24;  // +0x24 camera frustum
+    };
+
+    struct d3dContext_Three
+    {
+        char m_pad00[8];
+        int m_Field08, m_Field0C, m_Field10;   // +0x08
+        char m_pad14[4];
+        int m_Field18, m_Field1C, m_Field20;   // +0x18
+    };
+
+    // The viewport handed to the device: x, y, width, height, nearest and farthest depth.
+    struct d3dContext_Viewport
+    {
+        unsigned int m_Field00[4];
+        float m_Field10;   // +0x10
+        float m_Field14;   // +0x14
+    };
+
+    class d3dContext_Part218
+    {
+    public:
+        void sub_00649640();
+    };
+
+    // The Direct3D 9 drawing context of the PC build (class name from the game's type information).
+    class d3dContext
+    {
+    public:
+        virtual void vfunc_00();
+        virtual void vfunc_01();
+        virtual void vfunc_02();
+        virtual void vfunc_03();
+        virtual void vfunc_04();
+        virtual void vfunc_05();
+        virtual void vfunc_06();
+        virtual void vfunc_07();
+        virtual void vfunc_08();
+        virtual void vfunc_09();
+        virtual void vfunc_10();
+        virtual void vfunc_11();
+        virtual void vfunc_12();
+        virtual void vfunc_13();
+        virtual void vfunc_14();
+        virtual void vfunc_15();
+        virtual void vfunc_16();
+        virtual void vfunc_17();
+        virtual void vfunc_18();
+        virtual void vfunc_19();
+        virtual void vfunc_20();
+        virtual void vfunc_21();
+        virtual void vfunc_22();
+        virtual void vfunc_23();
+        virtual void vfunc_24();
+        virtual void vfunc_25();
+        virtual void vfunc_26();
+        virtual void vfunc_27();
+        virtual void vfunc_28();
+        virtual void vfunc_29();
+        virtual void vfunc_30();
+        virtual void vfunc_31();
+        virtual void vfunc_32();
+        virtual void vfunc_33();
+        virtual void vfunc_34();
+        virtual void vfunc_35();
+        virtual void vfunc_36();
+        virtual void vfunc_37();
+        virtual void vfunc_38();
+        virtual void vfunc_39();
+        virtual void vfunc_40();
+        virtual void vfunc_41();
+        virtual void vfunc_42();
+        virtual void vfunc_43();
+        virtual void vfunc_44();
+        virtual void vfunc_45();
+        virtual void vfunc_46();
+        virtual void vfunc_47();
+        virtual void vfunc_48();
+        virtual void vfunc_49();
+        virtual void vfunc_50();
+        virtual void vfunc_51();
+        virtual void vfunc_52();
+        virtual void vfunc_53();
+        virtual void vfunc_54();
+        virtual void vfunc_55();
+        virtual void vfunc_56();
+        virtual void vfunc_57();
+        virtual void vfunc_58();
+        virtual void vfunc_59();
+        virtual void vfunc_60();
+        virtual void vfunc_61();
+        virtual void vfunc_62();
+        virtual void vfunc_63();
+        virtual void vfunc_64();
+        virtual void vfunc_65();
+        virtual void vfunc_66();
+        virtual void vfunc_67();
+        virtual void vfunc_68();
+        virtual void vfunc_69();
+        virtual void vfunc_70();
+        virtual void vfunc_71();
+        virtual void vfunc_72();
+        virtual void vfunc_73();
+        virtual void vfunc_74();
+        virtual void vfunc_75();
+        virtual void vfunc_76();
+        virtual void vfunc_77();
+        virtual void vfunc_78();
+        virtual void vfunc_79();
+        virtual void vfunc_80();
+        virtual void vfunc_81();
+        virtual void vfunc_82();
+        virtual void vfunc_83();
+        virtual void vfunc_84();
+        virtual void vfunc_85();
+        virtual void vfunc_86();
+        virtual void vfunc_87();
+        virtual void vfunc_88();
+        virtual void vfunc_89();
+        virtual void vfunc_90();
+        virtual void vfunc_91();
+        virtual void vfunc_92();
+        virtual void vfunc_93();
+        virtual void vfunc_94();
+        virtual void vfunc_95();
+        virtual void vfunc_96();
+        virtual void vfunc_97();
+        virtual void vfunc_98();
+        virtual void vfunc_99();
+        virtual void vfunc_100();
+        virtual void vfunc_101();
+        virtual void vfunc_102();
+        virtual void vfunc_103();
+        virtual void vfunc_104();
+        virtual void vfunc_105();
+        virtual void vfunc_106();
+        virtual void vfunc_107();
+        virtual void vfunc_108();
+        virtual void vfunc_109();
+        virtual void vfunc_110();
+        virtual void vfunc_111();
+        virtual void vfunc_112();
+        virtual void vfunc_113();
+        virtual void vfunc_114();
+        virtual void vfunc_115();
+        virtual void vfunc_116();
+        virtual void vfunc_117();
+        virtual void vfunc_118();
+        virtual void vfunc_119();
+        virtual void vfunc_120();
+        virtual void vfunc_121();
+        virtual void vfunc_122();
+        virtual void vfunc_123();
+        virtual void vfunc_124();
+        virtual void vfunc_125();
+        virtual void vfunc_126();
+        virtual void vfunc_127();
+        virtual void vfunc_128();
+        virtual void vfunc_129(int which);
+        void sub_00658F30(int which, const d3dContext_Matrix* matrix);
+        char m_pad04[8];
+        d3dContext_Matrix m_Field0C;            // +0x0C
+        d3dContext_Matrix m_Field4C;            // +0x4C
+        d3dContext_Matrix m_Field8C;            // +0x8C
+        char m_padCC[0x58];
+        d3dContext_MatrixStack* m_Field124[10]; // +0x124
+        d3dContext_ClearState* m_Field14C;      // +0x14C
+        char m_pad150[4];
+        d3dContext_LightState* m_Field154;      // +0x154
+        d3dContext_Three* m_Field158;           // +0x158 fog
+        d3dContext_Three* m_Field15C;           // +0x15C
+        char m_pad160[0xA8];
+        unsigned int m_Field208;                // +0x208
+        char m_pad20C[0xC];
+        d3dContext_Part218* m_Field218;         // +0x218
+        char m_pad21C[0x14];
+        IDirect3DDevice9* m_Field230;           // +0x230 the device
+        char m_pad234[4];
+        d3dContext_Viewport m_Field238;         // +0x238
+        char m_pad250[0x298];
+        __int64 m_Field4E8;                     // +0x4E8
+        float m_Field4F0;                       // +0x4F0
+    };
+}
+
+void pure3d::d3dContext::sub_00658F30(int which, const d3dContext_Matrix* matrix)
+{
+    d3dContext_MatrixStack* stack = m_Field124[which];
+    stack->m_Field0C[stack->m_Field08] = *matrix;
+    vfunc_129(which);
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::d3dContext::vfunc_21 (0x00659060, 37 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: pure3d::d3dContext slot 21: copies two 4x4 matrices into +0x0C and +0x4C (label: store the context view and projection matrices).
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00659060.cpp --va 0x00659060 --bin pc --match sub_00659060
+// bin: pc
+// va: 0x00659060
+// what: pure3d::d3dContext slot 21: copies two 4x4 matrices into +0x0C and +0x4C (label: store the context view and projection matrices).
+// unit: pure3d::d3dContext (PC only code: Direct3D 9); class from RTTI, slot as in the PC list
+// names: ScarfaceRecomp Pure3D recovery (DXcool223_DX)
+// tool: claude-fable-5-2
+
+// The part of the Direct3D 9 device interface these functions use; method numbers as in the DirectX 9 SDK header.
+struct IDirect3DDevice9
+{
+    virtual long __stdcall Slot00() = 0;
+    virtual long __stdcall Slot01() = 0;
+    virtual long __stdcall Slot02() = 0;
+    virtual long __stdcall Slot03() = 0;
+    virtual long __stdcall Slot04() = 0;
+    virtual long __stdcall Slot05() = 0;
+    virtual long __stdcall Slot06() = 0;
+    virtual long __stdcall Slot07() = 0;
+    virtual long __stdcall Slot08() = 0;
+    virtual long __stdcall Slot09() = 0;
+    virtual long __stdcall Slot10() = 0;
+    virtual long __stdcall Slot11() = 0;
+    virtual long __stdcall Slot12() = 0;
+    virtual long __stdcall Slot13() = 0;
+    virtual long __stdcall Slot14() = 0;
+    virtual long __stdcall Slot15() = 0;
+    virtual long __stdcall Slot16() = 0;
+    virtual long __stdcall Slot17() = 0;
+    virtual long __stdcall Slot18() = 0;
+    virtual long __stdcall Slot19() = 0;
+    virtual long __stdcall Slot20() = 0;
+    virtual long __stdcall Slot21() = 0;
+    virtual long __stdcall Slot22() = 0;
+    virtual long __stdcall Slot23() = 0;
+    virtual long __stdcall Slot24() = 0;
+    virtual long __stdcall Slot25() = 0;
+    virtual long __stdcall Slot26() = 0;
+    virtual long __stdcall Slot27() = 0;
+    virtual long __stdcall Slot28() = 0;
+    virtual long __stdcall Slot29() = 0;
+    virtual long __stdcall Slot30() = 0;
+    virtual long __stdcall Slot31() = 0;
+    virtual long __stdcall Slot32() = 0;
+    virtual long __stdcall Slot33() = 0;
+    virtual long __stdcall Slot34() = 0;
+    virtual long __stdcall Slot35() = 0;
+    virtual long __stdcall Slot36() = 0;
+    virtual long __stdcall Slot37() = 0;
+    virtual long __stdcall Slot38() = 0;
+    virtual long __stdcall Slot39() = 0;
+    virtual long __stdcall Slot40() = 0;
+    virtual long __stdcall Slot41() = 0;
+    virtual long __stdcall EndScene() = 0;
+    virtual long __stdcall Slot43() = 0;
+    virtual long __stdcall Slot44() = 0;
+    virtual long __stdcall Slot45() = 0;
+    virtual long __stdcall Slot46() = 0;
+    virtual long __stdcall Slot47() = 0;
+    virtual long __stdcall Slot48() = 0;
+    virtual long __stdcall Slot49() = 0;
+    virtual long __stdcall Slot50() = 0;
+    virtual long __stdcall Slot51() = 0;
+    virtual long __stdcall Slot52() = 0;
+    virtual long __stdcall Slot53() = 0;
+    virtual long __stdcall Slot54() = 0;
+    virtual long __stdcall Slot55() = 0;
+    virtual long __stdcall Slot56() = 0;
+    virtual long __stdcall SetRenderState(unsigned int state, unsigned int value) = 0;
+};
+
+namespace pure3d
+{
+    struct d3dContext_Colour
+    {
+        d3dContext_Colour(const d3dContext_Colour& other) : m_Field00(other.m_Field00) {}
+        unsigned int m_Field00;
+    };
+
+    struct d3dContext_Matrix
+    {
+        void sub_006614D0(const d3dContext_Matrix* a, const d3dContext_Matrix* b);
+        float m_Field00[16];
+    };
+
+    // One matrix stack: +8 the index of the top, +0xC the matrices.
+    struct d3dContext_MatrixStack
+    {
+        char m_pad00[8];
+        int m_Field08;                 // +0x08
+        d3dContext_Matrix* m_Field0C;  // +0x0C
+    };
+
+    // One of the eight lights, 0x7C bytes.
+    struct d3dContext_Light
+    {
+        char m_pad00[0x54];
+        float m_Field54;      // +0x54 range
+        char m_pad58[0x18];
+        int m_Field70;        // +0x70 type
+        char m_pad74[4];
+        bool m_Field78;       // +0x78 enabled
+    };
+
+    // What +0x154 points at: eight lights from +4, the ambient colour behind them.
+    struct d3dContext_LightState
+    {
+        int m_Field00;
+        d3dContext_Light m_Field04[8];     // +0x04
+        d3dContext_Colour m_Field3E4;      // +0x3E4
+    };
+
+    struct d3dContext_ClearState
+    {
+        char m_pad00[0x10];
+        int m_Field10;   // +0x10
+    };
+
+    class d3dContext_Part218
+    {
+    public:
+        void sub_00649640();
+    };
+
+    // The Direct3D 9 drawing context of the PC build (class name from the game's type information).
+    class d3dContext
+    {
+    public:
+        virtual void vfunc_00();
+        void sub_00659060(const d3dContext_Matrix* view, const d3dContext_Matrix* projection);
+        char m_pad04[8];
+        d3dContext_Matrix m_Field0C;            // +0x0C
+        d3dContext_Matrix m_Field4C;            // +0x4C
+        d3dContext_Matrix m_Field8C;            // +0x8C
+        char m_padCC[0x58];
+        d3dContext_MatrixStack* m_Field124[10]; // +0x124
+        d3dContext_ClearState* m_Field14C;      // +0x14C
+        char m_pad150[4];
+        d3dContext_LightState* m_Field154;      // +0x154
+        char m_pad158[0xB0];
+        unsigned int m_Field208;                // +0x208
+        char m_pad20C[0xC];
+        d3dContext_Part218* m_Field218;         // +0x218
+        char m_pad21C[0x14];
+        IDirect3DDevice9* m_Field230;           // +0x230 the device
+        char m_pad234[0x2B4];
+        __int64 m_Field4E8;                     // +0x4E8
+    };
+}
+
+void pure3d::d3dContext::sub_00659060(const d3dContext_Matrix* view, const d3dContext_Matrix* projection)
+{
+    m_Field0C = *view;
+    m_Field4C = *projection;
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::d3dContext::vfunc_26 (0x00659090, 24 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: pure3d::d3dContext slot 26: stores the mode at +0x10 of the block +0x14C and calls slot 130 (label: set context transform mode).
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00659090.cpp --va 0x00659090 --bin pc --match sub_00659090
+// bin: pc
+// va: 0x00659090
+// what: pure3d::d3dContext slot 26: stores the mode at +0x10 of the block +0x14C and calls slot 130 (label: set context transform mode).
+// unit: pure3d::d3dContext (PC only code: Direct3D 9); class from RTTI, slot as in the PC list
+// names: ScarfaceRecomp Pure3D recovery (DXcool223_DX)
+// tool: claude-fable-5-2
+
+// The part of the Direct3D 9 device interface these functions use; method numbers as in the DirectX 9 SDK header.
+struct IDirect3DDevice9
+{
+    virtual long __stdcall Slot00() = 0;
+    virtual long __stdcall Slot01() = 0;
+    virtual long __stdcall Slot02() = 0;
+    virtual long __stdcall Slot03() = 0;
+    virtual long __stdcall Slot04() = 0;
+    virtual long __stdcall Slot05() = 0;
+    virtual long __stdcall Slot06() = 0;
+    virtual long __stdcall Slot07() = 0;
+    virtual long __stdcall Slot08() = 0;
+    virtual long __stdcall Slot09() = 0;
+    virtual long __stdcall Slot10() = 0;
+    virtual long __stdcall Slot11() = 0;
+    virtual long __stdcall Slot12() = 0;
+    virtual long __stdcall Slot13() = 0;
+    virtual long __stdcall Slot14() = 0;
+    virtual long __stdcall Slot15() = 0;
+    virtual long __stdcall Slot16() = 0;
+    virtual long __stdcall Slot17() = 0;
+    virtual long __stdcall Slot18() = 0;
+    virtual long __stdcall Slot19() = 0;
+    virtual long __stdcall Slot20() = 0;
+    virtual long __stdcall Slot21() = 0;
+    virtual long __stdcall Slot22() = 0;
+    virtual long __stdcall Slot23() = 0;
+    virtual long __stdcall Slot24() = 0;
+    virtual long __stdcall Slot25() = 0;
+    virtual long __stdcall Slot26() = 0;
+    virtual long __stdcall Slot27() = 0;
+    virtual long __stdcall Slot28() = 0;
+    virtual long __stdcall Slot29() = 0;
+    virtual long __stdcall Slot30() = 0;
+    virtual long __stdcall Slot31() = 0;
+    virtual long __stdcall Slot32() = 0;
+    virtual long __stdcall Slot33() = 0;
+    virtual long __stdcall Slot34() = 0;
+    virtual long __stdcall Slot35() = 0;
+    virtual long __stdcall Slot36() = 0;
+    virtual long __stdcall Slot37() = 0;
+    virtual long __stdcall Slot38() = 0;
+    virtual long __stdcall Slot39() = 0;
+    virtual long __stdcall Slot40() = 0;
+    virtual long __stdcall Slot41() = 0;
+    virtual long __stdcall EndScene() = 0;
+    virtual long __stdcall Slot43() = 0;
+    virtual long __stdcall Slot44() = 0;
+    virtual long __stdcall Slot45() = 0;
+    virtual long __stdcall Slot46() = 0;
+    virtual long __stdcall Slot47() = 0;
+    virtual long __stdcall Slot48() = 0;
+    virtual long __stdcall Slot49() = 0;
+    virtual long __stdcall Slot50() = 0;
+    virtual long __stdcall Slot51() = 0;
+    virtual long __stdcall Slot52() = 0;
+    virtual long __stdcall Slot53() = 0;
+    virtual long __stdcall Slot54() = 0;
+    virtual long __stdcall Slot55() = 0;
+    virtual long __stdcall Slot56() = 0;
+    virtual long __stdcall SetRenderState(unsigned int state, unsigned int value) = 0;
+};
+
+namespace pure3d
+{
+    struct d3dContext_Colour
+    {
+        d3dContext_Colour(const d3dContext_Colour& other) : m_Field00(other.m_Field00) {}
+        unsigned int m_Field00;
+    };
+
+    struct d3dContext_Matrix
+    {
+        void sub_006614D0(const d3dContext_Matrix* a, const d3dContext_Matrix* b);
+        float m_Field00[16];
+    };
+
+    // One matrix stack: +8 the index of the top, +0xC the matrices.
+    struct d3dContext_MatrixStack
+    {
+        char m_pad00[8];
+        int m_Field08;                 // +0x08
+        d3dContext_Matrix* m_Field0C;  // +0x0C
+    };
+
+    // One of the eight lights, 0x7C bytes.
+    struct d3dContext_Light
+    {
+        char m_pad00[0x54];
+        float m_Field54;      // +0x54 range
+        char m_pad58[0x18];
+        int m_Field70;        // +0x70 type
+        char m_pad74[4];
+        bool m_Field78;       // +0x78 enabled
+    };
+
+    // What +0x154 points at: eight lights from +4, the ambient colour behind them.
+    struct d3dContext_LightState
+    {
+        int m_Field00;
+        d3dContext_Light m_Field04[8];     // +0x04
+        d3dContext_Colour m_Field3E4;      // +0x3E4
+    };
+
+    struct d3dContext_ClearState
+    {
+        char m_pad00[0x10];
+        int m_Field10;   // +0x10
+    };
+
+    class d3dContext_Part218
+    {
+    public:
+        void sub_00649640();
+    };
+
+    // The Direct3D 9 drawing context of the PC build (class name from the game's type information).
+    class d3dContext
+    {
+    public:
+        virtual void vfunc_00();
+        virtual void vfunc_01();
+        virtual void vfunc_02();
+        virtual void vfunc_03();
+        virtual void vfunc_04();
+        virtual void vfunc_05();
+        virtual void vfunc_06();
+        virtual void vfunc_07();
+        virtual void vfunc_08();
+        virtual void vfunc_09();
+        virtual void vfunc_10();
+        virtual void vfunc_11();
+        virtual void vfunc_12();
+        virtual void vfunc_13();
+        virtual void vfunc_14();
+        virtual void vfunc_15();
+        virtual void vfunc_16();
+        virtual void vfunc_17();
+        virtual void vfunc_18();
+        virtual void vfunc_19();
+        virtual void vfunc_20();
+        virtual void vfunc_21();
+        virtual void vfunc_22();
+        virtual void vfunc_23();
+        virtual void vfunc_24();
+        virtual void vfunc_25();
+        virtual void vfunc_26();
+        virtual void vfunc_27();
+        virtual void vfunc_28();
+        virtual void vfunc_29();
+        virtual void vfunc_30();
+        virtual void vfunc_31();
+        virtual void vfunc_32();
+        virtual void vfunc_33();
+        virtual void vfunc_34();
+        virtual void vfunc_35();
+        virtual void vfunc_36();
+        virtual void vfunc_37();
+        virtual void vfunc_38();
+        virtual void vfunc_39();
+        virtual void vfunc_40();
+        virtual void vfunc_41();
+        virtual void vfunc_42();
+        virtual void vfunc_43();
+        virtual void vfunc_44();
+        virtual void vfunc_45();
+        virtual void vfunc_46();
+        virtual void vfunc_47();
+        virtual void vfunc_48();
+        virtual void vfunc_49();
+        virtual void vfunc_50();
+        virtual void vfunc_51();
+        virtual void vfunc_52();
+        virtual void vfunc_53();
+        virtual void vfunc_54();
+        virtual void vfunc_55();
+        virtual void vfunc_56();
+        virtual void vfunc_57();
+        virtual void vfunc_58();
+        virtual void vfunc_59();
+        virtual void vfunc_60();
+        virtual void vfunc_61();
+        virtual void vfunc_62();
+        virtual void vfunc_63();
+        virtual void vfunc_64();
+        virtual void vfunc_65();
+        virtual void vfunc_66();
+        virtual void vfunc_67();
+        virtual void vfunc_68();
+        virtual void vfunc_69();
+        virtual void vfunc_70();
+        virtual void vfunc_71();
+        virtual void vfunc_72();
+        virtual void vfunc_73();
+        virtual void vfunc_74();
+        virtual void vfunc_75();
+        virtual void vfunc_76();
+        virtual void vfunc_77();
+        virtual void vfunc_78();
+        virtual void vfunc_79();
+        virtual void vfunc_80();
+        virtual void vfunc_81();
+        virtual void vfunc_82();
+        virtual void vfunc_83();
+        virtual void vfunc_84();
+        virtual void vfunc_85();
+        virtual void vfunc_86();
+        virtual void vfunc_87();
+        virtual void vfunc_88();
+        virtual void vfunc_89();
+        virtual void vfunc_90();
+        virtual void vfunc_91();
+        virtual void vfunc_92();
+        virtual void vfunc_93();
+        virtual void vfunc_94();
+        virtual void vfunc_95();
+        virtual void vfunc_96();
+        virtual void vfunc_97();
+        virtual void vfunc_98();
+        virtual void vfunc_99();
+        virtual void vfunc_100();
+        virtual void vfunc_101();
+        virtual void vfunc_102();
+        virtual void vfunc_103();
+        virtual void vfunc_104();
+        virtual void vfunc_105();
+        virtual void vfunc_106();
+        virtual void vfunc_107();
+        virtual void vfunc_108();
+        virtual void vfunc_109();
+        virtual void vfunc_110();
+        virtual void vfunc_111();
+        virtual void vfunc_112();
+        virtual void vfunc_113();
+        virtual void vfunc_114();
+        virtual void vfunc_115();
+        virtual void vfunc_116();
+        virtual void vfunc_117();
+        virtual void vfunc_118();
+        virtual void vfunc_119();
+        virtual void vfunc_120();
+        virtual void vfunc_121();
+        virtual void vfunc_122();
+        virtual void vfunc_123();
+        virtual void vfunc_124();
+        virtual void vfunc_125();
+        virtual void vfunc_126();
+        virtual void vfunc_127();
+        virtual void vfunc_128();
+        virtual void vfunc_129();
+        virtual void vfunc_130();
+        void sub_00659090(int mode);
+        char m_pad04[8];
+        d3dContext_Matrix m_Field0C;            // +0x0C
+        d3dContext_Matrix m_Field4C;            // +0x4C
+        d3dContext_Matrix m_Field8C;            // +0x8C
+        char m_padCC[0x58];
+        d3dContext_MatrixStack* m_Field124[10]; // +0x124
+        d3dContext_ClearState* m_Field14C;      // +0x14C
+        char m_pad150[4];
+        d3dContext_LightState* m_Field154;      // +0x154
+        char m_pad158[0xB0];
+        unsigned int m_Field208;                // +0x208
+        char m_pad20C[0xC];
+        d3dContext_Part218* m_Field218;         // +0x218
+        char m_pad21C[0x14];
+        IDirect3DDevice9* m_Field230;           // +0x230 the device
+        char m_pad234[0x2B4];
+        __int64 m_Field4E8;                     // +0x4E8
+    };
+}
+
+void pure3d::d3dContext::sub_00659090(int mode)
+{
+    m_Field14C->m_Field10 = mode;
+    vfunc_130();
 }
 
 // ============================================================================
@@ -912,6 +5750,223 @@ int d3dContext::vfunc_27()
     return *(int*)(m_Field14C + 16);
 }
 
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::d3dContext::vfunc_106 (0x006590C0, 60 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: pure3d::d3dContext: stores a flag (+0x20D) and a value (+0x210), makes the matrix +0xCC the identity, then sets two of its entries (-1 and twice the value).
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_006590C0.cpp --va 0x006590C0 --bin pc --match sub_006590C0
+// bin: pc
+// va: 0x006590C0
+// what: pure3d::d3dContext: stores a flag (+0x20D) and a value (+0x210), makes the matrix +0xCC the identity, then sets two of its entries (-1 and twice the value).
+// unit: pure3d::d3dContext (PC only code: Direct3D 9); class from RTTI, slot as in the PC list
+// tool: claude-fable-5-2
+
+// The part of the Direct3D 9 device interface these functions use; method numbers as in the DirectX 9 SDK header.
+struct IDirect3DDevice9
+{
+    virtual long __stdcall Slot00() = 0;
+    virtual long __stdcall Slot01() = 0;
+    virtual long __stdcall Slot02() = 0;
+    virtual long __stdcall Slot03() = 0;
+    virtual long __stdcall Slot04() = 0;
+    virtual long __stdcall Slot05() = 0;
+    virtual long __stdcall Slot06() = 0;
+    virtual long __stdcall Slot07() = 0;
+    virtual long __stdcall Slot08() = 0;
+    virtual long __stdcall Slot09() = 0;
+    virtual long __stdcall Slot10() = 0;
+    virtual long __stdcall Slot11() = 0;
+    virtual long __stdcall Slot12() = 0;
+    virtual long __stdcall Slot13() = 0;
+    virtual long __stdcall Slot14() = 0;
+    virtual long __stdcall Slot15() = 0;
+    virtual long __stdcall Slot16() = 0;
+    virtual long __stdcall Slot17() = 0;
+    virtual long __stdcall Slot18() = 0;
+    virtual long __stdcall Slot19() = 0;
+    virtual long __stdcall Slot20() = 0;
+    virtual long __stdcall Slot21() = 0;
+    virtual long __stdcall Slot22() = 0;
+    virtual long __stdcall Slot23() = 0;
+    virtual long __stdcall Slot24() = 0;
+    virtual long __stdcall Slot25() = 0;
+    virtual long __stdcall Slot26() = 0;
+    virtual long __stdcall Slot27() = 0;
+    virtual long __stdcall Slot28() = 0;
+    virtual long __stdcall Slot29() = 0;
+    virtual long __stdcall Slot30() = 0;
+    virtual long __stdcall Slot31() = 0;
+    virtual long __stdcall Slot32() = 0;
+    virtual long __stdcall Slot33() = 0;
+    virtual long __stdcall Slot34() = 0;
+    virtual long __stdcall Slot35() = 0;
+    virtual long __stdcall Slot36() = 0;
+    virtual long __stdcall Slot37() = 0;
+    virtual long __stdcall Slot38() = 0;
+    virtual long __stdcall Slot39() = 0;
+    virtual long __stdcall Slot40() = 0;
+    virtual long __stdcall Slot41() = 0;
+    virtual long __stdcall EndScene() = 0;
+    virtual long __stdcall Slot43() = 0;
+    virtual long __stdcall SetTransform(unsigned int state, const void* matrix) = 0;
+    virtual long __stdcall Slot45() = 0;
+    virtual long __stdcall Slot46() = 0;
+    virtual long __stdcall SetViewport(const void* viewport) = 0;
+    virtual long __stdcall Slot48() = 0;
+    virtual long __stdcall Slot49() = 0;
+    virtual long __stdcall Slot50() = 0;
+    virtual long __stdcall Slot51() = 0;
+    virtual long __stdcall Slot52() = 0;
+    virtual long __stdcall Slot53() = 0;
+    virtual long __stdcall Slot54() = 0;
+    virtual long __stdcall Slot55() = 0;
+    virtual long __stdcall Slot56() = 0;
+    virtual long __stdcall SetRenderState(unsigned int state, unsigned int value) = 0;
+};
+
+namespace pure3d
+{
+    struct d3dContext_Colour
+    {
+        d3dContext_Colour(unsigned int value) : m_Field00(value) {}
+        d3dContext_Colour(const d3dContext_Colour& other) : m_Field00(other.m_Field00) {}
+        unsigned int m_Field00;
+    };
+
+    struct d3dContext_Matrix
+    {
+        void sub_006614D0(const d3dContext_Matrix* a, const d3dContext_Matrix* b);
+        void sub_006608C0();   // identity
+        float m_Field00[16];
+    };
+
+    // One matrix stack: +8 the index of the top, +0xC the matrices.
+    struct d3dContext_MatrixStack
+    {
+        char m_pad00[8];
+        int m_Field08;                 // +0x08
+        d3dContext_Matrix* m_Field0C;  // +0x0C
+    };
+
+    // One of the eight lights, 0x7C bytes.
+    struct d3dContext_Vector
+    {
+        float x, y, z;
+    };
+
+    struct d3dContext_Light
+    {
+        d3dContext_Vector m_Field00;   // +0x00 position
+        char m_pad0C[0x14];
+        d3dContext_Vector m_Field20;   // +0x20 direction
+        char m_pad2C[0x28];
+        float m_Field54;      // +0x54 range
+        float m_Field58, m_Field5C, m_Field60;   // +0x58 attenuation
+        float m_Field64, m_Field68, m_Field6C;   // +0x64 cone
+        int m_Field70;        // +0x70 type
+        d3dContext_Colour m_Field74;   // +0x74 colour
+        bool m_Field78;       // +0x78 enabled
+    };
+
+    // What +0x154 points at: eight lights from +4, the ambient colour behind them.
+    struct d3dContext_LightState
+    {
+        int m_Field00;
+        d3dContext_Light m_Field04[8];     // +0x04
+        d3dContext_Colour m_Field3E4;      // +0x3E4
+    };
+
+    struct d3dContext_Four
+    {
+        float m_Field00, m_Field04, m_Field08, m_Field0C;
+    };
+
+    struct d3dContext_ClearState
+    {
+        char m_pad00[0x10];
+        int m_Field10;              // +0x10
+        d3dContext_Four m_Field14;  // +0x14 camera window
+        d3dContext_Four m_Field24;  // +0x24 camera frustum
+    };
+
+    struct d3dContext_Bytes
+    {
+        char m_pad00[0x18];
+        unsigned char m_Field18, m_Field19, m_Field1A, m_Field1B;   // +0x18
+    };
+
+    struct d3dContext_Three
+    {
+        char m_pad00[8];
+        int m_Field08, m_Field0C, m_Field10;   // +0x08
+        char m_pad14[4];
+        int m_Field18, m_Field1C, m_Field20;   // +0x18
+    };
+
+    // The viewport handed to the device: x, y, width, height, nearest and farthest depth.
+    struct d3dContext_Viewport
+    {
+        unsigned int m_Field00[4];
+        float m_Field10;   // +0x10
+        float m_Field14;   // +0x14
+    };
+
+    class d3dContext_Part218
+    {
+    public:
+        void sub_00649640();
+    };
+
+    // The Direct3D 9 drawing context of the PC build (class name from the game's type information).
+    class d3dContext
+    {
+    public:
+        virtual void vfunc_00();
+        void sub_006590C0(bool flag, float value);
+        char m_pad04[8];
+        d3dContext_Matrix m_Field0C;            // +0x0C
+        d3dContext_Matrix m_Field4C;            // +0x4C
+        d3dContext_Matrix m_Field8C;            // +0x8C
+        d3dContext_Matrix m_FieldCC;            // +0xCC
+        char m_pad10C[0x18];
+        d3dContext_MatrixStack* m_Field124[10]; // +0x124
+        d3dContext_ClearState* m_Field14C;      // +0x14C
+        d3dContext_Bytes* m_Field150;           // +0x150
+        d3dContext_LightState* m_Field154;      // +0x154
+        d3dContext_Three* m_Field158;           // +0x158 fog
+        d3dContext_Three* m_Field15C;           // +0x15C
+        char m_pad160[0xA8];
+        unsigned int m_Field208;                // +0x208
+        char m_pad20C;
+        bool m_Field20D;                        // +0x20D
+        char m_pad20E[2];
+        float m_Field210;                       // +0x210
+        char m_pad214[4];
+        d3dContext_Part218* m_Field218;         // +0x218
+        char m_pad21C[0x14];
+        IDirect3DDevice9* m_Field230;           // +0x230 the device
+        char m_pad234[4];
+        d3dContext_Viewport m_Field238;         // +0x238
+        char m_pad250[0x88];
+        d3dContext_Matrix m_Field2D8[8];        // +0x2D8 one per light
+        bool m_Field4D8[8];                     // +0x4D8
+        bool m_Field4E0;                        // +0x4E0
+        char m_pad4E1[7];
+        __int64 m_Field4E8;                     // +0x4E8
+        float m_Field4F0;                       // +0x4F0
+    };
+}
+
+void pure3d::d3dContext::sub_006590C0(bool flag, float value)
+{
+    m_Field20D = flag;
+    m_Field210 = value;
+    m_FieldCC.sub_006608C0();
+    m_FieldCC.m_Field00[5] = -1.0f;
+    m_FieldCC.m_Field00[13] = value + value;
 }
 
 // ============================================================================
@@ -1184,6 +6239,4042 @@ void* d3dContext::vfunc_108()
 }
 
 // ============================================================================
+// [VERIFIED] pure3d::d3dContext::vfunc_28 (0x00659120, 47 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: pure3d::d3dContext slot 28: stores four values at +0x14 of the block +0x14C, then slot 130 (label: set context camera window).
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00659120.cpp --va 0x00659120 --bin pc --match sub_00659120
+// bin: pc
+// va: 0x00659120
+// what: pure3d::d3dContext slot 28: stores four values at +0x14 of the block +0x14C, then slot 130 (label: set context camera window).
+// unit: pure3d::d3dContext (PC only code: Direct3D 9); class from RTTI, slot as in the PC list
+// names: ScarfaceRecomp Pure3D recovery (DXcool223_DX)
+// tool: claude-fable-5-2
+
+// The part of the Direct3D 9 device interface these functions use; method numbers as in the DirectX 9 SDK header.
+struct IDirect3DDevice9
+{
+    virtual long __stdcall Slot00() = 0;
+    virtual long __stdcall Slot01() = 0;
+    virtual long __stdcall Slot02() = 0;
+    virtual long __stdcall Slot03() = 0;
+    virtual long __stdcall Slot04() = 0;
+    virtual long __stdcall Slot05() = 0;
+    virtual long __stdcall Slot06() = 0;
+    virtual long __stdcall Slot07() = 0;
+    virtual long __stdcall Slot08() = 0;
+    virtual long __stdcall Slot09() = 0;
+    virtual long __stdcall Slot10() = 0;
+    virtual long __stdcall Slot11() = 0;
+    virtual long __stdcall Slot12() = 0;
+    virtual long __stdcall Slot13() = 0;
+    virtual long __stdcall Slot14() = 0;
+    virtual long __stdcall Slot15() = 0;
+    virtual long __stdcall Slot16() = 0;
+    virtual long __stdcall Slot17() = 0;
+    virtual long __stdcall Slot18() = 0;
+    virtual long __stdcall Slot19() = 0;
+    virtual long __stdcall Slot20() = 0;
+    virtual long __stdcall Slot21() = 0;
+    virtual long __stdcall Slot22() = 0;
+    virtual long __stdcall Slot23() = 0;
+    virtual long __stdcall Slot24() = 0;
+    virtual long __stdcall Slot25() = 0;
+    virtual long __stdcall Slot26() = 0;
+    virtual long __stdcall Slot27() = 0;
+    virtual long __stdcall Slot28() = 0;
+    virtual long __stdcall Slot29() = 0;
+    virtual long __stdcall Slot30() = 0;
+    virtual long __stdcall Slot31() = 0;
+    virtual long __stdcall Slot32() = 0;
+    virtual long __stdcall Slot33() = 0;
+    virtual long __stdcall Slot34() = 0;
+    virtual long __stdcall Slot35() = 0;
+    virtual long __stdcall Slot36() = 0;
+    virtual long __stdcall Slot37() = 0;
+    virtual long __stdcall Slot38() = 0;
+    virtual long __stdcall Slot39() = 0;
+    virtual long __stdcall Slot40() = 0;
+    virtual long __stdcall Slot41() = 0;
+    virtual long __stdcall EndScene() = 0;
+    virtual long __stdcall Slot43() = 0;
+    virtual long __stdcall SetTransform(unsigned int state, const void* matrix) = 0;
+    virtual long __stdcall Slot45() = 0;
+    virtual long __stdcall Slot46() = 0;
+    virtual long __stdcall SetViewport(const void* viewport) = 0;
+    virtual long __stdcall Slot48() = 0;
+    virtual long __stdcall Slot49() = 0;
+    virtual long __stdcall Slot50() = 0;
+    virtual long __stdcall Slot51() = 0;
+    virtual long __stdcall Slot52() = 0;
+    virtual long __stdcall Slot53() = 0;
+    virtual long __stdcall Slot54() = 0;
+    virtual long __stdcall Slot55() = 0;
+    virtual long __stdcall Slot56() = 0;
+    virtual long __stdcall SetRenderState(unsigned int state, unsigned int value) = 0;
+};
+
+namespace pure3d
+{
+    struct d3dContext_Colour
+    {
+        d3dContext_Colour(unsigned int value) : m_Field00(value) {}
+        d3dContext_Colour(const d3dContext_Colour& other) : m_Field00(other.m_Field00) {}
+        unsigned int m_Field00;
+    };
+
+    struct d3dContext_Matrix
+    {
+        void sub_006614D0(const d3dContext_Matrix* a, const d3dContext_Matrix* b);
+        void sub_006608C0();   // identity
+        float m_Field00[16];
+    };
+
+    // One matrix stack: +8 the index of the top, +0xC the matrices.
+    struct d3dContext_MatrixStack
+    {
+        char m_pad00[8];
+        int m_Field08;                 // +0x08
+        d3dContext_Matrix* m_Field0C;  // +0x0C
+    };
+
+    // One of the eight lights, 0x7C bytes.
+    struct d3dContext_Light
+    {
+        char m_pad00[0x54];
+        float m_Field54;      // +0x54 range
+        char m_pad58[0x18];
+        int m_Field70;        // +0x70 type
+        d3dContext_Colour m_Field74;   // +0x74 colour
+        bool m_Field78;       // +0x78 enabled
+    };
+
+    // What +0x154 points at: eight lights from +4, the ambient colour behind them.
+    struct d3dContext_LightState
+    {
+        int m_Field00;
+        d3dContext_Light m_Field04[8];     // +0x04
+        d3dContext_Colour m_Field3E4;      // +0x3E4
+    };
+
+    struct d3dContext_Four
+    {
+        float m_Field00, m_Field04, m_Field08, m_Field0C;
+    };
+
+    struct d3dContext_ClearState
+    {
+        char m_pad00[0x10];
+        int m_Field10;              // +0x10
+        d3dContext_Four m_Field14;  // +0x14 camera window
+        d3dContext_Four m_Field24;  // +0x24 camera frustum
+    };
+
+    struct d3dContext_Three
+    {
+        char m_pad00[8];
+        int m_Field08, m_Field0C, m_Field10;   // +0x08
+        char m_pad14[4];
+        int m_Field18, m_Field1C, m_Field20;   // +0x18
+    };
+
+    // The viewport handed to the device: x, y, width, height, nearest and farthest depth.
+    struct d3dContext_Viewport
+    {
+        unsigned int m_Field00[4];
+        float m_Field10;   // +0x10
+        float m_Field14;   // +0x14
+    };
+
+    class d3dContext_Part218
+    {
+    public:
+        void sub_00649640();
+    };
+
+    // The Direct3D 9 drawing context of the PC build (class name from the game's type information).
+    class d3dContext
+    {
+    public:
+        virtual void vfunc_00();
+        virtual void vfunc_01();
+        virtual void vfunc_02();
+        virtual void vfunc_03();
+        virtual void vfunc_04();
+        virtual void vfunc_05();
+        virtual void vfunc_06();
+        virtual void vfunc_07();
+        virtual void vfunc_08();
+        virtual void vfunc_09();
+        virtual void vfunc_10();
+        virtual void vfunc_11();
+        virtual void vfunc_12();
+        virtual void vfunc_13();
+        virtual void vfunc_14();
+        virtual void vfunc_15();
+        virtual void vfunc_16();
+        virtual void vfunc_17();
+        virtual void vfunc_18();
+        virtual void vfunc_19();
+        virtual void vfunc_20();
+        virtual void vfunc_21();
+        virtual void vfunc_22();
+        virtual void vfunc_23();
+        virtual void vfunc_24();
+        virtual void vfunc_25();
+        virtual void vfunc_26();
+        virtual void vfunc_27();
+        virtual void vfunc_28();
+        virtual void vfunc_29();
+        virtual void vfunc_30();
+        virtual void vfunc_31();
+        virtual void vfunc_32();
+        virtual void vfunc_33();
+        virtual void vfunc_34();
+        virtual void vfunc_35();
+        virtual void vfunc_36();
+        virtual void vfunc_37();
+        virtual void vfunc_38();
+        virtual void vfunc_39();
+        virtual void vfunc_40();
+        virtual void vfunc_41();
+        virtual void vfunc_42();
+        virtual void vfunc_43();
+        virtual void vfunc_44();
+        virtual void vfunc_45();
+        virtual void vfunc_46();
+        virtual void vfunc_47();
+        virtual void vfunc_48();
+        virtual void vfunc_49();
+        virtual void vfunc_50();
+        virtual void vfunc_51();
+        virtual void vfunc_52();
+        virtual void vfunc_53();
+        virtual void vfunc_54();
+        virtual void vfunc_55();
+        virtual void vfunc_56();
+        virtual void vfunc_57();
+        virtual void vfunc_58();
+        virtual void vfunc_59();
+        virtual void vfunc_60();
+        virtual void vfunc_61();
+        virtual void vfunc_62();
+        virtual void vfunc_63();
+        virtual void vfunc_64();
+        virtual void vfunc_65();
+        virtual void vfunc_66();
+        virtual void vfunc_67();
+        virtual void vfunc_68();
+        virtual void vfunc_69();
+        virtual void vfunc_70();
+        virtual void vfunc_71();
+        virtual void vfunc_72();
+        virtual void vfunc_73();
+        virtual void vfunc_74();
+        virtual void vfunc_75();
+        virtual void vfunc_76();
+        virtual void vfunc_77();
+        virtual void vfunc_78();
+        virtual void vfunc_79();
+        virtual void vfunc_80();
+        virtual void vfunc_81();
+        virtual void vfunc_82();
+        virtual void vfunc_83();
+        virtual void vfunc_84();
+        virtual void vfunc_85();
+        virtual void vfunc_86();
+        virtual void vfunc_87();
+        virtual void vfunc_88();
+        virtual void vfunc_89();
+        virtual void vfunc_90();
+        virtual void vfunc_91();
+        virtual void vfunc_92();
+        virtual void vfunc_93();
+        virtual void vfunc_94();
+        virtual void vfunc_95();
+        virtual void vfunc_96();
+        virtual void vfunc_97();
+        virtual void vfunc_98();
+        virtual void vfunc_99();
+        virtual void vfunc_100();
+        virtual void vfunc_101();
+        virtual void vfunc_102();
+        virtual void vfunc_103();
+        virtual void vfunc_104();
+        virtual void vfunc_105();
+        virtual void vfunc_106();
+        virtual void vfunc_107();
+        virtual void vfunc_108();
+        virtual void vfunc_109();
+        virtual void vfunc_110();
+        virtual void vfunc_111();
+        virtual void vfunc_112();
+        virtual void vfunc_113();
+        virtual void vfunc_114();
+        virtual void vfunc_115();
+        virtual void vfunc_116();
+        virtual void vfunc_117();
+        virtual void vfunc_118();
+        virtual void vfunc_119();
+        virtual void vfunc_120();
+        virtual void vfunc_121();
+        virtual void vfunc_122();
+        virtual void vfunc_123();
+        virtual void vfunc_124();
+        virtual void vfunc_125();
+        virtual void vfunc_126();
+        virtual void vfunc_127();
+        virtual void vfunc_128();
+        virtual void vfunc_129();
+        virtual void vfunc_130();
+        void sub_00659120(float a, float b, float c, float d);
+        char m_pad04[8];
+        d3dContext_Matrix m_Field0C;            // +0x0C
+        d3dContext_Matrix m_Field4C;            // +0x4C
+        d3dContext_Matrix m_Field8C;            // +0x8C
+        char m_padCC[0x58];
+        d3dContext_MatrixStack* m_Field124[10]; // +0x124
+        d3dContext_ClearState* m_Field14C;      // +0x14C
+        char m_pad150[4];
+        d3dContext_LightState* m_Field154;      // +0x154
+        d3dContext_Three* m_Field158;           // +0x158 fog
+        d3dContext_Three* m_Field15C;           // +0x15C
+        char m_pad160[0xA8];
+        unsigned int m_Field208;                // +0x208
+        char m_pad20C[0xC];
+        d3dContext_Part218* m_Field218;         // +0x218
+        char m_pad21C[0x14];
+        IDirect3DDevice9* m_Field230;           // +0x230 the device
+        char m_pad234[4];
+        d3dContext_Viewport m_Field238;         // +0x238
+        char m_pad250[0x298];
+        __int64 m_Field4E8;                     // +0x4E8
+        float m_Field4F0;                       // +0x4F0
+    };
+}
+
+void pure3d::d3dContext::sub_00659120(float a, float b, float c, float d)
+{
+    d3dContext_Four* four = &m_Field14C->m_Field14;
+    four->m_Field00 = a;
+    four->m_Field04 = b;
+    four->m_Field08 = c;
+    four->m_Field0C = d;
+    vfunc_130();
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::d3dContext::vfunc_29 (0x00659150, 63 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: pure3d::d3dContext slot 29: writes the four values at +0x14 of the block +0x14C to the four places given (label: get context camera window).
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00659150.cpp --va 0x00659150 --bin pc --match sub_00659150
+// bin: pc
+// va: 0x00659150
+// what: pure3d::d3dContext slot 29: writes the four values at +0x14 of the block +0x14C to the four places given (label: get context camera window).
+// unit: pure3d::d3dContext (PC only code: Direct3D 9); class from RTTI, slot as in the PC list
+// names: ScarfaceRecomp Pure3D recovery (DXcool223_DX)
+// tool: claude-fable-5-2
+
+// The part of the Direct3D 9 device interface these functions use; method numbers as in the DirectX 9 SDK header.
+struct IDirect3DDevice9
+{
+    virtual long __stdcall Slot00() = 0;
+    virtual long __stdcall Slot01() = 0;
+    virtual long __stdcall Slot02() = 0;
+    virtual long __stdcall Slot03() = 0;
+    virtual long __stdcall Slot04() = 0;
+    virtual long __stdcall Slot05() = 0;
+    virtual long __stdcall Slot06() = 0;
+    virtual long __stdcall Slot07() = 0;
+    virtual long __stdcall Slot08() = 0;
+    virtual long __stdcall Slot09() = 0;
+    virtual long __stdcall Slot10() = 0;
+    virtual long __stdcall Slot11() = 0;
+    virtual long __stdcall Slot12() = 0;
+    virtual long __stdcall Slot13() = 0;
+    virtual long __stdcall Slot14() = 0;
+    virtual long __stdcall Slot15() = 0;
+    virtual long __stdcall Slot16() = 0;
+    virtual long __stdcall Slot17() = 0;
+    virtual long __stdcall Slot18() = 0;
+    virtual long __stdcall Slot19() = 0;
+    virtual long __stdcall Slot20() = 0;
+    virtual long __stdcall Slot21() = 0;
+    virtual long __stdcall Slot22() = 0;
+    virtual long __stdcall Slot23() = 0;
+    virtual long __stdcall Slot24() = 0;
+    virtual long __stdcall Slot25() = 0;
+    virtual long __stdcall Slot26() = 0;
+    virtual long __stdcall Slot27() = 0;
+    virtual long __stdcall Slot28() = 0;
+    virtual long __stdcall Slot29() = 0;
+    virtual long __stdcall Slot30() = 0;
+    virtual long __stdcall Slot31() = 0;
+    virtual long __stdcall Slot32() = 0;
+    virtual long __stdcall Slot33() = 0;
+    virtual long __stdcall Slot34() = 0;
+    virtual long __stdcall Slot35() = 0;
+    virtual long __stdcall Slot36() = 0;
+    virtual long __stdcall Slot37() = 0;
+    virtual long __stdcall Slot38() = 0;
+    virtual long __stdcall Slot39() = 0;
+    virtual long __stdcall Slot40() = 0;
+    virtual long __stdcall Slot41() = 0;
+    virtual long __stdcall EndScene() = 0;
+    virtual long __stdcall Slot43() = 0;
+    virtual long __stdcall SetTransform(unsigned int state, const void* matrix) = 0;
+    virtual long __stdcall Slot45() = 0;
+    virtual long __stdcall Slot46() = 0;
+    virtual long __stdcall SetViewport(const void* viewport) = 0;
+    virtual long __stdcall Slot48() = 0;
+    virtual long __stdcall Slot49() = 0;
+    virtual long __stdcall Slot50() = 0;
+    virtual long __stdcall Slot51() = 0;
+    virtual long __stdcall Slot52() = 0;
+    virtual long __stdcall Slot53() = 0;
+    virtual long __stdcall Slot54() = 0;
+    virtual long __stdcall Slot55() = 0;
+    virtual long __stdcall Slot56() = 0;
+    virtual long __stdcall SetRenderState(unsigned int state, unsigned int value) = 0;
+};
+
+namespace pure3d
+{
+    struct d3dContext_Colour
+    {
+        d3dContext_Colour(unsigned int value) : m_Field00(value) {}
+        d3dContext_Colour(const d3dContext_Colour& other) : m_Field00(other.m_Field00) {}
+        unsigned int m_Field00;
+    };
+
+    struct d3dContext_Matrix
+    {
+        void sub_006614D0(const d3dContext_Matrix* a, const d3dContext_Matrix* b);
+        void sub_006608C0();   // identity
+        float m_Field00[16];
+    };
+
+    // One matrix stack: +8 the index of the top, +0xC the matrices.
+    struct d3dContext_MatrixStack
+    {
+        char m_pad00[8];
+        int m_Field08;                 // +0x08
+        d3dContext_Matrix* m_Field0C;  // +0x0C
+    };
+
+    // One of the eight lights, 0x7C bytes.
+    struct d3dContext_Vector
+    {
+        float x, y, z;
+    };
+
+    struct d3dContext_Light
+    {
+        d3dContext_Vector m_Field00;   // +0x00 position
+        char m_pad0C[0x14];
+        d3dContext_Vector m_Field20;   // +0x20 direction
+        char m_pad2C[0x28];
+        float m_Field54;      // +0x54 range
+        float m_Field58, m_Field5C, m_Field60;   // +0x58 attenuation
+        float m_Field64, m_Field68, m_Field6C;   // +0x64 cone
+        int m_Field70;        // +0x70 type
+        d3dContext_Colour m_Field74;   // +0x74 colour
+        bool m_Field78;       // +0x78 enabled
+    };
+
+    // What +0x154 points at: eight lights from +4, the ambient colour behind them.
+    struct d3dContext_LightState
+    {
+        int m_Field00;
+        d3dContext_Light m_Field04[8];     // +0x04
+        d3dContext_Colour m_Field3E4;      // +0x3E4
+    };
+
+    struct d3dContext_Four
+    {
+        float m_Field00, m_Field04, m_Field08, m_Field0C;
+    };
+
+    struct d3dContext_ClearState
+    {
+        char m_pad00[0x10];
+        int m_Field10;              // +0x10
+        d3dContext_Four m_Field14;  // +0x14 camera window
+        d3dContext_Four m_Field24;  // +0x24 camera frustum
+    };
+
+    struct d3dContext_Bytes
+    {
+        char m_pad00[0x18];
+        unsigned char m_Field18, m_Field19, m_Field1A, m_Field1B;   // +0x18
+    };
+
+    struct d3dContext_Three
+    {
+        char m_pad00[8];
+        int m_Field08, m_Field0C, m_Field10;   // +0x08
+        char m_pad14[4];
+        int m_Field18, m_Field1C, m_Field20;   // +0x18
+    };
+
+    // The viewport handed to the device: x, y, width, height, nearest and farthest depth.
+    struct d3dContext_Viewport
+    {
+        unsigned int m_Field00[4];
+        float m_Field10;   // +0x10
+        float m_Field14;   // +0x14
+    };
+
+    class d3dContext_Part218
+    {
+    public:
+        void sub_00649640();
+    };
+
+    // The Direct3D 9 drawing context of the PC build (class name from the game's type information).
+    class d3dContext
+    {
+    public:
+        virtual void vfunc_00();
+        void sub_00659150(float* a, float* b, float* c, float* d);
+        char m_pad04[8];
+        d3dContext_Matrix m_Field0C;            // +0x0C
+        d3dContext_Matrix m_Field4C;            // +0x4C
+        d3dContext_Matrix m_Field8C;            // +0x8C
+        d3dContext_Matrix m_FieldCC;            // +0xCC
+        char m_pad10C[0x18];
+        d3dContext_MatrixStack* m_Field124[10]; // +0x124
+        d3dContext_ClearState* m_Field14C;      // +0x14C
+        d3dContext_Bytes* m_Field150;           // +0x150
+        d3dContext_LightState* m_Field154;      // +0x154
+        d3dContext_Three* m_Field158;           // +0x158 fog
+        d3dContext_Three* m_Field15C;           // +0x15C
+        char m_pad160[0xA8];
+        unsigned int m_Field208;                // +0x208
+        char m_pad20C;
+        bool m_Field20D;                        // +0x20D
+        char m_pad20E[2];
+        float m_Field210;                       // +0x210
+        char m_pad214[4];
+        d3dContext_Part218* m_Field218;         // +0x218
+        char m_pad21C[0x14];
+        IDirect3DDevice9* m_Field230;           // +0x230 the device
+        char m_pad234[4];
+        d3dContext_Viewport m_Field238;         // +0x238
+        char m_pad250[0x88];
+        d3dContext_Matrix m_Field2D8[8];        // +0x2D8 one per light
+        bool m_Field4D8[8];                     // +0x4D8
+        bool m_Field4E0;                        // +0x4E0
+        char m_pad4E1[7];
+        __int64 m_Field4E8;                     // +0x4E8
+        float m_Field4F0;                       // +0x4F0
+    };
+}
+
+void pure3d::d3dContext::sub_00659150(float* a, float* b, float* c, float* d)
+{
+    *a = m_Field14C->m_Field14.m_Field00;
+    *b = m_Field14C->m_Field14.m_Field04;
+    *c = m_Field14C->m_Field14.m_Field08;
+    *d = m_Field14C->m_Field14.m_Field0C;
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::d3dContext::vfunc_30 (0x00659190, 47 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: pure3d::d3dContext slot 30: stores four values at +0x24 of the block +0x14C, then slot 130 (label: set context camera frustum).
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00659190.cpp --va 0x00659190 --bin pc --match sub_00659190
+// bin: pc
+// va: 0x00659190
+// what: pure3d::d3dContext slot 30: stores four values at +0x24 of the block +0x14C, then slot 130 (label: set context camera frustum).
+// unit: pure3d::d3dContext (PC only code: Direct3D 9); class from RTTI, slot as in the PC list
+// names: ScarfaceRecomp Pure3D recovery (DXcool223_DX)
+// tool: claude-fable-5-2
+
+// The part of the Direct3D 9 device interface these functions use; method numbers as in the DirectX 9 SDK header.
+struct IDirect3DDevice9
+{
+    virtual long __stdcall Slot00() = 0;
+    virtual long __stdcall Slot01() = 0;
+    virtual long __stdcall Slot02() = 0;
+    virtual long __stdcall Slot03() = 0;
+    virtual long __stdcall Slot04() = 0;
+    virtual long __stdcall Slot05() = 0;
+    virtual long __stdcall Slot06() = 0;
+    virtual long __stdcall Slot07() = 0;
+    virtual long __stdcall Slot08() = 0;
+    virtual long __stdcall Slot09() = 0;
+    virtual long __stdcall Slot10() = 0;
+    virtual long __stdcall Slot11() = 0;
+    virtual long __stdcall Slot12() = 0;
+    virtual long __stdcall Slot13() = 0;
+    virtual long __stdcall Slot14() = 0;
+    virtual long __stdcall Slot15() = 0;
+    virtual long __stdcall Slot16() = 0;
+    virtual long __stdcall Slot17() = 0;
+    virtual long __stdcall Slot18() = 0;
+    virtual long __stdcall Slot19() = 0;
+    virtual long __stdcall Slot20() = 0;
+    virtual long __stdcall Slot21() = 0;
+    virtual long __stdcall Slot22() = 0;
+    virtual long __stdcall Slot23() = 0;
+    virtual long __stdcall Slot24() = 0;
+    virtual long __stdcall Slot25() = 0;
+    virtual long __stdcall Slot26() = 0;
+    virtual long __stdcall Slot27() = 0;
+    virtual long __stdcall Slot28() = 0;
+    virtual long __stdcall Slot29() = 0;
+    virtual long __stdcall Slot30() = 0;
+    virtual long __stdcall Slot31() = 0;
+    virtual long __stdcall Slot32() = 0;
+    virtual long __stdcall Slot33() = 0;
+    virtual long __stdcall Slot34() = 0;
+    virtual long __stdcall Slot35() = 0;
+    virtual long __stdcall Slot36() = 0;
+    virtual long __stdcall Slot37() = 0;
+    virtual long __stdcall Slot38() = 0;
+    virtual long __stdcall Slot39() = 0;
+    virtual long __stdcall Slot40() = 0;
+    virtual long __stdcall Slot41() = 0;
+    virtual long __stdcall EndScene() = 0;
+    virtual long __stdcall Slot43() = 0;
+    virtual long __stdcall SetTransform(unsigned int state, const void* matrix) = 0;
+    virtual long __stdcall Slot45() = 0;
+    virtual long __stdcall Slot46() = 0;
+    virtual long __stdcall SetViewport(const void* viewport) = 0;
+    virtual long __stdcall Slot48() = 0;
+    virtual long __stdcall Slot49() = 0;
+    virtual long __stdcall Slot50() = 0;
+    virtual long __stdcall Slot51() = 0;
+    virtual long __stdcall Slot52() = 0;
+    virtual long __stdcall Slot53() = 0;
+    virtual long __stdcall Slot54() = 0;
+    virtual long __stdcall Slot55() = 0;
+    virtual long __stdcall Slot56() = 0;
+    virtual long __stdcall SetRenderState(unsigned int state, unsigned int value) = 0;
+};
+
+namespace pure3d
+{
+    struct d3dContext_Colour
+    {
+        d3dContext_Colour(unsigned int value) : m_Field00(value) {}
+        d3dContext_Colour(const d3dContext_Colour& other) : m_Field00(other.m_Field00) {}
+        unsigned int m_Field00;
+    };
+
+    struct d3dContext_Matrix
+    {
+        void sub_006614D0(const d3dContext_Matrix* a, const d3dContext_Matrix* b);
+        void sub_006608C0();   // identity
+        float m_Field00[16];
+    };
+
+    // One matrix stack: +8 the index of the top, +0xC the matrices.
+    struct d3dContext_MatrixStack
+    {
+        char m_pad00[8];
+        int m_Field08;                 // +0x08
+        d3dContext_Matrix* m_Field0C;  // +0x0C
+    };
+
+    // One of the eight lights, 0x7C bytes.
+    struct d3dContext_Light
+    {
+        char m_pad00[0x54];
+        float m_Field54;      // +0x54 range
+        char m_pad58[0x18];
+        int m_Field70;        // +0x70 type
+        d3dContext_Colour m_Field74;   // +0x74 colour
+        bool m_Field78;       // +0x78 enabled
+    };
+
+    // What +0x154 points at: eight lights from +4, the ambient colour behind them.
+    struct d3dContext_LightState
+    {
+        int m_Field00;
+        d3dContext_Light m_Field04[8];     // +0x04
+        d3dContext_Colour m_Field3E4;      // +0x3E4
+    };
+
+    struct d3dContext_Four
+    {
+        float m_Field00, m_Field04, m_Field08, m_Field0C;
+    };
+
+    struct d3dContext_ClearState
+    {
+        char m_pad00[0x10];
+        int m_Field10;              // +0x10
+        d3dContext_Four m_Field14;  // +0x14 camera window
+        d3dContext_Four m_Field24;  // +0x24 camera frustum
+    };
+
+    struct d3dContext_Three
+    {
+        char m_pad00[8];
+        int m_Field08, m_Field0C, m_Field10;   // +0x08
+        char m_pad14[4];
+        int m_Field18, m_Field1C, m_Field20;   // +0x18
+    };
+
+    // The viewport handed to the device: x, y, width, height, nearest and farthest depth.
+    struct d3dContext_Viewport
+    {
+        unsigned int m_Field00[4];
+        float m_Field10;   // +0x10
+        float m_Field14;   // +0x14
+    };
+
+    class d3dContext_Part218
+    {
+    public:
+        void sub_00649640();
+    };
+
+    // The Direct3D 9 drawing context of the PC build (class name from the game's type information).
+    class d3dContext
+    {
+    public:
+        virtual void vfunc_00();
+        virtual void vfunc_01();
+        virtual void vfunc_02();
+        virtual void vfunc_03();
+        virtual void vfunc_04();
+        virtual void vfunc_05();
+        virtual void vfunc_06();
+        virtual void vfunc_07();
+        virtual void vfunc_08();
+        virtual void vfunc_09();
+        virtual void vfunc_10();
+        virtual void vfunc_11();
+        virtual void vfunc_12();
+        virtual void vfunc_13();
+        virtual void vfunc_14();
+        virtual void vfunc_15();
+        virtual void vfunc_16();
+        virtual void vfunc_17();
+        virtual void vfunc_18();
+        virtual void vfunc_19();
+        virtual void vfunc_20();
+        virtual void vfunc_21();
+        virtual void vfunc_22();
+        virtual void vfunc_23();
+        virtual void vfunc_24();
+        virtual void vfunc_25();
+        virtual void vfunc_26();
+        virtual void vfunc_27();
+        virtual void vfunc_28();
+        virtual void vfunc_29();
+        virtual void vfunc_30();
+        virtual void vfunc_31();
+        virtual void vfunc_32();
+        virtual void vfunc_33();
+        virtual void vfunc_34();
+        virtual void vfunc_35();
+        virtual void vfunc_36();
+        virtual void vfunc_37();
+        virtual void vfunc_38();
+        virtual void vfunc_39();
+        virtual void vfunc_40();
+        virtual void vfunc_41();
+        virtual void vfunc_42();
+        virtual void vfunc_43();
+        virtual void vfunc_44();
+        virtual void vfunc_45();
+        virtual void vfunc_46();
+        virtual void vfunc_47();
+        virtual void vfunc_48();
+        virtual void vfunc_49();
+        virtual void vfunc_50();
+        virtual void vfunc_51();
+        virtual void vfunc_52();
+        virtual void vfunc_53();
+        virtual void vfunc_54();
+        virtual void vfunc_55();
+        virtual void vfunc_56();
+        virtual void vfunc_57();
+        virtual void vfunc_58();
+        virtual void vfunc_59();
+        virtual void vfunc_60();
+        virtual void vfunc_61();
+        virtual void vfunc_62();
+        virtual void vfunc_63();
+        virtual void vfunc_64();
+        virtual void vfunc_65();
+        virtual void vfunc_66();
+        virtual void vfunc_67();
+        virtual void vfunc_68();
+        virtual void vfunc_69();
+        virtual void vfunc_70();
+        virtual void vfunc_71();
+        virtual void vfunc_72();
+        virtual void vfunc_73();
+        virtual void vfunc_74();
+        virtual void vfunc_75();
+        virtual void vfunc_76();
+        virtual void vfunc_77();
+        virtual void vfunc_78();
+        virtual void vfunc_79();
+        virtual void vfunc_80();
+        virtual void vfunc_81();
+        virtual void vfunc_82();
+        virtual void vfunc_83();
+        virtual void vfunc_84();
+        virtual void vfunc_85();
+        virtual void vfunc_86();
+        virtual void vfunc_87();
+        virtual void vfunc_88();
+        virtual void vfunc_89();
+        virtual void vfunc_90();
+        virtual void vfunc_91();
+        virtual void vfunc_92();
+        virtual void vfunc_93();
+        virtual void vfunc_94();
+        virtual void vfunc_95();
+        virtual void vfunc_96();
+        virtual void vfunc_97();
+        virtual void vfunc_98();
+        virtual void vfunc_99();
+        virtual void vfunc_100();
+        virtual void vfunc_101();
+        virtual void vfunc_102();
+        virtual void vfunc_103();
+        virtual void vfunc_104();
+        virtual void vfunc_105();
+        virtual void vfunc_106();
+        virtual void vfunc_107();
+        virtual void vfunc_108();
+        virtual void vfunc_109();
+        virtual void vfunc_110();
+        virtual void vfunc_111();
+        virtual void vfunc_112();
+        virtual void vfunc_113();
+        virtual void vfunc_114();
+        virtual void vfunc_115();
+        virtual void vfunc_116();
+        virtual void vfunc_117();
+        virtual void vfunc_118();
+        virtual void vfunc_119();
+        virtual void vfunc_120();
+        virtual void vfunc_121();
+        virtual void vfunc_122();
+        virtual void vfunc_123();
+        virtual void vfunc_124();
+        virtual void vfunc_125();
+        virtual void vfunc_126();
+        virtual void vfunc_127();
+        virtual void vfunc_128();
+        virtual void vfunc_129();
+        virtual void vfunc_130();
+        void sub_00659190(float a, float b, float c, float d);
+        char m_pad04[8];
+        d3dContext_Matrix m_Field0C;            // +0x0C
+        d3dContext_Matrix m_Field4C;            // +0x4C
+        d3dContext_Matrix m_Field8C;            // +0x8C
+        char m_padCC[0x58];
+        d3dContext_MatrixStack* m_Field124[10]; // +0x124
+        d3dContext_ClearState* m_Field14C;      // +0x14C
+        char m_pad150[4];
+        d3dContext_LightState* m_Field154;      // +0x154
+        d3dContext_Three* m_Field158;           // +0x158 fog
+        d3dContext_Three* m_Field15C;           // +0x15C
+        char m_pad160[0xA8];
+        unsigned int m_Field208;                // +0x208
+        char m_pad20C[0xC];
+        d3dContext_Part218* m_Field218;         // +0x218
+        char m_pad21C[0x14];
+        IDirect3DDevice9* m_Field230;           // +0x230 the device
+        char m_pad234[4];
+        d3dContext_Viewport m_Field238;         // +0x238
+        char m_pad250[0x298];
+        __int64 m_Field4E8;                     // +0x4E8
+        float m_Field4F0;                       // +0x4F0
+    };
+}
+
+void pure3d::d3dContext::sub_00659190(float a, float b, float c, float d)
+{
+    d3dContext_Four* four = &m_Field14C->m_Field24;
+    four->m_Field00 = a;
+    four->m_Field04 = b;
+    four->m_Field08 = c;
+    four->m_Field0C = d;
+    vfunc_130();
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::d3dContext::vfunc_31 (0x006591C0, 63 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: pure3d::d3dContext slot 31: writes the four values at +0x24 of the block +0x14C to the four places given (label: get context camera frustum).
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_006591C0.cpp --va 0x006591C0 --bin pc --match sub_006591C0
+// bin: pc
+// va: 0x006591C0
+// what: pure3d::d3dContext slot 31: writes the four values at +0x24 of the block +0x14C to the four places given (label: get context camera frustum).
+// unit: pure3d::d3dContext (PC only code: Direct3D 9); class from RTTI, slot as in the PC list
+// names: ScarfaceRecomp Pure3D recovery (DXcool223_DX)
+// tool: claude-fable-5-2
+
+// The part of the Direct3D 9 device interface these functions use; method numbers as in the DirectX 9 SDK header.
+struct IDirect3DDevice9
+{
+    virtual long __stdcall Slot00() = 0;
+    virtual long __stdcall Slot01() = 0;
+    virtual long __stdcall Slot02() = 0;
+    virtual long __stdcall Slot03() = 0;
+    virtual long __stdcall Slot04() = 0;
+    virtual long __stdcall Slot05() = 0;
+    virtual long __stdcall Slot06() = 0;
+    virtual long __stdcall Slot07() = 0;
+    virtual long __stdcall Slot08() = 0;
+    virtual long __stdcall Slot09() = 0;
+    virtual long __stdcall Slot10() = 0;
+    virtual long __stdcall Slot11() = 0;
+    virtual long __stdcall Slot12() = 0;
+    virtual long __stdcall Slot13() = 0;
+    virtual long __stdcall Slot14() = 0;
+    virtual long __stdcall Slot15() = 0;
+    virtual long __stdcall Slot16() = 0;
+    virtual long __stdcall Slot17() = 0;
+    virtual long __stdcall Slot18() = 0;
+    virtual long __stdcall Slot19() = 0;
+    virtual long __stdcall Slot20() = 0;
+    virtual long __stdcall Slot21() = 0;
+    virtual long __stdcall Slot22() = 0;
+    virtual long __stdcall Slot23() = 0;
+    virtual long __stdcall Slot24() = 0;
+    virtual long __stdcall Slot25() = 0;
+    virtual long __stdcall Slot26() = 0;
+    virtual long __stdcall Slot27() = 0;
+    virtual long __stdcall Slot28() = 0;
+    virtual long __stdcall Slot29() = 0;
+    virtual long __stdcall Slot30() = 0;
+    virtual long __stdcall Slot31() = 0;
+    virtual long __stdcall Slot32() = 0;
+    virtual long __stdcall Slot33() = 0;
+    virtual long __stdcall Slot34() = 0;
+    virtual long __stdcall Slot35() = 0;
+    virtual long __stdcall Slot36() = 0;
+    virtual long __stdcall Slot37() = 0;
+    virtual long __stdcall Slot38() = 0;
+    virtual long __stdcall Slot39() = 0;
+    virtual long __stdcall Slot40() = 0;
+    virtual long __stdcall Slot41() = 0;
+    virtual long __stdcall EndScene() = 0;
+    virtual long __stdcall Slot43() = 0;
+    virtual long __stdcall SetTransform(unsigned int state, const void* matrix) = 0;
+    virtual long __stdcall Slot45() = 0;
+    virtual long __stdcall Slot46() = 0;
+    virtual long __stdcall SetViewport(const void* viewport) = 0;
+    virtual long __stdcall Slot48() = 0;
+    virtual long __stdcall Slot49() = 0;
+    virtual long __stdcall Slot50() = 0;
+    virtual long __stdcall Slot51() = 0;
+    virtual long __stdcall Slot52() = 0;
+    virtual long __stdcall Slot53() = 0;
+    virtual long __stdcall Slot54() = 0;
+    virtual long __stdcall Slot55() = 0;
+    virtual long __stdcall Slot56() = 0;
+    virtual long __stdcall SetRenderState(unsigned int state, unsigned int value) = 0;
+};
+
+namespace pure3d
+{
+    struct d3dContext_Colour
+    {
+        d3dContext_Colour(unsigned int value) : m_Field00(value) {}
+        d3dContext_Colour(const d3dContext_Colour& other) : m_Field00(other.m_Field00) {}
+        unsigned int m_Field00;
+    };
+
+    struct d3dContext_Matrix
+    {
+        void sub_006614D0(const d3dContext_Matrix* a, const d3dContext_Matrix* b);
+        void sub_006608C0();   // identity
+        float m_Field00[16];
+    };
+
+    // One matrix stack: +8 the index of the top, +0xC the matrices.
+    struct d3dContext_MatrixStack
+    {
+        char m_pad00[8];
+        int m_Field08;                 // +0x08
+        d3dContext_Matrix* m_Field0C;  // +0x0C
+    };
+
+    // One of the eight lights, 0x7C bytes.
+    struct d3dContext_Vector
+    {
+        float x, y, z;
+    };
+
+    struct d3dContext_Light
+    {
+        d3dContext_Vector m_Field00;   // +0x00 position
+        char m_pad0C[0x14];
+        d3dContext_Vector m_Field20;   // +0x20 direction
+        char m_pad2C[0x28];
+        float m_Field54;      // +0x54 range
+        float m_Field58, m_Field5C, m_Field60;   // +0x58 attenuation
+        float m_Field64, m_Field68, m_Field6C;   // +0x64 cone
+        int m_Field70;        // +0x70 type
+        d3dContext_Colour m_Field74;   // +0x74 colour
+        bool m_Field78;       // +0x78 enabled
+    };
+
+    // What +0x154 points at: eight lights from +4, the ambient colour behind them.
+    struct d3dContext_LightState
+    {
+        int m_Field00;
+        d3dContext_Light m_Field04[8];     // +0x04
+        d3dContext_Colour m_Field3E4;      // +0x3E4
+    };
+
+    struct d3dContext_Four
+    {
+        float m_Field00, m_Field04, m_Field08, m_Field0C;
+    };
+
+    struct d3dContext_ClearState
+    {
+        char m_pad00[0x10];
+        int m_Field10;              // +0x10
+        d3dContext_Four m_Field14;  // +0x14 camera window
+        d3dContext_Four m_Field24;  // +0x24 camera frustum
+    };
+
+    struct d3dContext_Bytes
+    {
+        char m_pad00[0x18];
+        unsigned char m_Field18, m_Field19, m_Field1A, m_Field1B;   // +0x18
+    };
+
+    struct d3dContext_Three
+    {
+        char m_pad00[8];
+        int m_Field08, m_Field0C, m_Field10;   // +0x08
+        char m_pad14[4];
+        int m_Field18, m_Field1C, m_Field20;   // +0x18
+    };
+
+    // The viewport handed to the device: x, y, width, height, nearest and farthest depth.
+    struct d3dContext_Viewport
+    {
+        unsigned int m_Field00[4];
+        float m_Field10;   // +0x10
+        float m_Field14;   // +0x14
+    };
+
+    class d3dContext_Part218
+    {
+    public:
+        void sub_00649640();
+    };
+
+    // The Direct3D 9 drawing context of the PC build (class name from the game's type information).
+    class d3dContext
+    {
+    public:
+        virtual void vfunc_00();
+        void sub_006591C0(float* a, float* b, float* c, float* d);
+        char m_pad04[8];
+        d3dContext_Matrix m_Field0C;            // +0x0C
+        d3dContext_Matrix m_Field4C;            // +0x4C
+        d3dContext_Matrix m_Field8C;            // +0x8C
+        d3dContext_Matrix m_FieldCC;            // +0xCC
+        char m_pad10C[0x18];
+        d3dContext_MatrixStack* m_Field124[10]; // +0x124
+        d3dContext_ClearState* m_Field14C;      // +0x14C
+        d3dContext_Bytes* m_Field150;           // +0x150
+        d3dContext_LightState* m_Field154;      // +0x154
+        d3dContext_Three* m_Field158;           // +0x158 fog
+        d3dContext_Three* m_Field15C;           // +0x15C
+        char m_pad160[0xA8];
+        unsigned int m_Field208;                // +0x208
+        char m_pad20C;
+        bool m_Field20D;                        // +0x20D
+        char m_pad20E[2];
+        float m_Field210;                       // +0x210
+        char m_pad214[4];
+        d3dContext_Part218* m_Field218;         // +0x218
+        char m_pad21C[0x14];
+        IDirect3DDevice9* m_Field230;           // +0x230 the device
+        char m_pad234[4];
+        d3dContext_Viewport m_Field238;         // +0x238
+        char m_pad250[0x88];
+        d3dContext_Matrix m_Field2D8[8];        // +0x2D8 one per light
+        bool m_Field4D8[8];                     // +0x4D8
+        bool m_Field4E0;                        // +0x4E0
+        char m_pad4E1[7];
+        __int64 m_Field4E8;                     // +0x4E8
+        float m_Field4F0;                       // +0x4F0
+    };
+}
+
+void pure3d::d3dContext::sub_006591C0(float* a, float* b, float* c, float* d)
+{
+    *a = m_Field14C->m_Field24.m_Field00;
+    *b = m_Field14C->m_Field24.m_Field04;
+    *c = m_Field14C->m_Field24.m_Field08;
+    *d = m_Field14C->m_Field24.m_Field0C;
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::d3dContext::vfunc_44 (0x00659430, 21 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: pure3d::d3dContext slot 44: returns the ambient colour (+0x3E4 of the block +0x154) by value (label: get context ambient light).
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00659430.cpp --va 0x00659430 --bin pc --match sub_00659430
+// bin: pc
+// va: 0x00659430
+// what: pure3d::d3dContext slot 44: returns the ambient colour (+0x3E4 of the block +0x154) by value (label: get context ambient light).
+// unit: pure3d::d3dContext (PC only code: Direct3D 9); class from RTTI, slot as in the PC list
+// names: ScarfaceRecomp Pure3D recovery (DXcool223_DX)
+// tool: claude-fable-5-2
+
+// The part of the Direct3D 9 device interface these functions use; method numbers as in the DirectX 9 SDK header.
+struct IDirect3DDevice9
+{
+    virtual long __stdcall Slot00() = 0;
+    virtual long __stdcall Slot01() = 0;
+    virtual long __stdcall Slot02() = 0;
+    virtual long __stdcall Slot03() = 0;
+    virtual long __stdcall Slot04() = 0;
+    virtual long __stdcall Slot05() = 0;
+    virtual long __stdcall Slot06() = 0;
+    virtual long __stdcall Slot07() = 0;
+    virtual long __stdcall Slot08() = 0;
+    virtual long __stdcall Slot09() = 0;
+    virtual long __stdcall Slot10() = 0;
+    virtual long __stdcall Slot11() = 0;
+    virtual long __stdcall Slot12() = 0;
+    virtual long __stdcall Slot13() = 0;
+    virtual long __stdcall Slot14() = 0;
+    virtual long __stdcall Slot15() = 0;
+    virtual long __stdcall Slot16() = 0;
+    virtual long __stdcall Slot17() = 0;
+    virtual long __stdcall Slot18() = 0;
+    virtual long __stdcall Slot19() = 0;
+    virtual long __stdcall Slot20() = 0;
+    virtual long __stdcall Slot21() = 0;
+    virtual long __stdcall Slot22() = 0;
+    virtual long __stdcall Slot23() = 0;
+    virtual long __stdcall Slot24() = 0;
+    virtual long __stdcall Slot25() = 0;
+    virtual long __stdcall Slot26() = 0;
+    virtual long __stdcall Slot27() = 0;
+    virtual long __stdcall Slot28() = 0;
+    virtual long __stdcall Slot29() = 0;
+    virtual long __stdcall Slot30() = 0;
+    virtual long __stdcall Slot31() = 0;
+    virtual long __stdcall Slot32() = 0;
+    virtual long __stdcall Slot33() = 0;
+    virtual long __stdcall Slot34() = 0;
+    virtual long __stdcall Slot35() = 0;
+    virtual long __stdcall Slot36() = 0;
+    virtual long __stdcall Slot37() = 0;
+    virtual long __stdcall Slot38() = 0;
+    virtual long __stdcall Slot39() = 0;
+    virtual long __stdcall Slot40() = 0;
+    virtual long __stdcall Slot41() = 0;
+    virtual long __stdcall EndScene() = 0;
+    virtual long __stdcall Slot43() = 0;
+    virtual long __stdcall Slot44() = 0;
+    virtual long __stdcall Slot45() = 0;
+    virtual long __stdcall Slot46() = 0;
+    virtual long __stdcall Slot47() = 0;
+    virtual long __stdcall Slot48() = 0;
+    virtual long __stdcall Slot49() = 0;
+    virtual long __stdcall Slot50() = 0;
+    virtual long __stdcall Slot51() = 0;
+    virtual long __stdcall Slot52() = 0;
+    virtual long __stdcall Slot53() = 0;
+    virtual long __stdcall Slot54() = 0;
+    virtual long __stdcall Slot55() = 0;
+    virtual long __stdcall Slot56() = 0;
+    virtual long __stdcall SetRenderState(unsigned int state, unsigned int value) = 0;
+};
+
+namespace pure3d
+{
+    struct d3dContext_Colour
+    {
+        d3dContext_Colour(const d3dContext_Colour& other) : m_Field00(other.m_Field00) {}
+        unsigned int m_Field00;
+    };
+
+    struct d3dContext_Matrix
+    {
+        void sub_006614D0(const d3dContext_Matrix* a, const d3dContext_Matrix* b);
+        float m_Field00[16];
+    };
+
+    // One matrix stack: +8 the index of the top, +0xC the matrices.
+    struct d3dContext_MatrixStack
+    {
+        char m_pad00[8];
+        int m_Field08;                 // +0x08
+        d3dContext_Matrix* m_Field0C;  // +0x0C
+    };
+
+    // One of the eight lights, 0x7C bytes.
+    struct d3dContext_Light
+    {
+        char m_pad00[0x54];
+        float m_Field54;      // +0x54 range
+        char m_pad58[0x18];
+        int m_Field70;        // +0x70 type
+        char m_pad74[4];
+        bool m_Field78;       // +0x78 enabled
+    };
+
+    // What +0x154 points at: eight lights from +4, the ambient colour behind them.
+    struct d3dContext_LightState
+    {
+        int m_Field00;
+        d3dContext_Light m_Field04[8];     // +0x04
+        d3dContext_Colour m_Field3E4;      // +0x3E4
+    };
+
+    struct d3dContext_ClearState
+    {
+        char m_pad00[0x10];
+        int m_Field10;   // +0x10
+    };
+
+    class d3dContext_Part218
+    {
+    public:
+        void sub_00649640();
+    };
+
+    // The Direct3D 9 drawing context of the PC build (class name from the game's type information).
+    class d3dContext
+    {
+    public:
+        virtual void vfunc_00();
+        d3dContext_Colour sub_00659430();
+        char m_pad04[8];
+        d3dContext_Matrix m_Field0C;            // +0x0C
+        d3dContext_Matrix m_Field4C;            // +0x4C
+        d3dContext_Matrix m_Field8C;            // +0x8C
+        char m_padCC[0x58];
+        d3dContext_MatrixStack* m_Field124[10]; // +0x124
+        d3dContext_ClearState* m_Field14C;      // +0x14C
+        char m_pad150[4];
+        d3dContext_LightState* m_Field154;      // +0x154
+        char m_pad158[0xB0];
+        unsigned int m_Field208;                // +0x208
+        char m_pad20C[0xC];
+        d3dContext_Part218* m_Field218;         // +0x218
+        char m_pad21C[0x14];
+        IDirect3DDevice9* m_Field230;           // +0x230 the device
+        char m_pad234[0x2B4];
+        __int64 m_Field4E8;                     // +0x4E8
+    };
+}
+
+pure3d::d3dContext_Colour pure3d::d3dContext::sub_00659430()
+{
+    return m_Field154->m_Field3E4;
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::d3dContext::vfunc_46 (0x00659580, 59 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: pure3d::d3dContext slot 46: for light n (0 to 7) stores the value in the block +0x154, then slot 131 with (n, 0) (label: set context light enabled).
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00659580.cpp --va 0x00659580 --bin pc --match sub_00659580
+// bin: pc
+// va: 0x00659580
+// what: pure3d::d3dContext slot 46: for light n (0 to 7) stores the value in the block +0x154, then slot 131 with (n, 0) (label: set context light enabled).
+// unit: pure3d::d3dContext (PC only code: Direct3D 9); class from RTTI, slot as in the PC list
+// names: ScarfaceRecomp Pure3D recovery (DXcool223_DX)
+// tool: claude-fable-5-2
+
+// The part of the Direct3D 9 device interface these functions use; method numbers as in the DirectX 9 SDK header.
+struct IDirect3DDevice9
+{
+    virtual long __stdcall Slot00() = 0;
+    virtual long __stdcall Slot01() = 0;
+    virtual long __stdcall Slot02() = 0;
+    virtual long __stdcall Slot03() = 0;
+    virtual long __stdcall Slot04() = 0;
+    virtual long __stdcall Slot05() = 0;
+    virtual long __stdcall Slot06() = 0;
+    virtual long __stdcall Slot07() = 0;
+    virtual long __stdcall Slot08() = 0;
+    virtual long __stdcall Slot09() = 0;
+    virtual long __stdcall Slot10() = 0;
+    virtual long __stdcall Slot11() = 0;
+    virtual long __stdcall Slot12() = 0;
+    virtual long __stdcall Slot13() = 0;
+    virtual long __stdcall Slot14() = 0;
+    virtual long __stdcall Slot15() = 0;
+    virtual long __stdcall Slot16() = 0;
+    virtual long __stdcall Slot17() = 0;
+    virtual long __stdcall Slot18() = 0;
+    virtual long __stdcall Slot19() = 0;
+    virtual long __stdcall Slot20() = 0;
+    virtual long __stdcall Slot21() = 0;
+    virtual long __stdcall Slot22() = 0;
+    virtual long __stdcall Slot23() = 0;
+    virtual long __stdcall Slot24() = 0;
+    virtual long __stdcall Slot25() = 0;
+    virtual long __stdcall Slot26() = 0;
+    virtual long __stdcall Slot27() = 0;
+    virtual long __stdcall Slot28() = 0;
+    virtual long __stdcall Slot29() = 0;
+    virtual long __stdcall Slot30() = 0;
+    virtual long __stdcall Slot31() = 0;
+    virtual long __stdcall Slot32() = 0;
+    virtual long __stdcall Slot33() = 0;
+    virtual long __stdcall Slot34() = 0;
+    virtual long __stdcall Slot35() = 0;
+    virtual long __stdcall Slot36() = 0;
+    virtual long __stdcall Slot37() = 0;
+    virtual long __stdcall Slot38() = 0;
+    virtual long __stdcall Slot39() = 0;
+    virtual long __stdcall Slot40() = 0;
+    virtual long __stdcall Slot41() = 0;
+    virtual long __stdcall EndScene() = 0;
+    virtual long __stdcall Slot43() = 0;
+    virtual long __stdcall SetTransform(unsigned int state, const void* matrix) = 0;
+    virtual long __stdcall Slot45() = 0;
+    virtual long __stdcall Slot46() = 0;
+    virtual long __stdcall SetViewport(const void* viewport) = 0;
+    virtual long __stdcall Slot48() = 0;
+    virtual long __stdcall Slot49() = 0;
+    virtual long __stdcall Slot50() = 0;
+    virtual long __stdcall Slot51() = 0;
+    virtual long __stdcall Slot52() = 0;
+    virtual long __stdcall Slot53() = 0;
+    virtual long __stdcall Slot54() = 0;
+    virtual long __stdcall Slot55() = 0;
+    virtual long __stdcall Slot56() = 0;
+    virtual long __stdcall SetRenderState(unsigned int state, unsigned int value) = 0;
+};
+
+namespace pure3d
+{
+    struct d3dContext_Colour
+    {
+        d3dContext_Colour(unsigned int value) : m_Field00(value) {}
+        d3dContext_Colour(const d3dContext_Colour& other) : m_Field00(other.m_Field00) {}
+        unsigned int m_Field00;
+    };
+
+    struct d3dContext_Matrix
+    {
+        void sub_006614D0(const d3dContext_Matrix* a, const d3dContext_Matrix* b);
+        void sub_006608C0();   // identity
+        float m_Field00[16];
+    };
+
+    // One matrix stack: +8 the index of the top, +0xC the matrices.
+    struct d3dContext_MatrixStack
+    {
+        char m_pad00[8];
+        int m_Field08;                 // +0x08
+        d3dContext_Matrix* m_Field0C;  // +0x0C
+    };
+
+    // One of the eight lights, 0x7C bytes.
+    struct d3dContext_Light
+    {
+        char m_pad00[0x54];
+        float m_Field54;      // +0x54 range
+        char m_pad58[0x18];
+        int m_Field70;        // +0x70 type
+        d3dContext_Colour m_Field74;   // +0x74 colour
+        bool m_Field78;       // +0x78 enabled
+    };
+
+    // What +0x154 points at: eight lights from +4, the ambient colour behind them.
+    struct d3dContext_LightState
+    {
+        int m_Field00;
+        d3dContext_Light m_Field04[8];     // +0x04
+        d3dContext_Colour m_Field3E4;      // +0x3E4
+    };
+
+    struct d3dContext_Four
+    {
+        float m_Field00, m_Field04, m_Field08, m_Field0C;
+    };
+
+    struct d3dContext_ClearState
+    {
+        char m_pad00[0x10];
+        int m_Field10;              // +0x10
+        d3dContext_Four m_Field14;  // +0x14 camera window
+        d3dContext_Four m_Field24;  // +0x24 camera frustum
+    };
+
+    struct d3dContext_Three
+    {
+        char m_pad00[8];
+        int m_Field08, m_Field0C, m_Field10;   // +0x08
+        char m_pad14[4];
+        int m_Field18, m_Field1C, m_Field20;   // +0x18
+    };
+
+    // The viewport handed to the device: x, y, width, height, nearest and farthest depth.
+    struct d3dContext_Viewport
+    {
+        unsigned int m_Field00[4];
+        float m_Field10;   // +0x10
+        float m_Field14;   // +0x14
+    };
+
+    class d3dContext_Part218
+    {
+    public:
+        void sub_00649640();
+    };
+
+    // The Direct3D 9 drawing context of the PC build (class name from the game's type information).
+    class d3dContext
+    {
+    public:
+        virtual void vfunc_00();
+        virtual void vfunc_01();
+        virtual void vfunc_02();
+        virtual void vfunc_03();
+        virtual void vfunc_04();
+        virtual void vfunc_05();
+        virtual void vfunc_06();
+        virtual void vfunc_07();
+        virtual void vfunc_08();
+        virtual void vfunc_09();
+        virtual void vfunc_10();
+        virtual void vfunc_11();
+        virtual void vfunc_12();
+        virtual void vfunc_13();
+        virtual void vfunc_14();
+        virtual void vfunc_15();
+        virtual void vfunc_16();
+        virtual void vfunc_17();
+        virtual void vfunc_18();
+        virtual void vfunc_19();
+        virtual void vfunc_20();
+        virtual void vfunc_21();
+        virtual void vfunc_22();
+        virtual void vfunc_23();
+        virtual void vfunc_24();
+        virtual void vfunc_25();
+        virtual void vfunc_26();
+        virtual void vfunc_27();
+        virtual void vfunc_28();
+        virtual void vfunc_29();
+        virtual void vfunc_30();
+        virtual void vfunc_31();
+        virtual void vfunc_32();
+        virtual void vfunc_33();
+        virtual void vfunc_34();
+        virtual void vfunc_35();
+        virtual void vfunc_36();
+        virtual void vfunc_37();
+        virtual void vfunc_38();
+        virtual void vfunc_39();
+        virtual void vfunc_40();
+        virtual void vfunc_41();
+        virtual void vfunc_42();
+        virtual void vfunc_43();
+        virtual void vfunc_44();
+        virtual void vfunc_45();
+        virtual void vfunc_46();
+        virtual void vfunc_47();
+        virtual void vfunc_48();
+        virtual void vfunc_49();
+        virtual void vfunc_50();
+        virtual void vfunc_51();
+        virtual void vfunc_52();
+        virtual void vfunc_53();
+        virtual void vfunc_54();
+        virtual void vfunc_55();
+        virtual void vfunc_56();
+        virtual void vfunc_57();
+        virtual void vfunc_58();
+        virtual void vfunc_59();
+        virtual void vfunc_60();
+        virtual void vfunc_61();
+        virtual void vfunc_62();
+        virtual void vfunc_63();
+        virtual void vfunc_64();
+        virtual void vfunc_65();
+        virtual void vfunc_66();
+        virtual void vfunc_67();
+        virtual void vfunc_68();
+        virtual void vfunc_69();
+        virtual void vfunc_70();
+        virtual void vfunc_71();
+        virtual void vfunc_72();
+        virtual void vfunc_73();
+        virtual void vfunc_74();
+        virtual void vfunc_75();
+        virtual void vfunc_76();
+        virtual void vfunc_77();
+        virtual void vfunc_78();
+        virtual void vfunc_79();
+        virtual void vfunc_80();
+        virtual void vfunc_81();
+        virtual void vfunc_82();
+        virtual void vfunc_83();
+        virtual void vfunc_84();
+        virtual void vfunc_85();
+        virtual void vfunc_86();
+        virtual void vfunc_87();
+        virtual void vfunc_88();
+        virtual void vfunc_89();
+        virtual void vfunc_90();
+        virtual void vfunc_91();
+        virtual void vfunc_92();
+        virtual void vfunc_93();
+        virtual void vfunc_94();
+        virtual void vfunc_95();
+        virtual void vfunc_96();
+        virtual void vfunc_97();
+        virtual void vfunc_98();
+        virtual void vfunc_99();
+        virtual void vfunc_100();
+        virtual void vfunc_101();
+        virtual void vfunc_102();
+        virtual void vfunc_103();
+        virtual void vfunc_104();
+        virtual void vfunc_105();
+        virtual void vfunc_106();
+        virtual void vfunc_107();
+        virtual void vfunc_108();
+        virtual void vfunc_109();
+        virtual void vfunc_110();
+        virtual void vfunc_111();
+        virtual void vfunc_112();
+        virtual void vfunc_113();
+        virtual void vfunc_114();
+        virtual void vfunc_115();
+        virtual void vfunc_116();
+        virtual void vfunc_117();
+        virtual void vfunc_118();
+        virtual void vfunc_119();
+        virtual void vfunc_120();
+        virtual void vfunc_121();
+        virtual void vfunc_122();
+        virtual void vfunc_123();
+        virtual void vfunc_124();
+        virtual void vfunc_125();
+        virtual void vfunc_126();
+        virtual void vfunc_127();
+        virtual void vfunc_128();
+        virtual void vfunc_129();
+        virtual void vfunc_130();
+        virtual void vfunc_131(int light, int a2);
+        void sub_00659580(int light, bool on);
+        char m_pad04[8];
+        d3dContext_Matrix m_Field0C;            // +0x0C
+        d3dContext_Matrix m_Field4C;            // +0x4C
+        d3dContext_Matrix m_Field8C;            // +0x8C
+        char m_padCC[0x58];
+        d3dContext_MatrixStack* m_Field124[10]; // +0x124
+        d3dContext_ClearState* m_Field14C;      // +0x14C
+        char m_pad150[4];
+        d3dContext_LightState* m_Field154;      // +0x154
+        d3dContext_Three* m_Field158;           // +0x158 fog
+        d3dContext_Three* m_Field15C;           // +0x15C
+        char m_pad160[0xA8];
+        unsigned int m_Field208;                // +0x208
+        char m_pad20C[0xC];
+        d3dContext_Part218* m_Field218;         // +0x218
+        char m_pad21C[0x14];
+        IDirect3DDevice9* m_Field230;           // +0x230 the device
+        char m_pad234[4];
+        d3dContext_Viewport m_Field238;         // +0x238
+        char m_pad250[0x298];
+        __int64 m_Field4E8;                     // +0x4E8
+        float m_Field4F0;                       // +0x4F0
+    };
+}
+
+void pure3d::d3dContext::sub_00659580(int light, bool on)
+{
+    if (light < 8) {
+        m_Field154->m_Field04[light].m_Field78 = on;
+        vfunc_131(light, 0);
+    }
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::d3dContext::vfunc_47 (0x006595C0, 36 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: pure3d::d3dContext slot 47: returns whether light n (0 to 7) of the block +0x154 is on, else false (label: is context light enabled).
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_006595C0.cpp --va 0x006595C0 --bin pc --match sub_006595C0
+// bin: pc
+// va: 0x006595C0
+// what: pure3d::d3dContext slot 47: returns whether light n (0 to 7) of the block +0x154 is on, else false (label: is context light enabled).
+// unit: pure3d::d3dContext (PC only code: Direct3D 9); class from RTTI, slot as in the PC list
+// names: ScarfaceRecomp Pure3D recovery (DXcool223_DX)
+// tool: claude-fable-5-2
+
+// The part of the Direct3D 9 device interface these functions use; method numbers as in the DirectX 9 SDK header.
+struct IDirect3DDevice9
+{
+    virtual long __stdcall Slot00() = 0;
+    virtual long __stdcall Slot01() = 0;
+    virtual long __stdcall Slot02() = 0;
+    virtual long __stdcall Slot03() = 0;
+    virtual long __stdcall Slot04() = 0;
+    virtual long __stdcall Slot05() = 0;
+    virtual long __stdcall Slot06() = 0;
+    virtual long __stdcall Slot07() = 0;
+    virtual long __stdcall Slot08() = 0;
+    virtual long __stdcall Slot09() = 0;
+    virtual long __stdcall Slot10() = 0;
+    virtual long __stdcall Slot11() = 0;
+    virtual long __stdcall Slot12() = 0;
+    virtual long __stdcall Slot13() = 0;
+    virtual long __stdcall Slot14() = 0;
+    virtual long __stdcall Slot15() = 0;
+    virtual long __stdcall Slot16() = 0;
+    virtual long __stdcall Slot17() = 0;
+    virtual long __stdcall Slot18() = 0;
+    virtual long __stdcall Slot19() = 0;
+    virtual long __stdcall Slot20() = 0;
+    virtual long __stdcall Slot21() = 0;
+    virtual long __stdcall Slot22() = 0;
+    virtual long __stdcall Slot23() = 0;
+    virtual long __stdcall Slot24() = 0;
+    virtual long __stdcall Slot25() = 0;
+    virtual long __stdcall Slot26() = 0;
+    virtual long __stdcall Slot27() = 0;
+    virtual long __stdcall Slot28() = 0;
+    virtual long __stdcall Slot29() = 0;
+    virtual long __stdcall Slot30() = 0;
+    virtual long __stdcall Slot31() = 0;
+    virtual long __stdcall Slot32() = 0;
+    virtual long __stdcall Slot33() = 0;
+    virtual long __stdcall Slot34() = 0;
+    virtual long __stdcall Slot35() = 0;
+    virtual long __stdcall Slot36() = 0;
+    virtual long __stdcall Slot37() = 0;
+    virtual long __stdcall Slot38() = 0;
+    virtual long __stdcall Slot39() = 0;
+    virtual long __stdcall Slot40() = 0;
+    virtual long __stdcall Slot41() = 0;
+    virtual long __stdcall EndScene() = 0;
+    virtual long __stdcall Slot43() = 0;
+    virtual long __stdcall Slot44() = 0;
+    virtual long __stdcall Slot45() = 0;
+    virtual long __stdcall Slot46() = 0;
+    virtual long __stdcall Slot47() = 0;
+    virtual long __stdcall Slot48() = 0;
+    virtual long __stdcall Slot49() = 0;
+    virtual long __stdcall Slot50() = 0;
+    virtual long __stdcall Slot51() = 0;
+    virtual long __stdcall Slot52() = 0;
+    virtual long __stdcall Slot53() = 0;
+    virtual long __stdcall Slot54() = 0;
+    virtual long __stdcall Slot55() = 0;
+    virtual long __stdcall Slot56() = 0;
+    virtual long __stdcall SetRenderState(unsigned int state, unsigned int value) = 0;
+};
+
+namespace pure3d
+{
+    struct d3dContext_Colour
+    {
+        d3dContext_Colour(const d3dContext_Colour& other) : m_Field00(other.m_Field00) {}
+        unsigned int m_Field00;
+    };
+
+    struct d3dContext_Matrix
+    {
+        void sub_006614D0(const d3dContext_Matrix* a, const d3dContext_Matrix* b);
+        float m_Field00[16];
+    };
+
+    // One matrix stack: +8 the index of the top, +0xC the matrices.
+    struct d3dContext_MatrixStack
+    {
+        char m_pad00[8];
+        int m_Field08;                 // +0x08
+        d3dContext_Matrix* m_Field0C;  // +0x0C
+    };
+
+    // One of the eight lights, 0x7C bytes.
+    struct d3dContext_Light
+    {
+        char m_pad00[0x54];
+        float m_Field54;      // +0x54 range
+        char m_pad58[0x18];
+        int m_Field70;        // +0x70 type
+        char m_pad74[4];
+        bool m_Field78;       // +0x78 enabled
+    };
+
+    // What +0x154 points at: eight lights from +4, the ambient colour behind them.
+    struct d3dContext_LightState
+    {
+        int m_Field00;
+        d3dContext_Light m_Field04[8];     // +0x04
+        d3dContext_Colour m_Field3E4;      // +0x3E4
+    };
+
+    struct d3dContext_ClearState
+    {
+        char m_pad00[0x10];
+        int m_Field10;   // +0x10
+    };
+
+    class d3dContext_Part218
+    {
+    public:
+        void sub_00649640();
+    };
+
+    // The Direct3D 9 drawing context of the PC build (class name from the game's type information).
+    class d3dContext
+    {
+    public:
+        virtual void vfunc_00();
+        bool sub_006595C0(int light);
+        char m_pad04[8];
+        d3dContext_Matrix m_Field0C;            // +0x0C
+        d3dContext_Matrix m_Field4C;            // +0x4C
+        d3dContext_Matrix m_Field8C;            // +0x8C
+        char m_padCC[0x58];
+        d3dContext_MatrixStack* m_Field124[10]; // +0x124
+        d3dContext_ClearState* m_Field14C;      // +0x14C
+        char m_pad150[4];
+        d3dContext_LightState* m_Field154;      // +0x154
+        char m_pad158[0xB0];
+        unsigned int m_Field208;                // +0x208
+        char m_pad20C[0xC];
+        d3dContext_Part218* m_Field218;         // +0x218
+        char m_pad21C[0x14];
+        IDirect3DDevice9* m_Field230;           // +0x230 the device
+        char m_pad234[0x2B4];
+        __int64 m_Field4E8;                     // +0x4E8
+    };
+}
+
+bool pure3d::d3dContext::sub_006595C0(int light)
+{
+    if (light < 8) {
+        return m_Field154->m_Field04[light].m_Field78;
+    }
+    return false;
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::d3dContext::vfunc_48 (0x006595F0, 57 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: pure3d::d3dContext slot 48: for light n (0 to 7) stores the value in the block +0x154, then slot 131 with (n, 0) (label: set context light type).
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_006595F0.cpp --va 0x006595F0 --bin pc --match sub_006595F0
+// bin: pc
+// va: 0x006595F0
+// what: pure3d::d3dContext slot 48: for light n (0 to 7) stores the value in the block +0x154, then slot 131 with (n, 0) (label: set context light type).
+// unit: pure3d::d3dContext (PC only code: Direct3D 9); class from RTTI, slot as in the PC list
+// names: ScarfaceRecomp Pure3D recovery (DXcool223_DX)
+// tool: claude-fable-5-2
+
+// The part of the Direct3D 9 device interface these functions use; method numbers as in the DirectX 9 SDK header.
+struct IDirect3DDevice9
+{
+    virtual long __stdcall Slot00() = 0;
+    virtual long __stdcall Slot01() = 0;
+    virtual long __stdcall Slot02() = 0;
+    virtual long __stdcall Slot03() = 0;
+    virtual long __stdcall Slot04() = 0;
+    virtual long __stdcall Slot05() = 0;
+    virtual long __stdcall Slot06() = 0;
+    virtual long __stdcall Slot07() = 0;
+    virtual long __stdcall Slot08() = 0;
+    virtual long __stdcall Slot09() = 0;
+    virtual long __stdcall Slot10() = 0;
+    virtual long __stdcall Slot11() = 0;
+    virtual long __stdcall Slot12() = 0;
+    virtual long __stdcall Slot13() = 0;
+    virtual long __stdcall Slot14() = 0;
+    virtual long __stdcall Slot15() = 0;
+    virtual long __stdcall Slot16() = 0;
+    virtual long __stdcall Slot17() = 0;
+    virtual long __stdcall Slot18() = 0;
+    virtual long __stdcall Slot19() = 0;
+    virtual long __stdcall Slot20() = 0;
+    virtual long __stdcall Slot21() = 0;
+    virtual long __stdcall Slot22() = 0;
+    virtual long __stdcall Slot23() = 0;
+    virtual long __stdcall Slot24() = 0;
+    virtual long __stdcall Slot25() = 0;
+    virtual long __stdcall Slot26() = 0;
+    virtual long __stdcall Slot27() = 0;
+    virtual long __stdcall Slot28() = 0;
+    virtual long __stdcall Slot29() = 0;
+    virtual long __stdcall Slot30() = 0;
+    virtual long __stdcall Slot31() = 0;
+    virtual long __stdcall Slot32() = 0;
+    virtual long __stdcall Slot33() = 0;
+    virtual long __stdcall Slot34() = 0;
+    virtual long __stdcall Slot35() = 0;
+    virtual long __stdcall Slot36() = 0;
+    virtual long __stdcall Slot37() = 0;
+    virtual long __stdcall Slot38() = 0;
+    virtual long __stdcall Slot39() = 0;
+    virtual long __stdcall Slot40() = 0;
+    virtual long __stdcall Slot41() = 0;
+    virtual long __stdcall EndScene() = 0;
+    virtual long __stdcall Slot43() = 0;
+    virtual long __stdcall SetTransform(unsigned int state, const void* matrix) = 0;
+    virtual long __stdcall Slot45() = 0;
+    virtual long __stdcall Slot46() = 0;
+    virtual long __stdcall SetViewport(const void* viewport) = 0;
+    virtual long __stdcall Slot48() = 0;
+    virtual long __stdcall Slot49() = 0;
+    virtual long __stdcall Slot50() = 0;
+    virtual long __stdcall Slot51() = 0;
+    virtual long __stdcall Slot52() = 0;
+    virtual long __stdcall Slot53() = 0;
+    virtual long __stdcall Slot54() = 0;
+    virtual long __stdcall Slot55() = 0;
+    virtual long __stdcall Slot56() = 0;
+    virtual long __stdcall SetRenderState(unsigned int state, unsigned int value) = 0;
+};
+
+namespace pure3d
+{
+    struct d3dContext_Colour
+    {
+        d3dContext_Colour(unsigned int value) : m_Field00(value) {}
+        d3dContext_Colour(const d3dContext_Colour& other) : m_Field00(other.m_Field00) {}
+        unsigned int m_Field00;
+    };
+
+    struct d3dContext_Matrix
+    {
+        void sub_006614D0(const d3dContext_Matrix* a, const d3dContext_Matrix* b);
+        void sub_006608C0();   // identity
+        float m_Field00[16];
+    };
+
+    // One matrix stack: +8 the index of the top, +0xC the matrices.
+    struct d3dContext_MatrixStack
+    {
+        char m_pad00[8];
+        int m_Field08;                 // +0x08
+        d3dContext_Matrix* m_Field0C;  // +0x0C
+    };
+
+    // One of the eight lights, 0x7C bytes.
+    struct d3dContext_Light
+    {
+        char m_pad00[0x54];
+        float m_Field54;      // +0x54 range
+        char m_pad58[0x18];
+        int m_Field70;        // +0x70 type
+        d3dContext_Colour m_Field74;   // +0x74 colour
+        bool m_Field78;       // +0x78 enabled
+    };
+
+    // What +0x154 points at: eight lights from +4, the ambient colour behind them.
+    struct d3dContext_LightState
+    {
+        int m_Field00;
+        d3dContext_Light m_Field04[8];     // +0x04
+        d3dContext_Colour m_Field3E4;      // +0x3E4
+    };
+
+    struct d3dContext_Four
+    {
+        float m_Field00, m_Field04, m_Field08, m_Field0C;
+    };
+
+    struct d3dContext_ClearState
+    {
+        char m_pad00[0x10];
+        int m_Field10;              // +0x10
+        d3dContext_Four m_Field14;  // +0x14 camera window
+        d3dContext_Four m_Field24;  // +0x24 camera frustum
+    };
+
+    struct d3dContext_Three
+    {
+        char m_pad00[8];
+        int m_Field08, m_Field0C, m_Field10;   // +0x08
+        char m_pad14[4];
+        int m_Field18, m_Field1C, m_Field20;   // +0x18
+    };
+
+    // The viewport handed to the device: x, y, width, height, nearest and farthest depth.
+    struct d3dContext_Viewport
+    {
+        unsigned int m_Field00[4];
+        float m_Field10;   // +0x10
+        float m_Field14;   // +0x14
+    };
+
+    class d3dContext_Part218
+    {
+    public:
+        void sub_00649640();
+    };
+
+    // The Direct3D 9 drawing context of the PC build (class name from the game's type information).
+    class d3dContext
+    {
+    public:
+        virtual void vfunc_00();
+        virtual void vfunc_01();
+        virtual void vfunc_02();
+        virtual void vfunc_03();
+        virtual void vfunc_04();
+        virtual void vfunc_05();
+        virtual void vfunc_06();
+        virtual void vfunc_07();
+        virtual void vfunc_08();
+        virtual void vfunc_09();
+        virtual void vfunc_10();
+        virtual void vfunc_11();
+        virtual void vfunc_12();
+        virtual void vfunc_13();
+        virtual void vfunc_14();
+        virtual void vfunc_15();
+        virtual void vfunc_16();
+        virtual void vfunc_17();
+        virtual void vfunc_18();
+        virtual void vfunc_19();
+        virtual void vfunc_20();
+        virtual void vfunc_21();
+        virtual void vfunc_22();
+        virtual void vfunc_23();
+        virtual void vfunc_24();
+        virtual void vfunc_25();
+        virtual void vfunc_26();
+        virtual void vfunc_27();
+        virtual void vfunc_28();
+        virtual void vfunc_29();
+        virtual void vfunc_30();
+        virtual void vfunc_31();
+        virtual void vfunc_32();
+        virtual void vfunc_33();
+        virtual void vfunc_34();
+        virtual void vfunc_35();
+        virtual void vfunc_36();
+        virtual void vfunc_37();
+        virtual void vfunc_38();
+        virtual void vfunc_39();
+        virtual void vfunc_40();
+        virtual void vfunc_41();
+        virtual void vfunc_42();
+        virtual void vfunc_43();
+        virtual void vfunc_44();
+        virtual void vfunc_45();
+        virtual void vfunc_46();
+        virtual void vfunc_47();
+        virtual void vfunc_48();
+        virtual void vfunc_49();
+        virtual void vfunc_50();
+        virtual void vfunc_51();
+        virtual void vfunc_52();
+        virtual void vfunc_53();
+        virtual void vfunc_54();
+        virtual void vfunc_55();
+        virtual void vfunc_56();
+        virtual void vfunc_57();
+        virtual void vfunc_58();
+        virtual void vfunc_59();
+        virtual void vfunc_60();
+        virtual void vfunc_61();
+        virtual void vfunc_62();
+        virtual void vfunc_63();
+        virtual void vfunc_64();
+        virtual void vfunc_65();
+        virtual void vfunc_66();
+        virtual void vfunc_67();
+        virtual void vfunc_68();
+        virtual void vfunc_69();
+        virtual void vfunc_70();
+        virtual void vfunc_71();
+        virtual void vfunc_72();
+        virtual void vfunc_73();
+        virtual void vfunc_74();
+        virtual void vfunc_75();
+        virtual void vfunc_76();
+        virtual void vfunc_77();
+        virtual void vfunc_78();
+        virtual void vfunc_79();
+        virtual void vfunc_80();
+        virtual void vfunc_81();
+        virtual void vfunc_82();
+        virtual void vfunc_83();
+        virtual void vfunc_84();
+        virtual void vfunc_85();
+        virtual void vfunc_86();
+        virtual void vfunc_87();
+        virtual void vfunc_88();
+        virtual void vfunc_89();
+        virtual void vfunc_90();
+        virtual void vfunc_91();
+        virtual void vfunc_92();
+        virtual void vfunc_93();
+        virtual void vfunc_94();
+        virtual void vfunc_95();
+        virtual void vfunc_96();
+        virtual void vfunc_97();
+        virtual void vfunc_98();
+        virtual void vfunc_99();
+        virtual void vfunc_100();
+        virtual void vfunc_101();
+        virtual void vfunc_102();
+        virtual void vfunc_103();
+        virtual void vfunc_104();
+        virtual void vfunc_105();
+        virtual void vfunc_106();
+        virtual void vfunc_107();
+        virtual void vfunc_108();
+        virtual void vfunc_109();
+        virtual void vfunc_110();
+        virtual void vfunc_111();
+        virtual void vfunc_112();
+        virtual void vfunc_113();
+        virtual void vfunc_114();
+        virtual void vfunc_115();
+        virtual void vfunc_116();
+        virtual void vfunc_117();
+        virtual void vfunc_118();
+        virtual void vfunc_119();
+        virtual void vfunc_120();
+        virtual void vfunc_121();
+        virtual void vfunc_122();
+        virtual void vfunc_123();
+        virtual void vfunc_124();
+        virtual void vfunc_125();
+        virtual void vfunc_126();
+        virtual void vfunc_127();
+        virtual void vfunc_128();
+        virtual void vfunc_129();
+        virtual void vfunc_130();
+        virtual void vfunc_131(int light, int a2);
+        void sub_006595F0(int light, int type);
+        char m_pad04[8];
+        d3dContext_Matrix m_Field0C;            // +0x0C
+        d3dContext_Matrix m_Field4C;            // +0x4C
+        d3dContext_Matrix m_Field8C;            // +0x8C
+        char m_padCC[0x58];
+        d3dContext_MatrixStack* m_Field124[10]; // +0x124
+        d3dContext_ClearState* m_Field14C;      // +0x14C
+        char m_pad150[4];
+        d3dContext_LightState* m_Field154;      // +0x154
+        d3dContext_Three* m_Field158;           // +0x158 fog
+        d3dContext_Three* m_Field15C;           // +0x15C
+        char m_pad160[0xA8];
+        unsigned int m_Field208;                // +0x208
+        char m_pad20C[0xC];
+        d3dContext_Part218* m_Field218;         // +0x218
+        char m_pad21C[0x14];
+        IDirect3DDevice9* m_Field230;           // +0x230 the device
+        char m_pad234[4];
+        d3dContext_Viewport m_Field238;         // +0x238
+        char m_pad250[0x298];
+        __int64 m_Field4E8;                     // +0x4E8
+        float m_Field4F0;                       // +0x4F0
+    };
+}
+
+void pure3d::d3dContext::sub_006595F0(int light, int type)
+{
+    if (light < 8) {
+        m_Field154->m_Field04[light].m_Field70 = type;
+        vfunc_131(light, 0);
+    }
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::d3dContext::vfunc_49 (0x00659630, 34 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: pure3d::d3dContext slot 49: returns the type of light n (0 to 7) from the block +0x154, else 0 (label: get context light type).
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00659630.cpp --va 0x00659630 --bin pc --match sub_00659630
+// bin: pc
+// va: 0x00659630
+// what: pure3d::d3dContext slot 49: returns the type of light n (0 to 7) from the block +0x154, else 0 (label: get context light type).
+// unit: pure3d::d3dContext (PC only code: Direct3D 9); class from RTTI, slot as in the PC list
+// names: ScarfaceRecomp Pure3D recovery (DXcool223_DX)
+// tool: claude-fable-5-2
+
+// The part of the Direct3D 9 device interface these functions use; method numbers as in the DirectX 9 SDK header.
+struct IDirect3DDevice9
+{
+    virtual long __stdcall Slot00() = 0;
+    virtual long __stdcall Slot01() = 0;
+    virtual long __stdcall Slot02() = 0;
+    virtual long __stdcall Slot03() = 0;
+    virtual long __stdcall Slot04() = 0;
+    virtual long __stdcall Slot05() = 0;
+    virtual long __stdcall Slot06() = 0;
+    virtual long __stdcall Slot07() = 0;
+    virtual long __stdcall Slot08() = 0;
+    virtual long __stdcall Slot09() = 0;
+    virtual long __stdcall Slot10() = 0;
+    virtual long __stdcall Slot11() = 0;
+    virtual long __stdcall Slot12() = 0;
+    virtual long __stdcall Slot13() = 0;
+    virtual long __stdcall Slot14() = 0;
+    virtual long __stdcall Slot15() = 0;
+    virtual long __stdcall Slot16() = 0;
+    virtual long __stdcall Slot17() = 0;
+    virtual long __stdcall Slot18() = 0;
+    virtual long __stdcall Slot19() = 0;
+    virtual long __stdcall Slot20() = 0;
+    virtual long __stdcall Slot21() = 0;
+    virtual long __stdcall Slot22() = 0;
+    virtual long __stdcall Slot23() = 0;
+    virtual long __stdcall Slot24() = 0;
+    virtual long __stdcall Slot25() = 0;
+    virtual long __stdcall Slot26() = 0;
+    virtual long __stdcall Slot27() = 0;
+    virtual long __stdcall Slot28() = 0;
+    virtual long __stdcall Slot29() = 0;
+    virtual long __stdcall Slot30() = 0;
+    virtual long __stdcall Slot31() = 0;
+    virtual long __stdcall Slot32() = 0;
+    virtual long __stdcall Slot33() = 0;
+    virtual long __stdcall Slot34() = 0;
+    virtual long __stdcall Slot35() = 0;
+    virtual long __stdcall Slot36() = 0;
+    virtual long __stdcall Slot37() = 0;
+    virtual long __stdcall Slot38() = 0;
+    virtual long __stdcall Slot39() = 0;
+    virtual long __stdcall Slot40() = 0;
+    virtual long __stdcall Slot41() = 0;
+    virtual long __stdcall EndScene() = 0;
+    virtual long __stdcall Slot43() = 0;
+    virtual long __stdcall Slot44() = 0;
+    virtual long __stdcall Slot45() = 0;
+    virtual long __stdcall Slot46() = 0;
+    virtual long __stdcall Slot47() = 0;
+    virtual long __stdcall Slot48() = 0;
+    virtual long __stdcall Slot49() = 0;
+    virtual long __stdcall Slot50() = 0;
+    virtual long __stdcall Slot51() = 0;
+    virtual long __stdcall Slot52() = 0;
+    virtual long __stdcall Slot53() = 0;
+    virtual long __stdcall Slot54() = 0;
+    virtual long __stdcall Slot55() = 0;
+    virtual long __stdcall Slot56() = 0;
+    virtual long __stdcall SetRenderState(unsigned int state, unsigned int value) = 0;
+};
+
+namespace pure3d
+{
+    struct d3dContext_Colour
+    {
+        d3dContext_Colour(const d3dContext_Colour& other) : m_Field00(other.m_Field00) {}
+        unsigned int m_Field00;
+    };
+
+    struct d3dContext_Matrix
+    {
+        void sub_006614D0(const d3dContext_Matrix* a, const d3dContext_Matrix* b);
+        float m_Field00[16];
+    };
+
+    // One matrix stack: +8 the index of the top, +0xC the matrices.
+    struct d3dContext_MatrixStack
+    {
+        char m_pad00[8];
+        int m_Field08;                 // +0x08
+        d3dContext_Matrix* m_Field0C;  // +0x0C
+    };
+
+    // One of the eight lights, 0x7C bytes.
+    struct d3dContext_Light
+    {
+        char m_pad00[0x54];
+        float m_Field54;      // +0x54 range
+        char m_pad58[0x18];
+        int m_Field70;        // +0x70 type
+        char m_pad74[4];
+        bool m_Field78;       // +0x78 enabled
+    };
+
+    // What +0x154 points at: eight lights from +4, the ambient colour behind them.
+    struct d3dContext_LightState
+    {
+        int m_Field00;
+        d3dContext_Light m_Field04[8];     // +0x04
+        d3dContext_Colour m_Field3E4;      // +0x3E4
+    };
+
+    struct d3dContext_ClearState
+    {
+        char m_pad00[0x10];
+        int m_Field10;   // +0x10
+    };
+
+    class d3dContext_Part218
+    {
+    public:
+        void sub_00649640();
+    };
+
+    // The Direct3D 9 drawing context of the PC build (class name from the game's type information).
+    class d3dContext
+    {
+    public:
+        virtual void vfunc_00();
+        int sub_00659630(int light);
+        char m_pad04[8];
+        d3dContext_Matrix m_Field0C;            // +0x0C
+        d3dContext_Matrix m_Field4C;            // +0x4C
+        d3dContext_Matrix m_Field8C;            // +0x8C
+        char m_padCC[0x58];
+        d3dContext_MatrixStack* m_Field124[10]; // +0x124
+        d3dContext_ClearState* m_Field14C;      // +0x14C
+        char m_pad150[4];
+        d3dContext_LightState* m_Field154;      // +0x154
+        char m_pad158[0xB0];
+        unsigned int m_Field208;                // +0x208
+        char m_pad20C[0xC];
+        d3dContext_Part218* m_Field218;         // +0x218
+        char m_pad21C[0x14];
+        IDirect3DDevice9* m_Field230;           // +0x230 the device
+        char m_pad234[0x2B4];
+        __int64 m_Field4E8;                     // +0x4E8
+    };
+}
+
+int pure3d::d3dContext::sub_00659630(int light)
+{
+    if (light < 8) {
+        return m_Field154->m_Field04[light].m_Field70;
+    }
+    return 0;
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::d3dContext::vfunc_51 (0x00659740, 48 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: pure3d::d3dContext slot 51: returns the colour of light n (0 to 7) by value, else 0 (label: get context light colour).
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00659740.cpp --va 0x00659740 --bin pc --match sub_00659740
+// bin: pc
+// va: 0x00659740
+// what: pure3d::d3dContext slot 51: returns the colour of light n (0 to 7) by value, else 0 (label: get context light colour).
+// unit: pure3d::d3dContext (PC only code: Direct3D 9); class from RTTI, slot as in the PC list
+// names: ScarfaceRecomp Pure3D recovery (DXcool223_DX)
+// tool: claude-fable-5-2
+
+// The part of the Direct3D 9 device interface these functions use; method numbers as in the DirectX 9 SDK header.
+struct IDirect3DDevice9
+{
+    virtual long __stdcall Slot00() = 0;
+    virtual long __stdcall Slot01() = 0;
+    virtual long __stdcall Slot02() = 0;
+    virtual long __stdcall Slot03() = 0;
+    virtual long __stdcall Slot04() = 0;
+    virtual long __stdcall Slot05() = 0;
+    virtual long __stdcall Slot06() = 0;
+    virtual long __stdcall Slot07() = 0;
+    virtual long __stdcall Slot08() = 0;
+    virtual long __stdcall Slot09() = 0;
+    virtual long __stdcall Slot10() = 0;
+    virtual long __stdcall Slot11() = 0;
+    virtual long __stdcall Slot12() = 0;
+    virtual long __stdcall Slot13() = 0;
+    virtual long __stdcall Slot14() = 0;
+    virtual long __stdcall Slot15() = 0;
+    virtual long __stdcall Slot16() = 0;
+    virtual long __stdcall Slot17() = 0;
+    virtual long __stdcall Slot18() = 0;
+    virtual long __stdcall Slot19() = 0;
+    virtual long __stdcall Slot20() = 0;
+    virtual long __stdcall Slot21() = 0;
+    virtual long __stdcall Slot22() = 0;
+    virtual long __stdcall Slot23() = 0;
+    virtual long __stdcall Slot24() = 0;
+    virtual long __stdcall Slot25() = 0;
+    virtual long __stdcall Slot26() = 0;
+    virtual long __stdcall Slot27() = 0;
+    virtual long __stdcall Slot28() = 0;
+    virtual long __stdcall Slot29() = 0;
+    virtual long __stdcall Slot30() = 0;
+    virtual long __stdcall Slot31() = 0;
+    virtual long __stdcall Slot32() = 0;
+    virtual long __stdcall Slot33() = 0;
+    virtual long __stdcall Slot34() = 0;
+    virtual long __stdcall Slot35() = 0;
+    virtual long __stdcall Slot36() = 0;
+    virtual long __stdcall Slot37() = 0;
+    virtual long __stdcall Slot38() = 0;
+    virtual long __stdcall Slot39() = 0;
+    virtual long __stdcall Slot40() = 0;
+    virtual long __stdcall Slot41() = 0;
+    virtual long __stdcall EndScene() = 0;
+    virtual long __stdcall Slot43() = 0;
+    virtual long __stdcall SetTransform(unsigned int state, const void* matrix) = 0;
+    virtual long __stdcall Slot45() = 0;
+    virtual long __stdcall Slot46() = 0;
+    virtual long __stdcall SetViewport(const void* viewport) = 0;
+    virtual long __stdcall Slot48() = 0;
+    virtual long __stdcall Slot49() = 0;
+    virtual long __stdcall Slot50() = 0;
+    virtual long __stdcall Slot51() = 0;
+    virtual long __stdcall Slot52() = 0;
+    virtual long __stdcall Slot53() = 0;
+    virtual long __stdcall Slot54() = 0;
+    virtual long __stdcall Slot55() = 0;
+    virtual long __stdcall Slot56() = 0;
+    virtual long __stdcall SetRenderState(unsigned int state, unsigned int value) = 0;
+};
+
+namespace pure3d
+{
+    struct d3dContext_Colour
+    {
+        d3dContext_Colour(unsigned int value) : m_Field00(value) {}
+        d3dContext_Colour(const d3dContext_Colour& other) : m_Field00(other.m_Field00) {}
+        unsigned int m_Field00;
+    };
+
+    struct d3dContext_Matrix
+    {
+        void sub_006614D0(const d3dContext_Matrix* a, const d3dContext_Matrix* b);
+        void sub_006608C0();   // identity
+        float m_Field00[16];
+    };
+
+    // One matrix stack: +8 the index of the top, +0xC the matrices.
+    struct d3dContext_MatrixStack
+    {
+        char m_pad00[8];
+        int m_Field08;                 // +0x08
+        d3dContext_Matrix* m_Field0C;  // +0x0C
+    };
+
+    // One of the eight lights, 0x7C bytes.
+    struct d3dContext_Light
+    {
+        char m_pad00[0x54];
+        float m_Field54;      // +0x54 range
+        char m_pad58[0x18];
+        int m_Field70;        // +0x70 type
+        d3dContext_Colour m_Field74;   // +0x74 colour
+        bool m_Field78;       // +0x78 enabled
+    };
+
+    // What +0x154 points at: eight lights from +4, the ambient colour behind them.
+    struct d3dContext_LightState
+    {
+        int m_Field00;
+        d3dContext_Light m_Field04[8];     // +0x04
+        d3dContext_Colour m_Field3E4;      // +0x3E4
+    };
+
+    struct d3dContext_Four
+    {
+        float m_Field00, m_Field04, m_Field08, m_Field0C;
+    };
+
+    struct d3dContext_ClearState
+    {
+        char m_pad00[0x10];
+        int m_Field10;              // +0x10
+        d3dContext_Four m_Field14;  // +0x14 camera window
+        d3dContext_Four m_Field24;  // +0x24 camera frustum
+    };
+
+    struct d3dContext_Three
+    {
+        char m_pad00[8];
+        int m_Field08, m_Field0C, m_Field10;   // +0x08
+        char m_pad14[4];
+        int m_Field18, m_Field1C, m_Field20;   // +0x18
+    };
+
+    // The viewport handed to the device: x, y, width, height, nearest and farthest depth.
+    struct d3dContext_Viewport
+    {
+        unsigned int m_Field00[4];
+        float m_Field10;   // +0x10
+        float m_Field14;   // +0x14
+    };
+
+    class d3dContext_Part218
+    {
+    public:
+        void sub_00649640();
+    };
+
+    // The Direct3D 9 drawing context of the PC build (class name from the game's type information).
+    class d3dContext
+    {
+    public:
+        virtual void vfunc_00();
+        d3dContext_Colour sub_00659740(int light);
+        char m_pad04[8];
+        d3dContext_Matrix m_Field0C;            // +0x0C
+        d3dContext_Matrix m_Field4C;            // +0x4C
+        d3dContext_Matrix m_Field8C;            // +0x8C
+        char m_padCC[0x58];
+        d3dContext_MatrixStack* m_Field124[10]; // +0x124
+        d3dContext_ClearState* m_Field14C;      // +0x14C
+        char m_pad150[4];
+        d3dContext_LightState* m_Field154;      // +0x154
+        d3dContext_Three* m_Field158;           // +0x158 fog
+        d3dContext_Three* m_Field15C;           // +0x15C
+        char m_pad160[0xA8];
+        unsigned int m_Field208;                // +0x208
+        char m_pad20C[0xC];
+        d3dContext_Part218* m_Field218;         // +0x218
+        char m_pad21C[0x14];
+        IDirect3DDevice9* m_Field230;           // +0x230 the device
+        char m_pad234[4];
+        d3dContext_Viewport m_Field238;         // +0x238
+        char m_pad250[0x298];
+        __int64 m_Field4E8;                     // +0x4E8
+        float m_Field4F0;                       // +0x4F0
+    };
+}
+
+pure3d::d3dContext_Colour pure3d::d3dContext::sub_00659740(int light)
+{
+    if (light < 8) {
+        return m_Field154->m_Field04[light].m_Field74;
+    }
+    return d3dContext_Colour(0);
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::d3dContext::vfunc_53 (0x006597F0, 66 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: pure3d::d3dContext slot 53: copies a vector of light n (0 to 7) to the place given, else zeroes it (label: get context light position).
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_006597F0.cpp --va 0x006597F0 --bin pc --match sub_006597F0
+// bin: pc
+// va: 0x006597F0
+// what: pure3d::d3dContext slot 53: copies a vector of light n (0 to 7) to the place given, else zeroes it (label: get context light position).
+// unit: pure3d::d3dContext (PC only code: Direct3D 9); class from RTTI, slot as in the PC list
+// names: ScarfaceRecomp Pure3D recovery (DXcool223_DX)
+// tool: claude-fable-5-2
+
+// The part of the Direct3D 9 device interface these functions use; method numbers as in the DirectX 9 SDK header.
+struct IDirect3DDevice9
+{
+    virtual long __stdcall Slot00() = 0;
+    virtual long __stdcall Slot01() = 0;
+    virtual long __stdcall Slot02() = 0;
+    virtual long __stdcall Slot03() = 0;
+    virtual long __stdcall Slot04() = 0;
+    virtual long __stdcall Slot05() = 0;
+    virtual long __stdcall Slot06() = 0;
+    virtual long __stdcall Slot07() = 0;
+    virtual long __stdcall Slot08() = 0;
+    virtual long __stdcall Slot09() = 0;
+    virtual long __stdcall Slot10() = 0;
+    virtual long __stdcall Slot11() = 0;
+    virtual long __stdcall Slot12() = 0;
+    virtual long __stdcall Slot13() = 0;
+    virtual long __stdcall Slot14() = 0;
+    virtual long __stdcall Slot15() = 0;
+    virtual long __stdcall Slot16() = 0;
+    virtual long __stdcall Slot17() = 0;
+    virtual long __stdcall Slot18() = 0;
+    virtual long __stdcall Slot19() = 0;
+    virtual long __stdcall Slot20() = 0;
+    virtual long __stdcall Slot21() = 0;
+    virtual long __stdcall Slot22() = 0;
+    virtual long __stdcall Slot23() = 0;
+    virtual long __stdcall Slot24() = 0;
+    virtual long __stdcall Slot25() = 0;
+    virtual long __stdcall Slot26() = 0;
+    virtual long __stdcall Slot27() = 0;
+    virtual long __stdcall Slot28() = 0;
+    virtual long __stdcall Slot29() = 0;
+    virtual long __stdcall Slot30() = 0;
+    virtual long __stdcall Slot31() = 0;
+    virtual long __stdcall Slot32() = 0;
+    virtual long __stdcall Slot33() = 0;
+    virtual long __stdcall Slot34() = 0;
+    virtual long __stdcall Slot35() = 0;
+    virtual long __stdcall Slot36() = 0;
+    virtual long __stdcall Slot37() = 0;
+    virtual long __stdcall Slot38() = 0;
+    virtual long __stdcall Slot39() = 0;
+    virtual long __stdcall Slot40() = 0;
+    virtual long __stdcall Slot41() = 0;
+    virtual long __stdcall EndScene() = 0;
+    virtual long __stdcall Slot43() = 0;
+    virtual long __stdcall SetTransform(unsigned int state, const void* matrix) = 0;
+    virtual long __stdcall Slot45() = 0;
+    virtual long __stdcall Slot46() = 0;
+    virtual long __stdcall SetViewport(const void* viewport) = 0;
+    virtual long __stdcall Slot48() = 0;
+    virtual long __stdcall Slot49() = 0;
+    virtual long __stdcall Slot50() = 0;
+    virtual long __stdcall Slot51() = 0;
+    virtual long __stdcall Slot52() = 0;
+    virtual long __stdcall Slot53() = 0;
+    virtual long __stdcall Slot54() = 0;
+    virtual long __stdcall Slot55() = 0;
+    virtual long __stdcall Slot56() = 0;
+    virtual long __stdcall SetRenderState(unsigned int state, unsigned int value) = 0;
+};
+
+namespace pure3d
+{
+    struct d3dContext_Colour
+    {
+        d3dContext_Colour(unsigned int value) : m_Field00(value) {}
+        d3dContext_Colour(const d3dContext_Colour& other) : m_Field00(other.m_Field00) {}
+        unsigned int m_Field00;
+    };
+
+    struct d3dContext_Matrix
+    {
+        void sub_006614D0(const d3dContext_Matrix* a, const d3dContext_Matrix* b);
+        void sub_006608C0();   // identity
+        float m_Field00[16];
+    };
+
+    // One matrix stack: +8 the index of the top, +0xC the matrices.
+    struct d3dContext_MatrixStack
+    {
+        char m_pad00[8];
+        int m_Field08;                 // +0x08
+        d3dContext_Matrix* m_Field0C;  // +0x0C
+    };
+
+    // One of the eight lights, 0x7C bytes.
+    struct d3dContext_Vector
+    {
+        float x, y, z;
+    };
+
+    struct d3dContext_Light
+    {
+        d3dContext_Vector m_Field00;   // +0x00 position
+        char m_pad0C[0x14];
+        d3dContext_Vector m_Field20;   // +0x20 direction
+        char m_pad2C[0x28];
+        float m_Field54;      // +0x54 range
+        float m_Field58, m_Field5C, m_Field60;   // +0x58 attenuation
+        float m_Field64, m_Field68, m_Field6C;   // +0x64 cone
+        int m_Field70;        // +0x70 type
+        d3dContext_Colour m_Field74;   // +0x74 colour
+        bool m_Field78;       // +0x78 enabled
+    };
+
+    // What +0x154 points at: eight lights from +4, the ambient colour behind them.
+    struct d3dContext_LightState
+    {
+        int m_Field00;
+        d3dContext_Light m_Field04[8];     // +0x04
+        d3dContext_Colour m_Field3E4;      // +0x3E4
+    };
+
+    struct d3dContext_Four
+    {
+        float m_Field00, m_Field04, m_Field08, m_Field0C;
+    };
+
+    struct d3dContext_ClearState
+    {
+        char m_pad00[0x10];
+        int m_Field10;              // +0x10
+        d3dContext_Four m_Field14;  // +0x14 camera window
+        d3dContext_Four m_Field24;  // +0x24 camera frustum
+    };
+
+    struct d3dContext_Bytes
+    {
+        char m_pad00[0x18];
+        unsigned char m_Field18, m_Field19, m_Field1A, m_Field1B;   // +0x18
+    };
+
+    struct d3dContext_Three
+    {
+        char m_pad00[8];
+        int m_Field08, m_Field0C, m_Field10;   // +0x08
+        char m_pad14[4];
+        int m_Field18, m_Field1C, m_Field20;   // +0x18
+    };
+
+    // The viewport handed to the device: x, y, width, height, nearest and farthest depth.
+    struct d3dContext_Viewport
+    {
+        unsigned int m_Field00[4];
+        float m_Field10;   // +0x10
+        float m_Field14;   // +0x14
+    };
+
+    class d3dContext_Part218
+    {
+    public:
+        void sub_00649640();
+    };
+
+    // The Direct3D 9 drawing context of the PC build (class name from the game's type information).
+    class d3dContext
+    {
+    public:
+        virtual void vfunc_00();
+        void sub_006597F0(int light, d3dContext_Vector* out);
+        char m_pad04[8];
+        d3dContext_Matrix m_Field0C;            // +0x0C
+        d3dContext_Matrix m_Field4C;            // +0x4C
+        d3dContext_Matrix m_Field8C;            // +0x8C
+        d3dContext_Matrix m_FieldCC;            // +0xCC
+        char m_pad10C[0x18];
+        d3dContext_MatrixStack* m_Field124[10]; // +0x124
+        d3dContext_ClearState* m_Field14C;      // +0x14C
+        d3dContext_Bytes* m_Field150;           // +0x150
+        d3dContext_LightState* m_Field154;      // +0x154
+        d3dContext_Three* m_Field158;           // +0x158 fog
+        d3dContext_Three* m_Field15C;           // +0x15C
+        char m_pad160[0xA8];
+        unsigned int m_Field208;                // +0x208
+        char m_pad20C;
+        bool m_Field20D;                        // +0x20D
+        char m_pad20E[2];
+        float m_Field210;                       // +0x210
+        char m_pad214[4];
+        d3dContext_Part218* m_Field218;         // +0x218
+        char m_pad21C[0x14];
+        IDirect3DDevice9* m_Field230;           // +0x230 the device
+        char m_pad234[4];
+        d3dContext_Viewport m_Field238;         // +0x238
+        char m_pad250[0x88];
+        d3dContext_Matrix m_Field2D8[8];        // +0x2D8 one per light
+        bool m_Field4D8[8];                     // +0x4D8
+        bool m_Field4E0;                        // +0x4E0
+        char m_pad4E1[7];
+        __int64 m_Field4E8;                     // +0x4E8
+        float m_Field4F0;                       // +0x4F0
+    };
+}
+
+void pure3d::d3dContext::sub_006597F0(int light, d3dContext_Vector* out)
+{
+    if (light < 8) {
+        const d3dContext_Vector* from = &m_Field154->m_Field04[light].m_Field00;
+        *out = *from;
+    } else {
+        out->x = out->y = out->z = 0.0f;
+    }
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::d3dContext::vfunc_55 (0x006598C0, 66 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: pure3d::d3dContext slot 55: copies a vector of light n (0 to 7) to the place given, else zeroes it (label: get context light direction).
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_006598C0.cpp --va 0x006598C0 --bin pc --match sub_006598C0
+// bin: pc
+// va: 0x006598C0
+// what: pure3d::d3dContext slot 55: copies a vector of light n (0 to 7) to the place given, else zeroes it (label: get context light direction).
+// unit: pure3d::d3dContext (PC only code: Direct3D 9); class from RTTI, slot as in the PC list
+// names: ScarfaceRecomp Pure3D recovery (DXcool223_DX)
+// tool: claude-fable-5-2
+
+// The part of the Direct3D 9 device interface these functions use; method numbers as in the DirectX 9 SDK header.
+struct IDirect3DDevice9
+{
+    virtual long __stdcall Slot00() = 0;
+    virtual long __stdcall Slot01() = 0;
+    virtual long __stdcall Slot02() = 0;
+    virtual long __stdcall Slot03() = 0;
+    virtual long __stdcall Slot04() = 0;
+    virtual long __stdcall Slot05() = 0;
+    virtual long __stdcall Slot06() = 0;
+    virtual long __stdcall Slot07() = 0;
+    virtual long __stdcall Slot08() = 0;
+    virtual long __stdcall Slot09() = 0;
+    virtual long __stdcall Slot10() = 0;
+    virtual long __stdcall Slot11() = 0;
+    virtual long __stdcall Slot12() = 0;
+    virtual long __stdcall Slot13() = 0;
+    virtual long __stdcall Slot14() = 0;
+    virtual long __stdcall Slot15() = 0;
+    virtual long __stdcall Slot16() = 0;
+    virtual long __stdcall Slot17() = 0;
+    virtual long __stdcall Slot18() = 0;
+    virtual long __stdcall Slot19() = 0;
+    virtual long __stdcall Slot20() = 0;
+    virtual long __stdcall Slot21() = 0;
+    virtual long __stdcall Slot22() = 0;
+    virtual long __stdcall Slot23() = 0;
+    virtual long __stdcall Slot24() = 0;
+    virtual long __stdcall Slot25() = 0;
+    virtual long __stdcall Slot26() = 0;
+    virtual long __stdcall Slot27() = 0;
+    virtual long __stdcall Slot28() = 0;
+    virtual long __stdcall Slot29() = 0;
+    virtual long __stdcall Slot30() = 0;
+    virtual long __stdcall Slot31() = 0;
+    virtual long __stdcall Slot32() = 0;
+    virtual long __stdcall Slot33() = 0;
+    virtual long __stdcall Slot34() = 0;
+    virtual long __stdcall Slot35() = 0;
+    virtual long __stdcall Slot36() = 0;
+    virtual long __stdcall Slot37() = 0;
+    virtual long __stdcall Slot38() = 0;
+    virtual long __stdcall Slot39() = 0;
+    virtual long __stdcall Slot40() = 0;
+    virtual long __stdcall Slot41() = 0;
+    virtual long __stdcall EndScene() = 0;
+    virtual long __stdcall Slot43() = 0;
+    virtual long __stdcall SetTransform(unsigned int state, const void* matrix) = 0;
+    virtual long __stdcall Slot45() = 0;
+    virtual long __stdcall Slot46() = 0;
+    virtual long __stdcall SetViewport(const void* viewport) = 0;
+    virtual long __stdcall Slot48() = 0;
+    virtual long __stdcall Slot49() = 0;
+    virtual long __stdcall Slot50() = 0;
+    virtual long __stdcall Slot51() = 0;
+    virtual long __stdcall Slot52() = 0;
+    virtual long __stdcall Slot53() = 0;
+    virtual long __stdcall Slot54() = 0;
+    virtual long __stdcall Slot55() = 0;
+    virtual long __stdcall Slot56() = 0;
+    virtual long __stdcall SetRenderState(unsigned int state, unsigned int value) = 0;
+};
+
+namespace pure3d
+{
+    struct d3dContext_Colour
+    {
+        d3dContext_Colour(unsigned int value) : m_Field00(value) {}
+        d3dContext_Colour(const d3dContext_Colour& other) : m_Field00(other.m_Field00) {}
+        unsigned int m_Field00;
+    };
+
+    struct d3dContext_Matrix
+    {
+        void sub_006614D0(const d3dContext_Matrix* a, const d3dContext_Matrix* b);
+        void sub_006608C0();   // identity
+        float m_Field00[16];
+    };
+
+    // One matrix stack: +8 the index of the top, +0xC the matrices.
+    struct d3dContext_MatrixStack
+    {
+        char m_pad00[8];
+        int m_Field08;                 // +0x08
+        d3dContext_Matrix* m_Field0C;  // +0x0C
+    };
+
+    // One of the eight lights, 0x7C bytes.
+    struct d3dContext_Vector
+    {
+        float x, y, z;
+    };
+
+    struct d3dContext_Light
+    {
+        d3dContext_Vector m_Field00;   // +0x00 position
+        char m_pad0C[0x14];
+        d3dContext_Vector m_Field20;   // +0x20 direction
+        char m_pad2C[0x28];
+        float m_Field54;      // +0x54 range
+        float m_Field58, m_Field5C, m_Field60;   // +0x58 attenuation
+        float m_Field64, m_Field68, m_Field6C;   // +0x64 cone
+        int m_Field70;        // +0x70 type
+        d3dContext_Colour m_Field74;   // +0x74 colour
+        bool m_Field78;       // +0x78 enabled
+    };
+
+    // What +0x154 points at: eight lights from +4, the ambient colour behind them.
+    struct d3dContext_LightState
+    {
+        int m_Field00;
+        d3dContext_Light m_Field04[8];     // +0x04
+        d3dContext_Colour m_Field3E4;      // +0x3E4
+    };
+
+    struct d3dContext_Four
+    {
+        float m_Field00, m_Field04, m_Field08, m_Field0C;
+    };
+
+    struct d3dContext_ClearState
+    {
+        char m_pad00[0x10];
+        int m_Field10;              // +0x10
+        d3dContext_Four m_Field14;  // +0x14 camera window
+        d3dContext_Four m_Field24;  // +0x24 camera frustum
+    };
+
+    struct d3dContext_Bytes
+    {
+        char m_pad00[0x18];
+        unsigned char m_Field18, m_Field19, m_Field1A, m_Field1B;   // +0x18
+    };
+
+    struct d3dContext_Three
+    {
+        char m_pad00[8];
+        int m_Field08, m_Field0C, m_Field10;   // +0x08
+        char m_pad14[4];
+        int m_Field18, m_Field1C, m_Field20;   // +0x18
+    };
+
+    // The viewport handed to the device: x, y, width, height, nearest and farthest depth.
+    struct d3dContext_Viewport
+    {
+        unsigned int m_Field00[4];
+        float m_Field10;   // +0x10
+        float m_Field14;   // +0x14
+    };
+
+    class d3dContext_Part218
+    {
+    public:
+        void sub_00649640();
+    };
+
+    // The Direct3D 9 drawing context of the PC build (class name from the game's type information).
+    class d3dContext
+    {
+    public:
+        virtual void vfunc_00();
+        void sub_006598C0(int light, d3dContext_Vector* out);
+        char m_pad04[8];
+        d3dContext_Matrix m_Field0C;            // +0x0C
+        d3dContext_Matrix m_Field4C;            // +0x4C
+        d3dContext_Matrix m_Field8C;            // +0x8C
+        d3dContext_Matrix m_FieldCC;            // +0xCC
+        char m_pad10C[0x18];
+        d3dContext_MatrixStack* m_Field124[10]; // +0x124
+        d3dContext_ClearState* m_Field14C;      // +0x14C
+        d3dContext_Bytes* m_Field150;           // +0x150
+        d3dContext_LightState* m_Field154;      // +0x154
+        d3dContext_Three* m_Field158;           // +0x158 fog
+        d3dContext_Three* m_Field15C;           // +0x15C
+        char m_pad160[0xA8];
+        unsigned int m_Field208;                // +0x208
+        char m_pad20C;
+        bool m_Field20D;                        // +0x20D
+        char m_pad20E[2];
+        float m_Field210;                       // +0x210
+        char m_pad214[4];
+        d3dContext_Part218* m_Field218;         // +0x218
+        char m_pad21C[0x14];
+        IDirect3DDevice9* m_Field230;           // +0x230 the device
+        char m_pad234[4];
+        d3dContext_Viewport m_Field238;         // +0x238
+        char m_pad250[0x88];
+        d3dContext_Matrix m_Field2D8[8];        // +0x2D8 one per light
+        bool m_Field4D8[8];                     // +0x4D8
+        bool m_Field4E0;                        // +0x4E0
+        char m_pad4E1[7];
+        __int64 m_Field4E8;                     // +0x4E8
+        float m_Field4F0;                       // +0x4F0
+    };
+}
+
+void pure3d::d3dContext::sub_006598C0(int light, d3dContext_Vector* out)
+{
+    if (light < 8) {
+        const d3dContext_Vector* from = &m_Field154->m_Field04[light].m_Field20;
+        *out = *from;
+    } else {
+        out->x = out->y = out->z = 0.0f;
+    }
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::d3dContext::vfunc_56 (0x00659910, 55 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: pure3d::d3dContext slot 56: for light n (0 to 7) stores the value in the block +0x154, then slot 131 with (n, 0) (label: set context light range).
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00659910.cpp --va 0x00659910 --bin pc --match sub_00659910
+// bin: pc
+// va: 0x00659910
+// what: pure3d::d3dContext slot 56: for light n (0 to 7) stores the value in the block +0x154, then slot 131 with (n, 0) (label: set context light range).
+// unit: pure3d::d3dContext (PC only code: Direct3D 9); class from RTTI, slot as in the PC list
+// names: ScarfaceRecomp Pure3D recovery (DXcool223_DX)
+// tool: claude-fable-5-2
+
+// The part of the Direct3D 9 device interface these functions use; method numbers as in the DirectX 9 SDK header.
+struct IDirect3DDevice9
+{
+    virtual long __stdcall Slot00() = 0;
+    virtual long __stdcall Slot01() = 0;
+    virtual long __stdcall Slot02() = 0;
+    virtual long __stdcall Slot03() = 0;
+    virtual long __stdcall Slot04() = 0;
+    virtual long __stdcall Slot05() = 0;
+    virtual long __stdcall Slot06() = 0;
+    virtual long __stdcall Slot07() = 0;
+    virtual long __stdcall Slot08() = 0;
+    virtual long __stdcall Slot09() = 0;
+    virtual long __stdcall Slot10() = 0;
+    virtual long __stdcall Slot11() = 0;
+    virtual long __stdcall Slot12() = 0;
+    virtual long __stdcall Slot13() = 0;
+    virtual long __stdcall Slot14() = 0;
+    virtual long __stdcall Slot15() = 0;
+    virtual long __stdcall Slot16() = 0;
+    virtual long __stdcall Slot17() = 0;
+    virtual long __stdcall Slot18() = 0;
+    virtual long __stdcall Slot19() = 0;
+    virtual long __stdcall Slot20() = 0;
+    virtual long __stdcall Slot21() = 0;
+    virtual long __stdcall Slot22() = 0;
+    virtual long __stdcall Slot23() = 0;
+    virtual long __stdcall Slot24() = 0;
+    virtual long __stdcall Slot25() = 0;
+    virtual long __stdcall Slot26() = 0;
+    virtual long __stdcall Slot27() = 0;
+    virtual long __stdcall Slot28() = 0;
+    virtual long __stdcall Slot29() = 0;
+    virtual long __stdcall Slot30() = 0;
+    virtual long __stdcall Slot31() = 0;
+    virtual long __stdcall Slot32() = 0;
+    virtual long __stdcall Slot33() = 0;
+    virtual long __stdcall Slot34() = 0;
+    virtual long __stdcall Slot35() = 0;
+    virtual long __stdcall Slot36() = 0;
+    virtual long __stdcall Slot37() = 0;
+    virtual long __stdcall Slot38() = 0;
+    virtual long __stdcall Slot39() = 0;
+    virtual long __stdcall Slot40() = 0;
+    virtual long __stdcall Slot41() = 0;
+    virtual long __stdcall EndScene() = 0;
+    virtual long __stdcall Slot43() = 0;
+    virtual long __stdcall SetTransform(unsigned int state, const void* matrix) = 0;
+    virtual long __stdcall Slot45() = 0;
+    virtual long __stdcall Slot46() = 0;
+    virtual long __stdcall SetViewport(const void* viewport) = 0;
+    virtual long __stdcall Slot48() = 0;
+    virtual long __stdcall Slot49() = 0;
+    virtual long __stdcall Slot50() = 0;
+    virtual long __stdcall Slot51() = 0;
+    virtual long __stdcall Slot52() = 0;
+    virtual long __stdcall Slot53() = 0;
+    virtual long __stdcall Slot54() = 0;
+    virtual long __stdcall Slot55() = 0;
+    virtual long __stdcall Slot56() = 0;
+    virtual long __stdcall SetRenderState(unsigned int state, unsigned int value) = 0;
+};
+
+namespace pure3d
+{
+    struct d3dContext_Colour
+    {
+        d3dContext_Colour(unsigned int value) : m_Field00(value) {}
+        d3dContext_Colour(const d3dContext_Colour& other) : m_Field00(other.m_Field00) {}
+        unsigned int m_Field00;
+    };
+
+    struct d3dContext_Matrix
+    {
+        void sub_006614D0(const d3dContext_Matrix* a, const d3dContext_Matrix* b);
+        void sub_006608C0();   // identity
+        float m_Field00[16];
+    };
+
+    // One matrix stack: +8 the index of the top, +0xC the matrices.
+    struct d3dContext_MatrixStack
+    {
+        char m_pad00[8];
+        int m_Field08;                 // +0x08
+        d3dContext_Matrix* m_Field0C;  // +0x0C
+    };
+
+    // One of the eight lights, 0x7C bytes.
+    struct d3dContext_Light
+    {
+        char m_pad00[0x54];
+        float m_Field54;      // +0x54 range
+        char m_pad58[0x18];
+        int m_Field70;        // +0x70 type
+        d3dContext_Colour m_Field74;   // +0x74 colour
+        bool m_Field78;       // +0x78 enabled
+    };
+
+    // What +0x154 points at: eight lights from +4, the ambient colour behind them.
+    struct d3dContext_LightState
+    {
+        int m_Field00;
+        d3dContext_Light m_Field04[8];     // +0x04
+        d3dContext_Colour m_Field3E4;      // +0x3E4
+    };
+
+    struct d3dContext_Four
+    {
+        float m_Field00, m_Field04, m_Field08, m_Field0C;
+    };
+
+    struct d3dContext_ClearState
+    {
+        char m_pad00[0x10];
+        int m_Field10;              // +0x10
+        d3dContext_Four m_Field14;  // +0x14 camera window
+        d3dContext_Four m_Field24;  // +0x24 camera frustum
+    };
+
+    struct d3dContext_Three
+    {
+        char m_pad00[8];
+        int m_Field08, m_Field0C, m_Field10;   // +0x08
+        char m_pad14[4];
+        int m_Field18, m_Field1C, m_Field20;   // +0x18
+    };
+
+    // The viewport handed to the device: x, y, width, height, nearest and farthest depth.
+    struct d3dContext_Viewport
+    {
+        unsigned int m_Field00[4];
+        float m_Field10;   // +0x10
+        float m_Field14;   // +0x14
+    };
+
+    class d3dContext_Part218
+    {
+    public:
+        void sub_00649640();
+    };
+
+    // The Direct3D 9 drawing context of the PC build (class name from the game's type information).
+    class d3dContext
+    {
+    public:
+        virtual void vfunc_00();
+        virtual void vfunc_01();
+        virtual void vfunc_02();
+        virtual void vfunc_03();
+        virtual void vfunc_04();
+        virtual void vfunc_05();
+        virtual void vfunc_06();
+        virtual void vfunc_07();
+        virtual void vfunc_08();
+        virtual void vfunc_09();
+        virtual void vfunc_10();
+        virtual void vfunc_11();
+        virtual void vfunc_12();
+        virtual void vfunc_13();
+        virtual void vfunc_14();
+        virtual void vfunc_15();
+        virtual void vfunc_16();
+        virtual void vfunc_17();
+        virtual void vfunc_18();
+        virtual void vfunc_19();
+        virtual void vfunc_20();
+        virtual void vfunc_21();
+        virtual void vfunc_22();
+        virtual void vfunc_23();
+        virtual void vfunc_24();
+        virtual void vfunc_25();
+        virtual void vfunc_26();
+        virtual void vfunc_27();
+        virtual void vfunc_28();
+        virtual void vfunc_29();
+        virtual void vfunc_30();
+        virtual void vfunc_31();
+        virtual void vfunc_32();
+        virtual void vfunc_33();
+        virtual void vfunc_34();
+        virtual void vfunc_35();
+        virtual void vfunc_36();
+        virtual void vfunc_37();
+        virtual void vfunc_38();
+        virtual void vfunc_39();
+        virtual void vfunc_40();
+        virtual void vfunc_41();
+        virtual void vfunc_42();
+        virtual void vfunc_43();
+        virtual void vfunc_44();
+        virtual void vfunc_45();
+        virtual void vfunc_46();
+        virtual void vfunc_47();
+        virtual void vfunc_48();
+        virtual void vfunc_49();
+        virtual void vfunc_50();
+        virtual void vfunc_51();
+        virtual void vfunc_52();
+        virtual void vfunc_53();
+        virtual void vfunc_54();
+        virtual void vfunc_55();
+        virtual void vfunc_56();
+        virtual void vfunc_57();
+        virtual void vfunc_58();
+        virtual void vfunc_59();
+        virtual void vfunc_60();
+        virtual void vfunc_61();
+        virtual void vfunc_62();
+        virtual void vfunc_63();
+        virtual void vfunc_64();
+        virtual void vfunc_65();
+        virtual void vfunc_66();
+        virtual void vfunc_67();
+        virtual void vfunc_68();
+        virtual void vfunc_69();
+        virtual void vfunc_70();
+        virtual void vfunc_71();
+        virtual void vfunc_72();
+        virtual void vfunc_73();
+        virtual void vfunc_74();
+        virtual void vfunc_75();
+        virtual void vfunc_76();
+        virtual void vfunc_77();
+        virtual void vfunc_78();
+        virtual void vfunc_79();
+        virtual void vfunc_80();
+        virtual void vfunc_81();
+        virtual void vfunc_82();
+        virtual void vfunc_83();
+        virtual void vfunc_84();
+        virtual void vfunc_85();
+        virtual void vfunc_86();
+        virtual void vfunc_87();
+        virtual void vfunc_88();
+        virtual void vfunc_89();
+        virtual void vfunc_90();
+        virtual void vfunc_91();
+        virtual void vfunc_92();
+        virtual void vfunc_93();
+        virtual void vfunc_94();
+        virtual void vfunc_95();
+        virtual void vfunc_96();
+        virtual void vfunc_97();
+        virtual void vfunc_98();
+        virtual void vfunc_99();
+        virtual void vfunc_100();
+        virtual void vfunc_101();
+        virtual void vfunc_102();
+        virtual void vfunc_103();
+        virtual void vfunc_104();
+        virtual void vfunc_105();
+        virtual void vfunc_106();
+        virtual void vfunc_107();
+        virtual void vfunc_108();
+        virtual void vfunc_109();
+        virtual void vfunc_110();
+        virtual void vfunc_111();
+        virtual void vfunc_112();
+        virtual void vfunc_113();
+        virtual void vfunc_114();
+        virtual void vfunc_115();
+        virtual void vfunc_116();
+        virtual void vfunc_117();
+        virtual void vfunc_118();
+        virtual void vfunc_119();
+        virtual void vfunc_120();
+        virtual void vfunc_121();
+        virtual void vfunc_122();
+        virtual void vfunc_123();
+        virtual void vfunc_124();
+        virtual void vfunc_125();
+        virtual void vfunc_126();
+        virtual void vfunc_127();
+        virtual void vfunc_128();
+        virtual void vfunc_129();
+        virtual void vfunc_130();
+        virtual void vfunc_131(int light, int a2);
+        void sub_00659910(int light, float range);
+        char m_pad04[8];
+        d3dContext_Matrix m_Field0C;            // +0x0C
+        d3dContext_Matrix m_Field4C;            // +0x4C
+        d3dContext_Matrix m_Field8C;            // +0x8C
+        char m_padCC[0x58];
+        d3dContext_MatrixStack* m_Field124[10]; // +0x124
+        d3dContext_ClearState* m_Field14C;      // +0x14C
+        char m_pad150[4];
+        d3dContext_LightState* m_Field154;      // +0x154
+        d3dContext_Three* m_Field158;           // +0x158 fog
+        d3dContext_Three* m_Field15C;           // +0x15C
+        char m_pad160[0xA8];
+        unsigned int m_Field208;                // +0x208
+        char m_pad20C[0xC];
+        d3dContext_Part218* m_Field218;         // +0x218
+        char m_pad21C[0x14];
+        IDirect3DDevice9* m_Field230;           // +0x230 the device
+        char m_pad234[4];
+        d3dContext_Viewport m_Field238;         // +0x238
+        char m_pad250[0x298];
+        __int64 m_Field4E8;                     // +0x4E8
+        float m_Field4F0;                       // +0x4F0
+    };
+}
+
+void pure3d::d3dContext::sub_00659910(int light, float range)
+{
+    if (light < 8) {
+        m_Field154->m_Field04[light].m_Field54 = range;
+        vfunc_131(light, 0);
+    }
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::d3dContext::vfunc_57 (0x00659950, 38 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: pure3d::d3dContext slot 57: returns the range of light n (0 to 7) from the block +0x154, else 0 (label: get context light range).
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00659950.cpp --va 0x00659950 --bin pc --match sub_00659950
+// bin: pc
+// va: 0x00659950
+// what: pure3d::d3dContext slot 57: returns the range of light n (0 to 7) from the block +0x154, else 0 (label: get context light range).
+// unit: pure3d::d3dContext (PC only code: Direct3D 9); class from RTTI, slot as in the PC list
+// names: ScarfaceRecomp Pure3D recovery (DXcool223_DX)
+// tool: claude-fable-5-2
+
+// The part of the Direct3D 9 device interface these functions use; method numbers as in the DirectX 9 SDK header.
+struct IDirect3DDevice9
+{
+    virtual long __stdcall Slot00() = 0;
+    virtual long __stdcall Slot01() = 0;
+    virtual long __stdcall Slot02() = 0;
+    virtual long __stdcall Slot03() = 0;
+    virtual long __stdcall Slot04() = 0;
+    virtual long __stdcall Slot05() = 0;
+    virtual long __stdcall Slot06() = 0;
+    virtual long __stdcall Slot07() = 0;
+    virtual long __stdcall Slot08() = 0;
+    virtual long __stdcall Slot09() = 0;
+    virtual long __stdcall Slot10() = 0;
+    virtual long __stdcall Slot11() = 0;
+    virtual long __stdcall Slot12() = 0;
+    virtual long __stdcall Slot13() = 0;
+    virtual long __stdcall Slot14() = 0;
+    virtual long __stdcall Slot15() = 0;
+    virtual long __stdcall Slot16() = 0;
+    virtual long __stdcall Slot17() = 0;
+    virtual long __stdcall Slot18() = 0;
+    virtual long __stdcall Slot19() = 0;
+    virtual long __stdcall Slot20() = 0;
+    virtual long __stdcall Slot21() = 0;
+    virtual long __stdcall Slot22() = 0;
+    virtual long __stdcall Slot23() = 0;
+    virtual long __stdcall Slot24() = 0;
+    virtual long __stdcall Slot25() = 0;
+    virtual long __stdcall Slot26() = 0;
+    virtual long __stdcall Slot27() = 0;
+    virtual long __stdcall Slot28() = 0;
+    virtual long __stdcall Slot29() = 0;
+    virtual long __stdcall Slot30() = 0;
+    virtual long __stdcall Slot31() = 0;
+    virtual long __stdcall Slot32() = 0;
+    virtual long __stdcall Slot33() = 0;
+    virtual long __stdcall Slot34() = 0;
+    virtual long __stdcall Slot35() = 0;
+    virtual long __stdcall Slot36() = 0;
+    virtual long __stdcall Slot37() = 0;
+    virtual long __stdcall Slot38() = 0;
+    virtual long __stdcall Slot39() = 0;
+    virtual long __stdcall Slot40() = 0;
+    virtual long __stdcall Slot41() = 0;
+    virtual long __stdcall EndScene() = 0;
+    virtual long __stdcall Slot43() = 0;
+    virtual long __stdcall Slot44() = 0;
+    virtual long __stdcall Slot45() = 0;
+    virtual long __stdcall Slot46() = 0;
+    virtual long __stdcall Slot47() = 0;
+    virtual long __stdcall Slot48() = 0;
+    virtual long __stdcall Slot49() = 0;
+    virtual long __stdcall Slot50() = 0;
+    virtual long __stdcall Slot51() = 0;
+    virtual long __stdcall Slot52() = 0;
+    virtual long __stdcall Slot53() = 0;
+    virtual long __stdcall Slot54() = 0;
+    virtual long __stdcall Slot55() = 0;
+    virtual long __stdcall Slot56() = 0;
+    virtual long __stdcall SetRenderState(unsigned int state, unsigned int value) = 0;
+};
+
+namespace pure3d
+{
+    struct d3dContext_Colour
+    {
+        d3dContext_Colour(const d3dContext_Colour& other) : m_Field00(other.m_Field00) {}
+        unsigned int m_Field00;
+    };
+
+    struct d3dContext_Matrix
+    {
+        void sub_006614D0(const d3dContext_Matrix* a, const d3dContext_Matrix* b);
+        float m_Field00[16];
+    };
+
+    // One matrix stack: +8 the index of the top, +0xC the matrices.
+    struct d3dContext_MatrixStack
+    {
+        char m_pad00[8];
+        int m_Field08;                 // +0x08
+        d3dContext_Matrix* m_Field0C;  // +0x0C
+    };
+
+    // One of the eight lights, 0x7C bytes.
+    struct d3dContext_Light
+    {
+        char m_pad00[0x54];
+        float m_Field54;      // +0x54 range
+        char m_pad58[0x18];
+        int m_Field70;        // +0x70 type
+        char m_pad74[4];
+        bool m_Field78;       // +0x78 enabled
+    };
+
+    // What +0x154 points at: eight lights from +4, the ambient colour behind them.
+    struct d3dContext_LightState
+    {
+        int m_Field00;
+        d3dContext_Light m_Field04[8];     // +0x04
+        d3dContext_Colour m_Field3E4;      // +0x3E4
+    };
+
+    struct d3dContext_ClearState
+    {
+        char m_pad00[0x10];
+        int m_Field10;   // +0x10
+    };
+
+    class d3dContext_Part218
+    {
+    public:
+        void sub_00649640();
+    };
+
+    // The Direct3D 9 drawing context of the PC build (class name from the game's type information).
+    class d3dContext
+    {
+    public:
+        virtual void vfunc_00();
+        float sub_00659950(int light);
+        char m_pad04[8];
+        d3dContext_Matrix m_Field0C;            // +0x0C
+        d3dContext_Matrix m_Field4C;            // +0x4C
+        d3dContext_Matrix m_Field8C;            // +0x8C
+        char m_padCC[0x58];
+        d3dContext_MatrixStack* m_Field124[10]; // +0x124
+        d3dContext_ClearState* m_Field14C;      // +0x14C
+        char m_pad150[4];
+        d3dContext_LightState* m_Field154;      // +0x154
+        char m_pad158[0xB0];
+        unsigned int m_Field208;                // +0x208
+        char m_pad20C[0xC];
+        d3dContext_Part218* m_Field218;         // +0x218
+        char m_pad21C[0x14];
+        IDirect3DDevice9* m_Field230;           // +0x230 the device
+        char m_pad234[0x2B4];
+        __int64 m_Field4E8;                     // +0x4E8
+    };
+}
+
+float pure3d::d3dContext::sub_00659950(int light)
+{
+    if (light < 8) {
+        return m_Field154->m_Field04[light].m_Field54;
+    }
+    return 0.0f;
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::d3dContext::vfunc_58 (0x00659980, 78 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: pure3d::d3dContext slot 58: for light n (0 to 7) stores three floats in the block +0x154, then slot 131 with (n, 0) (label: set context light attenuation).
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00659980.cpp --va 0x00659980 --bin pc --match sub_00659980
+// bin: pc
+// va: 0x00659980
+// what: pure3d::d3dContext slot 58: for light n (0 to 7) stores three floats in the block +0x154, then slot 131 with (n, 0) (label: set context light attenuation).
+// unit: pure3d::d3dContext (PC only code: Direct3D 9); class from RTTI, slot as in the PC list
+// names: ScarfaceRecomp Pure3D recovery (DXcool223_DX)
+// tool: claude-fable-5-2
+
+// The part of the Direct3D 9 device interface these functions use; method numbers as in the DirectX 9 SDK header.
+struct IDirect3DDevice9
+{
+    virtual long __stdcall Slot00() = 0;
+    virtual long __stdcall Slot01() = 0;
+    virtual long __stdcall Slot02() = 0;
+    virtual long __stdcall Slot03() = 0;
+    virtual long __stdcall Slot04() = 0;
+    virtual long __stdcall Slot05() = 0;
+    virtual long __stdcall Slot06() = 0;
+    virtual long __stdcall Slot07() = 0;
+    virtual long __stdcall Slot08() = 0;
+    virtual long __stdcall Slot09() = 0;
+    virtual long __stdcall Slot10() = 0;
+    virtual long __stdcall Slot11() = 0;
+    virtual long __stdcall Slot12() = 0;
+    virtual long __stdcall Slot13() = 0;
+    virtual long __stdcall Slot14() = 0;
+    virtual long __stdcall Slot15() = 0;
+    virtual long __stdcall Slot16() = 0;
+    virtual long __stdcall Slot17() = 0;
+    virtual long __stdcall Slot18() = 0;
+    virtual long __stdcall Slot19() = 0;
+    virtual long __stdcall Slot20() = 0;
+    virtual long __stdcall Slot21() = 0;
+    virtual long __stdcall Slot22() = 0;
+    virtual long __stdcall Slot23() = 0;
+    virtual long __stdcall Slot24() = 0;
+    virtual long __stdcall Slot25() = 0;
+    virtual long __stdcall Slot26() = 0;
+    virtual long __stdcall Slot27() = 0;
+    virtual long __stdcall Slot28() = 0;
+    virtual long __stdcall Slot29() = 0;
+    virtual long __stdcall Slot30() = 0;
+    virtual long __stdcall Slot31() = 0;
+    virtual long __stdcall Slot32() = 0;
+    virtual long __stdcall Slot33() = 0;
+    virtual long __stdcall Slot34() = 0;
+    virtual long __stdcall Slot35() = 0;
+    virtual long __stdcall Slot36() = 0;
+    virtual long __stdcall Slot37() = 0;
+    virtual long __stdcall Slot38() = 0;
+    virtual long __stdcall Slot39() = 0;
+    virtual long __stdcall Slot40() = 0;
+    virtual long __stdcall Slot41() = 0;
+    virtual long __stdcall EndScene() = 0;
+    virtual long __stdcall Slot43() = 0;
+    virtual long __stdcall SetTransform(unsigned int state, const void* matrix) = 0;
+    virtual long __stdcall Slot45() = 0;
+    virtual long __stdcall Slot46() = 0;
+    virtual long __stdcall SetViewport(const void* viewport) = 0;
+    virtual long __stdcall Slot48() = 0;
+    virtual long __stdcall Slot49() = 0;
+    virtual long __stdcall Slot50() = 0;
+    virtual long __stdcall Slot51() = 0;
+    virtual long __stdcall Slot52() = 0;
+    virtual long __stdcall Slot53() = 0;
+    virtual long __stdcall Slot54() = 0;
+    virtual long __stdcall Slot55() = 0;
+    virtual long __stdcall Slot56() = 0;
+    virtual long __stdcall SetRenderState(unsigned int state, unsigned int value) = 0;
+};
+
+namespace pure3d
+{
+    struct d3dContext_Colour
+    {
+        d3dContext_Colour(unsigned int value) : m_Field00(value) {}
+        d3dContext_Colour(const d3dContext_Colour& other) : m_Field00(other.m_Field00) {}
+        unsigned int m_Field00;
+    };
+
+    struct d3dContext_Matrix
+    {
+        void sub_006614D0(const d3dContext_Matrix* a, const d3dContext_Matrix* b);
+        void sub_006608C0();   // identity
+        float m_Field00[16];
+    };
+
+    // One matrix stack: +8 the index of the top, +0xC the matrices.
+    struct d3dContext_MatrixStack
+    {
+        char m_pad00[8];
+        int m_Field08;                 // +0x08
+        d3dContext_Matrix* m_Field0C;  // +0x0C
+    };
+
+    // One of the eight lights, 0x7C bytes.
+    struct d3dContext_Vector
+    {
+        float x, y, z;
+    };
+
+    struct d3dContext_Light
+    {
+        d3dContext_Vector m_Field00;   // +0x00 position
+        char m_pad0C[0x14];
+        d3dContext_Vector m_Field20;   // +0x20 direction
+        char m_pad2C[0x28];
+        float m_Field54;      // +0x54 range
+        float m_Field58, m_Field5C, m_Field60;   // +0x58 attenuation
+        float m_Field64, m_Field68, m_Field6C;   // +0x64 cone
+        int m_Field70;        // +0x70 type
+        d3dContext_Colour m_Field74;   // +0x74 colour
+        bool m_Field78;       // +0x78 enabled
+    };
+
+    // What +0x154 points at: eight lights from +4, the ambient colour behind them.
+    struct d3dContext_LightState
+    {
+        int m_Field00;
+        d3dContext_Light m_Field04[8];     // +0x04
+        d3dContext_Colour m_Field3E4;      // +0x3E4
+    };
+
+    struct d3dContext_Four
+    {
+        float m_Field00, m_Field04, m_Field08, m_Field0C;
+    };
+
+    struct d3dContext_ClearState
+    {
+        char m_pad00[0x10];
+        int m_Field10;              // +0x10
+        d3dContext_Four m_Field14;  // +0x14 camera window
+        d3dContext_Four m_Field24;  // +0x24 camera frustum
+    };
+
+    struct d3dContext_Bytes
+    {
+        char m_pad00[0x18];
+        unsigned char m_Field18, m_Field19, m_Field1A, m_Field1B;   // +0x18
+    };
+
+    struct d3dContext_Three
+    {
+        char m_pad00[8];
+        int m_Field08, m_Field0C, m_Field10;   // +0x08
+        char m_pad14[4];
+        int m_Field18, m_Field1C, m_Field20;   // +0x18
+    };
+
+    // The viewport handed to the device: x, y, width, height, nearest and farthest depth.
+    struct d3dContext_Viewport
+    {
+        unsigned int m_Field00[4];
+        float m_Field10;   // +0x10
+        float m_Field14;   // +0x14
+    };
+
+    class d3dContext_Part218
+    {
+    public:
+        void sub_00649640();
+    };
+
+    // The Direct3D 9 drawing context of the PC build (class name from the game's type information).
+    class d3dContext
+    {
+    public:
+        virtual void vfunc_00();
+        virtual void vfunc_01();
+        virtual void vfunc_02();
+        virtual void vfunc_03();
+        virtual void vfunc_04();
+        virtual void vfunc_05();
+        virtual void vfunc_06();
+        virtual void vfunc_07();
+        virtual void vfunc_08();
+        virtual void vfunc_09();
+        virtual void vfunc_10();
+        virtual void vfunc_11();
+        virtual void vfunc_12();
+        virtual void vfunc_13();
+        virtual void vfunc_14();
+        virtual void vfunc_15();
+        virtual void vfunc_16();
+        virtual void vfunc_17();
+        virtual void vfunc_18();
+        virtual void vfunc_19();
+        virtual void vfunc_20();
+        virtual void vfunc_21();
+        virtual void vfunc_22();
+        virtual void vfunc_23();
+        virtual void vfunc_24();
+        virtual void vfunc_25();
+        virtual void vfunc_26();
+        virtual void vfunc_27();
+        virtual void vfunc_28();
+        virtual void vfunc_29();
+        virtual void vfunc_30();
+        virtual void vfunc_31();
+        virtual void vfunc_32();
+        virtual void vfunc_33();
+        virtual void vfunc_34();
+        virtual void vfunc_35();
+        virtual void vfunc_36();
+        virtual void vfunc_37();
+        virtual void vfunc_38();
+        virtual void vfunc_39();
+        virtual void vfunc_40();
+        virtual void vfunc_41();
+        virtual void vfunc_42();
+        virtual void vfunc_43();
+        virtual void vfunc_44();
+        virtual void vfunc_45();
+        virtual void vfunc_46();
+        virtual void vfunc_47();
+        virtual void vfunc_48();
+        virtual void vfunc_49();
+        virtual void vfunc_50();
+        virtual void vfunc_51();
+        virtual void vfunc_52();
+        virtual void vfunc_53();
+        virtual void vfunc_54();
+        virtual void vfunc_55();
+        virtual void vfunc_56();
+        virtual void vfunc_57();
+        virtual void vfunc_58();
+        virtual void vfunc_59();
+        virtual void vfunc_60();
+        virtual void vfunc_61();
+        virtual void vfunc_62();
+        virtual void vfunc_63();
+        virtual void vfunc_64();
+        virtual void vfunc_65();
+        virtual void vfunc_66();
+        virtual void vfunc_67();
+        virtual void vfunc_68();
+        virtual void vfunc_69();
+        virtual void vfunc_70();
+        virtual void vfunc_71();
+        virtual void vfunc_72();
+        virtual void vfunc_73();
+        virtual void vfunc_74();
+        virtual void vfunc_75();
+        virtual void vfunc_76();
+        virtual void vfunc_77();
+        virtual void vfunc_78();
+        virtual void vfunc_79();
+        virtual void vfunc_80();
+        virtual void vfunc_81();
+        virtual void vfunc_82();
+        virtual void vfunc_83();
+        virtual void vfunc_84();
+        virtual void vfunc_85();
+        virtual void vfunc_86();
+        virtual void vfunc_87();
+        virtual void vfunc_88();
+        virtual void vfunc_89();
+        virtual void vfunc_90();
+        virtual void vfunc_91();
+        virtual void vfunc_92();
+        virtual void vfunc_93();
+        virtual void vfunc_94();
+        virtual void vfunc_95();
+        virtual void vfunc_96();
+        virtual void vfunc_97();
+        virtual void vfunc_98();
+        virtual void vfunc_99();
+        virtual void vfunc_100();
+        virtual void vfunc_101();
+        virtual void vfunc_102();
+        virtual void vfunc_103();
+        virtual void vfunc_104();
+        virtual void vfunc_105();
+        virtual void vfunc_106();
+        virtual void vfunc_107();
+        virtual void vfunc_108();
+        virtual void vfunc_109();
+        virtual void vfunc_110();
+        virtual void vfunc_111();
+        virtual void vfunc_112();
+        virtual void vfunc_113();
+        virtual void vfunc_114();
+        virtual void vfunc_115();
+        virtual void vfunc_116();
+        virtual void vfunc_117();
+        virtual void vfunc_118();
+        virtual void vfunc_119();
+        virtual void vfunc_120();
+        virtual void vfunc_121();
+        virtual void vfunc_122();
+        virtual void vfunc_123();
+        virtual void vfunc_124();
+        virtual void vfunc_125();
+        virtual void vfunc_126();
+        virtual void vfunc_127();
+        virtual void vfunc_128();
+        virtual void vfunc_129();
+        virtual void vfunc_130();
+        virtual void vfunc_131(int light, int a2);
+        void sub_00659980(int light, float a, float b, float c);
+        char m_pad04[8];
+        d3dContext_Matrix m_Field0C;            // +0x0C
+        d3dContext_Matrix m_Field4C;            // +0x4C
+        d3dContext_Matrix m_Field8C;            // +0x8C
+        d3dContext_Matrix m_FieldCC;            // +0xCC
+        char m_pad10C[0x18];
+        d3dContext_MatrixStack* m_Field124[10]; // +0x124
+        d3dContext_ClearState* m_Field14C;      // +0x14C
+        d3dContext_Bytes* m_Field150;           // +0x150
+        d3dContext_LightState* m_Field154;      // +0x154
+        d3dContext_Three* m_Field158;           // +0x158 fog
+        d3dContext_Three* m_Field15C;           // +0x15C
+        char m_pad160[0xA8];
+        unsigned int m_Field208;                // +0x208
+        char m_pad20C;
+        bool m_Field20D;                        // +0x20D
+        char m_pad20E[2];
+        float m_Field210;                       // +0x210
+        char m_pad214[4];
+        d3dContext_Part218* m_Field218;         // +0x218
+        char m_pad21C[0x14];
+        IDirect3DDevice9* m_Field230;           // +0x230 the device
+        char m_pad234[4];
+        d3dContext_Viewport m_Field238;         // +0x238
+        char m_pad250[0x88];
+        d3dContext_Matrix m_Field2D8[8];        // +0x2D8 one per light
+        bool m_Field4D8[8];                     // +0x4D8
+        bool m_Field4E0;                        // +0x4E0
+        char m_pad4E1[7];
+        __int64 m_Field4E8;                     // +0x4E8
+        float m_Field4F0;                       // +0x4F0
+    };
+}
+
+void pure3d::d3dContext::sub_00659980(int light, float a, float b, float c)
+{
+    if (light < 8) {
+        m_Field154->m_Field04[light].m_Field58 = a;
+        m_Field154->m_Field04[light].m_Field5C = b;
+        m_Field154->m_Field04[light].m_Field60 = c;
+        vfunc_131(light, 0);
+    }
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::d3dContext::vfunc_60 (0x00659A40, 78 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: pure3d::d3dContext slot 60: for light n (0 to 7) stores three floats in the block +0x154, then slot 131 with (n, 0) (label: set context light cone).
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00659A40.cpp --va 0x00659A40 --bin pc --match sub_00659A40
+// bin: pc
+// va: 0x00659A40
+// what: pure3d::d3dContext slot 60: for light n (0 to 7) stores three floats in the block +0x154, then slot 131 with (n, 0) (label: set context light cone).
+// unit: pure3d::d3dContext (PC only code: Direct3D 9); class from RTTI, slot as in the PC list
+// names: ScarfaceRecomp Pure3D recovery (DXcool223_DX)
+// tool: claude-fable-5-2
+
+// The part of the Direct3D 9 device interface these functions use; method numbers as in the DirectX 9 SDK header.
+struct IDirect3DDevice9
+{
+    virtual long __stdcall Slot00() = 0;
+    virtual long __stdcall Slot01() = 0;
+    virtual long __stdcall Slot02() = 0;
+    virtual long __stdcall Slot03() = 0;
+    virtual long __stdcall Slot04() = 0;
+    virtual long __stdcall Slot05() = 0;
+    virtual long __stdcall Slot06() = 0;
+    virtual long __stdcall Slot07() = 0;
+    virtual long __stdcall Slot08() = 0;
+    virtual long __stdcall Slot09() = 0;
+    virtual long __stdcall Slot10() = 0;
+    virtual long __stdcall Slot11() = 0;
+    virtual long __stdcall Slot12() = 0;
+    virtual long __stdcall Slot13() = 0;
+    virtual long __stdcall Slot14() = 0;
+    virtual long __stdcall Slot15() = 0;
+    virtual long __stdcall Slot16() = 0;
+    virtual long __stdcall Slot17() = 0;
+    virtual long __stdcall Slot18() = 0;
+    virtual long __stdcall Slot19() = 0;
+    virtual long __stdcall Slot20() = 0;
+    virtual long __stdcall Slot21() = 0;
+    virtual long __stdcall Slot22() = 0;
+    virtual long __stdcall Slot23() = 0;
+    virtual long __stdcall Slot24() = 0;
+    virtual long __stdcall Slot25() = 0;
+    virtual long __stdcall Slot26() = 0;
+    virtual long __stdcall Slot27() = 0;
+    virtual long __stdcall Slot28() = 0;
+    virtual long __stdcall Slot29() = 0;
+    virtual long __stdcall Slot30() = 0;
+    virtual long __stdcall Slot31() = 0;
+    virtual long __stdcall Slot32() = 0;
+    virtual long __stdcall Slot33() = 0;
+    virtual long __stdcall Slot34() = 0;
+    virtual long __stdcall Slot35() = 0;
+    virtual long __stdcall Slot36() = 0;
+    virtual long __stdcall Slot37() = 0;
+    virtual long __stdcall Slot38() = 0;
+    virtual long __stdcall Slot39() = 0;
+    virtual long __stdcall Slot40() = 0;
+    virtual long __stdcall Slot41() = 0;
+    virtual long __stdcall EndScene() = 0;
+    virtual long __stdcall Slot43() = 0;
+    virtual long __stdcall SetTransform(unsigned int state, const void* matrix) = 0;
+    virtual long __stdcall Slot45() = 0;
+    virtual long __stdcall Slot46() = 0;
+    virtual long __stdcall SetViewport(const void* viewport) = 0;
+    virtual long __stdcall Slot48() = 0;
+    virtual long __stdcall Slot49() = 0;
+    virtual long __stdcall Slot50() = 0;
+    virtual long __stdcall Slot51() = 0;
+    virtual long __stdcall Slot52() = 0;
+    virtual long __stdcall Slot53() = 0;
+    virtual long __stdcall Slot54() = 0;
+    virtual long __stdcall Slot55() = 0;
+    virtual long __stdcall Slot56() = 0;
+    virtual long __stdcall SetRenderState(unsigned int state, unsigned int value) = 0;
+};
+
+namespace pure3d
+{
+    struct d3dContext_Colour
+    {
+        d3dContext_Colour(unsigned int value) : m_Field00(value) {}
+        d3dContext_Colour(const d3dContext_Colour& other) : m_Field00(other.m_Field00) {}
+        unsigned int m_Field00;
+    };
+
+    struct d3dContext_Matrix
+    {
+        void sub_006614D0(const d3dContext_Matrix* a, const d3dContext_Matrix* b);
+        void sub_006608C0();   // identity
+        float m_Field00[16];
+    };
+
+    // One matrix stack: +8 the index of the top, +0xC the matrices.
+    struct d3dContext_MatrixStack
+    {
+        char m_pad00[8];
+        int m_Field08;                 // +0x08
+        d3dContext_Matrix* m_Field0C;  // +0x0C
+    };
+
+    // One of the eight lights, 0x7C bytes.
+    struct d3dContext_Vector
+    {
+        float x, y, z;
+    };
+
+    struct d3dContext_Light
+    {
+        d3dContext_Vector m_Field00;   // +0x00 position
+        char m_pad0C[0x14];
+        d3dContext_Vector m_Field20;   // +0x20 direction
+        char m_pad2C[0x28];
+        float m_Field54;      // +0x54 range
+        float m_Field58, m_Field5C, m_Field60;   // +0x58 attenuation
+        float m_Field64, m_Field68, m_Field6C;   // +0x64 cone
+        int m_Field70;        // +0x70 type
+        d3dContext_Colour m_Field74;   // +0x74 colour
+        bool m_Field78;       // +0x78 enabled
+    };
+
+    // What +0x154 points at: eight lights from +4, the ambient colour behind them.
+    struct d3dContext_LightState
+    {
+        int m_Field00;
+        d3dContext_Light m_Field04[8];     // +0x04
+        d3dContext_Colour m_Field3E4;      // +0x3E4
+    };
+
+    struct d3dContext_Four
+    {
+        float m_Field00, m_Field04, m_Field08, m_Field0C;
+    };
+
+    struct d3dContext_ClearState
+    {
+        char m_pad00[0x10];
+        int m_Field10;              // +0x10
+        d3dContext_Four m_Field14;  // +0x14 camera window
+        d3dContext_Four m_Field24;  // +0x24 camera frustum
+    };
+
+    struct d3dContext_Bytes
+    {
+        char m_pad00[0x18];
+        unsigned char m_Field18, m_Field19, m_Field1A, m_Field1B;   // +0x18
+    };
+
+    struct d3dContext_Three
+    {
+        char m_pad00[8];
+        int m_Field08, m_Field0C, m_Field10;   // +0x08
+        char m_pad14[4];
+        int m_Field18, m_Field1C, m_Field20;   // +0x18
+    };
+
+    // The viewport handed to the device: x, y, width, height, nearest and farthest depth.
+    struct d3dContext_Viewport
+    {
+        unsigned int m_Field00[4];
+        float m_Field10;   // +0x10
+        float m_Field14;   // +0x14
+    };
+
+    class d3dContext_Part218
+    {
+    public:
+        void sub_00649640();
+    };
+
+    // The Direct3D 9 drawing context of the PC build (class name from the game's type information).
+    class d3dContext
+    {
+    public:
+        virtual void vfunc_00();
+        virtual void vfunc_01();
+        virtual void vfunc_02();
+        virtual void vfunc_03();
+        virtual void vfunc_04();
+        virtual void vfunc_05();
+        virtual void vfunc_06();
+        virtual void vfunc_07();
+        virtual void vfunc_08();
+        virtual void vfunc_09();
+        virtual void vfunc_10();
+        virtual void vfunc_11();
+        virtual void vfunc_12();
+        virtual void vfunc_13();
+        virtual void vfunc_14();
+        virtual void vfunc_15();
+        virtual void vfunc_16();
+        virtual void vfunc_17();
+        virtual void vfunc_18();
+        virtual void vfunc_19();
+        virtual void vfunc_20();
+        virtual void vfunc_21();
+        virtual void vfunc_22();
+        virtual void vfunc_23();
+        virtual void vfunc_24();
+        virtual void vfunc_25();
+        virtual void vfunc_26();
+        virtual void vfunc_27();
+        virtual void vfunc_28();
+        virtual void vfunc_29();
+        virtual void vfunc_30();
+        virtual void vfunc_31();
+        virtual void vfunc_32();
+        virtual void vfunc_33();
+        virtual void vfunc_34();
+        virtual void vfunc_35();
+        virtual void vfunc_36();
+        virtual void vfunc_37();
+        virtual void vfunc_38();
+        virtual void vfunc_39();
+        virtual void vfunc_40();
+        virtual void vfunc_41();
+        virtual void vfunc_42();
+        virtual void vfunc_43();
+        virtual void vfunc_44();
+        virtual void vfunc_45();
+        virtual void vfunc_46();
+        virtual void vfunc_47();
+        virtual void vfunc_48();
+        virtual void vfunc_49();
+        virtual void vfunc_50();
+        virtual void vfunc_51();
+        virtual void vfunc_52();
+        virtual void vfunc_53();
+        virtual void vfunc_54();
+        virtual void vfunc_55();
+        virtual void vfunc_56();
+        virtual void vfunc_57();
+        virtual void vfunc_58();
+        virtual void vfunc_59();
+        virtual void vfunc_60();
+        virtual void vfunc_61();
+        virtual void vfunc_62();
+        virtual void vfunc_63();
+        virtual void vfunc_64();
+        virtual void vfunc_65();
+        virtual void vfunc_66();
+        virtual void vfunc_67();
+        virtual void vfunc_68();
+        virtual void vfunc_69();
+        virtual void vfunc_70();
+        virtual void vfunc_71();
+        virtual void vfunc_72();
+        virtual void vfunc_73();
+        virtual void vfunc_74();
+        virtual void vfunc_75();
+        virtual void vfunc_76();
+        virtual void vfunc_77();
+        virtual void vfunc_78();
+        virtual void vfunc_79();
+        virtual void vfunc_80();
+        virtual void vfunc_81();
+        virtual void vfunc_82();
+        virtual void vfunc_83();
+        virtual void vfunc_84();
+        virtual void vfunc_85();
+        virtual void vfunc_86();
+        virtual void vfunc_87();
+        virtual void vfunc_88();
+        virtual void vfunc_89();
+        virtual void vfunc_90();
+        virtual void vfunc_91();
+        virtual void vfunc_92();
+        virtual void vfunc_93();
+        virtual void vfunc_94();
+        virtual void vfunc_95();
+        virtual void vfunc_96();
+        virtual void vfunc_97();
+        virtual void vfunc_98();
+        virtual void vfunc_99();
+        virtual void vfunc_100();
+        virtual void vfunc_101();
+        virtual void vfunc_102();
+        virtual void vfunc_103();
+        virtual void vfunc_104();
+        virtual void vfunc_105();
+        virtual void vfunc_106();
+        virtual void vfunc_107();
+        virtual void vfunc_108();
+        virtual void vfunc_109();
+        virtual void vfunc_110();
+        virtual void vfunc_111();
+        virtual void vfunc_112();
+        virtual void vfunc_113();
+        virtual void vfunc_114();
+        virtual void vfunc_115();
+        virtual void vfunc_116();
+        virtual void vfunc_117();
+        virtual void vfunc_118();
+        virtual void vfunc_119();
+        virtual void vfunc_120();
+        virtual void vfunc_121();
+        virtual void vfunc_122();
+        virtual void vfunc_123();
+        virtual void vfunc_124();
+        virtual void vfunc_125();
+        virtual void vfunc_126();
+        virtual void vfunc_127();
+        virtual void vfunc_128();
+        virtual void vfunc_129();
+        virtual void vfunc_130();
+        virtual void vfunc_131(int light, int a2);
+        void sub_00659A40(int light, float a, float b, float c);
+        char m_pad04[8];
+        d3dContext_Matrix m_Field0C;            // +0x0C
+        d3dContext_Matrix m_Field4C;            // +0x4C
+        d3dContext_Matrix m_Field8C;            // +0x8C
+        d3dContext_Matrix m_FieldCC;            // +0xCC
+        char m_pad10C[0x18];
+        d3dContext_MatrixStack* m_Field124[10]; // +0x124
+        d3dContext_ClearState* m_Field14C;      // +0x14C
+        d3dContext_Bytes* m_Field150;           // +0x150
+        d3dContext_LightState* m_Field154;      // +0x154
+        d3dContext_Three* m_Field158;           // +0x158 fog
+        d3dContext_Three* m_Field15C;           // +0x15C
+        char m_pad160[0xA8];
+        unsigned int m_Field208;                // +0x208
+        char m_pad20C;
+        bool m_Field20D;                        // +0x20D
+        char m_pad20E[2];
+        float m_Field210;                       // +0x210
+        char m_pad214[4];
+        d3dContext_Part218* m_Field218;         // +0x218
+        char m_pad21C[0x14];
+        IDirect3DDevice9* m_Field230;           // +0x230 the device
+        char m_pad234[4];
+        d3dContext_Viewport m_Field238;         // +0x238
+        char m_pad250[0x88];
+        d3dContext_Matrix m_Field2D8[8];        // +0x2D8 one per light
+        bool m_Field4D8[8];                     // +0x4D8
+        bool m_Field4E0;                        // +0x4E0
+        char m_pad4E1[7];
+        __int64 m_Field4E8;                     // +0x4E8
+        float m_Field4F0;                       // +0x4F0
+    };
+}
+
+void pure3d::d3dContext::sub_00659A40(int light, float a, float b, float c)
+{
+    if (light < 8) {
+        m_Field154->m_Field04[light].m_Field64 = a;
+        m_Field154->m_Field04[light].m_Field68 = b;
+        m_Field154->m_Field04[light].m_Field6C = c;
+        vfunc_131(light, 0);
+    }
+}
+
+// ============================================================================
 // [VERIFIED] pure3d::d3dContext::vfunc_63 (0x00659B10, 10 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -1271,6 +10362,222 @@ int d3dContext::vfunc_63()
     return *(int*)(m_Field150 + 4);
 }
 
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::d3dContext::vfunc_65 (0x00659B60, 66 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: pure3d::d3dContext slot 65: writes the four bytes at +0x18 of the block +0x150 to the four places given.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00659B60.cpp --va 0x00659B60 --bin pc --match sub_00659B60
+// bin: pc
+// va: 0x00659B60
+// what: pure3d::d3dContext slot 65: writes the four bytes at +0x18 of the block +0x150 to the four places given.
+// unit: pure3d::d3dContext (PC only code: Direct3D 9); class from RTTI, slot as in the PC list
+// tool: claude-fable-5-2
+
+// The part of the Direct3D 9 device interface these functions use; method numbers as in the DirectX 9 SDK header.
+struct IDirect3DDevice9
+{
+    virtual long __stdcall Slot00() = 0;
+    virtual long __stdcall Slot01() = 0;
+    virtual long __stdcall Slot02() = 0;
+    virtual long __stdcall Slot03() = 0;
+    virtual long __stdcall Slot04() = 0;
+    virtual long __stdcall Slot05() = 0;
+    virtual long __stdcall Slot06() = 0;
+    virtual long __stdcall Slot07() = 0;
+    virtual long __stdcall Slot08() = 0;
+    virtual long __stdcall Slot09() = 0;
+    virtual long __stdcall Slot10() = 0;
+    virtual long __stdcall Slot11() = 0;
+    virtual long __stdcall Slot12() = 0;
+    virtual long __stdcall Slot13() = 0;
+    virtual long __stdcall Slot14() = 0;
+    virtual long __stdcall Slot15() = 0;
+    virtual long __stdcall Slot16() = 0;
+    virtual long __stdcall Slot17() = 0;
+    virtual long __stdcall Slot18() = 0;
+    virtual long __stdcall Slot19() = 0;
+    virtual long __stdcall Slot20() = 0;
+    virtual long __stdcall Slot21() = 0;
+    virtual long __stdcall Slot22() = 0;
+    virtual long __stdcall Slot23() = 0;
+    virtual long __stdcall Slot24() = 0;
+    virtual long __stdcall Slot25() = 0;
+    virtual long __stdcall Slot26() = 0;
+    virtual long __stdcall Slot27() = 0;
+    virtual long __stdcall Slot28() = 0;
+    virtual long __stdcall Slot29() = 0;
+    virtual long __stdcall Slot30() = 0;
+    virtual long __stdcall Slot31() = 0;
+    virtual long __stdcall Slot32() = 0;
+    virtual long __stdcall Slot33() = 0;
+    virtual long __stdcall Slot34() = 0;
+    virtual long __stdcall Slot35() = 0;
+    virtual long __stdcall Slot36() = 0;
+    virtual long __stdcall Slot37() = 0;
+    virtual long __stdcall Slot38() = 0;
+    virtual long __stdcall Slot39() = 0;
+    virtual long __stdcall Slot40() = 0;
+    virtual long __stdcall Slot41() = 0;
+    virtual long __stdcall EndScene() = 0;
+    virtual long __stdcall Slot43() = 0;
+    virtual long __stdcall SetTransform(unsigned int state, const void* matrix) = 0;
+    virtual long __stdcall Slot45() = 0;
+    virtual long __stdcall Slot46() = 0;
+    virtual long __stdcall SetViewport(const void* viewport) = 0;
+    virtual long __stdcall Slot48() = 0;
+    virtual long __stdcall Slot49() = 0;
+    virtual long __stdcall Slot50() = 0;
+    virtual long __stdcall Slot51() = 0;
+    virtual long __stdcall Slot52() = 0;
+    virtual long __stdcall Slot53() = 0;
+    virtual long __stdcall Slot54() = 0;
+    virtual long __stdcall Slot55() = 0;
+    virtual long __stdcall Slot56() = 0;
+    virtual long __stdcall SetRenderState(unsigned int state, unsigned int value) = 0;
+};
+
+namespace pure3d
+{
+    struct d3dContext_Colour
+    {
+        d3dContext_Colour(unsigned int value) : m_Field00(value) {}
+        d3dContext_Colour(const d3dContext_Colour& other) : m_Field00(other.m_Field00) {}
+        unsigned int m_Field00;
+    };
+
+    struct d3dContext_Matrix
+    {
+        void sub_006614D0(const d3dContext_Matrix* a, const d3dContext_Matrix* b);
+        void sub_006608C0();   // identity
+        float m_Field00[16];
+    };
+
+    // One matrix stack: +8 the index of the top, +0xC the matrices.
+    struct d3dContext_MatrixStack
+    {
+        char m_pad00[8];
+        int m_Field08;                 // +0x08
+        d3dContext_Matrix* m_Field0C;  // +0x0C
+    };
+
+    // One of the eight lights, 0x7C bytes.
+    struct d3dContext_Vector
+    {
+        float x, y, z;
+    };
+
+    struct d3dContext_Light
+    {
+        d3dContext_Vector m_Field00;   // +0x00 position
+        char m_pad0C[0x14];
+        d3dContext_Vector m_Field20;   // +0x20 direction
+        char m_pad2C[0x28];
+        float m_Field54;      // +0x54 range
+        float m_Field58, m_Field5C, m_Field60;   // +0x58 attenuation
+        float m_Field64, m_Field68, m_Field6C;   // +0x64 cone
+        int m_Field70;        // +0x70 type
+        d3dContext_Colour m_Field74;   // +0x74 colour
+        bool m_Field78;       // +0x78 enabled
+    };
+
+    // What +0x154 points at: eight lights from +4, the ambient colour behind them.
+    struct d3dContext_LightState
+    {
+        int m_Field00;
+        d3dContext_Light m_Field04[8];     // +0x04
+        d3dContext_Colour m_Field3E4;      // +0x3E4
+    };
+
+    struct d3dContext_Four
+    {
+        float m_Field00, m_Field04, m_Field08, m_Field0C;
+    };
+
+    struct d3dContext_ClearState
+    {
+        char m_pad00[0x10];
+        int m_Field10;              // +0x10
+        d3dContext_Four m_Field14;  // +0x14 camera window
+        d3dContext_Four m_Field24;  // +0x24 camera frustum
+    };
+
+    struct d3dContext_Bytes
+    {
+        char m_pad00[0x18];
+        unsigned char m_Field18, m_Field19, m_Field1A, m_Field1B;   // +0x18
+    };
+
+    struct d3dContext_Three
+    {
+        char m_pad00[8];
+        int m_Field08, m_Field0C, m_Field10;   // +0x08
+        char m_pad14[4];
+        int m_Field18, m_Field1C, m_Field20;   // +0x18
+    };
+
+    // The viewport handed to the device: x, y, width, height, nearest and farthest depth.
+    struct d3dContext_Viewport
+    {
+        unsigned int m_Field00[4];
+        float m_Field10;   // +0x10
+        float m_Field14;   // +0x14
+    };
+
+    class d3dContext_Part218
+    {
+    public:
+        void sub_00649640();
+    };
+
+    // The Direct3D 9 drawing context of the PC build (class name from the game's type information).
+    class d3dContext
+    {
+    public:
+        virtual void vfunc_00();
+        void sub_00659B60(unsigned char* a, unsigned char* b, unsigned char* c, unsigned char* d);
+        char m_pad04[8];
+        d3dContext_Matrix m_Field0C;            // +0x0C
+        d3dContext_Matrix m_Field4C;            // +0x4C
+        d3dContext_Matrix m_Field8C;            // +0x8C
+        d3dContext_Matrix m_FieldCC;            // +0xCC
+        char m_pad10C[0x18];
+        d3dContext_MatrixStack* m_Field124[10]; // +0x124
+        d3dContext_ClearState* m_Field14C;      // +0x14C
+        d3dContext_Bytes* m_Field150;           // +0x150
+        d3dContext_LightState* m_Field154;      // +0x154
+        d3dContext_Three* m_Field158;           // +0x158 fog
+        d3dContext_Three* m_Field15C;           // +0x15C
+        char m_pad160[0xA8];
+        unsigned int m_Field208;                // +0x208
+        char m_pad20C;
+        bool m_Field20D;                        // +0x20D
+        char m_pad20E[2];
+        float m_Field210;                       // +0x210
+        char m_pad214[4];
+        d3dContext_Part218* m_Field218;         // +0x218
+        char m_pad21C[0x14];
+        IDirect3DDevice9* m_Field230;           // +0x230 the device
+        char m_pad234[4];
+        d3dContext_Viewport m_Field238;         // +0x238
+        char m_pad250[0x88];
+        d3dContext_Matrix m_Field2D8[8];        // +0x2D8 one per light
+        bool m_Field4D8[8];                     // +0x4D8
+        bool m_Field4E0;                        // +0x4E0
+        char m_pad4E1[7];
+        __int64 m_Field4E8;                     // +0x4E8
+        float m_Field4F0;                       // +0x4F0
+    };
+}
+
+void pure3d::d3dContext::sub_00659B60(unsigned char* a, unsigned char* b, unsigned char* c, unsigned char* d)
+{
+    *a = m_Field150->m_Field18;
+    *b = m_Field150->m_Field19;
+    *c = m_Field150->m_Field1A;
+    *d = m_Field150->m_Field1B;
 }
 
 // ============================================================================
@@ -2082,6 +11389,197 @@ int d3dContext::vfunc_81()
 }
 
 // ============================================================================
+// [VERIFIED] pure3d::d3dContext::vfunc_83 (0x00659CE0, 48 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: pure3d::d3dContext slot 83: writes the three values at +0x18 of the block +0x15C to the three places given.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00659CE0.cpp --va 0x00659CE0 --bin pc --match sub_00659CE0
+// bin: pc
+// va: 0x00659CE0
+// what: pure3d::d3dContext slot 83: writes the three values at +0x18 of the block +0x15C to the three places given.
+// unit: pure3d::d3dContext (PC only code: Direct3D 9); class from RTTI, slot as in the PC list
+// tool: claude-fable-5-2
+
+// The part of the Direct3D 9 device interface these functions use; method numbers as in the DirectX 9 SDK header.
+struct IDirect3DDevice9
+{
+    virtual long __stdcall Slot00() = 0;
+    virtual long __stdcall Slot01() = 0;
+    virtual long __stdcall Slot02() = 0;
+    virtual long __stdcall Slot03() = 0;
+    virtual long __stdcall Slot04() = 0;
+    virtual long __stdcall Slot05() = 0;
+    virtual long __stdcall Slot06() = 0;
+    virtual long __stdcall Slot07() = 0;
+    virtual long __stdcall Slot08() = 0;
+    virtual long __stdcall Slot09() = 0;
+    virtual long __stdcall Slot10() = 0;
+    virtual long __stdcall Slot11() = 0;
+    virtual long __stdcall Slot12() = 0;
+    virtual long __stdcall Slot13() = 0;
+    virtual long __stdcall Slot14() = 0;
+    virtual long __stdcall Slot15() = 0;
+    virtual long __stdcall Slot16() = 0;
+    virtual long __stdcall Slot17() = 0;
+    virtual long __stdcall Slot18() = 0;
+    virtual long __stdcall Slot19() = 0;
+    virtual long __stdcall Slot20() = 0;
+    virtual long __stdcall Slot21() = 0;
+    virtual long __stdcall Slot22() = 0;
+    virtual long __stdcall Slot23() = 0;
+    virtual long __stdcall Slot24() = 0;
+    virtual long __stdcall Slot25() = 0;
+    virtual long __stdcall Slot26() = 0;
+    virtual long __stdcall Slot27() = 0;
+    virtual long __stdcall Slot28() = 0;
+    virtual long __stdcall Slot29() = 0;
+    virtual long __stdcall Slot30() = 0;
+    virtual long __stdcall Slot31() = 0;
+    virtual long __stdcall Slot32() = 0;
+    virtual long __stdcall Slot33() = 0;
+    virtual long __stdcall Slot34() = 0;
+    virtual long __stdcall Slot35() = 0;
+    virtual long __stdcall Slot36() = 0;
+    virtual long __stdcall Slot37() = 0;
+    virtual long __stdcall Slot38() = 0;
+    virtual long __stdcall Slot39() = 0;
+    virtual long __stdcall Slot40() = 0;
+    virtual long __stdcall Slot41() = 0;
+    virtual long __stdcall EndScene() = 0;
+    virtual long __stdcall Slot43() = 0;
+    virtual long __stdcall SetTransform(unsigned int state, const void* matrix) = 0;
+    virtual long __stdcall Slot45() = 0;
+    virtual long __stdcall Slot46() = 0;
+    virtual long __stdcall SetViewport(const void* viewport) = 0;
+    virtual long __stdcall Slot48() = 0;
+    virtual long __stdcall Slot49() = 0;
+    virtual long __stdcall Slot50() = 0;
+    virtual long __stdcall Slot51() = 0;
+    virtual long __stdcall Slot52() = 0;
+    virtual long __stdcall Slot53() = 0;
+    virtual long __stdcall Slot54() = 0;
+    virtual long __stdcall Slot55() = 0;
+    virtual long __stdcall Slot56() = 0;
+    virtual long __stdcall SetRenderState(unsigned int state, unsigned int value) = 0;
+};
+
+namespace pure3d
+{
+    struct d3dContext_Colour
+    {
+        d3dContext_Colour(unsigned int value) : m_Field00(value) {}
+        d3dContext_Colour(const d3dContext_Colour& other) : m_Field00(other.m_Field00) {}
+        unsigned int m_Field00;
+    };
+
+    struct d3dContext_Matrix
+    {
+        void sub_006614D0(const d3dContext_Matrix* a, const d3dContext_Matrix* b);
+        void sub_006608C0();   // identity
+        float m_Field00[16];
+    };
+
+    // One matrix stack: +8 the index of the top, +0xC the matrices.
+    struct d3dContext_MatrixStack
+    {
+        char m_pad00[8];
+        int m_Field08;                 // +0x08
+        d3dContext_Matrix* m_Field0C;  // +0x0C
+    };
+
+    // One of the eight lights, 0x7C bytes.
+    struct d3dContext_Light
+    {
+        char m_pad00[0x54];
+        float m_Field54;      // +0x54 range
+        char m_pad58[0x18];
+        int m_Field70;        // +0x70 type
+        d3dContext_Colour m_Field74;   // +0x74 colour
+        bool m_Field78;       // +0x78 enabled
+    };
+
+    // What +0x154 points at: eight lights from +4, the ambient colour behind them.
+    struct d3dContext_LightState
+    {
+        int m_Field00;
+        d3dContext_Light m_Field04[8];     // +0x04
+        d3dContext_Colour m_Field3E4;      // +0x3E4
+    };
+
+    struct d3dContext_Four
+    {
+        float m_Field00, m_Field04, m_Field08, m_Field0C;
+    };
+
+    struct d3dContext_ClearState
+    {
+        char m_pad00[0x10];
+        int m_Field10;              // +0x10
+        d3dContext_Four m_Field14;  // +0x14 camera window
+        d3dContext_Four m_Field24;  // +0x24 camera frustum
+    };
+
+    struct d3dContext_Three
+    {
+        char m_pad00[8];
+        int m_Field08, m_Field0C, m_Field10;   // +0x08
+        char m_pad14[4];
+        int m_Field18, m_Field1C, m_Field20;   // +0x18
+    };
+
+    // The viewport handed to the device: x, y, width, height, nearest and farthest depth.
+    struct d3dContext_Viewport
+    {
+        unsigned int m_Field00[4];
+        float m_Field10;   // +0x10
+        float m_Field14;   // +0x14
+    };
+
+    class d3dContext_Part218
+    {
+    public:
+        void sub_00649640();
+    };
+
+    // The Direct3D 9 drawing context of the PC build (class name from the game's type information).
+    class d3dContext
+    {
+    public:
+        virtual void vfunc_00();
+        void sub_00659CE0(int* a, int* b, int* c);
+        char m_pad04[8];
+        d3dContext_Matrix m_Field0C;            // +0x0C
+        d3dContext_Matrix m_Field4C;            // +0x4C
+        d3dContext_Matrix m_Field8C;            // +0x8C
+        char m_padCC[0x58];
+        d3dContext_MatrixStack* m_Field124[10]; // +0x124
+        d3dContext_ClearState* m_Field14C;      // +0x14C
+        char m_pad150[4];
+        d3dContext_LightState* m_Field154;      // +0x154
+        d3dContext_Three* m_Field158;           // +0x158 fog
+        d3dContext_Three* m_Field15C;           // +0x15C
+        char m_pad160[0xA8];
+        unsigned int m_Field208;                // +0x208
+        char m_pad20C[0xC];
+        d3dContext_Part218* m_Field218;         // +0x218
+        char m_pad21C[0x14];
+        IDirect3DDevice9* m_Field230;           // +0x230 the device
+        char m_pad234[4];
+        d3dContext_Viewport m_Field238;         // +0x238
+        char m_pad250[0x298];
+        __int64 m_Field4E8;                     // +0x4E8
+        float m_Field4F0;                       // +0x4F0
+    };
+}
+
+void pure3d::d3dContext::sub_00659CE0(int* a, int* b, int* c)
+{
+    *a = m_Field15C->m_Field18;
+    *b = m_Field15C->m_Field1C;
+    *c = m_Field15C->m_Field20;
+}
+
+// ============================================================================
 // [VERIFIED] pure3d::d3dContext::vfunc_85 (0x00659D20, 10 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -2308,6 +11806,361 @@ bool d3dContext::vfunc_87()
 }
 
 // ============================================================================
+// [VERIFIED] pure3d::d3dContext::vfunc_89 (0x00659D80, 48 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: pure3d::d3dContext slot 89: writes the three values at +8 of the fog block +0x158 to the three places given (label: get context fog parameters).
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00659D80.cpp --va 0x00659D80 --bin pc --match sub_00659D80
+// bin: pc
+// va: 0x00659D80
+// what: pure3d::d3dContext slot 89: writes the three values at +8 of the fog block +0x158 to the three places given (label: get context fog parameters).
+// unit: pure3d::d3dContext (PC only code: Direct3D 9); class from RTTI, slot as in the PC list
+// names: ScarfaceRecomp Pure3D recovery (DXcool223_DX)
+// tool: claude-fable-5-2
+
+// The part of the Direct3D 9 device interface these functions use; method numbers as in the DirectX 9 SDK header.
+struct IDirect3DDevice9
+{
+    virtual long __stdcall Slot00() = 0;
+    virtual long __stdcall Slot01() = 0;
+    virtual long __stdcall Slot02() = 0;
+    virtual long __stdcall Slot03() = 0;
+    virtual long __stdcall Slot04() = 0;
+    virtual long __stdcall Slot05() = 0;
+    virtual long __stdcall Slot06() = 0;
+    virtual long __stdcall Slot07() = 0;
+    virtual long __stdcall Slot08() = 0;
+    virtual long __stdcall Slot09() = 0;
+    virtual long __stdcall Slot10() = 0;
+    virtual long __stdcall Slot11() = 0;
+    virtual long __stdcall Slot12() = 0;
+    virtual long __stdcall Slot13() = 0;
+    virtual long __stdcall Slot14() = 0;
+    virtual long __stdcall Slot15() = 0;
+    virtual long __stdcall Slot16() = 0;
+    virtual long __stdcall Slot17() = 0;
+    virtual long __stdcall Slot18() = 0;
+    virtual long __stdcall Slot19() = 0;
+    virtual long __stdcall Slot20() = 0;
+    virtual long __stdcall Slot21() = 0;
+    virtual long __stdcall Slot22() = 0;
+    virtual long __stdcall Slot23() = 0;
+    virtual long __stdcall Slot24() = 0;
+    virtual long __stdcall Slot25() = 0;
+    virtual long __stdcall Slot26() = 0;
+    virtual long __stdcall Slot27() = 0;
+    virtual long __stdcall Slot28() = 0;
+    virtual long __stdcall Slot29() = 0;
+    virtual long __stdcall Slot30() = 0;
+    virtual long __stdcall Slot31() = 0;
+    virtual long __stdcall Slot32() = 0;
+    virtual long __stdcall Slot33() = 0;
+    virtual long __stdcall Slot34() = 0;
+    virtual long __stdcall Slot35() = 0;
+    virtual long __stdcall Slot36() = 0;
+    virtual long __stdcall Slot37() = 0;
+    virtual long __stdcall Slot38() = 0;
+    virtual long __stdcall Slot39() = 0;
+    virtual long __stdcall Slot40() = 0;
+    virtual long __stdcall Slot41() = 0;
+    virtual long __stdcall EndScene() = 0;
+    virtual long __stdcall Slot43() = 0;
+    virtual long __stdcall SetTransform(unsigned int state, const void* matrix) = 0;
+    virtual long __stdcall Slot45() = 0;
+    virtual long __stdcall Slot46() = 0;
+    virtual long __stdcall SetViewport(const void* viewport) = 0;
+    virtual long __stdcall Slot48() = 0;
+    virtual long __stdcall Slot49() = 0;
+    virtual long __stdcall Slot50() = 0;
+    virtual long __stdcall Slot51() = 0;
+    virtual long __stdcall Slot52() = 0;
+    virtual long __stdcall Slot53() = 0;
+    virtual long __stdcall Slot54() = 0;
+    virtual long __stdcall Slot55() = 0;
+    virtual long __stdcall Slot56() = 0;
+    virtual long __stdcall SetRenderState(unsigned int state, unsigned int value) = 0;
+};
+
+namespace pure3d
+{
+    struct d3dContext_Colour
+    {
+        d3dContext_Colour(unsigned int value) : m_Field00(value) {}
+        d3dContext_Colour(const d3dContext_Colour& other) : m_Field00(other.m_Field00) {}
+        unsigned int m_Field00;
+    };
+
+    struct d3dContext_Matrix
+    {
+        void sub_006614D0(const d3dContext_Matrix* a, const d3dContext_Matrix* b);
+        void sub_006608C0();   // identity
+        float m_Field00[16];
+    };
+
+    // One matrix stack: +8 the index of the top, +0xC the matrices.
+    struct d3dContext_MatrixStack
+    {
+        char m_pad00[8];
+        int m_Field08;                 // +0x08
+        d3dContext_Matrix* m_Field0C;  // +0x0C
+    };
+
+    // One of the eight lights, 0x7C bytes.
+    struct d3dContext_Light
+    {
+        char m_pad00[0x54];
+        float m_Field54;      // +0x54 range
+        char m_pad58[0x18];
+        int m_Field70;        // +0x70 type
+        d3dContext_Colour m_Field74;   // +0x74 colour
+        bool m_Field78;       // +0x78 enabled
+    };
+
+    // What +0x154 points at: eight lights from +4, the ambient colour behind them.
+    struct d3dContext_LightState
+    {
+        int m_Field00;
+        d3dContext_Light m_Field04[8];     // +0x04
+        d3dContext_Colour m_Field3E4;      // +0x3E4
+    };
+
+    struct d3dContext_Four
+    {
+        float m_Field00, m_Field04, m_Field08, m_Field0C;
+    };
+
+    struct d3dContext_ClearState
+    {
+        char m_pad00[0x10];
+        int m_Field10;              // +0x10
+        d3dContext_Four m_Field14;  // +0x14 camera window
+        d3dContext_Four m_Field24;  // +0x24 camera frustum
+    };
+
+    struct d3dContext_Three
+    {
+        char m_pad00[8];
+        int m_Field08, m_Field0C, m_Field10;   // +0x08
+        char m_pad14[4];
+        int m_Field18, m_Field1C, m_Field20;   // +0x18
+    };
+
+    // The viewport handed to the device: x, y, width, height, nearest and farthest depth.
+    struct d3dContext_Viewport
+    {
+        unsigned int m_Field00[4];
+        float m_Field10;   // +0x10
+        float m_Field14;   // +0x14
+    };
+
+    class d3dContext_Part218
+    {
+    public:
+        void sub_00649640();
+    };
+
+    // The Direct3D 9 drawing context of the PC build (class name from the game's type information).
+    class d3dContext
+    {
+    public:
+        virtual void vfunc_00();
+        void sub_00659D80(int* a, int* b, int* c);
+        char m_pad04[8];
+        d3dContext_Matrix m_Field0C;            // +0x0C
+        d3dContext_Matrix m_Field4C;            // +0x4C
+        d3dContext_Matrix m_Field8C;            // +0x8C
+        char m_padCC[0x58];
+        d3dContext_MatrixStack* m_Field124[10]; // +0x124
+        d3dContext_ClearState* m_Field14C;      // +0x14C
+        char m_pad150[4];
+        d3dContext_LightState* m_Field154;      // +0x154
+        d3dContext_Three* m_Field158;           // +0x158 fog
+        d3dContext_Three* m_Field15C;           // +0x15C
+        char m_pad160[0xA8];
+        unsigned int m_Field208;                // +0x208
+        char m_pad20C[0xC];
+        d3dContext_Part218* m_Field218;         // +0x218
+        char m_pad21C[0x14];
+        IDirect3DDevice9* m_Field230;           // +0x230 the device
+        char m_pad234[4];
+        d3dContext_Viewport m_Field238;         // +0x238
+        char m_pad250[0x298];
+        __int64 m_Field4E8;                     // +0x4E8
+        float m_Field4F0;                       // +0x4F0
+    };
+}
+
+void pure3d::d3dContext::sub_00659D80(int* a, int* b, int* c)
+{
+    *a = m_Field158->m_Field08;
+    *b = m_Field158->m_Field0C;
+    *c = m_Field158->m_Field10;
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::d3dContext::vfunc_90 (0x00659DB0, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: pure3d::d3dContext slot 90: stores the argument at +0x208, limited to 255.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00659DB0.cpp --va 0x00659DB0 --bin pc --match sub_00659DB0
+// bin: pc
+// va: 0x00659DB0
+// what: pure3d::d3dContext slot 90: stores the argument at +0x208, limited to 255.
+// unit: pure3d::d3dContext (PC only code: Direct3D 9); class from RTTI, slot as in the PC list
+// tool: claude-fable-5-2
+
+// The part of the Direct3D 9 device interface these functions use; method numbers as in the DirectX 9 SDK header.
+struct IDirect3DDevice9
+{
+    virtual long __stdcall Slot00() = 0;
+    virtual long __stdcall Slot01() = 0;
+    virtual long __stdcall Slot02() = 0;
+    virtual long __stdcall Slot03() = 0;
+    virtual long __stdcall Slot04() = 0;
+    virtual long __stdcall Slot05() = 0;
+    virtual long __stdcall Slot06() = 0;
+    virtual long __stdcall Slot07() = 0;
+    virtual long __stdcall Slot08() = 0;
+    virtual long __stdcall Slot09() = 0;
+    virtual long __stdcall Slot10() = 0;
+    virtual long __stdcall Slot11() = 0;
+    virtual long __stdcall Slot12() = 0;
+    virtual long __stdcall Slot13() = 0;
+    virtual long __stdcall Slot14() = 0;
+    virtual long __stdcall Slot15() = 0;
+    virtual long __stdcall Slot16() = 0;
+    virtual long __stdcall Slot17() = 0;
+    virtual long __stdcall Slot18() = 0;
+    virtual long __stdcall Slot19() = 0;
+    virtual long __stdcall Slot20() = 0;
+    virtual long __stdcall Slot21() = 0;
+    virtual long __stdcall Slot22() = 0;
+    virtual long __stdcall Slot23() = 0;
+    virtual long __stdcall Slot24() = 0;
+    virtual long __stdcall Slot25() = 0;
+    virtual long __stdcall Slot26() = 0;
+    virtual long __stdcall Slot27() = 0;
+    virtual long __stdcall Slot28() = 0;
+    virtual long __stdcall Slot29() = 0;
+    virtual long __stdcall Slot30() = 0;
+    virtual long __stdcall Slot31() = 0;
+    virtual long __stdcall Slot32() = 0;
+    virtual long __stdcall Slot33() = 0;
+    virtual long __stdcall Slot34() = 0;
+    virtual long __stdcall Slot35() = 0;
+    virtual long __stdcall Slot36() = 0;
+    virtual long __stdcall Slot37() = 0;
+    virtual long __stdcall Slot38() = 0;
+    virtual long __stdcall Slot39() = 0;
+    virtual long __stdcall Slot40() = 0;
+    virtual long __stdcall Slot41() = 0;
+    virtual long __stdcall EndScene() = 0;
+    virtual long __stdcall Slot43() = 0;
+    virtual long __stdcall Slot44() = 0;
+    virtual long __stdcall Slot45() = 0;
+    virtual long __stdcall Slot46() = 0;
+    virtual long __stdcall Slot47() = 0;
+    virtual long __stdcall Slot48() = 0;
+    virtual long __stdcall Slot49() = 0;
+    virtual long __stdcall Slot50() = 0;
+    virtual long __stdcall Slot51() = 0;
+    virtual long __stdcall Slot52() = 0;
+    virtual long __stdcall Slot53() = 0;
+    virtual long __stdcall Slot54() = 0;
+    virtual long __stdcall Slot55() = 0;
+    virtual long __stdcall Slot56() = 0;
+    virtual long __stdcall SetRenderState(unsigned int state, unsigned int value) = 0;
+};
+
+namespace pure3d
+{
+    struct d3dContext_Colour
+    {
+        d3dContext_Colour(const d3dContext_Colour& other) : m_Field00(other.m_Field00) {}
+        unsigned int m_Field00;
+    };
+
+    struct d3dContext_Matrix
+    {
+        void sub_006614D0(const d3dContext_Matrix* a, const d3dContext_Matrix* b);
+        float m_Field00[16];
+    };
+
+    // One matrix stack: +8 the index of the top, +0xC the matrices.
+    struct d3dContext_MatrixStack
+    {
+        char m_pad00[8];
+        int m_Field08;                 // +0x08
+        d3dContext_Matrix* m_Field0C;  // +0x0C
+    };
+
+    // One of the eight lights, 0x7C bytes.
+    struct d3dContext_Light
+    {
+        char m_pad00[0x54];
+        float m_Field54;      // +0x54 range
+        char m_pad58[0x18];
+        int m_Field70;        // +0x70 type
+        char m_pad74[4];
+        bool m_Field78;       // +0x78 enabled
+    };
+
+    // What +0x154 points at: eight lights from +4, the ambient colour behind them.
+    struct d3dContext_LightState
+    {
+        int m_Field00;
+        d3dContext_Light m_Field04[8];     // +0x04
+        d3dContext_Colour m_Field3E4;      // +0x3E4
+    };
+
+    struct d3dContext_ClearState
+    {
+        char m_pad00[0x10];
+        int m_Field10;   // +0x10
+    };
+
+    class d3dContext_Part218
+    {
+    public:
+        void sub_00649640();
+    };
+
+    // The Direct3D 9 drawing context of the PC build (class name from the game's type information).
+    class d3dContext
+    {
+    public:
+        virtual void vfunc_00();
+        void sub_00659DB0(unsigned int value);
+        char m_pad04[8];
+        d3dContext_Matrix m_Field0C;            // +0x0C
+        d3dContext_Matrix m_Field4C;            // +0x4C
+        d3dContext_Matrix m_Field8C;            // +0x8C
+        char m_padCC[0x58];
+        d3dContext_MatrixStack* m_Field124[10]; // +0x124
+        d3dContext_ClearState* m_Field14C;      // +0x14C
+        char m_pad150[4];
+        d3dContext_LightState* m_Field154;      // +0x154
+        char m_pad158[0xB0];
+        unsigned int m_Field208;                // +0x208
+        char m_pad20C[0xC];
+        d3dContext_Part218* m_Field218;         // +0x218
+        char m_pad21C[0x14];
+        IDirect3DDevice9* m_Field230;           // +0x230 the device
+        char m_pad234[0x2B4];
+        __int64 m_Field4E8;                     // +0x4E8
+    };
+}
+
+void pure3d::d3dContext::sub_00659DB0(unsigned int value)
+{
+    if (value > 0xFF) {
+        m_Field208 = 0xFF;
+    } else {
+        m_Field208 = value;
+    }
+}
+
+// ============================================================================
 // [VERIFIED] pure3d::d3dContext::vfunc_91 (0x00659DE0, 7 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -2423,6 +12276,124 @@ int d3dContext::vfunc_91()
     return m_Field208;
 }
 
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::d3dContext::vfunc_94 (0x00659E20, 14 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: pure3d::d3dContext slot 94: returns the float at index of the table +0x160.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00659E20.cpp --va 0x00659E20 --bin pc --match sub_00659E20
+// bin: pc
+// va: 0x00659E20
+// what: pure3d::d3dContext slot 94: returns the float at index of the table +0x160.
+// unit: pure3d::d3dContext (PC only code: Direct3D 9); class from RTTI, slot / member as in the PC list
+// tool: claude-fable-5-2
+
+namespace pure3d
+{
+    // What +0x14C points at: the values the next clear uses.
+    struct d3dContext_ClearState
+    {
+        int m_Field00;
+        unsigned int m_Field04;   // +0x04 colour
+        float m_Field08;          // +0x08 depth
+        unsigned int m_Field0C;   // +0x0C stencil
+    };
+
+    class d3dContext_Declarations
+    {
+    public:
+        void* sub_00656C50();
+    };
+
+    // The Direct3D 9 drawing context of the PC build (class name from the game's type information).
+    class d3dContext
+    {
+    public:
+        float sub_00659E20(int index);
+        void sub_00652BC0();
+
+        char m_pad00[0x4C];
+        int m_Field4C;                          // +0x4C
+        char m_pad50[0xFC];
+        d3dContext_ClearState* m_Field14C;      // +0x14C
+        char m_pad150[0x10];
+        float m_Field160[0x29];                 // +0x160
+        bool m_Field204;                        // +0x204
+        char m_pad205[7];
+        bool m_Field20C;                        // +0x20C
+        char m_pad20D[0xC7];
+        d3dContext_Declarations* m_Field2D4;    // +0x2D4
+        char m_pad2D8[0x260];
+        bool m_Field538;                        // +0x538
+        char m_pad539[3];
+        float m_Field53C;                       // +0x53C
+    };
+}
+
+float pure3d::d3dContext::sub_00659E20(int index)
+{
+    return m_Field160[index];
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::d3dContext::vfunc_96 (0x00659E30, 13 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: pure3d::d3dContext slot 96: stores a flag at +0x204.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00659E30.cpp --va 0x00659E30 --bin pc --match sub_00659E30
+// bin: pc
+// va: 0x00659E30
+// what: pure3d::d3dContext slot 96: stores a flag at +0x204.
+// unit: pure3d::d3dContext (PC only code: Direct3D 9); class from RTTI, slot / member as in the PC list
+// tool: claude-fable-5-2
+
+namespace pure3d
+{
+    // What +0x14C points at: the values the next clear uses.
+    struct d3dContext_ClearState
+    {
+        int m_Field00;
+        unsigned int m_Field04;   // +0x04 colour
+        float m_Field08;          // +0x08 depth
+        unsigned int m_Field0C;   // +0x0C stencil
+    };
+
+    class d3dContext_Declarations
+    {
+    public:
+        void* sub_00656C50();
+    };
+
+    // The Direct3D 9 drawing context of the PC build (class name from the game's type information).
+    class d3dContext
+    {
+    public:
+        void sub_00659E30(bool value);
+        void sub_00652BC0();
+
+        char m_pad00[0x4C];
+        int m_Field4C;                          // +0x4C
+        char m_pad50[0xFC];
+        d3dContext_ClearState* m_Field14C;      // +0x14C
+        char m_pad150[0x10];
+        float m_Field160[0x29];                 // +0x160
+        bool m_Field204;                        // +0x204
+        char m_pad205[7];
+        bool m_Field20C;                        // +0x20C
+        char m_pad20D[0xC7];
+        d3dContext_Declarations* m_Field2D4;    // +0x2D4
+        char m_pad2D8[0x260];
+        bool m_Field538;                        // +0x538
+        char m_pad539[3];
+        float m_Field53C;                       // +0x53C
+    };
+}
+
+void pure3d::d3dContext::sub_00659E30(bool value)
+{
+    m_Field204 = value;
 }
 
 // ============================================================================
@@ -2547,6 +12518,869 @@ bool d3dContext::vfunc_97()
     return m_Field204;
 }
 
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::d3dContext::vfunc_17 (0x00659FE0, 44 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: pure3d::d3dContext slot 17: pushes the chosen matrix stack: the new top is a copy of the old one (label: push a copy of the current context matrix).
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00659FE0.cpp --va 0x00659FE0 --bin pc --match sub_00659FE0
+// bin: pc
+// va: 0x00659FE0
+// what: pure3d::d3dContext slot 17: pushes the chosen matrix stack: the new top is a copy of the old one (label: push a copy of the current context matrix).
+// unit: pure3d::d3dContext (PC only code: Direct3D 9); class from RTTI, slot as in the PC list
+// names: ScarfaceRecomp Pure3D recovery (DXcool223_DX)
+// tool: claude-fable-5-2
+
+// The part of the Direct3D 9 device interface these functions use; method numbers as in the DirectX 9 SDK header.
+struct IDirect3DDevice9
+{
+    virtual long __stdcall Slot00() = 0;
+    virtual long __stdcall Slot01() = 0;
+    virtual long __stdcall Slot02() = 0;
+    virtual long __stdcall Slot03() = 0;
+    virtual long __stdcall Slot04() = 0;
+    virtual long __stdcall Slot05() = 0;
+    virtual long __stdcall Slot06() = 0;
+    virtual long __stdcall Slot07() = 0;
+    virtual long __stdcall Slot08() = 0;
+    virtual long __stdcall Slot09() = 0;
+    virtual long __stdcall Slot10() = 0;
+    virtual long __stdcall Slot11() = 0;
+    virtual long __stdcall Slot12() = 0;
+    virtual long __stdcall Slot13() = 0;
+    virtual long __stdcall Slot14() = 0;
+    virtual long __stdcall Slot15() = 0;
+    virtual long __stdcall Slot16() = 0;
+    virtual long __stdcall Slot17() = 0;
+    virtual long __stdcall Slot18() = 0;
+    virtual long __stdcall Slot19() = 0;
+    virtual long __stdcall Slot20() = 0;
+    virtual long __stdcall Slot21() = 0;
+    virtual long __stdcall Slot22() = 0;
+    virtual long __stdcall Slot23() = 0;
+    virtual long __stdcall Slot24() = 0;
+    virtual long __stdcall Slot25() = 0;
+    virtual long __stdcall Slot26() = 0;
+    virtual long __stdcall Slot27() = 0;
+    virtual long __stdcall Slot28() = 0;
+    virtual long __stdcall Slot29() = 0;
+    virtual long __stdcall Slot30() = 0;
+    virtual long __stdcall Slot31() = 0;
+    virtual long __stdcall Slot32() = 0;
+    virtual long __stdcall Slot33() = 0;
+    virtual long __stdcall Slot34() = 0;
+    virtual long __stdcall Slot35() = 0;
+    virtual long __stdcall Slot36() = 0;
+    virtual long __stdcall Slot37() = 0;
+    virtual long __stdcall Slot38() = 0;
+    virtual long __stdcall Slot39() = 0;
+    virtual long __stdcall Slot40() = 0;
+    virtual long __stdcall Slot41() = 0;
+    virtual long __stdcall EndScene() = 0;
+    virtual long __stdcall Slot43() = 0;
+    virtual long __stdcall SetTransform(unsigned int state, const void* matrix) = 0;
+    virtual long __stdcall Slot45() = 0;
+    virtual long __stdcall Slot46() = 0;
+    virtual long __stdcall SetViewport(const void* viewport) = 0;
+    virtual long __stdcall Slot48() = 0;
+    virtual long __stdcall Slot49() = 0;
+    virtual long __stdcall Slot50() = 0;
+    virtual long __stdcall Slot51() = 0;
+    virtual long __stdcall Slot52() = 0;
+    virtual long __stdcall Slot53() = 0;
+    virtual long __stdcall Slot54() = 0;
+    virtual long __stdcall Slot55() = 0;
+    virtual long __stdcall Slot56() = 0;
+    virtual long __stdcall SetRenderState(unsigned int state, unsigned int value) = 0;
+};
+
+namespace pure3d
+{
+    struct d3dContext_Colour
+    {
+        d3dContext_Colour(unsigned int value) : m_Field00(value) {}
+        d3dContext_Colour(const d3dContext_Colour& other) : m_Field00(other.m_Field00) {}
+        unsigned int m_Field00;
+    };
+
+    struct d3dContext_Matrix
+    {
+        void sub_006614D0(const d3dContext_Matrix* a, const d3dContext_Matrix* b);
+        void sub_006608C0();   // identity
+        float m_Field00[16];
+    };
+
+    // One matrix stack: +8 the index of the top, +0xC the matrices.
+    struct d3dContext_MatrixStack
+    {
+        char m_pad00[8];
+        int m_Field08;                 // +0x08
+        d3dContext_Matrix* m_Field0C;  // +0x0C
+    };
+
+    // One of the eight lights, 0x7C bytes.
+    struct d3dContext_Light
+    {
+        char m_pad00[0x54];
+        float m_Field54;      // +0x54 range
+        char m_pad58[0x18];
+        int m_Field70;        // +0x70 type
+        d3dContext_Colour m_Field74;   // +0x74 colour
+        bool m_Field78;       // +0x78 enabled
+    };
+
+    // What +0x154 points at: eight lights from +4, the ambient colour behind them.
+    struct d3dContext_LightState
+    {
+        int m_Field00;
+        d3dContext_Light m_Field04[8];     // +0x04
+        d3dContext_Colour m_Field3E4;      // +0x3E4
+    };
+
+    struct d3dContext_Four
+    {
+        float m_Field00, m_Field04, m_Field08, m_Field0C;
+    };
+
+    struct d3dContext_ClearState
+    {
+        char m_pad00[0x10];
+        int m_Field10;              // +0x10
+        d3dContext_Four m_Field14;  // +0x14 camera window
+        d3dContext_Four m_Field24;  // +0x24 camera frustum
+    };
+
+    struct d3dContext_Three
+    {
+        char m_pad00[8];
+        int m_Field08, m_Field0C, m_Field10;   // +0x08
+        char m_pad14[4];
+        int m_Field18, m_Field1C, m_Field20;   // +0x18
+    };
+
+    // The viewport handed to the device: x, y, width, height, nearest and farthest depth.
+    struct d3dContext_Viewport
+    {
+        unsigned int m_Field00[4];
+        float m_Field10;   // +0x10
+        float m_Field14;   // +0x14
+    };
+
+    class d3dContext_Part218
+    {
+    public:
+        void sub_00649640();
+    };
+
+    // The Direct3D 9 drawing context of the PC build (class name from the game's type information).
+    class d3dContext
+    {
+    public:
+        virtual void vfunc_00();
+        void sub_00659FE0(int which);
+        char m_pad04[8];
+        d3dContext_Matrix m_Field0C;            // +0x0C
+        d3dContext_Matrix m_Field4C;            // +0x4C
+        d3dContext_Matrix m_Field8C;            // +0x8C
+        char m_padCC[0x58];
+        d3dContext_MatrixStack* m_Field124[10]; // +0x124
+        d3dContext_ClearState* m_Field14C;      // +0x14C
+        char m_pad150[4];
+        d3dContext_LightState* m_Field154;      // +0x154
+        d3dContext_Three* m_Field158;           // +0x158 fog
+        d3dContext_Three* m_Field15C;           // +0x15C
+        char m_pad160[0xA8];
+        unsigned int m_Field208;                // +0x208
+        char m_pad20C[0xC];
+        d3dContext_Part218* m_Field218;         // +0x218
+        char m_pad21C[0x14];
+        IDirect3DDevice9* m_Field230;           // +0x230 the device
+        char m_pad234[4];
+        d3dContext_Viewport m_Field238;         // +0x238
+        char m_pad250[0x298];
+        __int64 m_Field4E8;                     // +0x4E8
+        float m_Field4F0;                       // +0x4F0
+    };
+}
+
+void pure3d::d3dContext::sub_00659FE0(int which)
+{
+    d3dContext_MatrixStack* stack = m_Field124[which];
+    stack->m_Field08++;
+    stack->m_Field0C[stack->m_Field08] = stack->m_Field0C[stack->m_Field08 - 1];
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::d3dContext::vfunc_20 (0x0065A030, 23 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: pure3d::d3dContext slot 20: returns the top matrix of the matrix stack chosen by the argument (label: get current context matrix).
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0065A030.cpp --va 0x0065A030 --bin pc --match sub_0065A030
+// bin: pc
+// va: 0x0065A030
+// what: pure3d::d3dContext slot 20: returns the top matrix of the matrix stack chosen by the argument (label: get current context matrix).
+// unit: pure3d::d3dContext (PC only code: Direct3D 9); class from RTTI, slot as in the PC list
+// names: ScarfaceRecomp Pure3D recovery (DXcool223_DX)
+// tool: claude-fable-5-2
+
+// The part of the Direct3D 9 device interface these functions use; method numbers as in the DirectX 9 SDK header.
+struct IDirect3DDevice9
+{
+    virtual long __stdcall Slot00() = 0;
+    virtual long __stdcall Slot01() = 0;
+    virtual long __stdcall Slot02() = 0;
+    virtual long __stdcall Slot03() = 0;
+    virtual long __stdcall Slot04() = 0;
+    virtual long __stdcall Slot05() = 0;
+    virtual long __stdcall Slot06() = 0;
+    virtual long __stdcall Slot07() = 0;
+    virtual long __stdcall Slot08() = 0;
+    virtual long __stdcall Slot09() = 0;
+    virtual long __stdcall Slot10() = 0;
+    virtual long __stdcall Slot11() = 0;
+    virtual long __stdcall Slot12() = 0;
+    virtual long __stdcall Slot13() = 0;
+    virtual long __stdcall Slot14() = 0;
+    virtual long __stdcall Slot15() = 0;
+    virtual long __stdcall Slot16() = 0;
+    virtual long __stdcall Slot17() = 0;
+    virtual long __stdcall Slot18() = 0;
+    virtual long __stdcall Slot19() = 0;
+    virtual long __stdcall Slot20() = 0;
+    virtual long __stdcall Slot21() = 0;
+    virtual long __stdcall Slot22() = 0;
+    virtual long __stdcall Slot23() = 0;
+    virtual long __stdcall Slot24() = 0;
+    virtual long __stdcall Slot25() = 0;
+    virtual long __stdcall Slot26() = 0;
+    virtual long __stdcall Slot27() = 0;
+    virtual long __stdcall Slot28() = 0;
+    virtual long __stdcall Slot29() = 0;
+    virtual long __stdcall Slot30() = 0;
+    virtual long __stdcall Slot31() = 0;
+    virtual long __stdcall Slot32() = 0;
+    virtual long __stdcall Slot33() = 0;
+    virtual long __stdcall Slot34() = 0;
+    virtual long __stdcall Slot35() = 0;
+    virtual long __stdcall Slot36() = 0;
+    virtual long __stdcall Slot37() = 0;
+    virtual long __stdcall Slot38() = 0;
+    virtual long __stdcall Slot39() = 0;
+    virtual long __stdcall Slot40() = 0;
+    virtual long __stdcall Slot41() = 0;
+    virtual long __stdcall EndScene() = 0;
+    virtual long __stdcall Slot43() = 0;
+    virtual long __stdcall Slot44() = 0;
+    virtual long __stdcall Slot45() = 0;
+    virtual long __stdcall Slot46() = 0;
+    virtual long __stdcall Slot47() = 0;
+    virtual long __stdcall Slot48() = 0;
+    virtual long __stdcall Slot49() = 0;
+    virtual long __stdcall Slot50() = 0;
+    virtual long __stdcall Slot51() = 0;
+    virtual long __stdcall Slot52() = 0;
+    virtual long __stdcall Slot53() = 0;
+    virtual long __stdcall Slot54() = 0;
+    virtual long __stdcall Slot55() = 0;
+    virtual long __stdcall Slot56() = 0;
+    virtual long __stdcall SetRenderState(unsigned int state, unsigned int value) = 0;
+};
+
+namespace pure3d
+{
+    struct d3dContext_Colour
+    {
+        d3dContext_Colour(const d3dContext_Colour& other) : m_Field00(other.m_Field00) {}
+        unsigned int m_Field00;
+    };
+
+    struct d3dContext_Matrix
+    {
+        void sub_006614D0(const d3dContext_Matrix* a, const d3dContext_Matrix* b);
+        float m_Field00[16];
+    };
+
+    // One matrix stack: +8 the index of the top, +0xC the matrices.
+    struct d3dContext_MatrixStack
+    {
+        char m_pad00[8];
+        int m_Field08;                 // +0x08
+        d3dContext_Matrix* m_Field0C;  // +0x0C
+    };
+
+    // One of the eight lights, 0x7C bytes.
+    struct d3dContext_Light
+    {
+        char m_pad00[0x54];
+        float m_Field54;      // +0x54 range
+        char m_pad58[0x18];
+        int m_Field70;        // +0x70 type
+        char m_pad74[4];
+        bool m_Field78;       // +0x78 enabled
+    };
+
+    // What +0x154 points at: eight lights from +4, the ambient colour behind them.
+    struct d3dContext_LightState
+    {
+        int m_Field00;
+        d3dContext_Light m_Field04[8];     // +0x04
+        d3dContext_Colour m_Field3E4;      // +0x3E4
+    };
+
+    struct d3dContext_ClearState
+    {
+        char m_pad00[0x10];
+        int m_Field10;   // +0x10
+    };
+
+    class d3dContext_Part218
+    {
+    public:
+        void sub_00649640();
+    };
+
+    // The Direct3D 9 drawing context of the PC build (class name from the game's type information).
+    class d3dContext
+    {
+    public:
+        virtual void vfunc_00();
+        d3dContext_Matrix* sub_0065A030(int which);
+        char m_pad04[8];
+        d3dContext_Matrix m_Field0C;            // +0x0C
+        d3dContext_Matrix m_Field4C;            // +0x4C
+        d3dContext_Matrix m_Field8C;            // +0x8C
+        char m_padCC[0x58];
+        d3dContext_MatrixStack* m_Field124[10]; // +0x124
+        d3dContext_ClearState* m_Field14C;      // +0x14C
+        char m_pad150[4];
+        d3dContext_LightState* m_Field154;      // +0x154
+        char m_pad158[0xB0];
+        unsigned int m_Field208;                // +0x208
+        char m_pad20C[0xC];
+        d3dContext_Part218* m_Field218;         // +0x218
+        char m_pad21C[0x14];
+        IDirect3DDevice9* m_Field230;           // +0x230 the device
+        char m_pad234[0x2B4];
+        __int64 m_Field4E8;                     // +0x4E8
+    };
+}
+
+pure3d::d3dContext_Matrix* pure3d::d3dContext::sub_0065A030(int which)
+{
+    d3dContext_MatrixStack* stack = m_Field124[which];
+    return &stack->m_Field0C[stack->m_Field08];
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::d3dContext::vfunc_23 (0x0065A050, 82 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: pure3d::d3dContext slot 23: pushes the chosen matrix stack, makes the new top the identity, slot 129 (label: push an identity context matrix).
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0065A050.cpp --va 0x0065A050 --bin pc --match sub_0065A050
+// bin: pc
+// va: 0x0065A050
+// what: pure3d::d3dContext slot 23: pushes the chosen matrix stack, makes the new top the identity, slot 129 (label: push an identity context matrix).
+// unit: pure3d::d3dContext (PC only code: Direct3D 9); class from RTTI, slot as in the PC list
+// names: ScarfaceRecomp Pure3D recovery (DXcool223_DX)
+// tool: claude-fable-5-2
+
+// The part of the Direct3D 9 device interface these functions use; method numbers as in the DirectX 9 SDK header.
+struct IDirect3DDevice9
+{
+    virtual long __stdcall Slot00() = 0;
+    virtual long __stdcall Slot01() = 0;
+    virtual long __stdcall Slot02() = 0;
+    virtual long __stdcall Slot03() = 0;
+    virtual long __stdcall Slot04() = 0;
+    virtual long __stdcall Slot05() = 0;
+    virtual long __stdcall Slot06() = 0;
+    virtual long __stdcall Slot07() = 0;
+    virtual long __stdcall Slot08() = 0;
+    virtual long __stdcall Slot09() = 0;
+    virtual long __stdcall Slot10() = 0;
+    virtual long __stdcall Slot11() = 0;
+    virtual long __stdcall Slot12() = 0;
+    virtual long __stdcall Slot13() = 0;
+    virtual long __stdcall Slot14() = 0;
+    virtual long __stdcall Slot15() = 0;
+    virtual long __stdcall Slot16() = 0;
+    virtual long __stdcall Slot17() = 0;
+    virtual long __stdcall Slot18() = 0;
+    virtual long __stdcall Slot19() = 0;
+    virtual long __stdcall Slot20() = 0;
+    virtual long __stdcall Slot21() = 0;
+    virtual long __stdcall Slot22() = 0;
+    virtual long __stdcall Slot23() = 0;
+    virtual long __stdcall Slot24() = 0;
+    virtual long __stdcall Slot25() = 0;
+    virtual long __stdcall Slot26() = 0;
+    virtual long __stdcall Slot27() = 0;
+    virtual long __stdcall Slot28() = 0;
+    virtual long __stdcall Slot29() = 0;
+    virtual long __stdcall Slot30() = 0;
+    virtual long __stdcall Slot31() = 0;
+    virtual long __stdcall Slot32() = 0;
+    virtual long __stdcall Slot33() = 0;
+    virtual long __stdcall Slot34() = 0;
+    virtual long __stdcall Slot35() = 0;
+    virtual long __stdcall Slot36() = 0;
+    virtual long __stdcall Slot37() = 0;
+    virtual long __stdcall Slot38() = 0;
+    virtual long __stdcall Slot39() = 0;
+    virtual long __stdcall Slot40() = 0;
+    virtual long __stdcall Slot41() = 0;
+    virtual long __stdcall EndScene() = 0;
+    virtual long __stdcall Slot43() = 0;
+    virtual long __stdcall SetTransform(unsigned int state, const void* matrix) = 0;
+    virtual long __stdcall Slot45() = 0;
+    virtual long __stdcall Slot46() = 0;
+    virtual long __stdcall SetViewport(const void* viewport) = 0;
+    virtual long __stdcall Slot48() = 0;
+    virtual long __stdcall Slot49() = 0;
+    virtual long __stdcall Slot50() = 0;
+    virtual long __stdcall Slot51() = 0;
+    virtual long __stdcall Slot52() = 0;
+    virtual long __stdcall Slot53() = 0;
+    virtual long __stdcall Slot54() = 0;
+    virtual long __stdcall Slot55() = 0;
+    virtual long __stdcall Slot56() = 0;
+    virtual long __stdcall SetRenderState(unsigned int state, unsigned int value) = 0;
+};
+
+namespace pure3d
+{
+    struct d3dContext_Colour
+    {
+        d3dContext_Colour(unsigned int value) : m_Field00(value) {}
+        d3dContext_Colour(const d3dContext_Colour& other) : m_Field00(other.m_Field00) {}
+        unsigned int m_Field00;
+    };
+
+    struct d3dContext_Matrix
+    {
+        void sub_006614D0(const d3dContext_Matrix* a, const d3dContext_Matrix* b);
+        void sub_006608C0();   // identity
+        float m_Field00[16];
+    };
+
+    // One matrix stack: +8 the index of the top, +0xC the matrices.
+    struct d3dContext_MatrixStack
+    {
+        char m_pad00[8];
+        int m_Field08;                 // +0x08
+        d3dContext_Matrix* m_Field0C;  // +0x0C
+    };
+
+    // One of the eight lights, 0x7C bytes.
+    struct d3dContext_Vector
+    {
+        float x, y, z;
+    };
+
+    struct d3dContext_Light
+    {
+        d3dContext_Vector m_Field00;   // +0x00 position
+        char m_pad0C[0x14];
+        d3dContext_Vector m_Field20;   // +0x20 direction
+        char m_pad2C[0x28];
+        float m_Field54;      // +0x54 range
+        float m_Field58, m_Field5C, m_Field60;   // +0x58 attenuation
+        float m_Field64, m_Field68, m_Field6C;   // +0x64 cone
+        int m_Field70;        // +0x70 type
+        d3dContext_Colour m_Field74;   // +0x74 colour
+        bool m_Field78;       // +0x78 enabled
+    };
+
+    // What +0x154 points at: eight lights from +4, the ambient colour behind them.
+    struct d3dContext_LightState
+    {
+        int m_Field00;
+        d3dContext_Light m_Field04[8];     // +0x04
+        d3dContext_Colour m_Field3E4;      // +0x3E4
+    };
+
+    struct d3dContext_Four
+    {
+        float m_Field00, m_Field04, m_Field08, m_Field0C;
+    };
+
+    struct d3dContext_ClearState
+    {
+        char m_pad00[0x10];
+        int m_Field10;              // +0x10
+        d3dContext_Four m_Field14;  // +0x14 camera window
+        d3dContext_Four m_Field24;  // +0x24 camera frustum
+    };
+
+    struct d3dContext_Bytes
+    {
+        char m_pad00[0x18];
+        unsigned char m_Field18, m_Field19, m_Field1A, m_Field1B;   // +0x18
+    };
+
+    struct d3dContext_Three
+    {
+        char m_pad00[8];
+        int m_Field08, m_Field0C, m_Field10;   // +0x08
+        char m_pad14[4];
+        int m_Field18, m_Field1C, m_Field20;   // +0x18
+    };
+
+    // The viewport handed to the device: x, y, width, height, nearest and farthest depth.
+    struct d3dContext_Viewport
+    {
+        unsigned int m_Field00[4];
+        float m_Field10;   // +0x10
+        float m_Field14;   // +0x14
+    };
+
+    class d3dContext_Part218
+    {
+    public:
+        void sub_00649640();
+    };
+
+    // The Direct3D 9 drawing context of the PC build (class name from the game's type information).
+    class d3dContext
+    {
+    public:
+        virtual void vfunc_00();
+        virtual void vfunc_01();
+        virtual void vfunc_02();
+        virtual void vfunc_03();
+        virtual void vfunc_04();
+        virtual void vfunc_05();
+        virtual void vfunc_06();
+        virtual void vfunc_07();
+        virtual void vfunc_08();
+        virtual void vfunc_09();
+        virtual void vfunc_10();
+        virtual void vfunc_11();
+        virtual void vfunc_12();
+        virtual void vfunc_13();
+        virtual void vfunc_14();
+        virtual void vfunc_15();
+        virtual void vfunc_16();
+        virtual void vfunc_17();
+        virtual void vfunc_18();
+        virtual void vfunc_19();
+        virtual void vfunc_20();
+        virtual void vfunc_21();
+        virtual void vfunc_22();
+        virtual void vfunc_23();
+        virtual void vfunc_24();
+        virtual void vfunc_25();
+        virtual void vfunc_26();
+        virtual void vfunc_27();
+        virtual void vfunc_28();
+        virtual void vfunc_29();
+        virtual void vfunc_30();
+        virtual void vfunc_31();
+        virtual void vfunc_32();
+        virtual void vfunc_33();
+        virtual void vfunc_34();
+        virtual void vfunc_35();
+        virtual void vfunc_36();
+        virtual void vfunc_37();
+        virtual void vfunc_38();
+        virtual void vfunc_39();
+        virtual void vfunc_40();
+        virtual void vfunc_41();
+        virtual void vfunc_42();
+        virtual void vfunc_43();
+        virtual void vfunc_44();
+        virtual void vfunc_45();
+        virtual void vfunc_46();
+        virtual void vfunc_47();
+        virtual void vfunc_48();
+        virtual void vfunc_49();
+        virtual void vfunc_50();
+        virtual void vfunc_51();
+        virtual void vfunc_52();
+        virtual void vfunc_53();
+        virtual void vfunc_54();
+        virtual void vfunc_55();
+        virtual void vfunc_56();
+        virtual void vfunc_57();
+        virtual void vfunc_58();
+        virtual void vfunc_59();
+        virtual void vfunc_60();
+        virtual void vfunc_61();
+        virtual void vfunc_62();
+        virtual void vfunc_63();
+        virtual void vfunc_64();
+        virtual void vfunc_65();
+        virtual void vfunc_66();
+        virtual void vfunc_67();
+        virtual void vfunc_68();
+        virtual void vfunc_69();
+        virtual void vfunc_70();
+        virtual void vfunc_71();
+        virtual void vfunc_72();
+        virtual void vfunc_73();
+        virtual void vfunc_74();
+        virtual void vfunc_75();
+        virtual void vfunc_76();
+        virtual void vfunc_77();
+        virtual void vfunc_78();
+        virtual void vfunc_79();
+        virtual void vfunc_80();
+        virtual void vfunc_81();
+        virtual void vfunc_82();
+        virtual void vfunc_83();
+        virtual void vfunc_84();
+        virtual void vfunc_85();
+        virtual void vfunc_86();
+        virtual void vfunc_87();
+        virtual void vfunc_88();
+        virtual void vfunc_89();
+        virtual void vfunc_90();
+        virtual void vfunc_91();
+        virtual void vfunc_92();
+        virtual void vfunc_93();
+        virtual void vfunc_94();
+        virtual void vfunc_95();
+        virtual void vfunc_96();
+        virtual void vfunc_97();
+        virtual void vfunc_98();
+        virtual void vfunc_99();
+        virtual void vfunc_100();
+        virtual void vfunc_101();
+        virtual void vfunc_102();
+        virtual void vfunc_103();
+        virtual void vfunc_104();
+        virtual void vfunc_105();
+        virtual void vfunc_106();
+        virtual void vfunc_107();
+        virtual void vfunc_108();
+        virtual void vfunc_109();
+        virtual void vfunc_110();
+        virtual void vfunc_111();
+        virtual void vfunc_112();
+        virtual void vfunc_113();
+        virtual void vfunc_114();
+        virtual void vfunc_115();
+        virtual void vfunc_116();
+        virtual void vfunc_117();
+        virtual void vfunc_118();
+        virtual void vfunc_119();
+        virtual void vfunc_120();
+        virtual void vfunc_121();
+        virtual void vfunc_122();
+        virtual void vfunc_123();
+        virtual void vfunc_124();
+        virtual void vfunc_125();
+        virtual void vfunc_126();
+        virtual void vfunc_127();
+        virtual void vfunc_128();
+        virtual void vfunc_129(int which);
+        void sub_0065A050(int which);
+        char m_pad04[8];
+        d3dContext_Matrix m_Field0C;            // +0x0C
+        d3dContext_Matrix m_Field4C;            // +0x4C
+        d3dContext_Matrix m_Field8C;            // +0x8C
+        d3dContext_Matrix m_FieldCC;            // +0xCC
+        char m_pad10C[0x18];
+        d3dContext_MatrixStack* m_Field124[10]; // +0x124
+        d3dContext_ClearState* m_Field14C;      // +0x14C
+        d3dContext_Bytes* m_Field150;           // +0x150
+        d3dContext_LightState* m_Field154;      // +0x154
+        d3dContext_Three* m_Field158;           // +0x158 fog
+        d3dContext_Three* m_Field15C;           // +0x15C
+        char m_pad160[0xA8];
+        unsigned int m_Field208;                // +0x208
+        char m_pad20C;
+        bool m_Field20D;                        // +0x20D
+        char m_pad20E[2];
+        float m_Field210;                       // +0x210
+        char m_pad214[4];
+        d3dContext_Part218* m_Field218;         // +0x218
+        char m_pad21C[0x14];
+        IDirect3DDevice9* m_Field230;           // +0x230 the device
+        char m_pad234[4];
+        d3dContext_Viewport m_Field238;         // +0x238
+        char m_pad250[0x88];
+        d3dContext_Matrix m_Field2D8[8];        // +0x2D8 one per light
+        bool m_Field4D8[8];                     // +0x4D8
+        bool m_Field4E0;                        // +0x4E0
+        char m_pad4E1[7];
+        __int64 m_Field4E8;                     // +0x4E8
+        float m_Field4F0;                       // +0x4F0
+    };
+}
+
+void pure3d::d3dContext::sub_0065A050(int which)
+{
+    d3dContext_MatrixStack* stack = m_Field124[which];
+    stack->m_Field08++;
+    stack->m_Field0C[stack->m_Field08] = stack->m_Field0C[stack->m_Field08 - 1];
+    d3dContext_MatrixStack* top = m_Field124[which];
+    top->m_Field0C[top->m_Field08].sub_006608C0();
+    vfunc_129(which);
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::d3dContext::vfunc_114 (0x0065A190, 38 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: pure3d::d3dContext: multiplies the top of stack 0 with the matrix +0x4C into +0x8C (0x6614D0), returns it (label: get context projection product).
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0065A190.cpp --va 0x0065A190 --bin pc --match sub_0065A190
+// bin: pc
+// va: 0x0065A190
+// what: pure3d::d3dContext: multiplies the top of stack 0 with the matrix +0x4C into +0x8C (0x6614D0), returns it (label: get context projection product).
+// unit: pure3d::d3dContext (PC only code: Direct3D 9); class from RTTI, slot as in the PC list
+// names: ScarfaceRecomp Pure3D recovery (DXcool223_DX)
+// tool: claude-fable-5-2
+
+// The part of the Direct3D 9 device interface these functions use; method numbers as in the DirectX 9 SDK header.
+struct IDirect3DDevice9
+{
+    virtual long __stdcall Slot00() = 0;
+    virtual long __stdcall Slot01() = 0;
+    virtual long __stdcall Slot02() = 0;
+    virtual long __stdcall Slot03() = 0;
+    virtual long __stdcall Slot04() = 0;
+    virtual long __stdcall Slot05() = 0;
+    virtual long __stdcall Slot06() = 0;
+    virtual long __stdcall Slot07() = 0;
+    virtual long __stdcall Slot08() = 0;
+    virtual long __stdcall Slot09() = 0;
+    virtual long __stdcall Slot10() = 0;
+    virtual long __stdcall Slot11() = 0;
+    virtual long __stdcall Slot12() = 0;
+    virtual long __stdcall Slot13() = 0;
+    virtual long __stdcall Slot14() = 0;
+    virtual long __stdcall Slot15() = 0;
+    virtual long __stdcall Slot16() = 0;
+    virtual long __stdcall Slot17() = 0;
+    virtual long __stdcall Slot18() = 0;
+    virtual long __stdcall Slot19() = 0;
+    virtual long __stdcall Slot20() = 0;
+    virtual long __stdcall Slot21() = 0;
+    virtual long __stdcall Slot22() = 0;
+    virtual long __stdcall Slot23() = 0;
+    virtual long __stdcall Slot24() = 0;
+    virtual long __stdcall Slot25() = 0;
+    virtual long __stdcall Slot26() = 0;
+    virtual long __stdcall Slot27() = 0;
+    virtual long __stdcall Slot28() = 0;
+    virtual long __stdcall Slot29() = 0;
+    virtual long __stdcall Slot30() = 0;
+    virtual long __stdcall Slot31() = 0;
+    virtual long __stdcall Slot32() = 0;
+    virtual long __stdcall Slot33() = 0;
+    virtual long __stdcall Slot34() = 0;
+    virtual long __stdcall Slot35() = 0;
+    virtual long __stdcall Slot36() = 0;
+    virtual long __stdcall Slot37() = 0;
+    virtual long __stdcall Slot38() = 0;
+    virtual long __stdcall Slot39() = 0;
+    virtual long __stdcall Slot40() = 0;
+    virtual long __stdcall Slot41() = 0;
+    virtual long __stdcall EndScene() = 0;
+    virtual long __stdcall Slot43() = 0;
+    virtual long __stdcall Slot44() = 0;
+    virtual long __stdcall Slot45() = 0;
+    virtual long __stdcall Slot46() = 0;
+    virtual long __stdcall Slot47() = 0;
+    virtual long __stdcall Slot48() = 0;
+    virtual long __stdcall Slot49() = 0;
+    virtual long __stdcall Slot50() = 0;
+    virtual long __stdcall Slot51() = 0;
+    virtual long __stdcall Slot52() = 0;
+    virtual long __stdcall Slot53() = 0;
+    virtual long __stdcall Slot54() = 0;
+    virtual long __stdcall Slot55() = 0;
+    virtual long __stdcall Slot56() = 0;
+    virtual long __stdcall SetRenderState(unsigned int state, unsigned int value) = 0;
+};
+
+namespace pure3d
+{
+    struct d3dContext_Colour
+    {
+        d3dContext_Colour(const d3dContext_Colour& other) : m_Field00(other.m_Field00) {}
+        unsigned int m_Field00;
+    };
+
+    struct d3dContext_Matrix
+    {
+        void sub_006614D0(const d3dContext_Matrix* a, const d3dContext_Matrix* b);
+        float m_Field00[16];
+    };
+
+    // One matrix stack: +8 the index of the top, +0xC the matrices.
+    struct d3dContext_MatrixStack
+    {
+        char m_pad00[8];
+        int m_Field08;                 // +0x08
+        d3dContext_Matrix* m_Field0C;  // +0x0C
+    };
+
+    // One of the eight lights, 0x7C bytes.
+    struct d3dContext_Light
+    {
+        char m_pad00[0x54];
+        float m_Field54;      // +0x54 range
+        char m_pad58[0x18];
+        int m_Field70;        // +0x70 type
+        char m_pad74[4];
+        bool m_Field78;       // +0x78 enabled
+    };
+
+    // What +0x154 points at: eight lights from +4, the ambient colour behind them.
+    struct d3dContext_LightState
+    {
+        int m_Field00;
+        d3dContext_Light m_Field04[8];     // +0x04
+        d3dContext_Colour m_Field3E4;      // +0x3E4
+    };
+
+    struct d3dContext_ClearState
+    {
+        char m_pad00[0x10];
+        int m_Field10;   // +0x10
+    };
+
+    class d3dContext_Part218
+    {
+    public:
+        void sub_00649640();
+    };
+
+    // The Direct3D 9 drawing context of the PC build (class name from the game's type information).
+    class d3dContext
+    {
+    public:
+        virtual void vfunc_00();
+        d3dContext_Matrix* sub_0065A190();
+        char m_pad04[8];
+        d3dContext_Matrix m_Field0C;            // +0x0C
+        d3dContext_Matrix m_Field4C;            // +0x4C
+        d3dContext_Matrix m_Field8C;            // +0x8C
+        char m_padCC[0x58];
+        d3dContext_MatrixStack* m_Field124[10]; // +0x124
+        d3dContext_ClearState* m_Field14C;      // +0x14C
+        char m_pad150[4];
+        d3dContext_LightState* m_Field154;      // +0x154
+        char m_pad158[0xB0];
+        unsigned int m_Field208;                // +0x208
+        char m_pad20C[0xC];
+        d3dContext_Part218* m_Field218;         // +0x218
+        char m_pad21C[0x14];
+        IDirect3DDevice9* m_Field230;           // +0x230 the device
+        char m_pad234[0x2B4];
+        __int64 m_Field4E8;                     // +0x4E8
+    };
+}
+
+pure3d::d3dContext_Matrix* pure3d::d3dContext::sub_0065A190()
+{
+    d3dContext_MatrixStack* stack = m_Field124[0];
+    m_Field8C.sub_006614D0(&stack->m_Field0C[stack->m_Field08], &m_Field4C);
+    return &m_Field8C;
 }
 
 // ============================================================================

@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/FEGroupObject.cpp (15 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/FEGroupObject.cpp (19 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 15 of 20 functions matched (75.00%). NOT COMPLETE YET.
-// The 5 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 19 of 20 functions matched (95.00%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -500,6 +500,285 @@ void FEGroupObject::vfunc_31()
         do {
             vfunc_30(*(int*)m_Field30);
         } while (m_Field38 > 0);
+    }
+}
+
+// ============================================================================
+// [VERIFIED] FEGroupObject::vfunc_19 (0x00442860, 51 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00442860.cpp --va 0x00442860 --bin pc --match 'vfunc_19@FEGroupObject@@|vfunc_19@FEGroupObject@' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x00442860
+// unit: same source as xb 0x00029BF0 (FEGroupObject::vfunc_19): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
+
+// FEGroupObject::vfunc_19 (0x00029BF0, 49 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19(int);
+};
+
+class FEGroupObject
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual bool vfunc_19(int a1);
+    char m_pad04[0x2C];
+    int m_Field30; // +0x30
+    char m_pad34[0x4];
+    short m_Field38; // +0x38
+};
+
+bool FEGroupObject::vfunc_19(int a1)
+{
+    int r_ebp, r_ebx, r_esi;
+
+    r_ebx = m_Field38;
+    r_esi = 0;
+    if (r_ebx > 0) {
+        r_ebp = a1;
+        do {
+            ((Object*)*(int*)(m_Field30 + (((short)((unsigned short)r_esi)) * 4)))->vfunc_19(r_ebp);
+            r_esi += 1;
+        } while (r_esi < r_ebx);
+    }
+    return true;
+}
+
+// ============================================================================
+// [VERIFIED] FEGroupObject::vfunc_10 (0x004428A0, 41 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_004428A0.cpp --va 0x004428A0 --bin pc --match 'vfunc_10@FEGroupObject@@|vfunc_10@FEGroupObject@' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x004428A0
+// unit: same source as xb 0x00029C30 (FEGroupObject::vfunc_10): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
+
+// FEGroupObject::vfunc_10 (0x00029C30, 39 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+};
+
+class FEGroupObject
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    char m_pad04[0x2C];
+    int m_Field30; // +0x30
+    char m_pad34[0x4];
+    short m_Field38; // +0x38
+};
+
+void FEGroupObject::vfunc_10()
+{
+    int r_ebx, r_esi;
+
+    r_ebx = m_Field38;
+    r_esi = 0;
+    if (r_ebx > 0) {
+        do {
+            ((Object*)*(int*)(m_Field30 + (((short)((unsigned short)r_esi)) * 4)))->vfunc_10();
+            r_esi += 1;
+        } while (r_esi < r_ebx);
+    }
+}
+
+// ============================================================================
+// [VERIFIED] FEGroupObject::vfunc_11 (0x004428D0, 41 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_004428D0.cpp --va 0x004428D0 --bin pc --match 'vfunc_11@FEGroupObject@@|vfunc_11@FEGroupObject@' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x004428D0
+// unit: same source as xb 0x00029C60 (FEGroupObject::vfunc_11): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
+
+// FEGroupObject::vfunc_11 (0x00029C60, 39 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+};
+
+class FEGroupObject
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    char m_pad04[0x2C];
+    int m_Field30; // +0x30
+    char m_pad34[0x4];
+    short m_Field38; // +0x38
+};
+
+void FEGroupObject::vfunc_11()
+{
+    int r_ebx, r_esi;
+
+    r_ebx = m_Field38;
+    r_esi = 0;
+    if (r_ebx > 0) {
+        do {
+            ((Object*)*(int*)(m_Field30 + (((short)((unsigned short)r_esi)) * 4)))->vfunc_11();
+            r_esi += 1;
+        } while (r_esi < r_ebx);
+    }
+}
+
+// ============================================================================
+// [VERIFIED] FEGroupObject::vfunc_12 (0x00442900, 49 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00442900.cpp --va 0x00442900 --bin pc --match 'vfunc_12@FEGroupObject@@|vfunc_12@FEGroupObject@' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x00442900
+// unit: same source as xb 0x00029C90 (FEGroupObject::vfunc_12): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
+
+// FEGroupObject::vfunc_12 (0x00029C90, 47 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12(int);
+};
+
+class FEGroupObject
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12(int a1);
+    char m_pad04[0x2C];
+    int m_Field30; // +0x30
+    char m_pad34[0x4];
+    short m_Field38; // +0x38
+};
+
+void FEGroupObject::vfunc_12(int a1)
+{
+    int r_ebp, r_ebx, r_esi;
+
+    r_ebx = m_Field38;
+    r_esi = 0;
+    if (r_ebx > 0) {
+        r_ebp = a1;
+        do {
+            ((Object*)*(int*)(m_Field30 + (((short)((unsigned short)r_esi)) * 4)))->vfunc_12(r_ebp);
+            r_esi += 1;
+        } while (r_esi < r_ebx);
     }
 }
 
