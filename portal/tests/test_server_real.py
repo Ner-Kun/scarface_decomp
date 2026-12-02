@@ -110,7 +110,10 @@ def portal(tmp_path_factory):
 
     port = _free_port()
     import msvc_verify as MV
+    # SCARFACE_KEEP_QUEUE: the small test queue is kept as it is (the portal otherwise rebuilds a queue that
+    # lacks listed PC functions, which takes minutes)
     env = dict(os.environ, SCARFACE_PORT=str(port), SCARFACE_NO_BROWSER="1", SCARFACE_MAINTAINERS="Maint",
+               SCARFACE_KEEP_QUEUE="1",
                SCARFACE_MSVC_BIN=str(MV.find_msvc71_bin()), SCARFACE_LOOKALIKE_MAX="3", SCARFACE_EASY_MAX="12", SCARFACE_NO_CATCHUP="1")
     log = open(work / "server.log", "wb")
     proc = subprocess.Popen([sys.executable, "portal/decomp_portal_server.py"], cwd=work, env=env, stdout=log,
