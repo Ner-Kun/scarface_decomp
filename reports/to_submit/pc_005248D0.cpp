@@ -1,7 +1,7 @@
 // verify: python portal/verify.py reports/to_submit/pc_005248D0.cpp --va 0x005248D0 --bin pc --match '??0?$ConcreteClassRep@'
 // bin: pc
 // va: 0x005248D0
-// what: Builds the script class record for AITask_ReactToStaggeredStimInStationaryVehicle: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
+// what: Builds the script class record for AITask_ReactToStaggeredStimInStationaryVehicle: name, type byte 9, added to the class list (0x00495680).
 // unit: ConcreteClassRep<T>::ConcreteClassRep; T is the game's own type information for the vtable this constructor stores (0x007417D4)
 // tool: claude-fable-5-2
 

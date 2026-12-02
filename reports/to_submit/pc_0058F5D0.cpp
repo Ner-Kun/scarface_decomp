@@ -1,7 +1,7 @@
 // verify: python portal/verify.py reports/to_submit/pc_0058F5D0.cpp --va 0x0058F5D0 --bin pc --match '??1NISWeaponFireAction'
 // bin: pc
 // va: 0x0058F5D0
-// what: Destructor of NISWeaponFireAction: lets go of the object at +0x08 (its virtual function 1) and clears the pointer, then runs the destructor of its base FightAction.
+// what: Destructor of NISWeaponFireAction: releases the object at +0x08 (virtual function 1), clears the pointer, then the destructor of its base FightAction.
 // unit: NISWeaponFireAction::~NISWeaponFireAction; the class names are the game's own type information (vtable 0x00749F3C)
 // tool: claude-fable-5-2
 

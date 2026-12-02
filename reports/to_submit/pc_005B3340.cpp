@@ -1,7 +1,7 @@
 // verify: python portal/verify.py reports/to_submit/pc_005B3340.cpp --va 0x005B3340 --bin pc --match '??1DrugWarsHUDTurfMenuItem@DrugWarsHUD@'
 // bin: pc
 // va: 0x005B3340
-// what: The destructor the compiler wrote for DrugWarsHUD::DrugWarsHUDTurfMenuItem: runs the destructor of the member at +0x38 (0x005A2A10), then the destructor of its base GenericMenuItem.
+// what: Compiler-written destructor of DrugWarsHUD::DrugWarsHUDTurfMenuItem: member destructors at +0x38 (0x005A2A10), then the destructor of its base GenericMenuItem.
 // unit: DrugWarsHUD::DrugWarsHUDTurfMenuItem::~DrugWarsHUDTurfMenuItem; the class names are the game's own type information (vtable 0x0074FF28)
 // tool: claude-fable-5-2
 

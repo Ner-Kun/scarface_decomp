@@ -1,7 +1,7 @@
 // verify: python portal/verify.py reports/to_submit/pc_0052F960.cpp --va 0x0052F960 --bin pc --match '??1AITask_CarDangerTask@'
 // bin: pc
 // va: 0x0052F960
-// what: The destructor the compiler wrote for AITask_CarDangerTask: runs the destructor (0x004F8590) of the member at +0x38 (declared in its base AITask_CodeAbstract), then the destructor of the base ScriptObject.
+// what: Compiler-written destructor of AITask_CarDangerTask: member destructor 0x004F8590 at +0x38 (declared in its base AITask_CodeAbstract), then base ScriptObject.
 // unit: AITask_CarDangerTask::~AITask_CarDangerTask; the class names are the game's own type information (vtable 0x00742D84)
 // tool: claude-fable-5-2
 

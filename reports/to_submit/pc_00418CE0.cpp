@@ -1,7 +1,7 @@
 // verify: python portal/verify.py reports/to_submit/pc_00418CE0.cpp --va 0x00418CE0 --bin pc --match '??1DramaticCameraAction'
 // bin: pc
 // va: 0x00418CE0
-// what: Destructor of DramaticCameraAction: lets go of the object at +0x08 (its virtual function 1) and clears the pointer, then runs the destructor of its base FightAction.
+// what: Destructor of DramaticCameraAction: releases the object at +0x08 (virtual function 1), clears the pointer, then the destructor of its base FightAction.
 // unit: DramaticCameraAction::~DramaticCameraAction; the class names are the game's own type information (vtable 0x00730F14)
 // tool: claude-fable-5-2
 

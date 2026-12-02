@@ -1,7 +1,7 @@
 // verify: python portal/verify.py reports/to_submit/pc_00413250.cpp --va 0x00413250 --bin pc --match '??0?$TrackFactoryTemplate@VExitConditionTrack@@@fight'
 // bin: pc
 // va: 0x00413250
-// what: Constructor of fight::TrackFactoryTemplate<ExitConditionTrack >: builds the base entity, sets its name from the argument (0x006683C0) and calls the function 0x0041E0F0.
+// what: Constructor of fight::TrackFactoryTemplate<ExitConditionTrack >: builds the base entity, sets its name (0x006683C0) and calls the function 0x0041E0F0.
 // unit: fight::TrackFactoryTemplate<T>::TrackFactoryTemplate; the class names are the game's own type information (vtable 0x00730998)
 // tool: claude-fable-5-2
 

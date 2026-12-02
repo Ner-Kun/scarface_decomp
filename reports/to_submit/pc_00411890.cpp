@@ -1,7 +1,7 @@
 // verify: python portal/verify.py reports/to_submit/pc_00411890.cpp --va 0x00411890 --bin pc --match '??1?$'
 // bin: pc
 // va: 0x00411890
-// what: Destructor of fight::ConditionFactoryTemplate<IsWeaponRaised>: calls the shared empty function 0x005E1BB0, then the destructor of its base fight::ConditionFactory.
+// what: Destructor of fight::ConditionFactoryTemplate<IsWeaponRaised>: calls the empty function 0x005E1BB0, then the destructor of its base fight::ConditionFactory.
 // unit: fight::ConditionFactoryTemplate<T>::~ConditionFactoryTemplate; the class names are the game's own type information (vtable 0x007306A4)
 // tool: claude-fable-5-2
 

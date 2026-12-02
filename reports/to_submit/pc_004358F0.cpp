@@ -1,7 +1,7 @@
 // verify: python portal/verify.py reports/to_submit/pc_004358F0.cpp --va 0x004358F0 --bin pc --match '??0?$TrackFactoryTemplate@V?$FightActionController@VEnterExitScriptTrack@fight@@@FightTree@@@fight'
 // bin: pc
 // va: 0x004358F0
-// what: Constructor of fight::TrackFactoryTemplate<FightTree::FightActionController<fight::EnterExitScriptTrack > >: builds the base entity, sets its name from the argument (0x006683C0) and calls the shared empty function 0x005E1BB0.
+// what: Constructor of fight::TrackFactoryTemplate<FightTree::FightActionController<fight::EnterExitScriptTrack > >: names its entity and calls an empty function.
 // unit: fight::TrackFactoryTemplate<T>::TrackFactoryTemplate; the class names are the game's own type information (vtable 0x007352CC)
 // tool: claude-fable-5-2
 

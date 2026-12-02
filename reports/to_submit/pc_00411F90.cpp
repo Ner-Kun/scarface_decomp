@@ -1,7 +1,7 @@
 // verify: python portal/verify.py reports/to_submit/pc_00411F90.cpp --va 0x00411F90 --bin pc --match '??0?$ConditionFactoryTemplate@VMeleeAttackDirectionCondition@@@fight'
 // bin: pc
 // va: 0x00411F90
-// what: Constructor of fight::ConditionFactoryTemplate<MeleeAttackDirectionCondition >: builds the base entity, sets its name from the argument (0x006683C0) and calls the shared empty function 0x005E1BB0.
+// what: Constructor of fight::ConditionFactoryTemplate<MeleeAttackDirectionCondition >: builds the base entity, sets its name and calls the empty function 0x005E1BB0.
 // unit: fight::ConditionFactoryTemplate<T>::ConditionFactoryTemplate; the class names are the game's own type information (vtable 0x0073077C)
 // tool: claude-fable-5-2
 

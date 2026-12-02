@@ -1,7 +1,7 @@
 // verify: python portal/verify.py reports/to_submit/pc_00596320.cpp --va 0x00596320 --bin pc --match '??0?$TrackFactoryTemplate@VNISStatePropSpawnTrack@@@fight'
 // bin: pc
 // va: 0x00596320
-// what: Constructor of fight::TrackFactoryTemplate<NISStatePropSpawnTrack >: builds the base entity, sets its name from the argument (0x006683C0) and calls the function 0x00599C90.
+// what: Constructor of fight::TrackFactoryTemplate<NISStatePropSpawnTrack >: builds the base entity, sets its name (0x006683C0) and calls the function 0x00599C90.
 // unit: fight::TrackFactoryTemplate<T>::TrackFactoryTemplate; the class names are the game's own type information (vtable 0x0074AAC4)
 // tool: claude-fable-5-2
 

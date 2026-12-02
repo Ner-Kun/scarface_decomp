@@ -1,7 +1,7 @@
 // verify: python portal/verify.py reports/to_submit/pc_004194F0.cpp --va 0x004194F0 --bin pc --match '??1LayeredAnimationAction'
 // bin: pc
 // va: 0x004194F0
-// what: Destructor of LayeredAnimationAction: lets go of the object at +0x08 (its virtual function 1) and clears the pointer, then runs the destructor of its base FightAction.
+// what: Destructor of LayeredAnimationAction: releases the object at +0x08 (virtual function 1), clears the pointer, then the destructor of its base FightAction.
 // unit: LayeredAnimationAction::~LayeredAnimationAction; the class names are the game's own type information (vtable 0x00730FA4)
 // tool: claude-fable-5-2
 

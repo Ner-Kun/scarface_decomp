@@ -1,7 +1,7 @@
 // verify: python portal/verify.py reports/to_submit/pc_005940A0.cpp --va 0x005940A0 --bin pc --match '??1?$'
 // bin: pc
 // va: 0x005940A0
-// what: Destructor of fight::ConditionFactoryTemplate<IsMainCharacterCondition>: calls the shared empty function 0x005E1BB0, then the destructor of its base fight::ConditionFactory.
+// what: Destructor of fight::ConditionFactoryTemplate<IsMainCharacterCondition>: calls the empty function 0x005E1BB0, then its base's destructor.
 // unit: fight::ConditionFactoryTemplate<T>::~ConditionFactoryTemplate; the class names are the game's own type information (vtable 0x0074A6D4)
 // tool: claude-fable-5-2
 

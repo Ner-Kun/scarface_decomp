@@ -1,7 +1,7 @@
 // verify: python portal/verify.py reports/to_submit/pc_00532AA0.cpp --va 0x00532AA0 --bin pc --match '??1AITask_FollowActor@'
 // bin: pc
 // va: 0x00532AA0
-// what: The destructor the compiler wrote for AITask_FollowActor: runs the destructor (0x004F8590) of the member at +0x38 (declared in its base AITask_CodeAbstract), then the destructor of the base ScriptObject.
+// what: Compiler-written destructor of AITask_FollowActor: member destructor 0x004F8590 at +0x38 (declared in its base AITask_CodeAbstract), then its base's destructor.
 // unit: AITask_FollowActor::~AITask_FollowActor; the class names are the game's own type information (vtable 0x007437AC)
 // tool: claude-fable-5-2
 

@@ -1,7 +1,7 @@
 // verify: python portal/verify.py reports/to_submit/pc_00411610.cpp --va 0x00411610 --bin pc --match '??1?$'
 // bin: pc
 // va: 0x00411610
-// what: Destructor of fight::ConditionFactoryTemplate<IsCrouchRunCondition>: calls the shared empty function 0x005E1BB0, then the destructor of its base fight::ConditionFactory.
+// what: Destructor of fight::ConditionFactoryTemplate<IsCrouchRunCondition>: calls the empty function 0x005E1BB0, then its base fight::ConditionFactory's destructor.
 // unit: fight::ConditionFactoryTemplate<T>::~ConditionFactoryTemplate; the class names are the game's own type information (vtable 0x0073065C)
 // tool: claude-fable-5-2
 

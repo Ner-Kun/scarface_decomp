@@ -776,24 +776,57 @@ def rtti_vouches_destructor(name: str, image, va: int) -> str:
     return ""
 
 
-def same_jump_there(coff: "CoffObject", sym, image, va: int, known_symbols: Dict[str, int],
-                    known_names: Dict[str, int], depth: int = 0) -> bool:
-    """True when sym is a function this object file defines in a section of its own that is nothing but one
-    jump (`jmp other`: a destructor the compiler wrote for a class that adds nothing to its base's), the
-    original has one jump at va too, and the two jumps go to the same checked place. same_code_there()
-    cannot take these: five bytes, four of them the linker's."""
+def _data_there(coff: "CoffObject", sym, image, va: int) -> bool:
+    """Whether the data symbol this object file defines (a vtable, a constant) has the same bytes as the
+    original at va, the pointers inside it aside (the linker fills those in)."""
+    if image is None or sym.section < 1:
+        return False
+    sec = coff.sections[sym.section - 1]
+    if sec.chars & IMAGE_SCN_CNT_CODE:
+        return False
+    later = [o.value for o in coff.symbols.values() if o is not None and o.section == sym.section and o.value > sym.value]
+    end = min(later) if later else len(sec.data)
+    payload = sec.data[sym.value:end]
+    masked = {o - sym.value + k for (o, _si, _t) in sec.relocs if sym.value <= o < end for k in range(4)}
+    there = image.read(va, len(payload)) if payload else None
+    return there is not None and all(i in masked or there[i] == payload[i] for i in range(len(payload)))
+
+
+def same_checked_code_there(coff: "CoffObject", sym, image, va: int, known_symbols: Dict[str, int],
+                            known_names: Dict[str, int], depth: int = 0) -> bool:
+    """True when sym is a small function this object file defines in a section of its own (a destructor the
+    compiler wrote for a class that adds nothing to its base's, or the out-of-line copy of an inline one),
+    the original holds the same bytes at va, and everything the function refers to is tied to the same place
+    in the original: a function by the rules of _tied, data by its bytes. same_code_there() cannot take
+    these: most of their bytes are addresses, so the addresses themselves are what is checked. The linker
+    may have folded the function into an identical one of another class; that is the same code."""
     if image is None or sym is None or sym.section <= 0 or sym.value != 0 or depth > 3:
         return False
     sec = coff.sections[sym.section - 1]
-    if not (sec.chars & IMAGE_SCN_CNT_CODE) or not (sec.chars & IMAGE_SCN_LNK_COMDAT) or len(sec.data) != 5 \
-            or sec.data[0] != 0xE9 or len(sec.relocs) != 1 or sec.relocs[0][0] != 1 or sec.relocs[0][2] != REL_REL32:
+    n = len(sec.data)
+    if not (sec.chars & IMAGE_SCN_CNT_CODE) or not (sec.chars & IMAGE_SCN_LNK_COMDAT) or not 5 <= n <= 64 or not sec.relocs:
         return False
-    there = image.read(va, 5)
-    callee = coff.symbols.get(sec.relocs[0][1])
-    if there is None or there[0] != 0xE9 or callee is None:
+    there = image.read(va, n)
+    if there is None:
         return False
-    target = (va + 5 + struct.unpack_from("<i", there, 1)[0] - struct.unpack_from("<i", sec.data, 1)[0]) & 0xFFFFFFFF
-    return _tied(coff, callee, image, target, known_symbols, known_names, depth + 1)[0] == "ok"
+    masked = {o + k for (o, _si, _t) in sec.relocs for k in range(4)}
+    if any(i not in masked and there[i] != sec.data[i] for i in range(n)):
+        return False
+    for o, si, typ in sec.relocs:
+        other = coff.symbols.get(si)
+        if other is None or typ not in (REL_DIR32, REL_REL32) or o + 4 > n:
+            return False
+        addend = struct.unpack_from("<i", sec.data, o)[0]
+        if typ == REL_REL32:
+            target = (va + o + 4 + struct.unpack_from("<i", there, o)[0] - addend) & 0xFFFFFFFF
+        else:
+            target = (struct.unpack_from("<I", there, o)[0] - addend) & 0xFFFFFFFF
+        if other.section > 0 and not (coff.sections[other.section - 1].chars & IMAGE_SCN_CNT_CODE):
+            if not _data_there(coff, other, image, target):
+                return False
+        elif _tied(coff, other, image, target, known_symbols, known_names, depth + 1)[0] != "ok":
+            return False
+    return True
 
 
 def _tied(coff: "CoffObject", sym, image, va: int, known_symbols: Dict[str, int],
@@ -809,7 +842,7 @@ def _tied(coff: "CoffObject", sym, image, va: int, known_symbols: Dict[str, int]
         return "ok", ""
     if rtti_vouches_destructor(sym.name, image, va) or destructor_named_for(sym.name) == va:
         return "ok", ""
-    if same_jump_there(coff, sym, image, va, known_symbols, known_names, depth):
+    if same_checked_code_there(coff, sym, image, va, known_symbols, known_names, depth):
         return "ok", ""
     return "unverified", ""
 
@@ -1082,6 +1115,8 @@ def compare_function(target: bytes, fn: ObjFunction, coff: CoffObject, fn_va: Op
                                  f"{registry_vouches(sym.name, image, sym_va_in_orig, _defined_body(coff, sym))}")
                 elif sym.section == 0 and destructor_named_for(sym.name) == sym_va_in_orig:
                     verdict = "ok"
+                elif same_checked_code_there(coff, sym, image, sym_va_in_orig, known_symbols, known_names):
+                    verdict = "ok"          # a small compiler-written function: same bytes there, every address in it tied
                 elif sym.section == 0 and rtti_vouches_destructor(sym.name, image, sym_va_in_orig):
                     verdict = "ok"
                     notes.append(f"+0x{off:X}: '{sym.name}' is the destructor at 0x{sym_va_in_orig:08X} "

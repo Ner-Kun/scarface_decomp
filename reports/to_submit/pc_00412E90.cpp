@@ -1,7 +1,7 @@
 // verify: python portal/verify.py reports/to_submit/pc_00412E90.cpp --va 0x00412E90 --bin pc --match '??0?$TrackFactoryTemplate@VAnimationRetargetingTrack@@@fight'
 // bin: pc
 // va: 0x00412E90
-// what: Constructor of fight::TrackFactoryTemplate<AnimationRetargetingTrack >: builds the base entity, sets its name from the argument (0x006683C0) and calls the function 0x0041C270.
+// what: Constructor of fight::TrackFactoryTemplate<AnimationRetargetingTrack >: builds the base entity, sets its name (0x006683C0) and calls the function 0x0041C270.
 // unit: fight::TrackFactoryTemplate<T>::TrackFactoryTemplate; the class names are the game's own type information (vtable 0x0073092C)
 // tool: claude-fable-5-2
 

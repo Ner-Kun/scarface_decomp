@@ -1,7 +1,7 @@
 // verify: python portal/verify.py reports/to_submit/pc_00598EE0.cpp --va 0x00598EE0 --bin pc --match '??1NISDeleteScriptObjectTrack@'
 // bin: pc
 // va: 0x00598EE0
-// what: Destructor of NISDeleteScriptObjectTrack: nothing of its own; runs the destructor of the member at +0x14 (0x005E1BB0), then the destructor of its base FightTrack.
+// what: Destructor of NISDeleteScriptObjectTrack: nothing of its own; runs the destructor of the member at +0x14 (0x005E1BB0), then its base FightTrack's destructor.
 // unit: NISDeleteScriptObjectTrack::~NISDeleteScriptObjectTrack; the class names are the game's own type information (vtable 0x0074B9F4)
 // tool: claude-fable-5-2
 

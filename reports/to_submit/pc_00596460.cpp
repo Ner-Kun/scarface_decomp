@@ -1,7 +1,7 @@
 // verify: python portal/verify.py reports/to_submit/pc_00596460.cpp --va 0x00596460 --bin pc --match '??0?$TrackFactoryTemplate@VNISSwapModelTrack@@@fight'
 // bin: pc
 // va: 0x00596460
-// what: Constructor of fight::TrackFactoryTemplate<NISSwapModelTrack >: builds the base entity, sets its name from the argument (0x006683C0) and calls the function 0x0059B3B0.
+// what: Constructor of fight::TrackFactoryTemplate<NISSwapModelTrack >: builds the base entity, sets its name (0x006683C0) and calls the function 0x0059B3B0.
 // unit: fight::TrackFactoryTemplate<T>::TrackFactoryTemplate; the class names are the game's own type information (vtable 0x0074AAE8)
 // tool: claude-fable-5-2
 

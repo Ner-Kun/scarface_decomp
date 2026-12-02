@@ -1,7 +1,7 @@
 // verify: python portal/verify.py reports/to_submit/pc_00411BD0.cpp --va 0x00411BD0 --bin pc --match '??0?$ConditionFactoryTemplate@VDistanceToTargetCondition@@@fight'
 // bin: pc
 // va: 0x00411BD0
-// what: Constructor of fight::ConditionFactoryTemplate<DistanceToTargetCondition >: builds the base entity, sets its name from the argument (0x006683C0) and calls the function 0x004109A0.
+// what: Constructor of fight::ConditionFactoryTemplate<DistanceToTargetCondition >: builds the base entity, sets its name and calls the function 0x004109A0.
 // unit: fight::ConditionFactoryTemplate<T>::ConditionFactoryTemplate; the class names are the game's own type information (vtable 0x00730710)
 // tool: claude-fable-5-2
 

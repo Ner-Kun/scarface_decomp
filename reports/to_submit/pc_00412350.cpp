@@ -1,7 +1,7 @@
 // verify: python portal/verify.py reports/to_submit/pc_00412350.cpp --va 0x00412350 --bin pc --match '??0?$ConditionFactoryTemplate@VSpeedCondition@@@fight'
 // bin: pc
 // va: 0x00412350
-// what: Constructor of fight::ConditionFactoryTemplate<SpeedCondition >: builds the base entity, sets its name from the argument (0x006683C0) and calls the function 0x004108B0.
+// what: Constructor of fight::ConditionFactoryTemplate<SpeedCondition >: builds the base entity, sets its name (0x006683C0) and calls the function 0x004108B0.
 // unit: fight::ConditionFactoryTemplate<T>::ConditionFactoryTemplate; the class names are the game's own type information (vtable 0x007307E8)
 // tool: claude-fable-5-2
 

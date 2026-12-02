@@ -1,7 +1,7 @@
 // verify: python portal/verify.py reports/to_submit/pc_00411C50.cpp --va 0x00411C50 --bin pc --match '??1?$'
 // bin: pc
 // va: 0x00411C50
-// what: Destructor of fight::ConditionFactoryTemplate<DistanceToTargetCondition>: calls the function 0x0040F630, then the destructor of its base fight::ConditionFactory.
+// what: Destructor of fight::ConditionFactoryTemplate<DistanceToTargetCondition>: calls the function 0x0040F630, then its base fight::ConditionFactory's destructor.
 // unit: fight::ConditionFactoryTemplate<T>::~ConditionFactoryTemplate; the class names are the game's own type information (vtable 0x00730710)
 // tool: claude-fable-5-2
 

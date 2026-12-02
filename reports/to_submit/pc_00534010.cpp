@@ -1,7 +1,7 @@
 // verify: python portal/verify.py reports/to_submit/pc_00534010.cpp --va 0x00534010 --bin pc --match '??1AITask_IdleChatInitiateAbstract@'
 // bin: pc
 // va: 0x00534010
-// what: The destructor the compiler wrote for AITask_IdleChatInitiateAbstract: runs the destructor (0x004F8590) of the member at +0x38 (declared in its base AITask_CodeAbstract), then the destructor of the base ScriptObject.
+// what: Compiler-written destructor of AITask_IdleChatInitiateAbstract: member destructor 0x004F8590 at +0x38 (in base AITask_CodeAbstract), then its base's destructor.
 // unit: AITask_IdleChatInitiateAbstract::~AITask_IdleChatInitiateAbstract; the class names are the game's own type information (vtable 0x00743AA4)
 // tool: claude-fable-5-2
 

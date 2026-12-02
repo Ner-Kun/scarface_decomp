@@ -1,7 +1,7 @@
 // verify: python portal/verify.py reports/to_submit/pc_0058EF10.cpp --va 0x0058EF10 --bin pc --match '??1NISStatePropSpawnAction'
 // bin: pc
 // va: 0x0058EF10
-// what: Destructor of NISStatePropSpawnAction: lets go of the object at +0x08 (its virtual function 1) and clears the pointer, then runs the destructor of its base FightAction.
+// what: Destructor of NISStatePropSpawnAction: releases the object at +0x08 (virtual function 1), clears the pointer, then the destructor of its base FightAction.
 // unit: NISStatePropSpawnAction::~NISStatePropSpawnAction; the class names are the game's own type information (vtable 0x00749E34)
 // tool: claude-fable-5-2
 

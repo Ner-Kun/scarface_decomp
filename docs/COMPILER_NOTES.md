@@ -174,6 +174,20 @@ for the ones between), then on the way out the destructors in reverse order with
 same declaration order. Swapping two declarations swaps the constructor order, the destructor order and the stubs, and
 nothing else. With every callee `extern "C"` there is no frame at all.
 
+**Constructors and destructors with a frame (pc).** The frame's unwind functions are checked too
+(docs/METHODOLOGY.md), so the class has to be right, not only the bytes. What has held so far (pc 0x0041F8F0,
+0x00410CD0, 0x00410D50, 0x004F85F0 and their look-alikes):
+
+| The game has | The source is |
+| :--- | :--- |
+| a constructor whose unwind function is `mov ecx,[ebp-10h]; jmp X` (no `add ecx,N`) | X is the destructor of a **base class at offset 0**, so the base has the vtable. A base without virtual functions, or a member, gives `add ecx,N` first: same constructor bytes, another unwind function. |
+| member stores, then `mov [esp+N],esi` (the saved `this`), then the base's own stores, one vtable store | The first stores are a **member object's inline constructor** (no destructor), the rest the base's constructor body. The base's and the root's vtable stores are gone (nothing between them and the class's own). |
+| a destructor with **no vtable store**: member destructors, then the base's | The class **declares no destructor**: the compiler's own. A declared one, even `~T() {}`, stores the vtable first. To make the compiler write it out, the file defines a constructor for the class and says that it is not the game's. |
+| `mov [esi],vtable(D); ...; mov [esi],vtable(B); call ~Root` | B's destructor is written **in the class** (`virtual ~B() {}`) and expanded here. |
+| an unwind function that jumps to a five-byte `jmp ~Root` shared by many classes | The direct base **adds nothing**: its compiler-written destructor is that one jump, and the linker kept one copy for every such class. |
+| `return new (place) T;` with state 0 set before the null test and an unwind function calling the one-byte empty function with `(place, place)` | Placement `operator new` is inline; the matching `operator delete(void*, void*)` is **declared and empty** in the game. Without a matching delete there is no frame at all. |
+| a call with nothing loaded into ECX right after `mov esi,ecx` | Either a function without arguments or a member function of `this`: the bytes are the same. Say which in a comment only when the callee shows it (it reads ECX or it does not). |
+
 **A local with an empty destructor (both builds).** Declare the destructor and do not define it (`~T();`): the call
 lands on the game's shared one-byte function (xb 0x002A9290, pc 0x005E1BB0, each one byte of `ret`) and the checker
 accepts it. A constructor that takes arguments is written as a plain member call right after the declaration with the

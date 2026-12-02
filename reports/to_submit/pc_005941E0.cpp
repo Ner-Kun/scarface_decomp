@@ -1,7 +1,7 @@
 // verify: python portal/verify.py reports/to_submit/pc_005941E0.cpp --va 0x005941E0 --bin pc --match '??1?$'
 // bin: pc
 // va: 0x005941E0
-// what: Destructor of fight::ConditionFactoryTemplate<IsFemaleCharacterCondition>: calls the shared empty function 0x005E1BB0, then the destructor of its base fight::ConditionFactory.
+// what: Destructor of fight::ConditionFactoryTemplate<IsFemaleCharacterCondition>: calls the empty function 0x005E1BB0, then its base's destructor.
 // unit: fight::ConditionFactoryTemplate<T>::~ConditionFactoryTemplate; the class names are the game's own type information (vtable 0x0074A6F8)
 // tool: claude-fable-5-2
 

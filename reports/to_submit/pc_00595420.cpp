@@ -1,7 +1,7 @@
 // verify: python portal/verify.py reports/to_submit/pc_00595420.cpp --va 0x00595420 --bin pc --match '??0?$TrackFactoryTemplate@VNISDriveWorldStreamerTrack@@@fight'
 // bin: pc
 // va: 0x00595420
-// what: Constructor of fight::TrackFactoryTemplate<NISDriveWorldStreamerTrack >: builds the base entity, sets its name from the argument (0x006683C0) and calls the function 0x0059A1F0.
+// what: Constructor of fight::TrackFactoryTemplate<NISDriveWorldStreamerTrack >: builds the base entity, sets its name (0x006683C0) and calls the function 0x0059A1F0.
 // unit: fight::TrackFactoryTemplate<T>::TrackFactoryTemplate; the class names are the game's own type information (vtable 0x0074A914)
 // tool: claude-fable-5-2
 

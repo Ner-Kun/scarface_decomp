@@ -1,6 +1,6 @@
 // bin: pc
 // va: 0x00490BE0
-// what: Builds a TTagExprNode script-compiler node in the memory it is given (nothing when given none): clears +0x04, stores the two values 0x00497B70 and 0x00497B80 return at +0x08 and +0x0C, and returns it.
+// what: Builds a TTagExprNode script-compiler node in the memory given (none: nothing): clears +0x04, sets +0x08 and +0x0C from 0x00497B70 and 0x00497B80.
 // unit: placement new of TTagExprNode; the class names are the game's own type information (vtables 0x00739D90, 0x00739FE8)
 // tool: claude-fable-5-2
 

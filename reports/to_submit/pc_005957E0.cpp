@@ -1,7 +1,7 @@
 // verify: python portal/verify.py reports/to_submit/pc_005957E0.cpp --va 0x005957E0 --bin pc --match '??0?$TrackFactoryTemplate@VNISObjectPositionTrack@@@fight'
 // bin: pc
 // va: 0x005957E0
-// what: Constructor of fight::TrackFactoryTemplate<NISObjectPositionTrack >: builds the base entity, sets its name from the argument (0x006683C0) and calls the function 0x0059B170.
+// what: Constructor of fight::TrackFactoryTemplate<NISObjectPositionTrack >: builds the base entity, sets its name (0x006683C0) and calls the function 0x0059B170.
 // unit: fight::TrackFactoryTemplate<T>::TrackFactoryTemplate; the class names are the game's own type information (vtable 0x0074A980)
 // tool: claude-fable-5-2
 

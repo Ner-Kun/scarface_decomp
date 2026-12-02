@@ -1,7 +1,7 @@
 // verify: python portal/verify.py reports/to_submit/pc_00413890.cpp --va 0x00413890 --bin pc --match '??0?$TrackFactoryTemplate@VCameraShakeTrack@@@fight'
 // bin: pc
 // va: 0x00413890
-// what: Constructor of fight::TrackFactoryTemplate<CameraShakeTrack >: builds the base entity, sets its name from the argument (0x006683C0) and calls the function 0x0041CAA0.
+// what: Constructor of fight::TrackFactoryTemplate<CameraShakeTrack >: builds the base entity, sets its name (0x006683C0) and calls the function 0x0041CAA0.
 // unit: fight::TrackFactoryTemplate<T>::TrackFactoryTemplate; the class names are the game's own type information (vtable 0x00730A4C)
 // tool: claude-fable-5-2
 

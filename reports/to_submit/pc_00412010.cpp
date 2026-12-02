@@ -1,7 +1,7 @@
 // verify: python portal/verify.py reports/to_submit/pc_00412010.cpp --va 0x00412010 --bin pc --match '??1?$'
 // bin: pc
 // va: 0x00412010
-// what: Destructor of fight::ConditionFactoryTemplate<MeleeAttackDirectionCondition>: calls the shared empty function 0x005E1BB0, then the destructor of its base fight::ConditionFactory.
+// what: Destructor of fight::ConditionFactoryTemplate<MeleeAttackDirectionCondition>: calls the empty function 0x005E1BB0, then its base's destructor.
 // unit: fight::ConditionFactoryTemplate<T>::~ConditionFactoryTemplate; the class names are the game's own type information (vtable 0x0073077C)
 // tool: claude-fable-5-2
 

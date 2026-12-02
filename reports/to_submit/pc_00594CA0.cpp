@@ -1,7 +1,7 @@
 // verify: python portal/verify.py reports/to_submit/pc_00594CA0.cpp --va 0x00594CA0 --bin pc --match '??0?$TrackFactoryTemplate@VNISCharacterEffectTrack@@@fight'
 // bin: pc
 // va: 0x00594CA0
-// what: Constructor of fight::TrackFactoryTemplate<NISCharacterEffectTrack >: builds the base entity, sets its name from the argument (0x006683C0) and calls the function 0x0059A510.
+// what: Constructor of fight::TrackFactoryTemplate<NISCharacterEffectTrack >: builds the base entity, sets its name (0x006683C0) and calls the function 0x0059A510.
 // unit: fight::TrackFactoryTemplate<T>::TrackFactoryTemplate; the class names are the game's own type information (vtable 0x0074A83C)
 // tool: claude-fable-5-2
 

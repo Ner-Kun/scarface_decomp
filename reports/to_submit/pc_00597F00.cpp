@@ -1,7 +1,7 @@
 // verify: python portal/verify.py reports/to_submit/pc_00597F00.cpp --va 0x00597F00 --bin pc --match '??1NISCharacterVisibilityTrack@'
 // bin: pc
 // va: 0x00597F00
-// what: Destructor of NISCharacterVisibilityTrack: nothing of its own; runs the destructor of the member at +0x14 (0x005E1BB0), then the destructor of its base FightTrack.
+// what: Destructor of NISCharacterVisibilityTrack: nothing of its own; runs the destructor of the member at +0x14 (0x005E1BB0), then its base FightTrack's destructor.
 // unit: NISCharacterVisibilityTrack::~NISCharacterVisibilityTrack; the class names are the game's own type information (vtable 0x0074B284)
 // tool: claude-fable-5-2
 

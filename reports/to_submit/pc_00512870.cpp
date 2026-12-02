@@ -1,7 +1,7 @@
 // verify: python portal/verify.py reports/to_submit/pc_00512870.cpp --va 0x00512870 --bin pc --match '??1AITask_ReactToStaggeredStim@'
 // bin: pc
 // va: 0x00512870
-// what: The destructor the compiler wrote for AITask_ReactToStaggeredStim: runs the destructor (0x004F8590) of the member at +0x38 (declared in its base AITask_CodeAbstract), then the destructor of the base ScriptObject.
+// what: Compiler-written destructor of AITask_ReactToStaggeredStim: member destructor 0x004F8590 at +0x38 (in base AITask_CodeAbstract), then its base's destructor.
 // unit: AITask_ReactToStaggeredStim::~AITask_ReactToStaggeredStim; the class names are the game's own type information (vtable 0x0073FC1C)
 // tool: claude-fable-5-2
 

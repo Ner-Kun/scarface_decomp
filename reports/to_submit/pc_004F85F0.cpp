@@ -1,7 +1,7 @@
 // verify: python portal/verify.py reports/to_submit/pc_004F85F0.cpp --va 0x004F85F0 --bin pc --match '??1AITask_CodeAbstract@'
 // bin: pc
 // va: 0x004F85F0
-// what: The destructor the compiler wrote for AITask_CodeAbstract: runs the destructor of the member at +0x38 (0x004F8590), then the destructor of its base ScriptObject (through AITask, which adds nothing).
+// what: Compiler-written destructor of AITask_CodeAbstract: member destructors at +0x38 (0x004F8590), then its base's destructor (ScriptObject).
 // unit: AITask_CodeAbstract::~AITask_CodeAbstract; the class names are the game's own type information (vtable 0x0073F50C)
 // tool: claude-fable-5-2
 

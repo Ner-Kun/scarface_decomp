@@ -1,7 +1,7 @@
 // verify: python portal/verify.py reports/to_submit/pc_0041A350.cpp --va 0x0041A350 --bin pc --match '??1ExecScriptFunctionAction'
 // bin: pc
 // va: 0x0041A350
-// what: Destructor of ExecScriptFunctionAction: lets go of the object at +0x08 (its virtual function 1) and clears the pointer, then runs the destructor of its base FightAction.
+// what: Destructor of ExecScriptFunctionAction: releases the object at +0x08 (virtual function 1), clears the pointer, then the destructor of its base FightAction.
 // unit: ExecScriptFunctionAction::~ExecScriptFunctionAction; the class names are the game's own type information (vtable 0x00731064)
 // tool: claude-fable-5-2
 

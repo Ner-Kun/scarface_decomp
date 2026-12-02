@@ -1,6 +1,6 @@
 // bin: pc
 // va: 0x004913F0
-// what: Builds a CommaCatExprNode script-compiler node in the memory it is given (nothing when given none): clears +0x04, stores the two values 0x00497B70 and 0x00497B80 return at +0x08 and +0x0C, and returns it.
+// what: Builds a CommaCatExprNode script-compiler node in the memory given (none: nothing): clears +0x04, sets +0x08 and +0x0C from 0x00497B70 and 0x00497B80.
 // unit: placement new of CommaCatExprNode; the class names are the game's own type information (vtables 0x00739D90, 0x0073A11C)
 // tool: claude-fable-5-2
 

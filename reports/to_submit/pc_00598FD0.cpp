@@ -1,7 +1,7 @@
 // verify: python portal/verify.py reports/to_submit/pc_00598FD0.cpp --va 0x00598FD0 --bin pc --match '??1NISCharacterPositionTrack@'
 // bin: pc
 // va: 0x00598FD0
-// what: Destructor of NISCharacterPositionTrack: nothing of its own; runs the destructor of the member at +0x14 (0x005E1BB0), then the destructor of its base FightTrack.
+// what: Destructor of NISCharacterPositionTrack: nothing of its own; runs the destructor of the member at +0x14 (0x005E1BB0), then its base FightTrack's destructor.
 // unit: NISCharacterPositionTrack::~NISCharacterPositionTrack; the class names are the game's own type information (vtable 0x0074BA7C)
 // tool: claude-fable-5-2
 

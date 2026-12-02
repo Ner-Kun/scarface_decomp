@@ -1,7 +1,7 @@
 // verify: python portal/verify.py reports/to_submit/pc_0058F140.cpp --va 0x0058F140 --bin pc --match '??1NISStatePropStateAction'
 // bin: pc
 // va: 0x0058F140
-// what: Destructor of NISStatePropStateAction: lets go of the object at +0x08 (its virtual function 1) and clears the pointer, then runs the destructor of its base FightAction.
+// what: Destructor of NISStatePropStateAction: releases the object at +0x08 (virtual function 1), clears the pointer, then the destructor of its base FightAction.
 // unit: NISStatePropStateAction::~NISStatePropStateAction; the class names are the game's own type information (vtable 0x00749E7C)
 // tool: claude-fable-5-2
 

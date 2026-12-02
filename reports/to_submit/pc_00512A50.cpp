@@ -1,7 +1,7 @@
 // verify: python portal/verify.py reports/to_submit/pc_00512A50.cpp --va 0x00512A50 --bin pc --match '??1AITask_ReactToStaggeredStimInStationaryVehicle@'
 // bin: pc
 // va: 0x00512A50
-// what: The destructor the compiler wrote for AITask_ReactToStaggeredStimInStationaryVehicle: runs the destructor (0x004F8590) of the member at +0x38 (declared in its base AITask_CodeAbstract), then the destructor of the base ScriptObject.
+// what: Compiler-written destructor of AITask_ReactToStaggeredStimInStationaryVehicle: member destructor 0x004F8590 at +0x38, then its base's destructor.
 // unit: AITask_ReactToStaggeredStimInStationaryVehicle::~AITask_ReactToStaggeredStimInStationaryVehicle; the class names are the game's own type information (vtable 0x0073FCFC)
 // tool: claude-fable-5-2
 

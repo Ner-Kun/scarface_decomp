@@ -1,7 +1,7 @@
 // verify: python portal/verify.py reports/to_submit/pc_00417EF0.cpp --va 0x00417EF0 --bin pc --match '??1CameraShakeAction'
 // bin: pc
 // va: 0x00417EF0
-// what: Destructor of CameraShakeAction: lets go of the object at +0x08 (its virtual function 1) and clears the pointer, then runs the destructor of its base FightAction.
+// what: Destructor of CameraShakeAction: releases the object at +0x08 (virtual function 1), clears the pointer, then the destructor of its base FightAction.
 // unit: CameraShakeAction::~CameraShakeAction; the class names are the game's own type information (vtable 0x00730E04)
 // tool: claude-fable-5-2
 

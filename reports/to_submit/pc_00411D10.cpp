@@ -1,7 +1,7 @@
 // verify: python portal/verify.py reports/to_submit/pc_00411D10.cpp --va 0x00411D10 --bin pc --match '??0?$ConditionFactoryTemplate@VWeaponGroupCondition@@@fight'
 // bin: pc
 // va: 0x00411D10
-// what: Constructor of fight::ConditionFactoryTemplate<WeaponGroupCondition >: builds the base entity, sets its name from the argument (0x006683C0) and calls the function 0x00410410.
+// what: Constructor of fight::ConditionFactoryTemplate<WeaponGroupCondition >: builds the base entity, sets its name (0x006683C0) and calls the function 0x00410410.
 // unit: fight::ConditionFactoryTemplate<T>::ConditionFactoryTemplate; the class names are the game's own type information (vtable 0x00730734)
 // tool: claude-fable-5-2
 

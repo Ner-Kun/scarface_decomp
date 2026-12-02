@@ -1,7 +1,7 @@
 // verify: python portal/verify.py reports/to_submit/pc_00648660.cpp --va 0x00648660 --bin pc --match '??0?$ConditionFactoryTemplate@VMaybeCondition@fight@@@fight'
 // bin: pc
 // va: 0x00648660
-// what: Constructor of fight::ConditionFactoryTemplate<fight::MaybeCondition >: builds the base entity, sets its name from the argument (0x006683C0) and calls the function 0x006485C0.
+// what: Constructor of fight::ConditionFactoryTemplate<fight::MaybeCondition >: builds the base entity, sets its name (0x006683C0) and calls the function 0x006485C0.
 // unit: fight::ConditionFactoryTemplate<T>::ConditionFactoryTemplate; the class names are the game's own type information (vtable 0x00766ED4)
 // tool: claude-fable-5-2
 

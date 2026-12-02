@@ -1,7 +1,7 @@
 // verify: python portal/verify.py reports/to_submit/pc_0058F280.cpp --va 0x0058F280 --bin pc --match '??1NISCharacterVisibilityAction'
 // bin: pc
 // va: 0x0058F280
-// what: Destructor of NISCharacterVisibilityAction: lets go of the object at +0x08 (its virtual function 1) and clears the pointer, then runs the destructor of its base FightAction.
+// what: Destructor of NISCharacterVisibilityAction: releases the object at +0x08 (virtual function 1), clears the pointer, then the destructor of its base FightAction.
 // unit: NISCharacterVisibilityAction::~NISCharacterVisibilityAction; the class names are the game's own type information (vtable 0x00749EBC)
 // tool: claude-fable-5-2
 

@@ -1,7 +1,7 @@
 // verify: python portal/verify.py reports/to_submit/pc_005915C0.cpp --va 0x005915C0 --bin pc --match '??1NISSwapModelAction'
 // bin: pc
 // va: 0x005915C0
-// what: Destructor of NISSwapModelAction: lets go of the object at +0x08 (its virtual function 1) and clears the pointer, then runs the destructor of its base FightAction.
+// what: Destructor of NISSwapModelAction: releases the object at +0x08 (virtual function 1), clears the pointer, then the destructor of its base FightAction.
 // unit: NISSwapModelAction::~NISSwapModelAction; the class names are the game's own type information (vtable 0x0074A304)
 // tool: claude-fable-5-2
 

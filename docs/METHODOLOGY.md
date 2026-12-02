@@ -147,7 +147,26 @@ A submission counts only if all of the following hold:
    * data defined in the submission (constants, vtables, string literals) must have the same bytes as
      the data the original points at; pointer slots inside that data are skipped because the linker
      fills them;
-   * absolute symbols such as `__except_list` (the `fs:[0]` SEH chain) must have the same value;
+   * absolute symbols must have the same value. `__except_list` (the `fs:[0]` exception chain) is the
+     run-time library's constant 0, so the field must hold the offset alone;
+   * **a function's exception frame is checked with it** (the PC build is compiled with `/EHsc`). The
+     address the function pushes is a small stub, `mov eax, FuncInfo; jmp __CxxFrameHandler`. The stub,
+     the frame data (the number of unwind states, the unwind map) and every unwind function
+     (`mov ecx,[ebp-N]; jmp destructor`) are compared with what the original holds there, and every
+     function they reach has to be tied to its address like a call in the function itself.
+     `__CxxFrameHandler` is tied by its name in `reports/names.json` or as the import the PC file jumps
+     through. A frame with `try` blocks is left unchecked for now. This is not a formality: a
+     constructor whose base class was written as a member compiles to the same bytes and to another
+     unwind function;
+   * a **destructor** cannot carry an address name. A call to one (from the function or from its unwind
+     functions) is checked in one of four ways: the registry's one-byte empty function (below); a
+     `decorated` name in `reports/names.json`; the game's own type information, when the function at
+     the address first stores a vtable whose type information names exactly the class written (a
+     destructor of a class with virtual functions starts that way); or the class's name, when a class
+     without type information is called `Class_<address of its destructor>` (`Class_004F8590`);
+   * a small function the compiler writes itself and the same file defines (the destructor of a class
+     that adds nothing to its base's, the out-of-line copy of an inline one) is checked by its code: the
+     same bytes at the address, and everything it refers to tied the same way;
    * a symbol named after an address (`DAT_00439DA4`, `sub_00412340`, `g_007F5A70`, decorated or
      `extern "C"`) must refer to exactly that address;
    * a C++ name that `reports/names.json` ties to an address may be used instead of the address name:

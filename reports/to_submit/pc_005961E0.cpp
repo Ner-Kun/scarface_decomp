@@ -1,7 +1,7 @@
 // verify: python portal/verify.py reports/to_submit/pc_005961E0.cpp --va 0x005961E0 --bin pc --match '??0?$TrackFactoryTemplate@VNISSequencePlayTrack@@@fight'
 // bin: pc
 // va: 0x005961E0
-// what: Constructor of fight::TrackFactoryTemplate<NISSequencePlayTrack >: builds the base entity, sets its name from the argument (0x006683C0) and calls the shared empty function 0x005E1BB0.
+// what: Constructor of fight::TrackFactoryTemplate<NISSequencePlayTrack >: builds the base entity, sets its name (0x006683C0) and calls the empty function 0x005E1BB0.
 // unit: fight::TrackFactoryTemplate<T>::TrackFactoryTemplate; the class names are the game's own type information (vtable 0x0074AAA0)
 // tool: claude-fable-5-2
 
