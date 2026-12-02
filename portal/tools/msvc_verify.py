@@ -617,6 +617,7 @@ def registry_vouches(name: str, image, va: int, body: Optional[bytes] = None) ->
       frame pointer, say); the linker keeps any one copy, so its bytes are no proof and the registry entry is.
     * a destructor without arguments (`??1X@ns@@QAE@XZ`) when the entry is one byte, `ret`: the game calls an
       empty function there (the linker folds every empty one into one copy), so the destructor is empty.
+      The placement `operator delete(void*, void*)` (`??3@YAXPAX0@Z`, or a class's own) is taken the same way.
       `body` is the destructor's code when this object file defines it: then it must be that one `ret` too,
       or the object itself shows the destructor is not the empty one."""
     if image is None or not name.startswith("??"):
@@ -632,6 +633,12 @@ def registry_vouches(name: str, image, va: int, body: Optional[bytes] = None) ->
             return ""
         if image.read(va, 1) == b"\xC3":
             return "(an empty destructor: one byte, ret)"
+    if name.startswith("??3") and name.endswith(("@YAXPAX0@Z", "@SAXPAX0@Z")) and entry["size"] == 1:
+        # operator delete(void*, void*), the one that goes with placement new: it can only do nothing
+        if body is not None and body != b"\xC3":
+            return ""
+        if image.read(va, 1) == b"\xC3":
+            return "(an empty placement delete: one byte, ret)"
     return ""
 
 
@@ -679,6 +686,17 @@ def same_code_there(coff: "CoffObject", sym, image, va: int) -> bool:
 # and to a different unwind function.
 
 _DTOR_TAILS = ("QAE@XZ", "UAE@XZ", "IAE@XZ", "MAE@XZ")      # public/virtual/protected: void __thiscall ~X()
+_DTOR_OF_ADDRESS_CLASS = re.compile(r"^\?\?1Class_([0-9A-Fa-f]{8})@(?:[A-Za-z_]\w*@)*@[QUIM]AE@XZ$")
+
+
+def destructor_named_for(name: str) -> Optional[int]:
+    """The address in the name of a class that is named for its destructor: `??1Class_004F8590@@QAE@XZ` is
+    0x004F8590. A class without type information has no name of its own, and a destructor cannot carry a
+    `sub_` name; a class called Class_<address of its destructor> lets a call to that destructor be checked
+    like any other address-named call. A class named for another of its functions is simply not checked
+    this way (the caller compares the address; a difference is not an error)."""
+    m = _DTOR_OF_ADDRESS_CLASS.match(name)
+    return int(m.group(1), 16) if m else None
 
 
 def pe_import_name(image, slot_va: int) -> str:
@@ -758,8 +776,28 @@ def rtti_vouches_destructor(name: str, image, va: int) -> str:
     return ""
 
 
+def same_jump_there(coff: "CoffObject", sym, image, va: int, known_symbols: Dict[str, int],
+                    known_names: Dict[str, int], depth: int = 0) -> bool:
+    """True when sym is a function this object file defines in a section of its own that is nothing but one
+    jump (`jmp other`: a destructor the compiler wrote for a class that adds nothing to its base's), the
+    original has one jump at va too, and the two jumps go to the same checked place. same_code_there()
+    cannot take these: five bytes, four of them the linker's."""
+    if image is None or sym is None or sym.section <= 0 or sym.value != 0 or depth > 3:
+        return False
+    sec = coff.sections[sym.section - 1]
+    if not (sec.chars & IMAGE_SCN_CNT_CODE) or not (sec.chars & IMAGE_SCN_LNK_COMDAT) or len(sec.data) != 5 \
+            or sec.data[0] != 0xE9 or len(sec.relocs) != 1 or sec.relocs[0][0] != 1 or sec.relocs[0][2] != REL_REL32:
+        return False
+    there = image.read(va, 5)
+    callee = coff.symbols.get(sec.relocs[0][1])
+    if there is None or there[0] != 0xE9 or callee is None:
+        return False
+    target = (va + 5 + struct.unpack_from("<i", there, 1)[0] - struct.unpack_from("<i", sec.data, 1)[0]) & 0xFFFFFFFF
+    return _tied(coff, callee, image, target, known_symbols, known_names, depth + 1)[0] == "ok"
+
+
 def _tied(coff: "CoffObject", sym, image, va: int, known_symbols: Dict[str, int],
-          known_names: Dict[str, int]) -> Tuple[str, str]:
+          known_names: Dict[str, int], depth: int = 0) -> Tuple[str, str]:
     """("ok" | "bad" | "unverified", why) for a symbol the exception-frame data refers to, by the same rules
     as a call in the function itself, plus the type-information check for a destructor."""
     for want in (address_named(sym.name), known_symbols.get(sym.name), known_names.get(sym.name),
@@ -769,7 +807,9 @@ def _tied(coff: "CoffObject", sym, image, va: int, known_symbols: Dict[str, int]
                                                          f"frame uses 0x{va:08X}")
     if same_code_there(coff, sym, image, va) or registry_vouches(sym.name, image, va, _defined_body(coff, sym)):
         return "ok", ""
-    if rtti_vouches_destructor(sym.name, image, va):
+    if rtti_vouches_destructor(sym.name, image, va) or destructor_named_for(sym.name) == va:
+        return "ok", ""
+    if same_jump_there(coff, sym, image, va, known_symbols, known_names, depth):
         return "ok", ""
     return "unverified", ""
 
@@ -1040,6 +1080,8 @@ def compare_function(target: bytes, fn: ObjFunction, coff: CoffObject, fn_va: Op
                     verdict = "ok"
                     notes.append(f"+0x{off:X}: '{sym.name}' accepted via registry helper 0x{sym_va_in_orig:08X} "
                                  f"{registry_vouches(sym.name, image, sym_va_in_orig, _defined_body(coff, sym))}")
+                elif sym.section == 0 and destructor_named_for(sym.name) == sym_va_in_orig:
+                    verdict = "ok"
                 elif sym.section == 0 and rtti_vouches_destructor(sym.name, image, sym_va_in_orig):
                     verdict = "ok"
                     notes.append(f"+0x{off:X}: '{sym.name}' is the destructor at 0x{sym_va_in_orig:08X} "
