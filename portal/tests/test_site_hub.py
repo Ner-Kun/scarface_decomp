@@ -116,6 +116,10 @@ def test_badge_shows_the_share_by_size():
     svg = RO.badge_svg({"verified": {"bytes": 250}, "queue": {"bytes": 750}})
     assert svg.startswith("<svg") and "25.0% of the code" in svg and 'role="img"' in svg
     assert "0.0% of the code" in RO.badge_svg({})
+    # the PC game is the main target: when its own totals are there, the badge is about it
+    pc = RO.badge_svg({"verified": {"bytes": 250}, "queue": {"bytes": 750},
+                       "pc_game": {"verified_bytes": 100, "bytes": 1000}})
+    assert "Scarface PC decomp" in pc and "10.0% of the code" in pc
 
 
 def test_committed_badge_matches_progress():
@@ -209,7 +213,10 @@ def test_explore_page_draws_searches_and_picks(explore_site):
         page.on("console", lambda m: errors.append(m.text) if m.type == "error" else None)
         page.goto(explore_site + "explore.html")
         page.wait_for_selector("#explore:not([hidden])")
-        assert page.locator("#tabs .tab").count() == 2                       # Xbox and PC: only what the map has
+        assert page.locator("#tabs .tab").count() == 2                       # PC and Xbox: only what the map has
+        assert "0 of 1 functions" in page.inner_text("#stats")               # the PC game, the main target, opens first
+        page.goto(explore_site + "explore.html?v=xb")
+        page.wait_for_selector("#explore:not([hidden])")
         assert "1 of 3 functions" in page.inner_text("#stats")
         assert page.locator("#rows .row").count() == 3
         # the map is drawn: some red (rebuilt) pixels

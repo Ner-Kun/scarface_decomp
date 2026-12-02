@@ -315,20 +315,24 @@
     var v = (prog && prog.verified) || { pc: 0, xb: 0, total: entries.length, bytes: 0 };
     var q = (prog && prog.queue) || null;
     var total = v.total + (q ? q.total : 0);
-    $('sb-verified').textContent = fmt(v.total);
-    $('sb-total').textContent = q ? fmt(total) : 'about 21,000';
+    // The PC game is the main target: when the progress file has its own totals (pc_game), the headline is
+    // the PC game alone; the Xbox, prototype and PS2 counts follow in the lines under it.
+    var pcg = (prog && prog.pc_game && prog.pc_game.functions) ? prog.pc_game : null;
+    $('sb-verified').textContent = fmt(pcg ? pcg.verified : v.total);
+    $('sb-total').textContent = pcg ? fmt(pcg.functions) + ' PC' : (q ? fmt(total) : 'about 21,000');
     // The headline is the share of the code by size: a function can be 6 bytes or 6,000, so the share of
     // functions by count runs far ahead of the work that is done while the small ones go first. Both are
     // shown under the line at one size. A progress file without sizes falls back to the count.
-    var byCount = q ? pct(v.total, total) : 0;
-    var bySize = q && q.bytes ? pct(v.bytes || 0, (v.bytes || 0) + q.bytes) : null;
+    var byCount = pcg ? pct(pcg.verified, pcg.functions) : (q ? pct(v.total, total) : 0);
+    var bySize = pcg && pcg.bytes ? pct(pcg.verified_bytes || 0, pcg.bytes)
+      : (q && q.bytes ? pct(v.bytes || 0, (v.bytes || 0) + q.bytes) : null);
     var p = bySize === null ? byCount : bySize;
     $('sb-measures').hidden = bySize === null;
     if (bySize !== null) {
       $('sb-size-pct').textContent = fmtPct(bySize) + '%';
       $('sb-count-pct').textContent = fmtPct(byCount) + '%';
     }
-    if (q) {
+    if (q || pcg) {
       $('sb-pct').textContent = fmtPct(p) + '%';
       if (p >= 100) $('claim').textContent = 'The world is yours.';
     } else {

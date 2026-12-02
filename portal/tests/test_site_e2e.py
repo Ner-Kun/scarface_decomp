@@ -306,8 +306,13 @@ def test_live_reports_and_empty_start(tmp_path, browser):
     try:
         ctx, pg = open_page(browser, url)
         pg.wait_for_function("document.getElementById('data-status').textContent.includes('latest deploy')")
-        assert pg.text_content("#sb-verified") == f"{prog['verified']['total']:,}"
-        assert pg.text_content("#sb-total") == f"{prog['verified']['total'] + prog['queue']['total']:,}"
+        pcg = prog.get("pc_game")
+        if pcg:                                 # the PC game is the main target: the headline is the PC game alone
+            assert pg.text_content("#sb-verified") == f"{pcg['verified']:,}"
+            assert pg.text_content("#sb-total") == f"{pcg['functions']:,} PC"
+        else:
+            assert pg.text_content("#sb-verified") == f"{prog['verified']['total']:,}"
+            assert pg.text_content("#sb-total") == f"{prog['verified']['total'] + prog['queue']['total']:,}"
         if not reg["entries"]:
             assert pg.text_content("#claim") == "The world is 0% yours."
             assert "Your name could be first" in pg.text_content("#contrib-note")
