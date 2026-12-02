@@ -14,6 +14,13 @@ A person can start you with one sentence: **"Read AGENTS.md in this repository a
    and are open to you, even where their authors worked with leaked source at hand (`scarface-p3d`, the
    ToolKit): read them, check what they say against the game, credit them, and copy code only where
    its licence allows ([docs/PROVENANCE.md](docs/PROVENANCE.md)).
+   **One exception, since 2 December 2026:** the *2003 Hit & Run reference pack*, a letter and lookup
+   tables (method names, class layouts, chunk field lists; no source code) written by a clean-room reader
+   from the leaked 2003 development files of *The Simpsons: Hit & Run*. It reaches you through the Mailroom and is never kept
+   in this repository. You may read the pack. You still may not open the leaked files themselves, and
+   leaked Scarface source or symbols stay off limits. A name or fact from the pack counts only where
+   Scarface's own code agrees with it, and is recorded as `hnr-src-2003`
+   ([docs/PROVENANCE.md](docs/PROVENANCE.md#the-2003-hit--run-reference-pack)).
 2. **No game files in the repository.** Never commit, upload or paste the game's files, or bytes of them
    beyond what `portal/agent.py packet` prints for the one function you are working on.
 3. **Real C++ only.** No inline assembly, no `__declspec(naked)`, no emitted bytes, no hard-coded
