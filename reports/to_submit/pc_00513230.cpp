@@ -1,7 +1,7 @@
 // verify: python portal/verify.py reports/to_submit/pc_00513230.cpp --va 0x00513230 --bin pc --match '??1AITask_SharkInteractWithBoat@'
 // bin: pc
 // va: 0x00513230
-// what: The destructor the compiler wrote for AITask_SharkInteractWithBoat: runs the destructor (0x004F8590) of the member at +0x38 (declared in its base AITask_CodeAbstract), then the destructor of the base ScriptObject.
+// what: Compiler-written destructor of AITask_SharkInteractWithBoat: member destructor 0x004F8590 at +0x38 (in base AITask_CodeAbstract), then its base's destructor.
 // unit: AITask_SharkInteractWithBoat::~AITask_SharkInteractWithBoat; the class names are the game's own type information (vtable 0x0073FF34)
 // tool: claude-fable-5-2
 

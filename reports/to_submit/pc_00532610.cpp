@@ -1,7 +1,7 @@
 // verify: python portal/verify.py reports/to_submit/pc_00532610.cpp --va 0x00532610 --bin pc --match '??1AITask_DealerAttractTony@'
 // bin: pc
 // va: 0x00532610
-// what: The destructor the compiler wrote for AITask_DealerAttractTony: runs the destructor (0x004F8590) of the member at +0x38 (declared in its base AITask_CodeAbstract), then the destructor of the base ScriptObject.
+// what: Compiler-written destructor of AITask_DealerAttractTony: member destructor 0x004F8590 at +0x38 (in base AITask_CodeAbstract), then its base's destructor.
 // unit: AITask_DealerAttractTony::~AITask_DealerAttractTony; the class names are the game's own type information (vtable 0x007435AC)
 // tool: claude-fable-5-2
 

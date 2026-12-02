@@ -1,7 +1,7 @@
 // verify: python portal/verify.py reports/to_submit/pc_005162B0.cpp --va 0x005162B0 --bin pc --match '??1AIStructuredActionTask@'
 // bin: pc
 // va: 0x005162B0
-// what: The destructor the compiler wrote for AIStructuredActionTask: runs the destructor (0x004F8590) of the member at +0x38 (declared in its base AITask_CodeAbstract), then the destructor of the base ScriptObject.
+// what: Compiler-written destructor of AIStructuredActionTask: member destructor 0x004F8590 at +0x38 (in base AITask_CodeAbstract), then its base's destructor.
 // unit: AIStructuredActionTask::~AIStructuredActionTask; the class names are the game's own type information (vtable 0x0074493C)
 // tool: claude-fable-5-2
 
