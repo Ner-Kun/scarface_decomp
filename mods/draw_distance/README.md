@@ -109,7 +109,8 @@ Expect more to draw per frame: lower frame rate is possible, and objects may app
 It is a 32-bit DLL with the extension `.asi`. With Visual Studio's **x86** command prompt:
 
 ```
-cl /LD /O2 /EHsc draw_distance.cpp /link /OUT:draw_distance.asi kernel32.lib
+cl /c /O2 /Zl draw_distance.cpp
+link /DLL /NODEFAULTLIB /ENTRY:DllMain /OUT:draw_distance.asi draw_distance.obj kernel32.lib
 ```
 
 Put `draw_distance.asi` and `draw_distance.ini` where your ASI loader looks (the game folder or its `scripts`
