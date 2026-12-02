@@ -181,6 +181,11 @@ Constructors and destructors:
   the entries give no `decorated` name or the same one.
 * names.json's `Class::~Class` is the **scalar deleting destructor** (`??_G`, the one that takes the delete
   flag). A call to the plain destructor (`??1`) is never checked against that address.
+* A call to a **plain destructor** (`??1`) is checked without names.json in two cases: the class has
+  virtual functions and the function at the address first stores the vtable whose type information names
+  that class; or the class has no type information and is called `Class_<address of its destructor>`
+  (`struct Class_004F8590 { ~Class_004F8590(); ... };` is checked against 0x004F8590). A `Class_` name
+  made from another of the class's functions is not an error; that destructor call is just not checked.
 
 Two calls are checked by the registry instead of a name:
 

@@ -1,0 +1,40 @@
+// verify: python portal/verify.py reports/to_submit/pc_004F85F0.cpp --va 0x004F85F0 --bin pc --match '??1AITask_CodeAbstract@'
+// bin: pc
+// va: 0x004F85F0
+// what: Compiler-written destructor of AITask_CodeAbstract: member destructors at +0x38 (0x004F8590), then its base's destructor (ScriptObject).
+// unit: AITask_CodeAbstract::~AITask_CodeAbstract; the class names are the game's own type information (vtable 0x0073F50C)
+// tool: claude-fable-5-2
+
+// The member at +0x38. The class has no type information; it is named for its destructor, 0x004F8590.
+struct Class_004F8590
+{
+    ~Class_004F8590();
+    int m_Field00;
+};
+
+class ScriptObject
+{
+public:
+    virtual ~ScriptObject();        // 0x00445550
+    char m_pad04[0x34];
+};
+
+// It declares no destructor: the compiler's own is one jump to the base's (0x0062AE50, shared by every such class).
+class AITask : public ::ScriptObject
+{
+public:
+    // nothing of its own that a destructor has to clean up
+};
+
+class AITask_CodeAbstract : public ::AITask
+{
+public:
+    AITask_CodeAbstract();
+    ::Class_004F8590 m_Field38;      // +0x38
+};
+
+// The class declares no destructor, so the compiler writes the one at 0x004F85F0 itself (it does not store the
+// vtable). This constructor is only here to make the compiler write the destructor out; it is not the game's.
+AITask_CodeAbstract::AITask_CodeAbstract()
+{
+}

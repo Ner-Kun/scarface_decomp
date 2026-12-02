@@ -617,6 +617,7 @@ def registry_vouches(name: str, image, va: int, body: Optional[bytes] = None) ->
       frame pointer, say); the linker keeps any one copy, so its bytes are no proof and the registry entry is.
     * a destructor without arguments (`??1X@ns@@QAE@XZ`) when the entry is one byte, `ret`: the game calls an
       empty function there (the linker folds every empty one into one copy), so the destructor is empty.
+      The placement `operator delete(void*, void*)` (`??3@YAXPAX0@Z`, or a class's own) is taken the same way.
       `body` is the destructor's code when this object file defines it: then it must be that one `ret` too,
       or the object itself shows the destructor is not the empty one."""
     if image is None or not name.startswith("??"):
@@ -632,6 +633,12 @@ def registry_vouches(name: str, image, va: int, body: Optional[bytes] = None) ->
             return ""
         if image.read(va, 1) == b"\xC3":
             return "(an empty destructor: one byte, ret)"
+    if name.startswith("??3") and name.endswith(("@YAXPAX0@Z", "@SAXPAX0@Z")) and entry["size"] == 1:
+        # operator delete(void*, void*), the one that goes with placement new: it can only do nothing
+        if body is not None and body != b"\xC3":
+            return ""
+        if image.read(va, 1) == b"\xC3":
+            return "(an empty placement delete: one byte, ret)"
     return ""
 
 
@@ -663,6 +670,303 @@ def same_code_there(coff: "CoffObject", sym, image, va: int) -> bool:
     if len(sec.data) - len(masked) < 4:
         return False
     return all(i in masked or there[i] == sec.data[i] for i in range(len(sec.data)))
+
+
+# --------------------------------------------------------------------------- #
+# Exception frames (the PC build is compiled with /EHsc)
+# --------------------------------------------------------------------------- #
+# A function with an exception frame pushes the address of a small handler stub the compiler writes for it:
+#
+#     __ehhandler$f:   mov eax, OFFSET FuncInfo ; jmp ___CxxFrameHandler
+#
+# FuncInfo (magic 0x19930520, the number of states, the unwind map) and the unwind map's small functions
+# (`mov ecx,[ebp-N]; jmp destructor`) are part of what the function compiles to, although they sit outside
+# its own bytes. They are checked here, so a frame that destroys the wrong thing on the way out is not
+# accepted as a match: a constructor whose base class was written as a member compiles to the same bytes
+# and to a different unwind function.
+
+_DTOR_TAILS = ("QAE@XZ", "UAE@XZ", "IAE@XZ", "MAE@XZ")      # public/virtual/protected: void __thiscall ~X()
+_DTOR_OF_ADDRESS_CLASS = re.compile(r"^\?\?1Class_([0-9A-Fa-f]{8})@(?:[A-Za-z_]\w*@)*@[QUIM]AE@XZ$")
+
+
+def destructor_named_for(name: str) -> Optional[int]:
+    """The address in the name of a class that is named for its destructor: `??1Class_004F8590@@QAE@XZ` is
+    0x004F8590. A class without type information has no name of its own, and a destructor cannot carry a
+    `sub_` name; a class called Class_<address of its destructor> lets a call to that destructor be checked
+    like any other address-named call. A class named for another of its functions is simply not checked
+    this way (the caller compares the address; a difference is not an error)."""
+    m = _DTOR_OF_ADDRESS_CLASS.match(name)
+    return int(m.group(1), 16) if m else None
+
+
+def pe_import_name(image, slot_va: int) -> str:
+    """The name a PE file imports into the import-address-table slot at slot_va, or "" (not a PE file, not a
+    slot, or imported by number). Read from the import directory the file's header names and, for the
+    official PC file, from the game's own import descriptors (the header's are the copy protection's:
+    pc_reference.py)."""
+    d = getattr(image, "data", None)
+    if getattr(image, "kind", "") != "pe" or not d:
+        return ""
+    table = getattr(image, "_import_names", None)
+    if table is None:
+        table = {}
+        try:
+            import pc_reference
+            pe = pc_reference._Pe(d)
+            e_lfanew = struct.unpack_from("<I", d, 0x3C)[0]
+            for rva in (struct.unpack_from("<I", d, e_lfanew + 24 + 104)[0],
+                        pc_reference.LAYOUT.official_imports_rva if getattr(image, "reference", None) else 0):
+                for _dll, fn, slot in (pe.imports(rva) if rva else ()):
+                    if not fn.startswith("#"):
+                        table.setdefault(slot, fn)
+        except (struct.error, ImportError, ValueError):
+            pass
+        try:
+            image._import_names = table
+        except AttributeError:
+            pass
+    return table.get(slot_va, "")
+
+
+def rtti_class_of_vtable(image, vt: int) -> str:
+    """The decorated class name the run-time type information of the vtable at vt gives
+    ("AbstractClassRep@@", "Texture@pure3d@@"), or "" when vt is not a complete object's vtable with type
+    information."""
+    try:
+        col = struct.unpack("<I", image.read(vt - 4, 4))[0]
+        signature, offset, _cd, td = struct.unpack("<4I", image.read(col, 16))
+        if signature != 0 or offset != 0:
+            return ""
+        name = (image.read(td + 8, 256) or b"").split(b"\0", 1)[0].decode("latin-1")
+    except (struct.error, TypeError):
+        return ""
+    return name[4:] if name.startswith((".?AV", ".?AU")) and name.endswith("@@") else ""
+
+
+def rtti_vouches_destructor(name: str, image, va: int) -> str:
+    """Why the function at va is the destructor `name` (`??1X@ns@@UAE@XZ`), or "". A destructor of a class
+    with virtual functions starts by storing that class's own vtable in the object, and the game's run-time
+    type information names the class of every vtable: when the first store of a constant through a register
+    in the function at va (before any call or jump; an exception frame's set-up may come first) is a vtable
+    whose type information names exactly the class in `name`, it is that class's destructor."""
+    if image is None or not name.startswith("??1") or not name.endswith(_DTOR_TAILS):
+        return ""
+    cls = name[3:-6]
+    head = image.read(va, 64)
+    if not head:
+        return ""
+    try:
+        import capstone
+        from capstone import x86_const as X
+    except ImportError:
+        return ""
+    md = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_32)
+    md.detail = True
+    for n, insn in enumerate(md.disasm(head, va)):
+        if n >= 14 or insn.group(capstone.CS_GRP_CALL) or insn.group(capstone.CS_GRP_JUMP) or insn.group(capstone.CS_GRP_RET):
+            break
+        ops = insn.operands
+        if (insn.id == X.X86_INS_MOV and len(ops) == 2 and ops[0].type == X.X86_OP_MEM and ops[0].size == 4
+                and ops[0].mem.disp == 0 and ops[0].mem.index == 0 and ops[0].mem.base not in (0, X.X86_REG_ESP, X.X86_REG_EBP)
+                and ops[1].type == X.X86_OP_IMM):
+            vt = ops[1].imm & 0xFFFFFFFF
+            if rtti_class_of_vtable(image, vt) == cls:
+                return f"(the function there first stores the vtable 0x{vt:08X}, whose type information names this class)"
+            return ""
+    return ""
+
+
+def _data_there(coff: "CoffObject", sym, image, va: int) -> bool:
+    """Whether the data symbol this object file defines (a vtable, a constant) has the same bytes as the
+    original at va, the pointers inside it aside (the linker fills those in)."""
+    if image is None or sym.section < 1:
+        return False
+    sec = coff.sections[sym.section - 1]
+    if sec.chars & IMAGE_SCN_CNT_CODE:
+        return False
+    later = [o.value for o in coff.symbols.values() if o is not None and o.section == sym.section and o.value > sym.value]
+    end = min(later) if later else len(sec.data)
+    payload = sec.data[sym.value:end]
+    masked = {o - sym.value + k for (o, _si, _t) in sec.relocs if sym.value <= o < end for k in range(4)}
+    there = image.read(va, len(payload)) if payload else None
+    return there is not None and all(i in masked or there[i] == payload[i] for i in range(len(payload)))
+
+
+def same_checked_code_there(coff: "CoffObject", sym, image, va: int, known_symbols: Dict[str, int],
+                            known_names: Dict[str, int], depth: int = 0) -> bool:
+    """True when sym is a small function this object file defines in a section of its own (a destructor the
+    compiler wrote for a class that adds nothing to its base's, or the out-of-line copy of an inline one),
+    the original holds the same bytes at va, and everything the function refers to is tied to the same place
+    in the original: a function by the rules of _tied, data by its bytes. same_code_there() cannot take
+    these: most of their bytes are addresses, so the addresses themselves are what is checked. The linker
+    may have folded the function into an identical one of another class; that is the same code."""
+    if image is None or sym is None or sym.section <= 0 or sym.value != 0 or depth > 3:
+        return False
+    sec = coff.sections[sym.section - 1]
+    n = len(sec.data)
+    if not (sec.chars & IMAGE_SCN_CNT_CODE) or not (sec.chars & IMAGE_SCN_LNK_COMDAT) or not 5 <= n <= 64 or not sec.relocs:
+        return False
+    there = image.read(va, n)
+    if there is None:
+        return False
+    masked = {o + k for (o, _si, _t) in sec.relocs for k in range(4)}
+    if any(i not in masked and there[i] != sec.data[i] for i in range(n)):
+        return False
+    for o, si, typ in sec.relocs:
+        other = coff.symbols.get(si)
+        if other is None or typ not in (REL_DIR32, REL_REL32) or o + 4 > n:
+            return False
+        addend = struct.unpack_from("<i", sec.data, o)[0]
+        if typ == REL_REL32:
+            target = (va + o + 4 + struct.unpack_from("<i", there, o)[0] - addend) & 0xFFFFFFFF
+        else:
+            target = (struct.unpack_from("<I", there, o)[0] - addend) & 0xFFFFFFFF
+        if other.section > 0 and not (coff.sections[other.section - 1].chars & IMAGE_SCN_CNT_CODE):
+            if not _data_there(coff, other, image, target):
+                return False
+        elif _tied(coff, other, image, target, known_symbols, known_names, depth + 1)[0] != "ok":
+            return False
+    return True
+
+
+def _tied(coff: "CoffObject", sym, image, va: int, known_symbols: Dict[str, int],
+          known_names: Dict[str, int], depth: int = 0) -> Tuple[str, str]:
+    """("ok" | "bad" | "unverified", why) for a symbol the exception-frame data refers to, by the same rules
+    as a call in the function itself, plus the type-information check for a destructor."""
+    for want in (address_named(sym.name), known_symbols.get(sym.name), known_names.get(sym.name),
+                 known_names.get(qualified_name(sym.name) or underscore_name(sym.name) or "")):
+        if want is not None:
+            return ("ok", "") if want == va else ("bad", f"'{sym.name}' is at 0x{want:08X}, but the original's exception "
+                                                         f"frame uses 0x{va:08X}")
+    if same_code_there(coff, sym, image, va) or registry_vouches(sym.name, image, va, _defined_body(coff, sym)):
+        return "ok", ""
+    if rtti_vouches_destructor(sym.name, image, va) or destructor_named_for(sym.name) == va:
+        return "ok", ""
+    if same_checked_code_there(coff, sym, image, va, known_symbols, known_names, depth):
+        return "ok", ""
+    return "unverified", ""
+
+
+def _reloc_at(sec: "CoffSection", off: int):
+    for o, si, typ in sec.relocs:
+        if o == off:
+            return si, typ
+    return None
+
+
+def _symbol_end(coff: "CoffObject", secn: int, start: int) -> int:
+    later = [o.value for o in coff.symbols.values() if o is not None and o.section == secn and o.value > start]
+    return min(later) if later else len(coff.sections[secn - 1].data)
+
+
+def eh_frame_check(coff: "CoffObject", hsym, image, h_va: int, known_symbols: Dict[str, int],
+                   known_names: Dict[str, int]) -> Tuple[str, str]:
+    """("ok" | "bad" | "unverified", why) for a function's exception handler stub `hsym`, which the original
+    has at h_va: the stub, its FuncInfo, the unwind map and every unwind function are compared with what the
+    original holds there, and every function they reach is tied to its address. Frames with try blocks are
+    left unverified (the game's own code has none so far)."""
+    U = "unverified", ""
+    if image is None or hsym.section < 1:
+        return U
+    hsec = coff.sections[hsym.section - 1]
+    stub = hsec.data[hsym.value:hsym.value + 10]
+    r_info, r_cxx = _reloc_at(hsec, hsym.value + 1), _reloc_at(hsec, hsym.value + 6)
+    if len(stub) != 10 or stub[0] != 0xB8 or stub[5] != 0xE9 or not r_info or not r_cxx \
+            or r_info[1] != REL_DIR32 or r_cxx[1] != REL_REL32:
+        return U
+    there = image.read(h_va, 10)
+    if there is None or there[0] != 0xB8 or there[5] != 0xE9:
+        return "bad", f"the original has no exception handler stub (mov eax, FuncInfo; jmp) at 0x{h_va:08X}"
+    worst = "ok"
+
+    # the stub's jump: ___CxxFrameHandler, by its name in names.json or as the PE import it jumps through
+    cxx = coff.symbols.get(r_cxx[0])
+    cxx_va = (h_va + 10 + struct.unpack_from("<i", there, 6)[0] - struct.unpack_from("<i", stub, 6)[0]) & 0xFFFFFFFF
+    if cxx is None or cxx.name != "___CxxFrameHandler":
+        return U
+    verdict, why = _tied(coff, cxx, image, cxx_va, known_symbols, known_names)
+    if verdict == "unverified":
+        thunk = image.read(cxx_va, 6)
+        if thunk and thunk[:2] == b"\xFF\x25" and \
+                pe_import_name(image, struct.unpack_from("<I", thunk, 2)[0]) == "__CxxFrameHandler":
+            verdict = "ok"
+    if verdict == "bad":
+        return verdict, why
+    if verdict != "ok":
+        worst = "unverified"
+
+    # FuncInfo: magic, number of states, unwind map, try blocks, IP-to-state map
+    info = coff.symbols.get(r_info[0])
+    if info is None or info.section < 1:
+        return U
+    isec = coff.sections[info.section - 1]
+    ioff = info.value + struct.unpack_from("<I", stub, 1)[0]
+    mine = isec.data[ioff:ioff + 28]
+    info_va = struct.unpack_from("<I", there, 1)[0]
+    theirs = image.read(info_va, 28)
+    if len(mine) != 28:
+        return U
+    if theirs is None:
+        return "bad", f"the original's handler stub at 0x{h_va:08X} does not point at readable frame data"
+    m, t = struct.unpack("<7I", mine), struct.unpack("<7I", theirs)
+    if m[0] != t[0] or m[1] != t[1] or m[3] != t[3] or m[5] != t[5]:
+        return "bad", (f"the exception frame differs: {m[1]} unwind state(s), {m[3]} try block(s) here; the original "
+                       f"(0x{info_va:08X}) has {t[1]} and {t[3]}")
+    if m[3] or m[5] or _reloc_at(isec, ioff + 16) or _reloc_at(isec, ioff + 24):
+        return U
+    states = m[1]
+    r_map = _reloc_at(isec, ioff + 8)
+    if not states:
+        return (worst, "") if not r_map and not t[2] else ("bad", "the exception frame's unwind map differs")
+    umap = coff.symbols.get(r_map[0]) if r_map else None
+    if umap is None or umap.section < 1 or not t[2]:
+        return "bad", "the exception frame's unwind map differs"
+    usec = coff.sections[umap.section - 1]
+    uoff = umap.value + m[2]
+    their_map = image.read(t[2], 8 * states)
+    if len(usec.data[uoff:uoff + 8 * states]) != 8 * states:
+        return U
+    if their_map is None:
+        return "bad", "the original's unwind map is not readable"
+    for i in range(states):
+        to_mine, act_field = struct.unpack_from("<iI", usec.data, uoff + 8 * i)
+        to_theirs, act_va = struct.unpack_from("<iI", their_map, 8 * i)
+        r_act = _reloc_at(usec, uoff + 8 * i + 4)
+        if to_mine != to_theirs or bool(r_act) != bool(act_va):
+            return "bad", (f"unwind state {i} differs: it goes to state {to_mine} here and {to_theirs} in the original"
+                           if to_mine != to_theirs else f"unwind state {i} runs a function in one and nothing in the other")
+        if not r_act:
+            continue
+        act = coff.symbols.get(r_act[0])
+        if act is None or act.section < 1 or not (coff.sections[act.section - 1].chars & IMAGE_SCN_CNT_CODE):
+            return U
+        asec = coff.sections[act.section - 1]
+        start = act.value + act_field
+        end = _symbol_end(coff, act.section, start)
+        body = asec.data[start:end]
+        orig = image.read(act_va, len(body))
+        inner = [(o, si, typ) for (o, si, typ) in asec.relocs if start <= o < end]
+        masked = {o - start + k for (o, _si, _t) in inner for k in range(4)}
+        if not body or orig is None or any(i not in masked and orig[i] != body[i] for i in range(len(body))):
+            return "bad", (f"unwind function {i} differs: {body[:12].hex(' ')} here, "
+                           f"{(orig or b'')[:12].hex(' ')} in the original at 0x{act_va:08X}")
+        for o, si, typ in inner:
+            callee = coff.symbols.get(si)
+            rel = o - start
+            if callee is None or typ not in (REL_DIR32, REL_REL32):
+                worst = "unverified"
+                continue
+            addend = struct.unpack_from("<i", body, rel)[0]
+            if typ == REL_REL32:
+                target = (act_va + rel + 4 + struct.unpack_from("<i", orig, rel)[0] - addend) & 0xFFFFFFFF
+            else:
+                target = (struct.unpack_from("<I", orig, rel)[0] - addend) & 0xFFFFFFFF
+            verdict, why = _tied(coff, callee, image, target, known_symbols, known_names)
+            if verdict == "bad":
+                return verdict, why
+            if verdict != "ok":
+                worst = "unverified"
+    return worst, ""
 
 
 def ends_in_return(code: bytes) -> bool:
@@ -729,6 +1033,18 @@ def compare_function(target: bytes, fn: ObjFunction, coff: CoffObject, fn_va: Op
                     verdict = "ok"
                 else:
                     verdict, why = "bad", f"+0x{off:X}: '{sym.name}' is the constant 0x{expected:X}, but the original has 0x{orig_field:X}"
+            elif sym.section == 0 and sym.name == "__except_list" and typ == REL_DIR32:
+                # The C run-time library defines __except_list as the absolute value 0: the exception list is
+                # the first field of the thread's block, fs:[0]. The linker writes the addend alone.
+                expected = addend & 0xFFFFFFFF
+                if orig_field == expected:
+                    verdict = "ok"
+                else:
+                    verdict, why = "bad", f"+0x{off:X}: fs:[0x{expected:X}] here, fs:[0x{orig_field:X}] in the original"
+            elif sym.name.startswith("__ehhandler$") and sym.section > 0 and typ == REL_DIR32 and addend == 0:
+                verdict, why = eh_frame_check(coff, sym, image, orig_target, known_symbols, known_names)
+                if why:
+                    why = f"+0x{off:X}: {why}"
             elif sym.section == fn.section:                       # same function / same COMDAT
                 expected = (fn_va - fn.offset + sym.value + addend) & 0xFFFFFFFF
                 if orig_target == expected:
@@ -797,6 +1113,14 @@ def compare_function(target: bytes, fn: ObjFunction, coff: CoffObject, fn_va: Op
                     verdict = "ok"
                     notes.append(f"+0x{off:X}: '{sym.name}' accepted via registry helper 0x{sym_va_in_orig:08X} "
                                  f"{registry_vouches(sym.name, image, sym_va_in_orig, _defined_body(coff, sym))}")
+                elif sym.section == 0 and destructor_named_for(sym.name) == sym_va_in_orig:
+                    verdict = "ok"
+                elif same_checked_code_there(coff, sym, image, sym_va_in_orig, known_symbols, known_names):
+                    verdict = "ok"          # a small compiler-written function: same bytes there, every address in it tied
+                elif sym.section == 0 and rtti_vouches_destructor(sym.name, image, sym_va_in_orig):
+                    verdict = "ok"
+                    notes.append(f"+0x{off:X}: '{sym.name}' is the destructor at 0x{sym_va_in_orig:08X} "
+                                 f"{rtti_vouches_destructor(sym.name, image, sym_va_in_orig)}")
                 else:
                     verdict = "unverified"
                 ext_seen.setdefault(sym.name, sym_va_in_orig)
