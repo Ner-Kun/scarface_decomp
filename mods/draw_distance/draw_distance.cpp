@@ -229,7 +229,32 @@ void SetRange(Kind& kind)
     }
 }
 
+// The pedestrian spawn test (0x004E95D0) works three values out from the pedestrian range the first time it
+// runs and keeps them: (near + 4) squared, far squared, and near - 4. Flag bits 1, 2 and 4 at 0x00822B64 say
+// they have been worked out. Once they hold the game's own values, replace them to match the new range.
+void SetPedestrianSpawnRing()
+{
+    const Kind& kind = gKinds[0];
+    if (kind.wantedNear == kind.stockNear && kind.wantedFar == kind.stockFar) {
+        return;
+    }
+    unsigned int* flags = (unsigned int*)0x00822B64;
+    float* nearPlusSquared = (float*)0x00822B60;
+    float* farSquared = (float*)0x00822B5C;
+    float* nearMinus = (float*)0x00822B58;
+    if (!Readable(nearMinus, 16) || (*flags & 7) != 7) {
+        return;
+    }
+    if (*nearPlusSquared == 1936.0f && *farSquared == 4900.0f && *nearMinus == 36.0f) {
+        *nearPlusSquared = (kind.wantedNear + 4.0f) * (kind.wantedNear + 4.0f);
+        *farSquared = kind.wantedFar * kind.wantedFar;
+        *nearMinus = kind.wantedNear - 4.0f;
+        LogNumbers("pedestrian spawn ring set", nearMinus, 3);
+    }
+}
+
 float ReadValue(const char* file, const char* section, const char* key, float fallback, float low, float high);
+void SetPedestrianSpawnRing();
 
 float ReadSetting(const char* file, const char* key, float fallback)
 {
@@ -309,7 +334,8 @@ DWORD __stdcall Run(void*)
             LogNumbers("stopped: distances are neither the game's nor ours", kDistances, 3);
             return 0;
         }
-        if (polls % 20 == 0) {      // the spawn manager is made during loading: keep looking
+        if (polls % 20 == 0) {
+            SetPedestrianSpawnRing();      // the spawn manager is made during loading: keep looking
             SetRange(gKinds[0]);
             SetRange(gKinds[1]);
         }
