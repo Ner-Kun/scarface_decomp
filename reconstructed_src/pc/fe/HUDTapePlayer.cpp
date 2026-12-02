@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/HUDTapePlayer.cpp (4 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/HUDTapePlayer.cpp (5 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 4 of 15 functions matched (26.67%). NOT COMPLETE YET.
-// The 11 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 5 of 15 functions matched (33.33%). NOT COMPLETE YET.
+// The 10 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -155,6 +155,25 @@ public:
 void* HUDTapePlayer::vfunc_00()
 {
     return DAT_008294D8;
+}
+
+// ============================================================================
+// [VERIFIED] HUDTapePlayer::vfunc_62 (0x005CE7B0, 13 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Returns 1 when the global at 0x00828958 equals 3.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_005CE7B0.cpp --va 0x005CE7B0 --bin pc --match sub_005CE7B0
+// bin: pc
+// va: 0x005CE7B0
+// what: Returns 1 when the global at 0x00828958 equals 3.
+// unit: not known; a function this small reads the same under both PC rows
+// tool: claude-fable-5-2
+
+extern int DAT_00828958;
+
+int __cdecl sub_005CE7B0()
+{
+    return DAT_00828958 == 3;
 }
 
 // ============================================================================

@@ -1,13 +1,44 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/GamePlayScene.cpp (3 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/GamePlayScene.cpp (4 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 3 of 6 functions matched (50.00%). NOT COMPLETE YET.
-// The 3 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 4 of 6 functions matched (66.67%). NOT COMPLETE YET.
+// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
 // ============================================================================
+
+// ============================================================================
+// [VERIFIED] renderer::GamePlayScene::vfunc_05 (0x00468A90, 8 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Calls 0x00458A10 on the object the member at +0x20 points to.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00468A90.cpp --va 0x00468A90 --bin pc --match sub_00468A90
+// bin: pc
+// va: 0x00468A90
+// what: Calls 0x00458A10 on the object the member at +0x20 points to.
+// unit: not known; a function this small reads the same under both PC rows
+// tool: claude-fable-5-2
+
+class Class_00468A90_Target
+{
+public:
+    void sub_00458A10();
+};
+
+class Class_00468A90
+{
+public:
+    char m_Pad00[0x20];
+    Class_00468A90_Target* m_Field20;
+    void sub_00468A90();
+};
+
+void Class_00468A90::sub_00468A90()
+{
+    m_Field20->sub_00458A10();
+}
 
 // ============================================================================
 // [VERIFIED] renderer::GamePlayScene::vfunc_03 (0x00468AA0, 15 B)

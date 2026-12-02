@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/win32OceanRenderer.cpp (2 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/win32OceanRenderer.cpp (4 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 2 of 11 functions matched (18.18%). NOT COMPLETE YET.
-// The 9 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 4 of 11 functions matched (36.36%). NOT COMPLETE YET.
+// The 7 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -38,6 +38,56 @@ int win32OceanRenderer::vfunc_03(int a1, int a2, int a3)
     return a3;
 }
 
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::win32OceanRenderer::vfunc_08 (0x006A0C40, 13 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Stores its one-byte argument in the member at +0x480.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_006A0C40.cpp --va 0x006A0C40 --bin pc --match sub_006A0C40
+// bin: pc
+// va: 0x006A0C40
+// what: Stores its one-byte argument in the member at +0x480.
+// unit: not known; a function this small reads the same under both PC rows
+// tool: claude-fable-5-2
+
+class Class_006A0C40
+{
+public:
+    char m_Pad00[0x480];
+    bool m_Field480;
+    void sub_006A0C40(bool value);
+};
+
+void Class_006A0C40::sub_006A0C40(bool value)
+{
+    m_Field480 = value;
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::win32OceanRenderer::vfunc_11 (0x006A0F30, 13 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Stores its argument in the 4-byte member at +0x234.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_006A0F30.cpp --va 0x006A0F30 --bin pc --match sub_006A0F30
+// bin: pc
+// va: 0x006A0F30
+// what: Stores its argument in the 4-byte member at +0x234.
+// unit: not known; a function this small reads the same under both PC rows
+// tool: claude-fable-5-2
+
+class Class_006A0F30
+{
+public:
+    char m_Pad00[0x234];
+    int m_Field234;
+    void sub_006A0F30(int value);
+};
+
+void Class_006A0F30::sub_006A0F30(int value)
+{
+    m_Field234 = value;
 }
 
 // ============================================================================

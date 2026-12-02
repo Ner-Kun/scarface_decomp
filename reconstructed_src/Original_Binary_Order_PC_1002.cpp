@@ -1,8 +1,8 @@
 // ============================================================================
 // SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, every function in address order
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 10,973 of 23,870 functions matched (45.97%). NOT COMPLETE YET.
-// The 12,897 still to do are listed in their place below as "// [TODO] address name (size)"
+// PROGRESS: 11,599 of 23,870 functions matched (48.59%). NOT COMPLETE YET.
+// The 12,271 still to do are listed in their place below as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -3732,7 +3732,25 @@ int __cdecl sub_0040A450(int a1)
     return r_eax;
 }
 
-// [TODO] 0x0040A490 sub_0040A490 (8 B)
+// ============================================================================
+// [VERIFIED] sub_0040A490 (0x0040A490, 8 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Adds 1 to the global at 0x007FD2E8.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0040A490.cpp --va 0x0040A490 --bin pc --match sub_0040A490
+// bin: pc
+// va: 0x0040A490
+// what: Adds 1 to the global at 0x007FD2E8.
+// unit: not known; a function this small reads the same under both PC rows
+// tool: claude-fable-5-2
+
+extern int DAT_007FD2E8;
+
+void __cdecl sub_0040A490()
+{
+    DAT_007FD2E8 += 1;
+}
+
 // ============================================================================
 // [VERIFIED] sub_0040A4A0 (0x0040A4A0, 23 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -5589,7 +5607,31 @@ bool Class_0040F330::sub_0040F330(int a1)
 }
 
 // [TODO] 0x0040F340 sub_0040F340 (79 B)
-// [TODO] 0x0040F390 UpperBodyAnimStateCondition::vfunc_00 (5 B)
+// ============================================================================
+// [VERIFIED] UpperBodyAnimStateCondition::vfunc_00 (0x0040F390, 5 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Adds 1 to the 4-byte member at +0x4.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0040F390.cpp --va 0x0040F390 --bin pc --match sub_0040F390
+// bin: pc
+// va: 0x0040F390
+// what: Adds 1 to the 4-byte member at +0x4.
+// unit: not known; a function this small reads the same under both PC rows
+// tool: claude-fable-5-2
+
+class Class_0040F390
+{
+public:
+    char m_Pad00[0x4];
+    int m_Field04;
+    void sub_0040F390();
+};
+
+void Class_0040F390::sub_0040F390()
+{
+    m_Field04 += 1;
+}
+
 // ============================================================================
 // [VERIFIED] UpperBodyAnimStateCondition::vfunc_01 (0x0040F3A0, 30 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -11424,7 +11466,31 @@ L_22:
     return true;
 }
 
-// [TODO] 0x0041BA00 Animation360Track::vfunc_23 (4 B)
+// ============================================================================
+// [VERIFIED] Animation360Track::vfunc_23 (0x0041BA00, 4 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Returns the float member at +0xC.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0041BA00.cpp --va 0x0041BA00 --bin pc --match sub_0041BA00
+// bin: pc
+// va: 0x0041BA00
+// what: Returns the float member at +0xC.
+// unit: not known; a function this small reads the same under both PC rows
+// tool: claude-fable-5-2
+
+class Class_0041BA00
+{
+public:
+    char m_Pad00[0xC];
+    float m_Field0C;
+    float sub_0041BA00();
+};
+
+float Class_0041BA00::sub_0041BA00()
+{
+    return m_Field0C;
+}
+
 // ============================================================================
 // [VERIFIED] Animation360Track::vfunc_24 (0x0041BA10, 12 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -20363,7 +20429,37 @@ void __cdecl sub_00427210(void)
     DAT_008068EC = false;
 }
 
-// [TODO] 0x00427220 sub_00427220 (8 B)
+// ============================================================================
+// [VERIFIED] sub_00427220 (0x00427220, 8 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Calls 0x0052C290 on the member object at +0xC.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00427220.cpp --va 0x00427220 --bin pc --match sub_00427220
+// bin: pc
+// va: 0x00427220
+// what: Calls 0x0052C290 on the member object at +0xC.
+// unit: not known; a function this small reads the same under both PC rows
+// tool: claude-fable-5-2
+
+class Class_00427220_Part
+{
+public:
+    void sub_0052C290();
+};
+
+class Class_00427220
+{
+public:
+    char m_Pad00[0xC];
+    Class_00427220_Part m_Field0C;
+    void sub_00427220();
+};
+
+void Class_00427220::sub_00427220()
+{
+    m_Field0C.sub_0052C290();
+}
+
 // ============================================================================
 // [VERIFIED] sub_00427230 (0x00427230, 39 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -21646,8 +21742,52 @@ template <> void ConcreteClassRep<ActionMap>::vfunc_02()
     sub_00495A00((int)DAT_007BD09C, 4, 0, 0, 41, 0, 0, 0, 0);
 }
 
-// [TODO] 0x0042F7A0 sub_0042F7A0 (23 B)
-// [TODO] 0x0042F7C0 sub_0042F7C0 (24 B)
+// ============================================================================
+// [VERIFIED] sub_0042F7A0 (0x0042F7A0, 23 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_00642300 (PC 0x00642300), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_0042F7A0.cpp --va 0x0042F7A0 --bin pc --match 'MGM_VisibilitySetTimeToEscapeCops'
+// bin: pc
+// va: 0x0042F7A0
+// what: Script command MGM_VisibilitySetTimeToEscapeCops: turns its text argument into a number (0x99E50) and hands it to 0x21F9E0.
+// how: twin
+// unit: byte twin of xb 0x00222BC0 (xb_00222BC0): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Fable 5.2 (from the bytes, by its verified twin) (the xb match), carried over by port_twins.py
+
+extern "C" double __cdecl sub_004C0880(const char* text);  // text to number
+extern "C" void __cdecl sub_0042CAB0(float value);
+
+namespace Script {
+
+void __cdecl MGM_VisibilitySetTimeToEscapeCops(int a1, int argc, const char** argv)
+{
+    sub_0042CAB0((float)sub_004C0880(argv[1]));
+}
+
+}
+
+// ============================================================================
+// [VERIFIED] sub_0042F7C0 (0x0042F7C0, 24 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 1 external relocation(s) unchecked
+// What it does: Script command: turns its first argument into a number and hands it to 0x0042D960.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0042F7C0.cpp --va 0x0042F7C0 --bin pc --match sub_0042F7C0
+// bin: pc
+// va: 0x0042F7C0
+// what: Script command: turns its first argument into a number and hands it to 0x0042D960.
+// unit: not known; script command wrapper, same text under both PC rows
+// tool: claude-fable-5-2
+
+extern "C" __declspec(dllimport) int __cdecl atoi(const char* text);
+void __cdecl sub_0042D960(int value);
+
+void __cdecl sub_0042F7C0(void* object, int argc, const char** argv)
+{
+    sub_0042D960(atoi(argv[1]));
+}
+
 // [TODO] 0x0042F7E0 sub_0042F7E0 (25 B)
 // ============================================================================
 // [VERIFIED] sub_0042F800 (0x0042F800, 5 B)
@@ -23375,7 +23515,32 @@ GameDatabase* GameDatabase::vfunc_00(int a1)
 // [TODO] 0x00433A10 sub_00433A10 (87 B)
 // [TODO] 0x00433A70 sub_00433A70 (53 B)
 // [TODO] 0x00433AB0 sub_00433AB0 (55 B)
-// [TODO] 0x00433AF0 sub_00433AF0 (23 B)
+// ============================================================================
+// [VERIFIED] sub_00433AF0 (0x00433AF0, 23 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_00642300 (PC 0x00642300), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00433AF0.cpp --va 0x00433AF0 --bin pc --match 'MGM_VisibilitySetTimeToEscapeCops'
+// bin: pc
+// va: 0x00433AF0
+// what: Script command MGM_VisibilitySetTimeToEscapeCops: turns its text argument into a number (0x99E50) and hands it to 0x21F9E0.
+// how: twin
+// unit: byte twin of xb 0x00222BC0 (xb_00222BC0): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Fable 5.2 (from the bytes, by its verified twin) (the xb match), carried over by port_twins.py
+
+extern "C" double __cdecl sub_004C0880(const char* text);  // text to number
+extern "C" void __cdecl sub_00431930(float value);
+
+namespace Script {
+
+void __cdecl MGM_VisibilitySetTimeToEscapeCops(int a1, int argc, const char** argv)
+{
+    sub_00431930((float)sub_004C0880(argv[1]));
+}
+
+}
+
 // ============================================================================
 // [VERIFIED] sub_00433B10 (0x00433B10, 29 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -23523,9 +23688,66 @@ void Class_00433C30::sub_00433C30()
     sub_004316A0();
 }
 
-// [TODO] 0x00433C40 sub_00433C40 (24 B)
-// [TODO] 0x00433C60 sub_00433C60 (24 B)
-// [TODO] 0x00433C80 sub_00433C80 (24 B)
+// ============================================================================
+// [VERIFIED] sub_00433C40 (0x00433C40, 24 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 1 external relocation(s) unchecked
+// What it does: Script command: turns its first argument into a number and hands it to 0x004316C0.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00433C40.cpp --va 0x00433C40 --bin pc --match sub_00433C40
+// bin: pc
+// va: 0x00433C40
+// what: Script command: turns its first argument into a number and hands it to 0x004316C0.
+// unit: not known; script command wrapper, same text under both PC rows
+// tool: claude-fable-5-2
+
+extern "C" __declspec(dllimport) int __cdecl atoi(const char* text);
+void __cdecl sub_004316C0(int value);
+
+void __cdecl sub_00433C40(void* object, int argc, const char** argv)
+{
+    sub_004316C0(atoi(argv[1]));
+}
+
+// ============================================================================
+// [VERIFIED] sub_00433C60 (0x00433C60, 24 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 1 external relocation(s) unchecked
+// What it does: Script command: turns its first argument into a number and hands it to 0x004316E0.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00433C60.cpp --va 0x00433C60 --bin pc --match sub_00433C60
+// bin: pc
+// va: 0x00433C60
+// what: Script command: turns its first argument into a number and hands it to 0x004316E0.
+// unit: not known; script command wrapper, same text under both PC rows
+// tool: claude-fable-5-2
+
+extern "C" __declspec(dllimport) int __cdecl atoi(const char* text);
+void __cdecl sub_004316E0(int value);
+
+void __cdecl sub_00433C60(void* object, int argc, const char** argv)
+{
+    sub_004316E0(atoi(argv[1]));
+}
+
+// ============================================================================
+// [VERIFIED] sub_00433C80 (0x00433C80, 24 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 1 external relocation(s) unchecked
+// What it does: Script command: turns its first argument into a number and hands it to 0x00431700.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00433C80.cpp --va 0x00433C80 --bin pc --match sub_00433C80
+// bin: pc
+// va: 0x00433C80
+// what: Script command: turns its first argument into a number and hands it to 0x00431700.
+// unit: not known; script command wrapper, same text under both PC rows
+// tool: claude-fable-5-2
+
+extern "C" __declspec(dllimport) int __cdecl atoi(const char* text);
+void __cdecl sub_00431700(int value);
+
+void __cdecl sub_00433C80(void* object, int argc, const char** argv)
+{
+    sub_00431700(atoi(argv[1]));
+}
+
 // ============================================================================
 // [VERIFIED] sub_00433CA0 (0x00433CA0, 5 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -23595,7 +23817,26 @@ void Class_00433CC0::sub_00433CC0()
     sub_00431B00();
 }
 
-// [TODO] 0x00433CD0 sub_00433CD0 (24 B)
+// ============================================================================
+// [VERIFIED] sub_00433CD0 (0x00433CD0, 24 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 1 external relocation(s) unchecked
+// What it does: Script command: turns its first argument into a number and hands it to 0x004317F0.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00433CD0.cpp --va 0x00433CD0 --bin pc --match sub_00433CD0
+// bin: pc
+// va: 0x00433CD0
+// what: Script command: turns its first argument into a number and hands it to 0x004317F0.
+// unit: not known; script command wrapper, same text under both PC rows
+// tool: claude-fable-5-2
+
+extern "C" __declspec(dllimport) int __cdecl atoi(const char* text);
+void __cdecl sub_004317F0(int value);
+
+void __cdecl sub_00433CD0(void* object, int argc, const char** argv)
+{
+    sub_004317F0(atoi(argv[1]));
+}
+
 // ============================================================================
 // [VERIFIED] sub_00433CF0 (0x00433CF0, 21 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -26162,7 +26403,40 @@ void __cdecl sub_00437870(void)
     ((Object*)DAT_0080AC04)->sub_00436660();
 }
 
-// [TODO] 0x00437880 sub_00437880 (33 B)
+// ============================================================================
+// [VERIFIED] sub_00437880 (0x00437880, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_004F4DE0 (PC 0x004F4DE0), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00437880.cpp --va 0x00437880 --bin pc --match 'CVM_SetWaitingForLoad'
+// bin: pc
+// va: 0x00437880
+// what: Script command CVM_SetWaitingForLoad: turns its text argument into true or false and hands it to 0x1E82F0 of the object at the global 0x48F740.
+// how: twin
+// unit: same source as xb 0x00230830 (xb_00230830): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Fable 5.2 (from the bytes, by its verified twin) (the xb match), carried over by port_twins.py
+
+extern "C" bool __cdecl sub_004C05C0(const char* text);   // text to true / false
+
+class Class_00436680
+{
+public:
+    void sub_00436680(bool value);
+};
+
+extern "C" Class_00436680* DAT_0080AC04;
+
+namespace Script {
+
+void __cdecl CVM_SetWaitingForLoad(int a1, int argc, const char** argv)
+{
+    Class_00436680* object = DAT_0080AC04;
+    object->sub_00436680(sub_004C05C0(argv[1]));
+}
+
+}
+
 // ============================================================================
 // [VERIFIED] FEObject::vfunc_00 (0x004378B0, 6 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -29600,7 +29874,31 @@ void __cdecl sub_00439E20()
 
 // [TODO] 0x00439EA0 sub_00439EA0 (44 B)
 // [TODO] 0x00439ED0 sub_00439ED0 (53 B)
-// [TODO] 0x00439F10 sub_00439F10 (28 B)
+// ============================================================================
+// [VERIFIED] sub_00439F10 (0x00439F10, 28 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 1 external relocation(s) unchecked
+// What it does: Script command: turns argument 2 into a number and calls the method at 0x00438190 on its object with it.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00439F10.cpp --va 0x00439F10 --bin pc --match sub_00439F10
+// bin: pc
+// va: 0x00439F10
+// what: Script command: turns argument 2 into a number and calls the method at 0x00438190 on its object with it.
+// unit: not known; script command wrapper, same text under both PC rows
+// tool: claude-fable-5-2
+
+extern "C" __declspec(dllimport) int __cdecl atoi(const char* text);
+
+class Class_00439F10
+{
+public:
+    void sub_00438190(int value);
+};
+
+void __cdecl sub_00439F10(Class_00439F10* object, int argc, const char** argv)
+{
+    object->sub_00438190(atoi(argv[2]));
+}
+
 // ============================================================================
 // [VERIFIED] sub_00439F30 (0x00439F30, 60 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -30856,7 +31154,31 @@ void __cdecl Graph_AddKey(Class_0043BEC0* object, int argc, const char** argv)
 
 }
 
-// [TODO] 0x0043BFD0 sub_0043BFD0 (28 B)
+// ============================================================================
+// [VERIFIED] sub_0043BFD0 (0x0043BFD0, 28 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 1 external relocation(s) unchecked
+// What it does: Script command: turns argument 2 into a number and calls the method at 0x0043BF60 on its object with it.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0043BFD0.cpp --va 0x0043BFD0 --bin pc --match sub_0043BFD0
+// bin: pc
+// va: 0x0043BFD0
+// what: Script command: turns argument 2 into a number and calls the method at 0x0043BF60 on its object with it.
+// unit: not known; script command wrapper, same text under both PC rows
+// tool: claude-fable-5-2
+
+extern "C" __declspec(dllimport) int __cdecl atoi(const char* text);
+
+class Class_0043BFD0
+{
+public:
+    void sub_0043BF60(int value);
+};
+
+void __cdecl sub_0043BFD0(Class_0043BFD0* object, int argc, const char** argv)
+{
+    object->sub_0043BF60(atoi(argv[2]));
+}
+
 // [TODO] 0x0043BFF0 sub_0043BFF0 (115 B)
 // ============================================================================
 // [VERIFIED] ConcreteClassRep<Graph>::vfunc_01 (0x0043C070, 42 B)
@@ -32758,7 +33080,31 @@ void Class_0043D6E0::sub_0043D6E0()
     m_Field00 = (int)DAT_0073523C;
 }
 
-// [TODO] 0x0043D6F0 MovieRenderLoop::vfunc_00 (5 B)
+// ============================================================================
+// [VERIFIED] MovieRenderLoop::vfunc_00 (0x0043D6F0, 5 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Adds 1 to the 4-byte member at +0x8.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0043D6F0.cpp --va 0x0043D6F0 --bin pc --match sub_0043D6F0
+// bin: pc
+// va: 0x0043D6F0
+// what: Adds 1 to the 4-byte member at +0x8.
+// unit: not known; a function this small reads the same under both PC rows
+// tool: claude-fable-5-2
+
+class Class_0043D6F0
+{
+public:
+    char m_Pad00[0x8];
+    int m_Field08;
+    void sub_0043D6F0();
+};
+
+void Class_0043D6F0::sub_0043D6F0()
+{
+    m_Field08 += 1;
+}
+
 // ============================================================================
 // [VERIFIED] MovieRenderLoop::vfunc_01 (0x0043D700, 14 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -33653,7 +33999,31 @@ void NISPackageLoader::vfunc_06(void** object, unsigned int* uid, ChunkFile* fil
     *object = 0;
 }
 
-// [TODO] 0x0043FDA0 NISPackage::vfunc_00 (8 B)
+// ============================================================================
+// [VERIFIED] NISPackage::vfunc_00 (0x0043FDA0, 8 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Adds 1 to the 4-byte member at +0x94.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0043FDA0.cpp --va 0x0043FDA0 --bin pc --match sub_0043FDA0
+// bin: pc
+// va: 0x0043FDA0
+// what: Adds 1 to the 4-byte member at +0x94.
+// unit: not known; a function this small reads the same under both PC rows
+// tool: claude-fable-5-2
+
+class Class_0043FDA0
+{
+public:
+    char m_Pad00[0x94];
+    int m_Field94;
+    void sub_0043FDA0();
+};
+
+void Class_0043FDA0::sub_0043FDA0()
+{
+    m_Field94 += 1;
+}
+
 // ============================================================================
 // [VERIFIED] NISPackage::vfunc_01 (0x0043FDB0, 29 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -42271,7 +42641,25 @@ void __cdecl sub_00448340(void)
     DAT_0080F658 = true;
 }
 
-// [TODO] 0x00448350 sub_00448350 (16 B)
+// ============================================================================
+// [VERIFIED] sub_00448350 (0x00448350, 16 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Flips the one-byte flag at 0x0080F653.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00448350.cpp --va 0x00448350 --bin pc --match sub_00448350
+// bin: pc
+// va: 0x00448350
+// what: Flips the one-byte flag at 0x0080F653.
+// unit: not known; a function this small reads the same under both PC rows
+// tool: claude-fable-5-2
+
+extern bool DAT_0080F653;
+
+void __cdecl sub_00448350()
+{
+    DAT_0080F653 = !DAT_0080F653;
+}
+
 // ============================================================================
 // [VERIFIED] sub_00448360 (0x00448360, 6 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -42307,7 +42695,26 @@ bool __cdecl sub_00448370(bool a1)
     return a1;
 }
 
-// [TODO] 0x00448380 sub_00448380 (16 B)
+// ============================================================================
+// [VERIFIED] sub_00448380 (0x00448380, 16 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_00448350 (PC 0x00448350), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00448380.cpp --va 0x00448380 --bin pc --match sub_00448380
+// bin: pc
+// va: 0x00448380
+// what: Flips the one-byte flag at 0x0080F652.
+// unit: not known; a function this small reads the same under both PC rows
+// tool: claude-fable-5-2
+
+extern bool DAT_0080F652;
+
+void __cdecl sub_00448380()
+{
+    DAT_0080F652 = !DAT_0080F652;
+}
+
 // ============================================================================
 // [VERIFIED] sub_00448390 (0x00448390, 6 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -44334,7 +44741,31 @@ PathManagerFlowClient* PathManagerFlowClient::vfunc_00(int a1)
 // [TODO] 0x00453BB0 sub_00453BB0 (596 B)
 // [TODO] 0x00453E10 PathManager::PathManagerFlowClient::vfunc_02 (305 B)
 // [TODO] 0x00453F50 sub_00453F50 (45 B)
-// [TODO] 0x00453F80 sub_00453F80 (5 B)
+// ============================================================================
+// [VERIFIED] sub_00453F80 (0x00453F80, 5 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Adds 1 to the 4-byte member at +0x78.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00453F80.cpp --va 0x00453F80 --bin pc --match sub_00453F80
+// bin: pc
+// va: 0x00453F80
+// what: Adds 1 to the 4-byte member at +0x78.
+// unit: not known; a function this small reads the same under both PC rows
+// tool: claude-fable-5-2
+
+class Class_00453F80
+{
+public:
+    char m_Pad00[0x78];
+    int m_Field78;
+    void sub_00453F80();
+};
+
+void Class_00453F80::sub_00453F80()
+{
+    m_Field78 += 1;
+}
+
 // [TODO] 0x00453F90 sub_00453F90 (116 B)
 // [TODO] 0x00454010 sub_00454010 (248 B)
 // [TODO] 0x00454110 sub_00454110 (136 B)
@@ -44792,9 +45223,115 @@ int __cdecl sub_00456E50(void)
 // [TODO] 0x00456E60 sub_00456E60 (353 B)
 // [TODO] 0x00456FD0 sub_00456FD0 (181 B)
 // [TODO] 0x00457090 sub_00457090 (151 B)
-// [TODO] 0x00457130 sub_00457130 (11 B)
-// [TODO] 0x00457140 sub_00457140 (11 B)
-// [TODO] 0x00457150 sub_00457150 (11 B)
+// ============================================================================
+// [VERIFIED] sub_00457130 (0x00457130, 11 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Calls virtual method 14 of the object the global at 0x00831680 points to.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00457130.cpp --va 0x00457130 --bin pc --match sub_00457130
+// bin: pc
+// va: 0x00457130
+// what: Calls virtual method 14 of the object the global at 0x00831680 points to.
+// unit: not known; a function this small reads the same under both PC rows
+// tool: claude-fable-5-2
+
+class Class_00457130
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+};
+
+extern Class_00457130* DAT_00831680;
+
+void __cdecl sub_00457130()
+{
+    DAT_00831680->vfunc_14();
+}
+
+// ============================================================================
+// [VERIFIED] sub_00457140 (0x00457140, 11 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Calls virtual method 13 of the object the global at 0x00831680 points to.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00457140.cpp --va 0x00457140 --bin pc --match sub_00457140
+// bin: pc
+// va: 0x00457140
+// what: Calls virtual method 13 of the object the global at 0x00831680 points to.
+// unit: not known; a function this small reads the same under both PC rows
+// tool: claude-fable-5-2
+
+class Class_00457140
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+};
+
+extern Class_00457140* DAT_00831680;
+
+void __cdecl sub_00457140()
+{
+    DAT_00831680->vfunc_13();
+}
+
+// ============================================================================
+// [VERIFIED] sub_00457150 (0x00457150, 11 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Calls virtual method 7 of the object the global at 0x00831680 points to.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00457150.cpp --va 0x00457150 --bin pc --match sub_00457150
+// bin: pc
+// va: 0x00457150
+// what: Calls virtual method 7 of the object the global at 0x00831680 points to.
+// unit: not known; a function this small reads the same under both PC rows
+// tool: claude-fable-5-2
+
+class Class_00457150
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+};
+
+extern Class_00457150* DAT_00831680;
+
+void __cdecl sub_00457150()
+{
+    DAT_00831680->vfunc_07();
+}
+
 // [TODO] 0x00457310 sub_00457310 (58 B)
 // [TODO] 0x00457350 sub_00457350 (48 B)
 // ============================================================================
@@ -44844,7 +45381,60 @@ void Class_00457390::sub_00457390()
 }
 
 // [TODO] 0x004573A0 sub_004573A0 (48 B)
-// [TODO] 0x004573D0 sub_004573D0 (11 B)
+// ============================================================================
+// [VERIFIED] sub_004573D0 (0x004573D0, 11 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Calls virtual method 29 of the object the global at 0x00831680 points to.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_004573D0.cpp --va 0x004573D0 --bin pc --match sub_004573D0
+// bin: pc
+// va: 0x004573D0
+// what: Calls virtual method 29 of the object the global at 0x00831680 points to.
+// unit: not known; a function this small reads the same under both PC rows
+// tool: claude-fable-5-2
+
+class Class_004573D0
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+};
+
+extern Class_004573D0* DAT_00831680;
+
+void __cdecl sub_004573D0()
+{
+    DAT_00831680->vfunc_29();
+}
+
 // ============================================================================
 // [VERIFIED] sub_004573E0 (0x004573E0, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -44961,7 +45551,33 @@ void __cdecl sub_00457560(void* object, int argc, const char** argv)
 }
 
 // [TODO] 0x004575A0 sub_004575A0 (46 B)
-// [TODO] 0x004575D0 sub_004575D0 (9 B)
+// ============================================================================
+// [VERIFIED] sub_004575D0 (0x004575D0, 9 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Returns the byte at +0x3C of the object the global at 0x0083168C points to.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_004575D0.cpp --va 0x004575D0 --bin pc --match sub_004575D0
+// bin: pc
+// va: 0x004575D0
+// what: Returns the byte at +0x3C of the object the global at 0x0083168C points to.
+// unit: not known; a function this small reads the same under both PC rows
+// tool: claude-fable-5-2
+
+class Class_004575D0
+{
+public:
+    char m_Pad00[0x3C];
+    bool m_Field3C;
+    int unused();
+};
+
+extern Class_004575D0* DAT_0083168C;
+
+bool __cdecl sub_004575D0()
+{
+    return DAT_0083168C->m_Field3C;
+}
+
 // ============================================================================
 // [VERIFIED] sub_004575E0 (0x004575E0, 23 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -49293,7 +49909,37 @@ void Class_00468A70::sub_00468A70(bool set, unsigned int mask)
     }
 }
 
-// [TODO] 0x00468A90 renderer::GamePlayScene::vfunc_05 (8 B)
+// ============================================================================
+// [VERIFIED] renderer::GamePlayScene::vfunc_05 (0x00468A90, 8 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Calls 0x00458A10 on the object the member at +0x20 points to.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00468A90.cpp --va 0x00468A90 --bin pc --match sub_00468A90
+// bin: pc
+// va: 0x00468A90
+// what: Calls 0x00458A10 on the object the member at +0x20 points to.
+// unit: not known; a function this small reads the same under both PC rows
+// tool: claude-fable-5-2
+
+class Class_00468A90_Target
+{
+public:
+    void sub_00458A10();
+};
+
+class Class_00468A90
+{
+public:
+    char m_Pad00[0x20];
+    Class_00468A90_Target* m_Field20;
+    void sub_00468A90();
+};
+
+void Class_00468A90::sub_00468A90()
+{
+    m_Field20->sub_00458A10();
+}
+
 // ============================================================================
 // [VERIFIED] renderer::GamePlayScene::vfunc_03 (0x00468AA0, 15 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -50648,7 +51294,23 @@ void Class_0046CFF0::sub_0046CFF0()
 
 // [TODO] 0x0046D040 sub_0046D040 (104 B)
 // [TODO] 0x0046D0B0 sub_0046D0B0 (91 B)
-// [TODO] 0x0046D110 renderer::DecalPrimitive::vfunc_07 (6 B)
+// ============================================================================
+// [VERIFIED] renderer::DecalPrimitive::vfunc_07 (0x0046D110, 6 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Returns the constant 0x400000.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0046D110.cpp --va 0x0046D110 --bin pc --match sub_0046D110
+// bin: pc
+// va: 0x0046D110
+// what: Returns the constant 0x400000.
+// unit: not known; a function this small reads the same under both PC rows
+// tool: claude-fable-5-2
+
+int __cdecl sub_0046D110()
+{
+    return 0x400000;
+}
+
 // ============================================================================
 // [VERIFIED] sub_0046D120 (0x0046D120, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -51269,7 +51931,23 @@ int __cdecl sub_0046ED00(int a1)
     return a1;
 }
 
-// [TODO] 0x0046ED10 renderer::InstancePrimitive::vfunc_07 (6 B)
+// ============================================================================
+// [VERIFIED] renderer::InstancePrimitive::vfunc_07 (0x0046ED10, 6 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Returns the constant 0x200000.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0046ED10.cpp --va 0x0046ED10 --bin pc --match sub_0046ED10
+// bin: pc
+// va: 0x0046ED10
+// what: Returns the constant 0x200000.
+// unit: not known; a function this small reads the same under both PC rows
+// tool: claude-fable-5-2
+
+int __cdecl sub_0046ED10()
+{
+    return 0x200000;
+}
+
 // ============================================================================
 // [VERIFIED] sub_0046ED20 (0x0046ED20, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -52081,7 +52759,23 @@ void OceanPrimitive::vfunc_08()
 
 }
 
-// [TODO] 0x004707B0 renderer::OceanPrimitive::vfunc_07 (6 B)
+// ============================================================================
+// [VERIFIED] renderer::OceanPrimitive::vfunc_07 (0x004707B0, 6 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Returns the constant 0x20000.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_004707B0.cpp --va 0x004707B0 --bin pc --match sub_004707B0
+// bin: pc
+// va: 0x004707B0
+// what: Returns the constant 0x20000.
+// unit: not known; a function this small reads the same under both PC rows
+// tool: claude-fable-5-2
+
+int __cdecl sub_004707B0()
+{
+    return 0x20000;
+}
+
 // [TODO] 0x004707C0 renderer::OceanPrimitive::vfunc_13 (32 B)
 // ============================================================================
 // [VERIFIED] sub_004707E0 (0x004707E0, 11 B)
@@ -52146,7 +52840,23 @@ void InstanceContainer::vfunc_10()
 
 }
 
-// [TODO] 0x00470800 renderer::OceanContainer::vfunc_25 (6 B)
+// ============================================================================
+// [VERIFIED] renderer::OceanContainer::vfunc_25 (0x00470800, 6 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Returns the constant 0x40000.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00470800.cpp --va 0x00470800 --bin pc --match sub_00470800
+// bin: pc
+// va: 0x00470800
+// what: Returns the constant 0x40000.
+// unit: not known; a function this small reads the same under both PC rows
+// tool: claude-fable-5-2
+
+int __cdecl sub_00470800()
+{
+    return 0x40000;
+}
+
 // ============================================================================
 // [VERIFIED] renderer::InstanceRenderable::vfunc_10 (0x00470810, 5 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -53248,7 +53958,38 @@ void Class_00473B10::sub_00473B10(float a1, float a2)
 }
 
 // [TODO] 0x00473B40 renderer::CharacterRenderable::vfunc_12 (30 B)
-// [TODO] 0x00473B60 sub_00473B60 (8 B)
+// ============================================================================
+// [VERIFIED] sub_00473B60 (0x00473B60, 8 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_00427220 (PC 0x00427220), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00473B60.cpp --va 0x00473B60 --bin pc --match sub_00473B60
+// bin: pc
+// va: 0x00473B60
+// what: Calls 0x00458CC0 on the member object at +0xC.
+// unit: not known; a function this small reads the same under both PC rows
+// tool: claude-fable-5-2
+
+class Class_00473B60_Part
+{
+public:
+    void sub_00458CC0();
+};
+
+class Class_00473B60
+{
+public:
+    char m_Pad00[0xC];
+    Class_00473B60_Part m_Field0C;
+    void sub_00473B60();
+};
+
+void Class_00473B60::sub_00473B60()
+{
+    m_Field0C.sub_00458CC0();
+}
+
 // [TODO] 0x00473B70 sub_00473B70 (133 B)
 // ============================================================================
 // [VERIFIED] renderer::DecalRenderable::vfunc_13 (0x00473C00, 30 B)
@@ -55614,7 +56355,23 @@ Class_00479CF0* Class_00479CF0::sub_00479CF0()
 // [TODO] 0x0047A080 sub_0047A080 (243 B)
 // [TODO] 0x0047A180 sub_0047A180 (1063 B)
 // [TODO] 0x0047A5B0 renderer::VehicleLoader::vfunc_06 (1250 B)
-// [TODO] 0x0047AAA0 renderer::WakePrimitive::vfunc_07 (6 B)
+// ============================================================================
+// [VERIFIED] renderer::WakePrimitive::vfunc_07 (0x0047AAA0, 6 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Returns the constant 0x80000.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0047AAA0.cpp --va 0x0047AAA0 --bin pc --match sub_0047AAA0
+// bin: pc
+// va: 0x0047AAA0
+// what: Returns the constant 0x80000.
+// unit: not known; a function this small reads the same under both PC rows
+// tool: claude-fable-5-2
+
+int __cdecl sub_0047AAA0()
+{
+    return 0x80000;
+}
+
 // ============================================================================
 // [VERIFIED] sub_0047AAB0 (0x0047AAB0, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -55641,7 +56398,23 @@ void Class_0047AAB0::sub_0047AAB0()
     sub_00683D30();
 }
 
-// [TODO] 0x0047AAC0 renderer::WakeContainer::vfunc_25 (6 B)
+// ============================================================================
+// [VERIFIED] renderer::WakeContainer::vfunc_25 (0x0047AAC0, 6 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Returns the constant 0x100000.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0047AAC0.cpp --va 0x0047AAC0 --bin pc --match sub_0047AAC0
+// bin: pc
+// va: 0x0047AAC0
+// what: Returns the constant 0x100000.
+// unit: not known; a function this small reads the same under both PC rows
+// tool: claude-fable-5-2
+
+int __cdecl sub_0047AAC0()
+{
+    return 0x100000;
+}
+
 // [TODO] 0x0047AAD0 sub_0047AAD0 (69 B)
 // [TODO] 0x0047AB20 sub_0047AB20 (99 B)
 // [TODO] 0x0047AB90 renderer::WakePrimitive::vfunc_08 (372 B)
@@ -55969,8 +56742,46 @@ L_18:
 // [TODO] 0x0047B7B0 sub_0047B7B0 (47 B)
 // [TODO] 0x0047B7E0 sub_0047B7E0 (324 B)
 // [TODO] 0x0047B930 sub_0047B930 (30 B)
-// [TODO] 0x0047B950 sub_0047B950 (24 B)
-// [TODO] 0x0047B970 sub_0047B970 (24 B)
+// ============================================================================
+// [VERIFIED] sub_0047B950 (0x0047B950, 24 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 1 external relocation(s) unchecked
+// What it does: Script command: turns its first argument into a number and hands it to 0x004801D0.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0047B950.cpp --va 0x0047B950 --bin pc --match sub_0047B950
+// bin: pc
+// va: 0x0047B950
+// what: Script command: turns its first argument into a number and hands it to 0x004801D0.
+// unit: not known; script command wrapper, same text under both PC rows
+// tool: claude-fable-5-2
+
+extern "C" __declspec(dllimport) int __cdecl atoi(const char* text);
+void __cdecl sub_004801D0(int value);
+
+void __cdecl sub_0047B950(void* object, int argc, const char** argv)
+{
+    sub_004801D0(atoi(argv[1]));
+}
+
+// ============================================================================
+// [VERIFIED] sub_0047B970 (0x0047B970, 24 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 1 external relocation(s) unchecked
+// What it does: Script command: turns its first argument into a number and hands it to 0x0047EE40.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0047B970.cpp --va 0x0047B970 --bin pc --match sub_0047B970
+// bin: pc
+// va: 0x0047B970
+// what: Script command: turns its first argument into a number and hands it to 0x0047EE40.
+// unit: not known; script command wrapper, same text under both PC rows
+// tool: claude-fable-5-2
+
+extern "C" __declspec(dllimport) int __cdecl atoi(const char* text);
+void __cdecl sub_0047EE40(int value);
+
+void __cdecl sub_0047B970(void* object, int argc, const char** argv)
+{
+    sub_0047EE40(atoi(argv[1]));
+}
+
 // ============================================================================
 // [VERIFIED] sub_0047B990 (0x0047B990, 46 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -56046,7 +56857,33 @@ void __cdecl SetMaximumProcessingTime(int a1, int argc, const char** argv)
 
 }
 
-// [TODO] 0x0047B9F0 sub_0047B9F0 (31 B)
+// ============================================================================
+// [VERIFIED] sub_0047B9F0 (0x0047B9F0, 31 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_006425C0 (PC 0x006425C0), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_0047B9F0.cpp --va 0x0047B9F0 --bin pc --match 'MGM_SetIgnoreNPCModifier'
+// bin: pc
+// va: 0x0047B9F0
+// what: Script command MGM_SetIgnoreNPCModifier: turns its text argument into true or false (0x99BC0) and hands it to 0x21FD80.
+// how: twin
+// unit: same source as xb 0x00222E80 (xb_00222E80): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Fable 5.2 (from the bytes, by its verified twin) (the xb match), carried over by port_twins.py
+
+extern "C" bool __cdecl sub_004C05C0(const char* text);   // text to true / false
+extern "C" void __cdecl sub_0047EE00(bool value);
+
+namespace Script {
+
+void __cdecl MGM_SetIgnoreNPCModifier(int a1, int argc, const char** argv)
+{
+    bool value = sub_004C05C0(argv[1]);
+    sub_0047EE00(value);
+}
+
+}
+
 // ============================================================================
 // [VERIFIED] sub_0047BA10 (0x0047BA10, 19 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -56192,7 +57029,31 @@ int __cdecl sub_0047BDB0(void)
     return DAT_008118B0;
 }
 
-// [TODO] 0x0047BDC0 sub_0047BDC0 (7 B)
+// ============================================================================
+// [VERIFIED] sub_0047BDC0 (0x0047BDC0, 7 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Returns the 4-byte member at +0x234.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0047BDC0.cpp --va 0x0047BDC0 --bin pc --match sub_0047BDC0
+// bin: pc
+// va: 0x0047BDC0
+// what: Returns the 4-byte member at +0x234.
+// unit: not known; a function this small reads the same under both PC rows
+// tool: claude-fable-5-2
+
+class Class_0047BDC0
+{
+public:
+    char m_Pad00[0x234];
+    int m_Field234;
+    int sub_0047BDC0();
+};
+
+int Class_0047BDC0::sub_0047BDC0()
+{
+    return m_Field234;
+}
+
 // ============================================================================
 // [VERIFIED] sub_0047BDD0 (0x0047BDD0, 8 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -56216,7 +57077,25 @@ void __stdcall sub_0047BDD0(int a1)
 
 // [TODO] 0x0047BDE0 DriveManager::vfunc_00 (115 B)
 // [TODO] 0x0047BE60 sub_0047BE60 (132 B)
-// [TODO] 0x0047BEF0 sub_0047BEF0 (12 B)
+// ============================================================================
+// [VERIFIED] sub_0047BEF0 (0x0047BEF0, 12 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Returns 1 when the global at 0x008118AC is zero.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0047BEF0.cpp --va 0x0047BEF0 --bin pc --match sub_0047BEF0
+// bin: pc
+// va: 0x0047BEF0
+// what: Returns 1 when the global at 0x008118AC is zero.
+// unit: not known; a function this small reads the same under both PC rows
+// tool: claude-fable-5-2
+
+extern int DAT_008118AC;
+
+int __cdecl sub_0047BEF0()
+{
+    return DAT_008118AC == 0;
+}
+
 // ============================================================================
 // [VERIFIED] sub_0047BF00 (0x0047BF00, 6 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -61194,7 +62073,34 @@ void __cdecl sub_00484F20(void)
     GAMEASSERTMSG(DAT_007C198C != -1, "COULD NOT OBTAIN VALID ALLOCATOR", SAVEGAMEOBJECT_CPP, 0x1D5);
 }
 
-// [TODO] 0x00484FC0 sub_00484FC0 (12 B)
+// ============================================================================
+// [VERIFIED] sub_00484FC0 (0x00484FC0, 12 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Sets the member at +0x7C to 0x4 and the byte at +0x78 to 0.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00484FC0.cpp --va 0x00484FC0 --bin pc --match sub_00484FC0
+// bin: pc
+// va: 0x00484FC0
+// what: Sets the member at +0x7C to 0x4 and the byte at +0x78 to 0.
+// unit: not known; a function this small reads the same under both PC rows
+// tool: claude-fable-5-2
+
+class Class_00484FC0
+{
+public:
+    char m_Pad00[0x78];
+    char m_Field78;
+    char m_Pad79[0x3];
+    int m_Field7C;
+    void sub_00484FC0();
+};
+
+void Class_00484FC0::sub_00484FC0()
+{
+    m_Field7C = 0x4;
+    m_Field78 = 0;
+}
+
 // ============================================================================
 // [VERIFIED] sub_00484FD0 (0x00484FD0, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -61277,7 +62183,37 @@ L_2C:
 // [TODO] 0x00485040 sub_00485040 (112 B)
 // [TODO] 0x004850B0 sub_004850B0 (72 B)
 // [TODO] 0x00485100 sub_00485100 (38 B)
-// [TODO] 0x00485130 sub_00485130 (11 B)
+// ============================================================================
+// [VERIFIED] sub_00485130 (0x00485130, 11 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Calls 0x00484CE0 on the member object at +0x84.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00485130.cpp --va 0x00485130 --bin pc --match sub_00485130
+// bin: pc
+// va: 0x00485130
+// what: Calls 0x00484CE0 on the member object at +0x84.
+// unit: not known; a function this small reads the same under both PC rows
+// tool: claude-fable-5-2
+
+class Class_00485130_Part
+{
+public:
+    void sub_00484CE0();
+};
+
+class Class_00485130
+{
+public:
+    char m_Pad00[0x84];
+    Class_00485130_Part m_Field84;
+    void sub_00485130();
+};
+
+void Class_00485130::sub_00485130()
+{
+    m_Field84.sub_00484CE0();
+}
+
 // ============================================================================
 // [VERIFIED] sub_00485140 (0x00485140, 45 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -61317,7 +62253,38 @@ L_2A:
     return false;
 }
 
-// [TODO] 0x00485170 sub_00485170 (11 B)
+// ============================================================================
+// [VERIFIED] sub_00485170 (0x00485170, 11 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_00485130 (PC 0x00485130), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00485170.cpp --va 0x00485170 --bin pc --match sub_00485170
+// bin: pc
+// va: 0x00485170
+// what: Calls 0x00484CF0 on the member object at +0x84.
+// unit: not known; a function this small reads the same under both PC rows
+// tool: claude-fable-5-2
+
+class Class_00485170_Part
+{
+public:
+    void sub_00484CF0();
+};
+
+class Class_00485170
+{
+public:
+    char m_Pad00[0x84];
+    Class_00485170_Part m_Field84;
+    void sub_00485170();
+};
+
+void Class_00485170::sub_00485170()
+{
+    m_Field84.sub_00484CF0();
+}
+
 // [TODO] 0x00485180 sub_00485180 (306 B)
 // ============================================================================
 // [VERIFIED] sub_004852C0 (0x004852C0, 67 B)
@@ -62173,7 +63140,31 @@ void __cdecl sub_00487C90(int a1)
     ((Object*)a1)->sub_00484EB0(0, 1);
 }
 
-// [TODO] 0x00487CA0 sub_00487CA0 (28 B)
+// ============================================================================
+// [VERIFIED] sub_00487CA0 (0x00487CA0, 28 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 1 external relocation(s) unchecked
+// What it does: Script command: turns argument 2 into a number and calls the method at 0x00485140 on its object with it.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00487CA0.cpp --va 0x00487CA0 --bin pc --match sub_00487CA0
+// bin: pc
+// va: 0x00487CA0
+// what: Script command: turns argument 2 into a number and calls the method at 0x00485140 on its object with it.
+// unit: not known; script command wrapper, same text under both PC rows
+// tool: claude-fable-5-2
+
+extern "C" __declspec(dllimport) int __cdecl atoi(const char* text);
+
+class Class_00487CA0
+{
+public:
+    void sub_00485140(int value);
+};
+
+void __cdecl sub_00487CA0(Class_00487CA0* object, int argc, const char** argv)
+{
+    object->sub_00485140(atoi(argv[2]));
+}
+
 // ============================================================================
 // [VERIFIED] sub_00487CC0 (0x00487CC0, 27 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -63543,8 +64534,46 @@ void __cdecl sub_00489FE0(int a1, int a2, int a3)
 
 // [TODO] 0x00489FF0 sub_00489FF0 (247 B)
 // [TODO] 0x0048A0F0 sub_0048A0F0 (247 B)
-// [TODO] 0x0048A1F0 sub_0048A1F0 (24 B)
-// [TODO] 0x0048A210 sub_0048A210 (24 B)
+// ============================================================================
+// [VERIFIED] sub_0048A1F0 (0x0048A1F0, 24 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 1 external relocation(s) unchecked
+// What it does: Script command: turns its first argument into a number and hands it to 0x00489820.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0048A1F0.cpp --va 0x0048A1F0 --bin pc --match sub_0048A1F0
+// bin: pc
+// va: 0x0048A1F0
+// what: Script command: turns its first argument into a number and hands it to 0x00489820.
+// unit: not known; script command wrapper, same text under both PC rows
+// tool: claude-fable-5-2
+
+extern "C" __declspec(dllimport) int __cdecl atoi(const char* text);
+void __cdecl sub_00489820(int value);
+
+void __cdecl sub_0048A1F0(void* object, int argc, const char** argv)
+{
+    sub_00489820(atoi(argv[1]));
+}
+
+// ============================================================================
+// [VERIFIED] sub_0048A210 (0x0048A210, 24 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 1 external relocation(s) unchecked
+// What it does: Script command: turns its first argument into a number and hands it to 0x004898A0.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0048A210.cpp --va 0x0048A210 --bin pc --match sub_0048A210
+// bin: pc
+// va: 0x0048A210
+// what: Script command: turns its first argument into a number and hands it to 0x004898A0.
+// unit: not known; script command wrapper, same text under both PC rows
+// tool: claude-fable-5-2
+
+extern "C" __declspec(dllimport) int __cdecl atoi(const char* text);
+void __cdecl sub_004898A0(int value);
+
+void __cdecl sub_0048A210(void* object, int argc, const char** argv)
+{
+    sub_004898A0(atoi(argv[1]));
+}
+
 // ============================================================================
 // [VERIFIED] sub_0048A230 (0x0048A230, 5 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -63933,7 +64962,31 @@ Class_0048CFE0* Class_0048CFE0::sub_0048CFE0()
 // [TODO] 0x0048D010 sub_0048D010 (81 B)
 // [TODO] 0x0048D070 sub_0048D070 (158 B)
 // [TODO] 0x0048D110 sub_0048D110 (87 B)
-// [TODO] 0x0048D170 sub_0048D170 (5 B)
+// ============================================================================
+// [VERIFIED] sub_0048D170 (0x0048D170, 5 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Adds 1 to the 4-byte member at +0x1C.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0048D170.cpp --va 0x0048D170 --bin pc --match sub_0048D170
+// bin: pc
+// va: 0x0048D170
+// what: Adds 1 to the 4-byte member at +0x1C.
+// unit: not known; a function this small reads the same under both PC rows
+// tool: claude-fable-5-2
+
+class Class_0048D170
+{
+public:
+    char m_Pad00[0x1C];
+    int m_Field1C;
+    void sub_0048D170();
+};
+
+void Class_0048D170::sub_0048D170()
+{
+    m_Field1C += 1;
+}
+
 // [TODO] 0x0048D180 sub_0048D180 (91 B)
 // [TODO] 0x0048D1E0 sub_0048D1E0 (65 B)
 // [TODO] 0x0048D230 sub_0048D230 (47 B)
@@ -64524,7 +65577,25 @@ int __cdecl sub_00491800(int a1, int a2, int a3, int a4, int a5)
     return t1;
 }
 
-// [TODO] 0x00491840 sub_00491840 (8 B)
+// ============================================================================
+// [VERIFIED] sub_00491840 (0x00491840, 8 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Takes 1 from the global at 0x00816690.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00491840.cpp --va 0x00491840 --bin pc --match sub_00491840
+// bin: pc
+// va: 0x00491840
+// what: Takes 1 from the global at 0x00816690.
+// unit: not known; a function this small reads the same under both PC rows
+// tool: claude-fable-5-2
+
+extern int DAT_00816690;
+
+void __cdecl sub_00491840()
+{
+    DAT_00816690 -= 1;
+}
+
 // [TODO] 0x00491850 sub_00491850 (42 B)
 // ============================================================================
 // [VERIFIED] sub_00491880 (0x00491880, 23 B)
@@ -65582,7 +66653,25 @@ Class_00494370* Class_00494370::sub_00494370()
 }
 
 // [TODO] 0x00494390 sub_00494390 (258 B)
-// [TODO] 0x004944A0 sub_004944A0 (9 B)
+// ============================================================================
+// [VERIFIED] sub_004944A0 (0x004944A0, 9 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Returns the global at 0x007C255C plus 0x1.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_004944A0.cpp --va 0x004944A0 --bin pc --match sub_004944A0
+// bin: pc
+// va: 0x004944A0
+// what: Returns the global at 0x007C255C plus 0x1.
+// unit: not known; a function this small reads the same under both PC rows
+// tool: claude-fable-5-2
+
+extern int DAT_007C255C;
+
+int __cdecl sub_004944A0()
+{
+    return DAT_007C255C + 0x1;
+}
+
 // ============================================================================
 // [VERIFIED] sub_004944B0 (0x004944B0, 18 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -65627,7 +66716,31 @@ int __cdecl sub_004944D0(void)
 }
 
 // [TODO] 0x004944F0 sub_004944F0 (68 B)
-// [TODO] 0x00494540 sub_00494540 (6 B)
+// ============================================================================
+// [VERIFIED] sub_00494540 (0x00494540, 6 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Changes the 2-byte member at +0x24 by 1.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00494540.cpp --va 0x00494540 --bin pc --match sub_00494540
+// bin: pc
+// va: 0x00494540
+// what: Changes the 2-byte member at +0x24 by 1.
+// unit: not known; a function this small reads the same under both PC rows
+// tool: claude-fable-5-2
+
+class Class_00494540
+{
+public:
+    char m_Pad00[0x24];
+    short m_Field24;
+    void sub_00494540();
+};
+
+void Class_00494540::sub_00494540()
+{
+    m_Field24 += 1;
+}
+
 // ============================================================================
 // [VERIFIED] sub_00494550 (0x00494550, 40 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -66868,7 +67981,31 @@ void __cdecl sub_004989F0(void)
 // [TODO] 0x00498A00 sub_00498A00 (140 B)
 // [TODO] 0x00498A90 sub_00498A90 (113 B)
 // [TODO] 0x00498B10 sub_00498B10 (46 B)
-// [TODO] 0x00498B40 sub_00498B40 (7 B)
+// ============================================================================
+// [VERIFIED] sub_00498B40 (0x00498B40, 7 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Sets the 2-byte member at +0x2 to 65535.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00498B40.cpp --va 0x00498B40 --bin pc --match sub_00498B40
+// bin: pc
+// va: 0x00498B40
+// what: Sets the 2-byte member at +0x2 to 65535.
+// unit: not known; a function this small reads the same under both PC rows
+// tool: claude-fable-5-2
+
+class Class_00498B40
+{
+public:
+    char m_Pad00[0x2];
+    short m_Field02;
+    void sub_00498B40();
+};
+
+void Class_00498B40::sub_00498B40()
+{
+    m_Field02 = 65535;
+}
+
 // [TODO] 0x00498B50 sub_00498B50 (40 B)
 // ============================================================================
 // [VERIFIED] sub_00498B80 (0x00498B80, 29 B)
@@ -67690,7 +68827,26 @@ float __cdecl SoundGetFaderValue(void* object, int argc, const char** argv)
 // [TODO] 0x0049A2B0 sub_0049A2B0 (120 B)
 // [TODO] 0x0049A330 sub_0049A330 (97 B)
 // [TODO] 0x0049A3A0 sub_0049A3A0 (42 B)
-// [TODO] 0x0049A3D0 sub_0049A3D0 (24 B)
+// ============================================================================
+// [VERIFIED] sub_0049A3D0 (0x0049A3D0, 24 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 1 external relocation(s) unchecked
+// What it does: Script command: turns its first argument into a number and hands it to 0x004A2DF0.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0049A3D0.cpp --va 0x0049A3D0 --bin pc --match sub_0049A3D0
+// bin: pc
+// va: 0x0049A3D0
+// what: Script command: turns its first argument into a number and hands it to 0x004A2DF0.
+// unit: not known; script command wrapper, same text under both PC rows
+// tool: claude-fable-5-2
+
+extern "C" __declspec(dllimport) int __cdecl atoi(const char* text);
+void __cdecl sub_004A2DF0(int value);
+
+void __cdecl sub_0049A3D0(void* object, int argc, const char** argv)
+{
+    sub_004A2DF0(atoi(argv[1]));
+}
+
 // ============================================================================
 // [VERIFIED] sub_0049A3F0 (0x0049A3F0, 5 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -74437,7 +75593,26 @@ void Class_004AEE50::sub_004AEE50(int a1, int a2, int a3)
 }
 
 // [TODO] 0x004AEEC0 sub_004AEEC0 (51 B)
-// [TODO] 0x004AEF00 sub_004AEF00 (8 B)
+// ============================================================================
+// [VERIFIED] sub_004AEF00 (0x004AEF00, 8 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_00491840 (PC 0x00491840), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_004AEF00.cpp --va 0x004AEF00 --bin pc --match sub_004AEF00
+// bin: pc
+// va: 0x004AEF00
+// what: Takes 1 from the global at 0x0081D0F8.
+// unit: not known; a function this small reads the same under both PC rows
+// tool: claude-fable-5-2
+
+extern int DAT_0081D0F8;
+
+void __cdecl sub_004AEF00()
+{
+    DAT_0081D0F8 -= 1;
+}
+
 // [TODO] 0x004AEF10 sub_004AEF10 (150 B)
 // [TODO] 0x004AEFB0 sub_004AEFB0 (93 B)
 // [TODO] 0x004AF010 sub_004AF010 (64 B)
@@ -74863,8 +76038,46 @@ void PropAttachToObjectBehaviour::vfunc_04(int a1)
     sub_004B3FC0();
 }
 
-// [TODO] 0x004B4190 sub_004B4190 (24 B)
-// [TODO] 0x004B41B0 sub_004B41B0 (24 B)
+// ============================================================================
+// [VERIFIED] sub_004B4190 (0x004B4190, 24 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 1 external relocation(s) unchecked
+// What it does: Script command: turns its first argument into a number and hands it to 0x004B4FD0.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_004B4190.cpp --va 0x004B4190 --bin pc --match sub_004B4190
+// bin: pc
+// va: 0x004B4190
+// what: Script command: turns its first argument into a number and hands it to 0x004B4FD0.
+// unit: not known; script command wrapper, same text under both PC rows
+// tool: claude-fable-5-2
+
+extern "C" __declspec(dllimport) int __cdecl atoi(const char* text);
+void __cdecl sub_004B4FD0(int value);
+
+void __cdecl sub_004B4190(void* object, int argc, const char** argv)
+{
+    sub_004B4FD0(atoi(argv[1]));
+}
+
+// ============================================================================
+// [VERIFIED] sub_004B41B0 (0x004B41B0, 24 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 1 external relocation(s) unchecked
+// What it does: Script command: turns its first argument into a number and hands it to 0x004B5040.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_004B41B0.cpp --va 0x004B41B0 --bin pc --match sub_004B41B0
+// bin: pc
+// va: 0x004B41B0
+// what: Script command: turns its first argument into a number and hands it to 0x004B5040.
+// unit: not known; script command wrapper, same text under both PC rows
+// tool: claude-fable-5-2
+
+extern "C" __declspec(dllimport) int __cdecl atoi(const char* text);
+void __cdecl sub_004B5040(int value);
+
+void __cdecl sub_004B41B0(void* object, int argc, const char** argv)
+{
+    sub_004B5040(atoi(argv[1]));
+}
+
 // ============================================================================
 // [VERIFIED] sub_004B41D0 (0x004B41D0, 5 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -75020,7 +76233,26 @@ void Class_004B42A0::sub_004B42A0()
     sub_004B4D60();
 }
 
-// [TODO] 0x004B42C0 sub_004B42C0 (24 B)
+// ============================================================================
+// [VERIFIED] sub_004B42C0 (0x004B42C0, 24 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 1 external relocation(s) unchecked
+// What it does: Script command: turns its first argument into a number and hands it to 0x004B4CC0.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_004B42C0.cpp --va 0x004B42C0 --bin pc --match sub_004B42C0
+// bin: pc
+// va: 0x004B42C0
+// what: Script command: turns its first argument into a number and hands it to 0x004B4CC0.
+// unit: not known; script command wrapper, same text under both PC rows
+// tool: claude-fable-5-2
+
+extern "C" __declspec(dllimport) int __cdecl atoi(const char* text);
+void __cdecl sub_004B4CC0(int value);
+
+void __cdecl sub_004B42C0(void* object, int argc, const char** argv)
+{
+    sub_004B4CC0(atoi(argv[1]));
+}
+
 // ============================================================================
 // [VERIFIED] sub_004B42E0 (0x004B42E0, 44 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -75199,7 +76431,33 @@ L_1E:
     return r_eax;
 }
 
-// [TODO] 0x004B44B0 sub_004B44B0 (16 B)
+// ============================================================================
+// [VERIFIED] sub_004B44B0 (0x004B44B0, 16 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Stores its argument at +0x4 when the member at +0x4 is 0.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_004B44B0.cpp --va 0x004B44B0 --bin pc --match sub_004B44B0
+// bin: pc
+// va: 0x004B44B0
+// what: Stores its argument at +0x4 when the member at +0x4 is 0.
+// unit: not known; a function this small reads the same under both PC rows
+// tool: claude-fable-5-2
+
+class Class_004B44B0
+{
+public:
+    char m_Pad00[0x4];
+    int m_Field04;
+    void sub_004B44B0(int value);
+};
+
+void Class_004B44B0::sub_004B44B0(int value)
+{
+    if (m_Field04 == 0) {
+        m_Field04 = value;
+    }
+}
+
 // [TODO] 0x004B44C0 sub_004B44C0 (70 B)
 // [TODO] 0x004B4510 sub_004B4510 (75 B)
 // [TODO] 0x004B4560 sub_004B4560 (125 B)
@@ -80165,7 +81423,31 @@ Class_004C1700 *Class_004C1700::sub_004C1700()
     return this;
 }
 
-// [TODO] 0x004C1720 sub_004C1720 (12 B)
+// ============================================================================
+// [VERIFIED] sub_004C1720 (0x004C1720, 12 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Stores the float at +0x4 times 0.0174532924 in the float at +0x0.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_004C1720.cpp --va 0x004C1720 --bin pc --match sub_004C1720
+// bin: pc
+// va: 0x004C1720
+// what: Stores the float at +0x4 times 0.0174532924 in the float at +0x0.
+// unit: not known; a function this small reads the same under both PC rows
+// tool: claude-fable-5-2
+
+class Class_004C1720
+{
+public:
+    float m_Field00;
+    float m_Field04;
+    void sub_004C1720();
+};
+
+void Class_004C1720::sub_004C1720()
+{
+    m_Field00 = m_Field04 * 0.0174532924f;
+}
+
 // [TODO] 0x004C1730 sub_004C1730 (55 B)
 // [TODO] 0x004C1770 sub_004C1770 (153 B)
 // [TODO] 0x004C1810 sub_004C1810 (45 B)
@@ -82537,7 +83819,31 @@ bool Class_004C8F50::sub_004C8F50(int a1)
 }
 
 // [TODO] 0x004C8F60 sub_004C8F60 (17 B)
-// [TODO] 0x004C8F80 sub_004C8F80 (8 B)
+// ============================================================================
+// [VERIFIED] sub_004C8F80 (0x004C8F80, 8 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Sets the 4-byte member at +0x4 to 0xBF800000.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_004C8F80.cpp --va 0x004C8F80 --bin pc --match sub_004C8F80
+// bin: pc
+// va: 0x004C8F80
+// what: Sets the 4-byte member at +0x4 to 0xBF800000.
+// unit: not known; a function this small reads the same under both PC rows
+// tool: claude-fable-5-2
+
+class Class_004C8F80
+{
+public:
+    char m_Pad00[0x4];
+    int m_Field04;
+    void sub_004C8F80();
+};
+
+void Class_004C8F80::sub_004C8F80()
+{
+    m_Field04 = 0xBF800000;
+}
+
 // [TODO] 0x004C8F90 sub_004C8F90 (52 B)
 // ============================================================================
 // [VERIFIED] sub_004C8FD0 (0x004C8FD0, 25 B)
@@ -82690,7 +83996,32 @@ void __cdecl sub_004C96F0(int a1, int a2, int a3, int a4)
 // [TODO] 0x004CA070 sub_004CA070 (325 B)
 // [TODO] 0x004CA1C0 sub_004CA1C0 (110 B)
 // [TODO] 0x004CA230 sub_004CA230 (242 B)
-// [TODO] 0x004CA330 sub_004CA330 (13 B)
+// ============================================================================
+// [VERIFIED] sub_004CA330 (0x004CA330, 13 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Stores the float at +0xC times 0.0174532924 in the float at +0x10.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_004CA330.cpp --va 0x004CA330 --bin pc --match sub_004CA330
+// bin: pc
+// va: 0x004CA330
+// what: Stores the float at +0xC times 0.0174532924 in the float at +0x10.
+// unit: not known; a function this small reads the same under both PC rows
+// tool: claude-fable-5-2
+
+class Class_004CA330
+{
+public:
+    char m_Pad00[0xC];
+    float m_Field0C;
+    float m_Field10;
+    void sub_004CA330();
+};
+
+void Class_004CA330::sub_004CA330()
+{
+    m_Field10 = m_Field0C * 0.0174532924f;
+}
+
 // [TODO] 0x004CA340 sub_004CA340 (86 B)
 // [TODO] 0x004CA3A0 sub_004CA3A0 (163 B)
 // [TODO] 0x004CA450 sub_004CA450 (37 B)
@@ -83407,7 +84738,32 @@ void* Class_004CC5A0::sub_004CC5A0()
 
 // [TODO] 0x004CC5B0 sub_004CC5B0 (59 B)
 // [TODO] 0x004CC5F0 sub_004CC5F0 (37 B)
-// [TODO] 0x004CC620 sub_004CC620 (13 B)
+// ============================================================================
+// [VERIFIED] sub_004CC620 (0x004CC620, 13 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Stores the float at +0x4 times 0.277777791 in the float at +0x8.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_004CC620.cpp --va 0x004CC620 --bin pc --match sub_004CC620
+// bin: pc
+// va: 0x004CC620
+// what: Stores the float at +0x4 times 0.277777791 in the float at +0x8.
+// unit: not known; a function this small reads the same under both PC rows
+// tool: claude-fable-5-2
+
+class Class_004CC620
+{
+public:
+    char m_Pad00[0x4];
+    float m_Field04;
+    float m_Field08;
+    void sub_004CC620();
+};
+
+void Class_004CC620::sub_004CC620()
+{
+    m_Field08 = m_Field04 * 0.277777791f;
+}
+
 // [TODO] 0x004CC630 sub_004CC630 (33 B)
 // [TODO] 0x004CC660 sub_004CC660 (30 B)
 // [TODO] 0x004CC680 sub_004CC680 (48 B)
@@ -84616,7 +85972,26 @@ int __cdecl sub_004D0740(void)
 }
 
 // [TODO] 0x004D0750 sub_004D0750 (102 B)
-// [TODO] 0x004D07C0 sub_004D07C0 (8 B)
+// ============================================================================
+// [VERIFIED] sub_004D07C0 (0x004D07C0, 8 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_00491840 (PC 0x00491840), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_004D07C0.cpp --va 0x004D07C0 --bin pc --match sub_004D07C0
+// bin: pc
+// va: 0x004D07C0
+// what: Takes 1 from the global at 0x008224A8.
+// unit: not known; a function this small reads the same under both PC rows
+// tool: claude-fable-5-2
+
+extern int DAT_008224A8;
+
+void __cdecl sub_004D07C0()
+{
+    DAT_008224A8 -= 1;
+}
+
 // ============================================================================
 // [VERIFIED] sub_004D07D0 (0x004D07D0, 21 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -87477,7 +88852,31 @@ void Class_004DA2E0::sub_004DA2E0()
     sub_004DE970();
 }
 
-// [TODO] 0x004DA2F0 Animation360Track::vfunc_25 (4 B)
+// ============================================================================
+// [VERIFIED] Animation360Track::vfunc_25 (0x004DA2F0, 4 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Returns the float member at +0x10.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_004DA2F0.cpp --va 0x004DA2F0 --bin pc --match sub_004DA2F0
+// bin: pc
+// va: 0x004DA2F0
+// what: Returns the float member at +0x10.
+// unit: not known; a function this small reads the same under both PC rows
+// tool: claude-fable-5-2
+
+class Class_004DA2F0
+{
+public:
+    char m_Pad00[0x10];
+    float m_Field10;
+    float sub_004DA2F0();
+};
+
+float Class_004DA2F0::sub_004DA2F0()
+{
+    return m_Field10;
+}
+
 // ============================================================================
 // [VERIFIED] sub_004DA300 (0x004DA300, 22 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -89218,7 +90617,31 @@ int Class_004DD8F0::sub_004DD8F0(int a1)
 }
 
 // [TODO] 0x004DD910 sub_004DD910 (49 B)
-// [TODO] 0x004DD950 sub_004DD950 (8 B)
+// ============================================================================
+// [VERIFIED] sub_004DD950 (0x004DD950, 8 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Sets the 4-byte member at +0x8 to 0x0.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_004DD950.cpp --va 0x004DD950 --bin pc --match sub_004DD950
+// bin: pc
+// va: 0x004DD950
+// what: Sets the 4-byte member at +0x8 to 0x0.
+// unit: not known; a function this small reads the same under both PC rows
+// tool: claude-fable-5-2
+
+class Class_004DD950
+{
+public:
+    char m_Pad00[0x8];
+    int m_Field08;
+    void sub_004DD950();
+};
+
+void Class_004DD950::sub_004DD950()
+{
+    m_Field08 = 0x0;
+}
+
 // [TODO] 0x004DD960 sub_004DD960 (104 B)
 // [TODO] 0x004DD9D0 sub_004DD9D0 (78 B)
 // [TODO] 0x004DDA20 sub_004DDA20 (139 B)
@@ -91220,7 +92643,33 @@ bool Class_004E6600::sub_004E6600(bool a1)
 // [TODO] 0x004E6690 sub_004E6690 (228 B)
 // [TODO] 0x004E6780 sub_004E6780 (206 B)
 // [TODO] 0x004E6850 sub_004E6850 (403 B)
-// [TODO] 0x004E69F0 sub_004E69F0 (13 B)
+// ============================================================================
+// [VERIFIED] sub_004E69F0 (0x004E69F0, 13 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_004CC620 (PC 0x004CC620), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_004E69F0.cpp --va 0x004E69F0 --bin pc --match sub_004E69F0
+// bin: pc
+// va: 0x004E69F0
+// what: Stores the float at +0x4 times 0.277777791 in the float at +0x8.
+// unit: not known; a function this small reads the same under both PC rows
+// tool: claude-fable-5-2
+
+class Class_004E69F0
+{
+public:
+    char m_Pad00[0x4];
+    float m_Field04;
+    float m_Field08;
+    void sub_004E69F0();
+};
+
+void Class_004E69F0::sub_004E69F0()
+{
+    m_Field08 = m_Field04 * 0.277777791f;
+}
+
 // ============================================================================
 // [VERIFIED] sub_004E6A00 (0x004E6A00, 22 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -91874,7 +93323,36 @@ extern "C" Made* __cdecl sub_004E8490(void)
     return made;
 }
 
-// [TODO] 0x004E84C0 sub_004E84C0 (19 B)
+// ============================================================================
+// [VERIFIED] sub_004E84C0 (0x004E84C0, 19 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Returns the member at +0x80 when bit mask 0x1 is set in the flags at +0x8A, else 0.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_004E84C0.cpp --va 0x004E84C0 --bin pc --match sub_004E84C0
+// bin: pc
+// va: 0x004E84C0
+// what: Returns the member at +0x80 when bit mask 0x1 is set in the flags at +0x8A, else 0.
+// unit: not known; a function this small reads the same under both PC rows
+// tool: claude-fable-5-2
+
+class Class_004E84C0
+{
+public:
+    char m_Pad00[0x80];
+    int m_Field80;
+    char m_Pad84[0x4];
+    int m_Field88;
+    int sub_004E84C0();
+};
+
+int Class_004E84C0::sub_004E84C0()
+{
+    if (m_Field88 & 0x10000) {
+        return m_Field80;
+    }
+    return 0;
+}
+
 // ============================================================================
 // [VERIFIED] sub_004E84E0 (0x004E84E0, 23 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -91907,7 +93385,35 @@ int Class_004E84E0::sub_004E84E0()
     return 65535;
 }
 
-// [TODO] 0x004E8500 sub_004E8500 (19 B)
+// ============================================================================
+// [VERIFIED] sub_004E8500 (0x004E8500, 19 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Returns the member at +0x84 when bit mask 0x1 is set in the flags at +0x8A, else 0.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_004E8500.cpp --va 0x004E8500 --bin pc --match sub_004E8500
+// bin: pc
+// va: 0x004E8500
+// what: Returns the member at +0x84 when bit mask 0x1 is set in the flags at +0x8A, else 0.
+// unit: not known; a function this small reads the same under both PC rows
+// tool: claude-fable-5-2
+
+class Class_004E8500
+{
+public:
+    char m_Pad00[0x84];
+    int m_Field84;
+    int m_Field88;
+    int sub_004E8500();
+};
+
+int Class_004E8500::sub_004E8500()
+{
+    if (m_Field88 & 0x10000) {
+        return m_Field84;
+    }
+    return 0;
+}
+
 // ============================================================================
 // [VERIFIED] sub_004E8520 (0x004E8520, 15 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -95703,7 +97209,33 @@ void __cdecl sub_004F3B80(bool a1)
 
 // [TODO] 0x004F3BD0 sub_004F3BD0 (1091 B)
 // [TODO] 0x004F4020 sub_004F4020 (135 B)
-// [TODO] 0x004F40B0 sub_004F40B0 (31 B)
+// ============================================================================
+// [VERIFIED] sub_004F40B0 (0x004F40B0, 31 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_006425C0 (PC 0x006425C0), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_004F40B0.cpp --va 0x004F40B0 --bin pc --match 'MGM_SetIgnoreNPCModifier'
+// bin: pc
+// va: 0x004F40B0
+// what: Script command MGM_SetIgnoreNPCModifier: turns its text argument into true or false (0x99BC0) and hands it to 0x21FD80.
+// how: twin
+// unit: same source as xb 0x00222E80 (xb_00222E80): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Fable 5.2 (from the bytes, by its verified twin) (the xb match), carried over by port_twins.py
+
+extern "C" bool __cdecl sub_004C05C0(const char* text);   // text to true / false
+extern "C" void __cdecl sub_004F3B10(bool value);
+
+namespace Script {
+
+void __cdecl MGM_SetIgnoreNPCModifier(int a1, int argc, const char** argv)
+{
+    bool value = sub_004C05C0(argv[1]);
+    sub_004F3B10(value);
+}
+
+}
+
 // ============================================================================
 // [VERIFIED] sub_004F40D0 (0x004F40D0, 93 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -99666,7 +101198,37 @@ void* __cdecl sub_004FA650(int a1, int a2)
     return sub_007027CC(object, 0, DAT_007B8C70, DAT_007C8C80, 0);
 }
 
-// [TODO] 0x004FA680 sub_004FA680 (8 B)
+// ============================================================================
+// [VERIFIED] sub_004FA680 (0x004FA680, 8 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Calls 0x0052C290 on the member object at +0x4C.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_004FA680.cpp --va 0x004FA680 --bin pc --match sub_004FA680
+// bin: pc
+// va: 0x004FA680
+// what: Calls 0x0052C290 on the member object at +0x4C.
+// unit: not known; a function this small reads the same under both PC rows
+// tool: claude-fable-5-2
+
+class Class_004FA680_Part
+{
+public:
+    void sub_0052C290();
+};
+
+class Class_004FA680
+{
+public:
+    char m_Pad00[0x4C];
+    Class_004FA680_Part m_Field4C;
+    void sub_004FA680();
+};
+
+void Class_004FA680::sub_004FA680()
+{
+    m_Field4C.sub_0052C290();
+}
+
 // [TODO] 0x004FA690 sub_004FA690 (142 B)
 // [TODO] 0x004FA720 sub_004FA720 (76 B)
 // [TODO] 0x004FA770 sub_004FA770 (162 B)
@@ -102746,7 +104308,23 @@ void* AITask_BegForLife::vfunc_00()
     return DAT_00824500;
 }
 
-// [TODO] 0x0050DF80 Animation360Track::vfunc_32 (6 B)
+// ============================================================================
+// [VERIFIED] Animation360Track::vfunc_32 (0x0050DF80, 6 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Returns the constant 0x1.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0050DF80.cpp --va 0x0050DF80 --bin pc --match sub_0050DF80
+// bin: pc
+// va: 0x0050DF80
+// what: Returns the constant 0x1.
+// unit: not known; a function this small reads the same under both PC rows
+// tool: claude-fable-5-2
+
+int __cdecl sub_0050DF80()
+{
+    return 0x1;
+}
+
 // [TODO] 0x0050DF90 sub_0050DF90 (179 B)
 // ============================================================================
 // [VERIFIED] AITask_BegForLife::vfunc_01 (0x0050E050, 30 B)
@@ -105498,7 +107076,30 @@ int AITask_SharkInteractWithSwimmer::vfunc_44()
     return 300;
 }
 
-// [TODO] 0x00512AD0 AITask_SharkInteractWithSwimmer::vfunc_47 (23 B)
+// ============================================================================
+// [VERIFIED] AITask_SharkInteractWithSwimmer::vfunc_47 (0x00512AD0, 23 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Writes 0x41200000 through its first pointer argument and 0x40A00000 through its second.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00512AD0.cpp --va 0x00512AD0 --bin pc --match sub_00512AD0
+// bin: pc
+// va: 0x00512AD0
+// what: Writes 0x41200000 through its first pointer argument and 0x40A00000 through its second.
+// unit: not known; a function this small reads the same under both PC rows
+// tool: claude-fable-5-2
+
+class Class_00512AD0
+{
+public:
+    void sub_00512AD0(int* first, int* second);
+};
+
+void Class_00512AD0::sub_00512AD0(int* first, int* second)
+{
+    *first = 0x41200000;
+    *second = 0x40A00000;
+}
+
 // ============================================================================
 // [VERIFIED] sub_00512AF0 (0x00512AF0, 46 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -105660,7 +107261,30 @@ int AITask_SharkInteractWithBoat::vfunc_44()
     return 200;
 }
 
-// [TODO] 0x00512B40 AITask_SharkInteractWithBoat::vfunc_47 (23 B)
+// ============================================================================
+// [VERIFIED] AITask_SharkInteractWithBoat::vfunc_47 (0x00512B40, 23 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Writes 0x41700000 through its first pointer argument and 0x40A00000 through its second.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00512B40.cpp --va 0x00512B40 --bin pc --match sub_00512B40
+// bin: pc
+// va: 0x00512B40
+// what: Writes 0x41700000 through its first pointer argument and 0x40A00000 through its second.
+// unit: not known; a function this small reads the same under both PC rows
+// tool: claude-fable-5-2
+
+class Class_00512B40
+{
+public:
+    void sub_00512B40(int* first, int* second);
+};
+
+void Class_00512B40::sub_00512B40(int* first, int* second)
+{
+    *first = 0x41700000;
+    *second = 0x40A00000;
+}
+
 // ============================================================================
 // [VERIFIED] sub_00512B60 (0x00512B60, 17 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -108050,7 +109674,31 @@ void Class_00517D10::sub_00517D10()
 
 // [TODO] 0x00517D20 sub_00517D20 (146 B)
 // [TODO] 0x00517DC0 sub_00517DC0 (115 B)
-// [TODO] 0x00517E40 sub_00517E40 (8 B)
+// ============================================================================
+// [VERIFIED] sub_00517E40 (0x00517E40, 8 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Adds 1 to the 4-byte member at +0x88.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00517E40.cpp --va 0x00517E40 --bin pc --match sub_00517E40
+// bin: pc
+// va: 0x00517E40
+// what: Adds 1 to the 4-byte member at +0x88.
+// unit: not known; a function this small reads the same under both PC rows
+// tool: claude-fable-5-2
+
+class Class_00517E40
+{
+public:
+    char m_Pad00[0x88];
+    int m_Field88;
+    void sub_00517E40();
+};
+
+void Class_00517E40::sub_00517E40()
+{
+    m_Field88 += 1;
+}
+
 // [TODO] 0x00517E50 sub_00517E50 (12 B)
 // ============================================================================
 // [VERIFIED] sub_00517E60 (0x00517E60, 12 B)
@@ -124226,7 +125874,25 @@ bool AITask_IdleChatResponse::vfunc_00(int a1)
 
 // [TODO] 0x00532EC0 AITask_IdleChatResponse::vfunc_50 (18 B)
 // [TODO] 0x00532EE0 sub_00532EE0 (115 B)
-// [TODO] 0x00532F60 AITask_IdleChatInitiate::vfunc_49 (8 B)
+// ============================================================================
+// [VERIFIED] AITask_IdleChatInitiate::vfunc_49 (0x00532F60, 8 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Adds 1 to the global at 0x00824A48.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00532F60.cpp --va 0x00532F60 --bin pc --match sub_00532F60
+// bin: pc
+// va: 0x00532F60
+// what: Adds 1 to the global at 0x00824A48.
+// unit: not known; a function this small reads the same under both PC rows
+// tool: claude-fable-5-2
+
+extern int DAT_00824A48;
+
+void __cdecl sub_00532F60()
+{
+    DAT_00824A48 += 1;
+}
+
 // ============================================================================
 // [VERIFIED] AITask_IdleChatInitiate::vfunc_44 (0x00532F70, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -127876,7 +129542,25 @@ int AITask_TauntResponse::vfunc_47()
 }
 
 // [TODO] 0x00535F90 AITask_TauntResponse::vfunc_49 (18 B)
-// [TODO] 0x00535FB0 AITask_TauntResponse::vfunc_50 (8 B)
+// ============================================================================
+// [VERIFIED] AITask_TauntResponse::vfunc_50 (0x00535FB0, 8 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Takes 1 from the global at 0x00824B98.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00535FB0.cpp --va 0x00535FB0 --bin pc --match sub_00535FB0
+// bin: pc
+// va: 0x00535FB0
+// what: Takes 1 from the global at 0x00824B98.
+// unit: not known; a function this small reads the same under both PC rows
+// tool: claude-fable-5-2
+
+extern int DAT_00824B98;
+
+void __cdecl sub_00535FB0()
+{
+    DAT_00824B98 -= 1;
+}
+
 // [TODO] 0x00535FC0 sub_00535FC0 (12 B)
 // ============================================================================
 // [VERIFIED] AITask_TauntResponse::vfunc_54 (0x00535FD0, 6 B)
@@ -141463,7 +143147,31 @@ int Class_005632A0::sub_005632A0()
     return m_Field288;
 }
 
-// [TODO] 0x005632B0 sub_005632B0 (11 B)
+// ============================================================================
+// [VERIFIED] sub_005632B0 (0x005632B0, 11 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Sets the 4-byte member at +0x204 to 0x3F000000.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_005632B0.cpp --va 0x005632B0 --bin pc --match sub_005632B0
+// bin: pc
+// va: 0x005632B0
+// what: Sets the 4-byte member at +0x204 to 0x3F000000.
+// unit: not known; a function this small reads the same under both PC rows
+// tool: claude-fable-5-2
+
+class Class_005632B0
+{
+public:
+    char m_Pad00[0x204];
+    int m_Field204;
+    void sub_005632B0();
+};
+
+void Class_005632B0::sub_005632B0()
+{
+    m_Field204 = 0x3F000000;
+}
+
 // ============================================================================
 // [VERIFIED] sub_005632C0 (0x005632C0, 8 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -143316,7 +145024,38 @@ void __cdecl NISCamera_SetAnimationParams(Class_00568CD0* object, int argc, cons
 
 }
 
-// [TODO] 0x0056B5C0 sub_0056B5C0 (35 B)
+// ============================================================================
+// [VERIFIED] sub_0056B5C0 (0x0056B5C0, 35 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0043BFA0 (PC 0x0043BFA0), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_0056B5C0.cpp --va 0x0056B5C0 --bin pc --match 'Graph_AddKey'
+// bin: pc
+// va: 0x0056B5C0
+// what: Script command Graph_AddKey: turns its third text argument into a number and hands it to 0x26720 of the object.
+// how: twin
+// unit: same source as xb 0x00026820 (xb_00026820): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Fable 5.2 (from the bytes, by its verified twin) (the xb match), carried over by port_twins.py
+
+extern "C" double __cdecl sub_004C0880(const char* text);  // text to number
+
+class Class_005689B0
+{
+public:
+    void sub_005689B0(float value);
+};
+
+namespace Script {
+
+void __cdecl Graph_AddKey(Class_005689B0* object, int argc, const char** argv)
+{
+    float value = (float)sub_004C0880(argv[2]);
+    object->sub_005689B0(value);
+}
+
+}
+
 // ============================================================================
 // [VERIFIED] sub_0056B5F0 (0x0056B5F0, 9 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -157433,7 +159172,31 @@ int __cdecl sub_005873B0(int a1)
     return *(int*)(a1 + 408);
 }
 
-// [TODO] 0x005873C0 sub_005873C0 (28 B)
+// ============================================================================
+// [VERIFIED] sub_005873C0 (0x005873C0, 28 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 1 external relocation(s) unchecked
+// What it does: Script command: turns argument 2 into a number and calls the method at 0x00575120 on its object with it.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_005873C0.cpp --va 0x005873C0 --bin pc --match sub_005873C0
+// bin: pc
+// va: 0x005873C0
+// what: Script command: turns argument 2 into a number and calls the method at 0x00575120 on its object with it.
+// unit: not known; script command wrapper, same text under both PC rows
+// tool: claude-fable-5-2
+
+extern "C" __declspec(dllimport) int __cdecl atoi(const char* text);
+
+class Class_005873C0
+{
+public:
+    void sub_00575120(int value);
+};
+
+void __cdecl sub_005873C0(Class_005873C0* object, int argc, const char** argv)
+{
+    object->sub_00575120(atoi(argv[2]));
+}
+
 // ============================================================================
 // [VERIFIED] sub_005873E0 (0x005873E0, 9 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -157832,7 +159595,31 @@ int __cdecl sub_005876B0(int a1)
     return *(int*)(a1 + 172);
 }
 
-// [TODO] 0x005876C0 sub_005876C0 (28 B)
+// ============================================================================
+// [VERIFIED] sub_005876C0 (0x005876C0, 28 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 1 external relocation(s) unchecked
+// What it does: Script command: turns argument 2 into a number and calls the method at 0x00577650 on its object with it.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_005876C0.cpp --va 0x005876C0 --bin pc --match sub_005876C0
+// bin: pc
+// va: 0x005876C0
+// what: Script command: turns argument 2 into a number and calls the method at 0x00577650 on its object with it.
+// unit: not known; script command wrapper, same text under both PC rows
+// tool: claude-fable-5-2
+
+extern "C" __declspec(dllimport) int __cdecl atoi(const char* text);
+
+class Class_005876C0
+{
+public:
+    void sub_00577650(int value);
+};
+
+void __cdecl sub_005876C0(Class_005876C0* object, int argc, const char** argv)
+{
+    object->sub_00577650(atoi(argv[2]));
+}
+
 // [TODO] 0x005876E0 sub_005876E0 (58 B)
 // [TODO] 0x00587720 sub_00587720 (37 B)
 // [TODO] 0x00587750 sub_00587750 (45 B)
@@ -158272,7 +160059,31 @@ void __cdecl CharacterObject_SetOverrideCullDistance(Class_00573100* object, int
 
 }
 
-// [TODO] 0x00587AA0 sub_00587AA0 (28 B)
+// ============================================================================
+// [VERIFIED] sub_00587AA0 (0x00587AA0, 28 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 1 external relocation(s) unchecked
+// What it does: Script command: turns argument 2 into a number and calls the method at 0x00573480 on its object with it.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00587AA0.cpp --va 0x00587AA0 --bin pc --match sub_00587AA0
+// bin: pc
+// va: 0x00587AA0
+// what: Script command: turns argument 2 into a number and calls the method at 0x00573480 on its object with it.
+// unit: not known; script command wrapper, same text under both PC rows
+// tool: claude-fable-5-2
+
+extern "C" __declspec(dllimport) int __cdecl atoi(const char* text);
+
+class Class_00587AA0
+{
+public:
+    void sub_00573480(int value);
+};
+
+void __cdecl sub_00587AA0(Class_00587AA0* object, int argc, const char** argv)
+{
+    object->sub_00573480(atoi(argv[2]));
+}
+
 // [TODO] 0x00587AC0 sub_00587AC0 (44 B)
 // ============================================================================
 // [VERIFIED] sub_00587AF0 (0x00587AF0, 9 B)
@@ -160353,11 +162164,107 @@ void __cdecl sub_0058A450(Object* object)
     object->sub_0057FF50();
 }
 
-// [TODO] 0x0058A460 sub_0058A460 (28 B)
-// [TODO] 0x0058A480 sub_0058A480 (28 B)
+// ============================================================================
+// [VERIFIED] sub_0058A460 (0x0058A460, 28 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 1 external relocation(s) unchecked
+// What it does: Script command: turns argument 2 into a number and calls the method at 0x00580350 on its object with it.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0058A460.cpp --va 0x0058A460 --bin pc --match sub_0058A460
+// bin: pc
+// va: 0x0058A460
+// what: Script command: turns argument 2 into a number and calls the method at 0x00580350 on its object with it.
+// unit: not known; script command wrapper, same text under both PC rows
+// tool: claude-fable-5-2
+
+extern "C" __declspec(dllimport) int __cdecl atoi(const char* text);
+
+class Class_0058A460
+{
+public:
+    void sub_00580350(int value);
+};
+
+void __cdecl sub_0058A460(Class_0058A460* object, int argc, const char** argv)
+{
+    object->sub_00580350(atoi(argv[2]));
+}
+
+// ============================================================================
+// [VERIFIED] sub_0058A480 (0x0058A480, 28 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 1 external relocation(s) unchecked
+// What it does: Script command: turns argument 2 into a number and calls the method at 0x005801D0 on its object with it.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0058A480.cpp --va 0x0058A480 --bin pc --match sub_0058A480
+// bin: pc
+// va: 0x0058A480
+// what: Script command: turns argument 2 into a number and calls the method at 0x005801D0 on its object with it.
+// unit: not known; script command wrapper, same text under both PC rows
+// tool: claude-fable-5-2
+
+extern "C" __declspec(dllimport) int __cdecl atoi(const char* text);
+
+class Class_0058A480
+{
+public:
+    void sub_005801D0(int value);
+};
+
+void __cdecl sub_0058A480(Class_0058A480* object, int argc, const char** argv)
+{
+    object->sub_005801D0(atoi(argv[2]));
+}
+
 // [TODO] 0x0058A4A0 sub_0058A4A0 (48 B)
-// [TODO] 0x0058A4D0 sub_0058A4D0 (28 B)
-// [TODO] 0x0058A4F0 sub_0058A4F0 (28 B)
+// ============================================================================
+// [VERIFIED] sub_0058A4D0 (0x0058A4D0, 28 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 1 external relocation(s) unchecked
+// What it does: Script command: turns argument 2 into a number and calls the method at 0x005803A0 on its object with it.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0058A4D0.cpp --va 0x0058A4D0 --bin pc --match sub_0058A4D0
+// bin: pc
+// va: 0x0058A4D0
+// what: Script command: turns argument 2 into a number and calls the method at 0x005803A0 on its object with it.
+// unit: not known; script command wrapper, same text under both PC rows
+// tool: claude-fable-5-2
+
+extern "C" __declspec(dllimport) int __cdecl atoi(const char* text);
+
+class Class_0058A4D0
+{
+public:
+    void sub_005803A0(int value);
+};
+
+void __cdecl sub_0058A4D0(Class_0058A4D0* object, int argc, const char** argv)
+{
+    object->sub_005803A0(atoi(argv[2]));
+}
+
+// ============================================================================
+// [VERIFIED] sub_0058A4F0 (0x0058A4F0, 28 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 1 external relocation(s) unchecked
+// What it does: Script command: turns argument 2 into a number and calls the method at 0x005801B0 on its object with it.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0058A4F0.cpp --va 0x0058A4F0 --bin pc --match sub_0058A4F0
+// bin: pc
+// va: 0x0058A4F0
+// what: Script command: turns argument 2 into a number and calls the method at 0x005801B0 on its object with it.
+// unit: not known; script command wrapper, same text under both PC rows
+// tool: claude-fable-5-2
+
+extern "C" __declspec(dllimport) int __cdecl atoi(const char* text);
+
+class Class_0058A4F0
+{
+public:
+    void sub_005801B0(int value);
+};
+
+void __cdecl sub_0058A4F0(Class_0058A4F0* object, int argc, const char** argv)
+{
+    object->sub_005801B0(atoi(argv[2]));
+}
+
 // [TODO] 0x0058A510 sub_0058A510 (38 B)
 // [TODO] 0x0058A540 sub_0058A540 (115 B)
 // ============================================================================
@@ -162054,7 +163961,38 @@ L_4B:
 }
 
 // [TODO] 0x0058FCC0 sub_0058FCC0 (166 B)
-// [TODO] 0x0058FD70 sub_0058FD70 (8 B)
+// ============================================================================
+// [VERIFIED] sub_0058FD70 (0x0058FD70, 8 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_00427220 (PC 0x00427220), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_0058FD70.cpp --va 0x0058FD70 --bin pc --match sub_0058FD70
+// bin: pc
+// va: 0x0058FD70
+// what: Calls 0x005E1BB0 on the member object at +0xC.
+// unit: not known; a function this small reads the same under both PC rows
+// tool: claude-fable-5-2
+
+class Class_0058FD70_Part
+{
+public:
+    void sub_005E1BB0();
+};
+
+class Class_0058FD70
+{
+public:
+    char m_Pad00[0xC];
+    Class_0058FD70_Part m_Field0C;
+    void sub_0058FD70();
+};
+
+void Class_0058FD70::sub_0058FD70()
+{
+    m_Field0C.sub_005E1BB0();
+}
+
 // [TODO] 0x0058FD80 sub_0058FD80 (28 B)
 // [TODO] 0x0058FDA0 NISResourceLoaderAction::vfunc_12 (35 B)
 // [TODO] 0x0058FDD0 NISResourceLoaderAction::vfunc_04 (47 B)
@@ -176334,7 +178272,25 @@ int __cdecl sub_005AC0C0(void)
     return DAT_00827580;
 }
 
-// [TODO] 0x005AC0D0 sub_005AC0D0 (13 B)
+// ============================================================================
+// [VERIFIED] sub_005AC0D0 (0x005AC0D0, 13 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Returns 1 when the global at 0x007D43E0 differs from 1.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_005AC0D0.cpp --va 0x005AC0D0 --bin pc --match sub_005AC0D0
+// bin: pc
+// va: 0x005AC0D0
+// what: Returns 1 when the global at 0x007D43E0 differs from 1.
+// unit: not known; a function this small reads the same under both PC rows
+// tool: claude-fable-5-2
+
+extern int DAT_007D43E0;
+
+int __cdecl sub_005AC0D0()
+{
+    return DAT_007D43E0 != 1;
+}
+
 // [TODO] 0x005AC0E0 sub_005AC0E0 (45 B)
 // [TODO] 0x005AC110 sub_005AC110 (2347 B)
 // [TODO] 0x005ACA40 sub_005ACA40 (71 B)
@@ -180912,7 +182868,31 @@ SatPhoneWeaponHUD* SatPhoneWeaponHUD::vfunc_01(int a1)
     return this;
 }
 
-// [TODO] 0x005BF5B0 sub_005BF5B0 (28 B)
+// ============================================================================
+// [VERIFIED] sub_005BF5B0 (0x005BF5B0, 28 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 1 external relocation(s) unchecked
+// What it does: Script command: turns argument 2 into a number and calls the method at 0x0059E230 on its object with it.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_005BF5B0.cpp --va 0x005BF5B0 --bin pc --match sub_005BF5B0
+// bin: pc
+// va: 0x005BF5B0
+// what: Script command: turns argument 2 into a number and calls the method at 0x0059E230 on its object with it.
+// unit: not known; script command wrapper, same text under both PC rows
+// tool: claude-fable-5-2
+
+extern "C" __declspec(dllimport) int __cdecl atoi(const char* text);
+
+class Class_005BF5B0
+{
+public:
+    void sub_0059E230(int value);
+};
+
+void __cdecl sub_005BF5B0(Class_005BF5B0* object, int argc, const char** argv)
+{
+    object->sub_0059E230(atoi(argv[2]));
+}
+
 // [TODO] 0x005BF5D0 sub_005BF5D0 (115 B)
 // ============================================================================
 // [VERIFIED] ConcreteClassRep<BlackjackHUD>::vfunc_01 (0x005BF650, 45 B)
@@ -181081,9 +183061,81 @@ template <> void ConcreteClassRep<ExoticsHUD2>::vfunc_02()
     DAT_00827C94 = 7;
 }
 
-// [TODO] 0x005BF8B0 sub_005BF8B0 (28 B)
-// [TODO] 0x005BF8D0 sub_005BF8D0 (28 B)
-// [TODO] 0x005BF8F0 sub_005BF8F0 (28 B)
+// ============================================================================
+// [VERIFIED] sub_005BF8B0 (0x005BF8B0, 28 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 1 external relocation(s) unchecked
+// What it does: Script command: turns argument 2 into a number and calls the method at 0x005A0C70 on its object with it.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_005BF8B0.cpp --va 0x005BF8B0 --bin pc --match sub_005BF8B0
+// bin: pc
+// va: 0x005BF8B0
+// what: Script command: turns argument 2 into a number and calls the method at 0x005A0C70 on its object with it.
+// unit: not known; script command wrapper, same text under both PC rows
+// tool: claude-fable-5-2
+
+extern "C" __declspec(dllimport) int __cdecl atoi(const char* text);
+
+class Class_005BF8B0
+{
+public:
+    void sub_005A0C70(int value);
+};
+
+void __cdecl sub_005BF8B0(Class_005BF8B0* object, int argc, const char** argv)
+{
+    object->sub_005A0C70(atoi(argv[2]));
+}
+
+// ============================================================================
+// [VERIFIED] sub_005BF8D0 (0x005BF8D0, 28 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 1 external relocation(s) unchecked
+// What it does: Script command: turns argument 2 into a number and calls the method at 0x005A0AB0 on its object with it.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_005BF8D0.cpp --va 0x005BF8D0 --bin pc --match sub_005BF8D0
+// bin: pc
+// va: 0x005BF8D0
+// what: Script command: turns argument 2 into a number and calls the method at 0x005A0AB0 on its object with it.
+// unit: not known; script command wrapper, same text under both PC rows
+// tool: claude-fable-5-2
+
+extern "C" __declspec(dllimport) int __cdecl atoi(const char* text);
+
+class Class_005BF8D0
+{
+public:
+    void sub_005A0AB0(int value);
+};
+
+void __cdecl sub_005BF8D0(Class_005BF8D0* object, int argc, const char** argv)
+{
+    object->sub_005A0AB0(atoi(argv[2]));
+}
+
+// ============================================================================
+// [VERIFIED] sub_005BF8F0 (0x005BF8F0, 28 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 1 external relocation(s) unchecked
+// What it does: Script command: turns argument 2 into a number and calls the method at 0x005A13F0 on its object with it.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_005BF8F0.cpp --va 0x005BF8F0 --bin pc --match sub_005BF8F0
+// bin: pc
+// va: 0x005BF8F0
+// what: Script command: turns argument 2 into a number and calls the method at 0x005A13F0 on its object with it.
+// unit: not known; script command wrapper, same text under both PC rows
+// tool: claude-fable-5-2
+
+extern "C" __declspec(dllimport) int __cdecl atoi(const char* text);
+
+class Class_005BF8F0
+{
+public:
+    void sub_005A13F0(int value);
+};
+
+void __cdecl sub_005BF8F0(Class_005BF8F0* object, int argc, const char** argv)
+{
+    object->sub_005A13F0(atoi(argv[2]));
+}
+
 // [TODO] 0x005BF910 sub_005BF910 (115 B)
 // ============================================================================
 // [VERIFIED] ConcreteClassRep<FightBettingHUD>::vfunc_01 (0x005BF990, 45 B)
@@ -181165,7 +183217,31 @@ template <> void ConcreteClassRep<FightBettingHUD>::vfunc_02()
     DAT_00827D9C = 7;
 }
 
-// [TODO] 0x005BF9F0 sub_005BF9F0 (28 B)
+// ============================================================================
+// [VERIFIED] sub_005BF9F0 (0x005BF9F0, 28 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 1 external relocation(s) unchecked
+// What it does: Script command: turns argument 2 into a number and calls the method at 0x005A1700 on its object with it.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_005BF9F0.cpp --va 0x005BF9F0 --bin pc --match sub_005BF9F0
+// bin: pc
+// va: 0x005BF9F0
+// what: Script command: turns argument 2 into a number and calls the method at 0x005A1700 on its object with it.
+// unit: not known; script command wrapper, same text under both PC rows
+// tool: claude-fable-5-2
+
+extern "C" __declspec(dllimport) int __cdecl atoi(const char* text);
+
+class Class_005BF9F0
+{
+public:
+    void sub_005A1700(int value);
+};
+
+void __cdecl sub_005BF9F0(Class_005BF9F0* object, int argc, const char** argv)
+{
+    object->sub_005A1700(atoi(argv[2]));
+}
+
 // [TODO] 0x005BFA10 sub_005BFA10 (115 B)
 // ============================================================================
 // [VERIFIED] ConcreteClassRep<GameOverHUD>::vfunc_01 (0x005BFA90, 45 B)
@@ -182544,7 +184620,31 @@ template <> void ConcreteClassRep<MiniHUDElement>::vfunc_02()
     sub_00495A00((int)DAT_007D5128, 8, 0, 0, 0x24, 0, 0, 0, 0);
 }
 
-// [TODO] 0x005C06F0 sub_005C06F0 (28 B)
+// ============================================================================
+// [VERIFIED] sub_005C06F0 (0x005C06F0, 28 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 1 external relocation(s) unchecked
+// What it does: Script command: turns argument 2 into a number and calls the method at 0x005AFEF0 on its object with it.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_005C06F0.cpp --va 0x005C06F0 --bin pc --match sub_005C06F0
+// bin: pc
+// va: 0x005C06F0
+// what: Script command: turns argument 2 into a number and calls the method at 0x005AFEF0 on its object with it.
+// unit: not known; script command wrapper, same text under both PC rows
+// tool: claude-fable-5-2
+
+extern "C" __declspec(dllimport) int __cdecl atoi(const char* text);
+
+class Class_005C06F0
+{
+public:
+    void sub_005AFEF0(int value);
+};
+
+void __cdecl sub_005C06F0(Class_005C06F0* object, int argc, const char** argv)
+{
+    object->sub_005AFEF0(atoi(argv[2]));
+}
+
 // [TODO] 0x005C0710 sub_005C0710 (115 B)
 // ============================================================================
 // [VERIFIED] ConcreteClassRep<MissionFailHUD>::vfunc_01 (0x005C0790, 45 B)
@@ -182619,7 +184719,38 @@ template <> void ConcreteClassRep<MissionFailHUD>::vfunc_02()
     DAT_008284D4 = 7;
 }
 
-// [TODO] 0x005C07F0 sub_005C07F0 (35 B)
+// ============================================================================
+// [VERIFIED] sub_005C07F0 (0x005C07F0, 35 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0056B630 (PC 0x0056B630), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_005C07F0.cpp --va 0x005C07F0 --bin pc --match 'NISCamera_SetCollision'
+// bin: pc
+// va: 0x005C07F0
+// what: Script command NISCamera_SetCollision: turns its third text argument into true or false and hands it to 0x15A660 of the object.
+// how: twin
+// unit: same source as xb 0x0015D430 (xb_0015D430): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Fable 5.2 (from the bytes, by its verified twin) (the xb match), carried over by port_twins.py
+
+extern "C" bool __cdecl sub_004C05C0(const char* text);   // text to true / false
+
+class Class_005B06A0
+{
+public:
+    void sub_005B06A0(bool value);
+};
+
+namespace Script {
+
+void __cdecl NISCamera_SetCollision(Class_005B06A0* object, int argc, const char** argv)
+{
+    bool value = sub_004C05C0(argv[2]);
+    object->sub_005B06A0(value);
+}
+
+}
+
 // ============================================================================
 // [VERIFIED] sub_005C0820 (0x005C0820, 9 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -182711,7 +184842,31 @@ template <> void ConcreteClassRep<MissionHUD>::vfunc_02()
     DAT_0082852C = 7;
 }
 
-// [TODO] 0x005C0980 sub_005C0980 (28 B)
+// ============================================================================
+// [VERIFIED] sub_005C0980 (0x005C0980, 28 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 1 external relocation(s) unchecked
+// What it does: Script command: turns argument 2 into a number and calls the method at 0x005B9540 on its object with it.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_005C0980.cpp --va 0x005C0980 --bin pc --match sub_005C0980
+// bin: pc
+// va: 0x005C0980
+// what: Script command: turns argument 2 into a number and calls the method at 0x005B9540 on its object with it.
+// unit: not known; script command wrapper, same text under both PC rows
+// tool: claude-fable-5-2
+
+extern "C" __declspec(dllimport) int __cdecl atoi(const char* text);
+
+class Class_005C0980
+{
+public:
+    void sub_005B9540(int value);
+};
+
+void __cdecl sub_005C0980(Class_005C0980* object, int argc, const char** argv)
+{
+    object->sub_005B9540(atoi(argv[2]));
+}
+
 // [TODO] 0x005C09A0 sub_005C09A0 (115 B)
 // ============================================================================
 // [VERIFIED] ConcreteClassRep<PimpYourMansionHUD>::vfunc_01 (0x005C0A20, 45 B)
@@ -182784,7 +184939,31 @@ template <> void ConcreteClassRep<PimpYourMansionHUD>::vfunc_02()
     DAT_00827FD8 = 22;
 }
 
-// [TODO] 0x005C0A80 sub_005C0A80 (28 B)
+// ============================================================================
+// [VERIFIED] sub_005C0A80 (0x005C0A80, 28 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 1 external relocation(s) unchecked
+// What it does: Script command: turns argument 2 into a number and calls the method at 0x005BF400 on its object with it.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_005C0A80.cpp --va 0x005C0A80 --bin pc --match sub_005C0A80
+// bin: pc
+// va: 0x005C0A80
+// what: Script command: turns argument 2 into a number and calls the method at 0x005BF400 on its object with it.
+// unit: not known; script command wrapper, same text under both PC rows
+// tool: claude-fable-5-2
+
+extern "C" __declspec(dllimport) int __cdecl atoi(const char* text);
+
+class Class_005C0A80
+{
+public:
+    void sub_005BF400(int value);
+};
+
+void __cdecl sub_005C0A80(Class_005C0A80* object, int argc, const char** argv)
+{
+    object->sub_005BF400(atoi(argv[2]));
+}
+
 // [TODO] 0x005C0AA0 sub_005C0AA0 (115 B)
 // ============================================================================
 // [VERIFIED] ConcreteClassRep<PokerHUD>::vfunc_01 (0x005C0B20, 45 B)
@@ -182859,7 +185038,31 @@ template <> void ConcreteClassRep<PokerHUD>::vfunc_02()
     DAT_00828634 = 7;
 }
 
-// [TODO] 0x005C0B80 sub_005C0B80 (28 B)
+// ============================================================================
+// [VERIFIED] sub_005C0B80 (0x005C0B80, 28 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 1 external relocation(s) unchecked
+// What it does: Script command: turns argument 2 into a number and calls the method at 0x005C1A70 on its object with it.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_005C0B80.cpp --va 0x005C0B80 --bin pc --match sub_005C0B80
+// bin: pc
+// va: 0x005C0B80
+// what: Script command: turns argument 2 into a number and calls the method at 0x005C1A70 on its object with it.
+// unit: not known; script command wrapper, same text under both PC rows
+// tool: claude-fable-5-2
+
+extern "C" __declspec(dllimport) int __cdecl atoi(const char* text);
+
+class Class_005C0B80
+{
+public:
+    void sub_005C1A70(int value);
+};
+
+void __cdecl sub_005C0B80(Class_005C0B80* object, int argc, const char** argv)
+{
+    object->sub_005C1A70(atoi(argv[2]));
+}
+
 // [TODO] 0x005C0BA0 sub_005C0BA0 (115 B)
 // ============================================================================
 // [VERIFIED] ConcreteClassRep<SlotMachineHUD>::vfunc_01 (0x005C0C20, 45 B)
@@ -189343,7 +191546,25 @@ void* HUDTapePlayer::vfunc_00()
     return DAT_008294D8;
 }
 
-// [TODO] 0x005CE7B0 HUDTapePlayer::vfunc_62 (13 B)
+// ============================================================================
+// [VERIFIED] HUDTapePlayer::vfunc_62 (0x005CE7B0, 13 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Returns 1 when the global at 0x00828958 equals 3.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_005CE7B0.cpp --va 0x005CE7B0 --bin pc --match sub_005CE7B0
+// bin: pc
+// va: 0x005CE7B0
+// what: Returns 1 when the global at 0x00828958 equals 3.
+// unit: not known; a function this small reads the same under both PC rows
+// tool: claude-fable-5-2
+
+extern int DAT_00828958;
+
+int __cdecl sub_005CE7B0()
+{
+    return DAT_00828958 == 3;
+}
+
 // ============================================================================
 // [VERIFIED] HUDTapePlayer::vfunc_63 (0x005CE7C0, 6 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -192182,7 +194403,31 @@ template <> void ConcreteClassRep<HUDImageDisplay>::vfunc_02()
     DAT_00827FD8 = 22;
 }
 
-// [TODO] 0x005D15E0 sub_005D15E0 (28 B)
+// ============================================================================
+// [VERIFIED] sub_005D15E0 (0x005D15E0, 28 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 1 external relocation(s) unchecked
+// What it does: Script command: turns argument 2 into a number and calls the method at 0x005B6360 on its object with it.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_005D15E0.cpp --va 0x005D15E0 --bin pc --match sub_005D15E0
+// bin: pc
+// va: 0x005D15E0
+// what: Script command: turns argument 2 into a number and calls the method at 0x005B6360 on its object with it.
+// unit: not known; script command wrapper, same text under both PC rows
+// tool: claude-fable-5-2
+
+extern "C" __declspec(dllimport) int __cdecl atoi(const char* text);
+
+class Class_005D15E0
+{
+public:
+    void sub_005B6360(int value);
+};
+
+void __cdecl sub_005D15E0(Class_005D15E0* object, int argc, const char** argv)
+{
+    object->sub_005B6360(atoi(argv[2]));
+}
+
 // [TODO] 0x005D1600 sub_005D1600 (115 B)
 // ============================================================================
 // [VERIFIED] ConcreteClassRep<LookTutorialHUD>::vfunc_01 (0x005D1680, 45 B)
@@ -193354,7 +195599,26 @@ void __cdecl sub_005D2A40(Class_01BE520* object)
 
 // [TODO] 0x005D2A50 sub_005D2A50 (52 B)
 // [TODO] 0x005D2A90 sub_005D2A90 (41 B)
-// [TODO] 0x005D2AC0 sub_005D2AC0 (24 B)
+// ============================================================================
+// [VERIFIED] sub_005D2AC0 (0x005D2AC0, 24 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 1 external relocation(s) unchecked
+// What it does: Script command: turns its first argument into a number and hands it to 0x005CD9E0.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_005D2AC0.cpp --va 0x005D2AC0 --bin pc --match sub_005D2AC0
+// bin: pc
+// va: 0x005D2AC0
+// what: Script command: turns its first argument into a number and hands it to 0x005CD9E0.
+// unit: not known; script command wrapper, same text under both PC rows
+// tool: claude-fable-5-2
+
+extern "C" __declspec(dllimport) int __cdecl atoi(const char* text);
+void __cdecl sub_005CD9E0(int value);
+
+void __cdecl sub_005D2AC0(void* object, int argc, const char** argv)
+{
+    sub_005CD9E0(atoi(argv[1]));
+}
+
 // [TODO] 0x005D2AE0 sub_005D2AE0 (37 B)
 // ============================================================================
 // [VERIFIED] sub_005D2B10 (0x005D2B10, 5 B)
@@ -194165,7 +196429,26 @@ template <> void ConcreteClassRep<InvSelectionHUD>::vfunc_02()
 }
 
 // [TODO] 0x005D3580 sub_005D3580 (120 B)
-// [TODO] 0x005D3600 sub_005D3600 (24 B)
+// ============================================================================
+// [VERIFIED] sub_005D3600 (0x005D3600, 24 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 1 external relocation(s) unchecked
+// What it does: Script command: turns its first argument into a number and hands it to 0x005AF120.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_005D3600.cpp --va 0x005D3600 --bin pc --match sub_005D3600
+// bin: pc
+// va: 0x005D3600
+// what: Script command: turns its first argument into a number and hands it to 0x005AF120.
+// unit: not known; script command wrapper, same text under both PC rows
+// tool: claude-fable-5-2
+
+extern "C" __declspec(dllimport) int __cdecl atoi(const char* text);
+void __cdecl sub_005AF120(int value);
+
+void __cdecl sub_005D3600(void* object, int argc, const char** argv)
+{
+    sub_005AF120(atoi(argv[1]));
+}
+
 // ============================================================================
 // [VERIFIED] sub_005D3620 (0x005D3620, 17 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -194315,7 +196598,33 @@ void __cdecl sub_005D3790(int a1, int a2, int a3)
 }
 
 // [TODO] 0x005D37B0 sub_005D37B0 (41 B)
-// [TODO] 0x005D37E0 sub_005D37E0 (31 B)
+// ============================================================================
+// [VERIFIED] sub_005D37E0 (0x005D37E0, 31 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_006425C0 (PC 0x006425C0), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_005D37E0.cpp --va 0x005D37E0 --bin pc --match 'MGM_SetIgnoreNPCModifier'
+// bin: pc
+// va: 0x005D37E0
+// what: Script command MGM_SetIgnoreNPCModifier: turns its text argument into true or false (0x99BC0) and hands it to 0x21FD80.
+// how: twin
+// unit: same source as xb 0x00222E80 (xb_00222E80): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Fable 5.2 (from the bytes, by its verified twin) (the xb match), carried over by port_twins.py
+
+extern "C" bool __cdecl sub_004C05C0(const char* text);   // text to true / false
+extern "C" void __cdecl sub_005AD9C0(bool value);
+
+namespace Script {
+
+void __cdecl MGM_SetIgnoreNPCModifier(int a1, int argc, const char** argv)
+{
+    bool value = sub_004C05C0(argv[1]);
+    sub_005AD9C0(value);
+}
+
+}
+
 // ============================================================================
 // [VERIFIED] sub_005D3800 (0x005D3800, 141 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -196935,7 +199244,40 @@ bool PromptHUD::vfunc_35(int a1, int a2, int a3)
 // [TODO] 0x005D9490 sub_005D9490 (34 B)
 // [TODO] 0x005D94C0 sub_005D94C0 (38 B)
 // [TODO] 0x005D94F0 sub_005D94F0 (69 B)
-// [TODO] 0x005D9540 sub_005D9540 (46 B)
+// ============================================================================
+// [VERIFIED] sub_005D9540 (0x005D9540, 46 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_005D33B0 (PC 0x005D33B0), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_005D9540.cpp --va 0x005D9540 --bin pc --match 'InvSelectionHUD_StopInventorySelect'
+// bin: pc
+// va: 0x005D9540
+// what: Script command InvSelectionHUD_StopInventorySelect: calls 0x1A51E0 of the object with argument 1 as true / false (false when left out).
+// how: twin
+// unit: same source as xb 0x001BECA0 (xb_001BECA0): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Fable 5.2 (from the bytes) (the xb match), carried over by port_twins.py
+
+extern "C" bool __cdecl sub_004C05C0(const char* text);   // text to true / false
+class Class_005D6FB0
+{
+public:
+    void sub_005D6FB0(bool value);
+};
+
+namespace Script {
+
+void __cdecl InvSelectionHUD_StopInventorySelect(Class_005D6FB0* object, int argc, const char** argv)
+{
+    bool value = false;
+    if (argc == 3) {
+        value = sub_004C05C0(argv[2]);
+    }
+    object->sub_005D6FB0(value);
+}
+
+}
+
 // [TODO] 0x005D9570 sub_005D9570 (115 B)
 // ============================================================================
 // [VERIFIED] ConcreteClassRep<HUDCallout2>::vfunc_01 (0x005D95F0, 45 B)
@@ -200329,8 +202671,56 @@ int __cdecl sub_005DFA30(Class_005DFA30* object)
     return object->sub_00517CD0(object->sub_0068D5F0());
 }
 
-// [TODO] 0x005DFA50 sub_005DFA50 (28 B)
-// [TODO] 0x005DFA70 sub_005DFA70 (28 B)
+// ============================================================================
+// [VERIFIED] sub_005DFA50 (0x005DFA50, 28 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 1 external relocation(s) unchecked
+// What it does: Script command: turns argument 2 into a number and calls the method at 0x005DF4F0 on its object with it.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_005DFA50.cpp --va 0x005DFA50 --bin pc --match sub_005DFA50
+// bin: pc
+// va: 0x005DFA50
+// what: Script command: turns argument 2 into a number and calls the method at 0x005DF4F0 on its object with it.
+// unit: not known; script command wrapper, same text under both PC rows
+// tool: claude-fable-5-2
+
+extern "C" __declspec(dllimport) int __cdecl atoi(const char* text);
+
+class Class_005DFA50
+{
+public:
+    void sub_005DF4F0(int value);
+};
+
+void __cdecl sub_005DFA50(Class_005DFA50* object, int argc, const char** argv)
+{
+    object->sub_005DF4F0(atoi(argv[2]));
+}
+
+// ============================================================================
+// [VERIFIED] sub_005DFA70 (0x005DFA70, 28 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 1 external relocation(s) unchecked
+// What it does: Script command: turns argument 2 into a number and calls the method at 0x005DF560 on its object with it.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_005DFA70.cpp --va 0x005DFA70 --bin pc --match sub_005DFA70
+// bin: pc
+// va: 0x005DFA70
+// what: Script command: turns argument 2 into a number and calls the method at 0x005DF560 on its object with it.
+// unit: not known; script command wrapper, same text under both PC rows
+// tool: claude-fable-5-2
+
+extern "C" __declspec(dllimport) int __cdecl atoi(const char* text);
+
+class Class_005DFA70
+{
+public:
+    void sub_005DF560(int value);
+};
+
+void __cdecl sub_005DFA70(Class_005DFA70* object, int argc, const char** argv)
+{
+    object->sub_005DF560(atoi(argv[2]));
+}
+
 // [TODO] 0x005DFA90 sub_005DFA90 (115 B)
 // ============================================================================
 // [VERIFIED] ConcreteClassRep<MissionGroup>::vfunc_01 (0x005DFB10, 42 B)
@@ -204427,7 +206817,31 @@ void __cdecl PauseMenuPageOptions_SetProgressiveRequest(Class_005E4310* object, 
 
 }
 
-// [TODO] 0x005E6420 sub_005E6420 (28 B)
+// ============================================================================
+// [VERIFIED] sub_005E6420 (0x005E6420, 28 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 1 external relocation(s) unchecked
+// What it does: Script command: turns argument 2 into a number and calls the method at 0x005E2690 on its object with it.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_005E6420.cpp --va 0x005E6420 --bin pc --match sub_005E6420
+// bin: pc
+// va: 0x005E6420
+// what: Script command: turns argument 2 into a number and calls the method at 0x005E2690 on its object with it.
+// unit: not known; script command wrapper, same text under both PC rows
+// tool: claude-fable-5-2
+
+extern "C" __declspec(dllimport) int __cdecl atoi(const char* text);
+
+class Class_005E6420
+{
+public:
+    void sub_005E2690(int value);
+};
+
+void __cdecl sub_005E6420(Class_005E6420* object, int argc, const char** argv)
+{
+    object->sub_005E2690(atoi(argv[2]));
+}
+
 // [TODO] 0x005E6440 sub_005E6440 (115 B)
 // ============================================================================
 // [VERIFIED] ConcreteClassRep<PauseMenuPage>::vfunc_01 (0x005E64C0, 42 B)
@@ -209019,7 +211433,26 @@ void __cdecl sub_005EE510(void)
 // [TODO] 0x005EE5F0 sub_005EE5F0 (134 B)
 // [TODO] 0x005EE680 sub_005EE680 (26 B)
 // [TODO] 0x005EE6A0 sub_005EE6A0 (46 B)
-// [TODO] 0x005EE6D0 sub_005EE6D0 (13 B)
+// ============================================================================
+// [VERIFIED] sub_005EE6D0 (0x005EE6D0, 13 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_005AC0D0 (PC 0x005AC0D0), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_005EE6D0.cpp --va 0x005EE6D0 --bin pc --match sub_005EE6D0
+// bin: pc
+// va: 0x005EE6D0
+// what: Returns 1 when the global at 0x0082B454 differs from 1.
+// unit: not known; a function this small reads the same under both PC rows
+// tool: claude-fable-5-2
+
+extern int DAT_0082B454;
+
+int __cdecl sub_005EE6D0()
+{
+    return DAT_0082B454 != 1;
+}
+
 // ============================================================================
 // [VERIFIED] sub_005EE6E0 (0x005EE6E0, 15 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -209942,7 +212375,31 @@ int __cdecl TapeTrackLibrary_GetTrackCount(Class_005F0530* library)
 
 }
 
-// [TODO] 0x005F0540 sub_005F0540 (28 B)
+// ============================================================================
+// [VERIFIED] sub_005F0540 (0x005F0540, 28 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 1 external relocation(s) unchecked
+// What it does: Script command: turns argument 2 into a number and calls the method at 0x005F1A80 on its object with it.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_005F0540.cpp --va 0x005F0540 --bin pc --match sub_005F0540
+// bin: pc
+// va: 0x005F0540
+// what: Script command: turns argument 2 into a number and calls the method at 0x005F1A80 on its object with it.
+// unit: not known; script command wrapper, same text under both PC rows
+// tool: claude-fable-5-2
+
+extern "C" __declspec(dllimport) int __cdecl atoi(const char* text);
+
+class Class_005F0540
+{
+public:
+    void sub_005F1A80(int value);
+};
+
+void __cdecl sub_005F0540(Class_005F0540* object, int argc, const char** argv)
+{
+    object->sub_005F1A80(atoi(argv[2]));
+}
+
 // ============================================================================
 // [VERIFIED] sub_005F0560 (0x005F0560, 386 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -223742,7 +226199,31 @@ void __cdecl sub_006087D0(Object* object)
     object->sub_00609970();
 }
 
-// [TODO] 0x006087E0 sub_006087E0 (28 B)
+// ============================================================================
+// [VERIFIED] sub_006087E0 (0x006087E0, 28 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 1 external relocation(s) unchecked
+// What it does: Script command: turns argument 2 into a number and calls the method at 0x0060A740 on its object with it.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_006087E0.cpp --va 0x006087E0 --bin pc --match sub_006087E0
+// bin: pc
+// va: 0x006087E0
+// what: Script command: turns argument 2 into a number and calls the method at 0x0060A740 on its object with it.
+// unit: not known; script command wrapper, same text under both PC rows
+// tool: claude-fable-5-2
+
+extern "C" __declspec(dllimport) int __cdecl atoi(const char* text);
+
+class Class_006087E0
+{
+public:
+    void sub_0060A740(int value);
+};
+
+void __cdecl sub_006087E0(Class_006087E0* object, int argc, const char** argv)
+{
+    object->sub_0060A740(atoi(argv[2]));
+}
+
 // ============================================================================
 // [VERIFIED] sub_00608800 (0x00608800, 29 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -223797,7 +226278,38 @@ void __cdecl sub_00608820(int a1, int a2, int a3)
     ((Object*)a1)->sub_0060A780(sub_006DC230(*(int*)(a3 + 8), 0));
 }
 
-// [TODO] 0x00608840 sub_00608840 (35 B)
+// ============================================================================
+// [VERIFIED] sub_00608840 (0x00608840, 35 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0043BFA0 (PC 0x0043BFA0), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00608840.cpp --va 0x00608840 --bin pc --match 'Graph_AddKey'
+// bin: pc
+// va: 0x00608840
+// what: Script command Graph_AddKey: turns its third text argument into a number and hands it to 0x26720 of the object.
+// how: twin
+// unit: same source as xb 0x00026820 (xb_00026820): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Fable 5.2 (from the bytes, by its verified twin) (the xb match), carried over by port_twins.py
+
+extern "C" double __cdecl sub_004C0880(const char* text);  // text to number
+
+class Class_0060A800
+{
+public:
+    void sub_0060A800(float value);
+};
+
+namespace Script {
+
+void __cdecl Graph_AddKey(Class_0060A800* object, int argc, const char** argv)
+{
+    float value = (float)sub_004C0880(argv[2]);
+    object->sub_0060A800(value);
+}
+
+}
+
 // ============================================================================
 // [VERIFIED] sub_00608870 (0x00608870, 37 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -224800,7 +227312,31 @@ void __cdecl sub_00609420(Object* object)
     object->sub_0060F3C0();
 }
 
-// [TODO] 0x00609430 sub_00609430 (28 B)
+// ============================================================================
+// [VERIFIED] sub_00609430 (0x00609430, 28 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 1 external relocation(s) unchecked
+// What it does: Script command: turns argument 2 into a number and calls the method at 0x0060DF20 on its object with it.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00609430.cpp --va 0x00609430 --bin pc --match sub_00609430
+// bin: pc
+// va: 0x00609430
+// what: Script command: turns argument 2 into a number and calls the method at 0x0060DF20 on its object with it.
+// unit: not known; script command wrapper, same text under both PC rows
+// tool: claude-fable-5-2
+
+extern "C" __declspec(dllimport) int __cdecl atoi(const char* text);
+
+class Class_00609430
+{
+public:
+    void sub_0060DF20(int value);
+};
+
+void __cdecl sub_00609430(Class_00609430* object, int argc, const char** argv)
+{
+    object->sub_0060DF20(atoi(argv[2]));
+}
+
 // ============================================================================
 // [VERIFIED] sub_00609450 (0x00609450, 9 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -224817,7 +227353,31 @@ void __cdecl sub_00609450(Object* object)
     object->sub_0060D880();
 }
 
-// [TODO] 0x00609460 sub_00609460 (28 B)
+// ============================================================================
+// [VERIFIED] sub_00609460 (0x00609460, 28 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 1 external relocation(s) unchecked
+// What it does: Script command: turns argument 2 into a number and calls the method at 0x0060E150 on its object with it.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00609460.cpp --va 0x00609460 --bin pc --match sub_00609460
+// bin: pc
+// va: 0x00609460
+// what: Script command: turns argument 2 into a number and calls the method at 0x0060E150 on its object with it.
+// unit: not known; script command wrapper, same text under both PC rows
+// tool: claude-fable-5-2
+
+extern "C" __declspec(dllimport) int __cdecl atoi(const char* text);
+
+class Class_00609460
+{
+public:
+    void sub_0060E150(int value);
+};
+
+void __cdecl sub_00609460(Class_00609460* object, int argc, const char** argv)
+{
+    object->sub_0060E150(atoi(argv[2]));
+}
+
 // ============================================================================
 // [VERIFIED] sub_00609480 (0x00609480, 9 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -224834,7 +227394,31 @@ void __cdecl sub_00609480(Object* object)
     object->sub_0060DEB0();
 }
 
-// [TODO] 0x00609490 sub_00609490 (28 B)
+// ============================================================================
+// [VERIFIED] sub_00609490 (0x00609490, 28 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 1 external relocation(s) unchecked
+// What it does: Script command: turns argument 2 into a number and calls the method at 0x0060DEE0 on its object with it.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00609490.cpp --va 0x00609490 --bin pc --match sub_00609490
+// bin: pc
+// va: 0x00609490
+// what: Script command: turns argument 2 into a number and calls the method at 0x0060DEE0 on its object with it.
+// unit: not known; script command wrapper, same text under both PC rows
+// tool: claude-fable-5-2
+
+extern "C" __declspec(dllimport) int __cdecl atoi(const char* text);
+
+class Class_00609490
+{
+public:
+    void sub_0060DEE0(int value);
+};
+
+void __cdecl sub_00609490(Class_00609490* object, int argc, const char** argv)
+{
+    object->sub_0060DEE0(atoi(argv[2]));
+}
+
 // ============================================================================
 // [VERIFIED] sub_006094B0 (0x006094B0, 9 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -224851,7 +227435,31 @@ void __cdecl sub_006094B0(Object* object)
     object->sub_0060D870();
 }
 
-// [TODO] 0x006094C0 sub_006094C0 (28 B)
+// ============================================================================
+// [VERIFIED] sub_006094C0 (0x006094C0, 28 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 1 external relocation(s) unchecked
+// What it does: Script command: turns argument 2 into a number and calls the method at 0x0060E110 on its object with it.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_006094C0.cpp --va 0x006094C0 --bin pc --match sub_006094C0
+// bin: pc
+// va: 0x006094C0
+// what: Script command: turns argument 2 into a number and calls the method at 0x0060E110 on its object with it.
+// unit: not known; script command wrapper, same text under both PC rows
+// tool: claude-fable-5-2
+
+extern "C" __declspec(dllimport) int __cdecl atoi(const char* text);
+
+class Class_006094C0
+{
+public:
+    void sub_0060E110(int value);
+};
+
+void __cdecl sub_006094C0(Class_006094C0* object, int argc, const char** argv)
+{
+    object->sub_0060E110(atoi(argv[2]));
+}
+
 // ============================================================================
 // [VERIFIED] sub_006094E0 (0x006094E0, 27 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -228538,7 +231146,32 @@ int SpriteParticleEmitter::vfunc_19()
 
 }
 
-// [TODO] 0x0060D890 sub_0060D890 (19 B)
+// ============================================================================
+// [VERIFIED] sub_0060D890 (0x0060D890, 19 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Stores the float at +0x178 times 0.00872664619 in the float at +0x17C.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0060D890.cpp --va 0x0060D890 --bin pc --match sub_0060D890
+// bin: pc
+// va: 0x0060D890
+// what: Stores the float at +0x178 times 0.00872664619 in the float at +0x17C.
+// unit: not known; a function this small reads the same under both PC rows
+// tool: claude-fable-5-2
+
+class Class_0060D890
+{
+public:
+    char m_Pad00[0x178];
+    float m_Field178;
+    float m_Field17C;
+    void sub_0060D890();
+};
+
+void Class_0060D890::sub_0060D890()
+{
+    m_Field17C = m_Field178 * 0.00872664619f;
+}
+
 // ============================================================================
 // [VERIFIED] MountedWeaponStateProp::vfunc_32 (0x0060D8B0, 5 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -254048,7 +256681,31 @@ void MortarTemplate::vfunc_04(int a1)
     m_Field24.sub_004AC230();
 }
 
-// [TODO] 0x00630A60 sub_00630A60 (8 B)
+// ============================================================================
+// [VERIFIED] sub_00630A60 (0x00630A60, 8 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Adds 1 to the 4-byte member at +0x154.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00630A60.cpp --va 0x00630A60 --bin pc --match sub_00630A60
+// bin: pc
+// va: 0x00630A60
+// what: Adds 1 to the 4-byte member at +0x154.
+// unit: not known; a function this small reads the same under both PC rows
+// tool: claude-fable-5-2
+
+class Class_00630A60
+{
+public:
+    char m_Pad00[0x154];
+    int m_Field154;
+    void sub_00630A60();
+};
+
+void Class_00630A60::sub_00630A60()
+{
+    m_Field154 += 1;
+}
+
 // [TODO] 0x00630A70 sub_00630A70 (88 B)
 // ============================================================================
 // [VERIFIED] StatePropTemplate::vfunc_00 (0x00630AD0, 6 B)
@@ -257591,7 +260248,38 @@ int Class_006351D0::sub_006351D0()
 }
 
 // [TODO] 0x006351E0 sub_006351E0 (115 B)
-// [TODO] 0x00635270 sub_00635270 (35 B)
+// ============================================================================
+// [VERIFIED] sub_00635270 (0x00635270, 35 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0056B630 (PC 0x0056B630), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00635270.cpp --va 0x00635270 --bin pc --match 'NISCamera_SetCollision'
+// bin: pc
+// va: 0x00635270
+// what: Script command NISCamera_SetCollision: turns its third text argument into true or false and hands it to 0x15A660 of the object.
+// how: twin
+// unit: same source as xb 0x0015D430 (xb_0015D430): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Fable 5.2 (from the bytes, by its verified twin) (the xb match), carried over by port_twins.py
+
+extern "C" bool __cdecl sub_004C05C0(const char* text);   // text to true / false
+
+class Class_00636A30
+{
+public:
+    void sub_00636A30(bool value);
+};
+
+namespace Script {
+
+void __cdecl NISCamera_SetCollision(Class_00636A30* object, int argc, const char** argv)
+{
+    bool value = sub_004C05C0(argv[2]);
+    object->sub_00636A30(value);
+}
+
+}
+
 // [TODO] 0x006352A0 sub_006352A0 (70 B)
 // ============================================================================
 // [VERIFIED] sub_006352F0 (0x006352F0, 22 B)
@@ -261423,7 +264111,31 @@ int Class_0063B3B0::sub_0063B3B0()
     return m_Field108;
 }
 
-// [TODO] 0x0063B3C0 sub_0063B3C0 (8 B)
+// ============================================================================
+// [VERIFIED] sub_0063B3C0 (0x0063B3C0, 8 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Adds 1 to the 4-byte member at +0x108.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0063B3C0.cpp --va 0x0063B3C0 --bin pc --match sub_0063B3C0
+// bin: pc
+// va: 0x0063B3C0
+// what: Adds 1 to the 4-byte member at +0x108.
+// unit: not known; a function this small reads the same under both PC rows
+// tool: claude-fable-5-2
+
+class Class_0063B3C0
+{
+public:
+    char m_Pad00[0x108];
+    int m_Field108;
+    void sub_0063B3C0();
+};
+
+void Class_0063B3C0::sub_0063B3C0()
+{
+    m_Field108 += 1;
+}
+
 // [TODO] 0x0063B3D0 sub_0063B3D0 (121 B)
 // ============================================================================
 // [VERIFIED] sub_0063B450 (0x0063B450, 16 B)
@@ -265056,7 +267768,32 @@ void Class_00642200::sub_00642200()
     sub_0063F040();
 }
 
-// [TODO] 0x00642210 sub_00642210 (23 B)
+// ============================================================================
+// [VERIFIED] sub_00642210 (0x00642210, 23 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_00642300 (PC 0x00642300), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00642210.cpp --va 0x00642210 --bin pc --match 'MGM_VisibilitySetTimeToEscapeCops'
+// bin: pc
+// va: 0x00642210
+// what: Script command MGM_VisibilitySetTimeToEscapeCops: turns its text argument into a number (0x99E50) and hands it to 0x21F9E0.
+// how: twin
+// unit: byte twin of xb 0x00222BC0 (xb_00222BC0): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Fable 5.2 (from the bytes, by its verified twin) (the xb match), carried over by port_twins.py
+
+extern "C" double __cdecl sub_004C0880(const char* text);  // text to number
+extern "C" void __cdecl sub_0063F030(float value);
+
+namespace Script {
+
+void __cdecl MGM_VisibilitySetTimeToEscapeCops(int a1, int argc, const char** argv)
+{
+    sub_0063F030((float)sub_004C0880(argv[1]));
+}
+
+}
+
 // ============================================================================
 // [VERIFIED] sub_00642230 (0x00642230, 5 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -265080,7 +267817,26 @@ void Class_00642230::sub_00642230()
     sub_0063F7B0();
 }
 
-// [TODO] 0x00642240 sub_00642240 (24 B)
+// ============================================================================
+// [VERIFIED] sub_00642240 (0x00642240, 24 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 1 external relocation(s) unchecked
+// What it does: Script command: turns its first argument into a number and hands it to 0x006406F0.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00642240.cpp --va 0x00642240 --bin pc --match sub_00642240
+// bin: pc
+// va: 0x00642240
+// what: Script command: turns its first argument into a number and hands it to 0x006406F0.
+// unit: not known; script command wrapper, same text under both PC rows
+// tool: claude-fable-5-2
+
+extern "C" __declspec(dllimport) int __cdecl atoi(const char* text);
+void __cdecl sub_006406F0(int value);
+
+void __cdecl sub_00642240(void* object, int argc, const char** argv)
+{
+    sub_006406F0(atoi(argv[1]));
+}
+
 // ============================================================================
 // [VERIFIED] sub_00642260 (0x00642260, 5 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -265356,7 +268112,26 @@ void __cdecl sub_00642480(int a1, int a2, int a3)
 }
 
 // [TODO] 0x00642490 sub_00642490 (72 B)
-// [TODO] 0x006424E0 sub_006424E0 (24 B)
+// ============================================================================
+// [VERIFIED] sub_006424E0 (0x006424E0, 24 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 1 external relocation(s) unchecked
+// What it does: Script command: turns its first argument into a number and hands it to 0x0063F390.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_006424E0.cpp --va 0x006424E0 --bin pc --match sub_006424E0
+// bin: pc
+// va: 0x006424E0
+// what: Script command: turns its first argument into a number and hands it to 0x0063F390.
+// unit: not known; script command wrapper, same text under both PC rows
+// tool: claude-fable-5-2
+
+extern "C" __declspec(dllimport) int __cdecl atoi(const char* text);
+void __cdecl sub_0063F390(int value);
+
+void __cdecl sub_006424E0(void* object, int argc, const char** argv)
+{
+    sub_0063F390(atoi(argv[1]));
+}
+
 // ============================================================================
 // [VERIFIED] sub_00642500 (0x00642500, 23 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -270841,8 +273616,56 @@ int d3dExtFramebufferEffects::vfunc_10(int a1, int a2, int a3)
 }
 
 // [TODO] 0x00649FC0 sub_00649FC0 (127 B)
-// [TODO] 0x0064A040 pure3d::d3dExtFramebufferEffects::vfunc_12 (13 B)
-// [TODO] 0x0064A050 pure3d::d3dExtFramebufferEffects::vfunc_15 (13 B)
+// ============================================================================
+// [VERIFIED] pure3d::d3dExtFramebufferEffects::vfunc_12 (0x0064A040, 13 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Stores its one-byte argument in the member at +0xD9.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0064A040.cpp --va 0x0064A040 --bin pc --match sub_0064A040
+// bin: pc
+// va: 0x0064A040
+// what: Stores its one-byte argument in the member at +0xD9.
+// unit: not known; a function this small reads the same under both PC rows
+// tool: claude-fable-5-2
+
+class Class_0064A040
+{
+public:
+    char m_Pad00[0xD9];
+    bool m_FieldD9;
+    void sub_0064A040(bool value);
+};
+
+void Class_0064A040::sub_0064A040(bool value)
+{
+    m_FieldD9 = value;
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::d3dExtFramebufferEffects::vfunc_15 (0x0064A050, 13 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Stores its one-byte argument in the member at +0x13C.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0064A050.cpp --va 0x0064A050 --bin pc --match sub_0064A050
+// bin: pc
+// va: 0x0064A050
+// what: Stores its one-byte argument in the member at +0x13C.
+// unit: not known; a function this small reads the same under both PC rows
+// tool: claude-fable-5-2
+
+class Class_0064A050
+{
+public:
+    char m_Pad00[0x13C];
+    bool m_Field13C;
+    void sub_0064A050(bool value);
+};
+
+void Class_0064A050::sub_0064A050(bool value)
+{
+    m_Field13C = value;
+}
+
 // [TODO] 0x0064A060 sub_0064A060 (501 B)
 // [TODO] 0x0064A260 sub_0064A260 (1885 B)
 // [TODO] 0x0064A9C0 sub_0064A9C0 (177 B)
@@ -274696,7 +277519,37 @@ Class_0064D960* Class_0064D960::sub_0064D960()
 }
 
 // [TODO] 0x0064D9A0 sub_0064D9A0 (136 B)
-// [TODO] 0x0064DA30 pure3d::d3dExtDisplayUserSettings::vfunc_05 (8 B)
+// ============================================================================
+// [VERIFIED] pure3d::d3dExtDisplayUserSettings::vfunc_05 (0x0064DA30, 8 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Calls 0x006540E0 on the object the member at +0x20 points to.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0064DA30.cpp --va 0x0064DA30 --bin pc --match sub_0064DA30
+// bin: pc
+// va: 0x0064DA30
+// what: Calls 0x006540E0 on the object the member at +0x20 points to.
+// unit: not known; a function this small reads the same under both PC rows
+// tool: claude-fable-5-2
+
+class Class_0064DA30_Target
+{
+public:
+    void sub_006540E0();
+};
+
+class Class_0064DA30
+{
+public:
+    char m_Pad00[0x20];
+    Class_0064DA30_Target* m_Field20;
+    void sub_0064DA30();
+};
+
+void Class_0064DA30::sub_0064DA30()
+{
+    m_Field20->sub_006540E0();
+}
+
 // [TODO] 0x0064DA40 pure3d::d3dExtDisplayUserSettings::vfunc_03 (74 B)
 // [TODO] 0x0064DA90 pure3d::d3dExtDisplayUserSettings::vfunc_06 (79 B)
 // ============================================================================
@@ -274765,7 +277618,148 @@ void d3dExtGammaControl::vfunc_02()
 }
 
 // [TODO] 0x0064DB00 pure3d::d3dExtAntialiasControl::vfunc_01 (35 B)
-// [TODO] 0x0064DB30 pure3d::d3dExtAntialiasControl::vfunc_02 (11 B)
+// ============================================================================
+// [VERIFIED] pure3d::d3dExtAntialiasControl::vfunc_02 (0x0064DB30, 11 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Calls virtual method 111 of the object the member at +0x4 points to.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0064DB30.cpp --va 0x0064DB30 --bin pc --match sub_0064DB30
+// bin: pc
+// va: 0x0064DB30
+// what: Calls virtual method 111 of the object the member at +0x4 points to.
+// unit: not known; a function this small reads the same under both PC rows
+// tool: claude-fable-5-2
+
+class Class_0064DB30_Target
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual void vfunc_44();
+    virtual void vfunc_45();
+    virtual void vfunc_46();
+    virtual void vfunc_47();
+    virtual void vfunc_48();
+    virtual void vfunc_49();
+    virtual void vfunc_50();
+    virtual void vfunc_51();
+    virtual void vfunc_52();
+    virtual void vfunc_53();
+    virtual void vfunc_54();
+    virtual void vfunc_55();
+    virtual void vfunc_56();
+    virtual void vfunc_57();
+    virtual void vfunc_58();
+    virtual void vfunc_59();
+    virtual void vfunc_60();
+    virtual void vfunc_61();
+    virtual void vfunc_62();
+    virtual void vfunc_63();
+    virtual void vfunc_64();
+    virtual void vfunc_65();
+    virtual void vfunc_66();
+    virtual void vfunc_67();
+    virtual void vfunc_68();
+    virtual void vfunc_69();
+    virtual void vfunc_70();
+    virtual void vfunc_71();
+    virtual void vfunc_72();
+    virtual void vfunc_73();
+    virtual void vfunc_74();
+    virtual void vfunc_75();
+    virtual void vfunc_76();
+    virtual void vfunc_77();
+    virtual void vfunc_78();
+    virtual void vfunc_79();
+    virtual void vfunc_80();
+    virtual void vfunc_81();
+    virtual void vfunc_82();
+    virtual void vfunc_83();
+    virtual void vfunc_84();
+    virtual void vfunc_85();
+    virtual void vfunc_86();
+    virtual void vfunc_87();
+    virtual void vfunc_88();
+    virtual void vfunc_89();
+    virtual void vfunc_90();
+    virtual void vfunc_91();
+    virtual void vfunc_92();
+    virtual void vfunc_93();
+    virtual void vfunc_94();
+    virtual void vfunc_95();
+    virtual void vfunc_96();
+    virtual void vfunc_97();
+    virtual void vfunc_98();
+    virtual void vfunc_99();
+    virtual void vfunc_100();
+    virtual void vfunc_101();
+    virtual void vfunc_102();
+    virtual void vfunc_103();
+    virtual void vfunc_104();
+    virtual void vfunc_105();
+    virtual void vfunc_106();
+    virtual void vfunc_107();
+    virtual void vfunc_108();
+    virtual void vfunc_109();
+    virtual void vfunc_110();
+    virtual void vfunc_111();
+};
+
+class Class_0064DB30
+{
+public:
+    char m_Pad00[0x4];
+    Class_0064DB30_Target* m_Field04;
+    void sub_0064DB30();
+};
+
+void Class_0064DB30::sub_0064DB30()
+{
+    m_Field04->vfunc_111();
+}
+
 // [TODO] 0x0064DB40 pure3d::d3dExtAntialiasControl::vfunc_03 (34 B)
 // [TODO] 0x0064DB70 pure3d::d3dExtAntialiasControl::vfunc_04 (14 B)
 // ============================================================================
@@ -274796,7 +277790,171 @@ int d3dExtHardwareSkinning::vfunc_01(int a1)
 
 // [TODO] 0x0064DB90 pure3d::d3dExtHardwareSkinning::vfunc_05 (115 B)
 // [TODO] 0x0064DC10 pure3d::d3dExtHardwareSkinning::vfunc_07 (179 B)
-// [TODO] 0x0064DCD0 pure3d::d3dExtVertexProgram::vfunc_03 (11 B)
+// ============================================================================
+// [VERIFIED] pure3d::d3dExtVertexProgram::vfunc_03 (0x0064DCD0, 11 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Calls virtual method 134 of the object the member at +0x4 points to.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0064DCD0.cpp --va 0x0064DCD0 --bin pc --match sub_0064DCD0
+// bin: pc
+// va: 0x0064DCD0
+// what: Calls virtual method 134 of the object the member at +0x4 points to.
+// unit: not known; a function this small reads the same under both PC rows
+// tool: claude-fable-5-2
+
+class Class_0064DCD0_Target
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual void vfunc_44();
+    virtual void vfunc_45();
+    virtual void vfunc_46();
+    virtual void vfunc_47();
+    virtual void vfunc_48();
+    virtual void vfunc_49();
+    virtual void vfunc_50();
+    virtual void vfunc_51();
+    virtual void vfunc_52();
+    virtual void vfunc_53();
+    virtual void vfunc_54();
+    virtual void vfunc_55();
+    virtual void vfunc_56();
+    virtual void vfunc_57();
+    virtual void vfunc_58();
+    virtual void vfunc_59();
+    virtual void vfunc_60();
+    virtual void vfunc_61();
+    virtual void vfunc_62();
+    virtual void vfunc_63();
+    virtual void vfunc_64();
+    virtual void vfunc_65();
+    virtual void vfunc_66();
+    virtual void vfunc_67();
+    virtual void vfunc_68();
+    virtual void vfunc_69();
+    virtual void vfunc_70();
+    virtual void vfunc_71();
+    virtual void vfunc_72();
+    virtual void vfunc_73();
+    virtual void vfunc_74();
+    virtual void vfunc_75();
+    virtual void vfunc_76();
+    virtual void vfunc_77();
+    virtual void vfunc_78();
+    virtual void vfunc_79();
+    virtual void vfunc_80();
+    virtual void vfunc_81();
+    virtual void vfunc_82();
+    virtual void vfunc_83();
+    virtual void vfunc_84();
+    virtual void vfunc_85();
+    virtual void vfunc_86();
+    virtual void vfunc_87();
+    virtual void vfunc_88();
+    virtual void vfunc_89();
+    virtual void vfunc_90();
+    virtual void vfunc_91();
+    virtual void vfunc_92();
+    virtual void vfunc_93();
+    virtual void vfunc_94();
+    virtual void vfunc_95();
+    virtual void vfunc_96();
+    virtual void vfunc_97();
+    virtual void vfunc_98();
+    virtual void vfunc_99();
+    virtual void vfunc_100();
+    virtual void vfunc_101();
+    virtual void vfunc_102();
+    virtual void vfunc_103();
+    virtual void vfunc_104();
+    virtual void vfunc_105();
+    virtual void vfunc_106();
+    virtual void vfunc_107();
+    virtual void vfunc_108();
+    virtual void vfunc_109();
+    virtual void vfunc_110();
+    virtual void vfunc_111();
+    virtual void vfunc_112();
+    virtual void vfunc_113();
+    virtual void vfunc_114();
+    virtual void vfunc_115();
+    virtual void vfunc_116();
+    virtual void vfunc_117();
+    virtual void vfunc_118();
+    virtual void vfunc_119();
+    virtual void vfunc_120();
+    virtual void vfunc_121();
+    virtual void vfunc_122();
+    virtual void vfunc_123();
+    virtual void vfunc_124();
+    virtual void vfunc_125();
+    virtual void vfunc_126();
+    virtual void vfunc_127();
+    virtual void vfunc_128();
+    virtual void vfunc_129();
+    virtual void vfunc_130();
+    virtual void vfunc_131();
+    virtual void vfunc_132();
+    virtual void vfunc_133();
+    virtual void vfunc_134();
+};
+
+class Class_0064DCD0
+{
+public:
+    char m_Pad00[0x4];
+    Class_0064DCD0_Target* m_Field04;
+    void sub_0064DCD0();
+};
+
+void Class_0064DCD0::sub_0064DCD0()
+{
+    m_Field04->vfunc_134();
+}
+
 // [TODO] 0x0064DCE0 pure3d::d3dExtVertexProgram::vfunc_02 (74 B)
 // [TODO] 0x0064DD30 pure3d::d3dExtVertexProgram::vfunc_04 (38 B)
 // ============================================================================
@@ -275330,9 +278488,57 @@ d3dContext* d3dContext::vfunc_03(int a1)
 }
 
 // [TODO] 0x00651BE0 pure3d::d3dExtFramebufferEffects::vfunc_17 (2258 B)
-// [TODO] 0x006524C0 sub_006524C0 (14 B)
+// ============================================================================
+// [VERIFIED] sub_006524C0 (0x006524C0, 14 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Stores in the byte at +0x28 whether its argument differs from 0.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_006524C0.cpp --va 0x006524C0 --bin pc --match sub_006524C0
+// bin: pc
+// va: 0x006524C0
+// what: Stores in the byte at +0x28 whether its argument differs from 0.
+// unit: not known; a function this small reads the same under both PC rows
+// tool: claude-fable-5-2
+
+class Class_006524C0
+{
+public:
+    char m_Pad00[0x28];
+    bool m_Field28;
+    void sub_006524C0(int value);
+};
+
+void Class_006524C0::sub_006524C0(int value)
+{
+    m_Field28 = value != 0;
+}
+
 // [TODO] 0x006524D0 sub_006524D0 (15 B)
-// [TODO] 0x006524E0 sub_006524E0 (14 B)
+// ============================================================================
+// [VERIFIED] sub_006524E0 (0x006524E0, 14 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Stores in the byte at +0x7C whether its argument differs from 0.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_006524E0.cpp --va 0x006524E0 --bin pc --match sub_006524E0
+// bin: pc
+// va: 0x006524E0
+// what: Stores in the byte at +0x7C whether its argument differs from 0.
+// unit: not known; a function this small reads the same under both PC rows
+// tool: claude-fable-5-2
+
+class Class_006524E0
+{
+public:
+    char m_Pad00[0x7C];
+    bool m_Field7C;
+    void sub_006524E0(int value);
+};
+
+void Class_006524E0::sub_006524E0(int value)
+{
+    m_Field7C = value != 0;
+}
+
 // [TODO] 0x006524F0 sub_006524F0 (140 B)
 // ============================================================================
 // [VERIFIED] Animation360Action::vfunc_14 (0x00652580, 3 B)
@@ -275458,7 +278664,34 @@ void Class_00652650::sub_00652650(int a1)
 
 // [TODO] 0x00652660 sub_00652660 (137 B)
 // [TODO] 0x006526F0 sub_006526F0 (19 B)
-// [TODO] 0x00652710 sub_00652710 (15 B)
+// ============================================================================
+// [VERIFIED] sub_00652710 (0x00652710, 15 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Stores its argument at +0x6C, then calls 0x006525C0.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00652710.cpp --va 0x00652710 --bin pc --match sub_00652710
+// bin: pc
+// va: 0x00652710
+// what: Stores its argument at +0x6C, then calls 0x006525C0.
+// unit: not known; a function this small reads the same under both PC rows
+// tool: claude-fable-5-2
+
+void __cdecl sub_006525C0();
+
+class Class_00652710
+{
+public:
+    char m_Pad00[0x6C];
+    int m_Field6C;
+    void sub_00652710(int value);
+};
+
+void Class_00652710::sub_00652710(int value)
+{
+    m_Field6C = value;
+    sub_006525C0();
+}
+
 // ============================================================================
 // [VERIFIED] sub_00652720 (0x00652720, 15 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -275485,7 +278718,34 @@ void Class_00652720::sub_00652720(int a1)
     sub_006525C0();
 }
 
-// [TODO] 0x00652730 sub_00652730 (15 B)
+// ============================================================================
+// [VERIFIED] sub_00652730 (0x00652730, 15 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Stores its argument at +0x68, then calls 0x006525C0.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00652730.cpp --va 0x00652730 --bin pc --match sub_00652730
+// bin: pc
+// va: 0x00652730
+// what: Stores its argument at +0x68, then calls 0x006525C0.
+// unit: not known; a function this small reads the same under both PC rows
+// tool: claude-fable-5-2
+
+void __cdecl sub_006525C0();
+
+class Class_00652730
+{
+public:
+    char m_Pad00[0x68];
+    int m_Field68;
+    void sub_00652730(int value);
+};
+
+void Class_00652730::sub_00652730(int value)
+{
+    m_Field68 = value;
+    sub_006525C0();
+}
+
 // ============================================================================
 // [VERIFIED] sub_00652740 (0x00652740, 15 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -275756,13 +279016,181 @@ int d3dDisplay::vfunc_08()
 
 }
 
-// [TODO] 0x00652DD0 pure3d::d3dDisplay::vfunc_13 (7 B)
-// [TODO] 0x00652DE0 pure3d::d3dDisplay::vfunc_14 (7 B)
-// [TODO] 0x00652DF0 pure3d::d3dDisplay::vfunc_35 (13 B)
-// [TODO] 0x00652E00 pure3d::d3dDisplay::vfunc_36 (13 B)
-// [TODO] 0x00652E10 pure3d::d3dDisplay::vfunc_15 (7 B)
-// [TODO] 0x00652E20 pure3d::d3dDisplay::vfunc_16 (7 B)
-// [TODO] 0x00652E30 pure3d::d3dDisplay::vfunc_17 (7 B)
+// ============================================================================
+// [VERIFIED] pure3d::d3dDisplay::vfunc_13 (0x00652DD0, 7 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Returns the 4-byte member at +0x1E8.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00652DD0.cpp --va 0x00652DD0 --bin pc --match sub_00652DD0
+// bin: pc
+// va: 0x00652DD0
+// what: Returns the 4-byte member at +0x1E8.
+// unit: not known; a function this small reads the same under both PC rows
+// tool: claude-fable-5-2
+
+class Class_00652DD0
+{
+public:
+    char m_Pad00[0x1E8];
+    int m_Field1E8;
+    int sub_00652DD0();
+};
+
+int Class_00652DD0::sub_00652DD0()
+{
+    return m_Field1E8;
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::d3dDisplay::vfunc_14 (0x00652DE0, 7 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Returns the 4-byte member at +0x1EC.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00652DE0.cpp --va 0x00652DE0 --bin pc --match sub_00652DE0
+// bin: pc
+// va: 0x00652DE0
+// what: Returns the 4-byte member at +0x1EC.
+// unit: not known; a function this small reads the same under both PC rows
+// tool: claude-fable-5-2
+
+class Class_00652DE0
+{
+public:
+    char m_Pad00[0x1EC];
+    int m_Field1EC;
+    int sub_00652DE0();
+};
+
+int Class_00652DE0::sub_00652DE0()
+{
+    return m_Field1EC;
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::d3dDisplay::vfunc_35 (0x00652DF0, 13 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Stores its argument in the 4-byte member at +0x1E8.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00652DF0.cpp --va 0x00652DF0 --bin pc --match sub_00652DF0
+// bin: pc
+// va: 0x00652DF0
+// what: Stores its argument in the 4-byte member at +0x1E8.
+// unit: not known; a function this small reads the same under both PC rows
+// tool: claude-fable-5-2
+
+class Class_00652DF0
+{
+public:
+    char m_Pad00[0x1E8];
+    int m_Field1E8;
+    void sub_00652DF0(int value);
+};
+
+void Class_00652DF0::sub_00652DF0(int value)
+{
+    m_Field1E8 = value;
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::d3dDisplay::vfunc_36 (0x00652E00, 13 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Stores its argument in the 4-byte member at +0x1EC.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00652E00.cpp --va 0x00652E00 --bin pc --match sub_00652E00
+// bin: pc
+// va: 0x00652E00
+// what: Stores its argument in the 4-byte member at +0x1EC.
+// unit: not known; a function this small reads the same under both PC rows
+// tool: claude-fable-5-2
+
+class Class_00652E00
+{
+public:
+    char m_Pad00[0x1EC];
+    int m_Field1EC;
+    void sub_00652E00(int value);
+};
+
+void Class_00652E00::sub_00652E00(int value)
+{
+    m_Field1EC = value;
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::d3dDisplay::vfunc_15 (0x00652E10, 7 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Returns the 4-byte member at +0x1F0.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00652E10.cpp --va 0x00652E10 --bin pc --match sub_00652E10
+// bin: pc
+// va: 0x00652E10
+// what: Returns the 4-byte member at +0x1F0.
+// unit: not known; a function this small reads the same under both PC rows
+// tool: claude-fable-5-2
+
+class Class_00652E10
+{
+public:
+    char m_Pad00[0x1F0];
+    int m_Field1F0;
+    int sub_00652E10();
+};
+
+int Class_00652E10::sub_00652E10()
+{
+    return m_Field1F0;
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::d3dDisplay::vfunc_16 (0x00652E20, 7 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Returns the 4-byte member at +0x1E4.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00652E20.cpp --va 0x00652E20 --bin pc --match sub_00652E20
+// bin: pc
+// va: 0x00652E20
+// what: Returns the 4-byte member at +0x1E4.
+// unit: not known; a function this small reads the same under both PC rows
+// tool: claude-fable-5-2
+
+class Class_00652E20
+{
+public:
+    char m_Pad00[0x1E4];
+    int m_Field1E4;
+    int sub_00652E20();
+};
+
+int Class_00652E20::sub_00652E20()
+{
+    return m_Field1E4;
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::d3dDisplay::vfunc_17 (0x00652E30, 7 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Returns the 4-byte member at +0x1DC.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00652E30.cpp --va 0x00652E30 --bin pc --match sub_00652E30
+// bin: pc
+// va: 0x00652E30
+// what: Returns the 4-byte member at +0x1DC.
+// unit: not known; a function this small reads the same under both PC rows
+// tool: claude-fable-5-2
+
+class Class_00652E30
+{
+public:
+    char m_Pad00[0x1DC];
+    int m_Field1DC;
+    int sub_00652E30();
+};
+
+int Class_00652E30::sub_00652E30()
+{
+    return m_Field1DC;
+}
+
 // ============================================================================
 // [VERIFIED] pure3d::d3dDisplay::vfunc_18 (0x00652E40, 7 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -275810,7 +279238,31 @@ int d3dDisplay::vfunc_18()
 
 // [TODO] 0x00652E50 sub_00652E50 (59 B)
 // [TODO] 0x00652E90 sub_00652E90 (183 B)
-// [TODO] 0x00652F50 pure3d::d3dDisplay::vfunc_05 (13 B)
+// ============================================================================
+// [VERIFIED] pure3d::d3dDisplay::vfunc_05 (0x00652F50, 13 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Stores its argument in the 4-byte member at +0x1C8.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00652F50.cpp --va 0x00652F50 --bin pc --match sub_00652F50
+// bin: pc
+// va: 0x00652F50
+// what: Stores its argument in the 4-byte member at +0x1C8.
+// unit: not known; a function this small reads the same under both PC rows
+// tool: claude-fable-5-2
+
+class Class_00652F50
+{
+public:
+    char m_Pad00[0x1C8];
+    int m_Field1C8;
+    void sub_00652F50(int value);
+};
+
+void Class_00652F50::sub_00652F50(int value)
+{
+    m_Field1C8 = value;
+}
+
 // [TODO] 0x00652F60 pure3d::d3dDisplay::vfunc_29 (19 B)
 // [TODO] 0x00652F80 pure3d::d3dDisplay::vfunc_09 (118 B)
 // [TODO] 0x00653000 pure3d::d3dDisplay::vfunc_11 (97 B)
@@ -275892,14 +279344,112 @@ int d3dDisplay::vfunc_22(int a1, int a2, int a3)
 }
 
 // [TODO] 0x006532F0 pure3d::d3dDisplay::vfunc_19 (10 B)
-// [TODO] 0x00653300 pure3d::d3dDisplay::vfunc_06 (7 B)
+// ============================================================================
+// [VERIFIED] pure3d::d3dDisplay::vfunc_06 (0x00653300, 7 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Returns the 4-byte member at +0x1C8.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00653300.cpp --va 0x00653300 --bin pc --match sub_00653300
+// bin: pc
+// va: 0x00653300
+// what: Returns the 4-byte member at +0x1C8.
+// unit: not known; a function this small reads the same under both PC rows
+// tool: claude-fable-5-2
+
+class Class_00653300
+{
+public:
+    char m_Pad00[0x1C8];
+    int m_Field1C8;
+    int sub_00653300();
+};
+
+int Class_00653300::sub_00653300()
+{
+    return m_Field1C8;
+}
+
 // [TODO] 0x00653310 sub_00653310 (39 B)
 // [TODO] 0x00653340 sub_00653340 (386 B)
 // [TODO] 0x006534D0 pure3d::d3dDisplay::vfunc_30 (78 B)
 // [TODO] 0x00653520 pure3d::d3dDisplay::vfunc_23 (7 B)
-// [TODO] 0x00653530 pure3d::d3dDisplay::vfunc_24 (7 B)
-// [TODO] 0x00653540 pure3d::d3dDisplay::vfunc_25 (13 B)
-// [TODO] 0x00653550 pure3d::d3dDisplay::vfunc_26 (13 B)
+// ============================================================================
+// [VERIFIED] pure3d::d3dDisplay::vfunc_24 (0x00653530, 7 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Returns the float member at +0x210.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00653530.cpp --va 0x00653530 --bin pc --match sub_00653530
+// bin: pc
+// va: 0x00653530
+// what: Returns the float member at +0x210.
+// unit: not known; a function this small reads the same under both PC rows
+// tool: claude-fable-5-2
+
+class Class_00653530
+{
+public:
+    char m_Pad00[0x210];
+    float m_Field210;
+    float sub_00653530();
+};
+
+float Class_00653530::sub_00653530()
+{
+    return m_Field210;
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::d3dDisplay::vfunc_25 (0x00653540, 13 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Returns the float at +0x21C divided by the float at +0x220.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00653540.cpp --va 0x00653540 --bin pc --match sub_00653540
+// bin: pc
+// va: 0x00653540
+// what: Returns the float at +0x21C divided by the float at +0x220.
+// unit: not known; a function this small reads the same under both PC rows
+// tool: claude-fable-5-2
+
+class Class_00653540
+{
+public:
+    char m_Pad00[0x21C];
+    float m_Field21C;
+    float m_Field220;
+    float sub_00653540();
+};
+
+float Class_00653540::sub_00653540()
+{
+    return m_Field21C / m_Field220;
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::d3dDisplay::vfunc_26 (0x00653550, 13 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Returns the float at +0x214 divided by the float at +0x218.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00653550.cpp --va 0x00653550 --bin pc --match sub_00653550
+// bin: pc
+// va: 0x00653550
+// what: Returns the float at +0x214 divided by the float at +0x218.
+// unit: not known; a function this small reads the same under both PC rows
+// tool: claude-fable-5-2
+
+class Class_00653550
+{
+public:
+    char m_Pad00[0x214];
+    float m_Field214;
+    float m_Field218;
+    float sub_00653550();
+};
+
+float Class_00653550::sub_00653550()
+{
+    return m_Field214 / m_Field218;
+}
+
 // [TODO] 0x00653560 sub_00653560 (2695 B)
 // [TODO] 0x00653FF0 pure3d::d3dDisplay::vfunc_31 (138 B)
 // [TODO] 0x00654080 pure3d::d3dDisplay::vfunc_07 (93 B)
@@ -276418,7 +279968,46 @@ d3dTexture* d3dTexture::vfunc_03(int a1)
 // [TODO] 0x00657BD0 pure3d::d3dPrimStream::vfunc_10 (73 B)
 // [TODO] 0x00657C20 sub_00657C20 (271 B)
 // [TODO] 0x00657D30 pure3d::d3dPrimStream::vfunc_15 (251 B)
-// [TODO] 0x00657E30 core::String::vfunc_13 (5 B)
+// ============================================================================
+// [VERIFIED] core::String::vfunc_13 (0x00657E30, 5 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Calls its own virtual method in slot 16 and returns what that returns.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00657E30.cpp --va 0x00657E30 --bin pc --match sub_00657E30
+// bin: pc
+// va: 0x00657E30
+// what: Calls its own virtual method in slot 16 and returns what that returns.
+// unit: not known; a function this small reads the same under both PC rows
+// tool: claude-fable-5-2
+
+class Class_00657E30
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    void sub_00657E30();
+};
+
+void Class_00657E30::sub_00657E30()
+{
+    vfunc_16();
+}
+
 // [TODO] 0x00657E40 pure3d::d3dPrimStream::vfunc_16 (356 B)
 // [TODO] 0x00657FB0 sub_00657FB0 (218 B)
 // ============================================================================
@@ -279990,7 +283579,38 @@ void pure3d::d3dContext::sub_006591C0(float* a, float* b, float* c, float* d)
 // [TODO] 0x006592E0 pure3d::d3dContext::vfunc_39 (113 B)
 // [TODO] 0x00659360 pure3d::d3dContext::vfunc_40 (72 B)
 // [TODO] 0x006593B0 pure3d::d3dContext::vfunc_41 (94 B)
-// [TODO] 0x00659410 pure3d::pddiBaseContext::vfunc_43 (19 B)
+// ============================================================================
+// [VERIFIED] pure3d::pddiBaseContext::vfunc_43 (0x00659410, 19 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Stores its argument at +0x3E4 of the object the member at +0x154 points to.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00659410.cpp --va 0x00659410 --bin pc --match sub_00659410
+// bin: pc
+// va: 0x00659410
+// what: Stores its argument at +0x3E4 of the object the member at +0x154 points to.
+// unit: not known; a function this small reads the same under both PC rows
+// tool: claude-fable-5-2
+
+class Class_00659410_Target
+{
+public:
+    char m_Pad00[0x3E4];
+    int m_Field3E4;
+};
+
+class Class_00659410
+{
+public:
+    char m_Pad00[0x154];
+    Class_00659410_Target* m_Field154;
+    void sub_00659410(int value);
+};
+
+void Class_00659410::sub_00659410(int value)
+{
+    m_Field154->m_Field3E4 = value;
+}
+
 // ============================================================================
 // [VERIFIED] pure3d::d3dContext::vfunc_44 (0x00659430, 21 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -282949,7 +286569,38 @@ void pure3d::d3dContext::sub_00659A40(int light, float a, float b, float c)
 }
 
 // [TODO] 0x00659A90 pure3d::d3dContext::vfunc_61 (106 B)
-// [TODO] 0x00659B00 pure3d::pddiBaseContext::vfunc_62 (16 B)
+// ============================================================================
+// [VERIFIED] pure3d::pddiBaseContext::vfunc_62 (0x00659B00, 16 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Stores its argument at +0x4 of the object the member at +0x150 points to.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00659B00.cpp --va 0x00659B00 --bin pc --match sub_00659B00
+// bin: pc
+// va: 0x00659B00
+// what: Stores its argument at +0x4 of the object the member at +0x150 points to.
+// unit: not known; a function this small reads the same under both PC rows
+// tool: claude-fable-5-2
+
+class Class_00659B00_Target
+{
+public:
+    char m_Pad00[0x4];
+    int m_Field04;
+};
+
+class Class_00659B00
+{
+public:
+    char m_Pad00[0x150];
+    Class_00659B00_Target* m_Field150;
+    void sub_00659B00(int value);
+};
+
+void Class_00659B00::sub_00659B00(int value)
+{
+    m_Field150->m_Field04 = value;
+}
+
 // ============================================================================
 // [VERIFIED] pure3d::d3dContext::vfunc_63 (0x00659B10, 10 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -283257,7 +286908,38 @@ void pure3d::d3dContext::sub_00659B60(unsigned char* a, unsigned char* b, unsign
     *d = m_Field150->m_Field1B;
 }
 
-// [TODO] 0x00659BB0 pure3d::pddiBaseContext::vfunc_66 (16 B)
+// ============================================================================
+// [VERIFIED] pure3d::pddiBaseContext::vfunc_66 (0x00659BB0, 16 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Stores its one-byte argument at +0x8 of the object the member at +0x150 points to.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00659BB0.cpp --va 0x00659BB0 --bin pc --match sub_00659BB0
+// bin: pc
+// va: 0x00659BB0
+// what: Stores its one-byte argument at +0x8 of the object the member at +0x150 points to.
+// unit: not known; a function this small reads the same under both PC rows
+// tool: claude-fable-5-2
+
+class Class_00659BB0_Target
+{
+public:
+    char m_Pad00[0x8];
+    bool m_Field08;
+};
+
+class Class_00659BB0
+{
+public:
+    char m_Pad00[0x150];
+    Class_00659BB0_Target* m_Field150;
+    void sub_00659BB0(bool value);
+};
+
+void Class_00659BB0::sub_00659BB0(bool value)
+{
+    m_Field150->m_Field08 = value;
+}
+
 // ============================================================================
 // [VERIFIED] pure3d::d3dContext::vfunc_67 (0x00659BC0, 10 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -283352,7 +287034,38 @@ bool d3dContext::vfunc_67()
 
 }
 
-// [TODO] 0x00659BD0 pure3d::pddiBaseContext::vfunc_68 (16 B)
+// ============================================================================
+// [VERIFIED] pure3d::pddiBaseContext::vfunc_68 (0x00659BD0, 16 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Stores its argument at +0xC of the object the member at +0x150 points to.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00659BD0.cpp --va 0x00659BD0 --bin pc --match sub_00659BD0
+// bin: pc
+// va: 0x00659BD0
+// what: Stores its argument at +0xC of the object the member at +0x150 points to.
+// unit: not known; a function this small reads the same under both PC rows
+// tool: claude-fable-5-2
+
+class Class_00659BD0_Target
+{
+public:
+    char m_Pad00[0xC];
+    int m_Field0C;
+};
+
+class Class_00659BD0
+{
+public:
+    char m_Pad00[0x150];
+    Class_00659BD0_Target* m_Field150;
+    void sub_00659BD0(int value);
+};
+
+void Class_00659BD0::sub_00659BD0(int value)
+{
+    m_Field150->m_Field0C = value;
+}
+
 // ============================================================================
 // [VERIFIED] pure3d::d3dContext::vfunc_69 (0x00659BE0, 10 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -283449,7 +287162,38 @@ int d3dContext::vfunc_69()
 
 }
 
-// [TODO] 0x00659BF0 pure3d::pddiBaseContext::vfunc_70 (16 B)
+// ============================================================================
+// [VERIFIED] pure3d::pddiBaseContext::vfunc_70 (0x00659BF0, 16 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Stores its one-byte argument at +0x10 of the object the member at +0x150 points to.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00659BF0.cpp --va 0x00659BF0 --bin pc --match sub_00659BF0
+// bin: pc
+// va: 0x00659BF0
+// what: Stores its one-byte argument at +0x10 of the object the member at +0x150 points to.
+// unit: not known; a function this small reads the same under both PC rows
+// tool: claude-fable-5-2
+
+class Class_00659BF0_Target
+{
+public:
+    char m_Pad00[0x10];
+    bool m_Field10;
+};
+
+class Class_00659BF0
+{
+public:
+    char m_Pad00[0x150];
+    Class_00659BF0_Target* m_Field150;
+    void sub_00659BF0(bool value);
+};
+
+void Class_00659BF0::sub_00659BF0(bool value)
+{
+    m_Field150->m_Field10 = value;
+}
+
 // ============================================================================
 // [VERIFIED] pure3d::d3dContext::vfunc_71 (0x00659C00, 10 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -283548,7 +287292,38 @@ bool d3dContext::vfunc_71()
 
 }
 
-// [TODO] 0x00659C10 pure3d::pddiBaseContext::vfunc_72 (16 B)
+// ============================================================================
+// [VERIFIED] pure3d::pddiBaseContext::vfunc_72 (0x00659C10, 16 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Stores its one-byte argument at +0x4 of the object the member at +0x15C points to.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00659C10.cpp --va 0x00659C10 --bin pc --match sub_00659C10
+// bin: pc
+// va: 0x00659C10
+// what: Stores its one-byte argument at +0x4 of the object the member at +0x15C points to.
+// unit: not known; a function this small reads the same under both PC rows
+// tool: claude-fable-5-2
+
+class Class_00659C10_Target
+{
+public:
+    char m_Pad00[0x4];
+    bool m_Field04;
+};
+
+class Class_00659C10
+{
+public:
+    char m_Pad00[0x15C];
+    Class_00659C10_Target* m_Field15C;
+    void sub_00659C10(bool value);
+};
+
+void Class_00659C10::sub_00659C10(bool value)
+{
+    m_Field15C->m_Field04 = value;
+}
+
 // ============================================================================
 // [VERIFIED] pure3d::d3dContext::vfunc_73 (0x00659C20, 10 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -283649,7 +287424,38 @@ bool d3dContext::vfunc_73()
 
 }
 
-// [TODO] 0x00659C30 pure3d::pddiBaseContext::vfunc_74 (16 B)
+// ============================================================================
+// [VERIFIED] pure3d::pddiBaseContext::vfunc_74 (0x00659C30, 16 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Stores its argument at +0x8 of the object the member at +0x15C points to.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00659C30.cpp --va 0x00659C30 --bin pc --match sub_00659C30
+// bin: pc
+// va: 0x00659C30
+// what: Stores its argument at +0x8 of the object the member at +0x15C points to.
+// unit: not known; a function this small reads the same under both PC rows
+// tool: claude-fable-5-2
+
+class Class_00659C30_Target
+{
+public:
+    char m_Pad00[0x8];
+    int m_Field08;
+};
+
+class Class_00659C30
+{
+public:
+    char m_Pad00[0x15C];
+    Class_00659C30_Target* m_Field15C;
+    void sub_00659C30(int value);
+};
+
+void Class_00659C30::sub_00659C30(int value)
+{
+    m_Field15C->m_Field08 = value;
+}
+
 // ============================================================================
 // [VERIFIED] pure3d::d3dContext::vfunc_75 (0x00659C40, 10 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -283752,7 +287558,38 @@ int d3dContext::vfunc_75()
 
 }
 
-// [TODO] 0x00659C50 pure3d::pddiBaseContext::vfunc_76 (16 B)
+// ============================================================================
+// [VERIFIED] pure3d::pddiBaseContext::vfunc_76 (0x00659C50, 16 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Stores its argument at +0xC of the object the member at +0x15C points to.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00659C50.cpp --va 0x00659C50 --bin pc --match sub_00659C50
+// bin: pc
+// va: 0x00659C50
+// what: Stores its argument at +0xC of the object the member at +0x15C points to.
+// unit: not known; a function this small reads the same under both PC rows
+// tool: claude-fable-5-2
+
+class Class_00659C50_Target
+{
+public:
+    char m_Pad00[0xC];
+    int m_Field0C;
+};
+
+class Class_00659C50
+{
+public:
+    char m_Pad00[0x15C];
+    Class_00659C50_Target* m_Field15C;
+    void sub_00659C50(int value);
+};
+
+void Class_00659C50::sub_00659C50(int value)
+{
+    m_Field15C->m_Field0C = value;
+}
+
 // ============================================================================
 // [VERIFIED] pure3d::d3dContext::vfunc_77 (0x00659C60, 10 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -283857,7 +287694,38 @@ int d3dContext::vfunc_77()
 
 }
 
-// [TODO] 0x00659C70 pure3d::pddiBaseContext::vfunc_78 (16 B)
+// ============================================================================
+// [VERIFIED] pure3d::pddiBaseContext::vfunc_78 (0x00659C70, 16 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Stores its argument at +0x10 of the object the member at +0x15C points to.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00659C70.cpp --va 0x00659C70 --bin pc --match sub_00659C70
+// bin: pc
+// va: 0x00659C70
+// what: Stores its argument at +0x10 of the object the member at +0x15C points to.
+// unit: not known; a function this small reads the same under both PC rows
+// tool: claude-fable-5-2
+
+class Class_00659C70_Target
+{
+public:
+    char m_Pad00[0x10];
+    int m_Field10;
+};
+
+class Class_00659C70
+{
+public:
+    char m_Pad00[0x15C];
+    Class_00659C70_Target* m_Field15C;
+    void sub_00659C70(int value);
+};
+
+void Class_00659C70::sub_00659C70(int value)
+{
+    m_Field15C->m_Field10 = value;
+}
+
 // ============================================================================
 // [VERIFIED] pure3d::d3dContext::vfunc_79 (0x00659C80, 10 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -283964,7 +287832,38 @@ int d3dContext::vfunc_79()
 
 }
 
-// [TODO] 0x00659C90 pure3d::pddiBaseContext::vfunc_80 (16 B)
+// ============================================================================
+// [VERIFIED] pure3d::pddiBaseContext::vfunc_80 (0x00659C90, 16 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Stores its argument at +0x14 of the object the member at +0x15C points to.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00659C90.cpp --va 0x00659C90 --bin pc --match sub_00659C90
+// bin: pc
+// va: 0x00659C90
+// what: Stores its argument at +0x14 of the object the member at +0x15C points to.
+// unit: not known; a function this small reads the same under both PC rows
+// tool: claude-fable-5-2
+
+class Class_00659C90_Target
+{
+public:
+    char m_Pad00[0x14];
+    int m_Field14;
+};
+
+class Class_00659C90
+{
+public:
+    char m_Pad00[0x15C];
+    Class_00659C90_Target* m_Field15C;
+    void sub_00659C90(int value);
+};
+
+void Class_00659C90::sub_00659C90(int value)
+{
+    m_Field15C->m_Field14 = value;
+}
+
 // ============================================================================
 // [VERIFIED] pure3d::d3dContext::vfunc_81 (0x00659CA0, 10 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -284265,7 +288164,38 @@ void pure3d::d3dContext::sub_00659CE0(int* a, int* b, int* c)
     *c = m_Field15C->m_Field20;
 }
 
-// [TODO] 0x00659D10 pure3d::pddiBaseContext::vfunc_84 (16 B)
+// ============================================================================
+// [VERIFIED] pure3d::pddiBaseContext::vfunc_84 (0x00659D10, 16 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Stores its argument at +0x14 of the object the member at +0x150 points to.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00659D10.cpp --va 0x00659D10 --bin pc --match sub_00659D10
+// bin: pc
+// va: 0x00659D10
+// what: Stores its argument at +0x14 of the object the member at +0x150 points to.
+// unit: not known; a function this small reads the same under both PC rows
+// tool: claude-fable-5-2
+
+class Class_00659D10_Target
+{
+public:
+    char m_Pad00[0x14];
+    int m_Field14;
+};
+
+class Class_00659D10
+{
+public:
+    char m_Pad00[0x150];
+    Class_00659D10_Target* m_Field150;
+    void sub_00659D10(int value);
+};
+
+void Class_00659D10::sub_00659D10(int value)
+{
+    m_Field150->m_Field14 = value;
+}
+
 // ============================================================================
 // [VERIFIED] pure3d::d3dContext::vfunc_85 (0x00659D20, 10 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -284378,7 +288308,38 @@ int d3dContext::vfunc_85()
 
 }
 
-// [TODO] 0x00659D30 pure3d::pddiBaseContext::vfunc_86 (16 B)
+// ============================================================================
+// [VERIFIED] pure3d::pddiBaseContext::vfunc_86 (0x00659D30, 16 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Stores its one-byte argument at +0x4 of the object the member at +0x158 points to.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00659D30.cpp --va 0x00659D30 --bin pc --match sub_00659D30
+// bin: pc
+// va: 0x00659D30
+// what: Stores its one-byte argument at +0x4 of the object the member at +0x158 points to.
+// unit: not known; a function this small reads the same under both PC rows
+// tool: claude-fable-5-2
+
+class Class_00659D30_Target
+{
+public:
+    char m_Pad00[0x4];
+    bool m_Field04;
+};
+
+class Class_00659D30
+{
+public:
+    char m_Pad00[0x158];
+    Class_00659D30_Target* m_Field158;
+    void sub_00659D30(bool value);
+};
+
+void Class_00659D30::sub_00659D30(bool value)
+{
+    m_Field158->m_Field04 = value;
+}
+
 // ============================================================================
 // [VERIFIED] pure3d::d3dContext::vfunc_87 (0x00659D40, 10 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -286877,7 +290838,31 @@ void* d3dSimpleShader::vfunc_04()
 
 }
 
-// [TODO] 0x0065B5F0 sub_0065B5F0 (17 B)
+// ============================================================================
+// [VERIFIED] sub_0065B5F0 (0x0065B5F0, 17 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Stores in the byte at +0x84 whether its argument differs from 0.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0065B5F0.cpp --va 0x0065B5F0 --bin pc --match sub_0065B5F0
+// bin: pc
+// va: 0x0065B5F0
+// what: Stores in the byte at +0x84 whether its argument differs from 0.
+// unit: not known; a function this small reads the same under both PC rows
+// tool: claude-fable-5-2
+
+class Class_0065B5F0
+{
+public:
+    char m_Pad00[0x84];
+    bool m_Field84;
+    void sub_0065B5F0(int value);
+};
+
+void Class_0065B5F0::sub_0065B5F0(int value)
+{
+    m_Field84 = value != 0;
+}
+
 // [TODO] 0x0065B610 pure3d::d3dSimpleShader::vfunc_24 (59 B)
 // ============================================================================
 // [VERIFIED] sub_0065B650 (0x0065B650, 10 B)
@@ -286915,8 +290900,56 @@ int __cdecl sub_0065B660(int a1)
     return a1;
 }
 
-// [TODO] 0x0065B670 sub_0065B670 (17 B)
-// [TODO] 0x0065B690 sub_0065B690 (17 B)
+// ============================================================================
+// [VERIFIED] sub_0065B670 (0x0065B670, 17 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Stores in the byte at +0x91 whether its argument differs from 0.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0065B670.cpp --va 0x0065B670 --bin pc --match sub_0065B670
+// bin: pc
+// va: 0x0065B670
+// what: Stores in the byte at +0x91 whether its argument differs from 0.
+// unit: not known; a function this small reads the same under both PC rows
+// tool: claude-fable-5-2
+
+class Class_0065B670
+{
+public:
+    char m_Pad00[0x91];
+    bool m_Field91;
+    void sub_0065B670(int value);
+};
+
+void Class_0065B670::sub_0065B670(int value)
+{
+    m_Field91 = value != 0;
+}
+
+// ============================================================================
+// [VERIFIED] sub_0065B690 (0x0065B690, 17 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Stores in the byte at +0x92 whether its argument differs from 0.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0065B690.cpp --va 0x0065B690 --bin pc --match sub_0065B690
+// bin: pc
+// va: 0x0065B690
+// what: Stores in the byte at +0x92 whether its argument differs from 0.
+// unit: not known; a function this small reads the same under both PC rows
+// tool: claude-fable-5-2
+
+class Class_0065B690
+{
+public:
+    char m_Pad00[0x92];
+    bool m_Field92;
+    void sub_0065B690(int value);
+};
+
+void Class_0065B690::sub_0065B690(int value)
+{
+    m_Field92 = value != 0;
+}
+
 // [TODO] 0x0065B6B0 sub_0065B6B0 (1371 B)
 // [TODO] 0x0065BC10 pure3d::d3dSimpleShader::vfunc_14 (38 B)
 // [TODO] 0x0065BC40 sub_0065BC40 (235 B)
@@ -287062,8 +291095,56 @@ pddiObject* pddiObject::vfunc_03(int a1)
 
 }
 
-// [TODO] 0x0065CA00 pure3d::d3dExtStaticShadowGen::vfunc_11 (7 B)
-// [TODO] 0x0065CA10 pure3d::d3dExtStaticShadowGen::vfunc_12 (13 B)
+// ============================================================================
+// [VERIFIED] pure3d::d3dExtStaticShadowGen::vfunc_11 (0x0065CA00, 7 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Returns the 4-byte member at +0xC4.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0065CA00.cpp --va 0x0065CA00 --bin pc --match sub_0065CA00
+// bin: pc
+// va: 0x0065CA00
+// what: Returns the 4-byte member at +0xC4.
+// unit: not known; a function this small reads the same under both PC rows
+// tool: claude-fable-5-2
+
+class Class_0065CA00
+{
+public:
+    char m_Pad00[0xC4];
+    int m_FieldC4;
+    int sub_0065CA00();
+};
+
+int Class_0065CA00::sub_0065CA00()
+{
+    return m_FieldC4;
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::d3dExtStaticShadowGen::vfunc_12 (0x0065CA10, 13 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Stores its argument in the 4-byte member at +0xC8.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0065CA10.cpp --va 0x0065CA10 --bin pc --match sub_0065CA10
+// bin: pc
+// va: 0x0065CA10
+// what: Stores its argument in the 4-byte member at +0xC8.
+// unit: not known; a function this small reads the same under both PC rows
+// tool: claude-fable-5-2
+
+class Class_0065CA10
+{
+public:
+    char m_Pad00[0xC8];
+    int m_FieldC8;
+    void sub_0065CA10(int value);
+};
+
+void Class_0065CA10::sub_0065CA10(int value)
+{
+    m_FieldC8 = value;
+}
+
 // [TODO] 0x0065CA20 sub_0065CA20 (646 B)
 // [TODO] 0x0065CCB0 sub_0065CCB0 (683 B)
 // [TODO] 0x0065CF60 pure3d::d3dExtStaticShadowGen::vfunc_07 (111 B)
@@ -287110,7 +291191,31 @@ void d3dExtStaticShadowGen::vfunc_10()
 
 // [TODO] 0x0065DAD0 sub_0065DAD0 (338 B)
 // [TODO] 0x0065DC30 sub_0065DC30 (131 B)
-// [TODO] 0x0065DCC0 pure3d::d3dExtDepthOfField::vfunc_02 (10 B)
+// ============================================================================
+// [VERIFIED] pure3d::d3dExtDepthOfField::vfunc_02 (0x0065DCC0, 10 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Stores its one-byte argument in the member at +0x26.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0065DCC0.cpp --va 0x0065DCC0 --bin pc --match sub_0065DCC0
+// bin: pc
+// va: 0x0065DCC0
+// what: Stores its one-byte argument in the member at +0x26.
+// unit: not known; a function this small reads the same under both PC rows
+// tool: claude-fable-5-2
+
+class Class_0065DCC0
+{
+public:
+    char m_Pad00[0x26];
+    bool m_Field26;
+    void sub_0065DCC0(bool value);
+};
+
+void Class_0065DCC0::sub_0065DCC0(bool value)
+{
+    m_Field26 = value;
+}
+
 // ============================================================================
 // [VERIFIED] pure3d::d3dExtDepthOfField::vfunc_04 (0x0065DCD0, 4 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -287142,7 +291247,31 @@ float d3dExtDepthOfField::vfunc_04()
 
 }
 
-// [TODO] 0x0065DCE0 pure3d::d3dExtDepthOfField::vfunc_05 (4 B)
+// ============================================================================
+// [VERIFIED] pure3d::d3dExtDepthOfField::vfunc_05 (0x0065DCE0, 4 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Returns the float member at +0x30.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0065DCE0.cpp --va 0x0065DCE0 --bin pc --match sub_0065DCE0
+// bin: pc
+// va: 0x0065DCE0
+// what: Returns the float member at +0x30.
+// unit: not known; a function this small reads the same under both PC rows
+// tool: claude-fable-5-2
+
+class Class_0065DCE0
+{
+public:
+    char m_Pad00[0x30];
+    float m_Field30;
+    float sub_0065DCE0();
+};
+
+float Class_0065DCE0::sub_0065DCE0()
+{
+    return m_Field30;
+}
+
 // ============================================================================
 // [VERIFIED] pure3d::d3dExtDepthOfField::vfunc_00 (0x0065DCF0, 30 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -287402,7 +291531,48 @@ void d3dExtWin32Control::vfunc_18()
 }
 
 // [TODO] 0x0065DFD0 pure3d::d3dExtWin32Control::vfunc_19 (107 B)
-// [TODO] 0x0065E040 pure3d::d3dExtWin32Control::vfunc_20 (5 B)
+// ============================================================================
+// [VERIFIED] pure3d::d3dExtWin32Control::vfunc_20 (0x0065E040, 5 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Calls its own virtual method in slot 18 and returns what that returns.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0065E040.cpp --va 0x0065E040 --bin pc --match sub_0065E040
+// bin: pc
+// va: 0x0065E040
+// what: Calls its own virtual method in slot 18 and returns what that returns.
+// unit: not known; a function this small reads the same under both PC rows
+// tool: claude-fable-5-2
+
+class Class_0065E040
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    void sub_0065E040();
+};
+
+void Class_0065E040::sub_0065E040()
+{
+    vfunc_18();
+}
+
 // [TODO] 0x0065E050 pure3d::d3dExtWin32Control::vfunc_22 (42 B)
 // [TODO] 0x0065E080 sub_0065E080 (537 B)
 // [TODO] 0x0065E2A0 pure3d::d3dExtWin32Control::vfunc_50 (428 B)
@@ -287583,7 +291753,40 @@ void d3dExtWin32Control::vfunc_30()
 
 }
 
-// [TODO] 0x0065E900 pure3d::d3dExtWin32Control::vfunc_39 (5 B)
+// ============================================================================
+// [VERIFIED] pure3d::d3dExtWin32Control::vfunc_39 (0x0065E900, 5 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Calls its own virtual method in slot 10 and returns what that returns.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0065E900.cpp --va 0x0065E900 --bin pc --match sub_0065E900
+// bin: pc
+// va: 0x0065E900
+// what: Calls its own virtual method in slot 10 and returns what that returns.
+// unit: not known; a function this small reads the same under both PC rows
+// tool: claude-fable-5-2
+
+class Class_0065E900
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    void sub_0065E900();
+};
+
+void Class_0065E900::sub_0065E900()
+{
+    vfunc_10();
+}
+
 // [TODO] 0x0065E910 pure3d::d3dExtWin32Control::vfunc_35 (92 B)
 // [TODO] 0x0065E970 pure3d::d3dExtWin32Control::vfunc_36 (105 B)
 // [TODO] 0x0065E9E0 pure3d::d3dExtWin32Control::vfunc_47 (280 B)
@@ -296632,7 +300835,41 @@ void Pure3dObject::vfunc_15()
 // [TODO] 0x00674E50 sub_00674E50 (81 B)
 // [TODO] 0x00674EB0 sub_00674EB0 (81 B)
 // [TODO] 0x00674F10 pure3d::frontend::Pure3dObject::vfunc_17 (64 B)
-// [TODO] 0x00674F50 pure3d::d3dExtWin32Control::vfunc_40 (5 B)
+// ============================================================================
+// [VERIFIED] pure3d::d3dExtWin32Control::vfunc_40 (0x00674F50, 5 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Calls its own virtual method in slot 11 and returns what that returns.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00674F50.cpp --va 0x00674F50 --bin pc --match sub_00674F50
+// bin: pc
+// va: 0x00674F50
+// what: Calls its own virtual method in slot 11 and returns what that returns.
+// unit: not known; a function this small reads the same under both PC rows
+// tool: claude-fable-5-2
+
+class Class_00674F50
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    void sub_00674F50();
+};
+
+void Class_00674F50::sub_00674F50()
+{
+    vfunc_11();
+}
+
 // [TODO] 0x00674F60 pure3d::frontend::Pure3dObject::vfunc_11 (163 B)
 // [TODO] 0x00675010 pure3d::frontend::Pure3dObject::vfunc_08 (176 B)
 // [TODO] 0x006750C0 sub_006750C0 (122 B)
@@ -297437,7 +301674,25 @@ unsigned short __cdecl sub_00677DA0(void)
     return DAT_00831B10;
 }
 
-// [TODO] 0x00677DB0 sub_00677DB0 (12 B)
+// ============================================================================
+// [VERIFIED] sub_00677DB0 (0x00677DB0, 12 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Returns 1 when the global at 0x00831B00 is not zero.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00677DB0.cpp --va 0x00677DB0 --bin pc --match sub_00677DB0
+// bin: pc
+// va: 0x00677DB0
+// what: Returns 1 when the global at 0x00831B00 is not zero.
+// unit: not known; a function this small reads the same under both PC rows
+// tool: claude-fable-5-2
+
+extern int DAT_00831B00;
+
+int __cdecl sub_00677DB0()
+{
+    return DAT_00831B00 != 0;
+}
+
 // [TODO] 0x00677DC0 sub_00677DC0 (149 B)
 // [TODO] 0x00677E60 sub_00677E60 (97 B)
 // [TODO] 0x00677ED0 sub_00677ED0 (36 B)
@@ -298593,7 +302848,57 @@ int AnimationRetargetingAction::vfunc_15(int a1)
 // [TODO] 0x0067E590 pure3d::View::vfunc_03 (56 B)
 // [TODO] 0x0067E5D0 sub_0067E5D0 (273 B)
 // [TODO] 0x0067E6F0 sub_0067E6F0 (122 B)
-// [TODO] 0x0067E770 sub_0067E770 (11 B)
+// ============================================================================
+// [VERIFIED] sub_0067E770 (0x0067E770, 11 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Calls virtual method 20 of the object the member at +0xE8 points to.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0067E770.cpp --va 0x0067E770 --bin pc --match sub_0067E770
+// bin: pc
+// va: 0x0067E770
+// what: Calls virtual method 20 of the object the member at +0xE8 points to.
+// unit: not known; a function this small reads the same under both PC rows
+// tool: claude-fable-5-2
+
+class Class_0067E770_Target
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+};
+
+class Class_0067E770
+{
+public:
+    char m_Pad00[0xE8];
+    Class_0067E770_Target* m_FieldE8;
+    void sub_0067E770();
+};
+
+void Class_0067E770::sub_0067E770()
+{
+    m_FieldE8->vfunc_20();
+}
+
 // ============================================================================
 // [VERIFIED] sub_0067E780 (0x0067E780, 6 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -302716,7 +307021,29 @@ void Class_00689AD0::sub_00689AD0()
 // [TODO] 0x00689E20 sub_00689E20 (307 B)
 // [TODO] 0x00689F60 sub_00689F60 (279 B)
 // [TODO] 0x0068A080 sub_0068A080 (325 B)
-// [TODO] 0x0068A1D0 pure3d::TargaHandler::vfunc_09 (13 B)
+// ============================================================================
+// [VERIFIED] pure3d::TargaHandler::vfunc_09 (0x0068A1D0, 13 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Returns 1 when its argument is 0x2, else 0.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0068A1D0.cpp --va 0x0068A1D0 --bin pc --match sub_0068A1D0
+// bin: pc
+// va: 0x0068A1D0
+// what: Returns 1 when its argument is 0x2, else 0.
+// unit: not known; a function this small reads the same under both PC rows
+// tool: claude-fable-5-2
+
+class Class_0068A1D0
+{
+public:
+    int sub_0068A1D0(int value);
+};
+
+int Class_0068A1D0::sub_0068A1D0(int value)
+{
+    return value == 0x2;
+}
+
 // [TODO] 0x0068A1E0 sub_0068A1E0 (243 B)
 // [TODO] 0x0068A2E0 sub_0068A2E0 (327 B)
 // [TODO] 0x0068A430 pure3d::TargaHandler::vfunc_10 (157 B)
@@ -303740,7 +308067,29 @@ ImageLoader* ImageLoader::vfunc_03(int a1)
 
 }
 
-// [TODO] 0x0068CA00 pure3d::BMPHandler::vfunc_09 (13 B)
+// ============================================================================
+// [VERIFIED] pure3d::BMPHandler::vfunc_09 (0x0068CA00, 13 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Returns 1 when its argument is 0x3, else 0.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0068CA00.cpp --va 0x0068CA00 --bin pc --match sub_0068CA00
+// bin: pc
+// va: 0x0068CA00
+// what: Returns 1 when its argument is 0x3, else 0.
+// unit: not known; a function this small reads the same under both PC rows
+// tool: claude-fable-5-2
+
+class Class_0068CA00
+{
+public:
+    int sub_0068CA00(int value);
+};
+
+int Class_0068CA00::sub_0068CA00(int value)
+{
+    return value == 0x3;
+}
+
 // ============================================================================
 // [VERIFIED] GameSimObject::vfunc_55 (0x0068CA10, 5 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -309055,7 +313404,31 @@ float Geometry::vfunc_21()
 
 }
 
-// [TODO] 0x0069C5D0 pure3d::Geometry::vfunc_22 (10 B)
+// ============================================================================
+// [VERIFIED] pure3d::Geometry::vfunc_22 (0x0069C5D0, 10 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Stores its argument in the 4-byte member at +0x58.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0069C5D0.cpp --va 0x0069C5D0 --bin pc --match sub_0069C5D0
+// bin: pc
+// va: 0x0069C5D0
+// what: Stores its argument in the 4-byte member at +0x58.
+// unit: not known; a function this small reads the same under both PC rows
+// tool: claude-fable-5-2
+
+class Class_0069C5D0
+{
+public:
+    char m_Pad00[0x58];
+    int m_Field58;
+    void sub_0069C5D0(int value);
+};
+
+void Class_0069C5D0::sub_0069C5D0(int value)
+{
+    m_Field58 = value;
+}
+
 // [TODO] 0x0069C5E0 pure3d::Geometry::vfunc_08 (44 B)
 // [TODO] 0x0069C610 pure3d::Geometry::vfunc_10 (42 B)
 // ============================================================================
@@ -310703,7 +315076,31 @@ int win32OceanRenderer::vfunc_03(int a1, int a2, int a3)
 // [TODO] 0x006A0BC0 pure3d::win32OceanRenderer::vfunc_02 (69 B)
 // [TODO] 0x006A0C10 pure3d::win32OceanRenderer::vfunc_07 (28 B)
 // [TODO] 0x006A0C30 pure3d::win32OceanRenderer::vfunc_06 (15 B)
-// [TODO] 0x006A0C40 pure3d::win32OceanRenderer::vfunc_08 (13 B)
+// ============================================================================
+// [VERIFIED] pure3d::win32OceanRenderer::vfunc_08 (0x006A0C40, 13 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Stores its one-byte argument in the member at +0x480.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_006A0C40.cpp --va 0x006A0C40 --bin pc --match sub_006A0C40
+// bin: pc
+// va: 0x006A0C40
+// what: Stores its one-byte argument in the member at +0x480.
+// unit: not known; a function this small reads the same under both PC rows
+// tool: claude-fable-5-2
+
+class Class_006A0C40
+{
+public:
+    char m_Pad00[0x480];
+    bool m_Field480;
+    void sub_006A0C40(bool value);
+};
+
+void Class_006A0C40::sub_006A0C40(bool value)
+{
+    m_Field480 = value;
+}
+
 // [TODO] 0x006A0C50 pure3d::win32OceanRenderer::vfunc_09 (7 B)
 // [TODO] 0x006A0C60 sub_006A0C60 (163 B)
 // ============================================================================
@@ -310746,7 +315143,31 @@ void Class_006A0D10::sub_006A0D10()
 }
 
 // [TODO] 0x006A0E60 sub_006A0E60 (203 B)
-// [TODO] 0x006A0F30 pure3d::win32OceanRenderer::vfunc_11 (13 B)
+// ============================================================================
+// [VERIFIED] pure3d::win32OceanRenderer::vfunc_11 (0x006A0F30, 13 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Stores its argument in the 4-byte member at +0x234.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_006A0F30.cpp --va 0x006A0F30 --bin pc --match sub_006A0F30
+// bin: pc
+// va: 0x006A0F30
+// what: Stores its argument in the 4-byte member at +0x234.
+// unit: not known; a function this small reads the same under both PC rows
+// tool: claude-fable-5-2
+
+class Class_006A0F30
+{
+public:
+    char m_Pad00[0x234];
+    int m_Field234;
+    void sub_006A0F30(int value);
+};
+
+void Class_006A0F30::sub_006A0F30(int value)
+{
+    m_Field234 = value;
+}
+
 // [TODO] 0x006A0F40 pure3d::win32OceanRenderer::vfunc_04 (104 B)
 // [TODO] 0x006A0FB0 sub_006A0FB0 (523 B)
 // ============================================================================
@@ -313833,7 +318254,23 @@ void PrimGroupSkinnedStreamed::vfunc_17(int a1)
 
 }
 
-// [TODO] 0x006A4900 pure3d::PrimGroupSkinnedPC::vfunc_07 (6 B)
+// ============================================================================
+// [VERIFIED] pure3d::PrimGroupSkinnedPC::vfunc_07 (0x006A4900, 6 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Returns the constant 0x101.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_006A4900.cpp --va 0x006A4900 --bin pc --match sub_006A4900
+// bin: pc
+// va: 0x006A4900
+// what: Returns the constant 0x101.
+// unit: not known; a function this small reads the same under both PC rows
+// tool: claude-fable-5-2
+
+int __cdecl sub_006A4900()
+{
+    return 0x101;
+}
+
 // [TODO] 0x006A4910 pure3d::PrimGroupSkinnedPC::vfunc_08 (84 B)
 // ============================================================================
 // [VERIFIED] CallForVehicleSpawnObject::vfunc_45 (0x006A4970, 6 B)
@@ -314748,7 +319185,29 @@ void Class_006A8300::sub_006A8300(int a1)
 // [TODO] 0x006A84B0 sub_006A84B0 (35 B)
 // [TODO] 0x006A84E0 sub_006A84E0 (13 B)
 // [TODO] 0x006A84F0 sub_006A84F0 (13 B)
-// [TODO] 0x006A8500 pure3d::PNGHandler::vfunc_09 (13 B)
+// ============================================================================
+// [VERIFIED] pure3d::PNGHandler::vfunc_09 (0x006A8500, 13 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Returns 1 when its argument is 0x1, else 0.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_006A8500.cpp --va 0x006A8500 --bin pc --match sub_006A8500
+// bin: pc
+// va: 0x006A8500
+// what: Returns 1 when its argument is 0x1, else 0.
+// unit: not known; a function this small reads the same under both PC rows
+// tool: claude-fable-5-2
+
+class Class_006A8500
+{
+public:
+    int sub_006A8500(int value);
+};
+
+int Class_006A8500::sub_006A8500(int value)
+{
+    return value == 0x1;
+}
+
 // [TODO] 0x006A8510 sub_006A8510 (150 B)
 // [TODO] 0x006A85B0 sub_006A85B0 (408 B)
 // [TODO] 0x006A8750 sub_006A8750 (309 B)
@@ -314866,7 +319325,29 @@ void* HDRHandler::vfunc_07()
 
 }
 
-// [TODO] 0x006A8D90 pure3d::HDRHandler::vfunc_09 (13 B)
+// ============================================================================
+// [VERIFIED] pure3d::HDRHandler::vfunc_09 (0x006A8D90, 13 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Returns 1 when its argument is 0x19, else 0.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_006A8D90.cpp --va 0x006A8D90 --bin pc --match sub_006A8D90
+// bin: pc
+// va: 0x006A8D90
+// what: Returns 1 when its argument is 0x19, else 0.
+// unit: not known; a function this small reads the same under both PC rows
+// tool: claude-fable-5-2
+
+class Class_006A8D90
+{
+public:
+    int sub_006A8D90(int value);
+};
+
+int Class_006A8D90::sub_006A8D90(int value)
+{
+    return value == 0x19;
+}
+
 // [TODO] 0x006A8DA0 sub_006A8DA0 (99 B)
 // [TODO] 0x006A8E10 sub_006A8E10 (775 B)
 // [TODO] 0x006A9120 sub_006A9120 (530 B)
@@ -322705,7 +327186,33 @@ void Class_006DCB30::sub_006DCB30()
 // [TODO] 0x006DCC30 sub_006DCC30 (50 B)
 // [TODO] 0x006DCC70 sub_006DCC70 (19 B)
 // [TODO] 0x006DCC90 core::ControllerDirectInput::vfunc_06 (76 B)
-// [TODO] 0x006DCCE0 core::ControllerSystemDirectInput::vfunc_11 (16 B)
+// ============================================================================
+// [VERIFIED] core::ControllerSystemDirectInput::vfunc_11 (0x006DCCE0, 16 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Stores its argument at +0x20 when the member at +0x20 is 0.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_006DCCE0.cpp --va 0x006DCCE0 --bin pc --match sub_006DCCE0
+// bin: pc
+// va: 0x006DCCE0
+// what: Stores its argument at +0x20 when the member at +0x20 is 0.
+// unit: not known; a function this small reads the same under both PC rows
+// tool: claude-fable-5-2
+
+class Class_006DCCE0
+{
+public:
+    char m_Pad00[0x20];
+    int m_Field20;
+    void sub_006DCCE0(int value);
+};
+
+void Class_006DCCE0::sub_006DCCE0(int value)
+{
+    if (m_Field20 == 0) {
+        m_Field20 = value;
+    }
+}
+
 // [TODO] 0x006DCCF0 core::ControllerSystemDirectInput::vfunc_07 (77 B)
 // [TODO] 0x006DCD40 core::ControllerSystemDirectInput::vfunc_08 (78 B)
 // [TODO] 0x006DCD90 core::ControllerSystemDirectInput::vfunc_10 (28 B)
@@ -322770,7 +327277,31 @@ void __cdecl sub_006DCDC0(void)
 // [TODO] 0x006DCDD0 core::ControllerDirectInput::vfunc_18 (97 B)
 // [TODO] 0x006DCE40 sub_006DCE40 (258 B)
 // [TODO] 0x006DCF50 core::ControllerOutputPointDirectInput::vfunc_05 (20 B)
-// [TODO] 0x006DCF70 core::ControllerOutputPointDirectInput::vfunc_06 (7 B)
+// ============================================================================
+// [VERIFIED] core::ControllerOutputPointDirectInput::vfunc_06 (0x006DCF70, 7 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Returns the float member at +0x194.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_006DCF70.cpp --va 0x006DCF70 --bin pc --match sub_006DCF70
+// bin: pc
+// va: 0x006DCF70
+// what: Returns the float member at +0x194.
+// unit: not known; a function this small reads the same under both PC rows
+// tool: claude-fable-5-2
+
+class Class_006DCF70
+{
+public:
+    char m_Pad00[0x194];
+    float m_Field194;
+    float sub_006DCF70();
+};
+
+float Class_006DCF70::sub_006DCF70()
+{
+    return m_Field194;
+}
+
 // [TODO] 0x006DCF80 core::ControllerOutputPointDirectInput::vfunc_07 (73 B)
 // ============================================================================
 // [VERIFIED] core::ControllerOutputPointDirectInput::vfunc_00 (0x006DCFD0, 8 B)
@@ -339584,7 +344115,31 @@ void* Class_006E6110::sub_006E6110()
 // [TODO] 0x006E6290 sub_006E6290 (31 B)
 // [TODO] 0x006E62B0 sub_006E62B0 (63 B)
 // [TODO] 0x006E62F0 sub_006E62F0 (83 B)
-// [TODO] 0x006E6350 sub_006E6350 (10 B)
+// ============================================================================
+// [VERIFIED] sub_006E6350 (0x006E6350, 10 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Stores its one-byte argument in the member at +0x74.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_006E6350.cpp --va 0x006E6350 --bin pc --match sub_006E6350
+// bin: pc
+// va: 0x006E6350
+// what: Stores its one-byte argument in the member at +0x74.
+// unit: not known; a function this small reads the same under both PC rows
+// tool: claude-fable-5-2
+
+class Class_006E6350
+{
+public:
+    char m_Pad00[0x74];
+    bool m_Field74;
+    void sub_006E6350(bool value);
+};
+
+void Class_006E6350::sub_006E6350(bool value)
+{
+    m_Field74 = value;
+}
+
 // ============================================================================
 // [VERIFIED] sub_006E6360 (0x006E6360, 4 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -363500,8 +368055,56 @@ void* d3dPointSpriteShader::vfunc_04()
 }
 
 // [TODO] 0x00705090 pure3d::d3dPointSpriteShader::vfunc_14 (54 B)
-// [TODO] 0x007050D0 sub_007050D0 (13 B)
-// [TODO] 0x007050E0 sub_007050E0 (13 B)
+// ============================================================================
+// [VERIFIED] sub_007050D0 (0x007050D0, 13 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Stores its argument in the 4-byte member at +0x9C.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_007050D0.cpp --va 0x007050D0 --bin pc --match sub_007050D0
+// bin: pc
+// va: 0x007050D0
+// what: Stores its argument in the 4-byte member at +0x9C.
+// unit: not known; a function this small reads the same under both PC rows
+// tool: claude-fable-5-2
+
+class Class_007050D0
+{
+public:
+    char m_Pad00[0x9C];
+    int m_Field9C;
+    void sub_007050D0(int value);
+};
+
+void Class_007050D0::sub_007050D0(int value)
+{
+    m_Field9C = value;
+}
+
+// ============================================================================
+// [VERIFIED] sub_007050E0 (0x007050E0, 13 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Stores its argument in the 4-byte member at +0xA0.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_007050E0.cpp --va 0x007050E0 --bin pc --match sub_007050E0
+// bin: pc
+// va: 0x007050E0
+// what: Stores its argument in the 4-byte member at +0xA0.
+// unit: not known; a function this small reads the same under both PC rows
+// tool: claude-fable-5-2
+
+class Class_007050E0
+{
+public:
+    char m_Pad00[0xA0];
+    int m_FieldA0;
+    void sub_007050E0(int value);
+};
+
+void Class_007050E0::sub_007050E0(int value)
+{
+    m_FieldA0 = value;
+}
+
 // [TODO] 0x007050F0 sub_007050F0 (102 B)
 // ============================================================================
 // [VERIFIED] pure3d::d3dPointSpriteShader::vfunc_03 (0x00705160, 53 B)
@@ -363740,8 +368343,56 @@ void __cdecl sub_00705430(void)
 }
 
 // [TODO] 0x00705440 sub_00705440 (44 B)
-// [TODO] 0x00705470 sub_00705470 (17 B)
-// [TODO] 0x00705490 sub_00705490 (17 B)
+// ============================================================================
+// [VERIFIED] sub_00705470 (0x00705470, 17 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Stores in the byte at +0x94 whether its argument differs from 0.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00705470.cpp --va 0x00705470 --bin pc --match sub_00705470
+// bin: pc
+// va: 0x00705470
+// what: Stores in the byte at +0x94 whether its argument differs from 0.
+// unit: not known; a function this small reads the same under both PC rows
+// tool: claude-fable-5-2
+
+class Class_00705470
+{
+public:
+    char m_Pad00[0x94];
+    bool m_Field94;
+    void sub_00705470(int value);
+};
+
+void Class_00705470::sub_00705470(int value)
+{
+    m_Field94 = value != 0;
+}
+
+// ============================================================================
+// [VERIFIED] sub_00705490 (0x00705490, 17 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Stores in the byte at +0x95 whether its argument differs from 0.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00705490.cpp --va 0x00705490 --bin pc --match sub_00705490
+// bin: pc
+// va: 0x00705490
+// what: Stores in the byte at +0x95 whether its argument differs from 0.
+// unit: not known; a function this small reads the same under both PC rows
+// tool: claude-fable-5-2
+
+class Class_00705490
+{
+public:
+    char m_Pad00[0x95];
+    bool m_Field95;
+    void sub_00705490(int value);
+};
+
+void Class_00705490::sub_00705490(int value)
+{
+    m_Field95 = value != 0;
+}
+
 // [TODO] 0x007054B0 sub_007054B0 (109 B)
 // [TODO] 0x00705520 sub_00705520 (1337 B)
 // [TODO] 0x00705A60 pure3d::d3dLayeredShader::vfunc_13 (89 B)
@@ -364717,7 +369368,58 @@ void Class_00708780::sub_00708780()
     vfunc_27();
 }
 
-// [TODO] 0x00708790 sub_00708790 (5 B)
+// ============================================================================
+// [VERIFIED] sub_00708790 (0x00708790, 5 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Calls its own virtual method in slot 28 and returns what that returns.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00708790.cpp --va 0x00708790 --bin pc --match sub_00708790
+// bin: pc
+// va: 0x00708790
+// what: Calls its own virtual method in slot 28 and returns what that returns.
+// unit: not known; a function this small reads the same under both PC rows
+// tool: claude-fable-5-2
+
+class Class_00708790
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    void sub_00708790();
+};
+
+void Class_00708790::sub_00708790()
+{
+    vfunc_28();
+}
+
 // ============================================================================
 // [VERIFIED] sub_007087A0 (0x007087A0, 5 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -366380,29 +371082,719 @@ void __cdecl sub_00719EB0(void)
     DAT_007FD34C.sub_00491760(0, (int)DAT_007B8F8C, (int)sub_0040B2C0, 0, 3, 3);
 }
 
-// [TODO] 0x00719ED0 sub_00719ED0 (37 B)
-// [TODO] 0x00719F00 sub_00719F00 (44 B)
-// [TODO] 0x00719F30 sub_00719F30 (44 B)
-// [TODO] 0x00719F60 sub_00719F60 (44 B)
-// [TODO] 0x00719F90 sub_00719F90 (44 B)
-// [TODO] 0x00719FC0 sub_00719FC0 (37 B)
-// [TODO] 0x00719FF0 sub_00719FF0 (37 B)
-// [TODO] 0x0071A020 sub_0071A020 (37 B)
-// [TODO] 0x0071A050 sub_0071A050 (37 B)
-// [TODO] 0x0071A080 sub_0071A080 (37 B)
-// [TODO] 0x0071A0B0 sub_0071A0B0 (37 B)
-// [TODO] 0x0071A0E0 sub_0071A0E0 (44 B)
-// [TODO] 0x0071A110 sub_0071A110 (37 B)
-// [TODO] 0x0071A140 sub_0071A140 (44 B)
-// [TODO] 0x0071A170 sub_0071A170 (44 B)
-// [TODO] 0x0071A1A0 sub_0071A1A0 (44 B)
-// [TODO] 0x0071A1D0 sub_0071A1D0 (37 B)
-// [TODO] 0x0071A200 sub_0071A200 (37 B)
-// [TODO] 0x0071A230 sub_0071A230 (46 B)
-// [TODO] 0x0071A260 sub_0071A260 (37 B)
-// [TODO] 0x0071A290 sub_0071A290 (37 B)
-// [TODO] 0x0071A2C0 sub_0071A2C0 (46 B)
-// [TODO] 0x0071A2F0 sub_0071A2F0 (37 B)
+// ============================================================================
+// [VERIFIED] sub_00719ED0 (0x00719ED0, 37 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Start-up code (a static initializer): sets up the global object at 0x007FD45C and registers its clean-up for exit.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00719ED0.cpp --va 0x00719ED0 --bin pc --match sub_00719ED0
+// bin: pc
+// va: 0x00719ED0
+// what: Start-up code (a static initializer): sets up the global object at 0x007FD45C and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_0040FCF0(int, int, int);
+};
+
+extern "C" char DAT_00730424[];
+extern "C" char sub_0040FB60[];
+extern "C" char sub_0041E8E0[];
+extern "C" char sub_0072C7D0[];
+extern "C" Object DAT_007FD45C;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00719ED0(void)
+{
+    DAT_007FD45C.sub_0040FCF0((int)DAT_00730424, (int)sub_0041E8E0, (int)sub_0040FB60);
+    sub_0070276E(sub_0072C7D0);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00719F00 (0x00719F00, 44 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Start-up code (a static initializer): sets up the global object at 0x007FD468 and registers its clean-up for exit.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00719F00.cpp --va 0x00719F00 --bin pc --match sub_00719F00
+// bin: pc
+// va: 0x00719F00
+// what: Start-up code (a static initializer): sets up the global object at 0x007FD468 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_0040FD10(int, int, int, int, int);
+};
+
+extern "C" char DAT_00730438[];
+extern "C" char DAT_007B9090[];
+extern "C" char sub_006484B0[];
+extern "C" char sub_006E7EA0[];
+extern "C" char sub_0072C7E0[];
+extern "C" Object DAT_007FD468;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00719F00(void)
+{
+    DAT_007FD468.sub_0040FD10((int)DAT_00730438, (int)DAT_007B9090, 2, (int)sub_006E7EA0, (int)sub_006484B0);
+    sub_0070276E(sub_0072C7E0);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00719F30 (0x00719F30, 44 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Start-up code (a static initializer): sets up the global object at 0x007FD47C and registers its clean-up for exit.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00719F30.cpp --va 0x00719F30 --bin pc --match sub_00719F30
+// bin: pc
+// va: 0x00719F30
+// what: Start-up code (a static initializer): sets up the global object at 0x007FD47C and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_0040FD40(int, int, int, int, int);
+};
+
+extern "C" char DAT_0073044C[];
+extern "C" char DAT_007B909C[];
+extern "C" char sub_006484B0[];
+extern "C" char sub_006E7EA0[];
+extern "C" char sub_0072C730[];
+extern "C" Object DAT_007FD47C;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00719F30(void)
+{
+    DAT_007FD47C.sub_0040FD40((int)DAT_0073044C, (int)DAT_007B909C, 6, (int)sub_006E7EA0, (int)sub_006484B0);
+    sub_0070276E(sub_0072C730);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00719F60 (0x00719F60, 44 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Start-up code (a static initializer): sets up the global object at 0x007FD490 and registers its clean-up for exit.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00719F60.cpp --va 0x00719F60 --bin pc --match sub_00719F60
+// bin: pc
+// va: 0x00719F60
+// what: Start-up code (a static initializer): sets up the global object at 0x007FD490 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_0040FD70(int, int, int, int, int);
+};
+
+extern "C" char DAT_00730464[];
+extern "C" char DAT_007B90B8[];
+extern "C" char sub_006484B0[];
+extern "C" char sub_006E7EA0[];
+extern "C" char sub_0072C740[];
+extern "C" Object DAT_007FD490;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00719F60(void)
+{
+    DAT_007FD490.sub_0040FD70((int)DAT_00730464, (int)DAT_007B90B8, 4, (int)sub_006E7EA0, (int)sub_006484B0);
+    sub_0070276E(sub_0072C740);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00719F90 (0x00719F90, 44 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Start-up code (a static initializer): sets up the global object at 0x007FD4A4 and registers its clean-up for exit.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00719F90.cpp --va 0x00719F90 --bin pc --match sub_00719F90
+// bin: pc
+// va: 0x00719F90
+// what: Start-up code (a static initializer): sets up the global object at 0x007FD4A4 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_0040FDA0(int, int, int, int, int);
+};
+
+extern "C" char DAT_0073047C[];
+extern "C" char DAT_007B90CC[];
+extern "C" char sub_006484B0[];
+extern "C" char sub_006E7EA0[];
+extern "C" char sub_0072C750[];
+extern "C" Object DAT_007FD4A4;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00719F90(void)
+{
+    DAT_007FD4A4.sub_0040FDA0((int)DAT_0073047C, (int)DAT_007B90CC, 0xD, (int)sub_006E7EA0, (int)sub_006484B0);
+    sub_0070276E(sub_0072C750);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00719FC0 (0x00719FC0, 37 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_00719ED0 (PC 0x00719ED0), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00719FC0.cpp --va 0x00719FC0 --bin pc --match sub_00719FC0
+// bin: pc
+// va: 0x00719FC0
+// what: Start-up code (a static initializer): sets up the global object at 0x007FD4B8 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_0040FDD0(int, int, int);
+};
+
+extern "C" char DAT_0073048C[];
+extern "C" char sub_0040FB60[];
+extern "C" char sub_0041E8E0[];
+extern "C" char sub_0072C760[];
+extern "C" Object DAT_007FD4B8;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00719FC0(void)
+{
+    DAT_007FD4B8.sub_0040FDD0((int)DAT_0073048C, (int)sub_0041E8E0, (int)sub_0040FB60);
+    sub_0070276E(sub_0072C760);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00719FF0 (0x00719FF0, 37 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_00719ED0 (PC 0x00719ED0), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00719FF0.cpp --va 0x00719FF0 --bin pc --match sub_00719FF0
+// bin: pc
+// va: 0x00719FF0
+// what: Start-up code (a static initializer): sets up the global object at 0x007FD4C4 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_0040FDF0(int, int, int);
+};
+
+extern "C" char DAT_0073049C[];
+extern "C" char sub_0040FB60[];
+extern "C" char sub_0041E8E0[];
+extern "C" char sub_0072C770[];
+extern "C" Object DAT_007FD4C4;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00719FF0(void)
+{
+    DAT_007FD4C4.sub_0040FDF0((int)DAT_0073049C, (int)sub_0041E8E0, (int)sub_0040FB60);
+    sub_0070276E(sub_0072C770);
+}
+
+// ============================================================================
+// [VERIFIED] sub_0071A020 (0x0071A020, 37 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_00719ED0 (PC 0x00719ED0), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_0071A020.cpp --va 0x0071A020 --bin pc --match sub_0071A020
+// bin: pc
+// va: 0x0071A020
+// what: Start-up code (a static initializer): sets up the global object at 0x007FD4D0 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_0040FE10(int, int, int);
+};
+
+extern "C" char DAT_007304AC[];
+extern "C" char sub_0040FB60[];
+extern "C" char sub_0041E8E0[];
+extern "C" char sub_0072C780[];
+extern "C" Object DAT_007FD4D0;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_0071A020(void)
+{
+    DAT_007FD4D0.sub_0040FE10((int)DAT_007304AC, (int)sub_0041E8E0, (int)sub_0040FB60);
+    sub_0070276E(sub_0072C780);
+}
+
+// ============================================================================
+// [VERIFIED] sub_0071A050 (0x0071A050, 37 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_00719ED0 (PC 0x00719ED0), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_0071A050.cpp --va 0x0071A050 --bin pc --match sub_0071A050
+// bin: pc
+// va: 0x0071A050
+// what: Start-up code (a static initializer): sets up the global object at 0x007FD4DC and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_0040FE50(int, int, int);
+};
+
+extern "C" char DAT_007304C0[];
+extern "C" char sub_0040FB60[];
+extern "C" char sub_0041E8E0[];
+extern "C" char sub_0072C790[];
+extern "C" Object DAT_007FD4DC;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_0071A050(void)
+{
+    DAT_007FD4DC.sub_0040FE50((int)DAT_007304C0, (int)sub_0041E8E0, (int)sub_0040FB60);
+    sub_0070276E(sub_0072C790);
+}
+
+// ============================================================================
+// [VERIFIED] sub_0071A080 (0x0071A080, 37 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_00719ED0 (PC 0x00719ED0), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_0071A080.cpp --va 0x0071A080 --bin pc --match sub_0071A080
+// bin: pc
+// va: 0x0071A080
+// what: Start-up code (a static initializer): sets up the global object at 0x007FD4E8 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_0040FE30(int, int, int);
+};
+
+extern "C" char DAT_007304D8[];
+extern "C" char sub_0040FB60[];
+extern "C" char sub_0041E8E0[];
+extern "C" char sub_0072C7A0[];
+extern "C" Object DAT_007FD4E8;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_0071A080(void)
+{
+    DAT_007FD4E8.sub_0040FE30((int)DAT_007304D8, (int)sub_0041E8E0, (int)sub_0040FB60);
+    sub_0070276E(sub_0072C7A0);
+}
+
+// ============================================================================
+// [VERIFIED] sub_0071A0B0 (0x0071A0B0, 37 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_00719ED0 (PC 0x00719ED0), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_0071A0B0.cpp --va 0x0071A0B0 --bin pc --match sub_0071A0B0
+// bin: pc
+// va: 0x0071A0B0
+// what: Start-up code (a static initializer): sets up the global object at 0x007FD4F4 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_0040FE70(int, int, int);
+};
+
+extern "C" char DAT_007304E8[];
+extern "C" char sub_006DF720[];
+extern "C" char sub_004918C0[];
+extern "C" char sub_0072C7B0[];
+extern "C" Object DAT_007FD4F4;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_0071A0B0(void)
+{
+    DAT_007FD4F4.sub_0040FE70((int)DAT_007304E8, (int)sub_004918C0, (int)sub_006DF720);
+    sub_0070276E(sub_0072C7B0);
+}
+
+// ============================================================================
+// [VERIFIED] sub_0071A0E0 (0x0071A0E0, 44 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Start-up code (a static initializer): sets up the global object at 0x007FD500 and registers its clean-up for exit.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0071A0E0.cpp --va 0x0071A0E0 --bin pc --match sub_0071A0E0
+// bin: pc
+// va: 0x0071A0E0
+// what: Start-up code (a static initializer): sets up the global object at 0x007FD500 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_0040FE90(int, int, int, int, int);
+};
+
+extern "C" char DAT_007304FC[];
+extern "C" char DAT_007B9154[];
+extern "C" char sub_006484B0[];
+extern "C" char sub_006E7EA0[];
+extern "C" char sub_0072C7C0[];
+extern "C" Object DAT_007FD500;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_0071A0E0(void)
+{
+    DAT_007FD500.sub_0040FE90((int)DAT_007304FC, (int)DAT_007B9154, 5, (int)sub_006E7EA0, (int)sub_006484B0);
+    sub_0070276E(sub_0072C7C0);
+}
+
+// ============================================================================
+// [VERIFIED] sub_0071A110 (0x0071A110, 37 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_00719ED0 (PC 0x00719ED0), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_0071A110.cpp --va 0x0071A110 --bin pc --match sub_0071A110
+// bin: pc
+// va: 0x0071A110
+// what: Start-up code (a static initializer): sets up the global object at 0x007FD5C0 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_0041E820(int, int, int);
+};
+
+extern "C" char DAT_0072F998[];
+extern "C" char sub_0041E800[];
+extern "C" char sub_0041E7F0[];
+extern "C" char sub_0072C800[];
+extern "C" Object DAT_007FD5C0;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_0071A110(void)
+{
+    DAT_007FD5C0.sub_0041E820((int)DAT_0072F998, (int)sub_0041E7F0, (int)sub_0041E800);
+    sub_0070276E(sub_0072C800);
+}
+
+// ============================================================================
+// [VERIFIED] sub_0071A140 (0x0071A140, 44 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Start-up code (a static initializer): sets up the global object at 0x007FD5CC and registers its clean-up for exit.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0071A140.cpp --va 0x0071A140 --bin pc --match sub_0071A140
+// bin: pc
+// va: 0x0071A140
+// what: Start-up code (a static initializer): sets up the global object at 0x007FD5CC and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_0041E840(int, int, int, int, int);
+};
+
+extern "C" char DAT_00732364[];
+extern "C" char DAT_007BB370[];
+extern "C" char sub_00435DC0[];
+extern "C" char sub_0066E150[];
+extern "C" char sub_0072C810[];
+extern "C" Object DAT_007FD5CC;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_0071A140(void)
+{
+    DAT_007FD5CC.sub_0041E840((int)DAT_00732364, (int)DAT_007BB370, 4, (int)sub_0066E150, (int)sub_00435DC0);
+    sub_0070276E(sub_0072C810);
+}
+
+// ============================================================================
+// [VERIFIED] sub_0071A170 (0x0071A170, 44 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_00719F60 (PC 0x00719F60), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_0071A170.cpp --va 0x0071A170 --bin pc --match sub_0071A170
+// bin: pc
+// va: 0x0071A170
+// what: Start-up code (a static initializer): sets up the global object at 0x007FD5E0 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_0041E840(int, int, int, int, int);
+};
+
+extern "C" char DAT_00732370[];
+extern "C" char DAT_007BB380[];
+extern "C" char sub_00649070[];
+extern "C" char sub_0041EF40[];
+extern "C" char sub_0072C7F0[];
+extern "C" Object DAT_007FD5E0;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_0071A170(void)
+{
+    DAT_007FD5E0.sub_0041E840((int)DAT_00732370, (int)DAT_007BB380, 4, (int)sub_0041EF40, (int)sub_00649070);
+    sub_0070276E(sub_0072C7F0);
+}
+
+// ============================================================================
+// [VERIFIED] sub_0071A1A0 (0x0071A1A0, 44 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_00719F30 (PC 0x00719F30), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_0071A1A0.cpp --va 0x0071A1A0 --bin pc --match sub_0071A1A0
+// bin: pc
+// va: 0x0071A1A0
+// what: Start-up code (a static initializer): sets up the global object at 0x007FD5F4 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_0041E9F0(int, int, int, int, int);
+};
+
+extern "C" char DAT_007324A0[];
+extern "C" char DAT_007BB424[];
+extern "C" char sub_0040F330[];
+extern "C" char sub_004979D0[];
+extern "C" char sub_0072C830[];
+extern "C" Object DAT_007FD5F4;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_0071A1A0(void)
+{
+    DAT_007FD5F4.sub_0041E9F0((int)DAT_007324A0, (int)DAT_007BB424, 6, (int)sub_004979D0, (int)sub_0040F330);
+    sub_0070276E(sub_0072C830);
+}
+
+// ============================================================================
+// [VERIFIED] sub_0071A1D0 (0x0071A1D0, 37 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_00719ED0 (PC 0x00719ED0), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_0071A1D0.cpp --va 0x0071A1D0 --bin pc --match sub_0071A1D0
+// bin: pc
+// va: 0x0071A1D0
+// what: Start-up code (a static initializer): sets up the global object at 0x007FD608 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_0041EA40(int, int, int);
+};
+
+extern "C" char DAT_007324B0[];
+extern "C" char sub_0041E9A0[];
+extern "C" char sub_0041E990[];
+extern "C" char sub_0072C840[];
+extern "C" Object DAT_007FD608;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_0071A1D0(void)
+{
+    DAT_007FD608.sub_0041EA40((int)DAT_007324B0, (int)sub_0041E990, (int)sub_0041E9A0);
+    sub_0070276E(sub_0072C840);
+}
+
+// ============================================================================
+// [VERIFIED] sub_0071A200 (0x0071A200, 37 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_00719ED0 (PC 0x00719ED0), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_0071A200.cpp --va 0x0071A200 --bin pc --match sub_0071A200
+// bin: pc
+// va: 0x0071A200
+// what: Start-up code (a static initializer): sets up the global object at 0x007FD614 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_0041EA40(int, int, int);
+};
+
+extern "C" char DAT_007324CC[];
+extern "C" char sub_0041E9D0[];
+extern "C" char sub_0041E9C0[];
+extern "C" char sub_0072C820[];
+extern "C" Object DAT_007FD614;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_0071A200(void)
+{
+    DAT_007FD614.sub_0041EA40((int)DAT_007324CC, (int)sub_0041E9C0, (int)sub_0041E9D0);
+    sub_0070276E(sub_0072C820);
+}
+
+// ============================================================================
+// [VERIFIED] sub_0071A230 (0x0071A230, 46 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Start-up code (a static initializer): sets up the global object at 0x007FD620 and registers its clean-up for exit.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0071A230.cpp --va 0x0071A230 --bin pc --match sub_0071A230
+// bin: pc
+// va: 0x0071A230
+// what: Start-up code (a static initializer): sets up the global object at 0x007FD620 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_0041EA20(int, int, int, int, int, int);
+};
+
+extern "C" char DAT_007324D8[];
+extern "C" char sub_00435DC0[];
+extern "C" char sub_00673700[];
+extern "C" char sub_0072C850[];
+extern "C" Object DAT_007FD620;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_0071A230(void)
+{
+    DAT_007FD620.sub_0041EA20((int)DAT_007324D8, 5, 0, 0x3F800000, (int)sub_00673700, (int)sub_00435DC0);
+    sub_0070276E(sub_0072C850);
+}
+
+// ============================================================================
+// [VERIFIED] sub_0071A260 (0x0071A260, 37 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_00719ED0 (PC 0x00719ED0), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_0071A260.cpp --va 0x0071A260 --bin pc --match sub_0071A260
+// bin: pc
+// va: 0x0071A260
+// what: Start-up code (a static initializer): sets up the global object at 0x007FD68C and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_0041ECE0(int, int, int);
+};
+
+extern "C" char DAT_007325A0[];
+extern "C" char sub_0041ECC0[];
+extern "C" char sub_004E6DA0[];
+extern "C" char sub_0072C860[];
+extern "C" Object DAT_007FD68C;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_0071A260(void)
+{
+    DAT_007FD68C.sub_0041ECE0((int)DAT_007325A0, (int)sub_004E6DA0, (int)sub_0041ECC0);
+    sub_0070276E(sub_0072C860);
+}
+
+// ============================================================================
+// [VERIFIED] sub_0071A290 (0x0071A290, 37 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_00719ED0 (PC 0x00719ED0), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_0071A290.cpp --va 0x0071A290 --bin pc --match sub_0071A290
+// bin: pc
+// va: 0x0071A290
+// what: Start-up code (a static initializer): sets up the global object at 0x007FD6B0 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_0041F640(int, int, int);
+};
+
+extern "C" char DAT_00732974[];
+extern "C" char sub_0041F620[];
+extern "C" char sub_0041F610[];
+extern "C" char sub_0072C880[];
+extern "C" Object DAT_007FD6B0;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_0071A290(void)
+{
+    DAT_007FD6B0.sub_0041F640((int)DAT_00732974, (int)sub_0041F610, (int)sub_0041F620);
+    sub_0070276E(sub_0072C880);
+}
+
+// ============================================================================
+// [VERIFIED] sub_0071A2C0 (0x0071A2C0, 46 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A230 (PC 0x0071A230), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_0071A2C0.cpp --va 0x0071A2C0 --bin pc --match sub_0071A2C0
+// bin: pc
+// va: 0x0071A2C0
+// what: Start-up code (a static initializer): sets up the global object at 0x007FD6BC and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_0041F660(int, int, int, int, int, int);
+};
+
+extern "C" char DAT_007324D8[];
+extern "C" char sub_00435DC0[];
+extern "C" char sub_00673700[];
+extern "C" char sub_0072C890[];
+extern "C" Object DAT_007FD6BC;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_0071A2C0(void)
+{
+    DAT_007FD6BC.sub_0041F660((int)DAT_007324D8, 5, 0, 0x3F800000, (int)sub_00673700, (int)sub_00435DC0);
+    sub_0070276E(sub_0072C890);
+}
+
+// ============================================================================
+// [VERIFIED] sub_0071A2F0 (0x0071A2F0, 37 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_00719ED0 (PC 0x00719ED0), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_0071A2F0.cpp --va 0x0071A2F0 --bin pc --match sub_0071A2F0
+// bin: pc
+// va: 0x0071A2F0
+// what: Start-up code (a static initializer): sets up the global object at 0x007FD6C8 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_0041F640(int, int, int);
+};
+
+extern "C" char DAT_00732980[];
+extern "C" char sub_0041CF90[];
+extern "C" char sub_0041F630[];
+extern "C" char sub_0072C870[];
+extern "C" Object DAT_007FD6C8;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_0071A2F0(void)
+{
+    DAT_007FD6C8.sub_0041F640((int)DAT_00732980, (int)sub_0041F630, (int)sub_0041CF90);
+    sub_0070276E(sub_0072C870);
+}
+
 // [TODO] 0x0071A320 sub_0071A320 (32 B)
 // ============================================================================
 // [VERIFIED] sub_0071A340 (0x0071A340, 29 B)
@@ -366464,7 +371856,34 @@ void __cdecl sub_0071A360(void)
     DAT_007FD700.sub_00491670(0, (int)DAT_007BB8A8, (int)sub_0041F860, 0, 3, 3);
 }
 
-// [TODO] 0x0071A380 sub_0071A380 (33 B)
+// ============================================================================
+// [VERIFIED] sub_0071A380 (0x0071A380, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Start-up code (a static initializer): sets up the global object at 0x007FD72C and registers its clean-up for exit.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0071A380.cpp --va 0x0071A380 --bin pc --match sub_0071A380
+// bin: pc
+// va: 0x0071A380
+// what: Start-up code (a static initializer): sets up the global object at 0x007FD72C and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_0041F8F0(int, int, int, int);
+};
+
+extern "C" char DAT_00732A64[];
+extern "C" char sub_0072C8A0[];
+extern "C" Object DAT_007FD72C;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_0071A380(void)
+{
+    DAT_007FD72C.sub_0041F8F0((int)DAT_00732A64, -1, 1, 0);
+    sub_0070276E(sub_0072C8A0);
+}
+
 // ============================================================================
 // [VERIFIED] sub_0071A3B0 (0x0071A3B0, 29 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -366495,7 +371914,35 @@ void __cdecl sub_0071A3B0(void)
     DAT_007FD758.sub_00491760(0, (int)DAT_007BB8B0, (int)sub_0041F6A0, 0, 2, 2);
 }
 
-// [TODO] 0x0071A3D0 sub_0071A3D0 (33 B)
+// ============================================================================
+// [VERIFIED] sub_0071A3D0 (0x0071A3D0, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_0071A3D0.cpp --va 0x0071A3D0 --bin pc --match sub_0071A3D0
+// bin: pc
+// va: 0x0071A3D0
+// what: Start-up code (a static initializer): sets up the global object at 0x007FD784 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_0041F9C0(int, int, int, int);
+};
+
+extern "C" char DAT_00732A80[];
+extern "C" char sub_0072C8B0[];
+extern "C" Object DAT_007FD784;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_0071A3D0(void)
+{
+    DAT_007FD784.sub_0041F9C0((int)DAT_00732A80, -1, 1, 0);
+    sub_0070276E(sub_0072C8B0);
+}
+
 // ============================================================================
 // [VERIFIED] sub_0071A400 (0x0071A400, 12 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -366866,7 +372313,35 @@ void __cdecl sub_0071ADE0(void)
     DAT_00806D94.sub_004374C0(13, 2, 5, 57, 41, (int)DAT_0073358C, (int)sub_0042DD20, 509, 3, 1);
 }
 
-// [TODO] 0x0071AE10 sub_0071AE10 (33 B)
+// ============================================================================
+// [VERIFIED] sub_0071AE10 (0x0071AE10, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_0071AE10.cpp --va 0x0071AE10 --bin pc --match sub_0071AE10
+// bin: pc
+// va: 0x0071AE10
+// what: Start-up code (a static initializer): sets up the global object at 0x0080A2B8 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_0042F690(int, int, int, int);
+};
+
+extern "C" char DAT_00733A4C[];
+extern "C" char sub_0072C950[];
+extern "C" Object DAT_0080A2B8;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_0071AE10(void)
+{
+    DAT_0080A2B8.sub_0042F690((int)DAT_00733A4C, -1, 1, 0);
+    sub_0070276E(sub_0072C950);
+}
+
 // ============================================================================
 // [VERIFIED] sub_0071AE40 (0x0071AE40, 32 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -368287,9 +373762,97 @@ void __cdecl sub_0071B410(void)
 }
 
 // [TODO] 0x0071B430 sub_0071B430 (32 B)
-// [TODO] 0x0071B450 sub_0071B450 (46 B)
-// [TODO] 0x0071B480 sub_0071B480 (46 B)
-// [TODO] 0x0071B4B0 sub_0071B4B0 (37 B)
+// ============================================================================
+// [VERIFIED] sub_0071B450 (0x0071B450, 46 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Start-up code (a static initializer): sets up the global object at 0x0080AB88 and registers its clean-up for exit.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0071B450.cpp --va 0x0071B450 --bin pc --match sub_0071B450
+// bin: pc
+// va: 0x0071B450
+// what: Start-up code (a static initializer): sets up the global object at 0x0080AB88 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_00435E00(int, int, int, int, int, int);
+};
+
+extern "C" char DAT_007314C8[];
+extern "C" char sub_0040F330[];
+extern "C" char sub_00657E30[];
+extern "C" char sub_0072C970[];
+extern "C" Object DAT_0080AB88;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_0071B450(void)
+{
+    DAT_0080AB88.sub_00435E00((int)DAT_007314C8, 4, 0, 0x42700000, (int)sub_00657E30, (int)sub_0040F330);
+    sub_0070276E(sub_0072C970);
+}
+
+// ============================================================================
+// [VERIFIED] sub_0071B480 (0x0071B480, 46 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Start-up code (a static initializer): sets up the global object at 0x0080AB94 and registers its clean-up for exit.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0071B480.cpp --va 0x0071B480 --bin pc --match sub_0071B480
+// bin: pc
+// va: 0x0071B480
+// what: Start-up code (a static initializer): sets up the global object at 0x0080AB94 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_00435E00(int, int, int, int, int, int);
+};
+
+extern "C" char DAT_007314B8[];
+extern "C" char sub_0041BD00[];
+extern "C" char sub_00435DC0[];
+extern "C" char sub_0072C960[];
+extern "C" Object DAT_0080AB94;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_0071B480(void)
+{
+    DAT_0080AB94.sub_00435E00((int)DAT_007314B8, 4, 0, 0x42700000, (int)sub_0041BD00, (int)sub_00435DC0);
+    sub_0070276E(sub_0072C960);
+}
+
+// ============================================================================
+// [VERIFIED] sub_0071B4B0 (0x0071B4B0, 37 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_00719ED0 (PC 0x00719ED0), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_0071B4B0.cpp --va 0x0071B4B0 --bin pc --match sub_0071B4B0
+// bin: pc
+// va: 0x0071B4B0
+// what: Start-up code (a static initializer): sets up the global object at 0x0080ABA0 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_00435E20(int, int, int);
+};
+
+extern "C" char DAT_0073557C[];
+extern "C" char sub_00435DD0[];
+extern "C" char sub_004E6DA0[];
+extern "C" char sub_0072C980[];
+extern "C" Object DAT_0080ABA0;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_0071B4B0(void)
+{
+    DAT_0080ABA0.sub_00435E20((int)DAT_0073557C, (int)sub_004E6DA0, (int)sub_00435DD0);
+    sub_0070276E(sub_0072C980);
+}
+
 // ============================================================================
 // [VERIFIED] sub_0071B4E0 (0x0071B4E0, 29 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -368711,17 +374274,325 @@ void __cdecl sub_0071B680(void)
     DAT_0080C2D0.sub_004374C0(39, 7, 17, 67, 15, (int)DAT_00735E30, (int)sub_00439530, 4, 0, 1);
 }
 
-// [TODO] 0x0071B6B0 sub_0071B6B0 (33 B)
-// [TODO] 0x0071B6E0 sub_0071B6E0 (33 B)
-// [TODO] 0x0071B710 sub_0071B710 (33 B)
-// [TODO] 0x0071B740 sub_0071B740 (33 B)
-// [TODO] 0x0071B770 sub_0071B770 (33 B)
-// [TODO] 0x0071B7A0 sub_0071B7A0 (33 B)
-// [TODO] 0x0071B7D0 sub_0071B7D0 (33 B)
-// [TODO] 0x0071B800 sub_0071B800 (33 B)
-// [TODO] 0x0071B830 sub_0071B830 (33 B)
-// [TODO] 0x0071B860 sub_0071B860 (33 B)
-// [TODO] 0x0071B890 sub_0071B890 (33 B)
+// ============================================================================
+// [VERIFIED] sub_0071B6B0 (0x0071B6B0, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_0071B6B0.cpp --va 0x0071B6B0 --bin pc --match sub_0071B6B0
+// bin: pc
+// va: 0x0071B6B0
+// what: Start-up code (a static initializer): sets up the global object at 0x0080C2D4 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_00439FA0(int, int, int, int);
+};
+
+extern "C" char DAT_00735EFC[];
+extern "C" char sub_0072C9B0[];
+extern "C" Object DAT_0080C2D4;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_0071B6B0(void)
+{
+    DAT_0080C2D4.sub_00439FA0((int)DAT_00735EFC, -1, 1, 0);
+    sub_0070276E(sub_0072C9B0);
+}
+
+// ============================================================================
+// [VERIFIED] sub_0071B6E0 (0x0071B6E0, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_0071B6E0.cpp --va 0x0071B6E0 --bin pc --match sub_0071B6E0
+// bin: pc
+// va: 0x0071B6E0
+// what: Start-up code (a static initializer): sets up the global object at 0x0080C300 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_0043A080(int, int, int, int);
+};
+
+extern "C" char DAT_00735F08[];
+extern "C" char sub_0072C9C0[];
+extern "C" Object DAT_0080C300;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_0071B6E0(void)
+{
+    DAT_0080C300.sub_0043A080((int)DAT_00735F08, -1, 1, 0);
+    sub_0070276E(sub_0072C9C0);
+}
+
+// ============================================================================
+// [VERIFIED] sub_0071B710 (0x0071B710, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_0071B710.cpp --va 0x0071B710 --bin pc --match sub_0071B710
+// bin: pc
+// va: 0x0071B710
+// what: Start-up code (a static initializer): sets up the global object at 0x0080C32C and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_0043A4B0(int, int, int, int);
+};
+
+extern "C" char DAT_00735F18[];
+extern "C" char sub_0072C9D0[];
+extern "C" Object DAT_0080C32C;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_0071B710(void)
+{
+    DAT_0080C32C.sub_0043A4B0((int)DAT_00735F18, -1, 1, 0);
+    sub_0070276E(sub_0072C9D0);
+}
+
+// ============================================================================
+// [VERIFIED] sub_0071B740 (0x0071B740, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_0071B740.cpp --va 0x0071B740 --bin pc --match sub_0071B740
+// bin: pc
+// va: 0x0071B740
+// what: Start-up code (a static initializer): sets up the global object at 0x0080C358 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_0043A1B0(int, int, int, int);
+};
+
+extern "C" char DAT_00735F28[];
+extern "C" char sub_0072C9E0[];
+extern "C" Object DAT_0080C358;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_0071B740(void)
+{
+    DAT_0080C358.sub_0043A1B0((int)DAT_00735F28, -1, 1, 0);
+    sub_0070276E(sub_0072C9E0);
+}
+
+// ============================================================================
+// [VERIFIED] sub_0071B770 (0x0071B770, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_0071B770.cpp --va 0x0071B770 --bin pc --match sub_0071B770
+// bin: pc
+// va: 0x0071B770
+// what: Start-up code (a static initializer): sets up the global object at 0x0080C384 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_0043A2B0(int, int, int, int);
+};
+
+extern "C" char DAT_00735F38[];
+extern "C" char sub_0072C9F0[];
+extern "C" Object DAT_0080C384;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_0071B770(void)
+{
+    DAT_0080C384.sub_0043A2B0((int)DAT_00735F38, -1, 1, 0);
+    sub_0070276E(sub_0072C9F0);
+}
+
+// ============================================================================
+// [VERIFIED] sub_0071B7A0 (0x0071B7A0, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_0071B7A0.cpp --va 0x0071B7A0 --bin pc --match sub_0071B7A0
+// bin: pc
+// va: 0x0071B7A0
+// what: Start-up code (a static initializer): sets up the global object at 0x0080C3B0 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_0043A3B0(int, int, int, int);
+};
+
+extern "C" char DAT_00735F48[];
+extern "C" char sub_0072CA00[];
+extern "C" Object DAT_0080C3B0;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_0071B7A0(void)
+{
+    DAT_0080C3B0.sub_0043A3B0((int)DAT_00735F48, -1, 1, 0);
+    sub_0070276E(sub_0072CA00);
+}
+
+// ============================================================================
+// [VERIFIED] sub_0071B7D0 (0x0071B7D0, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_0071B7D0.cpp --va 0x0071B7D0 --bin pc --match sub_0071B7D0
+// bin: pc
+// va: 0x0071B7D0
+// what: Start-up code (a static initializer): sets up the global object at 0x0080C3DC and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_0043A5B0(int, int, int, int);
+};
+
+extern "C" char DAT_00735F58[];
+extern "C" char sub_0072CA10[];
+extern "C" Object DAT_0080C3DC;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_0071B7D0(void)
+{
+    DAT_0080C3DC.sub_0043A5B0((int)DAT_00735F58, -1, 1, 0);
+    sub_0070276E(sub_0072CA10);
+}
+
+// ============================================================================
+// [VERIFIED] sub_0071B800 (0x0071B800, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_0071B800.cpp --va 0x0071B800 --bin pc --match sub_0071B800
+// bin: pc
+// va: 0x0071B800
+// what: Start-up code (a static initializer): sets up the global object at 0x0080C408 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_0043A6B0(int, int, int, int);
+};
+
+extern "C" char DAT_00735F68[];
+extern "C" char sub_0072CA20[];
+extern "C" Object DAT_0080C408;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_0071B800(void)
+{
+    DAT_0080C408.sub_0043A6B0((int)DAT_00735F68, -1, 1, 0);
+    sub_0070276E(sub_0072CA20);
+}
+
+// ============================================================================
+// [VERIFIED] sub_0071B830 (0x0071B830, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_0071B830.cpp --va 0x0071B830 --bin pc --match sub_0071B830
+// bin: pc
+// va: 0x0071B830
+// what: Start-up code (a static initializer): sets up the global object at 0x0080C434 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_0043A7C0(int, int, int, int);
+};
+
+extern "C" char DAT_00735F74[];
+extern "C" char sub_0072CA30[];
+extern "C" Object DAT_0080C434;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_0071B830(void)
+{
+    DAT_0080C434.sub_0043A7C0((int)DAT_00735F74, -1, 1, 0);
+    sub_0070276E(sub_0072CA30);
+}
+
+// ============================================================================
+// [VERIFIED] sub_0071B860 (0x0071B860, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_0071B860.cpp --va 0x0071B860 --bin pc --match sub_0071B860
+// bin: pc
+// va: 0x0071B860
+// what: Start-up code (a static initializer): sets up the global object at 0x0080C460 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_0043A9C0(int, int, int, int);
+};
+
+extern "C" char DAT_00735F84[];
+extern "C" char sub_0072CA40[];
+extern "C" Object DAT_0080C460;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_0071B860(void)
+{
+    DAT_0080C460.sub_0043A9C0((int)DAT_00735F84, -1, 1, 0);
+    sub_0070276E(sub_0072CA40);
+}
+
+// ============================================================================
+// [VERIFIED] sub_0071B890 (0x0071B890, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_0071B890.cpp --va 0x0071B890 --bin pc --match sub_0071B890
+// bin: pc
+// va: 0x0071B890
+// what: Start-up code (a static initializer): sets up the global object at 0x0080C48C and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_0043A8C0(int, int, int, int);
+};
+
+extern "C" char DAT_00735F90[];
+extern "C" char sub_0072CA50[];
+extern "C" Object DAT_0080C48C;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_0071B890(void)
+{
+    DAT_0080C48C.sub_0043A8C0((int)DAT_00735F90, -1, 1, 0);
+    sub_0070276E(sub_0072CA50);
+}
+
 // ============================================================================
 // [VERIFIED] sub_0071B8C0 (0x0071B8C0, 29 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -369267,7 +375138,35 @@ void __cdecl sub_0071BAE0(void)
     DAT_0080C7A4.sub_00491760(0, (int)DAT_007BDE78, (int)sub_00439F80, 0, 2, 2);
 }
 
-// [TODO] 0x0071BB00 sub_0071BB00 (33 B)
+// ============================================================================
+// [VERIFIED] sub_0071BB00 (0x0071BB00, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_0071BB00.cpp --va 0x0071BB00 --bin pc --match sub_0071BB00
+// bin: pc
+// va: 0x0071BB00
+// what: Start-up code (a static initializer): sets up the global object at 0x0080C7D4 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_0043BFF0(int, int, int, int);
+};
+
+extern "C" char DAT_00736068[];
+extern "C" char sub_0072CA60[];
+extern "C" Object DAT_0080C7D4;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_0071BB00(void)
+{
+    DAT_0080C7D4.sub_0043BFF0((int)DAT_00736068, -1, 1, 0);
+    sub_0070276E(sub_0072CA60);
+}
+
 // ============================================================================
 // [VERIFIED] sub_0071BB30 (0x0071BB30, 32 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -369330,8 +375229,56 @@ void __cdecl sub_0071BB50(void)
     DAT_0080C82C.sub_00491760((int)DAT_007BE1CC, (int)DAT_007BE1BC, (int)sub_0043BFD0, 0, 3, 3);
 }
 
-// [TODO] 0x0071BB70 sub_0071BB70 (36 B)
-// [TODO] 0x0071BBA0 sub_0071BBA0 (36 B)
+// ============================================================================
+// [VERIFIED] sub_0071BB70 (0x0071BB70, 36 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Start-up code (a static initializer): calls 0x0070284D with fixed arguments and registers a clean-up for exit.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0071BB70.cpp --va 0x0071BB70 --bin pc --match sub_0071BB70
+// bin: pc
+// va: 0x0071BB70
+// what: Start-up code (a static initializer): calls 0x0070284D with fixed arguments and registers a clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+extern "C" char DAT_0080C8D0[];
+extern "C" char sub_0043CED0[];
+extern "C" char sub_0043D6E0[];
+extern "C" char sub_0072CA90[];
+void __stdcall sub_0070284D(int, int, int, int, int);
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_0071BB70(void)
+{
+    sub_0070284D((int)DAT_0080C8D0, 0x48, 0x19, (int)sub_0043CED0, (int)sub_0043D6E0);
+    sub_0070276E(sub_0072CA90);
+}
+
+// ============================================================================
+// [VERIFIED] sub_0071BBA0 (0x0071BBA0, 36 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Start-up code (a static initializer): calls 0x0070284D with fixed arguments and registers a clean-up for exit.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0071BBA0.cpp --va 0x0071BBA0 --bin pc --match sub_0071BBA0
+// bin: pc
+// va: 0x0071BBA0
+// what: Start-up code (a static initializer): calls 0x0070284D with fixed arguments and registers a clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+extern "C" char DAT_0080CFD8[];
+extern "C" char sub_0043CED0[];
+extern "C" char sub_0043D6E0[];
+extern "C" char sub_0072CA70[];
+void __stdcall sub_0070284D(int, int, int, int, int);
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_0071BBA0(void)
+{
+    sub_0070284D((int)DAT_0080CFD8, 0x48, 0x67, (int)sub_0043CED0, (int)sub_0043D6E0);
+    sub_0070276E(sub_0072CA70);
+}
+
 // ============================================================================
 // [VERIFIED] sub_0071BBD0 (0x0071BBD0, 37 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -369739,7 +375686,35 @@ void __cdecl sub_0071BDB0(void)
     sub_0070276E((int)sub_0072CAB0);
 }
 
-// [TODO] 0x0071BDD0 sub_0071BDD0 (33 B)
+// ============================================================================
+// [VERIFIED] sub_0071BDD0 (0x0071BDD0, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_0071BDD0.cpp --va 0x0071BDD0 --bin pc --match sub_0071BDD0
+// bin: pc
+// va: 0x0071BDD0
+// what: Start-up code (a static initializer): sets up the global object at 0x0080EFC0 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_00445D60(int, int, int, int);
+};
+
+extern "C" char DAT_00736774[];
+extern "C" char sub_0072CAC0[];
+extern "C" Object DAT_0080EFC0;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_0071BDD0(void)
+{
+    DAT_0080EFC0.sub_00445D60((int)DAT_00736774, -1, 1, 0);
+    sub_0070276E(sub_0072CAC0);
+}
+
 // ============================================================================
 // [VERIFIED] sub_0071BE00 (0x0071BE00, 32 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -369771,7 +375746,35 @@ void __cdecl sub_0071BE00(void)
     DAT_0080EFEC.sub_00491760((int)DAT_007BE984, (int)DAT_007BE97C, (int)sub_00445E20, 0, 3, 10);
 }
 
-// [TODO] 0x0071BE20 sub_0071BE20 (33 B)
+// ============================================================================
+// [VERIFIED] sub_0071BE20 (0x0071BE20, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_0071BE20.cpp --va 0x0071BE20 --bin pc --match sub_0071BE20
+// bin: pc
+// va: 0x0071BE20
+// what: Start-up code (a static initializer): sets up the global object at 0x0080F018 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_004464A0(int, int, int, int);
+};
+
+extern "C" char DAT_00736FC0[];
+extern "C" char sub_0072CAD0[];
+extern "C" Object DAT_0080F018;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_0071BE20(void)
+{
+    DAT_0080F018.sub_004464A0((int)DAT_00736FC0, -1, 1, 0);
+    sub_0070276E(sub_0072CAD0);
+}
+
 // ============================================================================
 // [VERIFIED] sub_0071BE50 (0x0071BE50, 32 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -369834,7 +375837,35 @@ void __cdecl sub_0071BE70(void)
     DAT_0080F070.sub_00491760((int)DAT_007BEA20, (int)DAT_007BEA10, (int)sub_00446370, 0, 3, 3);
 }
 
-// [TODO] 0x0071BE90 sub_0071BE90 (33 B)
+// ============================================================================
+// [VERIFIED] sub_0071BE90 (0x0071BE90, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_0071BE90.cpp --va 0x0071BE90 --bin pc --match sub_0071BE90
+// bin: pc
+// va: 0x0071BE90
+// what: Start-up code (a static initializer): sets up the global object at 0x0080F09C and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_004466B0(int, int, int, int);
+};
+
+extern "C" char DAT_00736FE4[];
+extern "C" char sub_0072CAE0[];
+extern "C" Object DAT_0080F09C;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_0071BE90(void)
+{
+    DAT_0080F09C.sub_004466B0((int)DAT_00736FE4, -1, 1, 0);
+    sub_0070276E(sub_0072CAE0);
+}
+
 // ============================================================================
 // [VERIFIED] sub_0071BEC0 (0x0071BEC0, 32 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -370083,8 +376114,64 @@ void __cdecl sub_0071BFA0(void)
     DAT_0080F1FC.sub_00491760((int)DAT_007BEAEC, (int)DAT_007BEAE0, (int)sub_00446610, 0, 3, 3);
 }
 
-// [TODO] 0x0071BFC0 sub_0071BFC0 (33 B)
-// [TODO] 0x0071BFF0 sub_0071BFF0 (33 B)
+// ============================================================================
+// [VERIFIED] sub_0071BFC0 (0x0071BFC0, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_0071BFC0.cpp --va 0x0071BFC0 --bin pc --match sub_0071BFC0
+// bin: pc
+// va: 0x0071BFC0
+// what: Start-up code (a static initializer): sets up the global object at 0x0080F228 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_004468D0(int, int, int, int);
+};
+
+extern "C" char DAT_00736FFC[];
+extern "C" char sub_0072CAF0[];
+extern "C" Object DAT_0080F228;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_0071BFC0(void)
+{
+    DAT_0080F228.sub_004468D0((int)DAT_00736FFC, -1, 1, 0);
+    sub_0070276E(sub_0072CAF0);
+}
+
+// ============================================================================
+// [VERIFIED] sub_0071BFF0 (0x0071BFF0, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_0071BFF0.cpp --va 0x0071BFF0 --bin pc --match sub_0071BFF0
+// bin: pc
+// va: 0x0071BFF0
+// what: Start-up code (a static initializer): sets up the global object at 0x0080F254 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_00446A00(int, int, int, int);
+};
+
+extern "C" char DAT_00737034[];
+extern "C" char sub_0072CB00[];
+extern "C" Object DAT_0080F254;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_0071BFF0(void)
+{
+    DAT_0080F254.sub_00446A00((int)DAT_00737034, -1, 1, 0);
+    sub_0070276E(sub_0072CB00);
+}
+
 // ============================================================================
 // [VERIFIED] sub_0071C020 (0x0071C020, 32 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -370116,7 +376203,35 @@ void __cdecl sub_0071C020(void)
     DAT_0080F280.sub_00491760((int)DAT_007BEB9C, (int)DAT_007BEB8C, (int)sub_004469A0, 0, 3, 4);
 }
 
-// [TODO] 0x0071C040 sub_0071C040 (33 B)
+// ============================================================================
+// [VERIFIED] sub_0071C040 (0x0071C040, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_0071C040.cpp --va 0x0071C040 --bin pc --match sub_0071C040
+// bin: pc
+// va: 0x0071C040
+// what: Start-up code (a static initializer): sets up the global object at 0x0080F2AC and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_00446EC0(int, int, int, int);
+};
+
+extern "C" char DAT_00737064[];
+extern "C" char sub_0072CB10[];
+extern "C" Object DAT_0080F2AC;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_0071C040(void)
+{
+    DAT_0080F2AC.sub_00446EC0((int)DAT_00737064, -1, 1, 0);
+    sub_0070276E(sub_0072CB10);
+}
+
 // ============================================================================
 // [VERIFIED] sub_0071C070 (0x0071C070, 32 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -370148,12 +376263,180 @@ void __cdecl sub_0071C070(void)
     DAT_0080F2D8.sub_00491760((int)DAT_007BECE8, (int)DAT_007BECDC, (int)sub_00446E90, 0, 3, 3);
 }
 
-// [TODO] 0x0071C090 sub_0071C090 (33 B)
-// [TODO] 0x0071C0C0 sub_0071C0C0 (33 B)
-// [TODO] 0x0071C0F0 sub_0071C0F0 (33 B)
-// [TODO] 0x0071C120 sub_0071C120 (33 B)
-// [TODO] 0x0071C150 sub_0071C150 (33 B)
-// [TODO] 0x0071C180 sub_0071C180 (33 B)
+// ============================================================================
+// [VERIFIED] sub_0071C090 (0x0071C090, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_0071C090.cpp --va 0x0071C090 --bin pc --match sub_0071C090
+// bin: pc
+// va: 0x0071C090
+// what: Start-up code (a static initializer): sets up the global object at 0x0080F304 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_00446FB0(int, int, int, int);
+};
+
+extern "C" char DAT_00737074[];
+extern "C" char sub_0072CB20[];
+extern "C" Object DAT_0080F304;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_0071C090(void)
+{
+    DAT_0080F304.sub_00446FB0((int)DAT_00737074, -1, 1, 0);
+    sub_0070276E(sub_0072CB20);
+}
+
+// ============================================================================
+// [VERIFIED] sub_0071C0C0 (0x0071C0C0, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_0071C0C0.cpp --va 0x0071C0C0 --bin pc --match sub_0071C0C0
+// bin: pc
+// va: 0x0071C0C0
+// what: Start-up code (a static initializer): sets up the global object at 0x0080F330 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_00447080(int, int, int, int);
+};
+
+extern "C" char DAT_00737098[];
+extern "C" char sub_0072CB30[];
+extern "C" Object DAT_0080F330;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_0071C0C0(void)
+{
+    DAT_0080F330.sub_00447080((int)DAT_00737098, -1, 1, 0);
+    sub_0070276E(sub_0072CB30);
+}
+
+// ============================================================================
+// [VERIFIED] sub_0071C0F0 (0x0071C0F0, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_0071C0F0.cpp --va 0x0071C0F0 --bin pc --match sub_0071C0F0
+// bin: pc
+// va: 0x0071C0F0
+// what: Start-up code (a static initializer): sets up the global object at 0x0080F35C and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_00447150(int, int, int, int);
+};
+
+extern "C" char DAT_007370D4[];
+extern "C" char sub_0072CB40[];
+extern "C" Object DAT_0080F35C;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_0071C0F0(void)
+{
+    DAT_0080F35C.sub_00447150((int)DAT_007370D4, -1, 1, 0);
+    sub_0070276E(sub_0072CB40);
+}
+
+// ============================================================================
+// [VERIFIED] sub_0071C120 (0x0071C120, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_0071C120.cpp --va 0x0071C120 --bin pc --match sub_0071C120
+// bin: pc
+// va: 0x0071C120
+// what: Start-up code (a static initializer): sets up the global object at 0x0080F388 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_00447220(int, int, int, int);
+};
+
+extern "C" char DAT_007370EC[];
+extern "C" char sub_0072CB50[];
+extern "C" Object DAT_0080F388;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_0071C120(void)
+{
+    DAT_0080F388.sub_00447220((int)DAT_007370EC, -1, 1, 0);
+    sub_0070276E(sub_0072CB50);
+}
+
+// ============================================================================
+// [VERIFIED] sub_0071C150 (0x0071C150, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_0071C150.cpp --va 0x0071C150 --bin pc --match sub_0071C150
+// bin: pc
+// va: 0x0071C150
+// what: Start-up code (a static initializer): sets up the global object at 0x0080F3B4 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_004472F0(int, int, int, int);
+};
+
+extern "C" char DAT_007370FC[];
+extern "C" char sub_0072CB60[];
+extern "C" Object DAT_0080F3B4;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_0071C150(void)
+{
+    DAT_0080F3B4.sub_004472F0((int)DAT_007370FC, -1, 1, 0);
+    sub_0070276E(sub_0072CB60);
+}
+
+// ============================================================================
+// [VERIFIED] sub_0071C180 (0x0071C180, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_0071C180.cpp --va 0x0071C180 --bin pc --match sub_0071C180
+// bin: pc
+// va: 0x0071C180
+// what: Start-up code (a static initializer): sets up the global object at 0x0080F3E0 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_00447800(int, int, int, int);
+};
+
+extern "C" char DAT_00733090[];
+extern "C" char sub_0072CB70[];
+extern "C" Object DAT_0080F3E0;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_0071C180(void)
+{
+    DAT_0080F3E0.sub_00447800((int)DAT_00733090, -1, 1, 0);
+    sub_0070276E(sub_0072CB70);
+}
+
 // ============================================================================
 // [VERIFIED] sub_0071C1B0 (0x0071C1B0, 32 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -370495,8 +376778,64 @@ void __cdecl sub_0071C2F0(void)
     DAT_0080F5C4.sub_00491760((int)DAT_007BEF70, (int)DAT_007BEF60, (int)sub_00447760, 0, 4, 4);
 }
 
-// [TODO] 0x0071C310 sub_0071C310 (33 B)
-// [TODO] 0x0071C340 sub_0071C340 (33 B)
+// ============================================================================
+// [VERIFIED] sub_0071C310 (0x0071C310, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_0071C310.cpp --va 0x0071C310 --bin pc --match sub_0071C310
+// bin: pc
+// va: 0x0071C310
+// what: Start-up code (a static initializer): sets up the global object at 0x0080F5F0 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_00447D20(int, int, int, int);
+};
+
+extern "C" char DAT_00737144[];
+extern "C" char sub_0072CB80[];
+extern "C" Object DAT_0080F5F0;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_0071C310(void)
+{
+    DAT_0080F5F0.sub_00447D20((int)DAT_00737144, -1, 1, 0);
+    sub_0070276E(sub_0072CB80);
+}
+
+// ============================================================================
+// [VERIFIED] sub_0071C340 (0x0071C340, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_0071C340.cpp --va 0x0071C340 --bin pc --match sub_0071C340
+// bin: pc
+// va: 0x0071C340
+// what: Start-up code (a static initializer): sets up the global object at 0x0080F61C and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_00447E10(int, int, int, int);
+};
+
+extern "C" char DAT_007371E0[];
+extern "C" char sub_0072CB90[];
+extern "C" Object DAT_0080F61C;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_0071C340(void)
+{
+    DAT_0080F61C.sub_00447E10((int)DAT_007371E0, -1, 1, 0);
+    sub_0070276E(sub_0072CB90);
+}
+
 // ============================================================================
 // [VERIFIED] sub_0071C370 (0x0071C370, 20 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -371253,7 +377592,25 @@ void __cdecl sub_0071C660(void)
     DAT_0080FC64.sub_004374C0(21, 23, 12, 61, 34, (int)DAT_007374B8, (int)sub_00451DE0, 80, 0, 0);
 }
 
-// [TODO] 0x0071C690 sub_0071C690 (11 B)
+// ============================================================================
+// [VERIFIED] sub_0071C690 (0x0071C690, 11 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Sets the global at 0x0080FC68 to 0x44800000.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0071C690.cpp --va 0x0071C690 --bin pc --match sub_0071C690
+// bin: pc
+// va: 0x0071C690
+// what: Sets the global at 0x0080FC68 to 0x44800000.
+// unit: not known; a function this small reads the same under both PC rows
+// tool: claude-fable-5-2
+
+extern int DAT_0080FC68;
+
+void __cdecl sub_0071C690()
+{
+    DAT_0080FC68 = 0x44800000;
+}
+
 // ============================================================================
 // [VERIFIED] sub_0071C6A0 (0x0071C6A0, 29 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -373683,8 +380040,64 @@ void __cdecl sub_0071D120(void)
     DAT_00811E04.sub_004374C0(15, 44, 30, 92, 52, (int)DAT_007392A0, (int)sub_00484590, 197, 0, 1);
 }
 
-// [TODO] 0x0071D150 sub_0071D150 (33 B)
-// [TODO] 0x0071D180 sub_0071D180 (33 B)
+// ============================================================================
+// [VERIFIED] sub_0071D150 (0x0071D150, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_0071D150.cpp --va 0x0071D150 --bin pc --match sub_0071D150
+// bin: pc
+// va: 0x0071D150
+// what: Start-up code (a static initializer): sets up the global object at 0x00811E10 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_00487D10(int, int, int, int);
+};
+
+extern "C" char DAT_007399B4[];
+extern "C" char sub_0072CC40[];
+extern "C" Object DAT_00811E10;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_0071D150(void)
+{
+    DAT_00811E10.sub_00487D10((int)DAT_007399B4, -1, 1, 0);
+    sub_0070276E(sub_0072CC40);
+}
+
+// ============================================================================
+// [VERIFIED] sub_0071D180 (0x0071D180, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_0071D180.cpp --va 0x0071D180 --bin pc --match sub_0071D180
+// bin: pc
+// va: 0x0071D180
+// what: Start-up code (a static initializer): sets up the global object at 0x00811E3C and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_00487DF0(int, int, int, int);
+};
+
+extern "C" char DAT_007398F4[];
+extern "C" char sub_0072CC50[];
+extern "C" Object DAT_00811E3C;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_0071D180(void)
+{
+    DAT_00811E3C.sub_00487DF0((int)DAT_007398F4, -1, 1, 0);
+    sub_0070276E(sub_0072CC50);
+}
+
 // ============================================================================
 // [VERIFIED] sub_0071D1B0 (0x0071D1B0, 32 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -376051,7 +382464,31 @@ void __cdecl sub_0071DBA0()
     DAT_00816F44 = DAT_007BE32C + 0x2D400;
 }
 
-// [TODO] 0x0071DBB0 sub_0071DBB0 (39 B)
+// ============================================================================
+// [VERIFIED] sub_0071DBB0 (0x0071DBB0, 39 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Start-up code (a static initializer): calls 0x0070284D with fixed arguments and registers a clean-up for exit.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0071DBB0.cpp --va 0x0071DBB0 --bin pc --match sub_0071DBB0
+// bin: pc
+// va: 0x0071DBB0
+// what: Start-up code (a static initializer): calls 0x0070284D with fixed arguments and registers a clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+extern "C" char DAT_00816F48[];
+extern "C" char sub_00494200[];
+extern "C" char sub_00494240[];
+extern "C" char sub_0072CC60[];
+void __stdcall sub_0070284D(int, int, int, int, int);
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_0071DBB0(void)
+{
+    sub_0070284D((int)DAT_00816F48, 0x120, 0x20, (int)sub_00494200, (int)sub_00494240);
+    sub_0070276E(sub_0072CC60);
+}
+
 // ============================================================================
 // [VERIFIED] sub_0071DBE0 (0x0071DBE0, 29 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -376149,8 +382586,64 @@ void Class_0071DC20::sub_0071DC20()
     sub_0070276E((int)DAT_0072CC80);
 }
 
-// [TODO] 0x0071DC30 sub_0071DC30 (33 B)
-// [TODO] 0x0071DC60 sub_0071DC60 (33 B)
+// ============================================================================
+// [VERIFIED] sub_0071DC30 (0x0071DC30, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_0071DC30.cpp --va 0x0071DC30 --bin pc --match sub_0071DC30
+// bin: pc
+// va: 0x0071DC30
+// what: Start-up code (a static initializer): sets up the global object at 0x0081C6FC and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_00499ED0(int, int, int, int);
+};
+
+extern "C" char DAT_0073ACA4[];
+extern "C" char sub_0072CCB0[];
+extern "C" Object DAT_0081C6FC;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_0071DC30(void)
+{
+    DAT_0081C6FC.sub_00499ED0((int)DAT_0073ACA4, -1, 1, 0);
+    sub_0070276E(sub_0072CCB0);
+}
+
+// ============================================================================
+// [VERIFIED] sub_0071DC60 (0x0071DC60, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_0071DC60.cpp --va 0x0071DC60 --bin pc --match sub_0071DC60
+// bin: pc
+// va: 0x0071DC60
+// what: Start-up code (a static initializer): sets up the global object at 0x0081C728 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_00499FB0(int, int, int, int);
+};
+
+extern "C" char DAT_0073ACBC[];
+extern "C" char sub_0072CCC0[];
+extern "C" Object DAT_0081C728;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_0071DC60(void)
+{
+    DAT_0081C728.sub_00499FB0((int)DAT_0073ACBC, -1, 1, 0);
+    sub_0070276E(sub_0072CCC0);
+}
+
 // ============================================================================
 // [VERIFIED] sub_0071DC90 (0x0071DC90, 29 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -376993,7 +383486,31 @@ void __cdecl sub_0071E070(void)
     sub_0070276E((int)sub_0072CD20);
 }
 
-// [TODO] 0x0071E090 sub_0071E090 (36 B)
+// ============================================================================
+// [VERIFIED] sub_0071E090 (0x0071E090, 36 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Start-up code (a static initializer): calls 0x0070284D with fixed arguments and registers a clean-up for exit.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0071E090.cpp --va 0x0071E090 --bin pc --match sub_0071E090
+// bin: pc
+// va: 0x0071E090
+// what: Start-up code (a static initializer): calls 0x0070284D with fixed arguments and registers a clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+extern "C" char DAT_0081CC98[];
+extern "C" char sub_004A1570[];
+extern "C" char sub_004A1B30[];
+extern "C" char sub_0072CCE0[];
+void __stdcall sub_0070284D(int, int, int, int, int);
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_0071E090(void)
+{
+    sub_0070284D((int)DAT_0081CC98, 0x4C, 2, (int)sub_004A1B30, (int)sub_004A1570);
+    sub_0070276E(sub_0072CCE0);
+}
+
 // [TODO] 0x0071E0C0 sub_0071E0C0 (103 B)
 // [TODO] 0x0071E130 sub_0071E130 (103 B)
 // [TODO] 0x0071E1A0 sub_0071E1A0 (103 B)
@@ -377846,11 +384363,151 @@ void __cdecl sub_0071E710(void)
     DAT_0081D648.sub_004374C0(57, 43, 53, 91, 50, (int)DAT_0073BFDC, (int)sub_004BB630, 72, 0, 0);
 }
 
-// [TODO] 0x0071E740 sub_0071E740 (33 B)
-// [TODO] 0x0071E770 sub_0071E770 (33 B)
-// [TODO] 0x0071E7A0 sub_0071E7A0 (33 B)
-// [TODO] 0x0071E7D0 sub_0071E7D0 (33 B)
-// [TODO] 0x0071E800 sub_0071E800 (33 B)
+// ============================================================================
+// [VERIFIED] sub_0071E740 (0x0071E740, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_0071E740.cpp --va 0x0071E740 --bin pc --match sub_0071E740
+// bin: pc
+// va: 0x0071E740
+// what: Start-up code (a static initializer): sets up the global object at 0x0081D64C and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_004BA3D0(int, int, int, int);
+};
+
+extern "C" char DAT_0073BFF0[];
+extern "C" char sub_0072CD40[];
+extern "C" Object DAT_0081D64C;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_0071E740(void)
+{
+    DAT_0081D64C.sub_004BA3D0((int)DAT_0073BFF0, -1, 1, 0);
+    sub_0070276E(sub_0072CD40);
+}
+
+// ============================================================================
+// [VERIFIED] sub_0071E770 (0x0071E770, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_0071E770.cpp --va 0x0071E770 --bin pc --match sub_0071E770
+// bin: pc
+// va: 0x0071E770
+// what: Start-up code (a static initializer): sets up the global object at 0x0081D678 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_004BA4A0(int, int, int, int);
+};
+
+extern "C" char DAT_0073C000[];
+extern "C" char sub_0072CD50[];
+extern "C" Object DAT_0081D678;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_0071E770(void)
+{
+    DAT_0081D678.sub_004BA4A0((int)DAT_0073C000, -1, 1, 0);
+    sub_0070276E(sub_0072CD50);
+}
+
+// ============================================================================
+// [VERIFIED] sub_0071E7A0 (0x0071E7A0, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_0071E7A0.cpp --va 0x0071E7A0 --bin pc --match sub_0071E7A0
+// bin: pc
+// va: 0x0071E7A0
+// what: Start-up code (a static initializer): sets up the global object at 0x0081D6B0 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_004BB9D0(int, int, int, int);
+};
+
+extern "C" char DAT_0073C1E8[];
+extern "C" char sub_0072CD60[];
+extern "C" Object DAT_0081D6B0;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_0071E7A0(void)
+{
+    DAT_0081D6B0.sub_004BB9D0((int)DAT_0073C1E8, -1, 1, 0);
+    sub_0070276E(sub_0072CD60);
+}
+
+// ============================================================================
+// [VERIFIED] sub_0071E7D0 (0x0071E7D0, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_0071E7D0.cpp --va 0x0071E7D0 --bin pc --match sub_0071E7D0
+// bin: pc
+// va: 0x0071E7D0
+// what: Start-up code (a static initializer): sets up the global object at 0x0081D6DC and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_004BBAA0(int, int, int, int);
+};
+
+extern "C" char DAT_0073C1F8[];
+extern "C" char sub_0072CD70[];
+extern "C" Object DAT_0081D6DC;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_0071E7D0(void)
+{
+    DAT_0081D6DC.sub_004BBAA0((int)DAT_0073C1F8, -1, 1, 0);
+    sub_0070276E(sub_0072CD70);
+}
+
+// ============================================================================
+// [VERIFIED] sub_0071E800 (0x0071E800, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_0071E800.cpp --va 0x0071E800 --bin pc --match sub_0071E800
+// bin: pc
+// va: 0x0071E800
+// what: Start-up code (a static initializer): sets up the global object at 0x0081D708 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_004BB900(int, int, int, int);
+};
+
+extern "C" char DAT_0073C204[];
+extern "C" char sub_0072CD80[];
+extern "C" Object DAT_0081D708;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_0071E800(void)
+{
+    DAT_0081D708.sub_004BB900((int)DAT_0073C204, -1, 1, 0);
+    sub_0070276E(sub_0072CD80);
+}
+
 // ============================================================================
 // [VERIFIED] sub_0071E830 (0x0071E830, 29 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -378958,7 +385615,25 @@ void __cdecl sub_0071EE20(void)
     DAT_008224C8 = sub_006DC230((int)DAT_0073C9F0, 0);
 }
 
-// [TODO] 0x0071EE40 sub_0071EE40 (11 B)
+// ============================================================================
+// [VERIFIED] sub_0071EE40 (0x0071EE40, 11 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Sets the global at 0x008224CC to 0x3F666666.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0071EE40.cpp --va 0x0071EE40 --bin pc --match sub_0071EE40
+// bin: pc
+// va: 0x0071EE40
+// what: Sets the global at 0x008224CC to 0x3F666666.
+// unit: not known; a function this small reads the same under both PC rows
+// tool: claude-fable-5-2
+
+extern int DAT_008224CC;
+
+void __cdecl sub_0071EE40()
+{
+    DAT_008224CC = 0x3F666666;
+}
+
 // ============================================================================
 // [VERIFIED] sub_0071EE50 (0x0071EE50, 20 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -379635,7 +386310,25 @@ void __cdecl sub_0071F250(void)
     DAT_00822C5C = sub_006DC230((int)DAT_0073E268, 0);
 }
 
-// [TODO] 0x0071F270 sub_0071F270 (11 B)
+// ============================================================================
+// [VERIFIED] sub_0071F270 (0x0071F270, 11 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Sets the global at 0x00822C60 to 0x4079999A.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0071F270.cpp --va 0x0071F270 --bin pc --match sub_0071F270
+// bin: pc
+// va: 0x0071F270
+// what: Sets the global at 0x00822C60 to 0x4079999A.
+// unit: not known; a function this small reads the same under both PC rows
+// tool: claude-fable-5-2
+
+extern int DAT_00822C60;
+
+void __cdecl sub_0071F270()
+{
+    DAT_00822C60 = 0x4079999A;
+}
+
 // ============================================================================
 // [VERIFIED] sub_0071F280 (0x0071F280, 29 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -381362,7 +388055,33 @@ int __cdecl sub_0071FE80(void)
     return t2;
 }
 
-// [TODO] 0x0071FE90 sub_0071FE90 (24 B)
+// ============================================================================
+// [VERIFIED] sub_0071FE90 (0x0071FE90, 24 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Start-up code (a static initializer): sets up the global object at 0x00823868 and registers its clean-up for exit.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0071FE90.cpp --va 0x0071FE90 --bin pc --match sub_0071FE90
+// bin: pc
+// va: 0x0071FE90
+// what: Start-up code (a static initializer): sets up the global object at 0x00823868 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_00513210(int);
+};
+
+extern "C" char sub_0072CE00[];
+extern "C" Object DAT_00823868;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_0071FE90(void)
+{
+    DAT_00823868.sub_00513210(0x20);
+    sub_0070276E(sub_0072CE00);
+}
+
 // ============================================================================
 // [VERIFIED] sub_0071FEB0 (0x0071FEB0, 13 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -381473,8 +388192,44 @@ void __cdecl sub_0071FF00(void)
     DAT_008239EC.sub_004374C0(46, 32, 20, 72, 13, (int)DAT_00741038, (int)sub_0051BE20, 64, 0, 0);
 }
 
-// [TODO] 0x0071FF30 sub_0071FF30 (11 B)
-// [TODO] 0x0071FF40 sub_0071FF40 (11 B)
+// ============================================================================
+// [VERIFIED] sub_0071FF30 (0x0071FF30, 11 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Sets the global at 0x008239F0 to 0x3F800000.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0071FF30.cpp --va 0x0071FF30 --bin pc --match sub_0071FF30
+// bin: pc
+// va: 0x0071FF30
+// what: Sets the global at 0x008239F0 to 0x3F800000.
+// unit: not known; a function this small reads the same under both PC rows
+// tool: claude-fable-5-2
+
+extern int DAT_008239F0;
+
+void __cdecl sub_0071FF30()
+{
+    DAT_008239F0 = 0x3F800000;
+}
+
+// ============================================================================
+// [VERIFIED] sub_0071FF40 (0x0071FF40, 11 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Sets the global at 0x008239F4 to 0x43610000.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0071FF40.cpp --va 0x0071FF40 --bin pc --match sub_0071FF40
+// bin: pc
+// va: 0x0071FF40
+// what: Sets the global at 0x008239F4 to 0x43610000.
+// unit: not known; a function this small reads the same under both PC rows
+// tool: claude-fable-5-2
+
+extern int DAT_008239F4;
+
+void __cdecl sub_0071FF40()
+{
+    DAT_008239F4 = 0x43610000;
+}
+
 // ============================================================================
 // [VERIFIED] sub_0071FF50 (0x0071FF50, 22 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -381625,8 +388380,64 @@ void __cdecl sub_0071FFE0(void)
     DAT_00823B10.sub_004916C0(0, (int)DAT_007C951C, (int)sub_0051E3D0, 0, 1, 1);
 }
 
-// [TODO] 0x00720000 sub_00720000 (33 B)
-// [TODO] 0x00720030 sub_00720030 (33 B)
+// ============================================================================
+// [VERIFIED] sub_00720000 (0x00720000, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00720000.cpp --va 0x00720000 --bin pc --match sub_00720000
+// bin: pc
+// va: 0x00720000
+// what: Start-up code (a static initializer): sets up the global object at 0x00823B54 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_0051ECC0(int, int, int, int);
+};
+
+extern "C" char DAT_00741244[];
+extern "C" char sub_0072CE30[];
+extern "C" Object DAT_00823B54;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00720000(void)
+{
+    DAT_00823B54.sub_0051ECC0((int)DAT_00741244, -1, 1, 0);
+    sub_0070276E(sub_0072CE30);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00720030 (0x00720030, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00720030.cpp --va 0x00720030 --bin pc --match sub_00720030
+// bin: pc
+// va: 0x00720030
+// what: Start-up code (a static initializer): sets up the global object at 0x00823BA4 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_00522DA0(int, int, int, int);
+};
+
+extern "C" char DAT_00741340[];
+extern "C" char sub_0072CE40[];
+extern "C" Object DAT_00823BA4;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00720030(void)
+{
+    DAT_00823BA4.sub_00522DA0((int)DAT_00741340, -1, 1, 0);
+    sub_0070276E(sub_0072CE40);
+}
+
 // ============================================================================
 // [VERIFIED] sub_00720060 (0x00720060, 29 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -381687,7 +388498,35 @@ void __cdecl sub_00720080(void)
     DAT_00823BFC.sub_00491760(0, (int)DAT_007C96F8, (int)sub_00522A60, 0, 2, 2);
 }
 
-// [TODO] 0x007200A0 sub_007200A0 (33 B)
+// ============================================================================
+// [VERIFIED] sub_007200A0 (0x007200A0, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_007200A0.cpp --va 0x007200A0 --bin pc --match sub_007200A0
+// bin: pc
+// va: 0x007200A0
+// what: Start-up code (a static initializer): sets up the global object at 0x00823C28 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_00522CC0(int, int, int, int);
+};
+
+extern "C" char DAT_0074167C[];
+extern "C" char sub_0072CE50[];
+extern "C" Object DAT_00823C28;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_007200A0(void)
+{
+    DAT_00823C28.sub_00522CC0((int)DAT_0074167C, -1, 1, 0);
+    sub_0070276E(sub_0072CE50);
+}
+
 // ============================================================================
 // [VERIFIED] sub_007200D0 (0x007200D0, 32 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -381843,63 +388682,1659 @@ void __cdecl sub_00720150(void)
     DAT_00823D04.sub_00491760((int)DAT_007C97B0, (int)DAT_007C9794, (int)sub_00522B80, 0, 5, 5);
 }
 
-// [TODO] 0x00720170 sub_00720170 (33 B)
-// [TODO] 0x007201A0 sub_007201A0 (33 B)
-// [TODO] 0x007201D0 sub_007201D0 (33 B)
-// [TODO] 0x00720200 sub_00720200 (33 B)
-// [TODO] 0x00720230 sub_00720230 (33 B)
-// [TODO] 0x00720260 sub_00720260 (33 B)
-// [TODO] 0x00720290 sub_00720290 (33 B)
-// [TODO] 0x007202C0 sub_007202C0 (33 B)
-// [TODO] 0x007202F0 sub_007202F0 (33 B)
-// [TODO] 0x00720320 sub_00720320 (33 B)
-// [TODO] 0x00720350 sub_00720350 (33 B)
-// [TODO] 0x00720380 sub_00720380 (33 B)
-// [TODO] 0x007203B0 sub_007203B0 (33 B)
-// [TODO] 0x007203E0 sub_007203E0 (33 B)
-// [TODO] 0x00720410 sub_00720410 (33 B)
-// [TODO] 0x00720440 sub_00720440 (33 B)
-// [TODO] 0x00720470 sub_00720470 (33 B)
-// [TODO] 0x007204A0 sub_007204A0 (33 B)
-// [TODO] 0x007204D0 sub_007204D0 (33 B)
-// [TODO] 0x00720500 sub_00720500 (33 B)
-// [TODO] 0x00720530 sub_00720530 (33 B)
-// [TODO] 0x00720560 sub_00720560 (33 B)
-// [TODO] 0x00720590 sub_00720590 (33 B)
-// [TODO] 0x007205C0 sub_007205C0 (33 B)
-// [TODO] 0x007205F0 sub_007205F0 (33 B)
-// [TODO] 0x00720620 sub_00720620 (33 B)
-// [TODO] 0x00720650 sub_00720650 (33 B)
-// [TODO] 0x00720680 sub_00720680 (33 B)
-// [TODO] 0x007206B0 sub_007206B0 (33 B)
-// [TODO] 0x007206E0 sub_007206E0 (33 B)
-// [TODO] 0x00720710 sub_00720710 (33 B)
-// [TODO] 0x00720740 sub_00720740 (33 B)
-// [TODO] 0x00720770 sub_00720770 (33 B)
-// [TODO] 0x007207A0 sub_007207A0 (33 B)
-// [TODO] 0x007207D0 sub_007207D0 (33 B)
-// [TODO] 0x00720800 sub_00720800 (33 B)
-// [TODO] 0x00720830 sub_00720830 (33 B)
-// [TODO] 0x00720860 sub_00720860 (33 B)
-// [TODO] 0x00720890 sub_00720890 (33 B)
-// [TODO] 0x007208C0 sub_007208C0 (33 B)
-// [TODO] 0x007208F0 sub_007208F0 (33 B)
-// [TODO] 0x00720920 sub_00720920 (33 B)
-// [TODO] 0x00720950 sub_00720950 (33 B)
-// [TODO] 0x00720980 sub_00720980 (33 B)
-// [TODO] 0x007209B0 sub_007209B0 (33 B)
-// [TODO] 0x007209E0 sub_007209E0 (33 B)
-// [TODO] 0x00720A10 sub_00720A10 (33 B)
-// [TODO] 0x00720A40 sub_00720A40 (33 B)
-// [TODO] 0x00720A70 sub_00720A70 (33 B)
-// [TODO] 0x00720AA0 sub_00720AA0 (33 B)
-// [TODO] 0x00720AD0 sub_00720AD0 (33 B)
-// [TODO] 0x00720B00 sub_00720B00 (33 B)
-// [TODO] 0x00720B30 sub_00720B30 (33 B)
-// [TODO] 0x00720B60 sub_00720B60 (33 B)
-// [TODO] 0x00720B90 sub_00720B90 (33 B)
-// [TODO] 0x00720BC0 sub_00720BC0 (33 B)
-// [TODO] 0x00720BF0 sub_00720BF0 (33 B)
+// ============================================================================
+// [VERIFIED] sub_00720170 (0x00720170, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00720170.cpp --va 0x00720170 --bin pc --match sub_00720170
+// bin: pc
+// va: 0x00720170
+// what: Start-up code (a static initializer): sets up the global object at 0x00823D70 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_00523CD0(int, int, int, int);
+};
+
+extern "C" char DAT_00741E40[];
+extern "C" char sub_0072CE60[];
+extern "C" Object DAT_00823D70;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00720170(void)
+{
+    DAT_00823D70.sub_00523CD0((int)DAT_00741E40, -1, 1, 0);
+    sub_0070276E(sub_0072CE60);
+}
+
+// ============================================================================
+// [VERIFIED] sub_007201A0 (0x007201A0, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_007201A0.cpp --va 0x007201A0 --bin pc --match sub_007201A0
+// bin: pc
+// va: 0x007201A0
+// what: Start-up code (a static initializer): sets up the global object at 0x00823D9C and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_00523D80(int, int, int, int);
+};
+
+extern "C" char DAT_00741E48[];
+extern "C" char sub_0072CE70[];
+extern "C" Object DAT_00823D9C;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_007201A0(void)
+{
+    DAT_00823D9C.sub_00523D80((int)DAT_00741E48, -1, 1, 0);
+    sub_0070276E(sub_0072CE70);
+}
+
+// ============================================================================
+// [VERIFIED] sub_007201D0 (0x007201D0, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_007201D0.cpp --va 0x007201D0 --bin pc --match sub_007201D0
+// bin: pc
+// va: 0x007201D0
+// what: Start-up code (a static initializer): sets up the global object at 0x00823DC8 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_00524F20(int, int, int, int);
+};
+
+extern "C" char DAT_00741E5C[];
+extern "C" char sub_0072CE80[];
+extern "C" Object DAT_00823DC8;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_007201D0(void)
+{
+    DAT_00823DC8.sub_00524F20((int)DAT_00741E5C, -1, 1, 0);
+    sub_0070276E(sub_0072CE80);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00720200 (0x00720200, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00720200.cpp --va 0x00720200 --bin pc --match sub_00720200
+// bin: pc
+// va: 0x00720200
+// what: Start-up code (a static initializer): sets up the global object at 0x00823DF4 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_00524FD0(int, int, int, int);
+};
+
+extern "C" char DAT_00741E6C[];
+extern "C" char sub_0072CE90[];
+extern "C" Object DAT_00823DF4;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00720200(void)
+{
+    DAT_00823DF4.sub_00524FD0((int)DAT_00741E6C, -1, 1, 0);
+    sub_0070276E(sub_0072CE90);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00720230 (0x00720230, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00720230.cpp --va 0x00720230 --bin pc --match sub_00720230
+// bin: pc
+// va: 0x00720230
+// what: Start-up code (a static initializer): sets up the global object at 0x00823E20 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_005250A0(int, int, int, int);
+};
+
+extern "C" char DAT_00741E84[];
+extern "C" char sub_0072CEA0[];
+extern "C" Object DAT_00823E20;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00720230(void)
+{
+    DAT_00823E20.sub_005250A0((int)DAT_00741E84, -1, 1, 0);
+    sub_0070276E(sub_0072CEA0);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00720260 (0x00720260, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00720260.cpp --va 0x00720260 --bin pc --match sub_00720260
+// bin: pc
+// va: 0x00720260
+// what: Start-up code (a static initializer): sets up the global object at 0x00823E4C and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_00526480(int, int, int, int);
+};
+
+extern "C" char DAT_00741E94[];
+extern "C" char sub_0072CEB0[];
+extern "C" Object DAT_00823E4C;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00720260(void)
+{
+    DAT_00823E4C.sub_00526480((int)DAT_00741E94, -1, 1, 0);
+    sub_0070276E(sub_0072CEB0);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00720290 (0x00720290, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00720290.cpp --va 0x00720290 --bin pc --match sub_00720290
+// bin: pc
+// va: 0x00720290
+// what: Start-up code (a static initializer): sets up the global object at 0x00823E78 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_00525730(int, int, int, int);
+};
+
+extern "C" char DAT_00741EAC[];
+extern "C" char sub_0072CEC0[];
+extern "C" Object DAT_00823E78;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00720290(void)
+{
+    DAT_00823E78.sub_00525730((int)DAT_00741EAC, -1, 1, 0);
+    sub_0070276E(sub_0072CEC0);
+}
+
+// ============================================================================
+// [VERIFIED] sub_007202C0 (0x007202C0, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_007202C0.cpp --va 0x007202C0 --bin pc --match sub_007202C0
+// bin: pc
+// va: 0x007202C0
+// what: Start-up code (a static initializer): sets up the global object at 0x00823EA4 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_00525800(int, int, int, int);
+};
+
+extern "C" char DAT_00741EC4[];
+extern "C" char sub_0072CED0[];
+extern "C" Object DAT_00823EA4;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_007202C0(void)
+{
+    DAT_00823EA4.sub_00525800((int)DAT_00741EC4, -1, 1, 0);
+    sub_0070276E(sub_0072CED0);
+}
+
+// ============================================================================
+// [VERIFIED] sub_007202F0 (0x007202F0, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_007202F0.cpp --va 0x007202F0 --bin pc --match sub_007202F0
+// bin: pc
+// va: 0x007202F0
+// what: Start-up code (a static initializer): sets up the global object at 0x00823ED0 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_00526530(int, int, int, int);
+};
+
+extern "C" char DAT_00741EDC[];
+extern "C" char sub_0072CEE0[];
+extern "C" Object DAT_00823ED0;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_007202F0(void)
+{
+    DAT_00823ED0.sub_00526530((int)DAT_00741EDC, -1, 1, 0);
+    sub_0070276E(sub_0072CEE0);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00720320 (0x00720320, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00720320.cpp --va 0x00720320 --bin pc --match sub_00720320
+// bin: pc
+// va: 0x00720320
+// what: Start-up code (a static initializer): sets up the global object at 0x00823EFC and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_005258D0(int, int, int, int);
+};
+
+extern "C" char DAT_00741EF0[];
+extern "C" char sub_0072CEF0[];
+extern "C" Object DAT_00823EFC;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00720320(void)
+{
+    DAT_00823EFC.sub_005258D0((int)DAT_00741EF0, -1, 1, 0);
+    sub_0070276E(sub_0072CEF0);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00720350 (0x00720350, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00720350.cpp --va 0x00720350 --bin pc --match sub_00720350
+// bin: pc
+// va: 0x00720350
+// what: Start-up code (a static initializer): sets up the global object at 0x00823F28 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_00525180(int, int, int, int);
+};
+
+extern "C" char DAT_00741F04[];
+extern "C" char sub_0072CF00[];
+extern "C" Object DAT_00823F28;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00720350(void)
+{
+    DAT_00823F28.sub_00525180((int)DAT_00741F04, -1, 1, 0);
+    sub_0070276E(sub_0072CF00);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00720380 (0x00720380, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00720380.cpp --va 0x00720380 --bin pc --match sub_00720380
+// bin: pc
+// va: 0x00720380
+// what: Start-up code (a static initializer): sets up the global object at 0x00823F54 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_00525250(int, int, int, int);
+};
+
+extern "C" char DAT_00741F18[];
+extern "C" char sub_0072CF10[];
+extern "C" Object DAT_00823F54;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00720380(void)
+{
+    DAT_00823F54.sub_00525250((int)DAT_00741F18, -1, 1, 0);
+    sub_0070276E(sub_0072CF10);
+}
+
+// ============================================================================
+// [VERIFIED] sub_007203B0 (0x007203B0, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_007203B0.cpp --va 0x007203B0 --bin pc --match sub_007203B0
+// bin: pc
+// va: 0x007203B0
+// what: Start-up code (a static initializer): sets up the global object at 0x00823F80 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_00525660(int, int, int, int);
+};
+
+extern "C" char DAT_00741F34[];
+extern "C" char sub_0072CF20[];
+extern "C" Object DAT_00823F80;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_007203B0(void)
+{
+    DAT_00823F80.sub_00525660((int)DAT_00741F34, -1, 1, 0);
+    sub_0070276E(sub_0072CF20);
+}
+
+// ============================================================================
+// [VERIFIED] sub_007203E0 (0x007203E0, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_007203E0.cpp --va 0x007203E0 --bin pc --match sub_007203E0
+// bin: pc
+// va: 0x007203E0
+// what: Start-up code (a static initializer): sets up the global object at 0x00823FAC and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_00525590(int, int, int, int);
+};
+
+extern "C" char DAT_00741F50[];
+extern "C" char sub_0072CF30[];
+extern "C" Object DAT_00823FAC;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_007203E0(void)
+{
+    DAT_00823FAC.sub_00525590((int)DAT_00741F50, -1, 1, 0);
+    sub_0070276E(sub_0072CF30);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00720410 (0x00720410, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00720410.cpp --va 0x00720410 --bin pc --match sub_00720410
+// bin: pc
+// va: 0x00720410
+// what: Start-up code (a static initializer): sets up the global object at 0x00823FD8 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_005243B0(int, int, int, int);
+};
+
+extern "C" char DAT_00741B00[];
+extern "C" char sub_0072CF40[];
+extern "C" Object DAT_00823FD8;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00720410(void)
+{
+    DAT_00823FD8.sub_005243B0((int)DAT_00741B00, -1, 1, 0);
+    sub_0070276E(sub_0072CF40);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00720440 (0x00720440, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00720440.cpp --va 0x00720440 --bin pc --match sub_00720440
+// bin: pc
+// va: 0x00720440
+// what: Start-up code (a static initializer): sets up the global object at 0x00824004 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_00524730(int, int, int, int);
+};
+
+extern "C" char DAT_00741F64[];
+extern "C" char sub_0072CF50[];
+extern "C" Object DAT_00824004;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00720440(void)
+{
+    DAT_00824004.sub_00524730((int)DAT_00741F64, -1, 1, 0);
+    sub_0070276E(sub_0072CF50);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00720470 (0x00720470, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00720470.cpp --va 0x00720470 --bin pc --match sub_00720470
+// bin: pc
+// va: 0x00720470
+// what: Start-up code (a static initializer): sets up the global object at 0x00824030 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_00524450(int, int, int, int);
+};
+
+extern "C" char DAT_00741F78[];
+extern "C" char sub_0072CF60[];
+extern "C" Object DAT_00824030;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00720470(void)
+{
+    DAT_00824030.sub_00524450((int)DAT_00741F78, -1, 1, 0);
+    sub_0070276E(sub_0072CF60);
+}
+
+// ============================================================================
+// [VERIFIED] sub_007204A0 (0x007204A0, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_007204A0.cpp --va 0x007204A0 --bin pc --match sub_007204A0
+// bin: pc
+// va: 0x007204A0
+// what: Start-up code (a static initializer): sets up the global object at 0x0082405C and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_00524500(int, int, int, int);
+};
+
+extern "C" char DAT_00741F8C[];
+extern "C" char sub_0072CF70[];
+extern "C" Object DAT_0082405C;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_007204A0(void)
+{
+    DAT_0082405C.sub_00524500((int)DAT_00741F8C, -1, 1, 0);
+    sub_0070276E(sub_0072CF70);
+}
+
+// ============================================================================
+// [VERIFIED] sub_007204D0 (0x007204D0, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_007204D0.cpp --va 0x007204D0 --bin pc --match sub_007204D0
+// bin: pc
+// va: 0x007204D0
+// what: Start-up code (a static initializer): sets up the global object at 0x00824088 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_005245B0(int, int, int, int);
+};
+
+extern "C" char DAT_00741FA8[];
+extern "C" char sub_0072CF80[];
+extern "C" Object DAT_00824088;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_007204D0(void)
+{
+    DAT_00824088.sub_005245B0((int)DAT_00741FA8, -1, 1, 0);
+    sub_0070276E(sub_0072CF80);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00720500 (0x00720500, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00720500.cpp --va 0x00720500 --bin pc --match sub_00720500
+// bin: pc
+// va: 0x00720500
+// what: Start-up code (a static initializer): sets up the global object at 0x008240B4 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_00524660(int, int, int, int);
+};
+
+extern "C" char DAT_00741FC0[];
+extern "C" char sub_0072CF90[];
+extern "C" Object DAT_008240B4;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00720500(void)
+{
+    DAT_008240B4.sub_00524660((int)DAT_00741FC0, -1, 1, 0);
+    sub_0070276E(sub_0072CF90);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00720530 (0x00720530, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00720530.cpp --va 0x00720530 --bin pc --match sub_00720530
+// bin: pc
+// va: 0x00720530
+// what: Start-up code (a static initializer): sets up the global object at 0x008240E0 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_00523ED0(int, int, int, int);
+};
+
+extern "C" char DAT_00741FD0[];
+extern "C" char sub_0072CFA0[];
+extern "C" Object DAT_008240E0;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00720530(void)
+{
+    DAT_008240E0.sub_00523ED0((int)DAT_00741FD0, -1, 1, 0);
+    sub_0070276E(sub_0072CFA0);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00720560 (0x00720560, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00720560.cpp --va 0x00720560 --bin pc --match sub_00720560
+// bin: pc
+// va: 0x00720560
+// what: Start-up code (a static initializer): sets up the global object at 0x0082410C and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_00524800(int, int, int, int);
+};
+
+extern "C" char DAT_00741FE8[];
+extern "C" char sub_0072CFB0[];
+extern "C" Object DAT_0082410C;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00720560(void)
+{
+    DAT_0082410C.sub_00524800((int)DAT_00741FE8, -1, 1, 0);
+    sub_0070276E(sub_0072CFB0);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00720590 (0x00720590, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00720590.cpp --va 0x00720590 --bin pc --match sub_00720590
+// bin: pc
+// va: 0x00720590
+// what: Start-up code (a static initializer): sets up the global object at 0x00824138 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_00525F00(int, int, int, int);
+};
+
+extern "C" char DAT_00742004[];
+extern "C" char sub_0072CFC0[];
+extern "C" Object DAT_00824138;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00720590(void)
+{
+    DAT_00824138.sub_00525F00((int)DAT_00742004, -1, 1, 0);
+    sub_0070276E(sub_0072CFC0);
+}
+
+// ============================================================================
+// [VERIFIED] sub_007205C0 (0x007205C0, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_007205C0.cpp --va 0x007205C0 --bin pc --match sub_007205C0
+// bin: pc
+// va: 0x007205C0
+// what: Start-up code (a static initializer): sets up the global object at 0x00824164 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_00525DC0(int, int, int, int);
+};
+
+extern "C" char DAT_0074201C[];
+extern "C" char sub_0072CFD0[];
+extern "C" Object DAT_00824164;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_007205C0(void)
+{
+    DAT_00824164.sub_00525DC0((int)DAT_0074201C, -1, 1, 0);
+    sub_0070276E(sub_0072CFD0);
+}
+
+// ============================================================================
+// [VERIFIED] sub_007205F0 (0x007205F0, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_007205F0.cpp --va 0x007205F0 --bin pc --match sub_007205F0
+// bin: pc
+// va: 0x007205F0
+// what: Start-up code (a static initializer): sets up the global object at 0x00824190 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_00525E60(int, int, int, int);
+};
+
+extern "C" char DAT_00742034[];
+extern "C" char sub_0072CFE0[];
+extern "C" Object DAT_00824190;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_007205F0(void)
+{
+    DAT_00824190.sub_00525E60((int)DAT_00742034, -1, 1, 0);
+    sub_0070276E(sub_0072CFE0);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00720620 (0x00720620, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00720620.cpp --va 0x00720620 --bin pc --match sub_00720620
+// bin: pc
+// va: 0x00720620
+// what: Start-up code (a static initializer): sets up the global object at 0x008241BC and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_00526600(int, int, int, int);
+};
+
+extern "C" char DAT_00742050[];
+extern "C" char sub_0072CFF0[];
+extern "C" Object DAT_008241BC;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00720620(void)
+{
+    DAT_008241BC.sub_00526600((int)DAT_00742050, -1, 1, 0);
+    sub_0070276E(sub_0072CFF0);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00720650 (0x00720650, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00720650.cpp --va 0x00720650 --bin pc --match sub_00720650
+// bin: pc
+// va: 0x00720650
+// what: Start-up code (a static initializer): sets up the global object at 0x008241E8 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_00525C30(int, int, int, int);
+};
+
+extern "C" char DAT_00742068[];
+extern "C" char sub_0072D000[];
+extern "C" Object DAT_008241E8;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00720650(void)
+{
+    DAT_008241E8.sub_00525C30((int)DAT_00742068, -1, 1, 0);
+    sub_0070276E(sub_0072D000);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00720680 (0x00720680, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00720680.cpp --va 0x00720680 --bin pc --match sub_00720680
+// bin: pc
+// va: 0x00720680
+// what: Start-up code (a static initializer): sets up the global object at 0x00824214 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_00526870(int, int, int, int);
+};
+
+extern "C" char DAT_0074207C[];
+extern "C" char sub_0072D010[];
+extern "C" Object DAT_00824214;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00720680(void)
+{
+    DAT_00824214.sub_00526870((int)DAT_0074207C, -1, 1, 0);
+    sub_0070276E(sub_0072D010);
+}
+
+// ============================================================================
+// [VERIFIED] sub_007206B0 (0x007206B0, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_007206B0.cpp --va 0x007206B0 --bin pc --match sub_007206B0
+// bin: pc
+// va: 0x007206B0
+// what: Start-up code (a static initializer): sets up the global object at 0x00824240 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_00526070(int, int, int, int);
+};
+
+extern "C" char DAT_00742090[];
+extern "C" char sub_0072D020[];
+extern "C" Object DAT_00824240;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_007206B0(void)
+{
+    DAT_00824240.sub_00526070((int)DAT_00742090, -1, 1, 0);
+    sub_0070276E(sub_0072D020);
+}
+
+// ============================================================================
+// [VERIFIED] sub_007206E0 (0x007206E0, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_007206E0.cpp --va 0x007206E0 --bin pc --match sub_007206E0
+// bin: pc
+// va: 0x007206E0
+// what: Start-up code (a static initializer): sets up the global object at 0x0082426C and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_00526140(int, int, int, int);
+};
+
+extern "C" char DAT_007420AC[];
+extern "C" char sub_0072D030[];
+extern "C" Object DAT_0082426C;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_007206E0(void)
+{
+    DAT_0082426C.sub_00526140((int)DAT_007420AC, -1, 1, 0);
+    sub_0070276E(sub_0072D030);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00720710 (0x00720710, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00720710.cpp --va 0x00720710 --bin pc --match sub_00720710
+// bin: pc
+// va: 0x00720710
+// what: Start-up code (a static initializer): sets up the global object at 0x00824298 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_00526210(int, int, int, int);
+};
+
+extern "C" char DAT_007420C8[];
+extern "C" char sub_0072D040[];
+extern "C" Object DAT_00824298;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00720710(void)
+{
+    DAT_00824298.sub_00526210((int)DAT_007420C8, -1, 1, 0);
+    sub_0070276E(sub_0072D040);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00720740 (0x00720740, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00720740.cpp --va 0x00720740 --bin pc --match sub_00720740
+// bin: pc
+// va: 0x00720740
+// what: Start-up code (a static initializer): sets up the global object at 0x008242C4 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_005263B0(int, int, int, int);
+};
+
+extern "C" char DAT_007420D8[];
+extern "C" char sub_0072D050[];
+extern "C" Object DAT_008242C4;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00720740(void)
+{
+    DAT_008242C4.sub_005263B0((int)DAT_007420D8, -1, 1, 0);
+    sub_0070276E(sub_0072D050);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00720770 (0x00720770, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00720770.cpp --va 0x00720770 --bin pc --match sub_00720770
+// bin: pc
+// va: 0x00720770
+// what: Start-up code (a static initializer): sets up the global object at 0x008242F0 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_005259A0(int, int, int, int);
+};
+
+extern "C" char DAT_007420F0[];
+extern "C" char sub_0072D060[];
+extern "C" Object DAT_008242F0;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00720770(void)
+{
+    DAT_008242F0.sub_005259A0((int)DAT_007420F0, -1, 1, 0);
+    sub_0070276E(sub_0072D060);
+}
+
+// ============================================================================
+// [VERIFIED] sub_007207A0 (0x007207A0, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_007207A0.cpp --va 0x007207A0 --bin pc --match sub_007207A0
+// bin: pc
+// va: 0x007207A0
+// what: Start-up code (a static initializer): sets up the global object at 0x0082431C and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_00525D10(int, int, int, int);
+};
+
+extern "C" char DAT_00742104[];
+extern "C" char sub_0072D070[];
+extern "C" Object DAT_0082431C;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_007207A0(void)
+{
+    DAT_0082431C.sub_00525D10((int)DAT_00742104, -1, 1, 0);
+    sub_0070276E(sub_0072D070);
+}
+
+// ============================================================================
+// [VERIFIED] sub_007207D0 (0x007207D0, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_007207D0.cpp --va 0x007207D0 --bin pc --match sub_007207D0
+// bin: pc
+// va: 0x007207D0
+// what: Start-up code (a static initializer): sets up the global object at 0x00824348 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_00524D80(int, int, int, int);
+};
+
+extern "C" char DAT_00742120[];
+extern "C" char sub_0072D080[];
+extern "C" Object DAT_00824348;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_007207D0(void)
+{
+    DAT_00824348.sub_00524D80((int)DAT_00742120, -1, 1, 0);
+    sub_0070276E(sub_0072D080);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00720800 (0x00720800, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00720800.cpp --va 0x00720800 --bin pc --match sub_00720800
+// bin: pc
+// va: 0x00720800
+// what: Start-up code (a static initializer): sets up the global object at 0x00824374 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_00524E50(int, int, int, int);
+};
+
+extern "C" char DAT_00742130[];
+extern "C" char sub_0072D090[];
+extern "C" Object DAT_00824374;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00720800(void)
+{
+    DAT_00824374.sub_00524E50((int)DAT_00742130, -1, 1, 0);
+    sub_0070276E(sub_0072D090);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00720830 (0x00720830, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00720830.cpp --va 0x00720830 --bin pc --match sub_00720830
+// bin: pc
+// va: 0x00720830
+// what: Start-up code (a static initializer): sets up the global object at 0x008243A0 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_00525320(int, int, int, int);
+};
+
+extern "C" char DAT_00742148[];
+extern "C" char sub_0072D0A0[];
+extern "C" Object DAT_008243A0;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00720830(void)
+{
+    DAT_008243A0.sub_00525320((int)DAT_00742148, -1, 1, 0);
+    sub_0070276E(sub_0072D0A0);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00720860 (0x00720860, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00720860.cpp --va 0x00720860 --bin pc --match sub_00720860
+// bin: pc
+// va: 0x00720860
+// what: Start-up code (a static initializer): sets up the global object at 0x008243CC and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_00524210(int, int, int, int);
+};
+
+extern "C" char DAT_0074215C[];
+extern "C" char sub_0072D0B0[];
+extern "C" Object DAT_008243CC;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00720860(void)
+{
+    DAT_008243CC.sub_00524210((int)DAT_0074215C, -1, 1, 0);
+    sub_0070276E(sub_0072D0B0);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00720890 (0x00720890, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00720890.cpp --va 0x00720890 --bin pc --match sub_00720890
+// bin: pc
+// va: 0x00720890
+// what: Start-up code (a static initializer): sets up the global object at 0x008243F8 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_005242E0(int, int, int, int);
+};
+
+extern "C" char DAT_00742170[];
+extern "C" char sub_0072D0C0[];
+extern "C" Object DAT_008243F8;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00720890(void)
+{
+    DAT_008243F8.sub_005242E0((int)DAT_00742170, -1, 1, 0);
+    sub_0070276E(sub_0072D0C0);
+}
+
+// ============================================================================
+// [VERIFIED] sub_007208C0 (0x007208C0, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_007208C0.cpp --va 0x007208C0 --bin pc --match sub_007208C0
+// bin: pc
+// va: 0x007208C0
+// what: Start-up code (a static initializer): sets up the global object at 0x00824424 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_005267A0(int, int, int, int);
+};
+
+extern "C" char DAT_00742180[];
+extern "C" char sub_0072D0D0[];
+extern "C" Object DAT_00824424;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_007208C0(void)
+{
+    DAT_00824424.sub_005267A0((int)DAT_00742180, -1, 1, 0);
+    sub_0070276E(sub_0072D0D0);
+}
+
+// ============================================================================
+// [VERIFIED] sub_007208F0 (0x007208F0, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_007208F0.cpp --va 0x007208F0 --bin pc --match sub_007208F0
+// bin: pc
+// va: 0x007208F0
+// what: Start-up code (a static initializer): sets up the global object at 0x00824450 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_005248D0(int, int, int, int);
+};
+
+extern "C" char DAT_0074219C[];
+extern "C" char sub_0072D0E0[];
+extern "C" Object DAT_00824450;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_007208F0(void)
+{
+    DAT_00824450.sub_005248D0((int)DAT_0074219C, -1, 1, 0);
+    sub_0070276E(sub_0072D0E0);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00720920 (0x00720920, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00720920.cpp --va 0x00720920 --bin pc --match sub_00720920
+// bin: pc
+// va: 0x00720920
+// what: Start-up code (a static initializer): sets up the global object at 0x0082447C and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_005253F0(int, int, int, int);
+};
+
+extern "C" char DAT_007421CC[];
+extern "C" char sub_0072D0F0[];
+extern "C" Object DAT_0082447C;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00720920(void)
+{
+    DAT_0082447C.sub_005253F0((int)DAT_007421CC, -1, 1, 0);
+    sub_0070276E(sub_0072D0F0);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00720950 (0x00720950, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00720950.cpp --va 0x00720950 --bin pc --match sub_00720950
+// bin: pc
+// va: 0x00720950
+// what: Start-up code (a static initializer): sets up the global object at 0x008244A8 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_005254C0(int, int, int, int);
+};
+
+extern "C" char DAT_007421E4[];
+extern "C" char sub_0072D100[];
+extern "C" Object DAT_008244A8;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00720950(void)
+{
+    DAT_008244A8.sub_005254C0((int)DAT_007421E4, -1, 1, 0);
+    sub_0070276E(sub_0072D100);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00720980 (0x00720980, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00720980.cpp --va 0x00720980 --bin pc --match sub_00720980
+// bin: pc
+// va: 0x00720980
+// what: Start-up code (a static initializer): sets up the global object at 0x008244D4 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_005266D0(int, int, int, int);
+};
+
+extern "C" char DAT_00742204[];
+extern "C" char sub_0072D110[];
+extern "C" Object DAT_008244D4;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00720980(void)
+{
+    DAT_008244D4.sub_005266D0((int)DAT_00742204, -1, 1, 0);
+    sub_0070276E(sub_0072D110);
+}
+
+// ============================================================================
+// [VERIFIED] sub_007209B0 (0x007209B0, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_007209B0.cpp --va 0x007209B0 --bin pc --match sub_007209B0
+// bin: pc
+// va: 0x007209B0
+// what: Start-up code (a static initializer): sets up the global object at 0x00824500 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_00523E00(int, int, int, int);
+};
+
+extern "C" char DAT_00742224[];
+extern "C" char sub_0072D120[];
+extern "C" Object DAT_00824500;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_007209B0(void)
+{
+    DAT_00824500.sub_00523E00((int)DAT_00742224, -1, 1, 0);
+    sub_0070276E(sub_0072D120);
+}
+
+// ============================================================================
+// [VERIFIED] sub_007209E0 (0x007209E0, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_007209E0.cpp --va 0x007209E0 --bin pc --match sub_007209E0
+// bin: pc
+// va: 0x007209E0
+// what: Start-up code (a static initializer): sets up the global object at 0x0082452C and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_00525FA0(int, int, int, int);
+};
+
+extern "C" char DAT_00742238[];
+extern "C" char sub_0072D130[];
+extern "C" Object DAT_0082452C;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_007209E0(void)
+{
+    DAT_0082452C.sub_00525FA0((int)DAT_00742238, -1, 1, 0);
+    sub_0070276E(sub_0072D130);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00720A10 (0x00720A10, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00720A10.cpp --va 0x00720A10 --bin pc --match sub_00720A10
+// bin: pc
+// va: 0x00720A10
+// what: Start-up code (a static initializer): sets up the global object at 0x00824558 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_00523FA0(int, int, int, int);
+};
+
+extern "C" char DAT_00742258[];
+extern "C" char sub_0072D140[];
+extern "C" Object DAT_00824558;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00720A10(void)
+{
+    DAT_00824558.sub_00523FA0((int)DAT_00742258, -1, 1, 0);
+    sub_0070276E(sub_0072D140);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00720A40 (0x00720A40, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00720A40.cpp --va 0x00720A40 --bin pc --match sub_00720A40
+// bin: pc
+// va: 0x00720A40
+// what: Start-up code (a static initializer): sets up the global object at 0x00824584 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_00524070(int, int, int, int);
+};
+
+extern "C" char DAT_00742274[];
+extern "C" char sub_0072D150[];
+extern "C" Object DAT_00824584;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00720A40(void)
+{
+    DAT_00824584.sub_00524070((int)DAT_00742274, -1, 1, 0);
+    sub_0070276E(sub_0072D150);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00720A70 (0x00720A70, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00720A70.cpp --va 0x00720A70 --bin pc --match sub_00720A70
+// bin: pc
+// va: 0x00720A70
+// what: Start-up code (a static initializer): sets up the global object at 0x008245B0 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_00524140(int, int, int, int);
+};
+
+extern "C" char DAT_0074228C[];
+extern "C" char sub_0072D160[];
+extern "C" Object DAT_008245B0;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00720A70(void)
+{
+    DAT_008245B0.sub_00524140((int)DAT_0074228C, -1, 1, 0);
+    sub_0070276E(sub_0072D160);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00720AA0 (0x00720AA0, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00720AA0.cpp --va 0x00720AA0 --bin pc --match sub_00720AA0
+// bin: pc
+// va: 0x00720AA0
+// what: Start-up code (a static initializer): sets up the global object at 0x008245DC and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_00525A90(int, int, int, int);
+};
+
+extern "C" char DAT_007422A8[];
+extern "C" char sub_0072D170[];
+extern "C" Object DAT_008245DC;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00720AA0(void)
+{
+    DAT_008245DC.sub_00525A90((int)DAT_007422A8, -1, 1, 0);
+    sub_0070276E(sub_0072D170);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00720AD0 (0x00720AD0, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00720AD0.cpp --va 0x00720AD0 --bin pc --match sub_00720AD0
+// bin: pc
+// va: 0x00720AD0
+// what: Start-up code (a static initializer): sets up the global object at 0x00824608 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_00525B60(int, int, int, int);
+};
+
+extern "C" char DAT_007422C4[];
+extern "C" char sub_0072D180[];
+extern "C" Object DAT_00824608;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00720AD0(void)
+{
+    DAT_00824608.sub_00525B60((int)DAT_007422C4, -1, 1, 0);
+    sub_0070276E(sub_0072D180);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00720B00 (0x00720B00, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00720B00.cpp --va 0x00720B00 --bin pc --match sub_00720B00
+// bin: pc
+// va: 0x00720B00
+// what: Start-up code (a static initializer): sets up the global object at 0x00824634 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_00524CB0(int, int, int, int);
+};
+
+extern "C" char DAT_007422DC[];
+extern "C" char sub_0072D190[];
+extern "C" Object DAT_00824634;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00720B00(void)
+{
+    DAT_00824634.sub_00524CB0((int)DAT_007422DC, -1, 1, 0);
+    sub_0070276E(sub_0072D190);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00720B30 (0x00720B30, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00720B30.cpp --va 0x00720B30 --bin pc --match sub_00720B30
+// bin: pc
+// va: 0x00720B30
+// what: Start-up code (a static initializer): sets up the global object at 0x00824660 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_005249A0(int, int, int, int);
+};
+
+extern "C" char DAT_007422EC[];
+extern "C" char sub_0072D1A0[];
+extern "C" Object DAT_00824660;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00720B30(void)
+{
+    DAT_00824660.sub_005249A0((int)DAT_007422EC, -1, 1, 0);
+    sub_0070276E(sub_0072D1A0);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00720B60 (0x00720B60, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00720B60.cpp --va 0x00720B60 --bin pc --match sub_00720B60
+// bin: pc
+// va: 0x00720B60
+// what: Start-up code (a static initializer): sets up the global object at 0x0082468C and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_00524A70(int, int, int, int);
+};
+
+extern "C" char DAT_00742300[];
+extern "C" char sub_0072D1B0[];
+extern "C" Object DAT_0082468C;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00720B60(void)
+{
+    DAT_0082468C.sub_00524A70((int)DAT_00742300, -1, 1, 0);
+    sub_0070276E(sub_0072D1B0);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00720B90 (0x00720B90, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00720B90.cpp --va 0x00720B90 --bin pc --match sub_00720B90
+// bin: pc
+// va: 0x00720B90
+// what: Start-up code (a static initializer): sets up the global object at 0x008246B8 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_00524B10(int, int, int, int);
+};
+
+extern "C" char DAT_00742320[];
+extern "C" char sub_0072D1C0[];
+extern "C" Object DAT_008246B8;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00720B90(void)
+{
+    DAT_008246B8.sub_00524B10((int)DAT_00742320, -1, 1, 0);
+    sub_0070276E(sub_0072D1C0);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00720BC0 (0x00720BC0, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00720BC0.cpp --va 0x00720BC0 --bin pc --match sub_00720BC0
+// bin: pc
+// va: 0x00720BC0
+// what: Start-up code (a static initializer): sets up the global object at 0x008246E4 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_00524BE0(int, int, int, int);
+};
+
+extern "C" char DAT_00742340[];
+extern "C" char sub_0072D1D0[];
+extern "C" Object DAT_008246E4;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00720BC0(void)
+{
+    DAT_008246E4.sub_00524BE0((int)DAT_00742340, -1, 1, 0);
+    sub_0070276E(sub_0072D1D0);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00720BF0 (0x00720BF0, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00720BF0.cpp --va 0x00720BF0 --bin pc --match sub_00720BF0
+// bin: pc
+// va: 0x00720BF0
+// what: Start-up code (a static initializer): sets up the global object at 0x00824710 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_005262E0(int, int, int, int);
+};
+
+extern "C" char DAT_00742360[];
+extern "C" char sub_0072D1E0[];
+extern "C" Object DAT_00824710;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00720BF0(void)
+{
+    DAT_00824710.sub_005262E0((int)DAT_00742360, -1, 1, 0);
+    sub_0070276E(sub_0072D1E0);
+}
+
 // ============================================================================
 // [VERIFIED] sub_00720C20 (0x00720C20, 32 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -381931,7 +390366,35 @@ void __cdecl sub_00720C20(void)
     DAT_0082473C.sub_00491670((int)DAT_007CB448, (int)DAT_007CB42C, (int)sub_00527DB0, 0, 2, 2);
 }
 
-// [TODO] 0x00720C40 sub_00720C40 (33 B)
+// ============================================================================
+// [VERIFIED] sub_00720C40 (0x00720C40, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00720C40.cpp --va 0x00720C40 --bin pc --match sub_00720C40
+// bin: pc
+// va: 0x00720C40
+// what: Start-up code (a static initializer): sets up the global object at 0x00824768 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_005280D0(int, int, int, int);
+};
+
+extern "C" char DAT_007423E8[];
+extern "C" char sub_0072D1F0[];
+extern "C" Object DAT_00824768;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00720C40(void)
+{
+    DAT_00824768.sub_005280D0((int)DAT_007423E8, -1, 1, 0);
+    sub_0070276E(sub_0072D1F0);
+}
+
 // ============================================================================
 // [VERIFIED] sub_00720C70 (0x00720C70, 29 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -382320,11 +390783,151 @@ void __cdecl sub_00720E10(void)
 }
 
 // [TODO] 0x00720E30 sub_00720E30 (32 B)
-// [TODO] 0x00720E50 sub_00720E50 (33 B)
-// [TODO] 0x00720E80 sub_00720E80 (33 B)
-// [TODO] 0x00720EB0 sub_00720EB0 (33 B)
-// [TODO] 0x00720EE0 sub_00720EE0 (33 B)
-// [TODO] 0x00720F10 sub_00720F10 (33 B)
+// ============================================================================
+// [VERIFIED] sub_00720E50 (0x00720E50, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00720E50.cpp --va 0x00720E50 --bin pc --match sub_00720E50
+// bin: pc
+// va: 0x00720E50
+// what: Start-up code (a static initializer): sets up the global object at 0x00824D2C and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_005447E0(int, int, int, int);
+};
+
+extern "C" char DAT_00745B3C[];
+extern "C" char sub_0072D240[];
+extern "C" Object DAT_00824D2C;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00720E50(void)
+{
+    DAT_00824D2C.sub_005447E0((int)DAT_00745B3C, -1, 1, 0);
+    sub_0070276E(sub_0072D240);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00720E80 (0x00720E80, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00720E80.cpp --va 0x00720E80 --bin pc --match sub_00720E80
+// bin: pc
+// va: 0x00720E80
+// what: Start-up code (a static initializer): sets up the global object at 0x00824DCC and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_005581C0(int, int, int, int);
+};
+
+extern "C" char DAT_007466E8[];
+extern "C" char sub_0072D260[];
+extern "C" Object DAT_00824DCC;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00720E80(void)
+{
+    DAT_00824DCC.sub_005581C0((int)DAT_007466E8, -1, 1, 0);
+    sub_0070276E(sub_0072D260);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00720EB0 (0x00720EB0, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00720EB0.cpp --va 0x00720EB0 --bin pc --match sub_00720EB0
+// bin: pc
+// va: 0x00720EB0
+// what: Start-up code (a static initializer): sets up the global object at 0x00824DF8 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_00558320(int, int, int, int);
+};
+
+extern "C" char DAT_0074672C[];
+extern "C" char sub_0072D270[];
+extern "C" Object DAT_00824DF8;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00720EB0(void)
+{
+    DAT_00824DF8.sub_00558320((int)DAT_0074672C, -1, 1, 0);
+    sub_0070276E(sub_0072D270);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00720EE0 (0x00720EE0, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00720EE0.cpp --va 0x00720EE0 --bin pc --match sub_00720EE0
+// bin: pc
+// va: 0x00720EE0
+// what: Start-up code (a static initializer): sets up the global object at 0x00824E24 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_005584C0(int, int, int, int);
+};
+
+extern "C" char DAT_00745364[];
+extern "C" char sub_0072D280[];
+extern "C" Object DAT_00824E24;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00720EE0(void)
+{
+    DAT_00824E24.sub_005584C0((int)DAT_00745364, -1, 1, 0);
+    sub_0070276E(sub_0072D280);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00720F10 (0x00720F10, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00720F10.cpp --va 0x00720F10 --bin pc --match sub_00720F10
+// bin: pc
+// va: 0x00720F10
+// what: Start-up code (a static initializer): sets up the global object at 0x00824E50 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_005583F0(int, int, int, int);
+};
+
+extern "C" char DAT_00746738[];
+extern "C" char sub_0072D290[];
+extern "C" Object DAT_00824E50;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00720F10(void)
+{
+    DAT_00824E50.sub_005583F0((int)DAT_00746738, -1, 1, 0);
+    sub_0070276E(sub_0072D290);
+}
+
 // ============================================================================
 // [VERIFIED] sub_00720F40 (0x00720F40, 29 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -382355,17 +390958,325 @@ void __cdecl sub_00720F40(void)
     DAT_00824E7C.sub_004917B0(0, (int)DAT_007CE1C4, (int)sub_005582C0, 0, 3, 3);
 }
 
-// [TODO] 0x00720F60 sub_00720F60 (33 B)
-// [TODO] 0x00720F90 sub_00720F90 (33 B)
-// [TODO] 0x00720FC0 sub_00720FC0 (33 B)
-// [TODO] 0x00720FF0 sub_00720FF0 (33 B)
-// [TODO] 0x00721020 sub_00721020 (33 B)
-// [TODO] 0x00721050 sub_00721050 (33 B)
-// [TODO] 0x00721080 sub_00721080 (33 B)
-// [TODO] 0x007210B0 sub_007210B0 (33 B)
-// [TODO] 0x007210E0 sub_007210E0 (33 B)
-// [TODO] 0x00721110 sub_00721110 (33 B)
-// [TODO] 0x00721140 sub_00721140 (33 B)
+// ============================================================================
+// [VERIFIED] sub_00720F60 (0x00720F60, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00720F60.cpp --va 0x00720F60 --bin pc --match sub_00720F60
+// bin: pc
+// va: 0x00720F60
+// what: Start-up code (a static initializer): sets up the global object at 0x00824EA8 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_00558590(int, int, int, int);
+};
+
+extern "C" char DAT_00746764[];
+extern "C" char sub_0072D2A0[];
+extern "C" Object DAT_00824EA8;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00720F60(void)
+{
+    DAT_00824EA8.sub_00558590((int)DAT_00746764, -1, 1, 0);
+    sub_0070276E(sub_0072D2A0);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00720F90 (0x00720F90, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00720F90.cpp --va 0x00720F90 --bin pc --match sub_00720F90
+// bin: pc
+// va: 0x00720F90
+// what: Start-up code (a static initializer): sets up the global object at 0x00824ED4 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_005586E0(int, int, int, int);
+};
+
+extern "C" char DAT_007467C8[];
+extern "C" char sub_0072D2B0[];
+extern "C" Object DAT_00824ED4;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00720F90(void)
+{
+    DAT_00824ED4.sub_005586E0((int)DAT_007467C8, -1, 1, 0);
+    sub_0070276E(sub_0072D2B0);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00720FC0 (0x00720FC0, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00720FC0.cpp --va 0x00720FC0 --bin pc --match sub_00720FC0
+// bin: pc
+// va: 0x00720FC0
+// what: Start-up code (a static initializer): sets up the global object at 0x00824F00 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_005587B0(int, int, int, int);
+};
+
+extern "C" char DAT_0073CF48[];
+extern "C" char sub_0072D2C0[];
+extern "C" Object DAT_00824F00;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00720FC0(void)
+{
+    DAT_00824F00.sub_005587B0((int)DAT_0073CF48, -1, 1, 0);
+    sub_0070276E(sub_0072D2C0);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00720FF0 (0x00720FF0, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00720FF0.cpp --va 0x00720FF0 --bin pc --match sub_00720FF0
+// bin: pc
+// va: 0x00720FF0
+// what: Start-up code (a static initializer): sets up the global object at 0x00824F2C and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_00558880(int, int, int, int);
+};
+
+extern "C" char DAT_007467D4[];
+extern "C" char sub_0072D2D0[];
+extern "C" Object DAT_00824F2C;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00720FF0(void)
+{
+    DAT_00824F2C.sub_00558880((int)DAT_007467D4, -1, 1, 0);
+    sub_0070276E(sub_0072D2D0);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00721020 (0x00721020, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00721020.cpp --va 0x00721020 --bin pc --match sub_00721020
+// bin: pc
+// va: 0x00721020
+// what: Start-up code (a static initializer): sets up the global object at 0x00824F58 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_00558960(int, int, int, int);
+};
+
+extern "C" char DAT_007467EC[];
+extern "C" char sub_0072D2E0[];
+extern "C" Object DAT_00824F58;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00721020(void)
+{
+    DAT_00824F58.sub_00558960((int)DAT_007467EC, -1, 1, 0);
+    sub_0070276E(sub_0072D2E0);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00721050 (0x00721050, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00721050.cpp --va 0x00721050 --bin pc --match sub_00721050
+// bin: pc
+// va: 0x00721050
+// what: Start-up code (a static initializer): sets up the global object at 0x00824F84 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_00558A50(int, int, int, int);
+};
+
+extern "C" char DAT_00745354[];
+extern "C" char sub_0072D2F0[];
+extern "C" Object DAT_00824F84;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00721050(void)
+{
+    DAT_00824F84.sub_00558A50((int)DAT_00745354, -1, 1, 0);
+    sub_0070276E(sub_0072D2F0);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00721080 (0x00721080, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00721080.cpp --va 0x00721080 --bin pc --match sub_00721080
+// bin: pc
+// va: 0x00721080
+// what: Start-up code (a static initializer): sets up the global object at 0x00824FB0 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_00558B20(int, int, int, int);
+};
+
+extern "C" char DAT_00746814[];
+extern "C" char sub_0072D300[];
+extern "C" Object DAT_00824FB0;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00721080(void)
+{
+    DAT_00824FB0.sub_00558B20((int)DAT_00746814, -1, 1, 0);
+    sub_0070276E(sub_0072D300);
+}
+
+// ============================================================================
+// [VERIFIED] sub_007210B0 (0x007210B0, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_007210B0.cpp --va 0x007210B0 --bin pc --match sub_007210B0
+// bin: pc
+// va: 0x007210B0
+// what: Start-up code (a static initializer): sets up the global object at 0x00824FDC and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_00558C00(int, int, int, int);
+};
+
+extern "C" char DAT_00745378[];
+extern "C" char sub_0072D310[];
+extern "C" Object DAT_00824FDC;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_007210B0(void)
+{
+    DAT_00824FDC.sub_00558C00((int)DAT_00745378, -1, 1, 0);
+    sub_0070276E(sub_0072D310);
+}
+
+// ============================================================================
+// [VERIFIED] sub_007210E0 (0x007210E0, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_007210E0.cpp --va 0x007210E0 --bin pc --match sub_007210E0
+// bin: pc
+// va: 0x007210E0
+// what: Start-up code (a static initializer): sets up the global object at 0x00825008 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_00558CD0(int, int, int, int);
+};
+
+extern "C" char DAT_00746850[];
+extern "C" char sub_0072D320[];
+extern "C" Object DAT_00825008;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_007210E0(void)
+{
+    DAT_00825008.sub_00558CD0((int)DAT_00746850, -1, 1, 0);
+    sub_0070276E(sub_0072D320);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00721110 (0x00721110, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00721110.cpp --va 0x00721110 --bin pc --match sub_00721110
+// bin: pc
+// va: 0x00721110
+// what: Start-up code (a static initializer): sets up the global object at 0x00825034 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_00558E40(int, int, int, int);
+};
+
+extern "C" char DAT_00746870[];
+extern "C" char sub_0072D330[];
+extern "C" Object DAT_00825034;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00721110(void)
+{
+    DAT_00825034.sub_00558E40((int)DAT_00746870, -1, 1, 0);
+    sub_0070276E(sub_0072D330);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00721140 (0x00721140, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00721140.cpp --va 0x00721140 --bin pc --match sub_00721140
+// bin: pc
+// va: 0x00721140
+// what: Start-up code (a static initializer): sets up the global object at 0x00825060 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_00559440(int, int, int, int);
+};
+
+extern "C" char DAT_00746A60[];
+extern "C" char sub_0072D340[];
+extern "C" Object DAT_00825060;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00721140(void)
+{
+    DAT_00825060.sub_00559440((int)DAT_00746A60, -1, 1, 0);
+    sub_0070276E(sub_0072D340);
+}
+
 // ============================================================================
 // [VERIFIED] sub_00721170 (0x00721170, 21 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -382423,9 +391334,63 @@ void __cdecl sub_007211B0(void)
     DAT_008250A4 = sub_006DC230((int)DAT_00746B24, 0);
 }
 
-// [TODO] 0x007211D0 sub_007211D0 (11 B)
-// [TODO] 0x007211E0 sub_007211E0 (11 B)
-// [TODO] 0x007211F0 sub_007211F0 (11 B)
+// ============================================================================
+// [VERIFIED] sub_007211D0 (0x007211D0, 11 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Sets the global at 0x008250A8 to 0x40C00000.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_007211D0.cpp --va 0x007211D0 --bin pc --match sub_007211D0
+// bin: pc
+// va: 0x007211D0
+// what: Sets the global at 0x008250A8 to 0x40C00000.
+// unit: not known; a function this small reads the same under both PC rows
+// tool: claude-fable-5-2
+
+extern int DAT_008250A8;
+
+void __cdecl sub_007211D0()
+{
+    DAT_008250A8 = 0x40C00000;
+}
+
+// ============================================================================
+// [VERIFIED] sub_007211E0 (0x007211E0, 11 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Sets the global at 0x008250AC to 0x40C00000.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_007211E0.cpp --va 0x007211E0 --bin pc --match sub_007211E0
+// bin: pc
+// va: 0x007211E0
+// what: Sets the global at 0x008250AC to 0x40C00000.
+// unit: not known; a function this small reads the same under both PC rows
+// tool: claude-fable-5-2
+
+extern int DAT_008250AC;
+
+void __cdecl sub_007211E0()
+{
+    DAT_008250AC = 0x40C00000;
+}
+
+// ============================================================================
+// [VERIFIED] sub_007211F0 (0x007211F0, 11 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Sets the global at 0x008250B0 to 0x40400000.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_007211F0.cpp --va 0x007211F0 --bin pc --match sub_007211F0
+// bin: pc
+// va: 0x007211F0
+// what: Sets the global at 0x008250B0 to 0x40400000.
+// unit: not known; a function this small reads the same under both PC rows
+// tool: claude-fable-5-2
+
+extern int DAT_008250B0;
+
+void __cdecl sub_007211F0()
+{
+    DAT_008250B0 = 0x40400000;
+}
+
 // ============================================================================
 // [VERIFIED] sub_00721200 (0x00721200, 35 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -382461,7 +391426,35 @@ int __cdecl sub_00721200(void)
     return t1;
 }
 
-// [TODO] 0x00721230 sub_00721230 (33 B)
+// ============================================================================
+// [VERIFIED] sub_00721230 (0x00721230, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00721230.cpp --va 0x00721230 --bin pc --match sub_00721230
+// bin: pc
+// va: 0x00721230
+// what: Start-up code (a static initializer): sets up the global object at 0x008250CC and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_0055A6B0(int, int, int, int);
+};
+
+extern "C" char DAT_00746BD0[];
+extern "C" char sub_0072D350[];
+extern "C" Object DAT_008250CC;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00721230(void)
+{
+    DAT_008250CC.sub_0055A6B0((int)DAT_00746BD0, -1, 1, 0);
+    sub_0070276E(sub_0072D350);
+}
+
 // ============================================================================
 // [VERIFIED] sub_00721260 (0x00721260, 21 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -382557,7 +391550,35 @@ void __cdecl sub_007212E0(void)
     DAT_00825284 = sub_006DC230((int)DAT_00746F08, 0);
 }
 
-// [TODO] 0x00721300 sub_00721300 (33 B)
+// ============================================================================
+// [VERIFIED] sub_00721300 (0x00721300, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00721300.cpp --va 0x00721300 --bin pc --match sub_00721300
+// bin: pc
+// va: 0x00721300
+// what: Start-up code (a static initializer): sets up the global object at 0x008252A0 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_0056A5D0(int, int, int, int);
+};
+
+extern "C" char DAT_0073CD40[];
+extern "C" char sub_0072D370[];
+extern "C" Object DAT_008252A0;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00721300(void)
+{
+    DAT_008252A0.sub_0056A5D0((int)DAT_0073CD40, -1, 1, 0);
+    sub_0070276E(sub_0072D370);
+}
+
 // ============================================================================
 // [VERIFIED] sub_00721330 (0x00721330, 32 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -382682,7 +391703,35 @@ void __cdecl sub_00721390(void)
     DAT_00825350.sub_00491760((int)DAT_007CE904, (int)DAT_007CE8F0, (int)sub_0056A550, 0, 3, 3);
 }
 
-// [TODO] 0x007213B0 sub_007213B0 (33 B)
+// ============================================================================
+// [VERIFIED] sub_007213B0 (0x007213B0, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_007213B0.cpp --va 0x007213B0 --bin pc --match sub_007213B0
+// bin: pc
+// va: 0x007213B0
+// what: Start-up code (a static initializer): sets up the global object at 0x0082537C and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_0056A840(int, int, int, int);
+};
+
+extern "C" char DAT_00747450[];
+extern "C" char sub_0072D380[];
+extern "C" Object DAT_0082537C;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_007213B0(void)
+{
+    DAT_0082537C.sub_0056A840((int)DAT_00747450, -1, 1, 0);
+    sub_0070276E(sub_0072D380);
+}
+
 // ============================================================================
 // [VERIFIED] sub_007213E0 (0x007213E0, 32 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -382838,7 +391887,35 @@ void __cdecl sub_00721460(void)
     DAT_00825458.sub_00491760((int)DAT_007CEA08, (int)DAT_007CE9F4, (int)sub_0056A7B0, 0, 6, 6);
 }
 
-// [TODO] 0x00721480 sub_00721480 (33 B)
+// ============================================================================
+// [VERIFIED] sub_00721480 (0x00721480, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00721480.cpp --va 0x00721480 --bin pc --match sub_00721480
+// bin: pc
+// va: 0x00721480
+// what: Start-up code (a static initializer): sets up the global object at 0x00825490 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_0056B060(int, int, int, int);
+};
+
+extern "C" char DAT_007474A8[];
+extern "C" char sub_0072D390[];
+extern "C" Object DAT_00825490;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00721480(void)
+{
+    DAT_00825490.sub_0056B060((int)DAT_007474A8, -1, 1, 0);
+    sub_0070276E(sub_0072D390);
+}
+
 // ============================================================================
 // [VERIFIED] sub_007214B0 (0x007214B0, 32 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -382994,8 +392071,64 @@ void __cdecl sub_00721530(void)
     DAT_0082556C.sub_00491760((int)DAT_007CEB1C, (int)DAT_007CEB0C, (int)sub_0056A950, 0, 2, 2);
 }
 
-// [TODO] 0x00721550 sub_00721550 (33 B)
-// [TODO] 0x00721580 sub_00721580 (33 B)
+// ============================================================================
+// [VERIFIED] sub_00721550 (0x00721550, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00721550.cpp --va 0x00721550 --bin pc --match sub_00721550
+// bin: pc
+// va: 0x00721550
+// what: Start-up code (a static initializer): sets up the global object at 0x00825598 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_0056B1E0(int, int, int, int);
+};
+
+extern "C" char DAT_007474D4[];
+extern "C" char sub_0072D3A0[];
+extern "C" Object DAT_00825598;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00721550(void)
+{
+    DAT_00825598.sub_0056B1E0((int)DAT_007474D4, -1, 1, 0);
+    sub_0070276E(sub_0072D3A0);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00721580 (0x00721580, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00721580.cpp --va 0x00721580 --bin pc --match sub_00721580
+// bin: pc
+// va: 0x00721580
+// what: Start-up code (a static initializer): sets up the global object at 0x008255C4 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_0056B670(int, int, int, int);
+};
+
+extern "C" char DAT_00746EFC[];
+extern "C" char sub_0072D3B0[];
+extern "C" Object DAT_008255C4;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00721580(void)
+{
+    DAT_008255C4.sub_0056B670((int)DAT_00746EFC, -1, 1, 0);
+    sub_0070276E(sub_0072D3B0);
+}
+
 // ============================================================================
 // [VERIFIED] sub_007215B0 (0x007215B0, 32 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -383549,7 +392682,35 @@ void __cdecl sub_007217F0(void)
     DAT_00825918 = sub_006DC230((int)DAT_0073D26C, 0);
 }
 
-// [TODO] 0x00721810 sub_00721810 (33 B)
+// ============================================================================
+// [VERIFIED] sub_00721810 (0x00721810, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00721810.cpp --va 0x00721810 --bin pc --match sub_00721810
+// bin: pc
+// va: 0x00721810
+// what: Start-up code (a static initializer): sets up the global object at 0x00825920 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_0056DBD0(int, int, int, int);
+};
+
+extern "C" char DAT_0074775C[];
+extern "C" char sub_0072D460[];
+extern "C" Object DAT_00825920;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00721810(void)
+{
+    DAT_00825920.sub_0056DBD0((int)DAT_0074775C, -1, 1, 0);
+    sub_0070276E(sub_0072D460);
+}
+
 // ============================================================================
 // [VERIFIED] sub_00721840 (0x00721840, 32 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -384386,7 +393547,35 @@ void __cdecl sub_00721D10(void)
     DAT_00825F04 = sub_006DC230((int)DAT_007496FC, 0);
 }
 
-// [TODO] 0x00721D30 sub_00721D30 (33 B)
+// ============================================================================
+// [VERIFIED] sub_00721D30 (0x00721D30, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00721D30.cpp --va 0x00721D30 --bin pc --match sub_00721D30
+// bin: pc
+// va: 0x00721D30
+// what: Start-up code (a static initializer): sets up the global object at 0x00825F0C and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_00586FA0(int, int, int, int);
+};
+
+extern "C" char DAT_0074798C[];
+extern "C" char sub_0072D560[];
+extern "C" Object DAT_00825F0C;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00721D30(void)
+{
+    DAT_00825F0C.sub_00586FA0((int)DAT_0074798C, -1, 1, 0);
+    sub_0070276E(sub_0072D560);
+}
+
 // ============================================================================
 // [VERIFIED] sub_00721D60 (0x00721D60, 32 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -384418,7 +393607,35 @@ void __cdecl sub_00721D60(void)
     DAT_00825F38.sub_00491760((int)DAT_007CF90C, (int)DAT_007CF8F8, (int)sub_00586ED0, 0, 3, 3);
 }
 
-// [TODO] 0x00721D80 sub_00721D80 (33 B)
+// ============================================================================
+// [VERIFIED] sub_00721D80 (0x00721D80, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00721D80.cpp --va 0x00721D80 --bin pc --match sub_00721D80
+// bin: pc
+// va: 0x00721D80
+// what: Start-up code (a static initializer): sets up the global object at 0x00825F64 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_00587070(int, int, int, int);
+};
+
+extern "C" char DAT_00747998[];
+extern "C" char sub_0072D570[];
+extern "C" Object DAT_00825F64;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00721D80(void)
+{
+    DAT_00825F64.sub_00587070((int)DAT_00747998, -1, 1, 0);
+    sub_0070276E(sub_0072D570);
+}
+
 // ============================================================================
 // [VERIFIED] sub_00721DB0 (0x00721DB0, 29 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -384480,7 +393697,35 @@ void __cdecl sub_00721DD0(void)
 }
 
 // [TODO] 0x00721DF0 sub_00721DF0 (32 B)
-// [TODO] 0x00721E10 sub_00721E10 (33 B)
+// ============================================================================
+// [VERIFIED] sub_00721E10 (0x00721E10, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00721E10.cpp --va 0x00721E10 --bin pc --match sub_00721E10
+// bin: pc
+// va: 0x00721E10
+// what: Start-up code (a static initializer): sets up the global object at 0x00825FEC and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_00588540(int, int, int, int);
+};
+
+extern "C" char DAT_00749864[];
+extern "C" char sub_0072D580[];
+extern "C" Object DAT_00825FEC;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00721E10(void)
+{
+    DAT_00825FEC.sub_00588540((int)DAT_00749864, -1, 1, 0);
+    sub_0070276E(sub_0072D580);
+}
+
 // ============================================================================
 // [VERIFIED] sub_00721E40 (0x00721E40, 32 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -386868,11 +396113,151 @@ void __cdecl sub_007227C0(void)
     DAT_00826D28.sub_00491760((int)DAT_007D04AC, (int)DAT_007D0490, (int)sub_00587B00, 0, 2, 3);
 }
 
-// [TODO] 0x007227E0 sub_007227E0 (33 B)
-// [TODO] 0x00722810 sub_00722810 (33 B)
-// [TODO] 0x00722840 sub_00722840 (33 B)
-// [TODO] 0x00722870 sub_00722870 (33 B)
-// [TODO] 0x007228A0 sub_007228A0 (33 B)
+// ============================================================================
+// [VERIFIED] sub_007227E0 (0x007227E0, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_007227E0.cpp --va 0x007227E0 --bin pc --match sub_007227E0
+// bin: pc
+// va: 0x007227E0
+// what: Start-up code (a static initializer): sets up the global object at 0x00826D68 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_005895F0(int, int, int, int);
+};
+
+extern "C" char DAT_00749994[];
+extern "C" char sub_0072D590[];
+extern "C" Object DAT_00826D68;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_007227E0(void)
+{
+    DAT_00826D68.sub_005895F0((int)DAT_00749994, -1, 1, 0);
+    sub_0070276E(sub_0072D590);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00722810 (0x00722810, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00722810.cpp --va 0x00722810 --bin pc --match sub_00722810
+// bin: pc
+// va: 0x00722810
+// what: Start-up code (a static initializer): sets up the global object at 0x00826D94 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_005896A0(int, int, int, int);
+};
+
+extern "C" char DAT_0073CF28[];
+extern "C" char sub_0072D5A0[];
+extern "C" Object DAT_00826D94;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00722810(void)
+{
+    DAT_00826D94.sub_005896A0((int)DAT_0073CF28, -1, 1, 0);
+    sub_0070276E(sub_0072D5A0);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00722840 (0x00722840, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00722840.cpp --va 0x00722840 --bin pc --match sub_00722840
+// bin: pc
+// va: 0x00722840
+// what: Start-up code (a static initializer): sets up the global object at 0x00826DC0 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_00589780(int, int, int, int);
+};
+
+extern "C" char DAT_0073CFB0[];
+extern "C" char sub_0072D5B0[];
+extern "C" Object DAT_00826DC0;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00722840(void)
+{
+    DAT_00826DC0.sub_00589780((int)DAT_0073CFB0, -1, 1, 0);
+    sub_0070276E(sub_0072D5B0);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00722870 (0x00722870, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00722870.cpp --va 0x00722870 --bin pc --match sub_00722870
+// bin: pc
+// va: 0x00722870
+// what: Start-up code (a static initializer): sets up the global object at 0x00826DEC and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_00589830(int, int, int, int);
+};
+
+extern "C" char DAT_0073CFD4[];
+extern "C" char sub_0072D5C0[];
+extern "C" Object DAT_00826DEC;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00722870(void)
+{
+    DAT_00826DEC.sub_00589830((int)DAT_0073CFD4, -1, 1, 0);
+    sub_0070276E(sub_0072D5C0);
+}
+
+// ============================================================================
+// [VERIFIED] sub_007228A0 (0x007228A0, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_007228A0.cpp --va 0x007228A0 --bin pc --match sub_007228A0
+// bin: pc
+// va: 0x007228A0
+// what: Start-up code (a static initializer): sets up the global object at 0x00826E18 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_005898E0(int, int, int, int);
+};
+
+extern "C" char DAT_0073CFC4[];
+extern "C" char sub_0072D5D0[];
+extern "C" Object DAT_00826E18;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_007228A0(void)
+{
+    DAT_00826E18.sub_005898E0((int)DAT_0073CFC4, -1, 1, 0);
+    sub_0070276E(sub_0072D5D0);
+}
+
 // ============================================================================
 // [VERIFIED] sub_007228D0 (0x007228D0, 32 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -386904,7 +396289,35 @@ void __cdecl sub_007228D0(void)
     DAT_00826E44.sub_00491760((int)DAT_007D0CB0, (int)DAT_007D0C94, (int)sub_005895C0, 0, 3, 3);
 }
 
-// [TODO] 0x007228F0 sub_007228F0 (33 B)
+// ============================================================================
+// [VERIFIED] sub_007228F0 (0x007228F0, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_007228F0.cpp --va 0x007228F0 --bin pc --match sub_007228F0
+// bin: pc
+// va: 0x007228F0
+// what: Start-up code (a static initializer): sets up the global object at 0x00826E70 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_00589990(int, int, int, int);
+};
+
+extern "C" char DAT_0073CFE0[];
+extern "C" char sub_0072D5E0[];
+extern "C" Object DAT_00826E70;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_007228F0(void)
+{
+    DAT_00826E70.sub_00589990((int)DAT_0073CFE0, -1, 1, 0);
+    sub_0070276E(sub_0072D5E0);
+}
+
 // ============================================================================
 // [VERIFIED] sub_00722920 (0x00722920, 32 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -386936,8 +396349,64 @@ void __cdecl sub_00722920(void)
     DAT_00826E9C.sub_004917B0((int)DAT_007D0CD8, (int)DAT_007D0CC0, (int)sub_005895E0, 0, 2, 2);
 }
 
-// [TODO] 0x00722940 sub_00722940 (33 B)
-// [TODO] 0x00722970 sub_00722970 (33 B)
+// ============================================================================
+// [VERIFIED] sub_00722940 (0x00722940, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00722940.cpp --va 0x00722940 --bin pc --match sub_00722940
+// bin: pc
+// va: 0x00722940
+// what: Start-up code (a static initializer): sets up the global object at 0x00826EC8 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_00589A40(int, int, int, int);
+};
+
+extern "C" char DAT_0073CFEC[];
+extern "C" char sub_0072D5F0[];
+extern "C" Object DAT_00826EC8;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00722940(void)
+{
+    DAT_00826EC8.sub_00589A40((int)DAT_0073CFEC, -1, 1, 0);
+    sub_0070276E(sub_0072D5F0);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00722970 (0x00722970, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00722970.cpp --va 0x00722970 --bin pc --match sub_00722970
+// bin: pc
+// va: 0x00722970
+// what: Start-up code (a static initializer): sets up the global object at 0x00826EF4 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_00589AF0(int, int, int, int);
+};
+
+extern "C" char DAT_0073CFF8[];
+extern "C" char sub_0072D600[];
+extern "C" Object DAT_00826EF4;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00722970(void)
+{
+    DAT_00826EF4.sub_00589AF0((int)DAT_0073CFF8, -1, 1, 0);
+    sub_0070276E(sub_0072D600);
+}
+
 // [TODO] 0x007229A0 sub_007229A0 (32 B)
 // ============================================================================
 // [VERIFIED] sub_007229C0 (0x007229C0, 21 B)
@@ -387053,9 +396522,93 @@ void __cdecl sub_00722A60(void)
     DAT_00826F34 = sub_006DC230((int)DAT_00748490, 0);
 }
 
-// [TODO] 0x00722A80 sub_00722A80 (33 B)
-// [TODO] 0x00722AB0 sub_00722AB0 (33 B)
-// [TODO] 0x00722AE0 sub_00722AE0 (33 B)
+// ============================================================================
+// [VERIFIED] sub_00722A80 (0x00722A80, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00722A80.cpp --va 0x00722A80 --bin pc --match sub_00722A80
+// bin: pc
+// va: 0x00722A80
+// what: Start-up code (a static initializer): sets up the global object at 0x00826F38 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_0058A540(int, int, int, int);
+};
+
+extern "C" char DAT_007499D4[];
+extern "C" char sub_0072D610[];
+extern "C" Object DAT_00826F38;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00722A80(void)
+{
+    DAT_00826F38.sub_0058A540((int)DAT_007499D4, -1, 1, 0);
+    sub_0070276E(sub_0072D610);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00722AB0 (0x00722AB0, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00722AB0.cpp --va 0x00722AB0 --bin pc --match sub_00722AB0
+// bin: pc
+// va: 0x00722AB0
+// what: Start-up code (a static initializer): sets up the global object at 0x00826F64 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_0058A620(int, int, int, int);
+};
+
+extern "C" char DAT_007499E4[];
+extern "C" char sub_0072D620[];
+extern "C" Object DAT_00826F64;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00722AB0(void)
+{
+    DAT_00826F64.sub_0058A620((int)DAT_007499E4, -1, 1, 0);
+    sub_0070276E(sub_0072D620);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00722AE0 (0x00722AE0, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00722AE0.cpp --va 0x00722AE0 --bin pc --match sub_00722AE0
+// bin: pc
+// va: 0x00722AE0
+// what: Start-up code (a static initializer): sets up the global object at 0x00826F90 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_0058A730(int, int, int, int);
+};
+
+extern "C" char DAT_007499F4[];
+extern "C" char sub_0072D630[];
+extern "C" Object DAT_00826F90;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00722AE0(void)
+{
+    DAT_00826F90.sub_0058A730((int)DAT_007499F4, -1, 1, 0);
+    sub_0070276E(sub_0072D630);
+}
+
 // ============================================================================
 // [VERIFIED] sub_00722B10 (0x00722B10, 32 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -387242,7 +396795,35 @@ void __cdecl sub_00722BB0(void)
     DAT_00827098.sub_004916C0((int)DAT_007D1240, (int)DAT_007D122C, (int)sub_0058A4F0, 0, 3, 3);
 }
 
-// [TODO] 0x00722BD0 sub_00722BD0 (33 B)
+// ============================================================================
+// [VERIFIED] sub_00722BD0 (0x00722BD0, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00722BD0.cpp --va 0x00722BD0 --bin pc --match sub_00722BD0
+// bin: pc
+// va: 0x00722BD0
+// what: Start-up code (a static initializer): sets up the global object at 0x008270C4 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_0058A970(int, int, int, int);
+};
+
+extern "C" char DAT_00749A20[];
+extern "C" char sub_0072D640[];
+extern "C" Object DAT_008270C4;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00722BD0(void)
+{
+    DAT_008270C4.sub_0058A970((int)DAT_00749A20, -1, 1, 0);
+    sub_0070276E(sub_0072D640);
+}
+
 // ============================================================================
 // [VERIFIED] sub_00722C00 (0x00722C00, 32 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -387336,7 +396917,35 @@ void __cdecl sub_00722C40(void)
     DAT_00827148.sub_004916C0((int)DAT_007D1398, (int)DAT_007D1384, (int)sub_0058A950, 0, 3, 3);
 }
 
-// [TODO] 0x00722C60 sub_00722C60 (33 B)
+// ============================================================================
+// [VERIFIED] sub_00722C60 (0x00722C60, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00722C60.cpp --va 0x00722C60 --bin pc --match sub_00722C60
+// bin: pc
+// va: 0x00722C60
+// what: Start-up code (a static initializer): sets up the global object at 0x00827174 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_0058ABE0(int, int, int, int);
+};
+
+extern "C" char DAT_007496FC[];
+extern "C" char sub_0072D650[];
+extern "C" Object DAT_00827174;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00722C60(void)
+{
+    DAT_00827174.sub_0058ABE0((int)DAT_007496FC, -1, 1, 0);
+    sub_0070276E(sub_0072D650);
+}
+
 // ============================================================================
 // [VERIFIED] sub_00722C90 (0x00722C90, 32 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -387739,10 +397348,70 @@ void __cdecl sub_00722ED0(void)
     DAT_0082731C = sub_006683B0((int)DAT_0072F798);
 }
 
-// [TODO] 0x00722EF0 sub_00722EF0 (44 B)
+// ============================================================================
+// [VERIFIED] sub_00722EF0 (0x00722EF0, 44 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Start-up code (a static initializer): sets up the global object at 0x00827334 and registers its clean-up for exit.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00722EF0.cpp --va 0x00722EF0 --bin pc --match sub_00722EF0
+// bin: pc
+// va: 0x00722EF0
+// what: Start-up code (a static initializer): sets up the global object at 0x00827334 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_00593570(int, int, int, int, int);
+};
+
+extern "C" char DAT_0074A62C[];
+extern "C" char DAT_007D1AB8[];
+extern "C" char sub_006484B0[];
+extern "C" char sub_006E7EA0[];
+extern "C" char sub_0072D730[];
+extern "C" Object DAT_00827334;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00722EF0(void)
+{
+    DAT_00827334.sub_00593570((int)DAT_0074A62C, (int)DAT_007D1AB8, 0xB, (int)sub_006E7EA0, (int)sub_006484B0);
+    sub_0070276E(sub_0072D730);
+}
+
 // [TODO] 0x00722F20 sub_00722F20 (48 B)
 // [TODO] 0x00722F50 sub_00722F50 (48 B)
-// [TODO] 0x00722F80 sub_00722F80 (37 B)
+// ============================================================================
+// [VERIFIED] sub_00722F80 (0x00722F80, 37 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_00719ED0 (PC 0x00719ED0), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00722F80.cpp --va 0x00722F80 --bin pc --match sub_00722F80
+// bin: pc
+// va: 0x00722F80
+// what: Start-up code (a static initializer): sets up the global object at 0x00827370 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_00593620(int, int, int);
+};
+
+extern "C" char DAT_0074A63C[];
+extern "C" char sub_0040FB60[];
+extern "C" char sub_0041E8E0[];
+extern "C" char sub_0072D740[];
+extern "C" Object DAT_00827370;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00722F80(void)
+{
+    DAT_00827370.sub_00593620((int)DAT_0074A63C, (int)sub_0041E8E0, (int)sub_0040FB60);
+    sub_0070276E(sub_0072D740);
+}
+
 // ============================================================================
 // [VERIFIED] sub_00722FB0 (0x00722FB0, 20 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -387801,8 +397470,64 @@ void __cdecl sub_00722FD0(void)
     DAT_0082737D.sub_00437530(14, (int)sub_005E1BB0, 0);
 }
 
-// [TODO] 0x00722FF0 sub_00722FF0 (33 B)
-// [TODO] 0x00723020 sub_00723020 (33 B)
+// ============================================================================
+// [VERIFIED] sub_00722FF0 (0x00722FF0, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00722FF0.cpp --va 0x00722FF0 --bin pc --match sub_00722FF0
+// bin: pc
+// va: 0x00722FF0
+// what: Start-up code (a static initializer): sets up the global object at 0x0082749C and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_0059C530(int, int, int, int);
+};
+
+extern "C" char DAT_0074C830[];
+extern "C" char sub_0072D750[];
+extern "C" Object DAT_0082749C;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00722FF0(void)
+{
+    DAT_0082749C.sub_0059C530((int)DAT_0074C830, -1, 1, 0);
+    sub_0070276E(sub_0072D750);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00723020 (0x00723020, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00723020.cpp --va 0x00723020 --bin pc --match sub_00723020
+// bin: pc
+// va: 0x00723020
+// what: Start-up code (a static initializer): sets up the global object at 0x008274C8 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_0059C980(int, int, int, int);
+};
+
+extern "C" char DAT_0074C84C[];
+extern "C" char sub_0072D760[];
+extern "C" Object DAT_008274C8;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00723020(void)
+{
+    DAT_008274C8.sub_0059C980((int)DAT_0074C84C, -1, 1, 0);
+    sub_0070276E(sub_0072D760);
+}
+
 // ============================================================================
 // [VERIFIED] sub_00723050 (0x00723050, 21 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -388098,7 +397823,35 @@ void __cdecl sub_007231F0(void)
     DAT_00827C10 = sub_006DC190((int)DAT_007518F0, 0);
 }
 
-// [TODO] 0x00723210 sub_00723210 (33 B)
+// ============================================================================
+// [VERIFIED] sub_00723210 (0x00723210, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00723210.cpp --va 0x00723210 --bin pc --match sub_00723210
+// bin: pc
+// va: 0x00723210
+// what: Start-up code (a static initializer): sets up the global object at 0x00827C14 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_005BF5D0(int, int, int, int);
+};
+
+extern "C" char DAT_00752594[];
+extern "C" char sub_0072D790[];
+extern "C" Object DAT_00827C14;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00723210(void)
+{
+    DAT_00827C14.sub_005BF5D0((int)DAT_00752594, -1, 1, 0);
+    sub_0070276E(sub_0072D790);
+}
+
 // ============================================================================
 // [VERIFIED] sub_00723240 (0x00723240, 32 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -388130,7 +397883,35 @@ void __cdecl sub_00723240(void)
     DAT_00827C40.sub_00491760((int)DAT_007D4B4C, (int)DAT_007D4B44, (int)sub_005BF5B0, 0, 3, 3);
 }
 
-// [TODO] 0x00723260 sub_00723260 (33 B)
+// ============================================================================
+// [VERIFIED] sub_00723260 (0x00723260, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00723260.cpp --va 0x00723260 --bin pc --match sub_00723260
+// bin: pc
+// va: 0x00723260
+// what: Start-up code (a static initializer): sets up the global object at 0x00827C6C and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_005BF7D0(int, int, int, int);
+};
+
+extern "C" char DAT_007525B4[];
+extern "C" char sub_0072D7A0[];
+extern "C" Object DAT_00827C6C;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00723260(void)
+{
+    DAT_00827C6C.sub_005BF7D0((int)DAT_007525B4, -1, 1, 0);
+    sub_0070276E(sub_0072D7A0);
+}
+
 // ============================================================================
 // [VERIFIED] sub_00723290 (0x00723290, 32 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -388286,7 +398067,35 @@ void __cdecl sub_00723310(void)
     DAT_00827D48.sub_00491760((int)DAT_007D4C14, (int)DAT_007D4C0C, (int)sub_005BF730, 0, 3, 3);
 }
 
-// [TODO] 0x00723330 sub_00723330 (33 B)
+// ============================================================================
+// [VERIFIED] sub_00723330 (0x00723330, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00723330.cpp --va 0x00723330 --bin pc --match sub_00723330
+// bin: pc
+// va: 0x00723330
+// what: Start-up code (a static initializer): sets up the global object at 0x00827D74 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_005BF910(int, int, int, int);
+};
+
+extern "C" char DAT_007525D0[];
+extern "C" char sub_0072D7B0[];
+extern "C" Object DAT_00827D74;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00723330(void)
+{
+    DAT_00827D74.sub_005BF910((int)DAT_007525D0, -1, 1, 0);
+    sub_0070276E(sub_0072D7B0);
+}
+
 // ============================================================================
 // [VERIFIED] sub_00723360 (0x00723360, 32 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -388380,7 +398189,35 @@ void __cdecl sub_007233A0(void)
     DAT_00827DF8.sub_00491760((int)DAT_007D4C90, (int)DAT_007D4C80, (int)sub_005BF8F0, 0, 3, 3);
 }
 
-// [TODO] 0x007233C0 sub_007233C0 (33 B)
+// ============================================================================
+// [VERIFIED] sub_007233C0 (0x007233C0, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_007233C0.cpp --va 0x007233C0 --bin pc --match sub_007233C0
+// bin: pc
+// va: 0x007233C0
+// what: Start-up code (a static initializer): sets up the global object at 0x00827E24 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_005BFA10(int, int, int, int);
+};
+
+extern "C" char DAT_007525F4[];
+extern "C" char sub_0072D7C0[];
+extern "C" Object DAT_00827E24;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_007233C0(void)
+{
+    DAT_00827E24.sub_005BFA10((int)DAT_007525F4, -1, 1, 0);
+    sub_0070276E(sub_0072D7C0);
+}
+
 // ============================================================================
 // [VERIFIED] sub_007233F0 (0x007233F0, 32 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -388412,8 +398249,64 @@ void __cdecl sub_007233F0(void)
     DAT_00827E50.sub_00491760((int)DAT_007D4CDC, (int)DAT_007D4CD4, (int)sub_005BF9F0, 0, 3, 3);
 }
 
-// [TODO] 0x00723410 sub_00723410 (33 B)
-// [TODO] 0x00723440 sub_00723440 (33 B)
+// ============================================================================
+// [VERIFIED] sub_00723410 (0x00723410, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00723410.cpp --va 0x00723410 --bin pc --match sub_00723410
+// bin: pc
+// va: 0x00723410
+// what: Start-up code (a static initializer): sets up the global object at 0x00827E7C and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_005BFB20(int, int, int, int);
+};
+
+extern "C" char DAT_00752640[];
+extern "C" char sub_0072D7D0[];
+extern "C" Object DAT_00827E7C;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00723410(void)
+{
+    DAT_00827E7C.sub_005BFB20((int)DAT_00752640, -1, 1, 0);
+    sub_0070276E(sub_0072D7D0);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00723440 (0x00723440, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00723440.cpp --va 0x00723440 --bin pc --match sub_00723440
+// bin: pc
+// va: 0x00723440
+// what: Start-up code (a static initializer): sets up the global object at 0x00827EA8 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_005BFC00(int, int, int, int);
+};
+
+extern "C" char DAT_00752654[];
+extern "C" char sub_0072D7E0[];
+extern "C" Object DAT_00827EA8;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00723440(void)
+{
+    DAT_00827EA8.sub_005BFC00((int)DAT_00752654, -1, 1, 0);
+    sub_0070276E(sub_0072D7E0);
+}
+
 // ============================================================================
 // [VERIFIED] sub_00723470 (0x00723470, 32 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -388445,7 +398338,35 @@ void __cdecl sub_00723470(void)
     DAT_00827ED4.sub_00491760((int)DAT_007D4D20, (int)DAT_007D4D18, (int)sub_005BFAF0, 0, 3, 3);
 }
 
-// [TODO] 0x00723490 sub_00723490 (33 B)
+// ============================================================================
+// [VERIFIED] sub_00723490 (0x00723490, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00723490.cpp --va 0x00723490 --bin pc --match sub_00723490
+// bin: pc
+// va: 0x00723490
+// what: Start-up code (a static initializer): sets up the global object at 0x00827F00 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_005BFDC0(int, int, int, int);
+};
+
+extern "C" char DAT_00752664[];
+extern "C" char sub_0072D7F0[];
+extern "C" Object DAT_00827F00;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00723490(void)
+{
+    DAT_00827F00.sub_005BFDC0((int)DAT_00752664, -1, 1, 0);
+    sub_0070276E(sub_0072D7F0);
+}
+
 // ============================================================================
 // [VERIFIED] sub_007234C0 (0x007234C0, 32 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -388477,7 +398398,35 @@ void __cdecl sub_007234C0(void)
     DAT_00827F2C.sub_00491760((int)DAT_007D4D38, (int)DAT_007D4D30, (int)sub_005BFAF0, 0, 3, 3);
 }
 
-// [TODO] 0x007234E0 sub_007234E0 (33 B)
+// ============================================================================
+// [VERIFIED] sub_007234E0 (0x007234E0, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_007234E0.cpp --va 0x007234E0 --bin pc --match sub_007234E0
+// bin: pc
+// va: 0x007234E0
+// what: Start-up code (a static initializer): sets up the global object at 0x00827F58 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_005BFCE0(int, int, int, int);
+};
+
+extern "C" char DAT_00752678[];
+extern "C" char sub_0072D800[];
+extern "C" Object DAT_00827F58;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_007234E0(void)
+{
+    DAT_00827F58.sub_005BFCE0((int)DAT_00752678, -1, 1, 0);
+    sub_0070276E(sub_0072D800);
+}
+
 // ============================================================================
 // [VERIFIED] sub_00723510 (0x00723510, 32 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -388509,7 +398458,35 @@ void __cdecl sub_00723510(void)
     DAT_00827F84.sub_00491760((int)DAT_007D4D54, (int)DAT_007D4D4C, (int)sub_005BFAF0, 0, 3, 3);
 }
 
-// [TODO] 0x00723530 sub_00723530 (33 B)
+// ============================================================================
+// [VERIFIED] sub_00723530 (0x00723530, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00723530.cpp --va 0x00723530 --bin pc --match sub_00723530
+// bin: pc
+// va: 0x00723530
+// what: Start-up code (a static initializer): sets up the global object at 0x00827FB0 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_005BFF10(int, int, int, int);
+};
+
+extern "C" char DAT_00752698[];
+extern "C" char sub_0072D810[];
+extern "C" Object DAT_00827FB0;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00723530(void)
+{
+    DAT_00827FB0.sub_005BFF10((int)DAT_00752698, -1, 1, 0);
+    sub_0070276E(sub_0072D810);
+}
+
 // ============================================================================
 // [VERIFIED] sub_00723560 (0x00723560, 32 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -388572,7 +398549,35 @@ void __cdecl sub_00723580(void)
     DAT_00828008.sub_004917B0((int)DAT_007D4E64, (int)DAT_007D4E54, (int)sub_005BFEB0, 0, 3, 4);
 }
 
-// [TODO] 0x007235A0 sub_007235A0 (33 B)
+// ============================================================================
+// [VERIFIED] sub_007235A0 (0x007235A0, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_007235A0.cpp --va 0x007235A0 --bin pc --match sub_007235A0
+// bin: pc
+// va: 0x007235A0
+// what: Start-up code (a static initializer): sets up the global object at 0x00828034 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_005C0030(int, int, int, int);
+};
+
+extern "C" char DAT_007526B4[];
+extern "C" char sub_0072D820[];
+extern "C" Object DAT_00828034;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_007235A0(void)
+{
+    DAT_00828034.sub_005C0030((int)DAT_007526B4, -1, 1, 0);
+    sub_0070276E(sub_0072D820);
+}
+
 // ============================================================================
 // [VERIFIED] sub_007235D0 (0x007235D0, 32 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -389114,7 +399119,35 @@ void __cdecl sub_007237F0(void)
     DAT_0082834C.sub_00491760(0, (int)DAT_007D502C, (int)sub_005C03C0, 0, 2, 2);
 }
 
-// [TODO] 0x00723810 sub_00723810 (33 B)
+// ============================================================================
+// [VERIFIED] sub_00723810 (0x00723810, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00723810.cpp --va 0x00723810 --bin pc --match sub_00723810
+// bin: pc
+// va: 0x00723810
+// what: Start-up code (a static initializer): sets up the global object at 0x00828378 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_005C04F0(int, int, int, int);
+};
+
+extern "C" char DAT_007526E4[];
+extern "C" char sub_0072D830[];
+extern "C" Object DAT_00828378;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00723810(void)
+{
+    DAT_00828378.sub_005C04F0((int)DAT_007526E4, -1, 1, 0);
+    sub_0070276E(sub_0072D830);
+}
+
 // ============================================================================
 // [VERIFIED] sub_00723840 (0x00723840, 32 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -389269,8 +399302,64 @@ void __cdecl sub_007238C0(void)
     DAT_00828454.sub_00491760(0, (int)DAT_007D50C4, (int)sub_005C0480, 0, 9, 9);
 }
 
-// [TODO] 0x007238E0 sub_007238E0 (33 B)
-// [TODO] 0x00723910 sub_00723910 (33 B)
+// ============================================================================
+// [VERIFIED] sub_007238E0 (0x007238E0, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_007238E0.cpp --va 0x007238E0 --bin pc --match sub_007238E0
+// bin: pc
+// va: 0x007238E0
+// what: Start-up code (a static initializer): sets up the global object at 0x00828480 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_005C05F0(int, int, int, int);
+};
+
+extern "C" char DAT_00752704[];
+extern "C" char sub_0072D840[];
+extern "C" Object DAT_00828480;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_007238E0(void)
+{
+    DAT_00828480.sub_005C05F0((int)DAT_00752704, -1, 1, 0);
+    sub_0070276E(sub_0072D840);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00723910 (0x00723910, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00723910.cpp --va 0x00723910 --bin pc --match sub_00723910
+// bin: pc
+// va: 0x00723910
+// what: Start-up code (a static initializer): sets up the global object at 0x008284AC and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_005C0710(int, int, int, int);
+};
+
+extern "C" char DAT_00752724[];
+extern "C" char sub_0072D850[];
+extern "C" Object DAT_008284AC;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00723910(void)
+{
+    DAT_008284AC.sub_005C0710((int)DAT_00752724, -1, 1, 0);
+    sub_0070276E(sub_0072D850);
+}
+
 // ============================================================================
 // [VERIFIED] sub_00723940 (0x00723940, 32 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -389302,7 +399391,35 @@ void __cdecl sub_00723940(void)
     DAT_008284D8.sub_00491760((int)DAT_007D516C, (int)DAT_007D5164, (int)sub_005C06F0, 0, 3, 3);
 }
 
-// [TODO] 0x00723960 sub_00723960 (33 B)
+// ============================================================================
+// [VERIFIED] sub_00723960 (0x00723960, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00723960.cpp --va 0x00723960 --bin pc --match sub_00723960
+// bin: pc
+// va: 0x00723960
+// what: Start-up code (a static initializer): sets up the global object at 0x00828504 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_005C08A0(int, int, int, int);
+};
+
+extern "C" char DAT_00752744[];
+extern "C" char sub_0072D860[];
+extern "C" Object DAT_00828504;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00723960(void)
+{
+    DAT_00828504.sub_005C08A0((int)DAT_00752744, -1, 1, 0);
+    sub_0070276E(sub_0072D860);
+}
+
 // ============================================================================
 // [VERIFIED] sub_00723990 (0x00723990, 32 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -389395,7 +399512,35 @@ void __cdecl sub_007239D0(void)
     DAT_00828588.sub_00491760(0, (int)DAT_007D51E4, (int)sub_005C0830, 0, 6, 6);
 }
 
-// [TODO] 0x007239F0 sub_007239F0 (33 B)
+// ============================================================================
+// [VERIFIED] sub_007239F0 (0x007239F0, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_007239F0.cpp --va 0x007239F0 --bin pc --match sub_007239F0
+// bin: pc
+// va: 0x007239F0
+// what: Start-up code (a static initializer): sets up the global object at 0x008285B4 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_005C09A0(int, int, int, int);
+};
+
+extern "C" char DAT_00752760[];
+extern "C" char sub_0072D870[];
+extern "C" Object DAT_008285B4;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_007239F0(void)
+{
+    DAT_008285B4.sub_005C09A0((int)DAT_00752760, -1, 1, 0);
+    sub_0070276E(sub_0072D870);
+}
+
 // ============================================================================
 // [VERIFIED] sub_00723A20 (0x00723A20, 32 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -389427,7 +399572,35 @@ void __cdecl sub_00723A20(void)
     DAT_008285E0.sub_00491760((int)DAT_007D5230, (int)DAT_007D5228, (int)sub_005C0980, 0, 3, 3);
 }
 
-// [TODO] 0x00723A40 sub_00723A40 (33 B)
+// ============================================================================
+// [VERIFIED] sub_00723A40 (0x00723A40, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00723A40.cpp --va 0x00723A40 --bin pc --match sub_00723A40
+// bin: pc
+// va: 0x00723A40
+// what: Start-up code (a static initializer): sets up the global object at 0x0082860C and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_005C0AA0(int, int, int, int);
+};
+
+extern "C" char DAT_00752784[];
+extern "C" char sub_0072D880[];
+extern "C" Object DAT_0082860C;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00723A40(void)
+{
+    DAT_0082860C.sub_005C0AA0((int)DAT_00752784, -1, 1, 0);
+    sub_0070276E(sub_0072D880);
+}
+
 // ============================================================================
 // [VERIFIED] sub_00723A70 (0x00723A70, 32 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -389459,7 +399632,35 @@ void __cdecl sub_00723A70(void)
     DAT_00828638.sub_00491760((int)DAT_007D5284, (int)DAT_007D527C, (int)sub_005C0A80, 0, 3, 3);
 }
 
-// [TODO] 0x00723A90 sub_00723A90 (33 B)
+// ============================================================================
+// [VERIFIED] sub_00723A90 (0x00723A90, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00723A90.cpp --va 0x00723A90 --bin pc --match sub_00723A90
+// bin: pc
+// va: 0x00723A90
+// what: Start-up code (a static initializer): sets up the global object at 0x00828664 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_005C0BA0(int, int, int, int);
+};
+
+extern "C" char DAT_007527A0[];
+extern "C" char sub_0072D890[];
+extern "C" Object DAT_00828664;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00723A90(void)
+{
+    DAT_00828664.sub_005C0BA0((int)DAT_007527A0, -1, 1, 0);
+    sub_0070276E(sub_0072D890);
+}
+
 // ============================================================================
 // [VERIFIED] sub_00723AC0 (0x00723AC0, 32 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -389491,7 +399692,35 @@ void __cdecl sub_00723AC0(void)
     DAT_00828690.sub_00491760((int)DAT_007D52C8, (int)DAT_007D52C0, (int)sub_005C0B80, 0, 3, 3);
 }
 
-// [TODO] 0x00723AE0 sub_00723AE0 (33 B)
+// ============================================================================
+// [VERIFIED] sub_00723AE0 (0x00723AE0, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00723AE0.cpp --va 0x00723AE0 --bin pc --match sub_00723AE0
+// bin: pc
+// va: 0x00723AE0
+// what: Start-up code (a static initializer): sets up the global object at 0x008286BC and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_005C0F10(int, int, int, int);
+};
+
+extern "C" char DAT_007527C4[];
+extern "C" char sub_0072D8A0[];
+extern "C" Object DAT_008286BC;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00723AE0(void)
+{
+    DAT_008286BC.sub_005C0F10((int)DAT_007527C4, -1, 1, 0);
+    sub_0070276E(sub_0072D8A0);
+}
+
 // ============================================================================
 // [VERIFIED] sub_00723B10 (0x00723B10, 32 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -389647,8 +399876,64 @@ void __cdecl sub_00723B90(void)
     DAT_00828798.sub_00491670((int)DAT_007D53A4, (int)DAT_007D5388, (int)sub_005C0E30, 0, 4, 4);
 }
 
-// [TODO] 0x00723BB0 sub_00723BB0 (33 B)
-// [TODO] 0x00723BE0 sub_00723BE0 (33 B)
+// ============================================================================
+// [VERIFIED] sub_00723BB0 (0x00723BB0, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00723BB0.cpp --va 0x00723BB0 --bin pc --match sub_00723BB0
+// bin: pc
+// va: 0x00723BB0
+// what: Start-up code (a static initializer): sets up the global object at 0x008287C4 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_005C0FF0(int, int, int, int);
+};
+
+extern "C" char DAT_007527F0[];
+extern "C" char sub_0072D8B0[];
+extern "C" Object DAT_008287C4;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00723BB0(void)
+{
+    DAT_008287C4.sub_005C0FF0((int)DAT_007527F0, -1, 1, 0);
+    sub_0070276E(sub_0072D8B0);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00723BE0 (0x00723BE0, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00723BE0.cpp --va 0x00723BE0 --bin pc --match sub_00723BE0
+// bin: pc
+// va: 0x00723BE0
+// what: Start-up code (a static initializer): sets up the global object at 0x008287F0 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_005C10D0(int, int, int, int);
+};
+
+extern "C" char DAT_00752800[];
+extern "C" char sub_0072D8C0[];
+extern "C" Object DAT_008287F0;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00723BE0(void)
+{
+    DAT_008287F0.sub_005C10D0((int)DAT_00752800, -1, 1, 0);
+    sub_0070276E(sub_0072D8C0);
+}
+
 // ============================================================================
 // [VERIFIED] sub_00723C10 (0x00723C10, 29 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -389859,8 +400144,64 @@ void __cdecl sub_00723CF0(void)
     DAT_00828938.sub_00462000();
 }
 
-// [TODO] 0x00723D00 sub_00723D00 (33 B)
-// [TODO] 0x00723D30 sub_00723D30 (33 B)
+// ============================================================================
+// [VERIFIED] sub_00723D00 (0x00723D00, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00723D00.cpp --va 0x00723D00 --bin pc --match sub_00723D00
+// bin: pc
+// va: 0x00723D00
+// what: Start-up code (a static initializer): sets up the global object at 0x00828F00 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_005D0D80(int, int, int, int);
+};
+
+extern "C" char DAT_00755ABC[];
+extern "C" char sub_0072D8F0[];
+extern "C" Object DAT_00828F00;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00723D00(void)
+{
+    DAT_00828F00.sub_005D0D80((int)DAT_00755ABC, -1, 1, 0);
+    sub_0070276E(sub_0072D8F0);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00723D30 (0x00723D30, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00723D30.cpp --va 0x00723D30 --bin pc --match sub_00723D30
+// bin: pc
+// va: 0x00723D30
+// what: Start-up code (a static initializer): sets up the global object at 0x00828F2C and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_005D0F30(int, int, int, int);
+};
+
+extern "C" char DAT_00755AE4[];
+extern "C" char sub_0072D900[];
+extern "C" Object DAT_00828F2C;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00723D30(void)
+{
+    DAT_00828F2C.sub_005D0F30((int)DAT_00755AE4, -1, 1, 0);
+    sub_0070276E(sub_0072D900);
+}
+
 // ============================================================================
 // [VERIFIED] sub_00723D60 (0x00723D60, 32 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -389923,7 +400264,35 @@ void __cdecl sub_00723D80(void)
     DAT_00828F84.sub_00491760((int)DAT_007D5ECC, (int)DAT_007D5EC4, (int)sub_005D0EB0, 0, 3, 3);
 }
 
-// [TODO] 0x00723DA0 sub_00723DA0 (33 B)
+// ============================================================================
+// [VERIFIED] sub_00723DA0 (0x00723DA0, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00723DA0.cpp --va 0x00723DA0 --bin pc --match sub_00723DA0
+// bin: pc
+// va: 0x00723DA0
+// what: Start-up code (a static initializer): sets up the global object at 0x00828FB0 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_005D1010(int, int, int, int);
+};
+
+extern "C" char DAT_00755AF0[];
+extern "C" char sub_0072D910[];
+extern "C" Object DAT_00828FB0;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00723DA0(void)
+{
+    DAT_00828FB0.sub_005D1010((int)DAT_00755AF0, -1, 1, 0);
+    sub_0070276E(sub_0072D910);
+}
+
 // ============================================================================
 // [VERIFIED] sub_00723DD0 (0x00723DD0, 32 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -389955,8 +400324,64 @@ void __cdecl sub_00723DD0(void)
     DAT_00828FDC.sub_00491760((int)DAT_007D5EE0, (int)DAT_007D5ED8, (int)sub_005D0EF0, 0, 3, 3);
 }
 
-// [TODO] 0x00723DF0 sub_00723DF0 (33 B)
-// [TODO] 0x00723E20 sub_00723E20 (33 B)
+// ============================================================================
+// [VERIFIED] sub_00723DF0 (0x00723DF0, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00723DF0.cpp --va 0x00723DF0 --bin pc --match sub_00723DF0
+// bin: pc
+// va: 0x00723DF0
+// what: Start-up code (a static initializer): sets up the global object at 0x00829008 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_005D10F0(int, int, int, int);
+};
+
+extern "C" char DAT_00755B14[];
+extern "C" char sub_0072D920[];
+extern "C" Object DAT_00829008;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00723DF0(void)
+{
+    DAT_00829008.sub_005D10F0((int)DAT_00755B14, -1, 1, 0);
+    sub_0070276E(sub_0072D920);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00723E20 (0x00723E20, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00723E20.cpp --va 0x00723E20 --bin pc --match sub_00723E20
+// bin: pc
+// va: 0x00723E20
+// what: Start-up code (a static initializer): sets up the global object at 0x00829034 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_005D1220(int, int, int, int);
+};
+
+extern "C" char DAT_00755B34[];
+extern "C" char sub_0072D930[];
+extern "C" Object DAT_00829034;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00723E20(void)
+{
+    DAT_00829034.sub_005D1220((int)DAT_00755B34, -1, 1, 0);
+    sub_0070276E(sub_0072D930);
+}
+
 // ============================================================================
 // [VERIFIED] sub_00723E50 (0x00723E50, 32 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -389988,7 +400413,35 @@ void __cdecl sub_00723E50(void)
     DAT_00829060.sub_00491760((int)DAT_007D5F98, (int)DAT_007D5F90, (int)sub_005D11D0, 0, 3, 3);
 }
 
-// [TODO] 0x00723E70 sub_00723E70 (33 B)
+// ============================================================================
+// [VERIFIED] sub_00723E70 (0x00723E70, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00723E70.cpp --va 0x00723E70 --bin pc --match sub_00723E70
+// bin: pc
+// va: 0x00723E70
+// what: Start-up code (a static initializer): sets up the global object at 0x0082908C and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_005D1340(int, int, int, int);
+};
+
+extern "C" char DAT_00755B50[];
+extern "C" char sub_0072D940[];
+extern "C" Object DAT_0082908C;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00723E70(void)
+{
+    DAT_0082908C.sub_005D1340((int)DAT_00755B50, -1, 1, 0);
+    sub_0070276E(sub_0072D940);
+}
+
 // ============================================================================
 // [VERIFIED] sub_00723EA0 (0x00723EA0, 32 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -390020,9 +400473,93 @@ void __cdecl sub_00723EA0(void)
     DAT_008290B8.sub_00491760((int)DAT_007D5FDC, (int)DAT_007D5FD4, (int)sub_005D1300, 0, 3, 3);
 }
 
-// [TODO] 0x00723EC0 sub_00723EC0 (33 B)
-// [TODO] 0x00723EF0 sub_00723EF0 (33 B)
-// [TODO] 0x00723F20 sub_00723F20 (33 B)
+// ============================================================================
+// [VERIFIED] sub_00723EC0 (0x00723EC0, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00723EC0.cpp --va 0x00723EC0 --bin pc --match sub_00723EC0
+// bin: pc
+// va: 0x00723EC0
+// what: Start-up code (a static initializer): sets up the global object at 0x008290E4 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_005D1420(int, int, int, int);
+};
+
+extern "C" char DAT_00755B6C[];
+extern "C" char sub_0072D950[];
+extern "C" Object DAT_008290E4;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00723EC0(void)
+{
+    DAT_008290E4.sub_005D1420((int)DAT_00755B6C, -1, 1, 0);
+    sub_0070276E(sub_0072D950);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00723EF0 (0x00723EF0, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00723EF0.cpp --va 0x00723EF0 --bin pc --match sub_00723EF0
+// bin: pc
+// va: 0x00723EF0
+// what: Start-up code (a static initializer): sets up the global object at 0x00829110 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_005D1500(int, int, int, int);
+};
+
+extern "C" char DAT_00755B8C[];
+extern "C" char sub_0072D960[];
+extern "C" Object DAT_00829110;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00723EF0(void)
+{
+    DAT_00829110.sub_005D1500((int)DAT_00755B8C, -1, 1, 0);
+    sub_0070276E(sub_0072D960);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00723F20 (0x00723F20, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00723F20.cpp --va 0x00723F20 --bin pc --match sub_00723F20
+// bin: pc
+// va: 0x00723F20
+// what: Start-up code (a static initializer): sets up the global object at 0x0082913C and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_005D1600(int, int, int, int);
+};
+
+extern "C" char DAT_00755BAC[];
+extern "C" char sub_0072D970[];
+extern "C" Object DAT_0082913C;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00723F20(void)
+{
+    DAT_0082913C.sub_005D1600((int)DAT_00755BAC, -1, 1, 0);
+    sub_0070276E(sub_0072D970);
+}
+
 // ============================================================================
 // [VERIFIED] sub_00723F50 (0x00723F50, 32 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -390054,11 +400591,151 @@ void __cdecl sub_00723F50(void)
     DAT_00829168.sub_00491760((int)DAT_007D6088, (int)DAT_007D6080, (int)sub_005D15E0, 0, 3, 3);
 }
 
-// [TODO] 0x00723F70 sub_00723F70 (33 B)
-// [TODO] 0x00723FA0 sub_00723FA0 (33 B)
-// [TODO] 0x00723FD0 sub_00723FD0 (33 B)
-// [TODO] 0x00724000 sub_00724000 (33 B)
-// [TODO] 0x00724030 sub_00724030 (33 B)
+// ============================================================================
+// [VERIFIED] sub_00723F70 (0x00723F70, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00723F70.cpp --va 0x00723F70 --bin pc --match sub_00723F70
+// bin: pc
+// va: 0x00723F70
+// what: Start-up code (a static initializer): sets up the global object at 0x00829194 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_005D1FF0(int, int, int, int);
+};
+
+extern "C" char DAT_00755CD4[];
+extern "C" char sub_0072D980[];
+extern "C" Object DAT_00829194;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00723F70(void)
+{
+    DAT_00829194.sub_005D1FF0((int)DAT_00755CD4, -1, 1, 0);
+    sub_0070276E(sub_0072D980);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00723FA0 (0x00723FA0, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00723FA0.cpp --va 0x00723FA0 --bin pc --match sub_00723FA0
+// bin: pc
+// va: 0x00723FA0
+// what: Start-up code (a static initializer): sets up the global object at 0x008291C0 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_005D21B0(int, int, int, int);
+};
+
+extern "C" char DAT_00755CE8[];
+extern "C" char sub_0072D990[];
+extern "C" Object DAT_008291C0;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00723FA0(void)
+{
+    DAT_008291C0.sub_005D21B0((int)DAT_00755CE8, -1, 1, 0);
+    sub_0070276E(sub_0072D990);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00723FD0 (0x00723FD0, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00723FD0.cpp --va 0x00723FD0 --bin pc --match sub_00723FD0
+// bin: pc
+// va: 0x00723FD0
+// what: Start-up code (a static initializer): sets up the global object at 0x008291EC and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_005D20D0(int, int, int, int);
+};
+
+extern "C" char DAT_00755CF4[];
+extern "C" char sub_0072D9A0[];
+extern "C" Object DAT_008291EC;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00723FD0(void)
+{
+    DAT_008291EC.sub_005D20D0((int)DAT_00755CF4, -1, 1, 0);
+    sub_0070276E(sub_0072D9A0);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00724000 (0x00724000, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00724000.cpp --va 0x00724000 --bin pc --match sub_00724000
+// bin: pc
+// va: 0x00724000
+// what: Start-up code (a static initializer): sets up the global object at 0x00829218 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_005D2290(int, int, int, int);
+};
+
+extern "C" char DAT_00755D00[];
+extern "C" char sub_0072D9B0[];
+extern "C" Object DAT_00829218;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00724000(void)
+{
+    DAT_00829218.sub_005D2290((int)DAT_00755D00, -1, 1, 0);
+    sub_0070276E(sub_0072D9B0);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00724030 (0x00724030, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00724030.cpp --va 0x00724030 --bin pc --match sub_00724030
+// bin: pc
+// va: 0x00724030
+// what: Start-up code (a static initializer): sets up the global object at 0x00829244 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_005D2370(int, int, int, int);
+};
+
+extern "C" char DAT_00755D14[];
+extern "C" char sub_0072D9C0[];
+extern "C" Object DAT_00829244;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00724030(void)
+{
+    DAT_00829244.sub_005D2370((int)DAT_00755D14, -1, 1, 0);
+    sub_0070276E(sub_0072D9C0);
+}
+
 // ============================================================================
 // [VERIFIED] sub_00724060 (0x00724060, 29 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -390089,8 +400766,64 @@ void __cdecl sub_00724060(void)
     DAT_00829270.sub_00491760(0, (int)DAT_007D60CC, (int)sub_005D16E0, 0, 1, 1);
 }
 
-// [TODO] 0x00724080 sub_00724080 (33 B)
-// [TODO] 0x007240B0 sub_007240B0 (33 B)
+// ============================================================================
+// [VERIFIED] sub_00724080 (0x00724080, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00724080.cpp --va 0x00724080 --bin pc --match sub_00724080
+// bin: pc
+// va: 0x00724080
+// what: Start-up code (a static initializer): sets up the global object at 0x0082929C and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_005D2440(int, int, int, int);
+};
+
+extern "C" char DAT_00755D24[];
+extern "C" char sub_0072D9D0[];
+extern "C" Object DAT_0082929C;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00724080(void)
+{
+    DAT_0082929C.sub_005D2440((int)DAT_00755D24, -1, 1, 0);
+    sub_0070276E(sub_0072D9D0);
+}
+
+// ============================================================================
+// [VERIFIED] sub_007240B0 (0x007240B0, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_007240B0.cpp --va 0x007240B0 --bin pc --match sub_007240B0
+// bin: pc
+// va: 0x007240B0
+// what: Start-up code (a static initializer): sets up the global object at 0x008292C8 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_005D2520(int, int, int, int);
+};
+
+extern "C" char DAT_00755D34[];
+extern "C" char sub_0072D9E0[];
+extern "C" Object DAT_008292C8;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_007240B0(void)
+{
+    DAT_008292C8.sub_005D2520((int)DAT_00755D34, -1, 1, 0);
+    sub_0070276E(sub_0072D9E0);
+}
+
 // ============================================================================
 // [VERIFIED] sub_007240E0 (0x007240E0, 29 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -390211,7 +400944,35 @@ void __cdecl sub_00724140(void)
     DAT_00829378.sub_00491760(0, (int)DAT_007D6128, (int)sub_005D1B10, 0, 3, 8);
 }
 
-// [TODO] 0x00724160 sub_00724160 (33 B)
+// ============================================================================
+// [VERIFIED] sub_00724160 (0x00724160, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00724160.cpp --va 0x00724160 --bin pc --match sub_00724160
+// bin: pc
+// va: 0x00724160
+// what: Start-up code (a static initializer): sets up the global object at 0x008293A4 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_005D2610(int, int, int, int);
+};
+
+extern "C" char DAT_00755D58[];
+extern "C" char sub_0072D9F0[];
+extern "C" Object DAT_008293A4;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00724160(void)
+{
+    DAT_008293A4.sub_005D2610((int)DAT_00755D58, -1, 1, 0);
+    sub_0070276E(sub_0072D9F0);
+}
+
 // ============================================================================
 // [VERIFIED] sub_00724190 (0x00724190, 32 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -390243,7 +401004,35 @@ void __cdecl sub_00724190(void)
     DAT_008293D0.sub_00491760((int)DAT_007D6350, (int)DAT_007D6348, (int)sub_005D2600, 0, 2, 2);
 }
 
-// [TODO] 0x007241B0 sub_007241B0 (33 B)
+// ============================================================================
+// [VERIFIED] sub_007241B0 (0x007241B0, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_007241B0.cpp --va 0x007241B0 --bin pc --match sub_007241B0
+// bin: pc
+// va: 0x007241B0
+// what: Start-up code (a static initializer): sets up the global object at 0x008293FC and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_005D2700(int, int, int, int);
+};
+
+extern "C" char DAT_00755D7C[];
+extern "C" char sub_0072DA00[];
+extern "C" Object DAT_008293FC;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_007241B0(void)
+{
+    DAT_008293FC.sub_005D2700((int)DAT_00755D7C, -1, 1, 0);
+    sub_0070276E(sub_0072DA00);
+}
+
 // ============================================================================
 // [VERIFIED] sub_007241E0 (0x007241E0, 32 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -390275,7 +401064,35 @@ void __cdecl sub_007241E0(void)
     DAT_00829428.sub_00491760((int)DAT_007D63A4, (int)DAT_007D639C, (int)sub_005D26F0, 0, 2, 2);
 }
 
-// [TODO] 0x00724200 sub_00724200 (33 B)
+// ============================================================================
+// [VERIFIED] sub_00724200 (0x00724200, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00724200.cpp --va 0x00724200 --bin pc --match sub_00724200
+// bin: pc
+// va: 0x00724200
+// what: Start-up code (a static initializer): sets up the global object at 0x00829454 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_005D2890(int, int, int, int);
+};
+
+extern "C" char DAT_00755D98[];
+extern "C" char sub_0072DA10[];
+extern "C" Object DAT_00829454;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00724200(void)
+{
+    DAT_00829454.sub_005D2890((int)DAT_00755D98, -1, 1, 0);
+    sub_0070276E(sub_0072DA10);
+}
+
 // ============================================================================
 // [VERIFIED] sub_00724230 (0x00724230, 29 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -390336,7 +401153,35 @@ void __cdecl sub_00724250(void)
     DAT_008294AC.sub_00491760(0, (int)DAT_007D6400, (int)sub_005D2810, 0, 7, 8);
 }
 
-// [TODO] 0x00724270 sub_00724270 (33 B)
+// ============================================================================
+// [VERIFIED] sub_00724270 (0x00724270, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00724270.cpp --va 0x00724270 --bin pc --match sub_00724270
+// bin: pc
+// va: 0x00724270
+// what: Start-up code (a static initializer): sets up the global object at 0x008294D8 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_005D2C10(int, int, int, int);
+};
+
+extern "C" char DAT_00755DB4[];
+extern "C" char sub_0072DA20[];
+extern "C" Object DAT_008294D8;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00724270(void)
+{
+    DAT_008294D8.sub_005D2C10((int)DAT_00755DB4, -1, 1, 0);
+    sub_0070276E(sub_0072DA20);
+}
+
 // ============================================================================
 // [VERIFIED] sub_007242A0 (0x007242A0, 32 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -390672,11 +401517,151 @@ void __cdecl sub_007243E0(void)
     DAT_008296BC.sub_004916C0(0, (int)DAT_007D658C, (int)sub_005D2B20, 0, 2, 2);
 }
 
-// [TODO] 0x00724400 sub_00724400 (33 B)
-// [TODO] 0x00724430 sub_00724430 (33 B)
-// [TODO] 0x00724460 sub_00724460 (33 B)
-// [TODO] 0x00724490 sub_00724490 (33 B)
-// [TODO] 0x007244C0 sub_007244C0 (33 B)
+// ============================================================================
+// [VERIFIED] sub_00724400 (0x00724400, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00724400.cpp --va 0x00724400 --bin pc --match sub_00724400
+// bin: pc
+// va: 0x00724400
+// what: Start-up code (a static initializer): sets up the global object at 0x008296E8 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_005D2CF0(int, int, int, int);
+};
+
+extern "C" char DAT_00755DD4[];
+extern "C" char sub_0072DA30[];
+extern "C" Object DAT_008296E8;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00724400(void)
+{
+    DAT_008296E8.sub_005D2CF0((int)DAT_00755DD4, -1, 1, 0);
+    sub_0070276E(sub_0072DA30);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00724430 (0x00724430, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00724430.cpp --va 0x00724430 --bin pc --match sub_00724430
+// bin: pc
+// va: 0x00724430
+// what: Start-up code (a static initializer): sets up the global object at 0x00829714 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_005D2F00(int, int, int, int);
+};
+
+extern "C" char DAT_00755E20[];
+extern "C" char sub_0072DA40[];
+extern "C" Object DAT_00829714;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00724430(void)
+{
+    DAT_00829714.sub_005D2F00((int)DAT_00755E20, -1, 1, 0);
+    sub_0070276E(sub_0072DA40);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00724460 (0x00724460, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00724460.cpp --va 0x00724460 --bin pc --match sub_00724460
+// bin: pc
+// va: 0x00724460
+// what: Start-up code (a static initializer): sets up the global object at 0x00829740 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_005D2FE0(int, int, int, int);
+};
+
+extern "C" char DAT_00755E30[];
+extern "C" char sub_0072DA50[];
+extern "C" Object DAT_00829740;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00724460(void)
+{
+    DAT_00829740.sub_005D2FE0((int)DAT_00755E30, -1, 1, 0);
+    sub_0070276E(sub_0072DA50);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00724490 (0x00724490, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00724490.cpp --va 0x00724490 --bin pc --match sub_00724490
+// bin: pc
+// va: 0x00724490
+// what: Start-up code (a static initializer): sets up the global object at 0x0082976C and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_005D30C0(int, int, int, int);
+};
+
+extern "C" char DAT_00755E40[];
+extern "C" char sub_0072DA60[];
+extern "C" Object DAT_0082976C;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00724490(void)
+{
+    DAT_0082976C.sub_005D30C0((int)DAT_00755E40, -1, 1, 0);
+    sub_0070276E(sub_0072DA60);
+}
+
+// ============================================================================
+// [VERIFIED] sub_007244C0 (0x007244C0, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_007244C0.cpp --va 0x007244C0 --bin pc --match sub_007244C0
+// bin: pc
+// va: 0x007244C0
+// what: Start-up code (a static initializer): sets up the global object at 0x00829798 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_005D31A0(int, int, int, int);
+};
+
+extern "C" char DAT_00755E50[];
+extern "C" char sub_0072DA70[];
+extern "C" Object DAT_00829798;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_007244C0(void)
+{
+    DAT_00829798.sub_005D31A0((int)DAT_00755E50, -1, 1, 0);
+    sub_0070276E(sub_0072DA70);
+}
+
 // ============================================================================
 // [VERIFIED] sub_007244F0 (0x007244F0, 29 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -390707,7 +401692,35 @@ void __cdecl sub_007244F0(void)
     DAT_008297C4.sub_00491760(0, (int)DAT_007D660C, (int)sub_005D2DD0, 0, 3, 4);
 }
 
-// [TODO] 0x00724510 sub_00724510 (33 B)
+// ============================================================================
+// [VERIFIED] sub_00724510 (0x00724510, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00724510.cpp --va 0x00724510 --bin pc --match sub_00724510
+// bin: pc
+// va: 0x00724510
+// what: Start-up code (a static initializer): sets up the global object at 0x008297F0 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_005D32C0(int, int, int, int);
+};
+
+extern "C" char DAT_00755E74[];
+extern "C" char sub_0072DA80[];
+extern "C" Object DAT_008297F0;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00724510(void)
+{
+    DAT_008297F0.sub_005D32C0((int)DAT_00755E74, -1, 1, 0);
+    sub_0070276E(sub_0072DA80);
+}
+
 // ============================================================================
 // [VERIFIED] sub_00724540 (0x00724540, 32 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -390739,7 +401752,35 @@ void __cdecl sub_00724540(void)
     DAT_0082981C.sub_00491760((int)DAT_007D6744, (int)DAT_007D673C, (int)sub_005D3280, 0, 3, 3);
 }
 
-// [TODO] 0x00724560 sub_00724560 (33 B)
+// ============================================================================
+// [VERIFIED] sub_00724560 (0x00724560, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00724560.cpp --va 0x00724560 --bin pc --match sub_00724560
+// bin: pc
+// va: 0x00724560
+// what: Start-up code (a static initializer): sets up the global object at 0x00829848 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_005D34A0(int, int, int, int);
+};
+
+extern "C" char DAT_00755E98[];
+extern "C" char sub_0072DA90[];
+extern "C" Object DAT_00829848;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00724560(void)
+{
+    DAT_00829848.sub_005D34A0((int)DAT_00755E98, -1, 1, 0);
+    sub_0070276E(sub_0072DA90);
+}
+
 // ============================================================================
 // [VERIFIED] sub_00724590 (0x00724590, 32 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -391018,7 +402059,35 @@ void __cdecl sub_00724690(void)
     DAT_008299D4.sub_004916C0(0, (int)DAT_007D68AC, (int)sub_006936B0, 0, 1, 1);
 }
 
-// [TODO] 0x007246B0 sub_007246B0 (33 B)
+// ============================================================================
+// [VERIFIED] sub_007246B0 (0x007246B0, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_007246B0.cpp --va 0x007246B0 --bin pc --match sub_007246B0
+// bin: pc
+// va: 0x007246B0
+// what: Start-up code (a static initializer): sets up the global object at 0x00829A00 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_005D3A60(int, int, int, int);
+};
+
+extern "C" char DAT_00755ECC[];
+extern "C" char sub_0072DAA0[];
+extern "C" Object DAT_00829A00;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_007246B0(void)
+{
+    DAT_00829A00.sub_005D3A60((int)DAT_00755ECC, -1, 1, 0);
+    sub_0070276E(sub_0072DAA0);
+}
+
 // ============================================================================
 // [VERIFIED] sub_007246E0 (0x007246E0, 29 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -391109,7 +402178,35 @@ void __cdecl sub_00724720(void)
     DAT_00829A84.sub_004917B0(0, (int)DAT_007D6918, (int)sub_005D3620, 0, 2, 2);
 }
 
-// [TODO] 0x00724740 sub_00724740 (33 B)
+// ============================================================================
+// [VERIFIED] sub_00724740 (0x00724740, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00724740.cpp --va 0x00724740 --bin pc --match sub_00724740
+// bin: pc
+// va: 0x00724740
+// what: Start-up code (a static initializer): sets up the global object at 0x00829AB0 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_005D3B40(int, int, int, int);
+};
+
+extern "C" char DAT_00755ED4[];
+extern "C" char sub_0072DAB0[];
+extern "C" Object DAT_00829AB0;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00724740(void)
+{
+    DAT_00829AB0.sub_005D3B40((int)DAT_00755ED4, -1, 1, 0);
+    sub_0070276E(sub_0072DAB0);
+}
+
 // ============================================================================
 // [VERIFIED] sub_00724770 (0x00724770, 32 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -391598,8 +402695,64 @@ void __cdecl sub_00724950(void)
     DAT_00829D70.sub_004917B0(0, (int)DAT_007D6A98, (int)sub_005D3930, 0, 1, 1);
 }
 
-// [TODO] 0x00724970 sub_00724970 (33 B)
-// [TODO] 0x007249A0 sub_007249A0 (33 B)
+// ============================================================================
+// [VERIFIED] sub_00724970 (0x00724970, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00724970.cpp --va 0x00724970 --bin pc --match sub_00724970
+// bin: pc
+// va: 0x00724970
+// what: Start-up code (a static initializer): sets up the global object at 0x00829D9C and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_005D3C20(int, int, int, int);
+};
+
+extern "C" char DAT_00755EEC[];
+extern "C" char sub_0072DAC0[];
+extern "C" Object DAT_00829D9C;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00724970(void)
+{
+    DAT_00829D9C.sub_005D3C20((int)DAT_00755EEC, -1, 1, 0);
+    sub_0070276E(sub_0072DAC0);
+}
+
+// ============================================================================
+// [VERIFIED] sub_007249A0 (0x007249A0, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_007249A0.cpp --va 0x007249A0 --bin pc --match sub_007249A0
+// bin: pc
+// va: 0x007249A0
+// what: Start-up code (a static initializer): sets up the global object at 0x00829DC8 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_005D3D40(int, int, int, int);
+};
+
+extern "C" char DAT_00755F08[];
+extern "C" char sub_0072DAD0[];
+extern "C" Object DAT_00829DC8;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_007249A0(void)
+{
+    DAT_00829DC8.sub_005D3D40((int)DAT_00755F08, -1, 1, 0);
+    sub_0070276E(sub_0072DAD0);
+}
+
 // ============================================================================
 // [VERIFIED] sub_007249D0 (0x007249D0, 32 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -391631,8 +402784,64 @@ void __cdecl sub_007249D0(void)
     DAT_00829DF4.sub_00491760((int)DAT_007D6BC4, (int)DAT_007D6BBC, (int)sub_005D3D00, 0, 3, 3);
 }
 
-// [TODO] 0x007249F0 sub_007249F0 (33 B)
-// [TODO] 0x00724A20 sub_00724A20 (33 B)
+// ============================================================================
+// [VERIFIED] sub_007249F0 (0x007249F0, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_007249F0.cpp --va 0x007249F0 --bin pc --match sub_007249F0
+// bin: pc
+// va: 0x007249F0
+// what: Start-up code (a static initializer): sets up the global object at 0x00829E20 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_005D3E40(int, int, int, int);
+};
+
+extern "C" char DAT_00755F24[];
+extern "C" char sub_0072DAE0[];
+extern "C" Object DAT_00829E20;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_007249F0(void)
+{
+    DAT_00829E20.sub_005D3E40((int)DAT_00755F24, -1, 1, 0);
+    sub_0070276E(sub_0072DAE0);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00724A20 (0x00724A20, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00724A20.cpp --va 0x00724A20 --bin pc --match sub_00724A20
+// bin: pc
+// va: 0x00724A20
+// what: Start-up code (a static initializer): sets up the global object at 0x00829E5C and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_005D6760(int, int, int, int);
+};
+
+extern "C" char DAT_0075665C[];
+extern "C" char sub_0072DAF0[];
+extern "C" Object DAT_00829E5C;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00724A20(void)
+{
+    DAT_00829E5C.sub_005D6760((int)DAT_0075665C, -1, 1, 0);
+    sub_0070276E(sub_0072DAF0);
+}
+
 // ============================================================================
 // [VERIFIED] sub_00724A50 (0x00724A50, 10 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -391655,7 +402864,35 @@ void __cdecl sub_00724A50(void)
     DAT_00829E98.sub_005D8AA0();
 }
 
-// [TODO] 0x00724A60 sub_00724A60 (33 B)
+// ============================================================================
+// [VERIFIED] sub_00724A60 (0x00724A60, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00724A60.cpp --va 0x00724A60 --bin pc --match sub_00724A60
+// bin: pc
+// va: 0x00724A60
+// what: Start-up code (a static initializer): sets up the global object at 0x0082A038 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_005D9570(int, int, int, int);
+};
+
+extern "C" char DAT_00756A84[];
+extern "C" char sub_0072DB00[];
+extern "C" Object DAT_0082A038;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00724A60(void)
+{
+    DAT_0082A038.sub_005D9570((int)DAT_00756A84, -1, 1, 0);
+    sub_0070276E(sub_0072DB00);
+}
+
 // ============================================================================
 // [VERIFIED] sub_00724A90 (0x00724A90, 32 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -391718,7 +402955,35 @@ void __cdecl sub_00724AB0(void)
     DAT_0082A090.sub_00491760((int)DAT_007D7530, (int)DAT_007D751C, (int)sub_005D94C0, 0, 2, 3);
 }
 
-// [TODO] 0x00724AD0 sub_00724AD0 (33 B)
+// ============================================================================
+// [VERIFIED] sub_00724AD0 (0x00724AD0, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00724AD0.cpp --va 0x00724AD0 --bin pc --match sub_00724AD0
+// bin: pc
+// va: 0x00724AD0
+// what: Start-up code (a static initializer): sets up the global object at 0x0082A0BC and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_005D9650(int, int, int, int);
+};
+
+extern "C" char DAT_00756A90[];
+extern "C" char sub_0072DB10[];
+extern "C" Object DAT_0082A0BC;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00724AD0(void)
+{
+    DAT_0082A0BC.sub_005D9650((int)DAT_00756A90, -1, 1, 0);
+    sub_0070276E(sub_0072DB10);
+}
+
 // ============================================================================
 // [VERIFIED] sub_00724B00 (0x00724B00, 32 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -391781,7 +403046,35 @@ void __cdecl sub_00724B20(void)
     DAT_0082A114.sub_00491760((int)DAT_007D7570, (int)DAT_007D755C, (int)sub_005D9540, 0, 2, 3);
 }
 
-// [TODO] 0x00724B40 sub_00724B40 (33 B)
+// ============================================================================
+// [VERIFIED] sub_00724B40 (0x00724B40, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00724B40.cpp --va 0x00724B40 --bin pc --match sub_00724B40
+// bin: pc
+// va: 0x00724B40
+// what: Start-up code (a static initializer): sets up the global object at 0x0082A140 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_005D9840(int, int, int, int);
+};
+
+extern "C" char DAT_00756AAC[];
+extern "C" char sub_0072DB20[];
+extern "C" Object DAT_0082A140;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00724B40(void)
+{
+    DAT_0082A140.sub_005D9840((int)DAT_00756AAC, -1, 1, 0);
+    sub_0070276E(sub_0072DB20);
+}
+
 // ============================================================================
 // [VERIFIED] sub_00724B70 (0x00724B70, 29 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -391902,7 +403195,35 @@ void __cdecl sub_00724BD0(void)
     DAT_0082A1F0.sub_00491760(0, (int)DAT_007D7634, (int)sub_005D9810, 0, 2, 2);
 }
 
-// [TODO] 0x00724BF0 sub_00724BF0 (33 B)
+// ============================================================================
+// [VERIFIED] sub_00724BF0 (0x00724BF0, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00724BF0.cpp --va 0x00724BF0 --bin pc --match sub_00724BF0
+// bin: pc
+// va: 0x00724BF0
+// what: Start-up code (a static initializer): sets up the global object at 0x0082A21C and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_005D9970(int, int, int, int);
+};
+
+extern "C" char DAT_00756AD0[];
+extern "C" char sub_0072DB30[];
+extern "C" Object DAT_0082A21C;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00724BF0(void)
+{
+    DAT_0082A21C.sub_005D9970((int)DAT_00756AD0, -1, 1, 0);
+    sub_0070276E(sub_0072DB30);
+}
+
 // ============================================================================
 // [VERIFIED] sub_00724C20 (0x00724C20, 32 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -392003,8 +403324,64 @@ void __cdecl sub_00724C80(void)
     DAT_0082A2D0 = sub_006DC230((int)DAT_0075704C, 0);
 }
 
-// [TODO] 0x00724CA0 sub_00724CA0 (33 B)
-// [TODO] 0x00724CD0 sub_00724CD0 (33 B)
+// ============================================================================
+// [VERIFIED] sub_00724CA0 (0x00724CA0, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00724CA0.cpp --va 0x00724CA0 --bin pc --match sub_00724CA0
+// bin: pc
+// va: 0x00724CA0
+// what: Start-up code (a static initializer): sets up the global object at 0x0082A2D4 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_005DE110(int, int, int, int);
+};
+
+extern "C" char DAT_00757134[];
+extern "C" char sub_0072DB40[];
+extern "C" Object DAT_0082A2D4;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00724CA0(void)
+{
+    DAT_0082A2D4.sub_005DE110((int)DAT_00757134, -1, 1, 0);
+    sub_0070276E(sub_0072DB40);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00724CD0 (0x00724CD0, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00724CD0.cpp --va 0x00724CD0 --bin pc --match sub_00724CD0
+// bin: pc
+// va: 0x00724CD0
+// what: Start-up code (a static initializer): sets up the global object at 0x0082A300 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_005DE260(int, int, int, int);
+};
+
+extern "C" char DAT_00757150[];
+extern "C" char sub_0072DB50[];
+extern "C" Object DAT_0082A300;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00724CD0(void)
+{
+    DAT_0082A300.sub_005DE260((int)DAT_00757150, -1, 1, 0);
+    sub_0070276E(sub_0072DB50);
+}
+
 // ============================================================================
 // [VERIFIED] sub_00724D00 (0x00724D00, 32 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -392985,8 +404362,64 @@ void __cdecl sub_007251A0(void)
     DAT_0082A7CC.sub_00491670(0, (int)DAT_007D7C74, (int)sub_005DF780, 0, 2, 2);
 }
 
-// [TODO] 0x007251C0 sub_007251C0 (33 B)
-// [TODO] 0x007251F0 sub_007251F0 (33 B)
+// ============================================================================
+// [VERIFIED] sub_007251C0 (0x007251C0, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_007251C0.cpp --va 0x007251C0 --bin pc --match sub_007251C0
+// bin: pc
+// va: 0x007251C0
+// what: Start-up code (a static initializer): sets up the global object at 0x0082A804 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_005DFA90(int, int, int, int);
+};
+
+extern "C" char DAT_00757464[];
+extern "C" char sub_0072DB60[];
+extern "C" Object DAT_0082A804;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_007251C0(void)
+{
+    DAT_0082A804.sub_005DFA90((int)DAT_00757464, -1, 1, 0);
+    sub_0070276E(sub_0072DB60);
+}
+
+// ============================================================================
+// [VERIFIED] sub_007251F0 (0x007251F0, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_007251F0.cpp --va 0x007251F0 --bin pc --match sub_007251F0
+// bin: pc
+// va: 0x007251F0
+// what: Start-up code (a static initializer): sets up the global object at 0x0082A830 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_005DFB40(int, int, int, int);
+};
+
+extern "C" char DAT_00757474[];
+extern "C" char sub_0072DB70[];
+extern "C" Object DAT_0082A830;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_007251F0(void)
+{
+    DAT_0082A830.sub_005DFB40((int)DAT_00757474, -1, 1, 0);
+    sub_0070276E(sub_0072DB70);
+}
+
 // ============================================================================
 // [VERIFIED] sub_00725220 (0x00725220, 32 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -393049,8 +404482,64 @@ void __cdecl sub_00725240(void)
     DAT_0082A888.sub_00491760((int)DAT_007D7CD8, (int)DAT_007D7CC0, (int)sub_005DFA70, 0, 3, 3);
 }
 
-// [TODO] 0x00725260 sub_00725260 (33 B)
-// [TODO] 0x00725290 sub_00725290 (33 B)
+// ============================================================================
+// [VERIFIED] sub_00725260 (0x00725260, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00725260.cpp --va 0x00725260 --bin pc --match sub_00725260
+// bin: pc
+// va: 0x00725260
+// what: Start-up code (a static initializer): sets up the global object at 0x0082A8B4 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_005E06A0(int, int, int, int);
+};
+
+extern "C" char DAT_00757620[];
+extern "C" char sub_0072DB80[];
+extern "C" Object DAT_0082A8B4;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00725260(void)
+{
+    DAT_0082A8B4.sub_005E06A0((int)DAT_00757620, -1, 1, 0);
+    sub_0070276E(sub_0072DB80);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00725290 (0x00725290, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00725290.cpp --va 0x00725290 --bin pc --match sub_00725290
+// bin: pc
+// va: 0x00725290
+// what: Start-up code (a static initializer): sets up the global object at 0x0082A8E0 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_005E13D0(int, int, int, int);
+};
+
+extern "C" char DAT_00757644[];
+extern "C" char sub_0072DB90[];
+extern "C" Object DAT_0082A8E0;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00725290(void)
+{
+    DAT_0082A8E0.sub_005E13D0((int)DAT_00757644, -1, 1, 0);
+    sub_0070276E(sub_0072DB90);
+}
+
 // ============================================================================
 // [VERIFIED] sub_007252C0 (0x007252C0, 32 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -393113,8 +404602,64 @@ void __cdecl sub_007252E0(void)
     DAT_0082A938.sub_00491760((int)DAT_007D8618, (int)DAT_007D8610, (int)sub_005E1170, 0, 3, 3);
 }
 
-// [TODO] 0x00725300 sub_00725300 (33 B)
-// [TODO] 0x00725330 sub_00725330 (33 B)
+// ============================================================================
+// [VERIFIED] sub_00725300 (0x00725300, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00725300.cpp --va 0x00725300 --bin pc --match sub_00725300
+// bin: pc
+// va: 0x00725300
+// what: Start-up code (a static initializer): sets up the global object at 0x0082A968 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_005E6550(int, int, int, int);
+};
+
+extern "C" char DAT_007599E4[];
+extern "C" char sub_0072DBA0[];
+extern "C" Object DAT_0082A968;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00725300(void)
+{
+    DAT_0082A968.sub_005E6550((int)DAT_007599E4, -1, 1, 0);
+    sub_0070276E(sub_0072DBA0);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00725330 (0x00725330, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00725330.cpp --va 0x00725330 --bin pc --match sub_00725330
+// bin: pc
+// va: 0x00725330
+// what: Start-up code (a static initializer): sets up the global object at 0x0082A994 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_005E6440(int, int, int, int);
+};
+
+extern "C" char DAT_007599F0[];
+extern "C" char sub_0072DBB0[];
+extern "C" Object DAT_0082A994;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00725330(void)
+{
+    DAT_0082A994.sub_005E6440((int)DAT_007599F0, -1, 1, 0);
+    sub_0070276E(sub_0072DBB0);
+}
+
 // ============================================================================
 // [VERIFIED] sub_00725360 (0x00725360, 32 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -393238,11 +404783,151 @@ void __cdecl sub_007253C0(void)
     DAT_0082AA44.sub_004917B0(0, (int)DAT_007D9668, (int)sub_005E63D0, 0, 1, 1);
 }
 
-// [TODO] 0x007253E0 sub_007253E0 (33 B)
-// [TODO] 0x00725410 sub_00725410 (33 B)
-// [TODO] 0x00725440 sub_00725440 (33 B)
-// [TODO] 0x00725470 sub_00725470 (33 B)
-// [TODO] 0x007254A0 sub_007254A0 (33 B)
+// ============================================================================
+// [VERIFIED] sub_007253E0 (0x007253E0, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_007253E0.cpp --va 0x007253E0 --bin pc --match sub_007253E0
+// bin: pc
+// va: 0x007253E0
+// what: Start-up code (a static initializer): sets up the global object at 0x0082AA70 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_005E6D30(int, int, int, int);
+};
+
+extern "C" char DAT_00759A00[];
+extern "C" char sub_0072DBC0[];
+extern "C" Object DAT_0082AA70;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_007253E0(void)
+{
+    DAT_0082AA70.sub_005E6D30((int)DAT_00759A00, -1, 1, 0);
+    sub_0070276E(sub_0072DBC0);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00725410 (0x00725410, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00725410.cpp --va 0x00725410 --bin pc --match sub_00725410
+// bin: pc
+// va: 0x00725410
+// what: Start-up code (a static initializer): sets up the global object at 0x0082AA9C and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_005E6C50(int, int, int, int);
+};
+
+extern "C" char DAT_00759A14[];
+extern "C" char sub_0072DBD0[];
+extern "C" Object DAT_0082AA9C;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00725410(void)
+{
+    DAT_0082AA9C.sub_005E6C50((int)DAT_00759A14, -1, 1, 0);
+    sub_0070276E(sub_0072DBD0);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00725440 (0x00725440, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00725440.cpp --va 0x00725440 --bin pc --match sub_00725440
+// bin: pc
+// va: 0x00725440
+// what: Start-up code (a static initializer): sets up the global object at 0x0082AAC8 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_005E6B70(int, int, int, int);
+};
+
+extern "C" char DAT_00759A28[];
+extern "C" char sub_0072DBE0[];
+extern "C" Object DAT_0082AAC8;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00725440(void)
+{
+    DAT_0082AAC8.sub_005E6B70((int)DAT_00759A28, -1, 1, 0);
+    sub_0070276E(sub_0072DBE0);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00725470 (0x00725470, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00725470.cpp --va 0x00725470 --bin pc --match sub_00725470
+// bin: pc
+// va: 0x00725470
+// what: Start-up code (a static initializer): sets up the global object at 0x0082AAF4 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_005E6710(int, int, int, int);
+};
+
+extern "C" char DAT_00759A3C[];
+extern "C" char sub_0072DBF0[];
+extern "C" Object DAT_0082AAF4;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00725470(void)
+{
+    DAT_0082AAF4.sub_005E6710((int)DAT_00759A3C, -1, 1, 0);
+    sub_0070276E(sub_0072DBF0);
+}
+
+// ============================================================================
+// [VERIFIED] sub_007254A0 (0x007254A0, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_007254A0.cpp --va 0x007254A0 --bin pc --match sub_007254A0
+// bin: pc
+// va: 0x007254A0
+// what: Start-up code (a static initializer): sets up the global object at 0x0082AB20 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_005E68D0(int, int, int, int);
+};
+
+extern "C" char DAT_00759A54[];
+extern "C" char sub_0072DC00[];
+extern "C" Object DAT_0082AB20;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_007254A0(void)
+{
+    DAT_0082AB20.sub_005E68D0((int)DAT_00759A54, -1, 1, 0);
+    sub_0070276E(sub_0072DC00);
+}
+
 // ============================================================================
 // [VERIFIED] sub_007254D0 (0x007254D0, 32 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -393274,10 +404959,122 @@ void __cdecl sub_007254D0(void)
     DAT_0082AB4C.sub_00491760((int)DAT_007D968C, (int)DAT_007D9674, (int)sub_005E63F0, 0, 3, 3);
 }
 
-// [TODO] 0x007254F0 sub_007254F0 (33 B)
-// [TODO] 0x00725520 sub_00725520 (33 B)
-// [TODO] 0x00725550 sub_00725550 (33 B)
-// [TODO] 0x00725580 sub_00725580 (33 B)
+// ============================================================================
+// [VERIFIED] sub_007254F0 (0x007254F0, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_007254F0.cpp --va 0x007254F0 --bin pc --match sub_007254F0
+// bin: pc
+// va: 0x007254F0
+// what: Start-up code (a static initializer): sets up the global object at 0x0082AB78 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_005E67F0(int, int, int, int);
+};
+
+extern "C" char DAT_00759A6C[];
+extern "C" char sub_0072DC10[];
+extern "C" Object DAT_0082AB78;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_007254F0(void)
+{
+    DAT_0082AB78.sub_005E67F0((int)DAT_00759A6C, -1, 1, 0);
+    sub_0070276E(sub_0072DC10);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00725520 (0x00725520, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00725520.cpp --va 0x00725520 --bin pc --match sub_00725520
+// bin: pc
+// va: 0x00725520
+// what: Start-up code (a static initializer): sets up the global object at 0x0082ABA4 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_005E6A90(int, int, int, int);
+};
+
+extern "C" char DAT_00759A84[];
+extern "C" char sub_0072DC20[];
+extern "C" Object DAT_0082ABA4;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00725520(void)
+{
+    DAT_0082ABA4.sub_005E6A90((int)DAT_00759A84, -1, 1, 0);
+    sub_0070276E(sub_0072DC20);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00725550 (0x00725550, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00725550.cpp --va 0x00725550 --bin pc --match sub_00725550
+// bin: pc
+// va: 0x00725550
+// what: Start-up code (a static initializer): sets up the global object at 0x0082ABD0 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_005E69B0(int, int, int, int);
+};
+
+extern "C" char DAT_00759A9C[];
+extern "C" char sub_0072DC30[];
+extern "C" Object DAT_0082ABD0;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00725550(void)
+{
+    DAT_0082ABD0.sub_005E69B0((int)DAT_00759A9C, -1, 1, 0);
+    sub_0070276E(sub_0072DC30);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00725580 (0x00725580, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00725580.cpp --va 0x00725580 --bin pc --match sub_00725580
+// bin: pc
+// va: 0x00725580
+// what: Start-up code (a static initializer): sets up the global object at 0x0082ABFC and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_005E6EF0(int, int, int, int);
+};
+
+extern "C" char DAT_00759AB4[];
+extern "C" char sub_0072DC40[];
+extern "C" Object DAT_0082ABFC;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00725580(void)
+{
+    DAT_0082ABFC.sub_005E6EF0((int)DAT_00759AB4, -1, 1, 0);
+    sub_0070276E(sub_0072DC40);
+}
+
 // ============================================================================
 // [VERIFIED] sub_007255B0 (0x007255B0, 32 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -393309,9 +405106,93 @@ void __cdecl sub_007255B0(void)
     DAT_0082AC28.sub_00491760((int)DAT_007D96AC, (int)DAT_007D96A4, (int)sub_005E6420, 0, 3, 3);
 }
 
-// [TODO] 0x007255D0 sub_007255D0 (33 B)
-// [TODO] 0x00725600 sub_00725600 (33 B)
-// [TODO] 0x00725630 sub_00725630 (33 B)
+// ============================================================================
+// [VERIFIED] sub_007255D0 (0x007255D0, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_007255D0.cpp --va 0x007255D0 --bin pc --match sub_007255D0
+// bin: pc
+// va: 0x007255D0
+// what: Start-up code (a static initializer): sets up the global object at 0x0082AC54 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_005E6FD0(int, int, int, int);
+};
+
+extern "C" char DAT_00759AD4[];
+extern "C" char sub_0072DC50[];
+extern "C" Object DAT_0082AC54;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_007255D0(void)
+{
+    DAT_0082AC54.sub_005E6FD0((int)DAT_00759AD4, -1, 1, 0);
+    sub_0070276E(sub_0072DC50);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00725600 (0x00725600, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00725600.cpp --va 0x00725600 --bin pc --match sub_00725600
+// bin: pc
+// va: 0x00725600
+// what: Start-up code (a static initializer): sets up the global object at 0x0082AC80 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_005E6E10(int, int, int, int);
+};
+
+extern "C" char DAT_00759AF0[];
+extern "C" char sub_0072DC60[];
+extern "C" Object DAT_0082AC80;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00725600(void)
+{
+    DAT_0082AC80.sub_005E6E10((int)DAT_00759AF0, -1, 1, 0);
+    sub_0070276E(sub_0072DC60);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00725630 (0x00725630, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00725630.cpp --va 0x00725630 --bin pc --match sub_00725630
+// bin: pc
+// va: 0x00725630
+// what: Start-up code (a static initializer): sets up the global object at 0x0082ACAC and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_005E6630(int, int, int, int);
+};
+
+extern "C" char DAT_00759B04[];
+extern "C" char sub_0072DC70[];
+extern "C" Object DAT_0082ACAC;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00725630(void)
+{
+    DAT_0082ACAC.sub_005E6630((int)DAT_00759B04, -1, 1, 0);
+    sub_0070276E(sub_0072DC70);
+}
+
 // ============================================================================
 // [VERIFIED] sub_00725660 (0x00725660, 21 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -393418,7 +405299,35 @@ void __cdecl sub_007256E0(void)
     DAT_0082ACF0.sub_004374C0(53, 39, 24, 86, 0, (int)DAT_00759D6C, (int)sub_005E7C00, 64, 0, 1);
 }
 
-// [TODO] 0x00725710 sub_00725710 (33 B)
+// ============================================================================
+// [VERIFIED] sub_00725710 (0x00725710, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00725710.cpp --va 0x00725710 --bin pc --match sub_00725710
+// bin: pc
+// va: 0x00725710
+// what: Start-up code (a static initializer): sets up the global object at 0x0082ACF4 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_005E7D10(int, int, int, int);
+};
+
+extern "C" char DAT_00759DA0[];
+extern "C" char sub_0072DC80[];
+extern "C" Object DAT_0082ACF4;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00725710(void)
+{
+    DAT_0082ACF4.sub_005E7D10((int)DAT_00759DA0, -1, 1, 0);
+    sub_0070276E(sub_0072DC80);
+}
+
 // ============================================================================
 // [VERIFIED] sub_00725740 (0x00725740, 32 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -393450,7 +405359,35 @@ void __cdecl sub_00725740(void)
     DAT_0082AD20.sub_00491760((int)DAT_007D9A9C, (int)DAT_007D9A88, (int)sub_005E7CF0, 0, 3, 3);
 }
 
-// [TODO] 0x00725760 sub_00725760 (33 B)
+// ============================================================================
+// [VERIFIED] sub_00725760 (0x00725760, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00725760.cpp --va 0x00725760 --bin pc --match sub_00725760
+// bin: pc
+// va: 0x00725760
+// what: Start-up code (a static initializer): sets up the global object at 0x0082AD4C and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_005E7DF0(int, int, int, int);
+};
+
+extern "C" char DAT_00759DB0[];
+extern "C" char sub_0072DC90[];
+extern "C" Object DAT_0082AD4C;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00725760(void)
+{
+    DAT_0082AD4C.sub_005E7DF0((int)DAT_00759DB0, -1, 1, 0);
+    sub_0070276E(sub_0072DC90);
+}
+
 // ============================================================================
 // [VERIFIED] sub_00725790 (0x00725790, 21 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -393785,7 +405722,35 @@ void __cdecl sub_00725920(void)
 
 // [TODO] 0x00725980 sub_00725980 (331 B)
 // [TODO] 0x00725AD0 sub_00725AD0 (166 B)
-// [TODO] 0x00725B80 sub_00725B80 (33 B)
+// ============================================================================
+// [VERIFIED] sub_00725B80 (0x00725B80, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00725B80.cpp --va 0x00725B80 --bin pc --match sub_00725B80
+// bin: pc
+// va: 0x00725B80
+// what: Start-up code (a static initializer): sets up the global object at 0x0082AEE0 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_005EB340(int, int, int, int);
+};
+
+extern "C" char DAT_00759ED0[];
+extern "C" char sub_0072DCC0[];
+extern "C" Object DAT_0082AEE0;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00725B80(void)
+{
+    DAT_0082AEE0.sub_005EB340((int)DAT_00759ED0, -1, 1, 0);
+    sub_0070276E(sub_0072DCC0);
+}
+
 // ============================================================================
 // [VERIFIED] sub_00725BB0 (0x00725BB0, 32 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -393817,7 +405782,35 @@ void __cdecl sub_00725BB0(void)
     DAT_0082AF0C.sub_00491760((int)DAT_007D9D9C, (int)DAT_007D9D90, (int)sub_005EB330, 0, 2, 2);
 }
 
-// [TODO] 0x00725BD0 sub_00725BD0 (33 B)
+// ============================================================================
+// [VERIFIED] sub_00725BD0 (0x00725BD0, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00725BD0.cpp --va 0x00725BD0 --bin pc --match sub_00725BD0
+// bin: pc
+// va: 0x00725BD0
+// what: Start-up code (a static initializer): sets up the global object at 0x0082AF38 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_005EB5E0(int, int, int, int);
+};
+
+extern "C" char DAT_0075A6DC[];
+extern "C" char sub_0072DCD0[];
+extern "C" Object DAT_0082AF38;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00725BD0(void)
+{
+    DAT_0082AF38.sub_005EB5E0((int)DAT_0075A6DC, -1, 1, 0);
+    sub_0070276E(sub_0072DCD0);
+}
+
 // ============================================================================
 // [VERIFIED] sub_00725C00 (0x00725C00, 32 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -393911,8 +405904,64 @@ void __cdecl sub_00725C40(void)
     DAT_0082AFBC.sub_004916C0((int)DAT_007D9F54, (int)DAT_007D9F40, (int)sub_005EB590, 0, 3, 3);
 }
 
-// [TODO] 0x00725C60 sub_00725C60 (33 B)
-// [TODO] 0x00725C90 sub_00725C90 (33 B)
+// ============================================================================
+// [VERIFIED] sub_00725C60 (0x00725C60, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00725C60.cpp --va 0x00725C60 --bin pc --match sub_00725C60
+// bin: pc
+// va: 0x00725C60
+// what: Start-up code (a static initializer): sets up the global object at 0x0082AFE8 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_005EB6C0(int, int, int, int);
+};
+
+extern "C" char DAT_0075A6FC[];
+extern "C" char sub_0072DCE0[];
+extern "C" Object DAT_0082AFE8;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00725C60(void)
+{
+    DAT_0082AFE8.sub_005EB6C0((int)DAT_0075A6FC, -1, 1, 0);
+    sub_0070276E(sub_0072DCE0);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00725C90 (0x00725C90, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00725C90.cpp --va 0x00725C90 --bin pc --match sub_00725C90
+// bin: pc
+// va: 0x00725C90
+// what: Start-up code (a static initializer): sets up the global object at 0x0082B014 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_005EB7D0(int, int, int, int);
+};
+
+extern "C" char DAT_0075A71C[];
+extern "C" char sub_0072DCF0[];
+extern "C" Object DAT_0082B014;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00725C90(void)
+{
+    DAT_0082B014.sub_005EB7D0((int)DAT_0075A71C, -1, 1, 0);
+    sub_0070276E(sub_0072DCF0);
+}
+
 // ============================================================================
 // [VERIFIED] sub_00725CC0 (0x00725CC0, 32 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -393975,7 +406024,35 @@ void __cdecl sub_00725CE0(void)
     DAT_0082B06C.sub_00491760((int)DAT_007DA08C, (int)DAT_007DA084, (int)sub_005EB7C0, 0, 2, 2);
 }
 
-// [TODO] 0x00725D00 sub_00725D00 (33 B)
+// ============================================================================
+// [VERIFIED] sub_00725D00 (0x00725D00, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00725D00.cpp --va 0x00725D00 --bin pc --match sub_00725D00
+// bin: pc
+// va: 0x00725D00
+// what: Start-up code (a static initializer): sets up the global object at 0x0082B098 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_005EBBA0(int, int, int, int);
+};
+
+extern "C" char DAT_0075A744[];
+extern "C" char sub_0072DD00[];
+extern "C" Object DAT_0082B098;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00725D00(void)
+{
+    DAT_0082B098.sub_005EBBA0((int)DAT_0075A744, -1, 1, 0);
+    sub_0070276E(sub_0072DD00);
+}
+
 // ============================================================================
 // [VERIFIED] sub_00725D30 (0x00725D30, 32 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -394007,8 +406084,64 @@ void __cdecl sub_00725D30(void)
     DAT_0082B0C4.sub_00491760((int)DAT_007DA104, (int)DAT_007DA0F8, (int)sub_005EB8C0, 0, 3, 3);
 }
 
-// [TODO] 0x00725D50 sub_00725D50 (33 B)
-// [TODO] 0x00725D80 sub_00725D80 (33 B)
+// ============================================================================
+// [VERIFIED] sub_00725D50 (0x00725D50, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00725D50.cpp --va 0x00725D50 --bin pc --match sub_00725D50
+// bin: pc
+// va: 0x00725D50
+// what: Start-up code (a static initializer): sets up the global object at 0x0082B0F0 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_005EBC80(int, int, int, int);
+};
+
+extern "C" char DAT_0075A760[];
+extern "C" char sub_0072DD10[];
+extern "C" Object DAT_0082B0F0;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00725D50(void)
+{
+    DAT_0082B0F0.sub_005EBC80((int)DAT_0075A760, -1, 1, 0);
+    sub_0070276E(sub_0072DD10);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00725D80 (0x00725D80, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00725D80.cpp --va 0x00725D80 --bin pc --match sub_00725D80
+// bin: pc
+// va: 0x00725D80
+// what: Start-up code (a static initializer): sets up the global object at 0x0082B11C and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_005EC370(int, int, int, int);
+};
+
+extern "C" char DAT_0075A780[];
+extern "C" char sub_0072DD20[];
+extern "C" Object DAT_0082B11C;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00725D80(void)
+{
+    DAT_0082B11C.sub_005EC370((int)DAT_0075A780, -1, 1, 0);
+    sub_0070276E(sub_0072DD20);
+}
+
 // ============================================================================
 // [VERIFIED] sub_00725DB0 (0x00725DB0, 32 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -394286,7 +406419,35 @@ void __cdecl sub_00725EB0(void)
     DAT_0082B2A8.sub_004917B0(0, (int)DAT_007DA3EC, (int)sub_005EC330, 0, 4, 4);
 }
 
-// [TODO] 0x00725ED0 sub_00725ED0 (33 B)
+// ============================================================================
+// [VERIFIED] sub_00725ED0 (0x00725ED0, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00725ED0.cpp --va 0x00725ED0 --bin pc --match sub_00725ED0
+// bin: pc
+// va: 0x00725ED0
+// what: Start-up code (a static initializer): sets up the global object at 0x0082B2D4 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_005EC470(int, int, int, int);
+};
+
+extern "C" char DAT_0075A79C[];
+extern "C" char sub_0072DD30[];
+extern "C" Object DAT_0082B2D4;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00725ED0(void)
+{
+    DAT_0082B2D4.sub_005EC470((int)DAT_0075A79C, -1, 1, 0);
+    sub_0070276E(sub_0072DD30);
+}
+
 // ============================================================================
 // [VERIFIED] sub_00725F00 (0x00725F00, 29 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -394347,9 +406508,65 @@ void __cdecl sub_00725F20(void)
     DAT_0082B32C.sub_00491760(0, (int)DAT_007DA790, (int)sub_005EC460, 0, 1, 1);
 }
 
-// [TODO] 0x00725F40 sub_00725F40 (33 B)
+// ============================================================================
+// [VERIFIED] sub_00725F40 (0x00725F40, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00725F40.cpp --va 0x00725F40 --bin pc --match sub_00725F40
+// bin: pc
+// va: 0x00725F40
+// what: Start-up code (a static initializer): sets up the global object at 0x0082B358 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_005EC6D0(int, int, int, int);
+};
+
+extern "C" char DAT_0075A7BC[];
+extern "C" char sub_0072DD40[];
+extern "C" Object DAT_0082B358;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00725F40(void)
+{
+    DAT_0082B358.sub_005EC6D0((int)DAT_0075A7BC, -1, 1, 0);
+    sub_0070276E(sub_0072DD40);
+}
+
 // [TODO] 0x00725F70 sub_00725F70 (103 B)
-// [TODO] 0x00725FE0 sub_00725FE0 (33 B)
+// ============================================================================
+// [VERIFIED] sub_00725FE0 (0x00725FE0, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00725FE0.cpp --va 0x00725FE0 --bin pc --match sub_00725FE0
+// bin: pc
+// va: 0x00725FE0
+// what: Start-up code (a static initializer): sets up the global object at 0x0082B3E0 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_005EE200(int, int, int, int);
+};
+
+extern "C" char DAT_0075AAAC[];
+extern "C" char sub_0072DD50[];
+extern "C" Object DAT_0082B3E0;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00725FE0(void)
+{
+    DAT_0082B3E0.sub_005EE200((int)DAT_0075AAAC, -1, 1, 0);
+    sub_0070276E(sub_0072DD50);
+}
+
 // [TODO] 0x00726010 sub_00726010 (103 B)
 // ============================================================================
 // [VERIFIED] sub_00726080 (0x00726080, 21 B)
@@ -394491,13 +406708,209 @@ void __cdecl sub_00726100(void)
 }
 
 // [TODO] 0x00726120 sub_00726120 (32 B)
-// [TODO] 0x00726140 sub_00726140 (33 B)
-// [TODO] 0x00726170 sub_00726170 (33 B)
-// [TODO] 0x007261A0 sub_007261A0 (33 B)
-// [TODO] 0x007261D0 sub_007261D0 (33 B)
-// [TODO] 0x00726200 sub_00726200 (33 B)
-// [TODO] 0x00726230 sub_00726230 (33 B)
-// [TODO] 0x00726260 sub_00726260 (33 B)
+// ============================================================================
+// [VERIFIED] sub_00726140 (0x00726140, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00726140.cpp --va 0x00726140 --bin pc --match sub_00726140
+// bin: pc
+// va: 0x00726140
+// what: Start-up code (a static initializer): sets up the global object at 0x0082B560 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_005EFBD0(int, int, int, int);
+};
+
+extern "C" char DAT_0075AEC0[];
+extern "C" char sub_0072DD70[];
+extern "C" Object DAT_0082B560;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00726140(void)
+{
+    DAT_0082B560.sub_005EFBD0((int)DAT_0075AEC0, -1, 1, 0);
+    sub_0070276E(sub_0072DD70);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00726170 (0x00726170, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00726170.cpp --va 0x00726170 --bin pc --match sub_00726170
+// bin: pc
+// va: 0x00726170
+// what: Start-up code (a static initializer): sets up the global object at 0x0082B58C and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_005EFDE0(int, int, int, int);
+};
+
+extern "C" char DAT_0075AEE8[];
+extern "C" char sub_0072DD80[];
+extern "C" Object DAT_0082B58C;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00726170(void)
+{
+    DAT_0082B58C.sub_005EFDE0((int)DAT_0075AEE8, -1, 1, 0);
+    sub_0070276E(sub_0072DD80);
+}
+
+// ============================================================================
+// [VERIFIED] sub_007261A0 (0x007261A0, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_007261A0.cpp --va 0x007261A0 --bin pc --match sub_007261A0
+// bin: pc
+// va: 0x007261A0
+// what: Start-up code (a static initializer): sets up the global object at 0x0082B5B8 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_005EFED0(int, int, int, int);
+};
+
+extern "C" char DAT_0075AF10[];
+extern "C" char sub_0072DD90[];
+extern "C" Object DAT_0082B5B8;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_007261A0(void)
+{
+    DAT_0082B5B8.sub_005EFED0((int)DAT_0075AF10, -1, 1, 0);
+    sub_0070276E(sub_0072DD90);
+}
+
+// ============================================================================
+// [VERIFIED] sub_007261D0 (0x007261D0, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_007261D0.cpp --va 0x007261D0 --bin pc --match sub_007261D0
+// bin: pc
+// va: 0x007261D0
+// what: Start-up code (a static initializer): sets up the global object at 0x0082B5E4 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_005F0090(int, int, int, int);
+};
+
+extern "C" char DAT_0075AF3C[];
+extern "C" char sub_0072DDA0[];
+extern "C" Object DAT_0082B5E4;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_007261D0(void)
+{
+    DAT_0082B5E4.sub_005F0090((int)DAT_0075AF3C, -1, 1, 0);
+    sub_0070276E(sub_0072DDA0);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00726200 (0x00726200, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00726200.cpp --va 0x00726200 --bin pc --match sub_00726200
+// bin: pc
+// va: 0x00726200
+// what: Start-up code (a static initializer): sets up the global object at 0x0082B61C and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_005F02A0(int, int, int, int);
+};
+
+extern "C" char DAT_0075AF8C[];
+extern "C" char sub_0072DDB0[];
+extern "C" Object DAT_0082B61C;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00726200(void)
+{
+    DAT_0082B61C.sub_005F02A0((int)DAT_0075AF8C, -1, 1, 0);
+    sub_0070276E(sub_0072DDB0);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00726230 (0x00726230, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00726230.cpp --va 0x00726230 --bin pc --match sub_00726230
+// bin: pc
+// va: 0x00726230
+// what: Start-up code (a static initializer): sets up the global object at 0x0082B648 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_005F0900(int, int, int, int);
+};
+
+extern "C" char DAT_0075B090[];
+extern "C" char sub_0072DDC0[];
+extern "C" Object DAT_0082B648;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00726230(void)
+{
+    DAT_0082B648.sub_005F0900((int)DAT_0075B090, -1, 1, 0);
+    sub_0070276E(sub_0072DDC0);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00726260 (0x00726260, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00726260.cpp --va 0x00726260 --bin pc --match sub_00726260
+// bin: pc
+// va: 0x00726260
+// what: Start-up code (a static initializer): sets up the global object at 0x0082B674 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_005F0AC0(int, int, int, int);
+};
+
+extern "C" char DAT_0075B09C[];
+extern "C" char sub_0072DDD0[];
+extern "C" Object DAT_0082B674;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00726260(void)
+{
+    DAT_0082B674.sub_005F0AC0((int)DAT_0075B09C, -1, 1, 0);
+    sub_0070276E(sub_0072DDD0);
+}
+
 // ============================================================================
 // [VERIFIED] sub_00726290 (0x00726290, 32 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -394622,7 +407035,35 @@ void __cdecl sub_007262F0(void)
     DAT_0082B724.sub_004916C0((int)DAT_007DAE0C, (int)DAT_007DADF0, (int)sub_005F0540, 0, 3, 3);
 }
 
-// [TODO] 0x00726310 sub_00726310 (33 B)
+// ============================================================================
+// [VERIFIED] sub_00726310 (0x00726310, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00726310.cpp --va 0x00726310 --bin pc --match sub_00726310
+// bin: pc
+// va: 0x00726310
+// what: Start-up code (a static initializer): sets up the global object at 0x0082B750 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_005F09E0(int, int, int, int);
+};
+
+extern "C" char DAT_0075B0B0[];
+extern "C" char sub_0072DDE0[];
+extern "C" Object DAT_0082B750;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00726310(void)
+{
+    DAT_0082B750.sub_005F09E0((int)DAT_0075B0B0, -1, 1, 0);
+    sub_0070276E(sub_0072DDE0);
+}
+
 // ============================================================================
 // [VERIFIED] sub_00726340 (0x00726340, 32 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -394716,7 +407157,35 @@ void __cdecl sub_00726380(void)
     DAT_0082B7D4.sub_004916C0((int)DAT_007DAE64, (int)DAT_007DAE54, (int)sub_005F0820, 0, 3, 3);
 }
 
-// [TODO] 0x007263A0 sub_007263A0 (33 B)
+// ============================================================================
+// [VERIFIED] sub_007263A0 (0x007263A0, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_007263A0.cpp --va 0x007263A0 --bin pc --match sub_007263A0
+// bin: pc
+// va: 0x007263A0
+// what: Start-up code (a static initializer): sets up the global object at 0x0082B800 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_005F0C40(int, int, int, int);
+};
+
+extern "C" char DAT_0075B0BC[];
+extern "C" char sub_0072DDF0[];
+extern "C" Object DAT_0082B800;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_007263A0(void)
+{
+    DAT_0082B800.sub_005F0C40((int)DAT_0075B0BC, -1, 1, 0);
+    sub_0070276E(sub_0072DDF0);
+}
+
 // ============================================================================
 // [VERIFIED] sub_007263D0 (0x007263D0, 32 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -394965,7 +407434,35 @@ void __cdecl sub_007264B0(void)
     DAT_0082B960.sub_00491760((int)DAT_007DAF3C, (int)DAT_007DAF30, (int)sub_005F0760, 0, 3, 3);
 }
 
-// [TODO] 0x007264D0 sub_007264D0 (33 B)
+// ============================================================================
+// [VERIFIED] sub_007264D0 (0x007264D0, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_007264D0.cpp --va 0x007264D0 --bin pc --match sub_007264D0
+// bin: pc
+// va: 0x007264D0
+// what: Start-up code (a static initializer): sets up the global object at 0x0082B98C and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_005F0D20(int, int, int, int);
+};
+
+extern "C" char DAT_0075B0D8[];
+extern "C" char sub_0072DE00[];
+extern "C" Object DAT_0082B98C;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_007264D0(void)
+{
+    DAT_0082B98C.sub_005F0D20((int)DAT_0075B0D8, -1, 1, 0);
+    sub_0070276E(sub_0072DE00);
+}
+
 // ============================================================================
 // [VERIFIED] sub_00726500 (0x00726500, 21 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -395197,7 +407694,35 @@ void __cdecl sub_00726640(void)
     DAT_0082BBA4 = sub_006DC230((int)DAT_0075CA0C, 0);
 }
 
-// [TODO] 0x00726660 sub_00726660 (33 B)
+// ============================================================================
+// [VERIFIED] sub_00726660 (0x00726660, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00726660.cpp --va 0x00726660 --bin pc --match sub_00726660
+// bin: pc
+// va: 0x00726660
+// what: Start-up code (a static initializer): sets up the global object at 0x0082BBA8 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_005FEEF0(int, int, int, int);
+};
+
+extern "C" char DAT_0075CA14[];
+extern "C" char sub_0072DE90[];
+extern "C" Object DAT_0082BBA8;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00726660(void)
+{
+    DAT_0082BBA8.sub_005FEEF0((int)DAT_0075CA14, -1, 1, 0);
+    sub_0070276E(sub_0072DE90);
+}
+
 // ============================================================================
 // [VERIFIED] sub_00726690 (0x00726690, 29 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -395258,29 +407783,673 @@ void __cdecl sub_007266B0(void)
     DAT_0082BC00.sub_00491760(0, (int)DAT_007DB750, (int)sub_005FF200, 0, 2, 3);
 }
 
-// [TODO] 0x007266D0 sub_007266D0 (33 B)
-// [TODO] 0x00726700 sub_00726700 (33 B)
-// [TODO] 0x00726730 sub_00726730 (33 B)
-// [TODO] 0x00726760 sub_00726760 (33 B)
-// [TODO] 0x00726790 sub_00726790 (33 B)
-// [TODO] 0x007267C0 sub_007267C0 (33 B)
-// [TODO] 0x007267F0 sub_007267F0 (33 B)
-// [TODO] 0x00726820 sub_00726820 (33 B)
-// [TODO] 0x00726850 sub_00726850 (33 B)
-// [TODO] 0x00726880 sub_00726880 (33 B)
-// [TODO] 0x007268B0 sub_007268B0 (33 B)
-// [TODO] 0x007268E0 sub_007268E0 (33 B)
-// [TODO] 0x00726910 sub_00726910 (33 B)
-// [TODO] 0x00726940 sub_00726940 (33 B)
-// [TODO] 0x00726970 sub_00726970 (33 B)
-// [TODO] 0x007269A0 sub_007269A0 (33 B)
-// [TODO] 0x007269D0 sub_007269D0 (33 B)
-// [TODO] 0x00726A00 sub_00726A00 (33 B)
-// [TODO] 0x00726A30 sub_00726A30 (33 B)
-// [TODO] 0x00726A60 sub_00726A60 (33 B)
-// [TODO] 0x00726A90 sub_00726A90 (33 B)
-// [TODO] 0x00726AC0 sub_00726AC0 (33 B)
-// [TODO] 0x00726AF0 sub_00726AF0 (33 B)
+// ============================================================================
+// [VERIFIED] sub_007266D0 (0x007266D0, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_007266D0.cpp --va 0x007266D0 --bin pc --match sub_007266D0
+// bin: pc
+// va: 0x007266D0
+// what: Start-up code (a static initializer): sets up the global object at 0x0082BC2C and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_00600810(int, int, int, int);
+};
+
+extern "C" char DAT_0075CBA4[];
+extern "C" char sub_0072DEA0[];
+extern "C" Object DAT_0082BC2C;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_007266D0(void)
+{
+    DAT_0082BC2C.sub_00600810((int)DAT_0075CBA4, -1, 1, 0);
+    sub_0070276E(sub_0072DEA0);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00726700 (0x00726700, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00726700.cpp --va 0x00726700 --bin pc --match sub_00726700
+// bin: pc
+// va: 0x00726700
+// what: Start-up code (a static initializer): sets up the global object at 0x0082BC58 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_006008C0(int, int, int, int);
+};
+
+extern "C" char DAT_0075CBB0[];
+extern "C" char sub_0072DEB0[];
+extern "C" Object DAT_0082BC58;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00726700(void)
+{
+    DAT_0082BC58.sub_006008C0((int)DAT_0075CBB0, -1, 1, 0);
+    sub_0070276E(sub_0072DEB0);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00726730 (0x00726730, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00726730.cpp --va 0x00726730 --bin pc --match sub_00726730
+// bin: pc
+// va: 0x00726730
+// what: Start-up code (a static initializer): sets up the global object at 0x0082BC84 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_006009D0(int, int, int, int);
+};
+
+extern "C" char DAT_0075CBC0[];
+extern "C" char sub_0072DEC0[];
+extern "C" Object DAT_0082BC84;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00726730(void)
+{
+    DAT_0082BC84.sub_006009D0((int)DAT_0075CBC0, -1, 1, 0);
+    sub_0070276E(sub_0072DEC0);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00726760 (0x00726760, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00726760.cpp --va 0x00726760 --bin pc --match sub_00726760
+// bin: pc
+// va: 0x00726760
+// what: Start-up code (a static initializer): sets up the global object at 0x0082BCB0 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_00600A80(int, int, int, int);
+};
+
+extern "C" char DAT_0075CBD4[];
+extern "C" char sub_0072DED0[];
+extern "C" Object DAT_0082BCB0;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00726760(void)
+{
+    DAT_0082BCB0.sub_00600A80((int)DAT_0075CBD4, -1, 1, 0);
+    sub_0070276E(sub_0072DED0);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00726790 (0x00726790, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00726790.cpp --va 0x00726790 --bin pc --match sub_00726790
+// bin: pc
+// va: 0x00726790
+// what: Start-up code (a static initializer): sets up the global object at 0x0082BCDC and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_00600B60(int, int, int, int);
+};
+
+extern "C" char DAT_0075CBE8[];
+extern "C" char sub_0072DEE0[];
+extern "C" Object DAT_0082BCDC;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00726790(void)
+{
+    DAT_0082BCDC.sub_00600B60((int)DAT_0075CBE8, -1, 1, 0);
+    sub_0070276E(sub_0072DEE0);
+}
+
+// ============================================================================
+// [VERIFIED] sub_007267C0 (0x007267C0, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_007267C0.cpp --va 0x007267C0 --bin pc --match sub_007267C0
+// bin: pc
+// va: 0x007267C0
+// what: Start-up code (a static initializer): sets up the global object at 0x0082BD08 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_00600C40(int, int, int, int);
+};
+
+extern "C" char DAT_0075CC04[];
+extern "C" char sub_0072DEF0[];
+extern "C" Object DAT_0082BD08;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_007267C0(void)
+{
+    DAT_0082BD08.sub_00600C40((int)DAT_0075CC04, -1, 1, 0);
+    sub_0070276E(sub_0072DEF0);
+}
+
+// ============================================================================
+// [VERIFIED] sub_007267F0 (0x007267F0, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_007267F0.cpp --va 0x007267F0 --bin pc --match sub_007267F0
+// bin: pc
+// va: 0x007267F0
+// what: Start-up code (a static initializer): sets up the global object at 0x0082BD34 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_00600D30(int, int, int, int);
+};
+
+extern "C" char DAT_0075CC28[];
+extern "C" char sub_0072DF00[];
+extern "C" Object DAT_0082BD34;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_007267F0(void)
+{
+    DAT_0082BD34.sub_00600D30((int)DAT_0075CC28, -1, 1, 0);
+    sub_0070276E(sub_0072DF00);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00726820 (0x00726820, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00726820.cpp --va 0x00726820 --bin pc --match sub_00726820
+// bin: pc
+// va: 0x00726820
+// what: Start-up code (a static initializer): sets up the global object at 0x0082BD60 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_00600E20(int, int, int, int);
+};
+
+extern "C" char DAT_0075CC40[];
+extern "C" char sub_0072DF10[];
+extern "C" Object DAT_0082BD60;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00726820(void)
+{
+    DAT_0082BD60.sub_00600E20((int)DAT_0075CC40, -1, 1, 0);
+    sub_0070276E(sub_0072DF10);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00726850 (0x00726850, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00726850.cpp --va 0x00726850 --bin pc --match sub_00726850
+// bin: pc
+// va: 0x00726850
+// what: Start-up code (a static initializer): sets up the global object at 0x0082BD8C and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_00600F00(int, int, int, int);
+};
+
+extern "C" char DAT_0075CC4C[];
+extern "C" char sub_0072DF20[];
+extern "C" Object DAT_0082BD8C;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00726850(void)
+{
+    DAT_0082BD8C.sub_00600F00((int)DAT_0075CC4C, -1, 1, 0);
+    sub_0070276E(sub_0072DF20);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00726880 (0x00726880, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00726880.cpp --va 0x00726880 --bin pc --match sub_00726880
+// bin: pc
+// va: 0x00726880
+// what: Start-up code (a static initializer): sets up the global object at 0x0082BDB8 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_00601010(int, int, int, int);
+};
+
+extern "C" char DAT_0075CC60[];
+extern "C" char sub_0072DF30[];
+extern "C" Object DAT_0082BDB8;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00726880(void)
+{
+    DAT_0082BDB8.sub_00601010((int)DAT_0075CC60, -1, 1, 0);
+    sub_0070276E(sub_0072DF30);
+}
+
+// ============================================================================
+// [VERIFIED] sub_007268B0 (0x007268B0, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_007268B0.cpp --va 0x007268B0 --bin pc --match sub_007268B0
+// bin: pc
+// va: 0x007268B0
+// what: Start-up code (a static initializer): sets up the global object at 0x0082BDE4 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_006010F0(int, int, int, int);
+};
+
+extern "C" char DAT_0075CC80[];
+extern "C" char sub_0072DF40[];
+extern "C" Object DAT_0082BDE4;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_007268B0(void)
+{
+    DAT_0082BDE4.sub_006010F0((int)DAT_0075CC80, -1, 1, 0);
+    sub_0070276E(sub_0072DF40);
+}
+
+// ============================================================================
+// [VERIFIED] sub_007268E0 (0x007268E0, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_007268E0.cpp --va 0x007268E0 --bin pc --match sub_007268E0
+// bin: pc
+// va: 0x007268E0
+// what: Start-up code (a static initializer): sets up the global object at 0x0082BE10 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_006011A0(int, int, int, int);
+};
+
+extern "C" char DAT_0075CC98[];
+extern "C" char sub_0072DF50[];
+extern "C" Object DAT_0082BE10;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_007268E0(void)
+{
+    DAT_0082BE10.sub_006011A0((int)DAT_0075CC98, -1, 1, 0);
+    sub_0070276E(sub_0072DF50);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00726910 (0x00726910, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00726910.cpp --va 0x00726910 --bin pc --match sub_00726910
+// bin: pc
+// va: 0x00726910
+// what: Start-up code (a static initializer): sets up the global object at 0x0082BE3C and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_006012B0(int, int, int, int);
+};
+
+extern "C" char DAT_0075CCAC[];
+extern "C" char sub_0072DF60[];
+extern "C" Object DAT_0082BE3C;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00726910(void)
+{
+    DAT_0082BE3C.sub_006012B0((int)DAT_0075CCAC, -1, 1, 0);
+    sub_0070276E(sub_0072DF60);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00726940 (0x00726940, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00726940.cpp --va 0x00726940 --bin pc --match sub_00726940
+// bin: pc
+// va: 0x00726940
+// what: Start-up code (a static initializer): sets up the global object at 0x0082BE68 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_00601360(int, int, int, int);
+};
+
+extern "C" char DAT_0075CCD8[];
+extern "C" char sub_0072DF70[];
+extern "C" Object DAT_0082BE68;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00726940(void)
+{
+    DAT_0082BE68.sub_00601360((int)DAT_0075CCD8, -1, 1, 0);
+    sub_0070276E(sub_0072DF70);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00726970 (0x00726970, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00726970.cpp --va 0x00726970 --bin pc --match sub_00726970
+// bin: pc
+// va: 0x00726970
+// what: Start-up code (a static initializer): sets up the global object at 0x0082BE94 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_00601440(int, int, int, int);
+};
+
+extern "C" char DAT_0075CCF0[];
+extern "C" char sub_0072DF80[];
+extern "C" Object DAT_0082BE94;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00726970(void)
+{
+    DAT_0082BE94.sub_00601440((int)DAT_0075CCF0, -1, 1, 0);
+    sub_0070276E(sub_0072DF80);
+}
+
+// ============================================================================
+// [VERIFIED] sub_007269A0 (0x007269A0, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_007269A0.cpp --va 0x007269A0 --bin pc --match sub_007269A0
+// bin: pc
+// va: 0x007269A0
+// what: Start-up code (a static initializer): sets up the global object at 0x0082BEC0 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_00601510(int, int, int, int);
+};
+
+extern "C" char DAT_0075CD10[];
+extern "C" char sub_0072DF90[];
+extern "C" Object DAT_0082BEC0;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_007269A0(void)
+{
+    DAT_0082BEC0.sub_00601510((int)DAT_0075CD10, -1, 1, 0);
+    sub_0070276E(sub_0072DF90);
+}
+
+// ============================================================================
+// [VERIFIED] sub_007269D0 (0x007269D0, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_007269D0.cpp --va 0x007269D0 --bin pc --match sub_007269D0
+// bin: pc
+// va: 0x007269D0
+// what: Start-up code (a static initializer): sets up the global object at 0x0082BEEC and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_006015F0(int, int, int, int);
+};
+
+extern "C" char DAT_0073CCC4[];
+extern "C" char sub_0072DFA0[];
+extern "C" Object DAT_0082BEEC;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_007269D0(void)
+{
+    DAT_0082BEEC.sub_006015F0((int)DAT_0073CCC4, -1, 1, 0);
+    sub_0070276E(sub_0072DFA0);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00726A00 (0x00726A00, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00726A00.cpp --va 0x00726A00 --bin pc --match sub_00726A00
+// bin: pc
+// va: 0x00726A00
+// what: Start-up code (a static initializer): sets up the global object at 0x0082BF18 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_006016A0(int, int, int, int);
+};
+
+extern "C" char DAT_0073CCB4[];
+extern "C" char sub_0072DFB0[];
+extern "C" Object DAT_0082BF18;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00726A00(void)
+{
+    DAT_0082BF18.sub_006016A0((int)DAT_0073CCB4, -1, 1, 0);
+    sub_0070276E(sub_0072DFB0);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00726A30 (0x00726A30, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00726A30.cpp --va 0x00726A30 --bin pc --match sub_00726A30
+// bin: pc
+// va: 0x00726A30
+// what: Start-up code (a static initializer): sets up the global object at 0x0082BF44 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_00601770(int, int, int, int);
+};
+
+extern "C" char DAT_0073CCA0[];
+extern "C" char sub_0072DFC0[];
+extern "C" Object DAT_0082BF44;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00726A30(void)
+{
+    DAT_0082BF44.sub_00601770((int)DAT_0073CCA0, -1, 1, 0);
+    sub_0070276E(sub_0072DFC0);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00726A60 (0x00726A60, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00726A60.cpp --va 0x00726A60 --bin pc --match sub_00726A60
+// bin: pc
+// va: 0x00726A60
+// what: Start-up code (a static initializer): sets up the global object at 0x0082BF70 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_00601820(int, int, int, int);
+};
+
+extern "C" char DAT_0075CD2C[];
+extern "C" char sub_0072DFD0[];
+extern "C" Object DAT_0082BF70;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00726A60(void)
+{
+    DAT_0082BF70.sub_00601820((int)DAT_0075CD2C, -1, 1, 0);
+    sub_0070276E(sub_0072DFD0);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00726A90 (0x00726A90, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00726A90.cpp --va 0x00726A90 --bin pc --match sub_00726A90
+// bin: pc
+// va: 0x00726A90
+// what: Start-up code (a static initializer): sets up the global object at 0x0082BF9C and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_00601910(int, int, int, int);
+};
+
+extern "C" char DAT_0075CD3C[];
+extern "C" char sub_0072DFE0[];
+extern "C" Object DAT_0082BF9C;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00726A90(void)
+{
+    DAT_0082BF9C.sub_00601910((int)DAT_0075CD3C, -1, 1, 0);
+    sub_0070276E(sub_0072DFE0);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00726AC0 (0x00726AC0, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00726AC0.cpp --va 0x00726AC0 --bin pc --match sub_00726AC0
+// bin: pc
+// va: 0x00726AC0
+// what: Start-up code (a static initializer): sets up the global object at 0x0082BFC8 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_00601A20(int, int, int, int);
+};
+
+extern "C" char DAT_0075CD50[];
+extern "C" char sub_0072DFF0[];
+extern "C" Object DAT_0082BFC8;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00726AC0(void)
+{
+    DAT_0082BFC8.sub_00601A20((int)DAT_0075CD50, -1, 1, 0);
+    sub_0070276E(sub_0072DFF0);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00726AF0 (0x00726AF0, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00726AF0.cpp --va 0x00726AF0 --bin pc --match sub_00726AF0
+// bin: pc
+// va: 0x00726AF0
+// what: Start-up code (a static initializer): sets up the global object at 0x0082BFF4 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_00601B00(int, int, int, int);
+};
+
+extern "C" char DAT_0075CD64[];
+extern "C" char sub_0072E000[];
+extern "C" Object DAT_0082BFF4;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00726AF0(void)
+{
+    DAT_0082BFF4.sub_00601B00((int)DAT_0075CD64, -1, 1, 0);
+    sub_0070276E(sub_0072E000);
+}
+
 // ============================================================================
 // [VERIFIED] sub_00726B20 (0x00726B20, 21 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -395319,10 +408488,122 @@ void __cdecl sub_00726B40(void)
     DAT_0082C064 = sub_006DC230((int)DAT_0072F4F4, 0);
 }
 
-// [TODO] 0x00726B60 sub_00726B60 (33 B)
-// [TODO] 0x00726B90 sub_00726B90 (33 B)
-// [TODO] 0x00726BC0 sub_00726BC0 (33 B)
-// [TODO] 0x00726BF0 sub_00726BF0 (33 B)
+// ============================================================================
+// [VERIFIED] sub_00726B60 (0x00726B60, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00726B60.cpp --va 0x00726B60 --bin pc --match sub_00726B60
+// bin: pc
+// va: 0x00726B60
+// what: Start-up code (a static initializer): sets up the global object at 0x0082C074 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_00608160(int, int, int, int);
+};
+
+extern "C" char DAT_0075DCC4[];
+extern "C" char sub_0072E010[];
+extern "C" Object DAT_0082C074;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00726B60(void)
+{
+    DAT_0082C074.sub_00608160((int)DAT_0075DCC4, -1, 1, 0);
+    sub_0070276E(sub_0072E010);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00726B90 (0x00726B90, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00726B90.cpp --va 0x00726B90 --bin pc --match sub_00726B90
+// bin: pc
+// va: 0x00726B90
+// what: Start-up code (a static initializer): sets up the global object at 0x0082C0A0 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_00608230(int, int, int, int);
+};
+
+extern "C" char DAT_0075DCF4[];
+extern "C" char sub_0072E020[];
+extern "C" Object DAT_0082C0A0;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00726B90(void)
+{
+    DAT_0082C0A0.sub_00608230((int)DAT_0075DCF4, -1, 1, 0);
+    sub_0070276E(sub_0072E020);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00726BC0 (0x00726BC0, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00726BC0.cpp --va 0x00726BC0 --bin pc --match sub_00726BC0
+// bin: pc
+// va: 0x00726BC0
+// what: Start-up code (a static initializer): sets up the global object at 0x0082C0CC and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_006086D0(int, int, int, int);
+};
+
+extern "C" char DAT_0075DD14[];
+extern "C" char sub_0072E030[];
+extern "C" Object DAT_0082C0CC;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00726BC0(void)
+{
+    DAT_0082C0CC.sub_006086D0((int)DAT_0075DD14, -1, 1, 0);
+    sub_0070276E(sub_0072E030);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00726BF0 (0x00726BF0, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00726BF0.cpp --va 0x00726BF0 --bin pc --match sub_00726BF0
+// bin: pc
+// va: 0x00726BF0
+// what: Start-up code (a static initializer): sets up the global object at 0x0082C0F8 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_00608C70(int, int, int, int);
+};
+
+extern "C" char DAT_0075DD58[];
+extern "C" char sub_0072E040[];
+extern "C" Object DAT_0082C0F8;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00726BF0(void)
+{
+    DAT_0082C0F8.sub_00608C70((int)DAT_0075DD58, -1, 1, 0);
+    sub_0070276E(sub_0072E040);
+}
+
 // ============================================================================
 // [VERIFIED] sub_00726C20 (0x00726C20, 32 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -395354,7 +408635,35 @@ void __cdecl sub_00726C20(void)
     DAT_0082C124.sub_00491760((int)DAT_007DD16C, (int)DAT_007DD164, (int)sub_00608A90, 0, 4, 4);
 }
 
-// [TODO] 0x00726C40 sub_00726C40 (33 B)
+// ============================================================================
+// [VERIFIED] sub_00726C40 (0x00726C40, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00726C40.cpp --va 0x00726C40 --bin pc --match sub_00726C40
+// bin: pc
+// va: 0x00726C40
+// what: Start-up code (a static initializer): sets up the global object at 0x0082C150 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_00608D40(int, int, int, int);
+};
+
+extern "C" char DAT_0075DD74[];
+extern "C" char sub_0072E050[];
+extern "C" Object DAT_0082C150;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00726C40(void)
+{
+    DAT_0082C150.sub_00608D40((int)DAT_0075DD74, -1, 1, 0);
+    sub_0070276E(sub_0072E050);
+}
+
 // ============================================================================
 // [VERIFIED] sub_00726C70 (0x00726C70, 32 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -396037,11 +409346,151 @@ void __cdecl sub_00726F10(void)
     DAT_0082C518.sub_00491760((int)DAT_007DD474, (int)DAT_007DD464, (int)sub_00608A60, 0, 3, 3);
 }
 
-// [TODO] 0x00726F30 sub_00726F30 (33 B)
-// [TODO] 0x00726F60 sub_00726F60 (33 B)
-// [TODO] 0x00726F90 sub_00726F90 (33 B)
-// [TODO] 0x00726FC0 sub_00726FC0 (33 B)
-// [TODO] 0x00726FF0 sub_00726FF0 (33 B)
+// ============================================================================
+// [VERIFIED] sub_00726F30 (0x00726F30, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00726F30.cpp --va 0x00726F30 --bin pc --match sub_00726F30
+// bin: pc
+// va: 0x00726F30
+// what: Start-up code (a static initializer): sets up the global object at 0x0082C544 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_00608E90(int, int, int, int);
+};
+
+extern "C" char DAT_0075DDB4[];
+extern "C" char sub_0072E060[];
+extern "C" Object DAT_0082C544;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00726F30(void)
+{
+    DAT_0082C544.sub_00608E90((int)DAT_0075DDB4, -1, 1, 0);
+    sub_0070276E(sub_0072E060);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00726F60 (0x00726F60, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00726F60.cpp --va 0x00726F60 --bin pc --match sub_00726F60
+// bin: pc
+// va: 0x00726F60
+// what: Start-up code (a static initializer): sets up the global object at 0x0082C570 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_00608F70(int, int, int, int);
+};
+
+extern "C" char DAT_0075DDD4[];
+extern "C" char sub_0072E070[];
+extern "C" Object DAT_0082C570;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00726F60(void)
+{
+    DAT_0082C570.sub_00608F70((int)DAT_0075DDD4, -1, 1, 0);
+    sub_0070276E(sub_0072E070);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00726F90 (0x00726F90, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00726F90.cpp --va 0x00726F90 --bin pc --match sub_00726F90
+// bin: pc
+// va: 0x00726F90
+// what: Start-up code (a static initializer): sets up the global object at 0x0082C59C and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_00609080(int, int, int, int);
+};
+
+extern "C" char DAT_0075DDEC[];
+extern "C" char sub_0072E080[];
+extern "C" Object DAT_0082C59C;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00726F90(void)
+{
+    DAT_0082C59C.sub_00609080((int)DAT_0075DDEC, -1, 1, 0);
+    sub_0070276E(sub_0072E080);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00726FC0 (0x00726FC0, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00726FC0.cpp --va 0x00726FC0 --bin pc --match sub_00726FC0
+// bin: pc
+// va: 0x00726FC0
+// what: Start-up code (a static initializer): sets up the global object at 0x0082C5C8 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_00609170(int, int, int, int);
+};
+
+extern "C" char DAT_0075DE1C[];
+extern "C" char sub_0072E090[];
+extern "C" Object DAT_0082C5C8;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00726FC0(void)
+{
+    DAT_0082C5C8.sub_00609170((int)DAT_0075DE1C, -1, 1, 0);
+    sub_0070276E(sub_0072E090);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00726FF0 (0x00726FF0, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00726FF0.cpp --va 0x00726FF0 --bin pc --match sub_00726FF0
+// bin: pc
+// va: 0x00726FF0
+// what: Start-up code (a static initializer): sets up the global object at 0x0082C5F4 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_00609270(int, int, int, int);
+};
+
+extern "C" char DAT_0075DE44[];
+extern "C" char sub_0072E0A0[];
+extern "C" Object DAT_0082C5F4;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00726FF0(void)
+{
+    DAT_0082C5F4.sub_00609270((int)DAT_0075DE44, -1, 1, 0);
+    sub_0070276E(sub_0072E0A0);
+}
+
 // ============================================================================
 // [VERIFIED] sub_00727020 (0x00727020, 32 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -396073,7 +409522,35 @@ void __cdecl sub_00727020(void)
     DAT_0082C620.sub_00491760((int)DAT_007DD6E8, (int)DAT_007DD6E0, (int)sub_00609240, 0, 3, 3);
 }
 
-// [TODO] 0x00727040 sub_00727040 (33 B)
+// ============================================================================
+// [VERIFIED] sub_00727040 (0x00727040, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00727040.cpp --va 0x00727040 --bin pc --match sub_00727040
+// bin: pc
+// va: 0x00727040
+// what: Start-up code (a static initializer): sets up the global object at 0x0082C650 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_00609610(int, int, int, int);
+};
+
+extern "C" char DAT_0075DEA0[];
+extern "C" char sub_0072E0B0[];
+extern "C" Object DAT_0082C650;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00727040(void)
+{
+    DAT_0082C650.sub_00609610((int)DAT_0075DEA0, -1, 1, 0);
+    sub_0070276E(sub_0072E0B0);
+}
+
 // ============================================================================
 // [VERIFIED] sub_00727070 (0x00727070, 32 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -396353,7 +409830,35 @@ void __cdecl sub_00727170(void)
     DAT_0082C7DC.sub_00491760((int)DAT_007DD8C4, (int)DAT_007DD8B0, (int)sub_006094E0, 0, 3, 3);
 }
 
-// [TODO] 0x00727190 sub_00727190 (33 B)
+// ============================================================================
+// [VERIFIED] sub_00727190 (0x00727190, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00727190.cpp --va 0x00727190 --bin pc --match sub_00727190
+// bin: pc
+// va: 0x00727190
+// what: Start-up code (a static initializer): sets up the global object at 0x0082C808 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_006096F0(int, int, int, int);
+};
+
+extern "C" char DAT_0075DEB0[];
+extern "C" char sub_0072E0C0[];
+extern "C" Object DAT_0082C808;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00727190(void)
+{
+    DAT_0082C808.sub_006096F0((int)DAT_0075DEB0, -1, 1, 0);
+    sub_0070276E(sub_0072E0C0);
+}
+
 // ============================================================================
 // [VERIFIED] sub_007271C0 (0x007271C0, 32 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -396595,8 +410100,64 @@ L_1E:
     return r_eax;
 }
 
-// [TODO] 0x00727300 sub_00727300 (33 B)
-// [TODO] 0x00727330 sub_00727330 (33 B)
+// ============================================================================
+// [VERIFIED] sub_00727300 (0x00727300, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00727300.cpp --va 0x00727300 --bin pc --match sub_00727300
+// bin: pc
+// va: 0x00727300
+// what: Start-up code (a static initializer): sets up the global object at 0x0082CD18 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_00610A80(int, int, int, int);
+};
+
+extern "C" char DAT_00747248[];
+extern "C" char sub_0072E0D0[];
+extern "C" Object DAT_0082CD18;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00727300(void)
+{
+    DAT_0082CD18.sub_00610A80((int)DAT_00747248, -1, 1, 0);
+    sub_0070276E(sub_0072E0D0);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00727330 (0x00727330, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00727330.cpp --va 0x00727330 --bin pc --match sub_00727330
+// bin: pc
+// va: 0x00727330
+// what: Start-up code (a static initializer): sets up the global object at 0x0082CD44 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_006109A0(int, int, int, int);
+};
+
+extern "C" char DAT_0075EA58[];
+extern "C" char sub_0072E0E0[];
+extern "C" Object DAT_0082CD44;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00727330(void)
+{
+    DAT_0082CD44.sub_006109A0((int)DAT_0075EA58, -1, 1, 0);
+    sub_0070276E(sub_0072E0E0);
+}
+
 // ============================================================================
 // [VERIFIED] sub_00727360 (0x00727360, 21 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -396882,14 +410443,238 @@ void __cdecl sub_00727520(void)
     DAT_0082CE08 = sub_006DC230((int)DAT_0075EA58, 0);
 }
 
-// [TODO] 0x00727540 sub_00727540 (33 B)
-// [TODO] 0x00727570 sub_00727570 (33 B)
-// [TODO] 0x007275A0 sub_007275A0 (33 B)
-// [TODO] 0x007275D0 sub_007275D0 (33 B)
-// [TODO] 0x00727600 sub_00727600 (33 B)
-// [TODO] 0x00727630 sub_00727630 (33 B)
-// [TODO] 0x00727660 sub_00727660 (33 B)
-// [TODO] 0x00727690 sub_00727690 (33 B)
+// ============================================================================
+// [VERIFIED] sub_00727540 (0x00727540, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00727540.cpp --va 0x00727540 --bin pc --match sub_00727540
+// bin: pc
+// va: 0x00727540
+// what: Start-up code (a static initializer): sets up the global object at 0x0082CE1C and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_00617390(int, int, int, int);
+};
+
+extern "C" char DAT_0075F394[];
+extern "C" char sub_0072E0F0[];
+extern "C" Object DAT_0082CE1C;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00727540(void)
+{
+    DAT_0082CE1C.sub_00617390((int)DAT_0075F394, -1, 1, 0);
+    sub_0070276E(sub_0072E0F0);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00727570 (0x00727570, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00727570.cpp --va 0x00727570 --bin pc --match sub_00727570
+// bin: pc
+// va: 0x00727570
+// what: Start-up code (a static initializer): sets up the global object at 0x0082CE48 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_00617470(int, int, int, int);
+};
+
+extern "C" char DAT_0075F3A8[];
+extern "C" char sub_0072E100[];
+extern "C" Object DAT_0082CE48;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00727570(void)
+{
+    DAT_0082CE48.sub_00617470((int)DAT_0075F3A8, -1, 1, 0);
+    sub_0070276E(sub_0072E100);
+}
+
+// ============================================================================
+// [VERIFIED] sub_007275A0 (0x007275A0, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_007275A0.cpp --va 0x007275A0 --bin pc --match sub_007275A0
+// bin: pc
+// va: 0x007275A0
+// what: Start-up code (a static initializer): sets up the global object at 0x0082CE74 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_00617580(int, int, int, int);
+};
+
+extern "C" char DAT_0075F3C0[];
+extern "C" char sub_0072E110[];
+extern "C" Object DAT_0082CE74;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_007275A0(void)
+{
+    DAT_0082CE74.sub_00617580((int)DAT_0075F3C0, -1, 1, 0);
+    sub_0070276E(sub_0072E110);
+}
+
+// ============================================================================
+// [VERIFIED] sub_007275D0 (0x007275D0, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_007275D0.cpp --va 0x007275D0 --bin pc --match sub_007275D0
+// bin: pc
+// va: 0x007275D0
+// what: Start-up code (a static initializer): sets up the global object at 0x0082CEA0 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_00617660(int, int, int, int);
+};
+
+extern "C" char DAT_0075F3DC[];
+extern "C" char sub_0072E120[];
+extern "C" Object DAT_0082CEA0;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_007275D0(void)
+{
+    DAT_0082CEA0.sub_00617660((int)DAT_0075F3DC, -1, 1, 0);
+    sub_0070276E(sub_0072E120);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00727600 (0x00727600, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00727600.cpp --va 0x00727600 --bin pc --match sub_00727600
+// bin: pc
+// va: 0x00727600
+// what: Start-up code (a static initializer): sets up the global object at 0x0082CECC and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_00617750(int, int, int, int);
+};
+
+extern "C" char DAT_0075F400[];
+extern "C" char sub_0072E130[];
+extern "C" Object DAT_0082CECC;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00727600(void)
+{
+    DAT_0082CECC.sub_00617750((int)DAT_0075F400, -1, 1, 0);
+    sub_0070276E(sub_0072E130);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00727630 (0x00727630, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00727630.cpp --va 0x00727630 --bin pc --match sub_00727630
+// bin: pc
+// va: 0x00727630
+// what: Start-up code (a static initializer): sets up the global object at 0x0082CEF8 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_00617830(int, int, int, int);
+};
+
+extern "C" char DAT_0075F418[];
+extern "C" char sub_0072E140[];
+extern "C" Object DAT_0082CEF8;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00727630(void)
+{
+    DAT_0082CEF8.sub_00617830((int)DAT_0075F418, -1, 1, 0);
+    sub_0070276E(sub_0072E140);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00727660 (0x00727660, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00727660.cpp --va 0x00727660 --bin pc --match sub_00727660
+// bin: pc
+// va: 0x00727660
+// what: Start-up code (a static initializer): sets up the global object at 0x0082CF24 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_00617AB0(int, int, int, int);
+};
+
+extern "C" char DAT_0075F440[];
+extern "C" char sub_0072E150[];
+extern "C" Object DAT_0082CF24;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00727660(void)
+{
+    DAT_0082CF24.sub_00617AB0((int)DAT_0075F440, -1, 1, 0);
+    sub_0070276E(sub_0072E150);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00727690 (0x00727690, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00727690.cpp --va 0x00727690 --bin pc --match sub_00727690
+// bin: pc
+// va: 0x00727690
+// what: Start-up code (a static initializer): sets up the global object at 0x0082CF50 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_00617E90(int, int, int, int);
+};
+
+extern "C" char DAT_0075F460[];
+extern "C" char sub_0072E160[];
+extern "C" Object DAT_0082CF50;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00727690(void)
+{
+    DAT_0082CF50.sub_00617E90((int)DAT_0075F460, -1, 1, 0);
+    sub_0070276E(sub_0072E160);
+}
+
 // ============================================================================
 // [VERIFIED] sub_007276C0 (0x007276C0, 32 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -396983,19 +410768,383 @@ void __cdecl sub_00727700(void)
     DAT_0082CFD4.sub_00491760((int)DAT_007DEA48, (int)DAT_007DEA30, (int)sub_00617E40, 0, 4, 4);
 }
 
-// [TODO] 0x00727720 sub_00727720 (33 B)
-// [TODO] 0x00727750 sub_00727750 (33 B)
-// [TODO] 0x00727780 sub_00727780 (33 B)
-// [TODO] 0x007277B0 sub_007277B0 (33 B)
-// [TODO] 0x007277E0 sub_007277E0 (33 B)
-// [TODO] 0x00727810 sub_00727810 (33 B)
-// [TODO] 0x00727840 sub_00727840 (33 B)
-// [TODO] 0x00727870 sub_00727870 (33 B)
-// [TODO] 0x007278A0 sub_007278A0 (33 B)
-// [TODO] 0x007278D0 sub_007278D0 (33 B)
-// [TODO] 0x00727900 sub_00727900 (33 B)
-// [TODO] 0x00727930 sub_00727930 (33 B)
-// [TODO] 0x00727960 sub_00727960 (33 B)
+// ============================================================================
+// [VERIFIED] sub_00727720 (0x00727720, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00727720.cpp --va 0x00727720 --bin pc --match sub_00727720
+// bin: pc
+// va: 0x00727720
+// what: Start-up code (a static initializer): sets up the global object at 0x0082D000 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_00617FD0(int, int, int, int);
+};
+
+extern "C" char DAT_0075F484[];
+extern "C" char sub_0072E170[];
+extern "C" Object DAT_0082D000;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00727720(void)
+{
+    DAT_0082D000.sub_00617FD0((int)DAT_0075F484, -1, 1, 0);
+    sub_0070276E(sub_0072E170);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00727750 (0x00727750, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00727750.cpp --va 0x00727750 --bin pc --match sub_00727750
+// bin: pc
+// va: 0x00727750
+// what: Start-up code (a static initializer): sets up the global object at 0x0082D02C and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_006181F0(int, int, int, int);
+};
+
+extern "C" char DAT_0075F4A8[];
+extern "C" char sub_0072E180[];
+extern "C" Object DAT_0082D02C;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00727750(void)
+{
+    DAT_0082D02C.sub_006181F0((int)DAT_0075F4A8, -1, 1, 0);
+    sub_0070276E(sub_0072E180);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00727780 (0x00727780, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00727780.cpp --va 0x00727780 --bin pc --match sub_00727780
+// bin: pc
+// va: 0x00727780
+// what: Start-up code (a static initializer): sets up the global object at 0x0082D058 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_00618330(int, int, int, int);
+};
+
+extern "C" char DAT_0075F4D8[];
+extern "C" char sub_0072E190[];
+extern "C" Object DAT_0082D058;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00727780(void)
+{
+    DAT_0082D058.sub_00618330((int)DAT_0075F4D8, -1, 1, 0);
+    sub_0070276E(sub_0072E190);
+}
+
+// ============================================================================
+// [VERIFIED] sub_007277B0 (0x007277B0, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_007277B0.cpp --va 0x007277B0 --bin pc --match sub_007277B0
+// bin: pc
+// va: 0x007277B0
+// what: Start-up code (a static initializer): sets up the global object at 0x0082D084 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_00618410(int, int, int, int);
+};
+
+extern "C" char DAT_0075F4F0[];
+extern "C" char sub_0072E1A0[];
+extern "C" Object DAT_0082D084;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_007277B0(void)
+{
+    DAT_0082D084.sub_00618410((int)DAT_0075F4F0, -1, 1, 0);
+    sub_0070276E(sub_0072E1A0);
+}
+
+// ============================================================================
+// [VERIFIED] sub_007277E0 (0x007277E0, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_007277E0.cpp --va 0x007277E0 --bin pc --match sub_007277E0
+// bin: pc
+// va: 0x007277E0
+// what: Start-up code (a static initializer): sets up the global object at 0x0082D0B0 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_00618570(int, int, int, int);
+};
+
+extern "C" char DAT_0075F514[];
+extern "C" char sub_0072E1B0[];
+extern "C" Object DAT_0082D0B0;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_007277E0(void)
+{
+    DAT_0082D0B0.sub_00618570((int)DAT_0075F514, -1, 1, 0);
+    sub_0070276E(sub_0072E1B0);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00727810 (0x00727810, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00727810.cpp --va 0x00727810 --bin pc --match sub_00727810
+// bin: pc
+// va: 0x00727810
+// what: Start-up code (a static initializer): sets up the global object at 0x0082D0DC and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_00618650(int, int, int, int);
+};
+
+extern "C" char DAT_0075F534[];
+extern "C" char sub_0072E1C0[];
+extern "C" Object DAT_0082D0DC;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00727810(void)
+{
+    DAT_0082D0DC.sub_00618650((int)DAT_0075F534, -1, 1, 0);
+    sub_0070276E(sub_0072E1C0);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00727840 (0x00727840, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00727840.cpp --va 0x00727840 --bin pc --match sub_00727840
+// bin: pc
+// va: 0x00727840
+// what: Start-up code (a static initializer): sets up the global object at 0x0082D108 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_006188A0(int, int, int, int);
+};
+
+extern "C" char DAT_0075F550[];
+extern "C" char sub_0072E1D0[];
+extern "C" Object DAT_0082D108;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00727840(void)
+{
+    DAT_0082D108.sub_006188A0((int)DAT_0075F550, -1, 1, 0);
+    sub_0070276E(sub_0072E1D0);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00727870 (0x00727870, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00727870.cpp --va 0x00727870 --bin pc --match sub_00727870
+// bin: pc
+// va: 0x00727870
+// what: Start-up code (a static initializer): sets up the global object at 0x0082D134 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_006189E0(int, int, int, int);
+};
+
+extern "C" char DAT_0075F574[];
+extern "C" char sub_0072E1E0[];
+extern "C" Object DAT_0082D134;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00727870(void)
+{
+    DAT_0082D134.sub_006189E0((int)DAT_0075F574, -1, 1, 0);
+    sub_0070276E(sub_0072E1E0);
+}
+
+// ============================================================================
+// [VERIFIED] sub_007278A0 (0x007278A0, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_007278A0.cpp --va 0x007278A0 --bin pc --match sub_007278A0
+// bin: pc
+// va: 0x007278A0
+// what: Start-up code (a static initializer): sets up the global object at 0x0082D160 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_00618B30(int, int, int, int);
+};
+
+extern "C" char DAT_0075F598[];
+extern "C" char sub_0072E1F0[];
+extern "C" Object DAT_0082D160;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_007278A0(void)
+{
+    DAT_0082D160.sub_00618B30((int)DAT_0075F598, -1, 1, 0);
+    sub_0070276E(sub_0072E1F0);
+}
+
+// ============================================================================
+// [VERIFIED] sub_007278D0 (0x007278D0, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_007278D0.cpp --va 0x007278D0 --bin pc --match sub_007278D0
+// bin: pc
+// va: 0x007278D0
+// what: Start-up code (a static initializer): sets up the global object at 0x0082D18C and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_00618CF0(int, int, int, int);
+};
+
+extern "C" char DAT_0075F5BC[];
+extern "C" char sub_0072E200[];
+extern "C" Object DAT_0082D18C;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_007278D0(void)
+{
+    DAT_0082D18C.sub_00618CF0((int)DAT_0075F5BC, -1, 1, 0);
+    sub_0070276E(sub_0072E200);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00727900 (0x00727900, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00727900.cpp --va 0x00727900 --bin pc --match sub_00727900
+// bin: pc
+// va: 0x00727900
+// what: Start-up code (a static initializer): sets up the global object at 0x0082D1B8 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_00618DD0(int, int, int, int);
+};
+
+extern "C" char DAT_0075F5DC[];
+extern "C" char sub_0072E210[];
+extern "C" Object DAT_0082D1B8;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00727900(void)
+{
+    DAT_0082D1B8.sub_00618DD0((int)DAT_0075F5DC, -1, 1, 0);
+    sub_0070276E(sub_0072E210);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00727930 (0x00727930, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00727930.cpp --va 0x00727930 --bin pc --match sub_00727930
+// bin: pc
+// va: 0x00727930
+// what: Start-up code (a static initializer): sets up the global object at 0x0082D1F0 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_00619570(int, int, int, int);
+};
+
+extern "C" char DAT_0075F63C[];
+extern "C" char sub_0072E220[];
+extern "C" Object DAT_0082D1F0;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00727930(void)
+{
+    DAT_0082D1F0.sub_00619570((int)DAT_0075F63C, -1, 1, 0);
+    sub_0070276E(sub_0072E220);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00727960 (0x00727960, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00727960.cpp --va 0x00727960 --bin pc --match sub_00727960
+// bin: pc
+// va: 0x00727960
+// what: Start-up code (a static initializer): sets up the global object at 0x0082D21C and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_00619D60(int, int, int, int);
+};
+
+extern "C" char DAT_0075F660[];
+extern "C" char sub_0072E230[];
+extern "C" Object DAT_0082D21C;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00727960(void)
+{
+    DAT_0082D21C.sub_00619D60((int)DAT_0075F660, -1, 1, 0);
+    sub_0070276E(sub_0072E230);
+}
+
 // ============================================================================
 // [VERIFIED] sub_00727990 (0x00727990, 32 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -397084,17 +411233,325 @@ void __cdecl sub_007279F0(void)
     DAT_0082D290 = sub_006DC230((int)DAT_0075F914, 0);
 }
 
-// [TODO] 0x00727A10 sub_00727A10 (33 B)
-// [TODO] 0x00727A40 sub_00727A40 (33 B)
-// [TODO] 0x00727A70 sub_00727A70 (33 B)
-// [TODO] 0x00727AA0 sub_00727AA0 (33 B)
-// [TODO] 0x00727AD0 sub_00727AD0 (33 B)
-// [TODO] 0x00727B00 sub_00727B00 (33 B)
-// [TODO] 0x00727B30 sub_00727B30 (33 B)
-// [TODO] 0x00727B60 sub_00727B60 (33 B)
-// [TODO] 0x00727B90 sub_00727B90 (33 B)
-// [TODO] 0x00727BC0 sub_00727BC0 (33 B)
-// [TODO] 0x00727BF0 sub_00727BF0 (33 B)
+// ============================================================================
+// [VERIFIED] sub_00727A10 (0x00727A10, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00727A10.cpp --va 0x00727A10 --bin pc --match sub_00727A10
+// bin: pc
+// va: 0x00727A10
+// what: Start-up code (a static initializer): sets up the global object at 0x0082D328 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_0061B220(int, int, int, int);
+};
+
+extern "C" char DAT_0075FBD0[];
+extern "C" char sub_0072E240[];
+extern "C" Object DAT_0082D328;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00727A10(void)
+{
+    DAT_0082D328.sub_0061B220((int)DAT_0075FBD0, -1, 1, 0);
+    sub_0070276E(sub_0072E240);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00727A40 (0x00727A40, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00727A40.cpp --va 0x00727A40 --bin pc --match sub_00727A40
+// bin: pc
+// va: 0x00727A40
+// what: Start-up code (a static initializer): sets up the global object at 0x0082D354 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_0061B450(int, int, int, int);
+};
+
+extern "C" char DAT_0075FBF0[];
+extern "C" char sub_0072E250[];
+extern "C" Object DAT_0082D354;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00727A40(void)
+{
+    DAT_0082D354.sub_0061B450((int)DAT_0075FBF0, -1, 1, 0);
+    sub_0070276E(sub_0072E250);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00727A70 (0x00727A70, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00727A70.cpp --va 0x00727A70 --bin pc --match sub_00727A70
+// bin: pc
+// va: 0x00727A70
+// what: Start-up code (a static initializer): sets up the global object at 0x0082D3C8 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_0061CD40(int, int, int, int);
+};
+
+extern "C" char DAT_007603F8[];
+extern "C" char sub_0072E270[];
+extern "C" Object DAT_0082D3C8;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00727A70(void)
+{
+    DAT_0082D3C8.sub_0061CD40((int)DAT_007603F8, -1, 1, 0);
+    sub_0070276E(sub_0072E270);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00727AA0 (0x00727AA0, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00727AA0.cpp --va 0x00727AA0 --bin pc --match sub_00727AA0
+// bin: pc
+// va: 0x00727AA0
+// what: Start-up code (a static initializer): sets up the global object at 0x0082D3F4 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_0061D5C0(int, int, int, int);
+};
+
+extern "C" char DAT_0076041C[];
+extern "C" char sub_0072E280[];
+extern "C" Object DAT_0082D3F4;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00727AA0(void)
+{
+    DAT_0082D3F4.sub_0061D5C0((int)DAT_0076041C, -1, 1, 0);
+    sub_0070276E(sub_0072E280);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00727AD0 (0x00727AD0, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00727AD0.cpp --va 0x00727AD0 --bin pc --match sub_00727AD0
+// bin: pc
+// va: 0x00727AD0
+// what: Start-up code (a static initializer): sets up the global object at 0x0082D420 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_0061D710(int, int, int, int);
+};
+
+extern "C" char DAT_00760458[];
+extern "C" char sub_0072E290[];
+extern "C" Object DAT_0082D420;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00727AD0(void)
+{
+    DAT_0082D420.sub_0061D710((int)DAT_00760458, -1, 1, 0);
+    sub_0070276E(sub_0072E290);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00727B00 (0x00727B00, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00727B00.cpp --va 0x00727B00 --bin pc --match sub_00727B00
+// bin: pc
+// va: 0x00727B00
+// what: Start-up code (a static initializer): sets up the global object at 0x0082D44C and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_0061D800(int, int, int, int);
+};
+
+extern "C" char DAT_0076046C[];
+extern "C" char sub_0072E2A0[];
+extern "C" Object DAT_0082D44C;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00727B00(void)
+{
+    DAT_0082D44C.sub_0061D800((int)DAT_0076046C, -1, 1, 0);
+    sub_0070276E(sub_0072E2A0);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00727B30 (0x00727B30, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00727B30.cpp --va 0x00727B30 --bin pc --match sub_00727B30
+// bin: pc
+// va: 0x00727B30
+// what: Start-up code (a static initializer): sets up the global object at 0x0082D478 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_0061D9C0(int, int, int, int);
+};
+
+extern "C" char DAT_00760498[];
+extern "C" char sub_0072E2B0[];
+extern "C" Object DAT_0082D478;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00727B30(void)
+{
+    DAT_0082D478.sub_0061D9C0((int)DAT_00760498, -1, 1, 0);
+    sub_0070276E(sub_0072E2B0);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00727B60 (0x00727B60, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00727B60.cpp --va 0x00727B60 --bin pc --match sub_00727B60
+// bin: pc
+// va: 0x00727B60
+// what: Start-up code (a static initializer): sets up the global object at 0x0082D4A4 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_0061DCA0(int, int, int, int);
+};
+
+extern "C" char DAT_007604D0[];
+extern "C" char sub_0072E2C0[];
+extern "C" Object DAT_0082D4A4;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00727B60(void)
+{
+    DAT_0082D4A4.sub_0061DCA0((int)DAT_007604D0, -1, 1, 0);
+    sub_0070276E(sub_0072E2C0);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00727B90 (0x00727B90, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00727B90.cpp --va 0x00727B90 --bin pc --match sub_00727B90
+// bin: pc
+// va: 0x00727B90
+// what: Start-up code (a static initializer): sets up the global object at 0x0082D4D0 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_0061DD90(int, int, int, int);
+};
+
+extern "C" char DAT_007604E0[];
+extern "C" char sub_0072E2D0[];
+extern "C" Object DAT_0082D4D0;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00727B90(void)
+{
+    DAT_0082D4D0.sub_0061DD90((int)DAT_007604E0, -1, 1, 0);
+    sub_0070276E(sub_0072E2D0);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00727BC0 (0x00727BC0, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00727BC0.cpp --va 0x00727BC0 --bin pc --match sub_00727BC0
+// bin: pc
+// va: 0x00727BC0
+// what: Start-up code (a static initializer): sets up the global object at 0x0082D4FC and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_0061F460(int, int, int, int);
+};
+
+extern "C" char DAT_0076051C[];
+extern "C" char sub_0072E2E0[];
+extern "C" Object DAT_0082D4FC;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00727BC0(void)
+{
+    DAT_0082D4FC.sub_0061F460((int)DAT_0076051C, -1, 1, 0);
+    sub_0070276E(sub_0072E2E0);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00727BF0 (0x00727BF0, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00727BF0.cpp --va 0x00727BF0 --bin pc --match sub_00727BF0
+// bin: pc
+// va: 0x00727BF0
+// what: Start-up code (a static initializer): sets up the global object at 0x0082D528 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_0061F540(int, int, int, int);
+};
+
+extern "C" char DAT_00760530[];
+extern "C" char sub_0072E2F0[];
+extern "C" Object DAT_0082D528;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00727BF0(void)
+{
+    DAT_0082D528.sub_0061F540((int)DAT_00760530, -1, 1, 0);
+    sub_0070276E(sub_0072E2F0);
+}
+
 // ============================================================================
 // [VERIFIED] sub_00727C20 (0x00727C20, 32 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -397126,47 +411583,1195 @@ void __cdecl sub_00727C20(void)
     DAT_0082D554.sub_00491760((int)DAT_007E0E0C, (int)DAT_007E0DF8, (int)sub_0061F420, 0, 3, 3);
 }
 
-// [TODO] 0x00727C40 sub_00727C40 (33 B)
-// [TODO] 0x00727C70 sub_00727C70 (33 B)
-// [TODO] 0x00727CA0 sub_00727CA0 (33 B)
-// [TODO] 0x00727CD0 sub_00727CD0 (33 B)
-// [TODO] 0x00727D00 sub_00727D00 (33 B)
-// [TODO] 0x00727D30 sub_00727D30 (33 B)
-// [TODO] 0x00727D60 sub_00727D60 (33 B)
-// [TODO] 0x00727D90 sub_00727D90 (33 B)
-// [TODO] 0x00727DC0 sub_00727DC0 (33 B)
-// [TODO] 0x00727DF0 sub_00727DF0 (33 B)
-// [TODO] 0x00727E20 sub_00727E20 (33 B)
-// [TODO] 0x00727E50 sub_00727E50 (33 B)
-// [TODO] 0x00727E80 sub_00727E80 (33 B)
-// [TODO] 0x00727EB0 sub_00727EB0 (33 B)
-// [TODO] 0x00727EE0 sub_00727EE0 (33 B)
-// [TODO] 0x00727F10 sub_00727F10 (33 B)
-// [TODO] 0x00727F40 sub_00727F40 (33 B)
-// [TODO] 0x00727F70 sub_00727F70 (33 B)
-// [TODO] 0x00727FA0 sub_00727FA0 (33 B)
-// [TODO] 0x00727FD0 sub_00727FD0 (33 B)
-// [TODO] 0x00728000 sub_00728000 (33 B)
-// [TODO] 0x00728030 sub_00728030 (33 B)
-// [TODO] 0x00728060 sub_00728060 (33 B)
-// [TODO] 0x00728090 sub_00728090 (33 B)
-// [TODO] 0x007280C0 sub_007280C0 (33 B)
-// [TODO] 0x007280F0 sub_007280F0 (33 B)
-// [TODO] 0x00728120 sub_00728120 (33 B)
-// [TODO] 0x00728150 sub_00728150 (33 B)
-// [TODO] 0x00728180 sub_00728180 (33 B)
-// [TODO] 0x007281B0 sub_007281B0 (33 B)
-// [TODO] 0x007281E0 sub_007281E0 (33 B)
-// [TODO] 0x00728210 sub_00728210 (33 B)
-// [TODO] 0x00728240 sub_00728240 (33 B)
-// [TODO] 0x00728270 sub_00728270 (33 B)
-// [TODO] 0x007282A0 sub_007282A0 (33 B)
-// [TODO] 0x007282D0 sub_007282D0 (33 B)
-// [TODO] 0x00728300 sub_00728300 (33 B)
-// [TODO] 0x00728330 sub_00728330 (33 B)
-// [TODO] 0x00728360 sub_00728360 (33 B)
-// [TODO] 0x00728390 sub_00728390 (33 B)
-// [TODO] 0x007283C0 sub_007283C0 (33 B)
+// ============================================================================
+// [VERIFIED] sub_00727C40 (0x00727C40, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00727C40.cpp --va 0x00727C40 --bin pc --match sub_00727C40
+// bin: pc
+// va: 0x00727C40
+// what: Start-up code (a static initializer): sets up the global object at 0x0082D580 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_0061F740(int, int, int, int);
+};
+
+extern "C" char DAT_00760580[];
+extern "C" char sub_0072E300[];
+extern "C" Object DAT_0082D580;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00727C40(void)
+{
+    DAT_0082D580.sub_0061F740((int)DAT_00760580, -1, 1, 0);
+    sub_0070276E(sub_0072E300);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00727C70 (0x00727C70, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00727C70.cpp --va 0x00727C70 --bin pc --match sub_00727C70
+// bin: pc
+// va: 0x00727C70
+// what: Start-up code (a static initializer): sets up the global object at 0x0082D5AC and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_0061F820(int, int, int, int);
+};
+
+extern "C" char DAT_0076059C[];
+extern "C" char sub_0072E310[];
+extern "C" Object DAT_0082D5AC;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00727C70(void)
+{
+    DAT_0082D5AC.sub_0061F820((int)DAT_0076059C, -1, 1, 0);
+    sub_0070276E(sub_0072E310);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00727CA0 (0x00727CA0, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00727CA0.cpp --va 0x00727CA0 --bin pc --match sub_00727CA0
+// bin: pc
+// va: 0x00727CA0
+// what: Start-up code (a static initializer): sets up the global object at 0x0082D5D8 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_0061F910(int, int, int, int);
+};
+
+extern "C" char DAT_007605B4[];
+extern "C" char sub_0072E320[];
+extern "C" Object DAT_0082D5D8;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00727CA0(void)
+{
+    DAT_0082D5D8.sub_0061F910((int)DAT_007605B4, -1, 1, 0);
+    sub_0070276E(sub_0072E320);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00727CD0 (0x00727CD0, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00727CD0.cpp --va 0x00727CD0 --bin pc --match sub_00727CD0
+// bin: pc
+// va: 0x00727CD0
+// what: Start-up code (a static initializer): sets up the global object at 0x0082D604 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_0061FA00(int, int, int, int);
+};
+
+extern "C" char DAT_007605D4[];
+extern "C" char sub_0072E330[];
+extern "C" Object DAT_0082D604;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00727CD0(void)
+{
+    DAT_0082D604.sub_0061FA00((int)DAT_007605D4, -1, 1, 0);
+    sub_0070276E(sub_0072E330);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00727D00 (0x00727D00, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00727D00.cpp --va 0x00727D00 --bin pc --match sub_00727D00
+// bin: pc
+// va: 0x00727D00
+// what: Start-up code (a static initializer): sets up the global object at 0x0082D630 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_0061FE30(int, int, int, int);
+};
+
+extern "C" char DAT_007605FC[];
+extern "C" char sub_0072E340[];
+extern "C" Object DAT_0082D630;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00727D00(void)
+{
+    DAT_0082D630.sub_0061FE30((int)DAT_007605FC, -1, 1, 0);
+    sub_0070276E(sub_0072E340);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00727D30 (0x00727D30, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00727D30.cpp --va 0x00727D30 --bin pc --match sub_00727D30
+// bin: pc
+// va: 0x00727D30
+// what: Start-up code (a static initializer): sets up the global object at 0x0082D65C and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_0061FF10(int, int, int, int);
+};
+
+extern "C" char DAT_0076062C[];
+extern "C" char sub_0072E350[];
+extern "C" Object DAT_0082D65C;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00727D30(void)
+{
+    DAT_0082D65C.sub_0061FF10((int)DAT_0076062C, -1, 1, 0);
+    sub_0070276E(sub_0072E350);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00727D60 (0x00727D60, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00727D60.cpp --va 0x00727D60 --bin pc --match sub_00727D60
+// bin: pc
+// va: 0x00727D60
+// what: Start-up code (a static initializer): sets up the global object at 0x0082D688 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_0061FFE0(int, int, int, int);
+};
+
+extern "C" char DAT_00760650[];
+extern "C" char sub_0072E360[];
+extern "C" Object DAT_0082D688;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00727D60(void)
+{
+    DAT_0082D688.sub_0061FFE0((int)DAT_00760650, -1, 1, 0);
+    sub_0070276E(sub_0072E360);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00727D90 (0x00727D90, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00727D90.cpp --va 0x00727D90 --bin pc --match sub_00727D90
+// bin: pc
+// va: 0x00727D90
+// what: Start-up code (a static initializer): sets up the global object at 0x0082D6B4 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_00620610(int, int, int, int);
+};
+
+extern "C" char DAT_0076069C[];
+extern "C" char sub_0072E370[];
+extern "C" Object DAT_0082D6B4;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00727D90(void)
+{
+    DAT_0082D6B4.sub_00620610((int)DAT_0076069C, -1, 1, 0);
+    sub_0070276E(sub_0072E370);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00727DC0 (0x00727DC0, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00727DC0.cpp --va 0x00727DC0 --bin pc --match sub_00727DC0
+// bin: pc
+// va: 0x00727DC0
+// what: Start-up code (a static initializer): sets up the global object at 0x0082D6E0 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_006206F0(int, int, int, int);
+};
+
+extern "C" char DAT_007606B4[];
+extern "C" char sub_0072E380[];
+extern "C" Object DAT_0082D6E0;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00727DC0(void)
+{
+    DAT_0082D6E0.sub_006206F0((int)DAT_007606B4, -1, 1, 0);
+    sub_0070276E(sub_0072E380);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00727DF0 (0x00727DF0, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00727DF0.cpp --va 0x00727DF0 --bin pc --match sub_00727DF0
+// bin: pc
+// va: 0x00727DF0
+// what: Start-up code (a static initializer): sets up the global object at 0x0082D70C and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_006207D0(int, int, int, int);
+};
+
+extern "C" char DAT_007606C8[];
+extern "C" char sub_0072E390[];
+extern "C" Object DAT_0082D70C;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00727DF0(void)
+{
+    DAT_0082D70C.sub_006207D0((int)DAT_007606C8, -1, 1, 0);
+    sub_0070276E(sub_0072E390);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00727E20 (0x00727E20, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00727E20.cpp --va 0x00727E20 --bin pc --match sub_00727E20
+// bin: pc
+// va: 0x00727E20
+// what: Start-up code (a static initializer): sets up the global object at 0x0082D744 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_00621980(int, int, int, int);
+};
+
+extern "C" char DAT_00760828[];
+extern "C" char sub_0072E3A0[];
+extern "C" Object DAT_0082D744;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00727E20(void)
+{
+    DAT_0082D744.sub_00621980((int)DAT_00760828, -1, 1, 0);
+    sub_0070276E(sub_0072E3A0);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00727E50 (0x00727E50, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00727E50.cpp --va 0x00727E50 --bin pc --match sub_00727E50
+// bin: pc
+// va: 0x00727E50
+// what: Start-up code (a static initializer): sets up the global object at 0x0082D770 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_00621A50(int, int, int, int);
+};
+
+extern "C" char DAT_00760844[];
+extern "C" char sub_0072E3B0[];
+extern "C" Object DAT_0082D770;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00727E50(void)
+{
+    DAT_0082D770.sub_00621A50((int)DAT_00760844, -1, 1, 0);
+    sub_0070276E(sub_0072E3B0);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00727E80 (0x00727E80, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00727E80.cpp --va 0x00727E80 --bin pc --match sub_00727E80
+// bin: pc
+// va: 0x00727E80
+// what: Start-up code (a static initializer): sets up the global object at 0x0082D79C and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_00621B30(int, int, int, int);
+};
+
+extern "C" char DAT_00760864[];
+extern "C" char sub_0072E3C0[];
+extern "C" Object DAT_0082D79C;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00727E80(void)
+{
+    DAT_0082D79C.sub_00621B30((int)DAT_00760864, -1, 1, 0);
+    sub_0070276E(sub_0072E3C0);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00727EB0 (0x00727EB0, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00727EB0.cpp --va 0x00727EB0 --bin pc --match sub_00727EB0
+// bin: pc
+// va: 0x00727EB0
+// what: Start-up code (a static initializer): sets up the global object at 0x0082D7C8 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_00621C10(int, int, int, int);
+};
+
+extern "C" char DAT_00760884[];
+extern "C" char sub_0072E3D0[];
+extern "C" Object DAT_0082D7C8;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00727EB0(void)
+{
+    DAT_0082D7C8.sub_00621C10((int)DAT_00760884, -1, 1, 0);
+    sub_0070276E(sub_0072E3D0);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00727EE0 (0x00727EE0, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00727EE0.cpp --va 0x00727EE0 --bin pc --match sub_00727EE0
+// bin: pc
+// va: 0x00727EE0
+// what: Start-up code (a static initializer): sets up the global object at 0x0082D7F4 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_006222C0(int, int, int, int);
+};
+
+extern "C" char DAT_00760928[];
+extern "C" char sub_0072E3E0[];
+extern "C" Object DAT_0082D7F4;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00727EE0(void)
+{
+    DAT_0082D7F4.sub_006222C0((int)DAT_00760928, -1, 1, 0);
+    sub_0070276E(sub_0072E3E0);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00727F10 (0x00727F10, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00727F10.cpp --va 0x00727F10 --bin pc --match sub_00727F10
+// bin: pc
+// va: 0x00727F10
+// what: Start-up code (a static initializer): sets up the global object at 0x0082D820 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_006223A0(int, int, int, int);
+};
+
+extern "C" char DAT_00760940[];
+extern "C" char sub_0072E3F0[];
+extern "C" Object DAT_0082D820;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00727F10(void)
+{
+    DAT_0082D820.sub_006223A0((int)DAT_00760940, -1, 1, 0);
+    sub_0070276E(sub_0072E3F0);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00727F40 (0x00727F40, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00727F40.cpp --va 0x00727F40 --bin pc --match sub_00727F40
+// bin: pc
+// va: 0x00727F40
+// what: Start-up code (a static initializer): sets up the global object at 0x0082D84C and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_00622480(int, int, int, int);
+};
+
+extern "C" char DAT_0076095C[];
+extern "C" char sub_0072E400[];
+extern "C" Object DAT_0082D84C;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00727F40(void)
+{
+    DAT_0082D84C.sub_00622480((int)DAT_0076095C, -1, 1, 0);
+    sub_0070276E(sub_0072E400);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00727F70 (0x00727F70, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00727F70.cpp --va 0x00727F70 --bin pc --match sub_00727F70
+// bin: pc
+// va: 0x00727F70
+// what: Start-up code (a static initializer): sets up the global object at 0x0082D878 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_00622560(int, int, int, int);
+};
+
+extern "C" char DAT_0076097C[];
+extern "C" char sub_0072E410[];
+extern "C" Object DAT_0082D878;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00727F70(void)
+{
+    DAT_0082D878.sub_00622560((int)DAT_0076097C, -1, 1, 0);
+    sub_0070276E(sub_0072E410);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00727FA0 (0x00727FA0, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00727FA0.cpp --va 0x00727FA0 --bin pc --match sub_00727FA0
+// bin: pc
+// va: 0x00727FA0
+// what: Start-up code (a static initializer): sets up the global object at 0x0082D8A4 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_00622640(int, int, int, int);
+};
+
+extern "C" char DAT_0076099C[];
+extern "C" char sub_0072E420[];
+extern "C" Object DAT_0082D8A4;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00727FA0(void)
+{
+    DAT_0082D8A4.sub_00622640((int)DAT_0076099C, -1, 1, 0);
+    sub_0070276E(sub_0072E420);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00727FD0 (0x00727FD0, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00727FD0.cpp --va 0x00727FD0 --bin pc --match sub_00727FD0
+// bin: pc
+// va: 0x00727FD0
+// what: Start-up code (a static initializer): sets up the global object at 0x0082D8D0 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_00622720(int, int, int, int);
+};
+
+extern "C" char DAT_007609B8[];
+extern "C" char sub_0072E430[];
+extern "C" Object DAT_0082D8D0;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00727FD0(void)
+{
+    DAT_0082D8D0.sub_00622720((int)DAT_007609B8, -1, 1, 0);
+    sub_0070276E(sub_0072E430);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00728000 (0x00728000, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00728000.cpp --va 0x00728000 --bin pc --match sub_00728000
+// bin: pc
+// va: 0x00728000
+// what: Start-up code (a static initializer): sets up the global object at 0x0082D8FC and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_006227D0(int, int, int, int);
+};
+
+extern "C" char DAT_007609E0[];
+extern "C" char sub_0072E440[];
+extern "C" Object DAT_0082D8FC;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00728000(void)
+{
+    DAT_0082D8FC.sub_006227D0((int)DAT_007609E0, -1, 1, 0);
+    sub_0070276E(sub_0072E440);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00728030 (0x00728030, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00728030.cpp --va 0x00728030 --bin pc --match sub_00728030
+// bin: pc
+// va: 0x00728030
+// what: Start-up code (a static initializer): sets up the global object at 0x0082D928 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_006228B0(int, int, int, int);
+};
+
+extern "C" char DAT_007609FC[];
+extern "C" char sub_0072E450[];
+extern "C" Object DAT_0082D928;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00728030(void)
+{
+    DAT_0082D928.sub_006228B0((int)DAT_007609FC, -1, 1, 0);
+    sub_0070276E(sub_0072E450);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00728060 (0x00728060, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00728060.cpp --va 0x00728060 --bin pc --match sub_00728060
+// bin: pc
+// va: 0x00728060
+// what: Start-up code (a static initializer): sets up the global object at 0x0082D954 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_006244D0(int, int, int, int);
+};
+
+extern "C" char DAT_00760B2C[];
+extern "C" char sub_0072E460[];
+extern "C" Object DAT_0082D954;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00728060(void)
+{
+    DAT_0082D954.sub_006244D0((int)DAT_00760B2C, -1, 1, 0);
+    sub_0070276E(sub_0072E460);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00728090 (0x00728090, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00728090.cpp --va 0x00728090 --bin pc --match sub_00728090
+// bin: pc
+// va: 0x00728090
+// what: Start-up code (a static initializer): sets up the global object at 0x0082D980 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_006245B0(int, int, int, int);
+};
+
+extern "C" char DAT_00760B48[];
+extern "C" char sub_0072E470[];
+extern "C" Object DAT_0082D980;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00728090(void)
+{
+    DAT_0082D980.sub_006245B0((int)DAT_00760B48, -1, 1, 0);
+    sub_0070276E(sub_0072E470);
+}
+
+// ============================================================================
+// [VERIFIED] sub_007280C0 (0x007280C0, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_007280C0.cpp --va 0x007280C0 --bin pc --match sub_007280C0
+// bin: pc
+// va: 0x007280C0
+// what: Start-up code (a static initializer): sets up the global object at 0x0082D9AC and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_00624690(int, int, int, int);
+};
+
+extern "C" char DAT_00760B68[];
+extern "C" char sub_0072E480[];
+extern "C" Object DAT_0082D9AC;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_007280C0(void)
+{
+    DAT_0082D9AC.sub_00624690((int)DAT_00760B68, -1, 1, 0);
+    sub_0070276E(sub_0072E480);
+}
+
+// ============================================================================
+// [VERIFIED] sub_007280F0 (0x007280F0, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_007280F0.cpp --va 0x007280F0 --bin pc --match sub_007280F0
+// bin: pc
+// va: 0x007280F0
+// what: Start-up code (a static initializer): sets up the global object at 0x0082D9D8 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_00624770(int, int, int, int);
+};
+
+extern "C" char DAT_00760B8C[];
+extern "C" char sub_0072E490[];
+extern "C" Object DAT_0082D9D8;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_007280F0(void)
+{
+    DAT_0082D9D8.sub_00624770((int)DAT_00760B8C, -1, 1, 0);
+    sub_0070276E(sub_0072E490);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00728120 (0x00728120, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00728120.cpp --va 0x00728120 --bin pc --match sub_00728120
+// bin: pc
+// va: 0x00728120
+// what: Start-up code (a static initializer): sets up the global object at 0x0082DA04 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_00624850(int, int, int, int);
+};
+
+extern "C" char DAT_00760BB0[];
+extern "C" char sub_0072E4A0[];
+extern "C" Object DAT_0082DA04;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00728120(void)
+{
+    DAT_0082DA04.sub_00624850((int)DAT_00760BB0, -1, 1, 0);
+    sub_0070276E(sub_0072E4A0);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00728150 (0x00728150, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00728150.cpp --va 0x00728150 --bin pc --match sub_00728150
+// bin: pc
+// va: 0x00728150
+// what: Start-up code (a static initializer): sets up the global object at 0x0082DA30 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_00624960(int, int, int, int);
+};
+
+extern "C" char DAT_00760BD0[];
+extern "C" char sub_0072E4B0[];
+extern "C" Object DAT_0082DA30;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00728150(void)
+{
+    DAT_0082DA30.sub_00624960((int)DAT_00760BD0, -1, 1, 0);
+    sub_0070276E(sub_0072E4B0);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00728180 (0x00728180, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00728180.cpp --va 0x00728180 --bin pc --match sub_00728180
+// bin: pc
+// va: 0x00728180
+// what: Start-up code (a static initializer): sets up the global object at 0x0082DA5C and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_00624A70(int, int, int, int);
+};
+
+extern "C" char DAT_00760BEC[];
+extern "C" char sub_0072E4C0[];
+extern "C" Object DAT_0082DA5C;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00728180(void)
+{
+    DAT_0082DA5C.sub_00624A70((int)DAT_00760BEC, -1, 1, 0);
+    sub_0070276E(sub_0072E4C0);
+}
+
+// ============================================================================
+// [VERIFIED] sub_007281B0 (0x007281B0, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_007281B0.cpp --va 0x007281B0 --bin pc --match sub_007281B0
+// bin: pc
+// va: 0x007281B0
+// what: Start-up code (a static initializer): sets up the global object at 0x0082DA88 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_00624B80(int, int, int, int);
+};
+
+extern "C" char DAT_00760C04[];
+extern "C" char sub_0072E4D0[];
+extern "C" Object DAT_0082DA88;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_007281B0(void)
+{
+    DAT_0082DA88.sub_00624B80((int)DAT_00760C04, -1, 1, 0);
+    sub_0070276E(sub_0072E4D0);
+}
+
+// ============================================================================
+// [VERIFIED] sub_007281E0 (0x007281E0, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_007281E0.cpp --va 0x007281E0 --bin pc --match sub_007281E0
+// bin: pc
+// va: 0x007281E0
+// what: Start-up code (a static initializer): sets up the global object at 0x0082DAB4 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_00624C60(int, int, int, int);
+};
+
+extern "C" char DAT_00760C24[];
+extern "C" char sub_0072E4E0[];
+extern "C" Object DAT_0082DAB4;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_007281E0(void)
+{
+    DAT_0082DAB4.sub_00624C60((int)DAT_00760C24, -1, 1, 0);
+    sub_0070276E(sub_0072E4E0);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00728210 (0x00728210, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00728210.cpp --va 0x00728210 --bin pc --match sub_00728210
+// bin: pc
+// va: 0x00728210
+// what: Start-up code (a static initializer): sets up the global object at 0x0082DAE0 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_00624D70(int, int, int, int);
+};
+
+extern "C" char DAT_00760C40[];
+extern "C" char sub_0072E4F0[];
+extern "C" Object DAT_0082DAE0;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00728210(void)
+{
+    DAT_0082DAE0.sub_00624D70((int)DAT_00760C40, -1, 1, 0);
+    sub_0070276E(sub_0072E4F0);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00728240 (0x00728240, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00728240.cpp --va 0x00728240 --bin pc --match sub_00728240
+// bin: pc
+// va: 0x00728240
+// what: Start-up code (a static initializer): sets up the global object at 0x0082DB0C and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_00624E50(int, int, int, int);
+};
+
+extern "C" char DAT_00760C5C[];
+extern "C" char sub_0072E500[];
+extern "C" Object DAT_0082DB0C;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00728240(void)
+{
+    DAT_0082DB0C.sub_00624E50((int)DAT_00760C5C, -1, 1, 0);
+    sub_0070276E(sub_0072E500);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00728270 (0x00728270, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00728270.cpp --va 0x00728270 --bin pc --match sub_00728270
+// bin: pc
+// va: 0x00728270
+// what: Start-up code (a static initializer): sets up the global object at 0x0082DB38 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_00624F30(int, int, int, int);
+};
+
+extern "C" char DAT_00760C84[];
+extern "C" char sub_0072E510[];
+extern "C" Object DAT_0082DB38;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00728270(void)
+{
+    DAT_0082DB38.sub_00624F30((int)DAT_00760C84, -1, 1, 0);
+    sub_0070276E(sub_0072E510);
+}
+
+// ============================================================================
+// [VERIFIED] sub_007282A0 (0x007282A0, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_007282A0.cpp --va 0x007282A0 --bin pc --match sub_007282A0
+// bin: pc
+// va: 0x007282A0
+// what: Start-up code (a static initializer): sets up the global object at 0x0082DB64 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_00625010(int, int, int, int);
+};
+
+extern "C" char DAT_00760CA4[];
+extern "C" char sub_0072E520[];
+extern "C" Object DAT_0082DB64;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_007282A0(void)
+{
+    DAT_0082DB64.sub_00625010((int)DAT_00760CA4, -1, 1, 0);
+    sub_0070276E(sub_0072E520);
+}
+
+// ============================================================================
+// [VERIFIED] sub_007282D0 (0x007282D0, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_007282D0.cpp --va 0x007282D0 --bin pc --match sub_007282D0
+// bin: pc
+// va: 0x007282D0
+// what: Start-up code (a static initializer): sets up the global object at 0x0082DB90 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_006250F0(int, int, int, int);
+};
+
+extern "C" char DAT_00760CBC[];
+extern "C" char sub_0072E530[];
+extern "C" Object DAT_0082DB90;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_007282D0(void)
+{
+    DAT_0082DB90.sub_006250F0((int)DAT_00760CBC, -1, 1, 0);
+    sub_0070276E(sub_0072E530);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00728300 (0x00728300, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00728300.cpp --va 0x00728300 --bin pc --match sub_00728300
+// bin: pc
+// va: 0x00728300
+// what: Start-up code (a static initializer): sets up the global object at 0x0082DBBC and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_006251C0(int, int, int, int);
+};
+
+extern "C" char DAT_00760CD0[];
+extern "C" char sub_0072E540[];
+extern "C" Object DAT_0082DBBC;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00728300(void)
+{
+    DAT_0082DBBC.sub_006251C0((int)DAT_00760CD0, -1, 1, 0);
+    sub_0070276E(sub_0072E540);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00728330 (0x00728330, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00728330.cpp --va 0x00728330 --bin pc --match sub_00728330
+// bin: pc
+// va: 0x00728330
+// what: Start-up code (a static initializer): sets up the global object at 0x0082DBE8 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_00625290(int, int, int, int);
+};
+
+extern "C" char DAT_00760CE8[];
+extern "C" char sub_0072E550[];
+extern "C" Object DAT_0082DBE8;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00728330(void)
+{
+    DAT_0082DBE8.sub_00625290((int)DAT_00760CE8, -1, 1, 0);
+    sub_0070276E(sub_0072E550);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00728360 (0x00728360, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00728360.cpp --va 0x00728360 --bin pc --match sub_00728360
+// bin: pc
+// va: 0x00728360
+// what: Start-up code (a static initializer): sets up the global object at 0x0082DC14 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_00625370(int, int, int, int);
+};
+
+extern "C" char DAT_00760D04[];
+extern "C" char sub_0072E560[];
+extern "C" Object DAT_0082DC14;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00728360(void)
+{
+    DAT_0082DC14.sub_00625370((int)DAT_00760D04, -1, 1, 0);
+    sub_0070276E(sub_0072E560);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00728390 (0x00728390, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00728390.cpp --va 0x00728390 --bin pc --match sub_00728390
+// bin: pc
+// va: 0x00728390
+// what: Start-up code (a static initializer): sets up the global object at 0x0082DC40 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_00626E70(int, int, int, int);
+};
+
+extern "C" char DAT_00760E24[];
+extern "C" char sub_0072E570[];
+extern "C" Object DAT_0082DC40;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00728390(void)
+{
+    DAT_0082DC40.sub_00626E70((int)DAT_00760E24, -1, 1, 0);
+    sub_0070276E(sub_0072E570);
+}
+
+// ============================================================================
+// [VERIFIED] sub_007283C0 (0x007283C0, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_007283C0.cpp --va 0x007283C0 --bin pc --match sub_007283C0
+// bin: pc
+// va: 0x007283C0
+// what: Start-up code (a static initializer): sets up the global object at 0x0082DC6C and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_00626F50(int, int, int, int);
+};
+
+extern "C" char DAT_00760E3C[];
+extern "C" char sub_0072E580[];
+extern "C" Object DAT_0082DC6C;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_007283C0(void)
+{
+    DAT_0082DC6C.sub_00626F50((int)DAT_00760E3C, -1, 1, 0);
+    sub_0070276E(sub_0072E580);
+}
+
 // ============================================================================
 // [VERIFIED] sub_007283F0 (0x007283F0, 32 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -397198,33 +412803,789 @@ void __cdecl sub_007283F0(void)
     DAT_0082DC98.sub_00491760((int)DAT_007E5BCC, (int)DAT_007E5BC0, (int)sub_00625730, 0, 2, 2);
 }
 
-// [TODO] 0x00728410 sub_00728410 (33 B)
-// [TODO] 0x00728440 sub_00728440 (33 B)
-// [TODO] 0x00728470 sub_00728470 (33 B)
-// [TODO] 0x007284A0 sub_007284A0 (33 B)
-// [TODO] 0x007284D0 sub_007284D0 (33 B)
-// [TODO] 0x00728500 sub_00728500 (33 B)
-// [TODO] 0x00728530 sub_00728530 (33 B)
-// [TODO] 0x00728560 sub_00728560 (33 B)
-// [TODO] 0x00728590 sub_00728590 (33 B)
-// [TODO] 0x007285C0 sub_007285C0 (33 B)
-// [TODO] 0x007285F0 sub_007285F0 (33 B)
-// [TODO] 0x00728620 sub_00728620 (33 B)
-// [TODO] 0x00728650 sub_00728650 (33 B)
-// [TODO] 0x00728680 sub_00728680 (33 B)
-// [TODO] 0x007286B0 sub_007286B0 (33 B)
-// [TODO] 0x007286E0 sub_007286E0 (33 B)
-// [TODO] 0x00728710 sub_00728710 (33 B)
-// [TODO] 0x00728740 sub_00728740 (33 B)
-// [TODO] 0x00728770 sub_00728770 (33 B)
-// [TODO] 0x007287A0 sub_007287A0 (33 B)
-// [TODO] 0x007287D0 sub_007287D0 (33 B)
-// [TODO] 0x00728800 sub_00728800 (33 B)
-// [TODO] 0x00728830 sub_00728830 (33 B)
-// [TODO] 0x00728860 sub_00728860 (33 B)
-// [TODO] 0x00728890 sub_00728890 (33 B)
-// [TODO] 0x007288C0 sub_007288C0 (33 B)
-// [TODO] 0x007288F0 sub_007288F0 (33 B)
+// ============================================================================
+// [VERIFIED] sub_00728410 (0x00728410, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00728410.cpp --va 0x00728410 --bin pc --match sub_00728410
+// bin: pc
+// va: 0x00728410
+// what: Start-up code (a static initializer): sets up the global object at 0x0082DCC4 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_00627030(int, int, int, int);
+};
+
+extern "C" char DAT_00760E58[];
+extern "C" char sub_0072E590[];
+extern "C" Object DAT_0082DCC4;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00728410(void)
+{
+    DAT_0082DCC4.sub_00627030((int)DAT_00760E58, -1, 1, 0);
+    sub_0070276E(sub_0072E590);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00728440 (0x00728440, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00728440.cpp --va 0x00728440 --bin pc --match sub_00728440
+// bin: pc
+// va: 0x00728440
+// what: Start-up code (a static initializer): sets up the global object at 0x0082DCF0 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_00627110(int, int, int, int);
+};
+
+extern "C" char DAT_00760E68[];
+extern "C" char sub_0072E5A0[];
+extern "C" Object DAT_0082DCF0;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00728440(void)
+{
+    DAT_0082DCF0.sub_00627110((int)DAT_00760E68, -1, 1, 0);
+    sub_0070276E(sub_0072E5A0);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00728470 (0x00728470, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00728470.cpp --va 0x00728470 --bin pc --match sub_00728470
+// bin: pc
+// va: 0x00728470
+// what: Start-up code (a static initializer): sets up the global object at 0x0082DD1C and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_006271F0(int, int, int, int);
+};
+
+extern "C" char DAT_00760E80[];
+extern "C" char sub_0072E5B0[];
+extern "C" Object DAT_0082DD1C;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00728470(void)
+{
+    DAT_0082DD1C.sub_006271F0((int)DAT_00760E80, -1, 1, 0);
+    sub_0070276E(sub_0072E5B0);
+}
+
+// ============================================================================
+// [VERIFIED] sub_007284A0 (0x007284A0, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_007284A0.cpp --va 0x007284A0 --bin pc --match sub_007284A0
+// bin: pc
+// va: 0x007284A0
+// what: Start-up code (a static initializer): sets up the global object at 0x0082DD48 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_006272D0(int, int, int, int);
+};
+
+extern "C" char DAT_00760EA4[];
+extern "C" char sub_0072E5C0[];
+extern "C" Object DAT_0082DD48;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_007284A0(void)
+{
+    DAT_0082DD48.sub_006272D0((int)DAT_00760EA4, -1, 1, 0);
+    sub_0070276E(sub_0072E5C0);
+}
+
+// ============================================================================
+// [VERIFIED] sub_007284D0 (0x007284D0, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_007284D0.cpp --va 0x007284D0 --bin pc --match sub_007284D0
+// bin: pc
+// va: 0x007284D0
+// what: Start-up code (a static initializer): sets up the global object at 0x0082DD74 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_006273B0(int, int, int, int);
+};
+
+extern "C" char DAT_00760EC4[];
+extern "C" char sub_0072E5D0[];
+extern "C" Object DAT_0082DD74;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_007284D0(void)
+{
+    DAT_0082DD74.sub_006273B0((int)DAT_00760EC4, -1, 1, 0);
+    sub_0070276E(sub_0072E5D0);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00728500 (0x00728500, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00728500.cpp --va 0x00728500 --bin pc --match sub_00728500
+// bin: pc
+// va: 0x00728500
+// what: Start-up code (a static initializer): sets up the global object at 0x0082DDA0 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_00627490(int, int, int, int);
+};
+
+extern "C" char DAT_00760EE0[];
+extern "C" char sub_0072E5E0[];
+extern "C" Object DAT_0082DDA0;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00728500(void)
+{
+    DAT_0082DDA0.sub_00627490((int)DAT_00760EE0, -1, 1, 0);
+    sub_0070276E(sub_0072E5E0);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00728530 (0x00728530, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00728530.cpp --va 0x00728530 --bin pc --match sub_00728530
+// bin: pc
+// va: 0x00728530
+// what: Start-up code (a static initializer): sets up the global object at 0x0082DDCC and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_00627570(int, int, int, int);
+};
+
+extern "C" char DAT_00760F00[];
+extern "C" char sub_0072E5F0[];
+extern "C" Object DAT_0082DDCC;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00728530(void)
+{
+    DAT_0082DDCC.sub_00627570((int)DAT_00760F00, -1, 1, 0);
+    sub_0070276E(sub_0072E5F0);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00728560 (0x00728560, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00728560.cpp --va 0x00728560 --bin pc --match sub_00728560
+// bin: pc
+// va: 0x00728560
+// what: Start-up code (a static initializer): sets up the global object at 0x0082DDF8 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_00627650(int, int, int, int);
+};
+
+extern "C" char DAT_00760F28[];
+extern "C" char sub_0072E600[];
+extern "C" Object DAT_0082DDF8;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00728560(void)
+{
+    DAT_0082DDF8.sub_00627650((int)DAT_00760F28, -1, 1, 0);
+    sub_0070276E(sub_0072E600);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00728590 (0x00728590, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00728590.cpp --va 0x00728590 --bin pc --match sub_00728590
+// bin: pc
+// va: 0x00728590
+// what: Start-up code (a static initializer): sets up the global object at 0x0082DE24 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_00627730(int, int, int, int);
+};
+
+extern "C" char DAT_00760F4C[];
+extern "C" char sub_0072E610[];
+extern "C" Object DAT_0082DE24;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00728590(void)
+{
+    DAT_0082DE24.sub_00627730((int)DAT_00760F4C, -1, 1, 0);
+    sub_0070276E(sub_0072E610);
+}
+
+// ============================================================================
+// [VERIFIED] sub_007285C0 (0x007285C0, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_007285C0.cpp --va 0x007285C0 --bin pc --match sub_007285C0
+// bin: pc
+// va: 0x007285C0
+// what: Start-up code (a static initializer): sets up the global object at 0x0082DE50 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_00627810(int, int, int, int);
+};
+
+extern "C" char DAT_00760F68[];
+extern "C" char sub_0072E620[];
+extern "C" Object DAT_0082DE50;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_007285C0(void)
+{
+    DAT_0082DE50.sub_00627810((int)DAT_00760F68, -1, 1, 0);
+    sub_0070276E(sub_0072E620);
+}
+
+// ============================================================================
+// [VERIFIED] sub_007285F0 (0x007285F0, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_007285F0.cpp --va 0x007285F0 --bin pc --match sub_007285F0
+// bin: pc
+// va: 0x007285F0
+// what: Start-up code (a static initializer): sets up the global object at 0x0082DE7C and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_006278F0(int, int, int, int);
+};
+
+extern "C" char DAT_00760F84[];
+extern "C" char sub_0072E630[];
+extern "C" Object DAT_0082DE7C;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_007285F0(void)
+{
+    DAT_0082DE7C.sub_006278F0((int)DAT_00760F84, -1, 1, 0);
+    sub_0070276E(sub_0072E630);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00728620 (0x00728620, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00728620.cpp --va 0x00728620 --bin pc --match sub_00728620
+// bin: pc
+// va: 0x00728620
+// what: Start-up code (a static initializer): sets up the global object at 0x0082DEA8 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_006279D0(int, int, int, int);
+};
+
+extern "C" char DAT_00760FA8[];
+extern "C" char sub_0072E640[];
+extern "C" Object DAT_0082DEA8;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00728620(void)
+{
+    DAT_0082DEA8.sub_006279D0((int)DAT_00760FA8, -1, 1, 0);
+    sub_0070276E(sub_0072E640);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00728650 (0x00728650, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00728650.cpp --va 0x00728650 --bin pc --match sub_00728650
+// bin: pc
+// va: 0x00728650
+// what: Start-up code (a static initializer): sets up the global object at 0x0082DED4 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_00627B90(int, int, int, int);
+};
+
+extern "C" char DAT_00760FCC[];
+extern "C" char sub_0072E650[];
+extern "C" Object DAT_0082DED4;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00728650(void)
+{
+    DAT_0082DED4.sub_00627B90((int)DAT_00760FCC, -1, 1, 0);
+    sub_0070276E(sub_0072E650);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00728680 (0x00728680, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00728680.cpp --va 0x00728680 --bin pc --match sub_00728680
+// bin: pc
+// va: 0x00728680
+// what: Start-up code (a static initializer): sets up the global object at 0x0082DF00 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_00627AB0(int, int, int, int);
+};
+
+extern "C" char DAT_00760FE4[];
+extern "C" char sub_0072E660[];
+extern "C" Object DAT_0082DF00;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00728680(void)
+{
+    DAT_0082DF00.sub_00627AB0((int)DAT_00760FE4, -1, 1, 0);
+    sub_0070276E(sub_0072E660);
+}
+
+// ============================================================================
+// [VERIFIED] sub_007286B0 (0x007286B0, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_007286B0.cpp --va 0x007286B0 --bin pc --match sub_007286B0
+// bin: pc
+// va: 0x007286B0
+// what: Start-up code (a static initializer): sets up the global object at 0x0082DF2C and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_00627CD0(int, int, int, int);
+};
+
+extern "C" char DAT_00761014[];
+extern "C" char sub_0072E670[];
+extern "C" Object DAT_0082DF2C;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_007286B0(void)
+{
+    DAT_0082DF2C.sub_00627CD0((int)DAT_00761014, -1, 1, 0);
+    sub_0070276E(sub_0072E670);
+}
+
+// ============================================================================
+// [VERIFIED] sub_007286E0 (0x007286E0, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_007286E0.cpp --va 0x007286E0 --bin pc --match sub_007286E0
+// bin: pc
+// va: 0x007286E0
+// what: Start-up code (a static initializer): sets up the global object at 0x0082DF58 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_006291C0(int, int, int, int);
+};
+
+extern "C" char DAT_0076119C[];
+extern "C" char sub_0072E680[];
+extern "C" Object DAT_0082DF58;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_007286E0(void)
+{
+    DAT_0082DF58.sub_006291C0((int)DAT_0076119C, -1, 1, 0);
+    sub_0070276E(sub_0072E680);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00728710 (0x00728710, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00728710.cpp --va 0x00728710 --bin pc --match sub_00728710
+// bin: pc
+// va: 0x00728710
+// what: Start-up code (a static initializer): sets up the global object at 0x0082DF84 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_006292A0(int, int, int, int);
+};
+
+extern "C" char DAT_007611BC[];
+extern "C" char sub_0072E690[];
+extern "C" Object DAT_0082DF84;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00728710(void)
+{
+    DAT_0082DF84.sub_006292A0((int)DAT_007611BC, -1, 1, 0);
+    sub_0070276E(sub_0072E690);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00728740 (0x00728740, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00728740.cpp --va 0x00728740 --bin pc --match sub_00728740
+// bin: pc
+// va: 0x00728740
+// what: Start-up code (a static initializer): sets up the global object at 0x0082DFB0 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_006294C0(int, int, int, int);
+};
+
+extern "C" char DAT_007611D8[];
+extern "C" char sub_0072E6A0[];
+extern "C" Object DAT_0082DFB0;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00728740(void)
+{
+    DAT_0082DFB0.sub_006294C0((int)DAT_007611D8, -1, 1, 0);
+    sub_0070276E(sub_0072E6A0);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00728770 (0x00728770, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00728770.cpp --va 0x00728770 --bin pc --match sub_00728770
+// bin: pc
+// va: 0x00728770
+// what: Start-up code (a static initializer): sets up the global object at 0x0082DFDC and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_006295A0(int, int, int, int);
+};
+
+extern "C" char DAT_007611F0[];
+extern "C" char sub_0072E6B0[];
+extern "C" Object DAT_0082DFDC;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00728770(void)
+{
+    DAT_0082DFDC.sub_006295A0((int)DAT_007611F0, -1, 1, 0);
+    sub_0070276E(sub_0072E6B0);
+}
+
+// ============================================================================
+// [VERIFIED] sub_007287A0 (0x007287A0, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_007287A0.cpp --va 0x007287A0 --bin pc --match sub_007287A0
+// bin: pc
+// va: 0x007287A0
+// what: Start-up code (a static initializer): sets up the global object at 0x0082E008 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_00629680(int, int, int, int);
+};
+
+extern "C" char DAT_00761210[];
+extern "C" char sub_0072E6C0[];
+extern "C" Object DAT_0082E008;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_007287A0(void)
+{
+    DAT_0082E008.sub_00629680((int)DAT_00761210, -1, 1, 0);
+    sub_0070276E(sub_0072E6C0);
+}
+
+// ============================================================================
+// [VERIFIED] sub_007287D0 (0x007287D0, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_007287D0.cpp --va 0x007287D0 --bin pc --match sub_007287D0
+// bin: pc
+// va: 0x007287D0
+// what: Start-up code (a static initializer): sets up the global object at 0x0082E034 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_00629A20(int, int, int, int);
+};
+
+extern "C" char DAT_0076127C[];
+extern "C" char sub_0072E6D0[];
+extern "C" Object DAT_0082E034;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_007287D0(void)
+{
+    DAT_0082E034.sub_00629A20((int)DAT_0076127C, -1, 1, 0);
+    sub_0070276E(sub_0072E6D0);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00728800 (0x00728800, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00728800.cpp --va 0x00728800 --bin pc --match sub_00728800
+// bin: pc
+// va: 0x00728800
+// what: Start-up code (a static initializer): sets up the global object at 0x0082E060 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_00629B00(int, int, int, int);
+};
+
+extern "C" char DAT_0076129C[];
+extern "C" char sub_0072E6E0[];
+extern "C" Object DAT_0082E060;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00728800(void)
+{
+    DAT_0082E060.sub_00629B00((int)DAT_0076129C, -1, 1, 0);
+    sub_0070276E(sub_0072E6E0);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00728830 (0x00728830, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00728830.cpp --va 0x00728830 --bin pc --match sub_00728830
+// bin: pc
+// va: 0x00728830
+// what: Start-up code (a static initializer): sets up the global object at 0x0082E08C and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_00629BE0(int, int, int, int);
+};
+
+extern "C" char DAT_007612BC[];
+extern "C" char sub_0072E6F0[];
+extern "C" Object DAT_0082E08C;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00728830(void)
+{
+    DAT_0082E08C.sub_00629BE0((int)DAT_007612BC, -1, 1, 0);
+    sub_0070276E(sub_0072E6F0);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00728860 (0x00728860, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00728860.cpp --va 0x00728860 --bin pc --match sub_00728860
+// bin: pc
+// va: 0x00728860
+// what: Start-up code (a static initializer): sets up the global object at 0x0082E0B8 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_00629CC0(int, int, int, int);
+};
+
+extern "C" char DAT_007612DC[];
+extern "C" char sub_0072E700[];
+extern "C" Object DAT_0082E0B8;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00728860(void)
+{
+    DAT_0082E0B8.sub_00629CC0((int)DAT_007612DC, -1, 1, 0);
+    sub_0070276E(sub_0072E700);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00728890 (0x00728890, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00728890.cpp --va 0x00728890 --bin pc --match sub_00728890
+// bin: pc
+// va: 0x00728890
+// what: Start-up code (a static initializer): sets up the global object at 0x0082E0E4 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_006303F0(int, int, int, int);
+};
+
+extern "C" char DAT_00763498[];
+extern "C" char sub_0072E710[];
+extern "C" Object DAT_0082E0E4;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00728890(void)
+{
+    DAT_0082E0E4.sub_006303F0((int)DAT_00763498, -1, 1, 0);
+    sub_0070276E(sub_0072E710);
+}
+
+// ============================================================================
+// [VERIFIED] sub_007288C0 (0x007288C0, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_007288C0.cpp --va 0x007288C0 --bin pc --match sub_007288C0
+// bin: pc
+// va: 0x007288C0
+// what: Start-up code (a static initializer): sets up the global object at 0x0082E110 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_00630760(int, int, int, int);
+};
+
+extern "C" char DAT_0073BB40[];
+extern "C" char sub_0072E720[];
+extern "C" Object DAT_0082E110;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_007288C0(void)
+{
+    DAT_0082E110.sub_00630760((int)DAT_0073BB40, -1, 1, 0);
+    sub_0070276E(sub_0072E720);
+}
+
+// ============================================================================
+// [VERIFIED] sub_007288F0 (0x007288F0, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_007288F0.cpp --va 0x007288F0 --bin pc --match sub_007288F0
+// bin: pc
+// va: 0x007288F0
+// what: Start-up code (a static initializer): sets up the global object at 0x0082E13C and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_00630840(int, int, int, int);
+};
+
+extern "C" char DAT_007634E0[];
+extern "C" char sub_0072E730[];
+extern "C" Object DAT_0082E13C;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_007288F0(void)
+{
+    DAT_0082E13C.sub_00630840((int)DAT_007634E0, -1, 1, 0);
+    sub_0070276E(sub_0072E730);
+}
+
 // ============================================================================
 // [VERIFIED] sub_00728920 (0x00728920, 38 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -397253,11 +413614,151 @@ void __cdecl sub_00728920(void)
     DAT_0082E16C = sub_006DC230((int)DAT_00763678, 0);
 }
 
-// [TODO] 0x00728950 sub_00728950 (33 B)
-// [TODO] 0x00728980 sub_00728980 (33 B)
-// [TODO] 0x007289B0 sub_007289B0 (33 B)
-// [TODO] 0x007289E0 sub_007289E0 (33 B)
-// [TODO] 0x00728A10 sub_00728A10 (33 B)
+// ============================================================================
+// [VERIFIED] sub_00728950 (0x00728950, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00728950.cpp --va 0x00728950 --bin pc --match sub_00728950
+// bin: pc
+// va: 0x00728950
+// what: Start-up code (a static initializer): sets up the global object at 0x0082E170 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_00631050(int, int, int, int);
+};
+
+extern "C" char DAT_007636A8[];
+extern "C" char sub_0072E740[];
+extern "C" Object DAT_0082E170;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00728950(void)
+{
+    DAT_0082E170.sub_00631050((int)DAT_007636A8, -1, 1, 0);
+    sub_0070276E(sub_0072E740);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00728980 (0x00728980, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00728980.cpp --va 0x00728980 --bin pc --match sub_00728980
+// bin: pc
+// va: 0x00728980
+// what: Start-up code (a static initializer): sets up the global object at 0x0082E19C and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_006314D0(int, int, int, int);
+};
+
+extern "C" char DAT_007637C4[];
+extern "C" char sub_0072E750[];
+extern "C" Object DAT_0082E19C;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00728980(void)
+{
+    DAT_0082E19C.sub_006314D0((int)DAT_007637C4, -1, 1, 0);
+    sub_0070276E(sub_0072E750);
+}
+
+// ============================================================================
+// [VERIFIED] sub_007289B0 (0x007289B0, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_007289B0.cpp --va 0x007289B0 --bin pc --match sub_007289B0
+// bin: pc
+// va: 0x007289B0
+// what: Start-up code (a static initializer): sets up the global object at 0x0082E1D4 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_006316F0(int, int, int, int);
+};
+
+extern "C" char DAT_007638B8[];
+extern "C" char sub_0072E760[];
+extern "C" Object DAT_0082E1D4;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_007289B0(void)
+{
+    DAT_0082E1D4.sub_006316F0((int)DAT_007638B8, -1, 1, 0);
+    sub_0070276E(sub_0072E760);
+}
+
+// ============================================================================
+// [VERIFIED] sub_007289E0 (0x007289E0, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_007289E0.cpp --va 0x007289E0 --bin pc --match sub_007289E0
+// bin: pc
+// va: 0x007289E0
+// what: Start-up code (a static initializer): sets up the global object at 0x0082E200 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_006317A0(int, int, int, int);
+};
+
+extern "C" char DAT_007638CC[];
+extern "C" char sub_0072E770[];
+extern "C" Object DAT_0082E200;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_007289E0(void)
+{
+    DAT_0082E200.sub_006317A0((int)DAT_007638CC, -1, 1, 0);
+    sub_0070276E(sub_0072E770);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00728A10 (0x00728A10, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00728A10.cpp --va 0x00728A10 --bin pc --match sub_00728A10
+// bin: pc
+// va: 0x00728A10
+// what: Start-up code (a static initializer): sets up the global object at 0x0082E22C and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_00631880(int, int, int, int);
+};
+
+extern "C" char DAT_007638E4[];
+extern "C" char sub_0072E780[];
+extern "C" Object DAT_0082E22C;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00728A10(void)
+{
+    DAT_0082E22C.sub_00631880((int)DAT_007638E4, -1, 1, 0);
+    sub_0070276E(sub_0072E780);
+}
+
 // ============================================================================
 // [VERIFIED] sub_00728A40 (0x00728A40, 21 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -397354,8 +413855,64 @@ void __cdecl sub_00728AC0(void)
 }
 
 // [TODO] 0x00728AE0 sub_00728AE0 (22 B)
-// [TODO] 0x00728B00 sub_00728B00 (33 B)
-// [TODO] 0x00728B30 sub_00728B30 (33 B)
+// ============================================================================
+// [VERIFIED] sub_00728B00 (0x00728B00, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00728B00.cpp --va 0x00728B00 --bin pc --match sub_00728B00
+// bin: pc
+// va: 0x00728B00
+// what: Start-up code (a static initializer): sets up the global object at 0x0082E33C and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_00634D40(int, int, int, int);
+};
+
+extern "C" char DAT_007641F0[];
+extern "C" char sub_0072E790[];
+extern "C" Object DAT_0082E33C;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00728B00(void)
+{
+    DAT_0082E33C.sub_00634D40((int)DAT_007641F0, -1, 1, 0);
+    sub_0070276E(sub_0072E790);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00728B30 (0x00728B30, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00728B30.cpp --va 0x00728B30 --bin pc --match sub_00728B30
+// bin: pc
+// va: 0x00728B30
+// what: Start-up code (a static initializer): sets up the global object at 0x0082E378 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_00634ED0(int, int, int, int);
+};
+
+extern "C" char DAT_00764214[];
+extern "C" char sub_0072E7A0[];
+extern "C" Object DAT_0082E378;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00728B30(void)
+{
+    DAT_0082E378.sub_00634ED0((int)DAT_00764214, -1, 1, 0);
+    sub_0070276E(sub_0072E7A0);
+}
+
 // ============================================================================
 // [VERIFIED] sub_00728B60 (0x00728B60, 32 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -397387,10 +413944,94 @@ void __cdecl sub_00728B60(void)
     DAT_0082E3A4.sub_00491760((int)DAT_007E9E24, (int)DAT_007E9E10, (int)sub_00634E20, 0, 5, 5);
 }
 
-// [TODO] 0x00728B80 sub_00728B80 (33 B)
-// [TODO] 0x00728BB0 sub_00728BB0 (33 B)
+// ============================================================================
+// [VERIFIED] sub_00728B80 (0x00728B80, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00728B80.cpp --va 0x00728B80 --bin pc --match sub_00728B80
+// bin: pc
+// va: 0x00728B80
+// what: Start-up code (a static initializer): sets up the global object at 0x0082E3D0 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_00635030(int, int, int, int);
+};
+
+extern "C" char DAT_00764240[];
+extern "C" char sub_0072E7B0[];
+extern "C" Object DAT_0082E3D0;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00728B80(void)
+{
+    DAT_0082E3D0.sub_00635030((int)DAT_00764240, -1, 1, 0);
+    sub_0070276E(sub_0072E7B0);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00728BB0 (0x00728BB0, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00728BB0.cpp --va 0x00728BB0 --bin pc --match sub_00728BB0
+// bin: pc
+// va: 0x00728BB0
+// what: Start-up code (a static initializer): sets up the global object at 0x0082E3FC and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_00635100(int, int, int, int);
+};
+
+extern "C" char DAT_00764260[];
+extern "C" char sub_0072E7C0[];
+extern "C" Object DAT_0082E3FC;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00728BB0(void)
+{
+    DAT_0082E3FC.sub_00635100((int)DAT_00764260, -1, 1, 0);
+    sub_0070276E(sub_0072E7C0);
+}
+
 // [TODO] 0x00728BE0 sub_00728BE0 (32 B)
-// [TODO] 0x00728C00 sub_00728C00 (33 B)
+// ============================================================================
+// [VERIFIED] sub_00728C00 (0x00728C00, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00728C00.cpp --va 0x00728C00 --bin pc --match sub_00728C00
+// bin: pc
+// va: 0x00728C00
+// what: Start-up code (a static initializer): sets up the global object at 0x0082E438 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_006359C0(int, int, int, int);
+};
+
+extern "C" char DAT_00764314[];
+extern "C" char sub_0072E7D0[];
+extern "C" Object DAT_0082E438;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00728C00(void)
+{
+    DAT_0082E438.sub_006359C0((int)DAT_00764314, -1, 1, 0);
+    sub_0070276E(sub_0072E7D0);
+}
+
 // ============================================================================
 // [VERIFIED] sub_00728C30 (0x00728C30, 32 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -398383,9 +415024,93 @@ void __cdecl sub_00729010(void)
     DAT_0082E9B8.sub_004917B0((int)DAT_007EA320, (int)DAT_007EA314, (int)sub_006354C0, 0, 2, 2);
 }
 
-// [TODO] 0x00729030 sub_00729030 (33 B)
-// [TODO] 0x00729060 sub_00729060 (33 B)
-// [TODO] 0x00729090 sub_00729090 (33 B)
+// ============================================================================
+// [VERIFIED] sub_00729030 (0x00729030, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00729030.cpp --va 0x00729030 --bin pc --match sub_00729030
+// bin: pc
+// va: 0x00729030
+// what: Start-up code (a static initializer): sets up the global object at 0x0082E9E4 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_00636130(int, int, int, int);
+};
+
+extern "C" char DAT_0073CF84[];
+extern "C" char sub_0072E7E0[];
+extern "C" Object DAT_0082E9E4;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00729030(void)
+{
+    DAT_0082E9E4.sub_00636130((int)DAT_0073CF84, -1, 1, 0);
+    sub_0070276E(sub_0072E7E0);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00729060 (0x00729060, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00729060.cpp --va 0x00729060 --bin pc --match sub_00729060
+// bin: pc
+// va: 0x00729060
+// what: Start-up code (a static initializer): sets up the global object at 0x0082EA10 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_006361E0(int, int, int, int);
+};
+
+extern "C" char DAT_0073D008[];
+extern "C" char sub_0072E7F0[];
+extern "C" Object DAT_0082EA10;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00729060(void)
+{
+    DAT_0082EA10.sub_006361E0((int)DAT_0073D008, -1, 1, 0);
+    sub_0070276E(sub_0072E7F0);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00729090 (0x00729090, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00729090.cpp --va 0x00729090 --bin pc --match sub_00729090
+// bin: pc
+// va: 0x00729090
+// what: Start-up code (a static initializer): sets up the global object at 0x0082EA3C and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_006362C0(int, int, int, int);
+};
+
+extern "C" char DAT_0073D010[];
+extern "C" char sub_0072E800[];
+extern "C" Object DAT_0082EA3C;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00729090(void)
+{
+    DAT_0082EA3C.sub_006362C0((int)DAT_0073D010, -1, 1, 0);
+    sub_0070276E(sub_0072E800);
+}
+
 // ============================================================================
 // [VERIFIED] sub_007290C0 (0x007290C0, 21 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -398481,16 +415206,228 @@ void __cdecl sub_00729140(void)
     DAT_0082EBD0 = sub_006DC230((int)DAT_00764BDC, 0);
 }
 
-// [TODO] 0x00729160 sub_00729160 (33 B)
-// [TODO] 0x00729190 sub_00729190 (33 B)
-// [TODO] 0x007291C0 sub_007291C0 (33 B)
-// [TODO] 0x007291F0 sub_007291F0 (33 B)
-// [TODO] 0x00729220 sub_00729220 (33 B)
+// ============================================================================
+// [VERIFIED] sub_00729160 (0x00729160, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00729160.cpp --va 0x00729160 --bin pc --match sub_00729160
+// bin: pc
+// va: 0x00729160
+// what: Start-up code (a static initializer): sets up the global object at 0x0082EBD4 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_0063C5B0(int, int, int, int);
+};
+
+extern "C" char DAT_00764C24[];
+extern "C" char sub_0072E810[];
+extern "C" Object DAT_0082EBD4;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00729160(void)
+{
+    DAT_0082EBD4.sub_0063C5B0((int)DAT_00764C24, -1, 1, 0);
+    sub_0070276E(sub_0072E810);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00729190 (0x00729190, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00729190.cpp --va 0x00729190 --bin pc --match sub_00729190
+// bin: pc
+// va: 0x00729190
+// what: Start-up code (a static initializer): sets up the global object at 0x0082EC00 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_0063C690(int, int, int, int);
+};
+
+extern "C" char DAT_00764C3C[];
+extern "C" char sub_0072E820[];
+extern "C" Object DAT_0082EC00;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00729190(void)
+{
+    DAT_0082EC00.sub_0063C690((int)DAT_00764C3C, -1, 1, 0);
+    sub_0070276E(sub_0072E820);
+}
+
+// ============================================================================
+// [VERIFIED] sub_007291C0 (0x007291C0, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_007291C0.cpp --va 0x007291C0 --bin pc --match sub_007291C0
+// bin: pc
+// va: 0x007291C0
+// what: Start-up code (a static initializer): sets up the global object at 0x0082EC2C and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_0063C770(int, int, int, int);
+};
+
+extern "C" char DAT_00764C58[];
+extern "C" char sub_0072E830[];
+extern "C" Object DAT_0082EC2C;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_007291C0(void)
+{
+    DAT_0082EC2C.sub_0063C770((int)DAT_00764C58, -1, 1, 0);
+    sub_0070276E(sub_0072E830);
+}
+
+// ============================================================================
+// [VERIFIED] sub_007291F0 (0x007291F0, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_007291F0.cpp --va 0x007291F0 --bin pc --match sub_007291F0
+// bin: pc
+// va: 0x007291F0
+// what: Start-up code (a static initializer): sets up the global object at 0x0082EC58 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_0063CB50(int, int, int, int);
+};
+
+extern "C" char DAT_00764D08[];
+extern "C" char sub_0072E840[];
+extern "C" Object DAT_0082EC58;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_007291F0(void)
+{
+    DAT_0082EC58.sub_0063CB50((int)DAT_00764D08, -1, 1, 0);
+    sub_0070276E(sub_0072E840);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00729220 (0x00729220, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00729220.cpp --va 0x00729220 --bin pc --match sub_00729220
+// bin: pc
+// va: 0x00729220
+// what: Start-up code (a static initializer): sets up the global object at 0x0082EC84 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_0063CC20(int, int, int, int);
+};
+
+extern "C" char DAT_00764D2C[];
+extern "C" char sub_0072E850[];
+extern "C" Object DAT_0082EC84;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00729220(void)
+{
+    DAT_0082EC84.sub_0063CC20((int)DAT_00764D2C, -1, 1, 0);
+    sub_0070276E(sub_0072E850);
+}
+
 // [TODO] 0x00729250 sub_00729250 (628 B)
-// [TODO] 0x007294D0 sub_007294D0 (11 B)
-// [TODO] 0x007294E0 sub_007294E0 (11 B)
-// [TODO] 0x007294F0 sub_007294F0 (11 B)
-// [TODO] 0x00729500 sub_00729500 (11 B)
+// ============================================================================
+// [VERIFIED] sub_007294D0 (0x007294D0, 11 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Sets the global at 0x0082ED48 to 0x3E800000.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_007294D0.cpp --va 0x007294D0 --bin pc --match sub_007294D0
+// bin: pc
+// va: 0x007294D0
+// what: Sets the global at 0x0082ED48 to 0x3E800000.
+// unit: not known; a function this small reads the same under both PC rows
+// tool: claude-fable-5-2
+
+extern int DAT_0082ED48;
+
+void __cdecl sub_007294D0()
+{
+    DAT_0082ED48 = 0x3E800000;
+}
+
+// ============================================================================
+// [VERIFIED] sub_007294E0 (0x007294E0, 11 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Sets the global at 0x0082ED4C to 0x3DB05B06.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_007294E0.cpp --va 0x007294E0 --bin pc --match sub_007294E0
+// bin: pc
+// va: 0x007294E0
+// what: Sets the global at 0x0082ED4C to 0x3DB05B06.
+// unit: not known; a function this small reads the same under both PC rows
+// tool: claude-fable-5-2
+
+extern int DAT_0082ED4C;
+
+void __cdecl sub_007294E0()
+{
+    DAT_0082ED4C = 0x3DB05B06;
+}
+
+// ============================================================================
+// [VERIFIED] sub_007294F0 (0x007294F0, 11 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Sets the global at 0x0082ED50 to 0x4139CE74.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_007294F0.cpp --va 0x007294F0 --bin pc --match sub_007294F0
+// bin: pc
+// va: 0x007294F0
+// what: Sets the global at 0x0082ED50 to 0x4139CE74.
+// unit: not known; a function this small reads the same under both PC rows
+// tool: claude-fable-5-2
+
+extern int DAT_0082ED50;
+
+void __cdecl sub_007294F0()
+{
+    DAT_0082ED50 = 0x4139CE74;
+}
+
+// ============================================================================
+// [VERIFIED] sub_00729500 (0x00729500, 11 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Sets the global at 0x0082ED54 to 0x3E000000.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00729500.cpp --va 0x00729500 --bin pc --match sub_00729500
+// bin: pc
+// va: 0x00729500
+// what: Sets the global at 0x0082ED54 to 0x3E000000.
+// unit: not known; a function this small reads the same under both PC rows
+// tool: claude-fable-5-2
+
+extern int DAT_0082ED54;
+
+void __cdecl sub_00729500()
+{
+    DAT_0082ED54 = 0x3E000000;
+}
+
 // ============================================================================
 // [VERIFIED] sub_00729510 (0x00729510, 33 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -398617,7 +415554,35 @@ void __cdecl sub_00729B30(void)
     DAT_0082F4D0.sub_004374C0(50, 36, 29, 83, 3, (int)DAT_00765C90, (int)sub_00641910, 80, 0, 0);
 }
 
-// [TODO] 0x00729B60 sub_00729B60 (33 B)
+// ============================================================================
+// [VERIFIED] sub_00729B60 (0x00729B60, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00729B60.cpp --va 0x00729B60 --bin pc --match sub_00729B60
+// bin: pc
+// va: 0x00729B60
+// what: Start-up code (a static initializer): sets up the global object at 0x0082F624 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_00641CC0(int, int, int, int);
+};
+
+extern "C" char DAT_00765088[];
+extern "C" char sub_0072E860[];
+extern "C" Object DAT_0082F624;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00729B60(void)
+{
+    DAT_0082F624.sub_00641CC0((int)DAT_00765088, -1, 1, 0);
+    sub_0070276E(sub_0072E860);
+}
+
 // ============================================================================
 // [VERIFIED] sub_00729B90 (0x00729B90, 32 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -398680,7 +415645,35 @@ void __cdecl sub_00729BB0(void)
     DAT_0082F67C.sub_00491670((int)DAT_007EB0B0, (int)DAT_007EB0A0, (int)sub_00641BF0, 0, 4, 4);
 }
 
-// [TODO] 0x00729BD0 sub_00729BD0 (33 B)
+// ============================================================================
+// [VERIFIED] sub_00729BD0 (0x00729BD0, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00729BD0.cpp --va 0x00729BD0 --bin pc --match sub_00729BD0
+// bin: pc
+// va: 0x00729BD0
+// what: Start-up code (a static initializer): sets up the global object at 0x0082F6A8 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_00641F90(int, int, int, int);
+};
+
+extern "C" char DAT_00765CD4[];
+extern "C" char sub_0072E870[];
+extern "C" Object DAT_0082F6A8;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_00729BD0(void)
+{
+    DAT_0082F6A8.sub_00641F90((int)DAT_00765CD4, -1, 1, 0);
+    sub_0070276E(sub_0072E870);
+}
+
 // ============================================================================
 // [VERIFIED] sub_00729C00 (0x00729C00, 29 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -399911,8 +416904,64 @@ void __cdecl sub_0072A100(void)
     DAT_0082FDB4.sub_00491760(0, (int)DAT_007EB658, (int)sub_006425C0, 0, 2, 2);
 }
 
-// [TODO] 0x0072A120 sub_0072A120 (33 B)
-// [TODO] 0x0072A150 sub_0072A150 (33 B)
+// ============================================================================
+// [VERIFIED] sub_0072A120 (0x0072A120, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_0072A120.cpp --va 0x0072A120 --bin pc --match sub_0072A120
+// bin: pc
+// va: 0x0072A120
+// what: Start-up code (a static initializer): sets up the global object at 0x0082FDE0 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_00642650(int, int, int, int);
+};
+
+extern "C" char DAT_00765D04[];
+extern "C" char sub_0072E880[];
+extern "C" Object DAT_0082FDE0;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_0072A120(void)
+{
+    DAT_0082FDE0.sub_00642650((int)DAT_00765D04, -1, 1, 0);
+    sub_0070276E(sub_0072E880);
+}
+
+// ============================================================================
+// [VERIFIED] sub_0072A150 (0x0072A150, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_0072A150.cpp --va 0x0072A150 --bin pc --match sub_0072A150
+// bin: pc
+// va: 0x0072A150
+// what: Start-up code (a static initializer): sets up the global object at 0x0082FE0C and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_00642740(int, int, int, int);
+};
+
+extern "C" char DAT_00765D28[];
+extern "C" char sub_0072E890[];
+extern "C" Object DAT_0082FE0C;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_0072A150(void)
+{
+    DAT_0082FE0C.sub_00642740((int)DAT_00765D28, -1, 1, 0);
+    sub_0070276E(sub_0072E890);
+}
+
 // ============================================================================
 // [VERIFIED] sub_0072A180 (0x0072A180, 21 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -400445,7 +417494,35 @@ void __cdecl sub_0072A4E0(void)
     DAT_0082FF14 = sub_006DC230((int)DAT_0074E488, 0);
 }
 
-// [TODO] 0x0072A500 sub_0072A500 (33 B)
+// ============================================================================
+// [VERIFIED] sub_0072A500 (0x0072A500, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A380 (PC 0x0071A380), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_0072A500.cpp --va 0x0072A500 --bin pc --match sub_0072A500
+// bin: pc
+// va: 0x0072A500
+// what: Start-up code (a static initializer): sets up the global object at 0x0082FF24 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_00643310(int, int, int, int);
+};
+
+extern "C" char DAT_00766024[];
+extern "C" char sub_0072E8A0[];
+extern "C" Object DAT_0082FF24;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_0072A500(void)
+{
+    DAT_0082FF24.sub_00643310((int)DAT_00766024, -1, 1, 0);
+    sub_0070276E(sub_0072E8A0);
+}
+
 // ============================================================================
 // [VERIFIED] sub_0072A530 (0x0072A530, 29 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -400784,8 +417861,68 @@ void __cdecl sub_0072A670(void)
     DAT_00830418 = sub_006683B0(DAT_007EB8E4);
 }
 
-// [TODO] 0x0072A690 sub_0072A690 (37 B)
-// [TODO] 0x0072A6C0 sub_0072A6C0 (37 B)
+// ============================================================================
+// [VERIFIED] sub_0072A690 (0x0072A690, 37 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_00719ED0 (PC 0x00719ED0), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_0072A690.cpp --va 0x0072A690 --bin pc --match sub_0072A690
+// bin: pc
+// va: 0x0072A690
+// what: Start-up code (a static initializer): sets up the global object at 0x00830430 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_00645490(int, int, int);
+};
+
+extern "C" char DAT_00766748[];
+extern "C" char sub_00645450[];
+extern "C" char sub_006E6420[];
+extern "C" char sub_0072E920[];
+extern "C" Object DAT_00830430;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_0072A690(void)
+{
+    DAT_00830430.sub_00645490((int)DAT_00766748, (int)sub_006E6420, (int)sub_00645450);
+    sub_0070276E(sub_0072E920);
+}
+
+// ============================================================================
+// [VERIFIED] sub_0072A6C0 (0x0072A6C0, 37 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_00719ED0 (PC 0x00719ED0), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_0072A6C0.cpp --va 0x0072A6C0 --bin pc --match sub_0072A6C0
+// bin: pc
+// va: 0x0072A6C0
+// what: Start-up code (a static initializer): sets up the global object at 0x00830424 and registers its clean-up for exit.
+// unit: not known; start-up stub, same text under both PC rows
+// tool: claude-fable-5-2
+
+struct Object
+{
+    void sub_00645490(int, int, int);
+};
+
+extern "C" char DAT_00766754[];
+extern "C" char sub_00645470[];
+extern "C" char sub_0041D400[];
+extern "C" char sub_0072E910[];
+extern "C" Object DAT_00830424;
+extern "C" int __cdecl sub_0070276E(void* function);
+
+void __cdecl sub_0072A6C0(void)
+{
+    DAT_00830424.sub_00645490((int)DAT_00766754, (int)sub_0041D400, (int)sub_00645470);
+    sub_0070276E(sub_0072E910);
+}
+
 // ============================================================================
 // [VERIFIED] sub_0072A6F0 (0x0072A6F0, 20 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4

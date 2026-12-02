@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/pddiBaseContext.cpp (2 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/pddiBaseContext.cpp (14 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 2 of 20 functions matched (10.00%). NOT COMPLETE YET.
-// The 18 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 14 of 20 functions matched (70.00%). NOT COMPLETE YET.
+// The 6 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -174,6 +174,390 @@ void pddiBaseContext::vfunc_05()
     m_Field11C = 0;
 }
 
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::pddiBaseContext::vfunc_43 (0x00659410, 19 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Stores its argument at +0x3E4 of the object the member at +0x154 points to.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00659410.cpp --va 0x00659410 --bin pc --match sub_00659410
+// bin: pc
+// va: 0x00659410
+// what: Stores its argument at +0x3E4 of the object the member at +0x154 points to.
+// unit: not known; a function this small reads the same under both PC rows
+// tool: claude-fable-5-2
+
+class Class_00659410_Target
+{
+public:
+    char m_Pad00[0x3E4];
+    int m_Field3E4;
+};
+
+class Class_00659410
+{
+public:
+    char m_Pad00[0x154];
+    Class_00659410_Target* m_Field154;
+    void sub_00659410(int value);
+};
+
+void Class_00659410::sub_00659410(int value)
+{
+    m_Field154->m_Field3E4 = value;
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::pddiBaseContext::vfunc_62 (0x00659B00, 16 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Stores its argument at +0x4 of the object the member at +0x150 points to.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00659B00.cpp --va 0x00659B00 --bin pc --match sub_00659B00
+// bin: pc
+// va: 0x00659B00
+// what: Stores its argument at +0x4 of the object the member at +0x150 points to.
+// unit: not known; a function this small reads the same under both PC rows
+// tool: claude-fable-5-2
+
+class Class_00659B00_Target
+{
+public:
+    char m_Pad00[0x4];
+    int m_Field04;
+};
+
+class Class_00659B00
+{
+public:
+    char m_Pad00[0x150];
+    Class_00659B00_Target* m_Field150;
+    void sub_00659B00(int value);
+};
+
+void Class_00659B00::sub_00659B00(int value)
+{
+    m_Field150->m_Field04 = value;
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::pddiBaseContext::vfunc_66 (0x00659BB0, 16 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Stores its one-byte argument at +0x8 of the object the member at +0x150 points to.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00659BB0.cpp --va 0x00659BB0 --bin pc --match sub_00659BB0
+// bin: pc
+// va: 0x00659BB0
+// what: Stores its one-byte argument at +0x8 of the object the member at +0x150 points to.
+// unit: not known; a function this small reads the same under both PC rows
+// tool: claude-fable-5-2
+
+class Class_00659BB0_Target
+{
+public:
+    char m_Pad00[0x8];
+    bool m_Field08;
+};
+
+class Class_00659BB0
+{
+public:
+    char m_Pad00[0x150];
+    Class_00659BB0_Target* m_Field150;
+    void sub_00659BB0(bool value);
+};
+
+void Class_00659BB0::sub_00659BB0(bool value)
+{
+    m_Field150->m_Field08 = value;
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::pddiBaseContext::vfunc_68 (0x00659BD0, 16 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Stores its argument at +0xC of the object the member at +0x150 points to.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00659BD0.cpp --va 0x00659BD0 --bin pc --match sub_00659BD0
+// bin: pc
+// va: 0x00659BD0
+// what: Stores its argument at +0xC of the object the member at +0x150 points to.
+// unit: not known; a function this small reads the same under both PC rows
+// tool: claude-fable-5-2
+
+class Class_00659BD0_Target
+{
+public:
+    char m_Pad00[0xC];
+    int m_Field0C;
+};
+
+class Class_00659BD0
+{
+public:
+    char m_Pad00[0x150];
+    Class_00659BD0_Target* m_Field150;
+    void sub_00659BD0(int value);
+};
+
+void Class_00659BD0::sub_00659BD0(int value)
+{
+    m_Field150->m_Field0C = value;
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::pddiBaseContext::vfunc_70 (0x00659BF0, 16 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Stores its one-byte argument at +0x10 of the object the member at +0x150 points to.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00659BF0.cpp --va 0x00659BF0 --bin pc --match sub_00659BF0
+// bin: pc
+// va: 0x00659BF0
+// what: Stores its one-byte argument at +0x10 of the object the member at +0x150 points to.
+// unit: not known; a function this small reads the same under both PC rows
+// tool: claude-fable-5-2
+
+class Class_00659BF0_Target
+{
+public:
+    char m_Pad00[0x10];
+    bool m_Field10;
+};
+
+class Class_00659BF0
+{
+public:
+    char m_Pad00[0x150];
+    Class_00659BF0_Target* m_Field150;
+    void sub_00659BF0(bool value);
+};
+
+void Class_00659BF0::sub_00659BF0(bool value)
+{
+    m_Field150->m_Field10 = value;
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::pddiBaseContext::vfunc_72 (0x00659C10, 16 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Stores its one-byte argument at +0x4 of the object the member at +0x15C points to.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00659C10.cpp --va 0x00659C10 --bin pc --match sub_00659C10
+// bin: pc
+// va: 0x00659C10
+// what: Stores its one-byte argument at +0x4 of the object the member at +0x15C points to.
+// unit: not known; a function this small reads the same under both PC rows
+// tool: claude-fable-5-2
+
+class Class_00659C10_Target
+{
+public:
+    char m_Pad00[0x4];
+    bool m_Field04;
+};
+
+class Class_00659C10
+{
+public:
+    char m_Pad00[0x15C];
+    Class_00659C10_Target* m_Field15C;
+    void sub_00659C10(bool value);
+};
+
+void Class_00659C10::sub_00659C10(bool value)
+{
+    m_Field15C->m_Field04 = value;
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::pddiBaseContext::vfunc_74 (0x00659C30, 16 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Stores its argument at +0x8 of the object the member at +0x15C points to.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00659C30.cpp --va 0x00659C30 --bin pc --match sub_00659C30
+// bin: pc
+// va: 0x00659C30
+// what: Stores its argument at +0x8 of the object the member at +0x15C points to.
+// unit: not known; a function this small reads the same under both PC rows
+// tool: claude-fable-5-2
+
+class Class_00659C30_Target
+{
+public:
+    char m_Pad00[0x8];
+    int m_Field08;
+};
+
+class Class_00659C30
+{
+public:
+    char m_Pad00[0x15C];
+    Class_00659C30_Target* m_Field15C;
+    void sub_00659C30(int value);
+};
+
+void Class_00659C30::sub_00659C30(int value)
+{
+    m_Field15C->m_Field08 = value;
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::pddiBaseContext::vfunc_76 (0x00659C50, 16 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Stores its argument at +0xC of the object the member at +0x15C points to.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00659C50.cpp --va 0x00659C50 --bin pc --match sub_00659C50
+// bin: pc
+// va: 0x00659C50
+// what: Stores its argument at +0xC of the object the member at +0x15C points to.
+// unit: not known; a function this small reads the same under both PC rows
+// tool: claude-fable-5-2
+
+class Class_00659C50_Target
+{
+public:
+    char m_Pad00[0xC];
+    int m_Field0C;
+};
+
+class Class_00659C50
+{
+public:
+    char m_Pad00[0x15C];
+    Class_00659C50_Target* m_Field15C;
+    void sub_00659C50(int value);
+};
+
+void Class_00659C50::sub_00659C50(int value)
+{
+    m_Field15C->m_Field0C = value;
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::pddiBaseContext::vfunc_78 (0x00659C70, 16 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Stores its argument at +0x10 of the object the member at +0x15C points to.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00659C70.cpp --va 0x00659C70 --bin pc --match sub_00659C70
+// bin: pc
+// va: 0x00659C70
+// what: Stores its argument at +0x10 of the object the member at +0x15C points to.
+// unit: not known; a function this small reads the same under both PC rows
+// tool: claude-fable-5-2
+
+class Class_00659C70_Target
+{
+public:
+    char m_Pad00[0x10];
+    int m_Field10;
+};
+
+class Class_00659C70
+{
+public:
+    char m_Pad00[0x15C];
+    Class_00659C70_Target* m_Field15C;
+    void sub_00659C70(int value);
+};
+
+void Class_00659C70::sub_00659C70(int value)
+{
+    m_Field15C->m_Field10 = value;
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::pddiBaseContext::vfunc_80 (0x00659C90, 16 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Stores its argument at +0x14 of the object the member at +0x15C points to.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00659C90.cpp --va 0x00659C90 --bin pc --match sub_00659C90
+// bin: pc
+// va: 0x00659C90
+// what: Stores its argument at +0x14 of the object the member at +0x15C points to.
+// unit: not known; a function this small reads the same under both PC rows
+// tool: claude-fable-5-2
+
+class Class_00659C90_Target
+{
+public:
+    char m_Pad00[0x14];
+    int m_Field14;
+};
+
+class Class_00659C90
+{
+public:
+    char m_Pad00[0x15C];
+    Class_00659C90_Target* m_Field15C;
+    void sub_00659C90(int value);
+};
+
+void Class_00659C90::sub_00659C90(int value)
+{
+    m_Field15C->m_Field14 = value;
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::pddiBaseContext::vfunc_84 (0x00659D10, 16 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Stores its argument at +0x14 of the object the member at +0x150 points to.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00659D10.cpp --va 0x00659D10 --bin pc --match sub_00659D10
+// bin: pc
+// va: 0x00659D10
+// what: Stores its argument at +0x14 of the object the member at +0x150 points to.
+// unit: not known; a function this small reads the same under both PC rows
+// tool: claude-fable-5-2
+
+class Class_00659D10_Target
+{
+public:
+    char m_Pad00[0x14];
+    int m_Field14;
+};
+
+class Class_00659D10
+{
+public:
+    char m_Pad00[0x150];
+    Class_00659D10_Target* m_Field150;
+    void sub_00659D10(int value);
+};
+
+void Class_00659D10::sub_00659D10(int value)
+{
+    m_Field150->m_Field14 = value;
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::pddiBaseContext::vfunc_86 (0x00659D30, 16 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Stores its one-byte argument at +0x4 of the object the member at +0x158 points to.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00659D30.cpp --va 0x00659D30 --bin pc --match sub_00659D30
+// bin: pc
+// va: 0x00659D30
+// what: Stores its one-byte argument at +0x4 of the object the member at +0x158 points to.
+// unit: not known; a function this small reads the same under both PC rows
+// tool: claude-fable-5-2
+
+class Class_00659D30_Target
+{
+public:
+    char m_Pad00[0x4];
+    bool m_Field04;
+};
+
+class Class_00659D30
+{
+public:
+    char m_Pad00[0x158];
+    Class_00659D30_Target* m_Field158;
+    void sub_00659D30(bool value);
+};
+
+void Class_00659D30::sub_00659D30(bool value)
+{
+    m_Field158->m_Field04 = value;
 }
 
 // ============================================================================

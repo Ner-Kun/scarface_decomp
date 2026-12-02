@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AITask_IdleChatInitiate.cpp (10 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AITask_IdleChatInitiate.cpp (11 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 10 of 14 functions matched (71.43%). NOT COMPLETE YET.
-// The 4 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 11 of 14 functions matched (78.57%). NOT COMPLETE YET.
+// The 3 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -139,6 +139,25 @@ AITask_IdleChatInitiate* AITask_IdleChatInitiate::vfunc_01(int a1)
         sub_0043CE70((int)this);
     }
     return this;
+}
+
+// ============================================================================
+// [VERIFIED] AITask_IdleChatInitiate::vfunc_49 (0x00532F60, 8 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Adds 1 to the global at 0x00824A48.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00532F60.cpp --va 0x00532F60 --bin pc --match sub_00532F60
+// bin: pc
+// va: 0x00532F60
+// what: Adds 1 to the global at 0x00824A48.
+// unit: not known; a function this small reads the same under both PC rows
+// tool: claude-fable-5-2
+
+extern int DAT_00824A48;
+
+void __cdecl sub_00532F60()
+{
+    DAT_00824A48 += 1;
 }
 
 // ============================================================================

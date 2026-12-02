@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/d3dExtFramebufferEffects.cpp (8 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/d3dExtFramebufferEffects.cpp (10 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 8 of 17 functions matched (47.06%). NOT COMPLETE YET.
-// The 9 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 10 of 17 functions matched (58.82%). NOT COMPLETE YET.
+// The 7 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -270,6 +270,56 @@ int d3dExtFramebufferEffects::vfunc_10(int a1, int a2, int a3)
     return a2;
 }
 
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::d3dExtFramebufferEffects::vfunc_12 (0x0064A040, 13 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Stores its one-byte argument in the member at +0xD9.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0064A040.cpp --va 0x0064A040 --bin pc --match sub_0064A040
+// bin: pc
+// va: 0x0064A040
+// what: Stores its one-byte argument in the member at +0xD9.
+// unit: not known; a function this small reads the same under both PC rows
+// tool: claude-fable-5-2
+
+class Class_0064A040
+{
+public:
+    char m_Pad00[0xD9];
+    bool m_FieldD9;
+    void sub_0064A040(bool value);
+};
+
+void Class_0064A040::sub_0064A040(bool value)
+{
+    m_FieldD9 = value;
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::d3dExtFramebufferEffects::vfunc_15 (0x0064A050, 13 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Stores its one-byte argument in the member at +0x13C.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0064A050.cpp --va 0x0064A050 --bin pc --match sub_0064A050
+// bin: pc
+// va: 0x0064A050
+// what: Stores its one-byte argument in the member at +0x13C.
+// unit: not known; a function this small reads the same under both PC rows
+// tool: claude-fable-5-2
+
+class Class_0064A050
+{
+public:
+    char m_Pad00[0x13C];
+    bool m_Field13C;
+    void sub_0064A050(bool value);
+};
+
+void Class_0064A050::sub_0064A050(bool value)
+{
+    m_Field13C = value;
 }
 
 // ============================================================================

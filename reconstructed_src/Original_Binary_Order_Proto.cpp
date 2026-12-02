@@ -1,8 +1,8 @@
 // ============================================================================
 // SCARFACE: THE WORLD IS YOURS — April 2006 prototype game.xbe, every function in address order
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 11,748 of 21,834 functions matched (53.81%). NOT COMPLETE YET.
-// The 10,086 still to do are listed in their place below as "// [TODO] address name (size)"
+// PROGRESS: 11,791 of 21,834 functions matched (54.00%). NOT COMPLETE YET.
+// The 10,043 still to do are listed in their place below as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -4469,7 +4469,32 @@ template <> void ConcreteClassRep<ActionMap>::vfunc_02()
     sub_0001E860();
 }
 
-// [TODO] 0x0001E900 sub_0001E900 (23 B)
+// ============================================================================
+// [VERIFIED] sub_0001E900 (0x0001E900, 23 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_00642300 (PC 0x00642300), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_0001E900.cpp --va 0x0001E900 --bin pc --match 'MGM_VisibilitySetTimeToEscapeCops'
+// bin: pc
+// va: 0x0001E900
+// what: Script command MGM_VisibilitySetTimeToEscapeCops: turns its text argument into a number (0x99E50) and hands it to 0x21F9E0.
+// how: twin
+// unit: byte twin of xb 0x00222BC0 (xb_00222BC0): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Fable 5.2 (from the bytes, by its verified twin) (the xb match), carried over by port_twins.py
+
+extern "C" double __cdecl sub_0008E890(const char* text);  // text to number
+extern "C" void __cdecl sub_0001D560(float value);
+
+namespace Script {
+
+void __cdecl MGM_VisibilitySetTimeToEscapeCops(int a1, int argc, const char** argv)
+{
+    sub_0001D560((float)sub_0008E890(argv[1]));
+}
+
+}
+
 // ============================================================================
 // [VERIFIED] sub_0001E920 (0x0001E920, 21 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
@@ -11674,7 +11699,38 @@ int Class_00024450::sub_00024450(int a1)
     return r_eax;
 }
 
-// [TODO] 0x00024490 sub_00024490 (35 B)
+// ============================================================================
+// [VERIFIED] sub_00024490 (0x00024490, 35 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_0043BFA0 (PC 0x0043BFA0), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00024490.cpp --va 0x00024490 --bin pc --match 'Graph_AddKey'
+// bin: pc
+// va: 0x00024490
+// what: Script command Graph_AddKey: turns its third text argument into a number and hands it to 0x26720 of the object.
+// how: twin
+// unit: same source as xb 0x00026820 (xb_00026820): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Fable 5.2 (from the bytes, by its verified twin) (the xb match), carried over by port_twins.py
+
+extern "C" double __cdecl sub_0008E890(const char* text);  // text to number
+
+class Class_00024390
+{
+public:
+    void sub_00024390(float value);
+};
+
+namespace Script {
+
+void __cdecl Graph_AddKey(Class_00024390* object, int argc, const char** argv)
+{
+    float value = (float)sub_0008E890(argv[2]);
+    object->sub_00024390(value);
+}
+
+}
+
 // ============================================================================
 // [VERIFIED] sub_000244C0 (0x000244C0, 27 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -18389,7 +18445,43 @@ void __cdecl sub_0002B360(Object* object)
 }
 
 // [TODO] 0x0002B370 sub_0002B370 (19 B)
-// [TODO] 0x0002B390 sub_0002B390 (29 B)
+// ============================================================================
+// [VERIFIED] sub_0002B390 (0x0002B390, 29 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_00447450 (PC 0x00447450), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_0002B390.cpp --va 0x0002B390 --bin pc --match 'ScriptObject_IsA'
+// bin: pc
+// va: 0x0002B390
+// what: Script command ScriptObject::IsA: looks the class named by the third argument up (0x767E0) and asks the object (0x2BAA0).
+// how: twin
+// unit: byte twin of xb 0x0002DD40 (xb_0002DD40): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Fable 5.2 (from the bytes, by its verified twin) (the xb match), carried over by port_twins.py
+
+extern "C" int __cdecl sub_0006C180(const char* name, int a2);
+
+// The class look-up by name, kept inline (the second argument is always 0).
+inline int FindClass(const char* name)
+{
+    return sub_0006C180(name, 0);
+}
+
+class Class_0002B390
+{
+public:
+    bool sub_00028F80(int classRep);
+};
+
+namespace Script {
+
+bool __cdecl ScriptObject_IsA(Class_0002B390* object, int argc, const char** argv)
+{
+    return object->sub_00028F80(FindClass(argv[2]));
+}
+
+}
+
 // ============================================================================
 // [VERIFIED] sub_0002B3B0 (0x0002B3B0, 77 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
@@ -19685,7 +19777,38 @@ void __cdecl sub_0002C090(int a1, int a2, int a3)
     sub_0002BD40(*(int*)(a3 + 4));
 }
 
-// [TODO] 0x0002C0A0 sub_0002C0A0 (31 B)
+// ============================================================================
+// [VERIFIED] sub_0002C0A0 (0x0002C0A0, 31 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_00448480 (PC 0x00448480), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_0002C0A0.cpp --va 0x0002C0A0 --bin pc --match 'OptionManager_GetMemoryMode'
+// bin: pc
+// va: 0x0002C0A0
+// what: Script command OptionManager_GetMemoryMode: returns one of three texts by the mode at the global 0x474738 (0, 1, anything else).
+// how: twin
+// unit: byte twin of xb 0x0002EB30 (xb_0002EB30): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Fable 5.2 (from the bytes) (the xb match), carried over by port_twins.py
+
+extern "C" int DAT_00449AE0;
+extern "C" char DAT_0037F470[];
+extern "C" char DAT_0037F460[];
+extern "C" char DAT_0037CD30[];
+
+namespace Script {
+
+const char* __cdecl OptionManager_GetMemoryMode()
+{
+    int mode = DAT_00449AE0;
+    if (mode == 0) {
+        return DAT_0037F470;
+    }
+    return mode == 1 ? DAT_0037F460 : DAT_0037CD30;
+}
+
+}
+
 // ============================================================================
 // [VERIFIED] sub_0002C0C0 (0x0002C0C0, 63 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
@@ -33727,7 +33850,33 @@ void __cdecl SetMaximumProcessingTime(int a1, int argc, const char** argv)
 
 }
 
-// [TODO] 0x00055F20 sub_00055F20 (31 B)
+// ============================================================================
+// [VERIFIED] sub_00055F20 (0x00055F20, 31 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_006425C0 (PC 0x006425C0), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00055F20.cpp --va 0x00055F20 --bin pc --match 'MGM_SetIgnoreNPCModifier'
+// bin: pc
+// va: 0x00055F20
+// what: Script command MGM_SetIgnoreNPCModifier: turns its text argument into true or false (0x99BC0) and hands it to 0x21FD80.
+// how: twin
+// unit: same source as xb 0x00222E80 (xb_00222E80): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Fable 5.2 (from the bytes, by its verified twin) (the xb match), carried over by port_twins.py
+
+extern "C" bool __cdecl sub_0008E600(const char* text);   // text to true / false
+extern "C" void __cdecl sub_000590C0(bool value);
+
+namespace Script {
+
+void __cdecl MGM_SetIgnoreNPCModifier(int a1, int argc, const char** argv)
+{
+    bool value = sub_0008E600(argv[1]);
+    sub_000590C0(value);
+}
+
+}
+
 // ============================================================================
 // [VERIFIED] sub_00055F40 (0x00055F40, 15 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -94049,7 +94198,40 @@ void __cdecl sub_000D8F60(void)
     ((Object*)DAT_0045A0EC)->sub_000D7DC0();
 }
 
-// [TODO] 0x000D8F70 sub_000D8F70 (33 B)
+// ============================================================================
+// [VERIFIED] sub_000D8F70 (0x000D8F70, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_004F4DE0 (PC 0x004F4DE0), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_000D8F70.cpp --va 0x000D8F70 --bin pc --match 'CVM_SetWaitingForLoad'
+// bin: pc
+// va: 0x000D8F70
+// what: Script command CVM_SetWaitingForLoad: turns its text argument into true or false and hands it to 0x1E82F0 of the object at the global 0x48F740.
+// how: twin
+// unit: same source as xb 0x00230830 (xb_00230830): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Fable 5.2 (from the bytes, by its verified twin) (the xb match), carried over by port_twins.py
+
+extern "C" bool __cdecl sub_0008E600(const char* text);   // text to true / false
+
+class Class_000D7DE0
+{
+public:
+    void sub_000D7DE0(bool value);
+};
+
+extern "C" Class_000D7DE0* DAT_0045A0EC;
+
+namespace Script {
+
+void __cdecl CVM_SetWaitingForLoad(int a1, int argc, const char** argv)
+{
+    Class_000D7DE0* object = DAT_0045A0EC;
+    object->sub_000D7DE0(sub_0008E600(argv[1]));
+}
+
+}
+
 // ============================================================================
 // [VERIFIED] sub_000D8FA0 (0x000D8FA0, 6 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -95206,7 +95388,32 @@ GameDatabase* GameDatabase::vfunc_00(int a1)
 // [TODO] 0x000DB570 sub_000DB570 (84 B)
 // [TODO] 0x000DB5D0 sub_000DB5D0 (54 B)
 // [TODO] 0x000DB610 sub_000DB610 (53 B)
-// [TODO] 0x000DB650 sub_000DB650 (23 B)
+// ============================================================================
+// [VERIFIED] sub_000DB650 (0x000DB650, 23 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_00642300 (PC 0x00642300), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_000DB650.cpp --va 0x000DB650 --bin pc --match 'MGM_VisibilitySetTimeToEscapeCops'
+// bin: pc
+// va: 0x000DB650
+// what: Script command MGM_VisibilitySetTimeToEscapeCops: turns its text argument into a number (0x99E50) and hands it to 0x21F9E0.
+// how: twin
+// unit: byte twin of xb 0x00222BC0 (xb_00222BC0): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Fable 5.2 (from the bytes, by its verified twin) (the xb match), carried over by port_twins.py
+
+extern "C" double __cdecl sub_0008E890(const char* text);  // text to number
+extern "C" void __cdecl sub_000D9F60(float value);
+
+namespace Script {
+
+void __cdecl MGM_VisibilitySetTimeToEscapeCops(int a1, int argc, const char** argv)
+{
+    sub_000D9F60((float)sub_0008E890(argv[1]));
+}
+
+}
+
 // [TODO] 0x000DB670 sub_000DB670 (29 B)
 // [TODO] 0x000DB690 sub_000DB690 (29 B)
 // ============================================================================
@@ -143137,7 +143344,38 @@ void __cdecl NISCamera_SetAnimationParams(Class_0013FB60* object, int argc, cons
 
 }
 
-// [TODO] 0x001429C0 sub_001429C0 (35 B)
+// ============================================================================
+// [VERIFIED] sub_001429C0 (0x001429C0, 35 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_0043BFA0 (PC 0x0043BFA0), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_001429C0.cpp --va 0x001429C0 --bin pc --match 'Graph_AddKey'
+// bin: pc
+// va: 0x001429C0
+// what: Script command Graph_AddKey: turns its third text argument into a number and hands it to 0x26720 of the object.
+// how: twin
+// unit: same source as xb 0x00026820 (xb_00026820): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Fable 5.2 (from the bytes, by its verified twin) (the xb match), carried over by port_twins.py
+
+extern "C" double __cdecl sub_0008E890(const char* text);  // text to number
+
+class Class_0013F180
+{
+public:
+    void sub_0013F180(float value);
+};
+
+namespace Script {
+
+void __cdecl Graph_AddKey(Class_0013F180* object, int argc, const char** argv)
+{
+    float value = (float)sub_0008E890(argv[2]);
+    object->sub_0013F180(value);
+}
+
+}
+
 // ============================================================================
 // [VERIFIED] sub_001429F0 (0x001429F0, 9 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -143155,7 +143393,38 @@ void __cdecl sub_001429F0(Object* object)
 }
 
 // [TODO] 0x00142A00 sub_00142A00 (47 B)
-// [TODO] 0x00142A30 sub_00142A30 (35 B)
+// ============================================================================
+// [VERIFIED] sub_00142A30 (0x00142A30, 35 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_0056B630 (PC 0x0056B630), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00142A30.cpp --va 0x00142A30 --bin pc --match 'NISCamera_SetCollision'
+// bin: pc
+// va: 0x00142A30
+// what: Script command NISCamera_SetCollision: turns its third text argument into true or false and hands it to 0x15A660 of the object.
+// how: twin
+// unit: same source as xb 0x0015D430 (xb_0015D430): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Fable 5.2 (from the bytes, by its verified twin) (the xb match), carried over by port_twins.py
+
+extern "C" bool __cdecl sub_0008E600(const char* text);   // text to true / false
+
+class Class_0013F220
+{
+public:
+    void sub_0013F220(bool value);
+};
+
+namespace Script {
+
+void __cdecl NISCamera_SetCollision(Class_0013F220* object, int argc, const char** argv)
+{
+    bool value = sub_0008E600(argv[2]);
+    object->sub_0013F220(value);
+}
+
+}
+
 // ============================================================================
 // [VERIFIED] sub_00142A60 (0x00142A60, 9 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -153287,7 +153556,38 @@ template <> void ConcreteClassRep<WallCover>::vfunc_02()
     sub_00157B60();
 }
 
-// [TODO] 0x00157CB0 sub_00157CB0 (35 B)
+// ============================================================================
+// [VERIFIED] sub_00157CB0 (0x00157CB0, 35 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_0056B630 (PC 0x0056B630), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00157CB0.cpp --va 0x00157CB0 --bin pc --match 'NISCamera_SetCollision'
+// bin: pc
+// va: 0x00157CB0
+// what: Script command NISCamera_SetCollision: turns its third text argument into true or false and hands it to 0x15A660 of the object.
+// how: twin
+// unit: same source as xb 0x0015D430 (xb_0015D430): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Fable 5.2 (from the bytes, by its verified twin) (the xb match), carried over by port_twins.py
+
+extern "C" bool __cdecl sub_0008E600(const char* text);   // text to true / false
+
+class Class_00144D70
+{
+public:
+    void sub_00144D70(bool value);
+};
+
+namespace Script {
+
+void __cdecl NISCamera_SetCollision(Class_00144D70* object, int argc, const char** argv)
+{
+    bool value = sub_0008E600(argv[2]);
+    object->sub_00144D70(value);
+}
+
+}
+
 // ============================================================================
 // [VERIFIED] sub_00157CE0 (0x00157CE0, 102 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
@@ -153886,7 +154186,53 @@ void __cdecl sub_001581A0(int a1, int a2, int a3)
 }
 
 // [TODO] 0x001581C0 sub_001581C0 (46 B)
-// [TODO] 0x001581F0 sub_001581F0 (102 B)
+// ============================================================================
+// [VERIFIED] sub_001581F0 (0x001581F0, 102 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_001780D0 (0x001780D0), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/xb_001581F0.cpp --va 0x001581F0 --bin xb --match 'CharacterObject_RequestAnimation'
+// bin: xb
+// va: 0x001581F0
+// what: Script command CharacterObject_RequestAnimation: returns 0x168B80 of the object for the key of argument 1, 2 as a number (else 0x48AA9C) and 0.
+// unit: script command (examiner WO19 list K)
+// tool: Claude Fable 5.2 (from the bytes)
+
+extern "C" int __cdecl sub_002C96FE(const char* text);   // atoi
+// A name key made from text (0x242DF0). Its destructor is empty in the game (the shared one-byte function).
+struct Class_00200310
+{
+    void sub_00200310(const char* text);
+    ~Class_00200310();
+    unsigned int m_Field00;
+};
+class Class_0014C030
+{
+public:
+    int sub_0014C030(const Class_00200310& name, int a2, int a3);
+};
+extern "C" int DAT_0045CCFC;
+
+namespace Script {
+
+int __cdecl CharacterObject_RequestAnimation(Class_0014C030* object, int argc, const char** argv)
+{
+    int result;
+    if (argc == 4) {
+        Class_00200310 name;
+        name.sub_00200310(argv[2]);   // ctor-as-call: 0x00200310
+        result = object->sub_0014C030(name, sub_002C96FE(argv[3]), 0);
+    } else {
+        Class_00200310 name;
+        name.sub_00200310(argv[2]);   // ctor-as-call: 0x00200310
+        result = object->sub_0014C030(name, DAT_0045CCFC, 0);
+    }
+    return result;
+}
+
+}
+
 // [TODO] 0x00158260 sub_00158260 (35 B)
 // ============================================================================
 // [VERIFIED] sub_00158290 (0x00158290, 9 B)
@@ -155267,7 +155613,56 @@ void Class_001588D0::sub_001588D0()
 // [TODO] 0x001588E0 sub_001588E0 (131 B)
 // [TODO] 0x00158970 sub_00158970 (101 B)
 // [TODO] 0x001589E0 sub_001589E0 (508 B)
-// [TODO] 0x00158BE0 sub_00158BE0 (73 B)
+// ============================================================================
+// [VERIFIED] sub_00158BE0 (0x00158BE0, 73 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_00178BB0 (0x00178BB0), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/xb_00158BE0.cpp --va 0x00158BE0 --bin xb --match 'CharacterObject_RequestVocal'
+// bin: xb
+// va: 0x00158BE0
+// what: Script command CharacterObject_RequestVocal: 0x1789A0 fills a request from the arguments; returns 0x163B00 of the object for it, then releases its two buffers.
+// unit: script command (examiner WO19 list K)
+// tool: Claude Fable 5.2 (from the bytes)
+
+// A counted text buffer, released by 0x2CE560.
+struct Class_00291040
+{
+    void sub_00291040();
+    int m_Field00[4];
+};
+
+struct Class_001589E0
+{
+    Class_00291040 m_Field00;   // +0x00
+    Class_00291040 m_Field10;   // +0x10
+    int m_Field20[3];
+};
+
+struct Class_00147930;
+extern "C" void __cdecl sub_001589E0(Class_001589E0* request, Class_00147930* object, int argc, const char** argv);
+
+class Class_00147930
+{
+public:
+    bool sub_00147930(Class_001589E0* request);
+};
+
+namespace Script {
+
+bool __cdecl CharacterObject_RequestVocal(Class_00147930* object, int argc, const char** argv)
+{
+    Class_001589E0 request;
+    sub_001589E0(&request, object, argc, argv);
+    bool result = object->sub_00147930(&request);
+    request.m_Field10.sub_00291040();   // dtor-as-call: 0x00291040
+    request.m_Field00.sub_00291040();   // dtor-as-call: 0x00291040
+    return result;
+}
+
+}
+
 // [TODO] 0x00158C30 sub_00158C30 (150 B)
 // [TODO] 0x00158CD0 sub_00158CD0 (72 B)
 // ============================================================================
@@ -188329,7 +188724,40 @@ void __cdecl sub_0018A0B0(int a1, int a2, int a3)
 }
 
 // [TODO] 0x0018A0E0 sub_0018A0E0 (41 B)
-// [TODO] 0x0018A110 sub_0018A110 (46 B)
+// ============================================================================
+// [VERIFIED] sub_0018A110 (0x0018A110, 46 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_005D33B0 (PC 0x005D33B0), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_0018A110.cpp --va 0x0018A110 --bin pc --match 'InvSelectionHUD_StopInventorySelect'
+// bin: pc
+// va: 0x0018A110
+// what: Script command InvSelectionHUD_StopInventorySelect: calls 0x1A51E0 of the object with argument 1 as true / false (false when left out).
+// how: twin
+// unit: same source as xb 0x001BECA0 (xb_001BECA0): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Fable 5.2 (from the bytes) (the xb match), carried over by port_twins.py
+
+extern "C" bool __cdecl sub_0008E600(const char* text);   // text to true / false
+class Class_0016C6C0
+{
+public:
+    void sub_0016C6C0(bool value);
+};
+
+namespace Script {
+
+void __cdecl InvSelectionHUD_StopInventorySelect(Class_0016C6C0* object, int argc, const char** argv)
+{
+    bool value = false;
+    if (argc == 3) {
+        value = sub_0008E600(argv[2]);
+    }
+    object->sub_0016C6C0(value);
+}
+
+}
+
 // ============================================================================
 // [VERIFIED] ConcreteClassRep<HUDCallout2>::vfunc_01 (0x0018A140, 43 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -189950,7 +190378,38 @@ template <> void ConcreteClassRep<HUDTapePlayer>::vfunc_02()
 }
 
 // [TODO] 0x0018B050 sub_0018B050 (49 B)
-// [TODO] 0x0018B090 sub_0018B090 (35 B)
+// ============================================================================
+// [VERIFIED] sub_0018B090 (0x0018B090, 35 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_0056B630 (PC 0x0056B630), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_0018B090.cpp --va 0x0018B090 --bin pc --match 'NISCamera_SetCollision'
+// bin: pc
+// va: 0x0018B090
+// what: Script command NISCamera_SetCollision: turns its third text argument into true or false and hands it to 0x15A660 of the object.
+// how: twin
+// unit: same source as xb 0x0015D430 (xb_0015D430): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Fable 5.2 (from the bytes, by its verified twin) (the xb match), carried over by port_twins.py
+
+extern "C" bool __cdecl sub_0008E600(const char* text);   // text to true / false
+
+class Class_00177C00
+{
+public:
+    void sub_00177C00(bool value);
+};
+
+namespace Script {
+
+void __cdecl NISCamera_SetCollision(Class_00177C00* object, int argc, const char** argv)
+{
+    bool value = sub_0008E600(argv[2]);
+    object->sub_00177C00(value);
+}
+
+}
+
 // ============================================================================
 // [VERIFIED] sub_0018B0C0 (0x0018B0C0, 9 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -190603,7 +191062,38 @@ void __cdecl sub_0018B600(Object* object)
     object->sub_0017A4C0();
 }
 
-// [TODO] 0x0018B610 sub_0018B610 (35 B)
+// ============================================================================
+// [VERIFIED] sub_0018B610 (0x0018B610, 35 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_0056B630 (PC 0x0056B630), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_0018B610.cpp --va 0x0018B610 --bin pc --match 'NISCamera_SetCollision'
+// bin: pc
+// va: 0x0018B610
+// what: Script command NISCamera_SetCollision: turns its third text argument into true or false and hands it to 0x15A660 of the object.
+// how: twin
+// unit: same source as xb 0x0015D430 (xb_0015D430): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Fable 5.2 (from the bytes, by its verified twin) (the xb match), carried over by port_twins.py
+
+extern "C" bool __cdecl sub_0008E600(const char* text);   // text to true / false
+
+class Class_0017AC00
+{
+public:
+    void sub_0017AC00(bool value);
+};
+
+namespace Script {
+
+void __cdecl NISCamera_SetCollision(Class_0017AC00* object, int argc, const char** argv)
+{
+    bool value = sub_0008E600(argv[2]);
+    object->sub_0017AC00(value);
+}
+
+}
+
 // ============================================================================
 // [VERIFIED] sub_0018B640 (0x0018B640, 9 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -190620,7 +191110,38 @@ void __cdecl sub_0018B640(Object* object)
     object->sub_0017B6A0();
 }
 
-// [TODO] 0x0018B650 sub_0018B650 (35 B)
+// ============================================================================
+// [VERIFIED] sub_0018B650 (0x0018B650, 35 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_0056B630 (PC 0x0056B630), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_0018B650.cpp --va 0x0018B650 --bin pc --match 'NISCamera_SetCollision'
+// bin: pc
+// va: 0x0018B650
+// what: Script command NISCamera_SetCollision: turns its third text argument into true or false and hands it to 0x15A660 of the object.
+// how: twin
+// unit: same source as xb 0x0015D430 (xb_0015D430): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Fable 5.2 (from the bytes, by its verified twin) (the xb match), carried over by port_twins.py
+
+extern "C" bool __cdecl sub_0008E600(const char* text);   // text to true / false
+
+class Class_0017B330
+{
+public:
+    void sub_0017B330(bool value);
+};
+
+namespace Script {
+
+void __cdecl NISCamera_SetCollision(Class_0017B330* object, int argc, const char** argv)
+{
+    bool value = sub_0008E600(argv[2]);
+    object->sub_0017B330(value);
+}
+
+}
+
 // ============================================================================
 // [VERIFIED] sub_0018B680 (0x0018B680, 9 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -190781,7 +191302,38 @@ void __cdecl sub_0018B7A0(Object* object)
     object->sub_0017C430();
 }
 
-// [TODO] 0x0018B7B0 sub_0018B7B0 (35 B)
+// ============================================================================
+// [VERIFIED] sub_0018B7B0 (0x0018B7B0, 35 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_0056B630 (PC 0x0056B630), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_0018B7B0.cpp --va 0x0018B7B0 --bin pc --match 'NISCamera_SetCollision'
+// bin: pc
+// va: 0x0018B7B0
+// what: Script command NISCamera_SetCollision: turns its third text argument into true or false and hands it to 0x15A660 of the object.
+// how: twin
+// unit: same source as xb 0x0015D430 (xb_0015D430): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Fable 5.2 (from the bytes, by its verified twin) (the xb match), carried over by port_twins.py
+
+extern "C" bool __cdecl sub_0008E600(const char* text);   // text to true / false
+
+class Class_0017BC10
+{
+public:
+    void sub_0017BC10(bool value);
+};
+
+namespace Script {
+
+void __cdecl NISCamera_SetCollision(Class_0017BC10* object, int argc, const char** argv)
+{
+    bool value = sub_0008E600(argv[2]);
+    object->sub_0017BC10(value);
+}
+
+}
+
 // ============================================================================
 // [VERIFIED] sub_0018B7E0 (0x0018B7E0, 27 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -191148,7 +191700,38 @@ void __cdecl sub_0018BA10(Object* object)
 }
 
 // [TODO] 0x0018BA20 sub_0018BA20 (43 B)
-// [TODO] 0x0018BA50 sub_0018BA50 (35 B)
+// ============================================================================
+// [VERIFIED] sub_0018BA50 (0x0018BA50, 35 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_0056B630 (PC 0x0056B630), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_0018BA50.cpp --va 0x0018BA50 --bin pc --match 'NISCamera_SetCollision'
+// bin: pc
+// va: 0x0018BA50
+// what: Script command NISCamera_SetCollision: turns its third text argument into true or false and hands it to 0x15A660 of the object.
+// how: twin
+// unit: same source as xb 0x0015D430 (xb_0015D430): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Fable 5.2 (from the bytes, by its verified twin) (the xb match), carried over by port_twins.py
+
+extern "C" bool __cdecl sub_0008E600(const char* text);   // text to true / false
+
+class Class_0017C840
+{
+public:
+    void sub_0017C840(bool value);
+};
+
+namespace Script {
+
+void __cdecl NISCamera_SetCollision(Class_0017C840* object, int argc, const char** argv)
+{
+    bool value = sub_0008E600(argv[2]);
+    object->sub_0017C840(value);
+}
+
+}
+
 // ============================================================================
 // [VERIFIED] sub_0018BA80 (0x0018BA80, 9 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -191190,7 +191773,55 @@ void __cdecl sub_0018BAB0(int a1, int a2, int a3)
     sub_0017FC60(t2, sub_002C96FE(*(int*)(a3 + 8)));
 }
 
-// [TODO] 0x0018BAE0 sub_0018BAE0 (141 B)
+// ============================================================================
+// [VERIFIED] sub_0018BAE0 (0x0018BAE0, 141 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_005D3800 (PC 0x005D3800), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_0018BAE0.cpp --va 0x0018BAE0 --bin pc --match 'SetMapBlendDestination'
+// bin: pc
+// va: 0x0018BAE0
+// what: Script command SetMapBlendDestination: argument 1 as a vector with y from 2, 3 and 4 as floats, 5 as a flag go to 0x1A6E40 of 0x48C898.
+// how: twin
+// unit: byte twin of xb 0x001BF070 (xb_001BF070): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Fable 5.2 (from the bytes) (the xb match), carried over by port_twins.py
+
+extern "C" double __cdecl sub_0008E890(const char* text);   // text to number
+extern "C" bool __cdecl sub_0008E600(const char* text);   // text to true / false
+// Three floats, no constructors.
+struct Vector
+{
+    float x, y, z;
+};
+
+// Reads "x y z" into the vector it is given and hands the same vector back.
+extern "C" Vector& __cdecl sub_0008EE60(Vector& out, const char* text);
+class Class_0017D0A0
+{
+public:
+    void sub_0017D0A0(Vector position, float a2, float a3, bool flag);
+};
+extern "C" Class_0017D0A0* DAT_0045E828;
+
+namespace Script {
+
+void __cdecl SetMapBlendDestination(void* object, int argc, const char** argv)
+{
+    Class_0017D0A0* map = DAT_0045E828;
+    if (map) {
+        Vector position;
+        sub_0008EE60(position, argv[1]);
+        position.y = (float)sub_0008E890(argv[2]);
+        float a2 = (float)sub_0008E890(argv[3]);
+        float a3 = (float)sub_0008E890(argv[4]);
+        bool flag = sub_0008E600(argv[5]);
+        map->sub_0017D0A0(position, a2, a3, flag);
+    }
+}
+
+}
+
 // ============================================================================
 // [VERIFIED] ConcreteClassRep<GOPoint>::vfunc_01 (0x0018BB70, 40 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -191480,7 +192111,38 @@ template <> void ConcreteClassRep<MiniHUDElement>::vfunc_02()
     sub_0018BD10();
 }
 
-// [TODO] 0x0018BDB0 sub_0018BDB0 (35 B)
+// ============================================================================
+// [VERIFIED] sub_0018BDB0 (0x0018BDB0, 35 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_0056B630 (PC 0x0056B630), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_0018BDB0.cpp --va 0x0018BDB0 --bin pc --match 'NISCamera_SetCollision'
+// bin: pc
+// va: 0x0018BDB0
+// what: Script command NISCamera_SetCollision: turns its third text argument into true or false and hands it to 0x15A660 of the object.
+// how: twin
+// unit: same source as xb 0x0015D430 (xb_0015D430): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Fable 5.2 (from the bytes, by its verified twin) (the xb match), carried over by port_twins.py
+
+extern "C" bool __cdecl sub_0008E600(const char* text);   // text to true / false
+
+class Class_00181620
+{
+public:
+    void sub_00181620(bool value);
+};
+
+namespace Script {
+
+void __cdecl NISCamera_SetCollision(Class_00181620* object, int argc, const char** argv)
+{
+    bool value = sub_0008E600(argv[2]);
+    object->sub_00181620(value);
+}
+
+}
+
 // ============================================================================
 // [VERIFIED] sub_0018BDE0 (0x0018BDE0, 9 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -191945,7 +192607,53 @@ void __cdecl sub_0018C190(Object* object)
     object->sub_0018DC50();
 }
 
-// [TODO] 0x0018C1A0 sub_0018C1A0 (153 B)
+// ============================================================================
+// [VERIFIED] sub_0018C1A0 (0x0018C1A0, 153 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_001BF8E0 (0x001BF8E0), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/xb_0018C1A0.cpp --va 0x0018C1A0 --bin xb --match 'TeleportHUD_SetBlendDestination'
+// bin: xb
+// va: 0x0018C1A0
+// what: Script command TeleportHUD_SetBlendDestination: argument 1 as a vector (by value), 2 to 4 as floats, 5 as a flag go to 0x1AFA30 of the object.
+// unit: script command (examiner WO19 list K)
+// tool: Claude Fable 5.2 (from the bytes)
+
+extern "C" double __cdecl sub_0008E890(const char* text);   // text to number
+extern "C" bool __cdecl sub_0008E600(const char* text);   // text to true / false
+// Three floats, no constructors.
+struct Vector
+{
+    float x, y, z;
+};
+
+// Reads "x y z" into the vector it is given and hands the same vector back.
+extern "C" Vector& __cdecl sub_0008EE60(Vector& out, const char* text);
+class Class_00182E70
+{
+public:
+    void sub_00182E70(Vector position, float a2, float a3, float a4, bool flag);
+};
+
+namespace Script {
+
+void __cdecl TeleportHUD_SetBlendDestination(Class_00182E70* object, int argc, const char** argv)
+{
+    Vector position;
+    sub_0008EE60(position, argv[2]);
+    float a2 = (float)sub_0008E890(argv[3]);
+    float a3 = (float)sub_0008E890(argv[4]);
+    float a4 = (float)sub_0008E890(argv[5]);
+    bool flag = false;
+    if (argc >= 7) {
+        flag = sub_0008E600(argv[6]);
+    }
+    object->sub_00182E70(position, a2, a3, a4, flag);
+}
+
+}
+
 // [TODO] 0x0018C240 sub_0018C240 (43 B)
 // [TODO] 0x0018C270 sub_0018C270 (183 B)
 // ============================================================================
@@ -201116,7 +201824,39 @@ template <> int ConcreteClassRep<ParticleEffectObject>::vfunc_01()
 }
 
 // [TODO] 0x0019B070 ConcreteClassRep<ParticleEffectObject>::vfunc_02 (64 B)
-// [TODO] 0x0019B0B0 sub_0019B0B0 (35 B)
+// ============================================================================
+// [VERIFIED] sub_0019B0B0 (0x0019B0B0, 35 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_005EB8C0 (PC 0x005EB8C0), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_0019B0B0.cpp --va 0x0019B0B0 --bin pc --match 'RainObject_EnableRain'
+// bin: pc
+// va: 0x0019B0B0
+// what: Script command RainObject_EnableRain: when given an object, turns its third text argument into true or false and hands it to 0x1D23E0.
+// how: twin
+// unit: byte twin of xb 0x001D2B90 (xb_001D2B90): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Fable 5.2 (from the bytes, by its verified twin) (the xb match), carried over by port_twins.py
+
+extern "C" bool __cdecl sub_0008E600(const char* text);   // text to true / false
+
+class Class_0019A950
+{
+public:
+    void sub_0019A950(bool value);
+};
+
+namespace Script {
+
+void __cdecl RainObject_EnableRain(Class_0019A950* object, int argc, const char** argv)
+{
+    if (object) {
+        object->sub_0019A950(sub_0008E600(argv[2]));
+    }
+}
+
+}
+
 // [TODO] 0x0019B0E0 sub_0019B0E0 (675 B)
 // ============================================================================
 // [VERIFIED] ConcreteClassRep<RainObject>::vfunc_01 (0x0019B390, 43 B)
@@ -201325,11 +202065,137 @@ void __cdecl sub_0019B460()
     sub_00069130((int)DAT_00414300, 2, 0, 0, 0xc4, 0, 0, 0, 0);   // "RainEndTransitFrames"
 }
 
-// [TODO] 0x0019B8D0 sub_0019B8D0 (35 B)
-// [TODO] 0x0019B900 sub_0019B900 (35 B)
+// ============================================================================
+// [VERIFIED] sub_0019B8D0 (0x0019B8D0, 35 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_005EB8C0 (PC 0x005EB8C0), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_0019B8D0.cpp --va 0x0019B8D0 --bin pc --match 'RainObject_EnableRain'
+// bin: pc
+// va: 0x0019B8D0
+// what: Script command RainObject_EnableRain: when given an object, turns its third text argument into true or false and hands it to 0x1D23E0.
+// how: twin
+// unit: byte twin of xb 0x001D2B90 (xb_001D2B90): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Fable 5.2 (from the bytes, by its verified twin) (the xb match), carried over by port_twins.py
+
+extern "C" bool __cdecl sub_0008E600(const char* text);   // text to true / false
+
+class Class_0019BDB0
+{
+public:
+    void sub_0019BDB0(bool value);
+};
+
+namespace Script {
+
+void __cdecl RainObject_EnableRain(Class_0019BDB0* object, int argc, const char** argv)
+{
+    if (object) {
+        object->sub_0019BDB0(sub_0008E600(argv[2]));
+    }
+}
+
+}
+
+// ============================================================================
+// [VERIFIED] sub_0019B900 (0x0019B900, 35 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_005EB8C0 (PC 0x005EB8C0), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_0019B900.cpp --va 0x0019B900 --bin pc --match 'RainObject_EnableRain'
+// bin: pc
+// va: 0x0019B900
+// what: Script command RainObject_EnableRain: when given an object, turns its third text argument into true or false and hands it to 0x1D23E0.
+// how: twin
+// unit: byte twin of xb 0x001D2B90 (xb_001D2B90): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Fable 5.2 (from the bytes, by its verified twin) (the xb match), carried over by port_twins.py
+
+extern "C" bool __cdecl sub_0008E600(const char* text);   // text to true / false
+
+class Class_0019BDC0
+{
+public:
+    void sub_0019BDC0(bool value);
+};
+
+namespace Script {
+
+void __cdecl RainObject_EnableRain(Class_0019BDC0* object, int argc, const char** argv)
+{
+    if (object) {
+        object->sub_0019BDC0(sub_0008E600(argv[2]));
+    }
+}
+
+}
+
 // [TODO] 0x0019B930 sub_0019B930 (63 B)
-// [TODO] 0x0019B970 sub_0019B970 (16 B)
-// [TODO] 0x0019B980 sub_0019B980 (16 B)
+// ============================================================================
+// [VERIFIED] sub_0019B970 (0x0019B970, 16 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_005EC290 (PC 0x005EC290), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_0019B970.cpp --va 0x0019B970 --bin pc --match 'TODObject_IsUpdating'
+// bin: pc
+// va: 0x0019B970
+// what: Script command TODObject::IsUpdating: asks the object it is given (0x1D3940); false when there is none.
+// how: twin
+// unit: same source as xb 0x001D3460 (xb_001D3460): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Fable 5.2 (from the bytes, by its verified twin) (the xb match), carried over by port_twins.py
+
+class Class_0019B970
+{
+public:
+    bool sub_0019BE20();
+};
+
+namespace Script {
+
+bool __cdecl TODObject_IsUpdating(Class_0019B970* object)
+{
+    if (object) {
+        return object->sub_0019BE20();
+    }
+    return false;
+}
+
+}
+
+// ============================================================================
+// [VERIFIED] sub_0019B980 (0x0019B980, 16 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_005EC290 (PC 0x005EC290), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_0019B980.cpp --va 0x0019B980 --bin pc --match 'TODObject_IsUpdating'
+// bin: pc
+// va: 0x0019B980
+// what: Script command TODObject::IsUpdating: asks the object it is given (0x1D3940); false when there is none.
+// how: twin
+// unit: same source as xb 0x001D3460 (xb_001D3460): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Fable 5.2 (from the bytes, by its verified twin) (the xb match), carried over by port_twins.py
+
+class Class_0019B980
+{
+public:
+    bool sub_0019BE30();
+};
+
+namespace Script {
+
+bool __cdecl TODObject_IsUpdating(Class_0019B980* object)
+{
+    if (object) {
+        return object->sub_0019BE30();
+    }
+    return false;
+}
+
+}
+
 // ============================================================================
 // [VERIFIED] sub_0019B990 (0x0019B990, 44 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -218331,7 +219197,38 @@ void __cdecl sub_001B42B0(int a1, int a2, int a3)
     ((Object*)a1)->sub_001B5BA0(sub_002014E0(*(int*)(a3 + 8), 0));
 }
 
-// [TODO] 0x001B42D0 sub_001B42D0 (35 B)
+// ============================================================================
+// [VERIFIED] sub_001B42D0 (0x001B42D0, 35 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_0043BFA0 (PC 0x0043BFA0), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_001B42D0.cpp --va 0x001B42D0 --bin pc --match 'Graph_AddKey'
+// bin: pc
+// va: 0x001B42D0
+// what: Script command Graph_AddKey: turns its third text argument into a number and hands it to 0x26720 of the object.
+// how: twin
+// unit: same source as xb 0x00026820 (xb_00026820): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Fable 5.2 (from the bytes, by its verified twin) (the xb match), carried over by port_twins.py
+
+extern "C" double __cdecl sub_0008E890(const char* text);  // text to number
+
+class Class_001B5C20
+{
+public:
+    void sub_001B5C20(float value);
+};
+
+namespace Script {
+
+void __cdecl Graph_AddKey(Class_001B5C20* object, int argc, const char** argv)
+{
+    float value = (float)sub_0008E890(argv[2]);
+    object->sub_001B5C20(value);
+}
+
+}
+
 // [TODO] 0x001B4300 sub_001B4300 (37 B)
 // ============================================================================
 // [VERIFIED] sub_001B4330 (0x001B4330, 9 B)
@@ -218392,7 +219289,38 @@ void __cdecl sub_001B4390(int a1)
 }
 
 // [TODO] 0x001B43A0 sub_001B43A0 (38 B)
-// [TODO] 0x001B43D0 sub_001B43D0 (35 B)
+// ============================================================================
+// [VERIFIED] sub_001B43D0 (0x001B43D0, 35 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_0056B630 (PC 0x0056B630), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_001B43D0.cpp --va 0x001B43D0 --bin pc --match 'NISCamera_SetCollision'
+// bin: pc
+// va: 0x001B43D0
+// what: Script command NISCamera_SetCollision: turns its third text argument into true or false and hands it to 0x15A660 of the object.
+// how: twin
+// unit: same source as xb 0x0015D430 (xb_0015D430): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Fable 5.2 (from the bytes, by its verified twin) (the xb match), carried over by port_twins.py
+
+extern "C" bool __cdecl sub_0008E600(const char* text);   // text to true / false
+
+class Class_001B6220
+{
+public:
+    void sub_001B6220(bool value);
+};
+
+namespace Script {
+
+void __cdecl NISCamera_SetCollision(Class_001B6220* object, int argc, const char** argv)
+{
+    bool value = sub_0008E600(argv[2]);
+    object->sub_001B6220(value);
+}
+
+}
+
 // [TODO] 0x001B4400 sub_001B4400 (37 B)
 // [TODO] 0x001B4430 sub_001B4430 (35 B)
 // [TODO] 0x001B4460 sub_001B4460 (50 B)
@@ -251236,8 +252164,84 @@ void __cdecl sub_001DA790(int a1)
     *(unsigned char*)(a1 + 220) |= 2;
 }
 
-// [TODO] 0x001DA7B0 sub_001DA7B0 (46 B)
-// [TODO] 0x001DA7E0 sub_001DA7E0 (46 B)
+// ============================================================================
+// [VERIFIED] sub_001DA7B0 (0x001DA7B0, 46 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_006353F0 (PC 0x006353F0), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_001DA7B0.cpp --va 0x001DA7B0 --bin pc --match 'VehicleObject_SetSirenEnabled'
+// bin: pc
+// va: 0x001DA7B0
+// what: Script command VehicleObject_SetSirenEnabled: hands argument 1 as true / false to 0xAB570 of the part 0x217470 gives, when there is one.
+// how: twin
+// unit: same source as xb 0x00216030 (xb_00216030): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Fable 5.2 (from the bytes) (the xb match), carried over by port_twins.py
+
+extern "C" bool __cdecl sub_0008E600(const char* text);   // text to true / false
+class Class_000A02F0
+{
+public:
+    void sub_000A02F0(bool value);
+};
+class Class_00217470_00216030
+{
+public:
+    Class_000A02F0* sub_001DB950();
+};
+
+namespace Script {
+
+void __cdecl VehicleObject_SetSirenEnabled(Class_00217470_00216030* object, int argc, const char** argv)
+{
+    bool value = sub_0008E600(argv[2]);
+    Class_000A02F0* part = object->sub_001DB950();
+    if (part) {
+        part->sub_000A02F0(value);
+    }
+}
+
+}
+
+// ============================================================================
+// [VERIFIED] sub_001DA7E0 (0x001DA7E0, 46 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_006353F0 (PC 0x006353F0), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_001DA7E0.cpp --va 0x001DA7E0 --bin pc --match 'VehicleObject_SetSirenEnabled'
+// bin: pc
+// va: 0x001DA7E0
+// what: Script command VehicleObject_SetSirenEnabled: hands argument 1 as true / false to 0xAB570 of the part 0x217470 gives, when there is one.
+// how: twin
+// unit: same source as xb 0x00216030 (xb_00216030): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Fable 5.2 (from the bytes) (the xb match), carried over by port_twins.py
+
+extern "C" bool __cdecl sub_0008E600(const char* text);   // text to true / false
+class Class_000A1D30
+{
+public:
+    void sub_000A1D30(bool value);
+};
+class Class_00217470_00216030
+{
+public:
+    Class_000A1D30* sub_001DB950();
+};
+
+namespace Script {
+
+void __cdecl VehicleObject_SetSirenEnabled(Class_00217470_00216030* object, int argc, const char** argv)
+{
+    bool value = sub_0008E600(argv[2]);
+    Class_000A1D30* part = object->sub_001DB950();
+    if (part) {
+        part->sub_000A1D30(value);
+    }
+}
+
+}
+
 // [TODO] 0x001DA810 sub_001DA810 (73 B)
 // [TODO] 0x001DA860 sub_001DA860 (21 B)
 // [TODO] 0x001DA880 sub_001DA880 (21 B)
@@ -251274,7 +252278,45 @@ void __cdecl sub_001DA9B0(int a1, int a2, int a3)
 
 // [TODO] 0x001DA9D0 sub_001DA9D0 (44 B)
 // [TODO] 0x001DAA00 sub_001DAA00 (35 B)
-// [TODO] 0x001DAA30 sub_001DAA30 (46 B)
+// ============================================================================
+// [VERIFIED] sub_001DAA30 (0x001DAA30, 46 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_006353F0 (PC 0x006353F0), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_001DAA30.cpp --va 0x001DAA30 --bin pc --match 'VehicleObject_SetSirenEnabled'
+// bin: pc
+// va: 0x001DAA30
+// what: Script command VehicleObject_SetSirenEnabled: hands argument 1 as true / false to 0xAB570 of the part 0x217470 gives, when there is one.
+// how: twin
+// unit: same source as xb 0x00216030 (xb_00216030): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Fable 5.2 (from the bytes) (the xb match), carried over by port_twins.py
+
+extern "C" bool __cdecl sub_0008E600(const char* text);   // text to true / false
+class Class_001DB7F0
+{
+public:
+    void sub_001DB7F0(bool value);
+};
+class Class_00217470_00216030
+{
+public:
+    Class_001DB7F0* sub_001DB8F0();
+};
+
+namespace Script {
+
+void __cdecl VehicleObject_SetSirenEnabled(Class_00217470_00216030* object, int argc, const char** argv)
+{
+    bool value = sub_0008E600(argv[2]);
+    Class_001DB7F0* part = object->sub_001DB8F0();
+    if (part) {
+        part->sub_001DB7F0(value);
+    }
+}
+
+}
+
 // [TODO] 0x001DAA60 sub_001DAA60 (21 B)
 // [TODO] 0x001DAA80 sub_001DAA80 (67 B)
 // [TODO] 0x001DAAD0 sub_001DAAD0 (96 B)
@@ -257816,7 +258858,32 @@ void Class_001E59C0::sub_001E59C0()
     sub_001E3070();
 }
 
-// [TODO] 0x001E59D0 sub_001E59D0 (23 B)
+// ============================================================================
+// [VERIFIED] sub_001E59D0 (0x001E59D0, 23 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_00642300 (PC 0x00642300), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_001E59D0.cpp --va 0x001E59D0 --bin pc --match 'MGM_VisibilitySetTimeToEscapeCops'
+// bin: pc
+// va: 0x001E59D0
+// what: Script command MGM_VisibilitySetTimeToEscapeCops: turns its text argument into a number (0x99E50) and hands it to 0x21F9E0.
+// how: twin
+// unit: byte twin of xb 0x00222BC0 (xb_00222BC0): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Fable 5.2 (from the bytes, by its verified twin) (the xb match), carried over by port_twins.py
+
+extern "C" double __cdecl sub_0008E890(const char* text);  // text to number
+extern "C" void __cdecl sub_001E3060(float value);
+
+namespace Script {
+
+void __cdecl MGM_VisibilitySetTimeToEscapeCops(int a1, int argc, const char** argv)
+{
+    sub_001E3060((float)sub_0008E890(argv[1]));
+}
+
+}
+
 // ============================================================================
 // [VERIFIED] sub_001E59F0 (0x001E59F0, 5 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -257905,8 +258972,58 @@ void __cdecl sub_001E5A40(int a1, int a2, int* a3)
     sub_001E47D0(sub_0008E600(a3[1]));
 }
 
-// [TODO] 0x001E5A60 sub_001E5A60 (23 B)
-// [TODO] 0x001E5A80 sub_001E5A80 (23 B)
+// ============================================================================
+// [VERIFIED] sub_001E5A60 (0x001E5A60, 23 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_00642300 (PC 0x00642300), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_001E5A60.cpp --va 0x001E5A60 --bin pc --match 'MGM_VisibilitySetTimeToEscapeCops'
+// bin: pc
+// va: 0x001E5A60
+// what: Script command MGM_VisibilitySetTimeToEscapeCops: turns its text argument into a number (0x99E50) and hands it to 0x21F9E0.
+// how: twin
+// unit: byte twin of xb 0x00222BC0 (xb_00222BC0): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Fable 5.2 (from the bytes, by its verified twin) (the xb match), carried over by port_twins.py
+
+extern "C" double __cdecl sub_0008E890(const char* text);  // text to number
+extern "C" void __cdecl sub_001E30C0(float value);
+
+namespace Script {
+
+void __cdecl MGM_VisibilitySetTimeToEscapeCops(int a1, int argc, const char** argv)
+{
+    sub_001E30C0((float)sub_0008E890(argv[1]));
+}
+
+}
+
+// ============================================================================
+// [VERIFIED] sub_001E5A80 (0x001E5A80, 23 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_00642300 (PC 0x00642300), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_001E5A80.cpp --va 0x001E5A80 --bin pc --match 'MGM_VisibilitySetTimeToEscapeCops'
+// bin: pc
+// va: 0x001E5A80
+// what: Script command MGM_VisibilitySetTimeToEscapeCops: turns its text argument into a number (0x99E50) and hands it to 0x21F9E0.
+// how: twin
+// unit: byte twin of xb 0x00222BC0 (xb_00222BC0): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Fable 5.2 (from the bytes, by its verified twin) (the xb match), carried over by port_twins.py
+
+extern "C" double __cdecl sub_0008E890(const char* text);  // text to number
+extern "C" void __cdecl sub_001E30D0(float value);
+
+namespace Script {
+
+void __cdecl MGM_VisibilitySetTimeToEscapeCops(int a1, int argc, const char** argv)
+{
+    sub_001E30D0((float)sub_0008E890(argv[1]));
+}
+
+}
+
 // ============================================================================
 // [VERIFIED] sub_001E5AA0 (0x001E5AA0, 5 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -257930,11 +259047,120 @@ void Class_001E5AA0::sub_001E5AA0()
     sub_001E30E0();
 }
 
-// [TODO] 0x001E5AB0 sub_001E5AB0 (101 B)
+// ============================================================================
+// [VERIFIED] sub_001E5AB0 (0x001E5AB0, 101 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_00222C10 (0x00222C10), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/xb_001E5AB0.cpp --va 0x001E5AB0 --bin xb --match 'MGM_VisibilityAddSphere'
+// bin: xb
+// va: 0x001E5AB0
+// what: Script command MGM_VisibilityAddSphere: returns 0x220060 of argument 1 as a number, 2 as a vector (by value) and 3, 4 as floats.
+// unit: script command (examiner WO19 list K)
+// tool: Claude Fable 5.2 (from the bytes)
+
+extern "C" int __cdecl sub_002C96FE(const char* text);   // atoi
+extern "C" double __cdecl sub_0008E890(const char* text);   // text to number
+// Three floats, no constructors.
+struct Vector
+{
+    float x, y, z;
+};
+
+// Reads "x y z" into the vector it is given and hands the same vector back.
+extern "C" Vector& __cdecl sub_0008EE60(Vector& out, const char* text);
+extern "C" bool __cdecl sub_001E35F0(int id, Vector centre, float a3, float a4);
+
+namespace Script {
+
+bool __cdecl MGM_VisibilityAddSphere(void* object, int argc, const char** argv)
+{
+    Vector centre;
+    return sub_001E35F0(sub_002C96FE(argv[1]), sub_0008EE60(centre, argv[2]), (float)sub_0008E890(argv[3]), (float)sub_0008E890(argv[4]));
+}
+
+}
+
 // [TODO] 0x001E5B20 sub_001E5B20 (40 B)
-// [TODO] 0x001E5B50 sub_001E5B50 (23 B)
-// [TODO] 0x001E5B70 sub_001E5B70 (23 B)
-// [TODO] 0x001E5B90 sub_001E5B90 (23 B)
+// ============================================================================
+// [VERIFIED] sub_001E5B50 (0x001E5B50, 23 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_00642300 (PC 0x00642300), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_001E5B50.cpp --va 0x001E5B50 --bin pc --match 'MGM_VisibilitySetTimeToEscapeCops'
+// bin: pc
+// va: 0x001E5B50
+// what: Script command MGM_VisibilitySetTimeToEscapeCops: turns its text argument into a number (0x99E50) and hands it to 0x21F9E0.
+// how: twin
+// unit: byte twin of xb 0x00222BC0 (xb_00222BC0): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Fable 5.2 (from the bytes, by its verified twin) (the xb match), carried over by port_twins.py
+
+extern "C" double __cdecl sub_0008E890(const char* text);  // text to number
+extern "C" void __cdecl sub_001E3160(float value);
+
+namespace Script {
+
+void __cdecl MGM_VisibilitySetTimeToEscapeCops(int a1, int argc, const char** argv)
+{
+    sub_001E3160((float)sub_0008E890(argv[1]));
+}
+
+}
+
+// ============================================================================
+// [VERIFIED] sub_001E5B70 (0x001E5B70, 23 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_00642300 (PC 0x00642300), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_001E5B70.cpp --va 0x001E5B70 --bin pc --match 'MGM_VisibilitySetTimeToEscapeCops'
+// bin: pc
+// va: 0x001E5B70
+// what: Script command MGM_VisibilitySetTimeToEscapeCops: turns its text argument into a number (0x99E50) and hands it to 0x21F9E0.
+// how: twin
+// unit: byte twin of xb 0x00222BC0 (xb_00222BC0): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Fable 5.2 (from the bytes, by its verified twin) (the xb match), carried over by port_twins.py
+
+extern "C" double __cdecl sub_0008E890(const char* text);  // text to number
+extern "C" void __cdecl sub_001E3170(float value);
+
+namespace Script {
+
+void __cdecl MGM_VisibilitySetTimeToEscapeCops(int a1, int argc, const char** argv)
+{
+    sub_001E3170((float)sub_0008E890(argv[1]));
+}
+
+}
+
+// ============================================================================
+// [VERIFIED] sub_001E5B90 (0x001E5B90, 23 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_00642300 (PC 0x00642300), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_001E5B90.cpp --va 0x001E5B90 --bin pc --match 'MGM_VisibilitySetTimeToEscapeCops'
+// bin: pc
+// va: 0x001E5B90
+// what: Script command MGM_VisibilitySetTimeToEscapeCops: turns its text argument into a number (0x99E50) and hands it to 0x21F9E0.
+// how: twin
+// unit: byte twin of xb 0x00222BC0 (xb_00222BC0): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Fable 5.2 (from the bytes, by its verified twin) (the xb match), carried over by port_twins.py
+
+extern "C" double __cdecl sub_0008E890(const char* text);  // text to number
+extern "C" void __cdecl sub_001E3180(float value);
+
+namespace Script {
+
+void __cdecl MGM_VisibilitySetTimeToEscapeCops(int a1, int argc, const char** argv)
+{
+    sub_001E3180((float)sub_0008E890(argv[1]));
+}
+
+}
+
 // ============================================================================
 // [VERIFIED] sub_001E5BB0 (0x001E5BB0, 5 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -261777,7 +263003,40 @@ void __cdecl sub_001EF1E0(void)
     ((Object*)DAT_00462ED0)->sub_001E6A80();
 }
 
-// [TODO] 0x001EF1F0 sub_001EF1F0 (33 B)
+// ============================================================================
+// [VERIFIED] sub_001EF1F0 (0x001EF1F0, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_004F4DE0 (PC 0x004F4DE0), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_001EF1F0.cpp --va 0x001EF1F0 --bin pc --match 'CVM_SetWaitingForLoad'
+// bin: pc
+// va: 0x001EF1F0
+// what: Script command CVM_SetWaitingForLoad: turns its text argument into true or false and hands it to 0x1E82F0 of the object at the global 0x48F740.
+// how: twin
+// unit: same source as xb 0x00230830 (xb_00230830): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Fable 5.2 (from the bytes, by its verified twin) (the xb match), carried over by port_twins.py
+
+extern "C" bool __cdecl sub_0008E600(const char* text);   // text to true / false
+
+class Class_001AF410
+{
+public:
+    void sub_001AF410(bool value);
+};
+
+extern "C" Class_001AF410* DAT_00460C24;
+
+namespace Script {
+
+void __cdecl CVM_SetWaitingForLoad(int a1, int argc, const char** argv)
+{
+    Class_001AF410* object = DAT_00460C24;
+    object->sub_001AF410(sub_0008E600(argv[1]));
+}
+
+}
+
 // ============================================================================
 // [VERIFIED] sub_001EF220 (0x001EF220, 35 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
@@ -310548,7 +311807,35 @@ void Class_0025D8F0::sub_0025D8F0(int a1)
 
 // [TODO] 0x0025D900 sub_0025D900 (77 B)
 // [TODO] 0x0025D950 sub_0025D950 (20 B)
-// [TODO] 0x0025D970 sub_0025D970 (15 B)
+// ============================================================================
+// [VERIFIED] sub_0025D970 (0x0025D970, 15 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_00652710 (PC 0x00652710), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_0025D970.cpp --va 0x0025D970 --bin pc --match sub_0025D970
+// bin: pc
+// va: 0x0025D970
+// what: Stores its argument at +0x6C, then calls 0x0025D860.
+// unit: not known; a function this small reads the same under both PC rows
+// tool: claude-fable-5-2
+
+void __cdecl sub_0025D860();
+
+class Class_0025D970
+{
+public:
+    char m_Pad00[0x6C];
+    int m_Field6C;
+    void sub_0025D970(int value);
+};
+
+void Class_0025D970::sub_0025D970(int value)
+{
+    m_Field6C = value;
+    sub_0025D860();
+}
+
 // ============================================================================
 // [VERIFIED] sub_0025D980 (0x0025D980, 15 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -310573,7 +311860,35 @@ void Class_0025D980::sub_0025D980(int a1)
     sub_0025D860();
 }
 
-// [TODO] 0x0025D990 sub_0025D990 (15 B)
+// ============================================================================
+// [VERIFIED] sub_0025D990 (0x0025D990, 15 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_00652730 (PC 0x00652730), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_0025D990.cpp --va 0x0025D990 --bin pc --match sub_0025D990
+// bin: pc
+// va: 0x0025D990
+// what: Stores its argument at +0x68, then calls 0x0025D860.
+// unit: not known; a function this small reads the same under both PC rows
+// tool: claude-fable-5-2
+
+void __cdecl sub_0025D860();
+
+class Class_0025D990
+{
+public:
+    char m_Pad00[0x68];
+    int m_Field68;
+    void sub_0025D990(int value);
+};
+
+void Class_0025D990::sub_0025D990(int value)
+{
+    m_Field68 = value;
+    sub_0025D860();
+}
+
 // ============================================================================
 // [VERIFIED] sub_0025D9A0 (0x0025D9A0, 15 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -346282,8 +347597,58 @@ int d3dPointSpriteShader::vfunc_13()
 }
 
 // [TODO] 0x00285F30 sub_00285F30 (18 B)
-// [TODO] 0x00285F50 sub_00285F50 (13 B)
-// [TODO] 0x00285F60 sub_00285F60 (13 B)
+// ============================================================================
+// [VERIFIED] sub_00285F50 (0x00285F50, 13 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_007050D0 (PC 0x007050D0), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00285F50.cpp --va 0x00285F50 --bin pc --match sub_00285F50
+// bin: pc
+// va: 0x00285F50
+// what: Stores its argument in the 4-byte member at +0x9C.
+// unit: not known; a function this small reads the same under both PC rows
+// tool: claude-fable-5-2
+
+class Class_00285F50
+{
+public:
+    char m_Pad00[0x9C];
+    int m_Field9C;
+    void sub_00285F50(int value);
+};
+
+void Class_00285F50::sub_00285F50(int value)
+{
+    m_Field9C = value;
+}
+
+// ============================================================================
+// [VERIFIED] sub_00285F60 (0x00285F60, 13 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_007050E0 (PC 0x007050E0), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00285F60.cpp --va 0x00285F60 --bin pc --match sub_00285F60
+// bin: pc
+// va: 0x00285F60
+// what: Stores its argument in the 4-byte member at +0xA0.
+// unit: not known; a function this small reads the same under both PC rows
+// tool: claude-fable-5-2
+
+class Class_00285F60
+{
+public:
+    char m_Pad00[0xA0];
+    int m_FieldA0;
+    void sub_00285F60(int value);
+};
+
+void Class_00285F60::sub_00285F60(int value)
+{
+    m_FieldA0 = value;
+}
+
 // [TODO] 0x00285F70 sub_00285F70 (102 B)
 // ============================================================================
 // [VERIFIED] pure3d::d3dPointSpriteShader::vfunc_03 (0x00285FE0, 53 B)

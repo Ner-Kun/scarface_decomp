@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/Animation360Track.cpp (12 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/Animation360Track.cpp (15 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 12 of 16 functions matched (75.00%). NOT COMPLETE YET.
-// The 4 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 15 of 16 functions matched (93.75%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -217,6 +217,31 @@ L_22:
 }
 
 // ============================================================================
+// [VERIFIED] Animation360Track::vfunc_23 (0x0041BA00, 4 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Returns the float member at +0xC.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0041BA00.cpp --va 0x0041BA00 --bin pc --match sub_0041BA00
+// bin: pc
+// va: 0x0041BA00
+// what: Returns the float member at +0xC.
+// unit: not known; a function this small reads the same under both PC rows
+// tool: claude-fable-5-2
+
+class Class_0041BA00
+{
+public:
+    char m_Pad00[0xC];
+    float m_Field0C;
+    float sub_0041BA00();
+};
+
+float Class_0041BA00::sub_0041BA00()
+{
+    return m_Field0C;
+}
+
+// ============================================================================
 // [VERIFIED] Animation360Track::vfunc_24 (0x0041BA10, 12 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Stores a number at +0xC and returns true.
@@ -376,6 +401,31 @@ template <> int FightTree::FightActionController<fight::EnterExitScriptTrack>::v
 }
 
 // ============================================================================
+// [VERIFIED] Animation360Track::vfunc_25 (0x004DA2F0, 4 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Returns the float member at +0x10.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_004DA2F0.cpp --va 0x004DA2F0 --bin pc --match sub_004DA2F0
+// bin: pc
+// va: 0x004DA2F0
+// what: Returns the float member at +0x10.
+// unit: not known; a function this small reads the same under both PC rows
+// tool: claude-fable-5-2
+
+class Class_004DA2F0
+{
+public:
+    char m_Pad00[0x10];
+    float m_Field10;
+    float sub_004DA2F0();
+};
+
+float Class_004DA2F0::sub_004DA2F0()
+{
+    return m_Field10;
+}
+
+// ============================================================================
 // [VERIFIED] Animation360Track::vfunc_16 (0x004E1420, 4 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -412,6 +462,23 @@ public:
 float Animation360Track::vfunc_16()
 {
     return m_Field14;
+}
+
+// ============================================================================
+// [VERIFIED] Animation360Track::vfunc_32 (0x0050DF80, 6 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Returns the constant 0x1.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0050DF80.cpp --va 0x0050DF80 --bin pc --match sub_0050DF80
+// bin: pc
+// va: 0x0050DF80
+// what: Returns the constant 0x1.
+// unit: not known; a function this small reads the same under both PC rows
+// tool: claude-fable-5-2
+
+int __cdecl sub_0050DF80()
+{
+    return 0x1;
 }
 
 // ============================================================================

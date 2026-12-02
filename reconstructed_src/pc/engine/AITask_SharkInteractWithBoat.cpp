@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AITask_SharkInteractWithBoat.cpp (4 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AITask_SharkInteractWithBoat.cpp (5 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 4 of 5 functions matched (80.00%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 5 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -141,6 +139,30 @@ public:
 int AITask_SharkInteractWithBoat::vfunc_44()
 {
     return 200;
+}
+
+// ============================================================================
+// [VERIFIED] AITask_SharkInteractWithBoat::vfunc_47 (0x00512B40, 23 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Writes 0x41700000 through its first pointer argument and 0x40A00000 through its second.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00512B40.cpp --va 0x00512B40 --bin pc --match sub_00512B40
+// bin: pc
+// va: 0x00512B40
+// what: Writes 0x41700000 through its first pointer argument and 0x40A00000 through its second.
+// unit: not known; a function this small reads the same under both PC rows
+// tool: claude-fable-5-2
+
+class Class_00512B40
+{
+public:
+    void sub_00512B40(int* first, int* second);
+};
+
+void Class_00512B40::sub_00512B40(int* first, int* second)
+{
+    *first = 0x41700000;
+    *second = 0x40A00000;
 }
 
 // ============================================================================

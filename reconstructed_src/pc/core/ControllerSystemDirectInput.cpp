@@ -1,13 +1,40 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, core/ControllerSystemDirectInput.cpp (4 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, core/ControllerSystemDirectInput.cpp (5 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 4 of 11 functions matched (36.36%). NOT COMPLETE YET.
-// The 7 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 5 of 11 functions matched (45.45%). NOT COMPLETE YET.
+// The 6 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
 // ============================================================================
+
+// ============================================================================
+// [VERIFIED] core::ControllerSystemDirectInput::vfunc_11 (0x006DCCE0, 16 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Stores its argument at +0x20 when the member at +0x20 is 0.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_006DCCE0.cpp --va 0x006DCCE0 --bin pc --match sub_006DCCE0
+// bin: pc
+// va: 0x006DCCE0
+// what: Stores its argument at +0x20 when the member at +0x20 is 0.
+// unit: not known; a function this small reads the same under both PC rows
+// tool: claude-fable-5-2
+
+class Class_006DCCE0
+{
+public:
+    char m_Pad00[0x20];
+    int m_Field20;
+    void sub_006DCCE0(int value);
+};
+
+void Class_006DCCE0::sub_006DCCE0(int value)
+{
+    if (m_Field20 == 0) {
+        m_Field20 = value;
+    }
+}
 
 // ============================================================================
 // [VERIFIED] core::ControllerSystemDirectInput::vfunc_12 (0x006DE590, 19 B)

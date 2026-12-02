@@ -1,13 +1,36 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/NISPackage.cpp (3 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/NISPackage.cpp (4 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 3 of 4 functions matched (75.00%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 4 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
 // ============================================================================
+
+// ============================================================================
+// [VERIFIED] NISPackage::vfunc_00 (0x0043FDA0, 8 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Adds 1 to the 4-byte member at +0x94.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0043FDA0.cpp --va 0x0043FDA0 --bin pc --match sub_0043FDA0
+// bin: pc
+// va: 0x0043FDA0
+// what: Adds 1 to the 4-byte member at +0x94.
+// unit: not known; a function this small reads the same under both PC rows
+// tool: claude-fable-5-2
+
+class Class_0043FDA0
+{
+public:
+    char m_Pad00[0x94];
+    int m_Field94;
+    void sub_0043FDA0();
+};
+
+void Class_0043FDA0::sub_0043FDA0()
+{
+    m_Field94 += 1;
+}
 
 // ============================================================================
 // [VERIFIED] NISPackage::vfunc_01 (0x0043FDB0, 29 B)

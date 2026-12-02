@@ -1,13 +1,38 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/d3dExtDepthOfField.cpp (2 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/d3dExtDepthOfField.cpp (4 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 2 of 5 functions matched (40.00%). NOT COMPLETE YET.
-// The 3 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 4 of 5 functions matched (80.00%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
 // ============================================================================
+
+// ============================================================================
+// [VERIFIED] pure3d::d3dExtDepthOfField::vfunc_02 (0x0065DCC0, 10 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Stores its one-byte argument in the member at +0x26.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0065DCC0.cpp --va 0x0065DCC0 --bin pc --match sub_0065DCC0
+// bin: pc
+// va: 0x0065DCC0
+// what: Stores its one-byte argument in the member at +0x26.
+// unit: not known; a function this small reads the same under both PC rows
+// tool: claude-fable-5-2
+
+class Class_0065DCC0
+{
+public:
+    char m_Pad00[0x26];
+    bool m_Field26;
+    void sub_0065DCC0(bool value);
+};
+
+void Class_0065DCC0::sub_0065DCC0(bool value)
+{
+    m_Field26 = value;
+}
 
 // ============================================================================
 // [VERIFIED] pure3d::d3dExtDepthOfField::vfunc_04 (0x0065DCD0, 4 B)
@@ -38,6 +63,31 @@ float d3dExtDepthOfField::vfunc_04()
     return m_Field2C;
 }
 
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::d3dExtDepthOfField::vfunc_05 (0x0065DCE0, 4 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Returns the float member at +0x30.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0065DCE0.cpp --va 0x0065DCE0 --bin pc --match sub_0065DCE0
+// bin: pc
+// va: 0x0065DCE0
+// what: Returns the float member at +0x30.
+// unit: not known; a function this small reads the same under both PC rows
+// tool: claude-fable-5-2
+
+class Class_0065DCE0
+{
+public:
+    char m_Pad00[0x30];
+    float m_Field30;
+    float sub_0065DCE0();
+};
+
+float Class_0065DCE0::sub_0065DCE0()
+{
+    return m_Field30;
 }
 
 // ============================================================================
