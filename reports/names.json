@@ -2,6 +2,11 @@
   "schema": "scarface_names_v1",
   "note": "Names people worked out for functions that aren't matched yet. See docs/NAMES.md. Keys: version:address. Checked by portal/scripts/check_repo.py.",
   "names": {
+    "pc:0x006683F0": {
+      "name": "pure3d::Entity::Entity",
+      "by": "the game's run-time type information, read by claude-fable-5-2 and checked in the code",
+      "why": "It stores the vtable 0x00768BD4, whose type information names pure3d::Entity, clears the reference count at +0x04 and the name key at +0x08 and returns this: the default constructor. The constructors of the fight factories (0x00410CD0 and its look-alikes) call it first on the object they build."
+    },
     "pc:0x006E6D90": {
       "name": "core::CementLibrary::OpenFileByHash",
       "by": "RCFRedirect by GangstaTeam (MIT licence), checked against the code",
