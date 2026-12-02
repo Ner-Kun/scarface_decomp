@@ -192,7 +192,7 @@
     .leaders .n { color: var(--red); font-variant-numeric: tabular-nums; }
 
     /* ---------- matched over time ---------- */
-    .history { margin-top: 64px; --s-released: #EA444D; --s-ps2: #3987e5; --s-proto: #199e70; --grid: #2A2A2A; --axis: #383835; }
+    .history { margin-top: 64px; --s-released: #EA444D; --s-xb: #d99a1c; --s-ps2: #3987e5; --s-proto: #199e70; --grid: #2A2A2A; --axis: #383835; }
     .history figcaption p { color: var(--grey); font-size: 0.94rem; margin-bottom: 12px; }
     .h-legend { list-style: none; display: flex; flex-wrap: wrap; gap: 6px 22px; margin-bottom: 8px; font-size: 0.9rem; color: var(--grey); }
     .h-legend li { display: inline-flex; align-items: center; gap: 8px; }
@@ -350,8 +350,8 @@
         <p class="count-extra" id="sb-described" hidden></p>
 
         <dl class="facts">
-          <div><dt>Xbox version</dt><dd id="sb-xb">…</dd></div>
           <div><dt>PC version</dt><dd id="sb-pc">…</dd></div>
+          <div><dt>Xbox version</dt><dd id="sb-xb">…</dd></div>
           <div><dt>Bytes matched</dt><dd id="sb-bytes">…</dd></div>
           <div><dt>Game scripts</dt><dd>635 / 635</dd></div>
           <div><dt>Compiler</dt><dd id="sb-compiler">cl.exe 13.10.3052</dd></div>
@@ -399,22 +399,22 @@
     <section id="progress" class="alt" aria-labelledby="h-progress">
       <div class="wrap">
         <h2 id="h-progress">Progress</h2>
-        <p class="intro">All of the Xbox version's game code can be read, but only about a tenth of the PC version's: the rest
-          of the PC file is encrypted. So the work happens mostly on the Xbox version, which runs the same game code apart from
-          the parts for its own hardware.</p>
+        <p class="intro">The PC game is the target, and it is counted on its own. The Xbox game was built from the same
+          C++ with the same compiler, so it is rebuilt beside it and counted separately: a function matched on Xbox is very
+          often the PC function's code too.</p>
         <div class="two">
           <div>
-            <div class="build-row">
-              <div class="name">Xbox <span>default.xbe</span></div>
-              <div class="pct" id="xb-big">…</div>
-              <div class="tube"><span id="xb-bar"></span></div>
-              <div class="sub" id="xb-sub"></div>
-            </div>
             <div class="build-row">
               <div class="name">PC <span>Scarface.exe 1.00.2</span></div>
               <div class="pct" id="pc-big">…</div>
               <div class="tube"><span id="pc-bar"></span></div>
               <div class="sub" id="pc-sub"></div>
+            </div>
+            <div class="build-row">
+              <div class="name">Xbox <span>default.xbe</span></div>
+              <div class="pct" id="xb-big">…</div>
+              <div class="tube"><span id="xb-bar"></span></div>
+              <div class="sub" id="xb-sub"></div>
             </div>
             <div class="build-row extra" id="proto-row" hidden>
               <div class="name">Unreleased code: Xbox prototype <span>game.xbe, April 2006</span></div>
@@ -483,7 +483,7 @@
           <a href="join.html">The three ways to join in</a> are on one page.</p>
         <ul class="needs">
           <li><b>Python 3</b> and <b>Git</b> (both free)</li>
-          <li><b>Your copy</b> of the Xbox game</li>
+          <li><b>Your copy</b> of the game (PC or Xbox)</li>
           <li><b>About 10 minutes</b> to set up</li>
           <li><b>Strongly recommended:</b> Visual C++ Toolkit 2003 (<code>VCToolkitSetup.exe</code>)</li>
         </ul>
@@ -506,8 +506,8 @@
             <a data-repo-link="/blob/main/docs/CONTRIBUTING.md#downloaded-the-zip" href="https://github.com/scarface-decomp/scarface_decomp/blob/main/docs/CONTRIBUTING.md#downloaded-the-zip" target="_blank" rel="noopener noreferrer">CONTRIBUTING.md</a>
             for how to update one.</span></li>
           <li><b>Drop in your two files</b>Put your game in the project's <code>binaries</code> folder, just as you
-            have it: the US Xbox disc image (<code>.iso</code>, <code>.zip</code> or <code>.7z</code>) is the one that
-            matters, and the PC game with its 1.00.2 patch is an optional extra. Put the compiler's installer,
+            have it: the PC game with its 1.00.2 patch, the US Xbox disc image (<code>.iso</code>, <code>.zip</code> or
+            <code>.7z</code>), or both. Put the compiler's installer,
             <code>VCToolkitSetup.exe</code> (Microsoft's Visual C++ Toolkit 2003, which the game was built with), in the
             project folder itself (or leave it in your Downloads folder). Nothing has to be installed, unpacked or typed.
             <span class="aside">Where to find them: the game is yours to bring, from your own disc. Microsoft gave the
@@ -563,29 +563,31 @@
               starting guess for you, and <em>Compile &amp; Verify</em> shows exactly which bytes still differ.</p></details>
           <details><summary>Do I need the game?</summary>
             <p>Yes. The project shares only the code people write, never the game. The portal reads your own copy
-              (<code>default.xbe</code> from the Xbox disc, and <code>Scarface.exe</code> 1.00.2 if you have the PC game) on
+              (<code>Scarface.exe</code> 1.00.2 from the PC game, <code>default.xbe</code> from the Xbox disc, or both) on
               your computer.</p></details>
           <details><summary>Which version of the game do I need?</summary>
-            <p>The US Xbox disc, exactly: that's where almost all of the work is. The US PC game with the official 1.00.2
-              patch installed, the US PS2 disc and the April 2006 Xbox prototype are optional extras. Every function is matched against those
+            <p>The US PC game with the official 1.00.2 patch installed is the target. The US Xbox disc works too and is the
+              easiest start: all of its code can be read straight from the disc. The US PS2 disc and the April 2006 Xbox
+              prototype are optional extras. Every function is matched against those
               exact files, and other versions have different code at different addresses, so the portal won't use the
               unpatched PC 1.00, other regions' discs or edited files. The accepted files and how to check yours are in
               <a data-repo-link="/blob/main/docs/GAME_VERSIONS.md" href="https://github.com/scarface-decomp/scarface_decomp/blob/main/docs/GAME_VERSIONS.md" target="_blank" rel="noopener noreferrer">GAME_VERSIONS.md</a>.</p></details>
-          <details><summary>I play on PC. Why is the Xbox version the main one?</summary>
-            <p>Because both versions are the same game, built from the same C++ with the same compiler, and only the Xbox
-              one can be read in full. Every byte of game code in <code>default.xbe</code> is plain machine code. In the PC's
-              <code>Scarface.exe</code> 1.00.2, only about a tenth is (84 of its 814 code pages); the rest is encrypted in the
-              file. That leaves about 1,500 PC functions to work on, against about 19,500 on Xbox. Almost all of the game's
-              code is shared, so rebuilding the Xbox version rebuilds most of the game; the next answer covers the parts each
-              version has to itself.</p></details>
+          <details><summary>Is this the PC game or the Xbox game?</summary>
+            <p>The PC game, version 1.00.2: it is the one people play and mod today, and it is the project's target. The
+              Xbox game is rebuilt beside it and counted separately. Both were built from the same C++ with the same
+              compiler, so a function matched on Xbox is very often the PC function's code as well, and those are carried
+              over to the PC game by machine and checked again there.</p></details>
+          <details><summary>Why are the PC and Xbox numbers kept apart?</summary>
+            <p>Because they are two different programs, and a match only counts for the file it was checked against. The
+              official PC file also stores most of its code encrypted, so the PC game is checked against two accepted files
+              of the same build; <a data-repo-link="/blob/main/docs/GAME_VERSIONS.md" href="https://github.com/scarface-decomp/scarface_decomp/blob/main/docs/GAME_VERSIONS.md" target="_blank" rel="noopener noreferrer">GAME_VERSIONS.md</a>
+              has the details. With the Xbox disc alone you can still help: everything on it can be read.</p></details>
           <details><summary>Doesn't the Xbox version run differently from the PC version?</summary>
             <p>Only where the hardware differs. Of the game's C++ classes, 2,421 are in both versions. The Xbox has 34 of its
               own, mostly for its controller, saving, sound and graphics; the PC has 36 of its own, mostly keyboard and
               controller setup menus, DirectInput, Windows files, Ogg Vorbis sound, HDR and display settings. And when the same
-              function exists in both, its machine code is usually identical apart from addresses, but not always: of the
-              PC class methods that can be read, 456 have exactly the same code as on Xbox and 176 differ. So the Xbox work
-              rebuilds the shared game, and the PC-only parts still have to come from the PC version. About 90 of the PC-only
-              class methods can be read; the rest of the PC-only code is in the encrypted part.</p></details>
+              function exists in both, its machine code is often the same apart from addresses, but not always: the PC game
+              handles C++ exceptions and decimal numbers differently, so those functions are matched on PC by hand.</p></details>
           <details><summary>Does it cost anything?</summary>
             <p>No. Python, the portal and decomp.me are free. The 2003 compiler was a free download from Microsoft; it isn't
               offered any more, so you need your own copy of its installer, <code>VCToolkitSetup.exe</code>.</p></details>
