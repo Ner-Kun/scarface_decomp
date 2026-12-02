@@ -1624,6 +1624,9 @@ def port_lookalikes(t: dict, cpp_code: str, user: str, tool: str, catchup: bool 
 
 
 def _port_worker() -> None:
+    # Carrying a match over to its look-alikes saves the registry too, from this thread, once per group and
+    # right behind every match of a batch: its generated files follow as a batch's do (save_registry).
+    _BATCH.on = True
     while True:
         job = PORT_JOBS.get()
         try:
