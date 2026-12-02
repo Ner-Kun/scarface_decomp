@@ -112,7 +112,7 @@ def submit(base: str, user: str, pin: str, path: Path) -> Tuple[bool, str]:
         return False, "couldn't claim it: " + str(claim.get("error"))
     res = call(base, "/api/verify", {"user": user, "pin": pin, "id": tid, "cpp_code": code,
                                      "tool_used": fields.get("tool", "")[:120], "what": fields.get("what", "")[:160],
-                                     "what_how": fields.get("how", ""),
+                                     "what_how": fields.get("how", ""), "batch": True,
                                      **verify_options(text)})
     if res.get("verified"):
         return True, f"verified, {res.get('total_bytes')} bytes"
@@ -190,7 +190,7 @@ def main() -> int:
             path.unlink()
         else:
             failed += 1
-    print(f"{len(files) - failed} of {len(files)} recorded. Commit reports/ and reconstructed_src/ as the portal left them.")
+    print(f"{len(files) - failed} of {len(files)} recorded. Wait half a minute (the portal writes its lists a moment after the last match), then commit reports/ and reconstructed_src/ as the portal left them.")
     return 1 if failed else 0
 
 

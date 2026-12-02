@@ -562,10 +562,26 @@ def load_tasks() -> None:
     from queue_builder import PC_PLAINTEXT
     pc_grew = bool(tasks) and "pc" in have and getattr(image_for("pc"), "reference", None) is not None \
         and not any(t.get("bin") == "pc" and t.get("fva_int", PC_PLAINTEXT[0]) < PC_PLAINTEXT[0] for t in tasks)
+    # ... or the list of PC starts grew since (reports/extra_function_starts.json): matches of the new ones
+    # would be turned away as "not a function of the queue"
+    listed_more = False
+    if tasks and "pc" in have and not pc_grew and os.environ.get("SCARFACE_KEEP_QUEUE") != "1":
+        try:
+            listed = {t.get("fva_int") for t in tasks if t.get("bin") == "pc"}
+            listed |= {int(k.split(":")[1], 16) for k in REGISTRY.get("entries", {}) if k.startswith("pc:")}
+            seeds = (read_json(REPORTS_DIR / "extra_function_starts.json", {}) or {}).get("starts", {}).get("pc", [])
+            lo, hi = PC_PLAINTEXT if getattr(image_for("pc"), "reference", None) is None else (0x00401000, PC_PLAINTEXT[1])
+            new = [s for s in seeds if lo <= int(s, 16) < hi and int(s, 16) not in listed]
+            pc_grew = listed_more = len(new) > 50      # a few never become tasks (not compiler code, or inside another)
+        except (ValueError, TypeError, AttributeError):
+            pass
     if not tasks or missing_lanes or pc_grew:
         from queue_builder import build_queue, seed_data
         if not tasks:
             print("[*] Building the work queue from the game files (first run; takes a few minutes)...")
+        elif listed_more and not missing_lanes:
+            print("[*] The list of PC functions has grown since this work queue was built; rebuilding it "
+                  "(several minutes)...")
         elif pc_grew and not missing_lanes:
             print("[*] All of the PC game's code can be read now; adding its functions to the work queue "
                   "(several minutes)...")
@@ -1452,10 +1468,49 @@ def revise_verified(t: dict, cpp_code: str, user: str, res: dict, clearer: bool 
     return ""
 
 
+# The generated files (the address-order lists, the per-class sources, the site's data) are rewritten from
+# the whole registry. Doing that after every single match made a batch of matches take half a minute each:
+# 4,589 files took a day and a half. The registry itself is still saved with every match; the generated
+# files are rewritten at once when the last rewrite is long enough ago (ten times as long as it took: so a
+# single match shows at once, and a burst spends a tenth of its time on them), else a moment after the
+# last match of the burst.
+OUTPUTS_SHARE = 10.0
+OUTPUTS_SETTLE = 20.0
+_OUTPUTS = {"written": 0.0, "took": 0.0, "stale": False, "timer": None}
+_BATCH = threading.local()          # .on: this request is one match of a batch; anything else writes at once
+
+
+def _write_outputs_now() -> None:
+    with STATE_LOCK:
+        timer = _OUTPUTS.get("timer")
+        if timer is not None:
+            timer.cancel()
+        began = time.time()
+        write_outputs(REGISTRY, RECON_DIR, queue=ALL_TASKS)
+        _OUTPUTS.update(written=time.time(), took=time.time() - began, stale=False, timer=None)
+
+
+def _write_outputs_later() -> None:
+    try:
+        if _OUTPUTS["stale"]:
+            _write_outputs_now()
+    except Exception as e:      # never from a timer thread into nowhere: the next save or push writes them
+        print(f"[!] The generated files could not be rewritten yet: {e}")
+
+
 def save_registry() -> None:
     REGISTRY["compiler"] = compiler_version()
     write_json(REGISTRY_JSON, REGISTRY)
-    write_outputs(REGISTRY, RECON_DIR, queue=ALL_TASKS)
+    with STATE_LOCK:
+        if not getattr(_BATCH, "on", False) or time.time() - _OUTPUTS["written"] >= OUTPUTS_SHARE * _OUTPUTS["took"]:
+            return _write_outputs_now()
+        _OUTPUTS["stale"] = True
+        if _OUTPUTS.get("timer") is not None:
+            _OUTPUTS["timer"].cancel()
+        timer = threading.Timer(OUTPUTS_SETTLE, _write_outputs_later)
+        timer.daemon = True
+        _OUTPUTS["timer"] = timer
+        timer.start()
 
 
 def refresh_outputs() -> None:
@@ -1464,7 +1519,7 @@ def refresh_outputs() -> None:
     older portal's: committing those failed the check on GitHub (a file the update added, such as
     docs/sitemap.xml, missing or out of date). A problem here never stops the push."""
     try:
-        write_outputs(REGISTRY, RECON_DIR, queue=ALL_TASKS)
+        _write_outputs_now()
     except Exception:  # noqa: BLE001
         import traceback
         traceback.print_exc()
@@ -3281,6 +3336,8 @@ class Handler(BaseHTTPRequestHandler):
         }.get(path)
         if not route:
             return self._json({"ok": False, "error": "Not found."}, 404)
+        # a match sent as one of a batch (submit_matches.py): its generated files may follow a moment later
+        _BATCH.on = isinstance(body, dict) and body.get("batch") is True
         try:
             route(body)
         except Exception as e:  # keep the server alive and say what happened
