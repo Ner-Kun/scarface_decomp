@@ -1,13 +1,53 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/FEMeshBroadcast.cpp (3 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/FEMeshBroadcast.cpp (5 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 3 of 6 functions matched (50.00%). NOT COMPLETE YET.
-// The 3 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 5 of 6 functions matched (83.33%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
 // ============================================================================
+
+// ============================================================================
+// [VERIFIED] FEMeshBroadcast::vfunc_07 (0x004380D0, 14 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_004380D0.cpp --va 0x004380D0 --bin pc --match 'vfunc_07@FEMeshBroadcast@@|vfunc_07@FEMeshBroadcast@' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x004380D0
+// unit: same source as xb 0x00023180 (FEMeshBroadcast::vfunc_07): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: the portal's starter code (no AI) (the xb match), carried over by port_twins.py
+
+// Same machine code as FEMeshBroadcast::vfunc_07 (Proto 0x00021030), which was matched first;
+// its addresses and names were swapped for this function's.
+
+// FEMeshBroadcast::vfunc_07 (Proto 0x00023180, 22 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+class FEMeshBroadcast
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07(float a1);
+    char m_pad04[0x8];
+    float m_Field0C; // +0x0C
+    char m_pad10[0x4];
+    unsigned char m_Field14; // +0x14
+};
+
+void FEMeshBroadcast::vfunc_07(float a1)
+{
+    m_Field14 = (unsigned char)(m_Field14 | 1);
+    m_Field0C = a1;
+}
 
 // ============================================================================
 // [VERIFIED] FEMeshBroadcast::vfunc_06 (0x004380E0, 17 B)
@@ -46,6 +86,43 @@ float FEMeshBroadcast::vfunc_06()
         return m_Field10;
     }
     return DAT_00763FFC;
+}
+
+// ============================================================================
+// [VERIFIED] FEMeshBroadcast::vfunc_08 (0x00438100, 14 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00438100.cpp --va 0x00438100 --bin pc --match 'vfunc_08@FEMeshBroadcast@@|vfunc_08@FEMeshBroadcast@' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x00438100
+// unit: same source as xb 0x000231C0 (FEMeshBroadcast::vfunc_08): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: the portal's starter code (no AI) (the xb match), carried over by port_twins.py
+
+// FEMeshBroadcast::vfunc_08 (0x000231C0, 22 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+class FEMeshBroadcast
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08(float a1);
+    char m_pad04[0xC];
+    float m_Field10; // +0x10
+    unsigned char m_Field14; // +0x14
+};
+
+void FEMeshBroadcast::vfunc_08(float a1)
+{
+    m_Field14 = (unsigned char)(m_Field14 | 1);
+    m_Field10 = a1;
 }
 
 // ============================================================================

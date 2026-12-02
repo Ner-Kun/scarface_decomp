@@ -1,13 +1,128 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, core/InstanceDrive.cpp (42 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, core/InstanceDrive.cpp (44 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 42 of 44 functions matched (95.45%). NOT COMPLETE YET.
-// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 44 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
 // ============================================================================
+
+// ============================================================================
+// [VERIFIED] core::InstanceDrive::vfunc_01 (0x006E54D0, 123 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Drops a reference under the lock; at zero it queues a find-close request if a search is open, else destroys itself.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_006E54D0.cpp --va 0x006E54D0 --bin pc --match 'vfunc_01@InstanceDrive@core@@|vfunc_01@InstanceDrive@core@' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x006E54D0
+// what: Drops a reference under the lock; at zero it queues a find-close request if a search is open, else destroys itself.
+// how: twin
+// unit: same source as xb 0x002AB6F0 (core::InstanceDrive::vfunc_01): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude (from SPEC-019) (the xb match), carried over by port_twins.py
+
+struct Thread;
+Thread* __cdecl sub_00283EB0();                     // the calling thread's record
+void* __cdecl sub_006E3670(unsigned int size);      // the request classes' allocator
+void* __cdecl sub_002AAEA0(unsigned int size);      // core::File's allocator
+// Splits a path into its parts: the directory, the extension and two pointers into the name.
+void __cdecl sub_00251220(const char* name, char* directory, char* extension, const char** tail, const char** full);
+
+namespace core
+{
+    class Request;
+    class File;
+    class InstanceDrive;
+
+    // The reference-counted start of every drive and file interface.
+    class IRefCount
+    {
+    public:
+        virtual void AddRef();
+        virtual void Release();
+    };
+
+    // The lock every drive and file object has as its second part.
+    class IMutable
+    {
+    public:
+        virtual void Lock();
+        virtual void Unlock();
+    };
+
+    // The real drive (SPEC-017): only what these classes use of it.
+    class Drive
+    {
+    public:
+        virtual void AddRef();
+        virtual void vfunc_01();
+        virtual void vfunc_02();
+        virtual void vfunc_03();
+        virtual void vfunc_04();
+        virtual void vfunc_05();
+        virtual void vfunc_06();
+        virtual void vfunc_07();
+        virtual unsigned int GetCapabilities();     // slot 8; bit 7: names are used whole, with their directory
+        void sub_006E6370(Request* request, int priority, bool atHead);     // queue a request on the drive's thread
+        bool sub_002AC5B0();    // whether the drive is in its error state
+        int sub_002AC3E0();     // the drive's last error
+    };
+
+    class DriveFindCloseRequest
+    {
+    public:
+        DriveFindCloseRequest* sub_006E4BC0(InstanceDrive* drive);     // the constructor
+        char m_Data[0xC];
+    };
+
+    class IDrive : public IRefCount
+    {
+    };
+
+    // One user's handle on a drive: it turns each call into a request queued on the real drive.
+    class InstanceDrive : public IDrive, public IMutable
+    {
+    public:
+        virtual void vfunc_02();
+        virtual void Destroy(int flags);    // slot 3
+        void vfunc_01();
+
+        int m_RefCount;         // +0x08
+        Drive* m_Drive;         // +0x0C  the real drive
+        int m_Priority;         // +0x10  the priority its requests are queued with
+        int m_Outstanding;      // +0x14
+        int m_LastError;        // +0x18
+        int m_Field1C;          // +0x1C
+        bool m_FindOpen;        // +0x20  a directory search is open
+    };
+
+}
+
+void core::InstanceDrive::vfunc_01()
+{
+    Lock();
+    m_RefCount--;
+    if (m_RefCount == 0)
+    {
+        if (m_FindOpen)
+        {
+            m_FindOpen = false;
+            Unlock();
+            DriveFindCloseRequest* memory = (DriveFindCloseRequest*)sub_006E3670(sizeof(DriveFindCloseRequest));
+            DriveFindCloseRequest* request = memory ? memory->sub_006E4BC0(this) : 0;
+            m_Drive->sub_006E6370((Request*)request, m_Priority, false);
+        }
+        else
+        {
+            m_RefCount = 0x5DC;
+            Unlock();
+            Destroy(1);
+        }
+    }
+    else
+    {
+        Unlock();
+    }
+}
 
 // ============================================================================
 // [VERIFIED] core::InstanceDrive::vfunc_00 (0x006E5550, 12 B)
@@ -1380,6 +1495,97 @@ void core::InstanceDrive::vfunc_20(int a, int b)
     FileCompletionRequest* memory = (FileCompletionRequest*)sub_006E3670(sizeof(FileCompletionRequest));
     FileCompletionRequest* request = memory ? memory->sub_006E4530(sub_006DF3A0(), this, a, b) : 0;
     m_Drive->sub_006E6370((Request*)request, m_Priority, false);
+}
+
+// ============================================================================
+// [VERIFIED] core::InstanceDrive::vfunc_22 (0x006E5A70, 35 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Under the lock, says whether this handle has no requests outstanding.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_006E5A70.cpp --va 0x006E5A70 --bin pc --match 'vfunc_22@InstanceDrive@core@@|vfunc_22@InstanceDrive@core@' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x006E5A70
+// what: Under the lock, says whether this handle has no requests outstanding.
+// how: twin
+// unit: same source as xb 0x002ABC90 (core::InstanceDrive::vfunc_22): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude (from SPEC-019) (the xb match), carried over by port_twins.py
+
+struct Thread;
+Thread* __cdecl sub_00283EB0();                     // the calling thread's record
+void* __cdecl sub_002A9880(unsigned int size);      // the request classes' allocator
+void* __cdecl sub_002AAEA0(unsigned int size);      // core::File's allocator
+// Splits a path into its parts: the directory, the extension and two pointers into the name.
+void __cdecl sub_00251220(const char* name, char* directory, char* extension, const char** tail, const char** full);
+
+namespace core
+{
+    class Request;
+    class File;
+    class InstanceDrive;
+
+    // The reference-counted start of every drive and file interface.
+    class IRefCount
+    {
+    public:
+        virtual void AddRef();
+        virtual void Release();
+    };
+
+    // The lock every drive and file object has as its second part.
+    class IMutable
+    {
+    public:
+        virtual void Lock();
+        virtual void Unlock();
+    };
+
+    // The real drive (SPEC-017): only what these classes use of it.
+    class Drive
+    {
+    public:
+        virtual void AddRef();
+        virtual void vfunc_01();
+        virtual void vfunc_02();
+        virtual void vfunc_03();
+        virtual void vfunc_04();
+        virtual void vfunc_05();
+        virtual void vfunc_06();
+        virtual void vfunc_07();
+        virtual unsigned int GetCapabilities();     // slot 8; bit 7: names are used whole, with their directory
+        void sub_002AC690(Request* request, int priority, bool atHead);     // queue a request on the drive's thread
+        bool sub_002AC5B0();    // whether the drive is in its error state
+        int sub_002AC3E0();     // the drive's last error
+    };
+
+    class IDrive : public IRefCount
+    {
+    };
+
+    // One user's handle on a drive: it turns each call into a request queued on the real drive.
+    class InstanceDrive : public IDrive, public IMutable
+    {
+    public:
+        virtual void vfunc_02();
+        virtual void Destroy(int flags);    // slot 3
+        bool vfunc_22();
+
+        int m_RefCount;         // +0x08
+        Drive* m_Drive;         // +0x0C  the real drive
+        int m_Priority;         // +0x10  the priority its requests are queued with
+        int m_Outstanding;      // +0x14
+        int m_LastError;        // +0x18
+        int m_Field1C;          // +0x1C
+        bool m_FindOpen;        // +0x20  a directory search is open
+    };
+
+}
+
+bool core::InstanceDrive::vfunc_22()
+{
+    Lock();
+    bool idle = m_Outstanding == 0;
+    Unlock();
+    return idle;
 }
 
 // ============================================================================

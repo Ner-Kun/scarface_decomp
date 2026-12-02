@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/VehicleRenderMaskTemplate.cpp (2 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/VehicleRenderMaskTemplate.cpp (5 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 2 of 6 functions matched (33.33%). NOT COMPLETE YET.
-// The 4 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 5 of 6 functions matched (83.33%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -59,5 +59,159 @@ VehicleRenderMaskTemplate* VehicleRenderMaskTemplate::vfunc_01(int a1)
         sub_0043CE70((int)this);
     }
     return this;
+}
+
+// ============================================================================
+// [VERIFIED] VehicleRenderMaskTemplate::vfunc_11 (0x0062BCF0, 20 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0062BCF0.cpp --va 0x0062BCF0 --bin pc --match 'vfunc_11@VehicleRenderMaskTemplate@@|vfunc_11@VehicleRenderMaskTemplate@' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x0062BCF0
+// unit: same source as xb 0x0020DAF0 (VehicleRenderMaskTemplate::vfunc_11): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
+
+// VehicleRenderMaskTemplate::vfunc_11 (0x0020DAF0, 22 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+class VehicleRenderMaskTemplate
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    char m_pad04[0x1E];
+    bool m_Field22; // +0x22
+    char m_pad23[0x1];
+    unsigned short m_Field24; // +0x24
+    char m_pad26[0x2];
+    int m_Field28; // +0x28
+};
+
+void VehicleRenderMaskTemplate::vfunc_11()
+{
+    if (m_Field22) {
+        m_Field22 = false;
+        m_Field24 = 65535;
+        m_Field28 = 0;
+    }
+}
+
+// ============================================================================
+// [VERIFIED] VehicleRenderMaskTemplate::vfunc_04 (0x0062CBF0, 56 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0062CBF0.cpp --va 0x0062CBF0 --bin pc --match 'vfunc_04@VehicleRenderMaskTemplate@@|vfunc_04@VehicleRenderMaskTemplate@' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x0062CBF0
+// unit: same source as xb 0x0020E6F0 (VehicleRenderMaskTemplate::vfunc_04): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: the portal's starter code (no AI) (the xb match), carried over by port_twins.py
+
+// VehicleRenderMaskTemplate::vfunc_04 (0x0020E6F0, 57 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+extern "C" void __stdcall sub_004444D0(int);
+
+class VehicleRenderMaskTemplate
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04(int a1);
+    char m_pad04[0x1C];
+    unsigned short m_Field20; // +0x20
+    bool m_Field22; // +0x22
+    char m_pad23[0x1];
+    unsigned short m_Field24; // +0x24
+    char m_pad26[0x2];
+    int m_Field28; // +0x28
+    char m_pad2C[0x4];
+    int m_Field30; // +0x30
+};
+
+void VehicleRenderMaskTemplate::vfunc_04(int a1)
+{
+    int t2;
+
+    sub_004444D0(0);
+    if (m_Field22) {
+        t2 = m_Field30;
+        m_Field24 = 65535;
+        m_Field28 = 0;
+        if (!m_Field30) goto L_35;
+        if (!*(unsigned char*)t2) goto L_35;
+        m_Field24 = m_Field20;
+        m_Field28 = t2;
+    }
+L_35:
+    ;
+}
+
+// ============================================================================
+// [VERIFIED] VehicleRenderMaskTemplate::vfunc_10 (0x0062CC30, 34 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0062CC30.cpp --va 0x0062CC30 --bin pc --match 'vfunc_10@VehicleRenderMaskTemplate@@|vfunc_10@VehicleRenderMaskTemplate@' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x0062CC30
+// unit: same source as xb 0x0020E730 (VehicleRenderMaskTemplate::vfunc_10): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: the portal's starter code (no AI) (the xb match), carried over by port_twins.py
+
+// VehicleRenderMaskTemplate::vfunc_10 (0x0020E730, 35 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+class VehicleRenderMaskTemplate
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    char m_pad04[0x1C];
+    unsigned short m_Field20; // +0x20
+    bool m_Field22; // +0x22
+    char m_pad23[0x1];
+    unsigned short m_Field24; // +0x24
+    char m_pad26[0x2];
+    int m_Field28; // +0x28
+    char m_pad2C[0x4];
+    int m_Field30; // +0x30
+};
+
+void VehicleRenderMaskTemplate::vfunc_10()
+{
+    int t1;
+
+    if (!m_Field22) {
+        t1 = m_Field30;
+        m_Field22 = true;
+        if (!m_Field30) goto L_22;
+        if (!*(unsigned char*)t1) goto L_22;
+        m_Field24 = m_Field20;
+        m_Field28 = t1;
+    }
+L_22:
+    ;
 }
 

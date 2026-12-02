@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/ViceCopHUD.cpp (6 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/ViceCopHUD.cpp (9 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 6 of 13 functions matched (46.15%). NOT COMPLETE YET.
-// The 7 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 9 of 13 functions matched (69.23%). NOT COMPLETE YET.
+// The 4 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -111,6 +111,94 @@ bool ViceCopHUD::vfunc_45(int a1)
     }
     sub_004922D0((int)DAT_0074FF9C, r_ebx, r_ebx, r_ebx, -1);
     return false;
+}
+
+// ============================================================================
+// [VERIFIED] ViceCopHUD::vfunc_00 (0x005B1440, 28 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_005B1440.cpp --va 0x005B1440 --bin pc --match 'vfunc_00@ViceCopHUD@@|vfunc_00@ViceCopHUD@' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x005B1440
+// unit: same source as xb 0x001AE870 (ViceCopHUD::vfunc_00): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: the portal's starter code (no AI) (the xb match), carried over by port_twins.py
+
+// ViceCopHUD::vfunc_00 (0x001AE870, 29 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02(int, int);
+};
+
+extern "C" char DAT_0074FDA4[];
+
+class ViceCopHUD
+{
+public:
+    virtual void vfunc_00();
+};
+
+void ViceCopHUD::vfunc_00()
+{
+    int r_ecx;
+
+    r_ecx = (int)this;
+    if (!(*(unsigned char*)(r_ecx + -8) & 16)) {
+        if (!*(int*)(r_ecx + 24)) goto L_1C;
+    }
+    r_ecx = *(int*)(r_ecx + 24);
+    ((Object*)r_ecx)->vfunc_02(0, (int)DAT_0074FDA4);
+L_1C:
+    ;
+}
+
+// ============================================================================
+// [VERIFIED] ViceCopHUD::vfunc_01 (0x005B1460, 28 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_005B1460.cpp --va 0x005B1460 --bin pc --match 'vfunc_01@ViceCopHUD@@|vfunc_01@ViceCopHUD@' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x005B1460
+// unit: same source as xb 0x001AE890 (ViceCopHUD::vfunc_01): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: the portal's starter code (no AI) (the xb match), carried over by port_twins.py
+
+// ViceCopHUD::vfunc_01 (0x001AE890, 29 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03(int, int);
+};
+
+extern "C" char DAT_0074FDA4[];
+
+class ViceCopHUD
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+};
+
+void ViceCopHUD::vfunc_01()
+{
+    int r_ecx;
+
+    r_ecx = (int)this;
+    if (!(*(unsigned char*)(r_ecx + -8) & 16)) {
+        if (!*(int*)(r_ecx + 24)) goto L_1C;
+    }
+    r_ecx = *(int*)(r_ecx + 24);
+    ((Object*)r_ecx)->vfunc_03(0, (int)DAT_0074FDA4);
+L_1C:
+    ;
 }
 
 // ============================================================================
@@ -259,6 +347,87 @@ int ViceCopHUD::vfunc_29()
         m_Field6C = r_eax;
     }
     return r_eax;
+}
+
+// ============================================================================
+// [VERIFIED] ViceCopHUD::vfunc_36 (0x005D5450, 71 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_005D5450.cpp --va 0x005D5450 --bin pc --match 'vfunc_36@ViceCopHUD@@|vfunc_36@ViceCopHUD@' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x005D5450
+// unit: same source as xb 0x001C22C0 (ViceCopHUD::vfunc_36): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
+
+// ViceCopHUD::vfunc_36 (0x001C22C0, 72 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    void sub_005A69F0(int);
+};
+
+extern "C" int DAT_00827508;
+extern "C" bool __stdcall sub_005A42F0(int, int);
+
+class ViceCopHUD
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual bool vfunc_36(int a1, int a2);
+    char m_pad04[0x78];
+    bool m_Field7C; // +0x7C
+};
+
+bool ViceCopHUD::vfunc_36(int a1, int a2)
+{
+    if (sub_005A42F0(a1, a2)) {
+        return true;
+    }
+    if ((unsigned char)a1) {
+        if (m_Field7C) goto L_41;
+        ((Object*)DAT_00827508)->sub_005A69F0(34);
+        return false;
+    }
+    m_Field7C = false;
+L_41:
+    return false;
 }
 
 // ============================================================================
