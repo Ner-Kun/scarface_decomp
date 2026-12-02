@@ -74,12 +74,19 @@ fills each with fixed numbers:
 In a range, near is at `+0x0C` and far at `+0x10`. `0x004E8CE0` (read, not matched yet) works out the distances
 actually used from those two on every update, and `0x004E8D60` (read, not matched yet) tests a position against
 the far one; the two functions that remove far-away cars and people (`0x004EB360`, `0x004EB610`) call it.
-That far is the removal distance is read from the code. That near is where new ones may appear is taken from
-the layout and the numbers, **not confirmed**.
+Far is the removal distance, and near is where new ones may appear: the pedestrian spawn test `0x004E95D0`
+and the car path in `0x004E9A70` read the near value (both read, not matched yet). The pedestrian test works
+three values out from the range the first time it runs and keeps them, so the plug-in replaces those three as
+well once they hold the game's own values.
 
 The plug-in changes near and far for pedestrians and cars only, and only while the range still holds exactly the
-game's three numbers. Supplied settings: pedestrians 60 / 100, cars 130 / 150. Set them back to 40 / 70 and
-80 / 85 in the ini to leave this part off.
+game's three numbers. The supplied ini holds the game's own values, so **this part is off until you raise them**.
+It has had one run in the game so far, with no visible change; the log file `draw_distance.log` beside the
+plug-in says what it found and did.
+
+When a level is torn down the game frees the ranges and then overwrites the manager pointer with `0xDDDDDDDD`.
+The plug-in refuses that pointer, and during the teardown itself it relies on the check for the game's own
+three numbers.
 
 What to expect, untested: the game keeps a fixed number of cars and people alive, so spreading them over a wider
 ring can make the streets near you emptier. Roads and pavements that are not loaded cannot receive anything.
@@ -109,7 +116,8 @@ Expect more to draw per frame: lower frame rate is possible, and objects may app
 It is a 32-bit DLL with the extension `.asi`. With Visual Studio's **x86** command prompt:
 
 ```
-cl /LD /O2 /EHsc draw_distance.cpp /link /OUT:draw_distance.asi kernel32.lib
+cl /c /O2 /Zl draw_distance.cpp
+link /DLL /NODEFAULTLIB /ENTRY:DllMain /OUT:draw_distance.asi draw_distance.obj kernel32.lib
 ```
 
 Put `draw_distance.asi` and `draw_distance.ini` where your ASI loader looks (the game folder or its `scripts`
