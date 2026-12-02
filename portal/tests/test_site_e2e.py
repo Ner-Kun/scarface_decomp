@@ -310,6 +310,9 @@ def test_live_reports_and_empty_start(tmp_path, browser):
         if pcg:                                 # the PC game is the main target: the headline is the PC game alone
             assert pg.text_content("#sb-verified") == f"{pcg['verified']:,}"
             assert pg.text_content("#sb-total") == f"{pcg['functions']:,} PC"
+            assert f"of {pcg['bytes']:,} bytes of the PC game's code" in pg.text_content("#sb-stubs")
+            if prog["verified"]["xb"]:          # the Xbox game is counted apart and said beside it
+                assert f"Plus {prog['verified']['xb']:,} in the Xbox game" in pg.text_content("#sb-proto")
         else:
             assert pg.text_content("#sb-verified") == f"{prog['verified']['total']:,}"
             assert pg.text_content("#sb-total") == f"{prog['verified']['total'] + prog['queue']['total']:,}"
@@ -635,20 +638,20 @@ def test_matched_over_time_chart(tmp_path, browser):
     try:
         ctx, pg = open_page(browser, url)
         pg.wait_for_selector("#history:not([hidden]) path")
-        assert pg.locator("#history-svg path").count() == 3
+        assert pg.locator("#history-svg path").count() == 4          # PC and Xbox each have their own line
         assert pg.eval_on_selector_all("#history-legend li", "ls => ls.map(l => l.textContent)") == \
-            ["Released game (Xbox + PC)", "PS2", "Xbox prototype"]
+            ["PC", "Xbox", "PS2", "Xbox prototype"]
         pg.focus("#history-svg")
         pg.keyboard.press("Home")
-        assert pg.text_content("#history-live") == "1 Nov 2026, Released game (Xbox + PC): 1, PS2: 0, Xbox prototype: 1"
+        assert pg.text_content("#history-live") == "1 Nov 2026, PC: 0, Xbox: 1, PS2: 0, Xbox prototype: 1"
         pg.keyboard.press("ArrowRight")
         pg.keyboard.press("ArrowRight")
-        assert pg.text_content("#history-live") == "3 Nov 2026, Released game (Xbox + PC): 4, PS2: 1, Xbox prototype: 1"
+        assert pg.text_content("#history-live") == "3 Nov 2026, PC: 1, Xbox: 3, PS2: 1, Xbox prototype: 1"
         assert pg.is_visible("#history-tip")
         rows = pg.eval_on_selector_all("#history-table tbody tr", "rs => rs.map(r => [...r.cells].map(c => c.textContent))")
-        assert rows[-1] == ["1 Nov 2026", "1", "0", "1"] and ["3 Nov 2026", "4", "1", "1"] in rows
+        assert rows[-1] == ["1 Nov 2026", "0", "1", "0", "1"] and ["3 Nov 2026", "1", "3", "1", "1"] in rows
         ticks = pg.eval_on_selector_all("#history-svg .tick", "ts => ts.map(t => t.textContent)")
-        assert ticks[:5] == ["0", "1", "2", "3", "4"]                                # whole functions only
+        assert ticks[:4] == ["0", "1", "2", "3"]                                # whole functions only
         assert not pg.errors, pg.errors
         ctx.close()
     finally:

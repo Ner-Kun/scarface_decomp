@@ -69,10 +69,11 @@
   // ------------------------------------------------------------------ progress
   // ------------------------------------------------------------------ matched over time
   // Drawn from the registry itself: every match carries the time it was verified, so the line for a day is
-  // how many of today's matches had been verified by its end. Lines: the released game (Xbox and PC, the
-  // headline), the PS2 and the prototype, each only once it has a match. Colours are fixed per line.
+  // how many of today's matches had been verified by its end. Lines: the PC game (the main target, the
+  // headline colour), the Xbox game, the PS2 and the prototype, each only once it has a match. Colours are fixed per line.
   var HISTORY_LINES = [
-    { id: 'released', label: 'Released game (Xbox + PC)', bins: ['xb', 'pc'], color: 'var(--s-released)' },
+    { id: 'pc', label: 'PC', bins: ['pc'], color: 'var(--s-released)' },
+    { id: 'xb', label: 'Xbox', bins: ['xb'], color: 'var(--s-xb)' },
     { id: 'ps2', label: 'PS2', bins: PS2_BINS, color: 'var(--s-ps2)' },
     { id: 'proto', label: 'Xbox prototype', bins: ['proto'], color: 'var(--s-proto)' }
   ];
@@ -134,7 +135,7 @@
     historyWidth = $('history-plot').clientWidth;
     var n = h.end - h.start + 1;
     var multi = h.lines.length > 1;
-    $('history-sub').textContent = (multi ? 'Functions matched in each version' : 'Functions matched in the released game (Xbox and PC)') +
+    $('history-sub').textContent = (multi ? 'Functions matched in each version' : 'Functions matched in the ' + h.lines[0].line.label + ' game') +
       ', counted from the day each was verified, since the checks started again from scratch on ' + dayLabel(h.start, true) + '.';
 
     // the legend: only when there are two or more lines (one line is named by the text above)
@@ -354,8 +355,11 @@
     // count, but the line under the headline says how many there are, the share without them, and the share
     // by size, so the headline can't be read as more than it is.
     var stubsAll = (v.stubs || 0) + (q && q.stubs ? q.stubs : 0);
-    $('sb-stubs').hidden = !(q && (stubsAll || q.bytes));
-    if (q && (stubsAll || q.bytes)) {
+    $('sb-stubs').hidden = !(pcg ? pcg.bytes : (q && (stubsAll || q.bytes)));
+    if (pcg) {                           // the PC game alone: its share by size, in bytes
+      if (pcg.bytes) $('sb-stubs').textContent = 'By size that is ' + fmt(pcg.verified_bytes || 0) + ' of ' + fmt(pcg.bytes)
+        + ' bytes of the PC game\'s code: the small functions went first and the large ones are still to come.';
+    } else if (q && (stubsAll || q.bytes)) {
       var rest = total - stubsAll, restDone = v.total - (v.stubs || 0);
       $('sb-stubs').textContent = (stubsAll ? fmt(v.stubs || 0) + ' of the ' + fmt(stubsAll)
           + ' start-up and shutdown stubs are among them (one-liners the compiler writes for global objects); without them, '
@@ -367,8 +371,11 @@
     // The prototype (unreleased code) has its own row once it is in the queue; the headline is the released game.
     $('proto-row').hidden = !((v.proto || 0) + (q && q.proto ? q.proto : 0));
     // ...and a line under the headline, so its number and the chart's two lines visibly add up
-    $('sb-proto').hidden = !v.proto;
-    if (v.proto) {
+    $('sb-proto').hidden = !(v.proto || (pcg && v.xb));
+    if (pcg && v.xb) {                   // PC and Xbox are counted apart: the Xbox game is said beside the PC headline
+      $('sb-proto').textContent = 'Plus ' + fmt(v.xb) + ' in the Xbox game' + (v.proto ? ' and ' + fmt(v.proto)
+        + ' in the unreleased 2006 Xbox prototype, each counted on its own.' : ', counted on its own.');
+    } else if (v.proto) {
       $('sb-proto').textContent = 'Plus ' + fmt(v.proto) + ' in the unreleased 2006 Xbox prototype, counted on its own: '
         + fmt(v.total + v.proto) + ' in all.';
     }
