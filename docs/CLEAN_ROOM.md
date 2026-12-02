@@ -1,7 +1,8 @@
 # Clean-room work
 
 Some useful material can't come into this project: leaked source code and leaked symbol files. Their
-*code* and *names* stay out ([PROVENANCE.md](PROVENANCE.md)). What it shows about the game's files and behaviour can come in, whatever
+*code* and *names* stay out ([PROVENANCE.md](PROVENANCE.md)); since 2 December 2026 one body of material, the 2003 *Hit & Run*
+development files, was looked into through the clean room with one widening: its method names and class shapes may cross the wall, marked (see below). What it shows about the game's files and behaviour can come in, whatever
 the material is, through a
 [clean-room](https://en.wikipedia.org/wiki/Clean-room_design) process: the knowledge crosses over as a
 written description, and the code is written fresh by someone who never saw the original.
@@ -11,7 +12,9 @@ examiner, reaching the project only as specs ("outside research" below means lea
 symbol files; until 25 November 2026 it also meant published research written with them at hand). It does not make the project as a whole a clean-room
 reimplementation. A matching decompilation reads the original program: the game's own machine code is the
 reference every function is checked against. So the claim the project makes is narrower and should be
-worded that way: **no leaked source code is in the repository, nor any code or name taken from it; what
+worded that way: **no leaked source code is in the repository, nor any code taken from it, nor any name taken from leaked
+*Scarface* material; since 2 December 2026, method names and class shapes taken from the leaked 2003 *Hit & Run*
+development files are used, through a clean-room reference pack, and marked `hnr-src-2003`; what
 examiners learned from leaked material comes in only as reviewed specs; published research whose authors
 had leaked source at hand is read, checked against the game and credited; you need your own copy of the
 game.** Don't describe the decompilation itself as "clean room".
@@ -20,6 +23,13 @@ game.** Don't describe the decompilation itself as "clean room".
 review builds, other games, development kits and manuals, and whatever those discs carry, linker maps
 included. Anyone may read those directly, implementers too ([PROVENANCE.md](PROVENANCE.md)). The wall is
 for leaked source and leaked symbol files only.
+
+**The 2003 Hit & Run reference pack, since 2 December 2026.** By the founder's decision, method names, class
+layouts and chunk field lists from the leaked 2003 development files of *The Simpsons: Hit & Run* may be used
+through a reference pack written by one reader ([PROVENANCE.md](PROVENANCE.md#the-2003-hit--run-reference-pack)).
+It follows the clean room (one reader, a written pack in the reader's own words, no code, implementers never open
+the files) with one widening the earlier specs did not have: names and class shapes cross the wall. It is listed in
+the record below, and everything adopted from it is marked `hnr-src-2003`.
 
 **Published research, since 25 November 2026.** Until that date the project also kept published
 research behind the wall when its author had worked with leaked source open: *scarface-p3d* by aap and
@@ -123,6 +133,7 @@ the examiner adds to it each round and the implementer adds what its compiles pr
 
 | Spec | Examiner | Outside material read | Review | Implementer |
 | :--- | :--- | :--- | :--- | :--- |
+| **Clean-room reference pack (names and class shapes cross the wall, marked):** the 2003 Hit & Run reference pack (letter `2026-12-02_0140_HNR-READER.md` and its tables; kept in the Mailroom, not in this repository) | Claude (AI assistant) for RRutherrfordd, 2026-12-02, as reader | the leaked 2003 development files of *The Simpsons: Hit & Run*: source, linker maps, symbol files, tool schemas, design documents | not yet reviewed by a second person; holds no source code; does hold method names, class layouts and field lists taken from that material; the parts marked proven were checked on the founder's PC 1.00.2 file | none yet; anything adopted is marked `hnr-src-2003` |
 | [SPEC-001](cleanroom/SPEC-001-lights-sky-streaming.md): lights, time of day, the sky, the stream graph | Claude (AI assistant) for RRutherrfordd, 2026-11-12 | the notes (`re/notes/`) and name lists of the extended *scarface-p3d* by aap, whose author worked with leaked Scarface and *Simpsons: Hit & Run* source | 2026-11-12: no code; every identifier is already in the repository, is text in the game files (light, mesh, animation, slot and package names), or is an English word or a glTF term; none appears only in the research's name lists. Layouts and values then read back from the PC game files (2026-11-12); the stream trigger's last three fields were added from that check | a separate AI agent that was given only the spec and this repository, 2026-11-12 |
 | SPEC-001 part 2 (§3.3, §3.4, §5 checked; §6 and work items 6 to 9 added): one weather at a time, the sky through the day, fog | Claude (AI assistant) for RRutherrfordd, 2026-11-12 | the same; the new facts were read from the PC game files with the repository's own tools (script decompiler, chunk reader) | 2026-11-12: as above; the fog property names and the `tod` object's property names come from the game's own files through the repository's decompiler and chunk reader | a separate AI agent, new, given only the spec and this repository, 2026-11-12 |
 | [SPEC-002](cleanroom/SPEC-002-materials-ocean-shadows.md): see-through surfaces, the ocean, shadows | Claude (AI assistant) for RRutherrfordd, 2026-11-12 | the same research's notes on shader state, depth writes, the ocean and shadows | 2026-11-12: no code; every identifier is already in the repository, is text in the game files (shader kinds and settings, texture, mesh and script names), a public Direct3D constant, or an English word; none appears only in the research's name lists. Shader statistics, textures, scripts and shadow records read back from the PC files with the repository's own tools | a separate AI agent, new, given only the spec and this repository, 2026-11-12 |

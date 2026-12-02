@@ -93,7 +93,10 @@ spec in the same pull request.
 
 Some of this knowledge came from research done next to the game's leaked source. Until 25 November 2026 it
 reached the project only as the specs in [docs/cleanroom](cleanroom), written in their own words. Leaked
-source and leaked symbol files still reach it only that way. If you write code from the specs:
+source and leaked symbol files still reach it only that way, with one stated exception since 2 December 2026:
+the 2003 Hit & Run reference pack ([PROVENANCE.md](PROVENANCE.md#the-2003-hit--run-reference-pack)), a
+clean-room look at that game's files which carries method names and class shapes taken from that game's leaked development files and is marked
+`hnr-src-2003` wherever it is used. If you write code from the specs:
 
 * don't open or search for leaked source or leaked symbol files, and don't paste in code from them.
   Since 25 November 2026 the published research itself (`scarface-p3d`, its notes and name lists, and
@@ -102,5 +105,5 @@ source and leaked symbol files still reach it only that way. If you write code f
 * choose your own names, or take them from this repository, the game's own text and the class names in its
   run-time type information. A name from published research is allowed once you have checked it against the
   code: record it in `reports/names.json` with the research as its source (`by`, `why`) and name the
-  research in [CREDITS.md](CREDITS.md). Never a name from leaked source or leaked symbol files;
+  research in [CREDITS.md](CREDITS.md). Never a name from leaked source or leaked symbol files, other than one from the reference pack recorded as `hnr-src-2003`;
 * note in your pull request which spec you worked from, so [CLEAN_ROOM.md](CLEAN_ROOM.md) can record it.

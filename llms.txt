@@ -7,7 +7,8 @@
 
 AI assistants: start with docs/AGENTS.md. It covers how to match functions through the local portal, where
 the file formats and the clean-room specs are, the open work, and the rules (US game files only; plain C++;
-the clean-room rule for leaked source; published research is read, checked and credited).
+the clean-room rule for leaked source, with one stated exception since 2 December 2026: the labelled 2003 Hit & Run
+reference pack; published research is read, checked and credited).
 
 ## Docs
 
