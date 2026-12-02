@@ -21,7 +21,10 @@ def test_prototype_is_counted_apart():
                              "stubs": 0}
     assert s["queue"]["total"] == 5 and s["queue"]["proto"] == 7 and s["queue"]["tiers"] == {"TIER_1_QUICK": 5}
     block = RO.status_block(reg)
-    assert "| Verified functions | 1 | 1 | **2** |" in block and "Plus 2 in the April 2006 Xbox prototype" in block
+    assert "| Verified functions | **1** | 1 | 2 |" in block and "Plus 2 in the April 2006 Xbox prototype" in block
+    assert block.index("PC `Scarface.exe`") < block.index("Xbox `default.xbe`")          # the main target first
+    lead = RO.status_block(reg, {"verified": 1, "functions": 4, "verified_bytes": 8, "bytes": 80})
+    assert "1 of 4 functions verified (25.0%), 10.0% of its code by size" in lead
 
 
 @needs_compiler

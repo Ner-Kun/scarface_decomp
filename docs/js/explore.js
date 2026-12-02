@@ -5,7 +5,7 @@
   var REPO = 'scarface-decomp/scarface_decomp', BRANCH = 'main';
   var RAW = 'https://raw.githubusercontent.com/' + REPO + '/' + BRANCH + '/';
   var SITE = ['', RAW + 'docs/'];
-  var ORDER = ['xb', 'pc', 'proto', 'ps2'];
+  var ORDER = ['pc', 'xb', 'proto', 'ps2'];     // the PC game, the main target, first
   var TAB = { xb: 'Xbox', pc: 'PC 1.00.2', proto: 'Xbox prototype', ps2: 'PS2' };
   // the versions the portal's agent.py works on; the PS2 game is worked on through decomp.me
   var AGENT = { xb: true, pc: true, proto: true };
@@ -350,7 +350,7 @@
   function setUrl() {
     if (!cur || !window.history || !history.replaceState) return;
     var u = new URLSearchParams();
-    if (cur.key !== 'xb') u.set('v', cur.key);
+    if (cur.key !== ORDER[0]) u.set('v', cur.key);
     if ($('q').value.trim()) u.set('q', $('q').value.trim());
     if ($('state').value) u.set('state', $('state').value);
     if ($('sort').value !== 'addr') u.set('sort', $('sort').value);

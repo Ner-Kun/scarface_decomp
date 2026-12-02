@@ -3,6 +3,14 @@
 Where the project is, where finished decompilations of games from this era end up, and the steps
 between. Numbers are from 14 November 2026.
 
+## The target (since 29 November 2026)
+
+The PC game, version 1.00.2, is the project's target. All of its code can be worked on (about 23,900
+functions; [GAME_VERSIONS.md](GAME_VERSIONS.md)). The Xbox game, the prototype and the PS2 game stay in
+the project as the evidence beside it: the same source, and for Xbox the same compiler, so a match there
+is usually the PC function's C++ as well. The numbers under "Today" below are older and count the Xbox
+and PC games together; the current ones are on the site and in the README.
+
 ## Today
 
 - 10,373 functions compile byte for byte: 6,901 of 21,050 in the released game (Xbox and PC), 3,472 in

@@ -172,5 +172,11 @@
       "why": "matching it also matches its 2 look-alikes",
       "kind": "group"
     }
-  ]
+  ],
+  "pc_game": {
+    "verified": 8312,
+    "functions": 23870,
+    "verified_bytes": 317323,
+    "bytes": 3113911
+  }
 }
