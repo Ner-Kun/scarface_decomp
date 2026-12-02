@@ -733,3 +733,31 @@ def test_generated_files_are_not_rewritten_after_every_single_match(S, monkeypat
     S._OUTPUTS.update(written=S.time.time(), took=0.0)           # a small registry: every match shows at once
     S.save_registry()
     assert len(writes) == 3
+
+
+def test_the_lookalike_worker_defers_the_generated_files_too(S, monkeypatch):
+    """Every match of a batch is followed by a save from the look-alike worker's own thread; that one rewrote
+    all the generated files each time, so the batch was no faster."""
+    import threading
+    seen = {}
+
+    class Stop(BaseException):
+        pass
+
+    class Jobs:
+        def get(self):
+            seen["batch"] = getattr(S._BATCH, "on", False)
+            raise Stop()
+
+    monkeypatch.setattr(S, "PORT_JOBS", Jobs())
+
+    def run():
+        try:
+            S._port_worker()
+        except Stop:
+            pass
+
+    th = threading.Thread(target=run)
+    th.start()
+    th.join(5)
+    assert seen == {"batch": True}
