@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/SkidmarkTemplate.cpp (3 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/SkidmarkTemplate.cpp (4 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 3 of 4 functions matched (75.00%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 4 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -30,6 +28,53 @@ public:
 void* SkidmarkTemplate::vfunc_00()
 {
     return DAT_0082D084;
+}
+
+// ============================================================================
+// [VERIFIED] SkidmarkTemplate::vfunc_10 (0x006168F0, 18 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as RandomWaterObjectTemplate::vfunc_10 (PC 0x0061BFA0), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_006168F0.cpp --va 0x006168F0 --bin pc --match 'vfunc_10@SkidmarkTemplate@@|vfunc_10@SkidmarkTemplate@' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x006168F0
+// unit: same source as xb 0x00200D10 (SkidmarkTemplate::vfunc_10): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Gemini 4 Neon (the xb match), carried over by port_twins.py
+
+// Same machine code as ParticleEffectTemplate::vfunc_10 (0x001FC110), which was matched first;
+// its addresses and names were swapped for this function's.
+
+struct Field24_006168F0
+{
+    void sub_004AC320(unsigned short value);
+};
+
+class SkidmarkTemplate
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    char m_pad04[0x1C];
+    unsigned short m_Field20; // +0x20
+    bool m_Field22; // +0x22
+    char m_pad23[0x1];
+    Field24_006168F0 m_Field24; // +0x24
+};
+
+void SkidmarkTemplate::vfunc_10()
+{
+    m_Field22 = true;
+    m_Field24.sub_004AC320(m_Field20);
 }
 
 // ============================================================================

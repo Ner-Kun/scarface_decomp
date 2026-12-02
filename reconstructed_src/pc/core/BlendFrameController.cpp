@@ -1,13 +1,753 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, core/BlendFrameController.cpp (3 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, core/BlendFrameController.cpp (11 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 3 of 19 functions matched (15.79%). NOT COMPLETE YET.
-// The 16 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 11 of 19 functions matched (57.89%). NOT COMPLETE YET.
+// The 8 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
 // ============================================================================
+
+// ============================================================================
+// [VERIFIED] pure3d::BlendFrameController::vfunc_27 (0x0066A140, 24 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: A blend controller's top layer's animation, or 0 when it has no layers.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0066A140.cpp --va 0x0066A140 --bin pc --match 'vfunc_27@BlendFrameController' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x0066A140
+// what: A blend controller's top layer's animation, or 0 when it has no layers.
+// how: twin
+// unit: same source as xb 0x00273560 (xb_00273560): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Opus 5.5 (from the bytes) (the xb match), carried over by port_twins.py
+
+extern "C" void __cdecl OperatorDelete(void* p);   // 0x27600
+extern "C" void* __cdecl OperatorNew(unsigned int size);   // 0x27590
+extern "C" void* __cdecl OperatorNew_Lib(unsigned int size);   // 0x23F760
+extern "C" void __cdecl OperatorDelete_Lib(void* p);           // 0x23F7A0
+
+namespace core {
+struct IRefCount
+{
+    virtual void vfunc_00();   // keeps a reference
+    virtual void vfunc_01();   // drops one
+    virtual void vfunc_02();
+    virtual ~IRefCount();      // 0x2A6940
+};
+}
+
+namespace content {
+class LoadObject : public core::IRefCount
+{
+public:
+    static void* operator new(unsigned int size) { return OperatorNew_Lib(size); }
+    virtual void vfunc_04();
+    virtual LoadObject* vfunc_05();            // +0x14: a copy
+    virtual void vfunc_06(const char* name);   // +0x18: sets its name
+};
+}
+
+namespace pure3d {
+
+class Entity : public content::LoadObject
+{
+public:
+    Entity();   // 0x242DA0
+    int m_Field04;   // +0x04
+    int m_Field08;   // +0x08
+};
+
+class FrameController : public Entity
+{
+public:
+    FrameController() : m_Field0C(false), m_Field0D(true) {}   // also out of line at 0x2731A0
+    virtual ~FrameController();   // 0x2731F0
+    virtual void vfunc_07();
+    virtual void vfunc_08(float delta, bool a);   // +0x20
+    virtual void vfunc_09();                      // +0x24: advances
+    virtual void vfunc_10(); virtual void vfunc_11();
+    virtual float vfunc_12();                     // +0x30: its length
+    virtual float vfunc_13();                     // +0x34
+    virtual void vfunc_14(float frame);           // +0x38: sets the frame
+    virtual void vfunc_15();
+    virtual void vfunc_16(float start, float end);   // +0x40
+    virtual void vfunc_17();
+    virtual void vfunc_18(unsigned int cycle);   // +0x48
+    virtual void vfunc_19();
+    virtual void vfunc_20(unsigned int frames);  // +0x50
+    virtual int vfunc_21();                      // +0x54
+    virtual float vfunc_22();                    // +0x58
+    virtual float vfunc_23();                     // +0x5C
+    virtual bool vfunc_24();                     // +0x60
+    virtual void vfunc_25();                     // +0x64: resets
+    bool m_Field0C;       // +0x0C
+    bool m_Field0D;       // +0x0D
+};
+
+class Animation
+{
+public:
+    char m_pad00[0x0C];
+    float m_NumFrames;           // +0x0C
+    float m_FrameRate;           // +0x10
+    bool m_Cyclic;               // +0x14
+    char m_pad15[0x1B];
+    char m_Field30;              // +0x30
+};
+
+class AnimationFrameController : public FrameController
+{
+public:
+    float m_Field10;      // +0x10
+    int m_Field14;        // +0x14
+    int m_Field18;        // +0x18
+};
+
+class BlendFrameController : public AnimationFrameController
+{
+public:
+    // One layer of the blend (no type information; named by its first use).
+    struct Struct_0066A140
+    {
+        char m_pad00[0x18];
+        float m_Weight;          // +0x18
+        int m_Field1C;           // +0x1C
+        int m_Field20;           // +0x20
+        int m_Field24;           // +0x24
+        Animation* m_Animation;  // +0x28
+    };
+
+    virtual void vfunc_09();
+    virtual float vfunc_12();
+    virtual float vfunc_13();
+    virtual int vfunc_21();
+    virtual float vfunc_23();
+    virtual bool vfunc_24();
+    virtual void vfunc_26();
+    virtual Animation* vfunc_27();
+    virtual void vfunc_28(); virtual void vfunc_29();
+    virtual void vfunc_30() = 0;   // +0x78
+    virtual void vfunc_31() = 0;   // +0x7C
+    bool sub_00273960();
+
+    unsigned int m_Count;        // +0x1C
+    Struct_0066A140 m_Layers[3]; // +0x20 (three: the destructor 0x274170 runs three member destructors)
+};
+
+Animation* BlendFrameController::vfunc_27()
+{
+    if (m_Count > 0)
+        return m_Layers[m_Count - 1].m_Animation;
+    return 0;
+}
+
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::BlendFrameController::vfunc_12 (0x0066A2B0, 31 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: A blend controller's frame rate: its top layer's animation's, or 30.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0066A2B0.cpp --va 0x0066A2B0 --bin pc --match 'vfunc_12@BlendFrameController' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x0066A2B0
+// what: A blend controller's frame rate: its top layer's animation's, or 30.
+// how: twin
+// unit: same source as xb 0x002736E0 (xb_002736E0): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Opus 5.5 (from the bytes) (the xb match), carried over by port_twins.py
+
+extern "C" void __cdecl OperatorDelete(void* p);   // 0x27600
+extern "C" void* __cdecl OperatorNew(unsigned int size);   // 0x27590
+extern "C" void* __cdecl OperatorNew_Lib(unsigned int size);   // 0x23F760
+extern "C" void __cdecl OperatorDelete_Lib(void* p);           // 0x23F7A0
+
+namespace core {
+struct IRefCount
+{
+    virtual void vfunc_00();   // keeps a reference
+    virtual void vfunc_01();   // drops one
+    virtual void vfunc_02();
+    virtual ~IRefCount();      // 0x2A6940
+};
+}
+
+namespace content {
+class LoadObject : public core::IRefCount
+{
+public:
+    static void* operator new(unsigned int size) { return OperatorNew_Lib(size); }
+    virtual void vfunc_04();
+    virtual LoadObject* vfunc_05();            // +0x14: a copy
+    virtual void vfunc_06(const char* name);   // +0x18: sets its name
+};
+}
+
+namespace pure3d {
+
+class Entity : public content::LoadObject
+{
+public:
+    Entity();   // 0x242DA0
+    int m_Field04;   // +0x04
+    int m_Field08;   // +0x08
+};
+
+class FrameController : public Entity
+{
+public:
+    FrameController() : m_Field0C(false), m_Field0D(true) {}   // also out of line at 0x2731A0
+    virtual ~FrameController();   // 0x2731F0
+    virtual void vfunc_07();
+    virtual void vfunc_08(float delta, bool a);   // +0x20
+    virtual void vfunc_09();                      // +0x24: advances
+    virtual void vfunc_10(); virtual void vfunc_11();
+    virtual float vfunc_12();                     // +0x30: its length
+    virtual float vfunc_13();                     // +0x34
+    virtual void vfunc_14(float frame);           // +0x38: sets the frame
+    virtual void vfunc_15();
+    virtual void vfunc_16(float start, float end);   // +0x40
+    virtual void vfunc_17();
+    virtual void vfunc_18(unsigned int cycle);   // +0x48
+    virtual void vfunc_19();
+    virtual void vfunc_20(unsigned int frames);  // +0x50
+    virtual int vfunc_21();                      // +0x54
+    virtual float vfunc_22();                    // +0x58
+    virtual float vfunc_23();                     // +0x5C
+    virtual bool vfunc_24();                     // +0x60
+    virtual void vfunc_25();                     // +0x64: resets
+    bool m_Field0C;       // +0x0C
+    bool m_Field0D;       // +0x0D
+};
+
+class Animation
+{
+public:
+    char m_pad00[0x0C];
+    float m_NumFrames;           // +0x0C
+    float m_FrameRate;           // +0x10
+    bool m_Cyclic;               // +0x14
+    char m_pad15[0x1B];
+    char m_Field30;              // +0x30
+};
+
+class AnimationFrameController : public FrameController
+{
+public:
+    float m_Field10;      // +0x10
+    int m_Field14;        // +0x14
+    int m_Field18;        // +0x18
+};
+
+class BlendFrameController : public AnimationFrameController
+{
+public:
+    // One layer of the blend (no type information; named by its first use).
+    struct Struct_00273560
+    {
+        char m_pad00[0x18];
+        float m_Weight;          // +0x18
+        int m_Field1C;           // +0x1C
+        int m_Field20;           // +0x20
+        int m_Field24;           // +0x24
+        Animation* m_Animation;  // +0x28
+    };
+
+    virtual void vfunc_09();
+    virtual float vfunc_12();
+    virtual float vfunc_13();
+    virtual int vfunc_21();
+    virtual float vfunc_23();
+    virtual bool vfunc_24();
+    virtual void vfunc_26();
+    virtual Animation* vfunc_27();
+    virtual void vfunc_28(); virtual void vfunc_29();
+    virtual void vfunc_30() = 0;   // +0x78
+    virtual void vfunc_31() = 0;   // +0x7C
+    bool sub_00273960();
+
+    unsigned int m_Count;        // +0x1C
+    Struct_00273560 m_Layers[3]; // +0x20 (three: the destructor 0x274170 runs three member destructors)
+};
+
+float BlendFrameController::vfunc_12()
+{
+    if (m_Count > 0)
+        return m_Layers[m_Count - 1].m_Animation->m_FrameRate;
+    return 30.0f;
+}
+
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::BlendFrameController::vfunc_13 (0x0066A2D0, 31 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: A blend controller's length in frames: its top layer's animation's, or 0.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0066A2D0.cpp --va 0x0066A2D0 --bin pc --match 'vfunc_13@BlendFrameController' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x0066A2D0
+// what: A blend controller's length in frames: its top layer's animation's, or 0.
+// how: twin
+// unit: same source as xb 0x00273700 (xb_00273700): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Opus 5.5 (from the bytes) (the xb match), carried over by port_twins.py
+
+extern "C" void __cdecl OperatorDelete(void* p);   // 0x27600
+extern "C" void* __cdecl OperatorNew(unsigned int size);   // 0x27590
+extern "C" void* __cdecl OperatorNew_Lib(unsigned int size);   // 0x23F760
+extern "C" void __cdecl OperatorDelete_Lib(void* p);           // 0x23F7A0
+
+namespace core {
+struct IRefCount
+{
+    virtual void vfunc_00();   // keeps a reference
+    virtual void vfunc_01();   // drops one
+    virtual void vfunc_02();
+    virtual ~IRefCount();      // 0x2A6940
+};
+}
+
+namespace content {
+class LoadObject : public core::IRefCount
+{
+public:
+    static void* operator new(unsigned int size) { return OperatorNew_Lib(size); }
+    virtual void vfunc_04();
+    virtual LoadObject* vfunc_05();            // +0x14: a copy
+    virtual void vfunc_06(const char* name);   // +0x18: sets its name
+};
+}
+
+namespace pure3d {
+
+class Entity : public content::LoadObject
+{
+public:
+    Entity();   // 0x242DA0
+    int m_Field04;   // +0x04
+    int m_Field08;   // +0x08
+};
+
+class FrameController : public Entity
+{
+public:
+    FrameController() : m_Field0C(false), m_Field0D(true) {}   // also out of line at 0x2731A0
+    virtual ~FrameController();   // 0x2731F0
+    virtual void vfunc_07();
+    virtual void vfunc_08(float delta, bool a);   // +0x20
+    virtual void vfunc_09();                      // +0x24: advances
+    virtual void vfunc_10(); virtual void vfunc_11();
+    virtual float vfunc_12();                     // +0x30: its length
+    virtual float vfunc_13();                     // +0x34
+    virtual void vfunc_14(float frame);           // +0x38: sets the frame
+    virtual void vfunc_15();
+    virtual void vfunc_16(float start, float end);   // +0x40
+    virtual void vfunc_17();
+    virtual void vfunc_18(unsigned int cycle);   // +0x48
+    virtual void vfunc_19();
+    virtual void vfunc_20(unsigned int frames);  // +0x50
+    virtual int vfunc_21();                      // +0x54
+    virtual float vfunc_22();                    // +0x58
+    virtual float vfunc_23();                     // +0x5C
+    virtual bool vfunc_24();                     // +0x60
+    virtual void vfunc_25();                     // +0x64: resets
+    bool m_Field0C;       // +0x0C
+    bool m_Field0D;       // +0x0D
+};
+
+class Animation
+{
+public:
+    char m_pad00[0x0C];
+    float m_NumFrames;           // +0x0C
+    float m_FrameRate;           // +0x10
+    bool m_Cyclic;               // +0x14
+    char m_pad15[0x1B];
+    char m_Field30;              // +0x30
+};
+
+class AnimationFrameController : public FrameController
+{
+public:
+    float m_Field10;      // +0x10
+    int m_Field14;        // +0x14
+    int m_Field18;        // +0x18
+};
+
+class BlendFrameController : public AnimationFrameController
+{
+public:
+    // One layer of the blend (no type information; named by its first use).
+    struct Struct_00273560
+    {
+        char m_pad00[0x18];
+        float m_Weight;          // +0x18
+        int m_Field1C;           // +0x1C
+        int m_Field20;           // +0x20
+        int m_Field24;           // +0x24
+        Animation* m_Animation;  // +0x28
+    };
+
+    virtual void vfunc_09();
+    virtual float vfunc_12();
+    virtual float vfunc_13();
+    virtual int vfunc_21();
+    virtual float vfunc_23();
+    virtual bool vfunc_24();
+    virtual void vfunc_26();
+    virtual Animation* vfunc_27();
+    virtual void vfunc_28(); virtual void vfunc_29();
+    virtual void vfunc_30() = 0;   // +0x78
+    virtual void vfunc_31() = 0;   // +0x7C
+    bool sub_00273960();
+
+    unsigned int m_Count;        // +0x1C
+    Struct_00273560 m_Layers[3]; // +0x20 (three: the destructor 0x274170 runs three member destructors)
+};
+
+float BlendFrameController::vfunc_13()
+{
+    if (m_Count > 0)
+        return m_Layers[m_Count - 1].m_Animation->m_NumFrames;
+    return 0.0f;
+}
+
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::BlendFrameController::vfunc_15 (0x0066A2F0, 28 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Returns the float at the start of the last active blend entry when the entry count at +0x1C is positive, or the default float at DAT_0039D584.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0066A2F0.cpp --va 0x0066A2F0 --bin pc --match 'vfunc_15@BlendFrameController@pure3d@@|vfunc_15@BlendFrameController@pure3d@' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x0066A2F0
+// what: Returns the float at the start of the last active blend entry when the entry count at +0x1C is positive, or the default float at DAT_0039D584.
+// how: twin
+// unit: same source as xb 0x00273720 (pure3d::BlendFrameController::vfunc_15): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Gemini 4 Neon (the xb match), carried over by port_twins.py
+
+extern "C" const float DAT_0072F994;
+
+namespace pure3d {
+
+struct BlendEntry_0066A2F0
+{
+    float m_Field00;
+    char m_pad04[0x28];
+};
+
+class BlendFrameController
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual float vfunc_15();
+    char m_pad04[0x18];
+    unsigned int m_Count; // +0x1C
+    BlendEntry_0066A2F0 m_Entries[4]; // +0x20
+};
+
+float BlendFrameController::vfunc_15()
+{
+    if (m_Count > 0)
+        return m_Entries[m_Count - 1].m_Field00;
+    return DAT_0072F994;
+}
+
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::BlendFrameController::vfunc_21 (0x0066A450, 55 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: A blend controller's slot 21: from its top layer (its own value, else whether its animation is not cyclic), or the controller's own value.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0066A450.cpp --va 0x0066A450 --bin pc --match 'vfunc_21@BlendFrameController' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x0066A450
+// what: A blend controller's slot 21: from its top layer (its own value, else whether its animation is not cyclic), or the controller's own value.
+// how: twin
+// unit: same source as xb 0x00273870 (xb_00273870): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Opus 5.5 (from the bytes) (the xb match), carried over by port_twins.py
+
+extern "C" void __cdecl OperatorDelete(void* p);   // 0x27600
+extern "C" void* __cdecl OperatorNew(unsigned int size);   // 0x27590
+extern "C" void* __cdecl OperatorNew_Lib(unsigned int size);   // 0x23F760
+extern "C" void __cdecl OperatorDelete_Lib(void* p);           // 0x23F7A0
+
+namespace core {
+struct IRefCount
+{
+    virtual void vfunc_00();   // keeps a reference
+    virtual void vfunc_01();   // drops one
+    virtual void vfunc_02();
+    virtual ~IRefCount();      // 0x2A6940
+};
+}
+
+namespace content {
+class LoadObject : public core::IRefCount
+{
+public:
+    static void* operator new(unsigned int size) { return OperatorNew_Lib(size); }
+    virtual void vfunc_04();
+    virtual LoadObject* vfunc_05();            // +0x14: a copy
+    virtual void vfunc_06(const char* name);   // +0x18: sets its name
+};
+}
+
+namespace pure3d {
+
+class Entity : public content::LoadObject
+{
+public:
+    Entity();   // 0x242DA0
+    int m_Field04;   // +0x04
+    int m_Field08;   // +0x08
+};
+
+class FrameController : public Entity
+{
+public:
+    FrameController() : m_Field0C(false), m_Field0D(true) {}   // also out of line at 0x2731A0
+    virtual ~FrameController();   // 0x2731F0
+    virtual void vfunc_07();
+    virtual void vfunc_08(float delta, bool a);   // +0x20
+    virtual void vfunc_09();                      // +0x24: advances
+    virtual void vfunc_10(); virtual void vfunc_11();
+    virtual float vfunc_12();                     // +0x30: its length
+    virtual float vfunc_13();                     // +0x34
+    virtual void vfunc_14(float frame);           // +0x38: sets the frame
+    virtual void vfunc_15();
+    virtual void vfunc_16(float start, float end);   // +0x40
+    virtual void vfunc_17();
+    virtual void vfunc_18(unsigned int cycle);   // +0x48
+    virtual void vfunc_19();
+    virtual void vfunc_20(unsigned int frames);  // +0x50
+    virtual int vfunc_21();                      // +0x54
+    virtual float vfunc_22();                    // +0x58
+    virtual float vfunc_23();                     // +0x5C
+    virtual bool vfunc_24();                     // +0x60
+    virtual void vfunc_25();                     // +0x64: resets
+    bool m_Field0C;       // +0x0C
+    bool m_Field0D;       // +0x0D
+};
+
+class Animation
+{
+public:
+    char m_pad00[0x0C];
+    float m_NumFrames;           // +0x0C
+    float m_FrameRate;           // +0x10
+    bool m_Cyclic;               // +0x14
+    char m_pad15[0x1B];
+    char m_Field30;              // +0x30
+};
+
+class AnimationFrameController : public FrameController
+{
+public:
+    float m_Field10;      // +0x10
+    int m_Field14;        // +0x14
+    int m_Field18;        // +0x18
+};
+
+class BlendFrameController : public AnimationFrameController
+{
+public:
+    // One layer of the blend (no type information; named by its first use).
+    struct Struct_00273560
+    {
+        char m_pad00[0x18];
+        float m_Weight;          // +0x18
+        int m_Field1C;           // +0x1C
+        int m_Field20;           // +0x20
+        int m_Field24;           // +0x24
+        Animation* m_Animation;  // +0x28
+    };
+
+    virtual void vfunc_09();
+    virtual float vfunc_12();
+    virtual float vfunc_13();
+    virtual int vfunc_21();
+    virtual float vfunc_23();
+    virtual bool vfunc_24();
+    virtual void vfunc_26();
+    virtual Animation* vfunc_27();
+    virtual void vfunc_28(); virtual void vfunc_29();
+    virtual void vfunc_30() = 0;   // +0x78
+    virtual void vfunc_31() = 0;   // +0x7C
+    bool sub_00273960();
+
+    unsigned int m_Count;        // +0x1C
+    Struct_00273560 m_Layers[3]; // +0x20 (three: the destructor 0x274170 runs three member destructors)
+};
+
+int BlendFrameController::vfunc_21()
+{
+    if (m_Count > 0)
+    {
+        unsigned int i = m_Count - 1;
+        if (m_Layers[i].m_Field20 == 0)
+        {
+            if (m_Layers[i].m_Animation)
+                return !m_Layers[i].m_Animation->m_Cyclic;
+        }
+        else
+            return m_Layers[i].m_Field1C;
+    }
+    return m_Field18;
+}
+
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::BlendFrameController::vfunc_23 (0x0066A490, 28 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: A blend controller's top layer's weight, or 0 when it has no layers.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0066A490.cpp --va 0x0066A490 --bin pc --match 'vfunc_23@BlendFrameController' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x0066A490
+// what: A blend controller's top layer's weight, or 0 when it has no layers.
+// how: twin
+// unit: same source as xb 0x002738B0 (xb_002738B0): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Opus 5.5 (from the bytes) (the xb match), carried over by port_twins.py
+
+extern "C" void __cdecl OperatorDelete(void* p);   // 0x27600
+extern "C" void* __cdecl OperatorNew(unsigned int size);   // 0x27590
+extern "C" void* __cdecl OperatorNew_Lib(unsigned int size);   // 0x23F760
+extern "C" void __cdecl OperatorDelete_Lib(void* p);           // 0x23F7A0
+
+namespace core {
+struct IRefCount
+{
+    virtual void vfunc_00();   // keeps a reference
+    virtual void vfunc_01();   // drops one
+    virtual void vfunc_02();
+    virtual ~IRefCount();      // 0x2A6940
+};
+}
+
+namespace content {
+class LoadObject : public core::IRefCount
+{
+public:
+    static void* operator new(unsigned int size) { return OperatorNew_Lib(size); }
+    virtual void vfunc_04();
+    virtual LoadObject* vfunc_05();            // +0x14: a copy
+    virtual void vfunc_06(const char* name);   // +0x18: sets its name
+};
+}
+
+namespace pure3d {
+
+class Entity : public content::LoadObject
+{
+public:
+    Entity();   // 0x242DA0
+    int m_Field04;   // +0x04
+    int m_Field08;   // +0x08
+};
+
+class FrameController : public Entity
+{
+public:
+    FrameController() : m_Field0C(false), m_Field0D(true) {}   // also out of line at 0x2731A0
+    virtual ~FrameController();   // 0x2731F0
+    virtual void vfunc_07();
+    virtual void vfunc_08(float delta, bool a);   // +0x20
+    virtual void vfunc_09();                      // +0x24: advances
+    virtual void vfunc_10(); virtual void vfunc_11();
+    virtual float vfunc_12();                     // +0x30: its length
+    virtual float vfunc_13();                     // +0x34
+    virtual void vfunc_14(float frame);           // +0x38: sets the frame
+    virtual void vfunc_15();
+    virtual void vfunc_16(float start, float end);   // +0x40
+    virtual void vfunc_17();
+    virtual void vfunc_18(unsigned int cycle);   // +0x48
+    virtual void vfunc_19();
+    virtual void vfunc_20(unsigned int frames);  // +0x50
+    virtual int vfunc_21();                      // +0x54
+    virtual float vfunc_22();                    // +0x58
+    virtual float vfunc_23();                     // +0x5C
+    virtual bool vfunc_24();                     // +0x60
+    virtual void vfunc_25();                     // +0x64: resets
+    bool m_Field0C;       // +0x0C
+    bool m_Field0D;       // +0x0D
+};
+
+class Animation
+{
+public:
+    char m_pad00[0x0C];
+    float m_NumFrames;           // +0x0C
+    float m_FrameRate;           // +0x10
+    bool m_Cyclic;               // +0x14
+    char m_pad15[0x1B];
+    char m_Field30;              // +0x30
+};
+
+class AnimationFrameController : public FrameController
+{
+public:
+    float m_Field10;      // +0x10
+    int m_Field14;        // +0x14
+    int m_Field18;        // +0x18
+};
+
+class BlendFrameController : public AnimationFrameController
+{
+public:
+    // One layer of the blend (no type information; named by its first use).
+    struct Struct_00273560
+    {
+        char m_pad00[0x18];
+        float m_Weight;          // +0x18
+        int m_Field1C;           // +0x1C
+        int m_Field20;           // +0x20
+        int m_Field24;           // +0x24
+        Animation* m_Animation;  // +0x28
+    };
+
+    virtual void vfunc_09();
+    virtual float vfunc_12();
+    virtual float vfunc_13();
+    virtual int vfunc_21();
+    virtual float vfunc_23();
+    virtual bool vfunc_24();
+    virtual void vfunc_26();
+    virtual Animation* vfunc_27();
+    virtual void vfunc_28(); virtual void vfunc_29();
+    virtual void vfunc_30() = 0;   // +0x78
+    virtual void vfunc_31() = 0;   // +0x7C
+    bool sub_00273960();
+
+    unsigned int m_Count;        // +0x1C
+    Struct_00273560 m_Layers[3]; // +0x20 (three: the destructor 0x274170 runs three member destructors)
+};
+
+float BlendFrameController::vfunc_23()
+{
+    if (m_Count > 0)
+        return m_Layers[m_Count - 1].m_Weight;
+    return 0.0f;
+}
+
+}
 
 // ============================================================================
 // [VERIFIED] pure3d::BlendFrameController::vfunc_24 (0x0066A4B0, 34 B)
@@ -281,6 +1021,155 @@ void BlendFrameController::vfunc_09()
 }
 
 // ============================================================================
+// [VERIFIED] pure3d::BlendFrameController::vfunc_25 (0x0066B120, 59 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Resets a blend controller: slot 32 when it has several layers, the one layer when it has one; then no mode and rate 1.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0066B120.cpp --va 0x0066B120 --bin pc --match 'vfunc_25@BlendFrameController' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x0066B120
+// what: Resets a blend controller: slot 32 when it has several layers, the one layer when it has one; then no mode and rate 1.
+// how: twin
+// unit: same source as xb 0x002744D0 (xb_002744D0): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Opus 5.5 (from the bytes) (the xb match), carried over by port_twins.py
+
+extern "C" void __cdecl OperatorDelete(void* p);   // 0x27600
+extern "C" void* __cdecl OperatorNew(unsigned int size);   // 0x27590
+extern "C" void* __cdecl OperatorNew_Lib(unsigned int size);   // 0x23F760
+extern "C" void __cdecl OperatorDelete_Lib(void* p);           // 0x23F7A0
+
+namespace core {
+struct IRefCount
+{
+    virtual void vfunc_00();   // keeps a reference
+    virtual void vfunc_01();   // drops one
+    virtual void vfunc_02();
+    virtual ~IRefCount();      // 0x2A6940
+};
+}
+
+namespace content {
+class LoadObject : public core::IRefCount
+{
+public:
+    static void* operator new(unsigned int size) { return OperatorNew_Lib(size); }
+    virtual void vfunc_04();
+    virtual LoadObject* vfunc_05();            // +0x14: a copy
+    virtual void vfunc_06(const char* name);   // +0x18: sets its name
+};
+}
+
+namespace pure3d {
+
+class Entity : public content::LoadObject
+{
+public:
+    Entity();   // 0x242DA0
+    int m_Field04;   // +0x04
+    int m_Field08;   // +0x08
+};
+
+class FrameController : public Entity
+{
+public:
+    FrameController() : m_Field0C(false), m_Field0D(true) {}   // also out of line at 0x2731A0
+    virtual ~FrameController();   // 0x2731F0
+    virtual void vfunc_07();
+    virtual void vfunc_08(float delta, bool a);   // +0x20
+    virtual void vfunc_09();                      // +0x24: advances
+    virtual void vfunc_10(); virtual void vfunc_11();
+    virtual float vfunc_12();                     // +0x30: its length
+    virtual float vfunc_13();                     // +0x34
+    virtual void vfunc_14(float frame);           // +0x38: sets the frame
+    virtual void vfunc_15();
+    virtual void vfunc_16(float start, float end);   // +0x40
+    virtual void vfunc_17(int* a, float* b);       // +0x44
+    virtual void vfunc_18(unsigned int cycle);   // +0x48
+    virtual void vfunc_19();
+    virtual void vfunc_20(unsigned int frames);  // +0x50
+    virtual int vfunc_21();                      // +0x54
+    virtual float vfunc_22();                    // +0x58
+    virtual float vfunc_23();                     // +0x5C
+    virtual bool vfunc_24();                     // +0x60
+    virtual void vfunc_25();                     // +0x64: resets
+    bool m_Field0C;       // +0x0C
+    bool m_Field0D;       // +0x0D
+};
+
+class Animation
+{
+public:
+    char m_pad00[0x0C];
+    float m_NumFrames;           // +0x0C
+    float m_FrameRate;           // +0x10
+    bool m_Cyclic;               // +0x14
+    char m_pad15[0x1B];
+    char m_Field30;              // +0x30
+};
+
+class AnimationFrameController : public FrameController
+{
+public:
+    float m_Field10;      // +0x10
+    int m_Field14;        // +0x14
+    int m_Field18;        // +0x18
+};
+
+class BlendFrameController : public AnimationFrameController
+{
+public:
+    // One layer of the blend (no type information; named by its first use).
+    struct Struct_00273560
+    {
+        void sub_0066A9B0();     // resets it
+        int m_Field00;           // +0x00
+        int m_Field04;           // +0x04
+        float m_End;             // +0x08
+        int m_Field0C;           // +0x0C
+        float m_Start;           // +0x10
+        float m_Rate;            // +0x14
+        float m_Frame;           // +0x18
+        int m_Field1C;           // +0x1C
+        int m_Field20;           // +0x20
+        bool m_Field24;          // +0x24
+        Animation* m_Animation;  // +0x28
+    };
+
+    virtual void vfunc_09();
+    virtual float vfunc_12();
+    virtual void vfunc_17(int* a, float* b);
+    virtual void vfunc_25();
+    virtual float vfunc_13();
+    virtual int vfunc_21();
+    virtual float vfunc_23();
+    virtual bool vfunc_24();
+    virtual void vfunc_26();
+    virtual Animation* vfunc_27();
+    virtual void vfunc_28(); virtual void vfunc_29();
+    virtual void vfunc_30() = 0;   // +0x78
+    virtual void vfunc_31() = 0;   // +0x7C
+    virtual void vfunc_32();       // +0x80
+    bool sub_00273920(int state);
+    bool sub_00273960();
+
+    unsigned int m_Count;        // +0x1C
+    Struct_00273560 m_Layers[3]; // +0x20 (three: the destructor 0x274170 runs three member destructors)
+};
+
+void BlendFrameController::vfunc_25()
+{
+    while (m_Count > 1)
+        vfunc_32();
+    if (m_Count == 1)
+        m_Layers[0].sub_0066A9B0();
+    m_Field14 = 0;
+    m_Field18 = 0;
+    m_Field10 = 1.0f;
+}
+
+}
+
+// ============================================================================
 // [VERIFIED] pure3d::BlendFrameController::vfunc_03 (0x0066B470, 30 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -311,6 +1200,172 @@ BlendFrameController* BlendFrameController::vfunc_03(int a1)
         sub_006E9810((int)this);
     }
     return this;
+}
+
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::BlendFrameController::vfunc_29 (0x0066B490, 55 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Calls 0x274510 again and again while a layer in use plays an animation whose mode byte is neither 0 nor 1.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0066B490.cpp --va 0x0066B490 --bin pc --match 'vfunc_29@BlendFrameController' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x0066B490
+// what: Calls 0x274510 again and again while a layer in use plays an animation whose mode byte is neither 0 nor 1.
+// how: twin
+// unit: same source as xb 0x002748A0 (xb_002748A0): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Opus 5.5 (from the bytes) (the xb match), carried over by port_twins.py
+
+extern "C" void __cdecl OperatorDelete(void* p);   // 0x27600
+extern "C" void* __cdecl OperatorNew(unsigned int size);   // 0x27590
+extern "C" void* __cdecl OperatorNew_Lib(unsigned int size);   // 0x23F760
+extern "C" void __cdecl OperatorDelete_Lib(void* p);           // 0x23F7A0
+
+namespace core {
+struct IRefCount
+{
+    virtual void vfunc_00();   // keeps a reference
+    virtual void vfunc_01();   // drops one
+    virtual void vfunc_02();
+    virtual ~IRefCount();      // 0x2A6940
+};
+}
+
+namespace content {
+class LoadObject : public core::IRefCount
+{
+public:
+    static void* operator new(unsigned int size) { return OperatorNew_Lib(size); }
+    virtual void vfunc_04();
+    virtual LoadObject* vfunc_05();            // +0x14: a copy
+    virtual void vfunc_06(const char* name);   // +0x18: sets its name
+};
+}
+
+namespace pure3d {
+
+class Entity : public content::LoadObject
+{
+public:
+    Entity();   // 0x242DA0
+    int m_Field04;   // +0x04
+    int m_Field08;   // +0x08
+};
+
+class FrameController : public Entity
+{
+public:
+    FrameController() : m_Field0C(false), m_Field0D(true) {}   // also out of line at 0x2731A0
+    virtual ~FrameController() {}   // also out of line at 0x2731F0
+    virtual void vfunc_07();
+    virtual void vfunc_08(float delta, bool a);   // +0x20
+    virtual void vfunc_09();                      // +0x24: advances
+    virtual void vfunc_10(); virtual void vfunc_11();
+    virtual float vfunc_12();                     // +0x30: its length
+    virtual float vfunc_13();                     // +0x34
+    virtual void vfunc_14(float frame);           // +0x38: sets the frame
+    virtual void vfunc_15();
+    virtual void vfunc_16(float start, float end);   // +0x40
+    virtual void vfunc_17(int* a, float* b);       // +0x44
+    virtual void vfunc_18(unsigned int cycle);   // +0x48
+    virtual void vfunc_19();
+    virtual void vfunc_20(unsigned int frames);  // +0x50
+    virtual int vfunc_21();                      // +0x54
+    virtual float vfunc_22();                    // +0x58
+    virtual float vfunc_23();                     // +0x5C
+    virtual bool vfunc_24();                     // +0x60
+    virtual void vfunc_25();                     // +0x64: resets
+    bool m_Field0C;       // +0x0C
+    bool m_Field0D;       // +0x0D
+};
+
+class Animation : public Entity
+{
+public:
+    float m_NumFrames;           // +0x0C
+    float m_FrameRate;           // +0x10
+    bool m_Cyclic;               // +0x14
+    char m_pad15[0x1B];
+    char m_Field30;              // +0x30
+};
+
+class AnimationFrameController : public FrameController
+{
+public:
+    float m_Field10;      // +0x10
+    int m_Field14;        // +0x14
+    int m_Field18;        // +0x18
+};
+
+class BlendFrameController : public AnimationFrameController
+{
+public:
+    // One layer of the blend (no type information; named by its first use).
+    struct Struct_00273560
+    {
+        ~Struct_00273560()
+        {
+            if (m_Animation)
+            {
+                m_Animation->vfunc_01();
+                m_Animation = 0;
+            }
+        }
+        void sub_00273DD0();     // resets it
+        int m_Field00;           // +0x00
+        int m_Field04;           // +0x04
+        float m_End;             // +0x08
+        int m_Field0C;           // +0x0C
+        float m_Start;           // +0x10
+        float m_Rate;            // +0x14
+        float m_Frame;           // +0x18
+        int m_Field1C;           // +0x1C
+        int m_Field20;           // +0x20
+        bool m_Field24;          // +0x24
+        Animation* m_Animation;  // +0x28
+    };
+
+    virtual ~BlendFrameController();
+    virtual void vfunc_09();
+    virtual float vfunc_12();
+    virtual void vfunc_17(int* a, float* b);
+    virtual void vfunc_25();
+    virtual float vfunc_13();
+    virtual int vfunc_21();
+    virtual float vfunc_23();
+    virtual bool vfunc_24();
+    virtual void vfunc_26();
+    virtual Animation* vfunc_27();
+    virtual void vfunc_28(); virtual void vfunc_29();
+    virtual void vfunc_30() = 0;   // +0x78
+    virtual void vfunc_31() = 0;   // +0x7C
+    virtual void vfunc_32();       // +0x80
+    void sub_0066B160();
+    bool HasBlendingLayer();
+    bool sub_00273920(int state);
+    bool sub_00273960();
+
+    unsigned int m_Count;        // +0x1C
+    Struct_00273560 m_Layers[3]; // +0x20
+};
+
+// True when a layer in use plays an animation whose mode byte is neither 0 nor 1 (inline at its caller).
+inline bool BlendFrameController::HasBlendingLayer()
+{
+    for (unsigned int i = 0; i < m_Count; i++)
+    {
+        Animation* animation = m_Layers[i].m_Animation;
+        if (animation && animation->m_Field30 != 1 && animation->m_Field30 != 0)
+            return true;
+    }
+    return false;
+}
+
+void BlendFrameController::vfunc_29()
+{
+    while (HasBlendingLayer())
+        sub_0066B160();
 }
 
 }

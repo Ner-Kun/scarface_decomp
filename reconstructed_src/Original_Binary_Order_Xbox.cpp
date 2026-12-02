@@ -1,8 +1,8 @@
 // ============================================================================
 // SCARFACE: THE WORLD IS YOURS — Retail Xbox default.xbe, every function in address order
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 13,159 of 22,348 functions matched (58.88%). NOT COMPLETE YET.
-// The 9,189 still to do are listed in their place below as "// [TODO] address name (size)"
+// PROGRESS: 13,170 of 22,348 functions matched (58.93%). NOT COMPLETE YET.
+// The 9,178 still to do are listed in their place below as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -26039,7 +26039,49 @@ Class_0003D6A0* Class_0003D6A0::sub_0003D6A0()
     return this;
 }
 
-// [TODO] 0x0003D6C0 sub_0003D6C0 (161 B)
+// ============================================================================
+// [VERIFIED] sub_0003D6C0 (0x0003D6C0, 161 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: Script command RoadGraph_ShowHintsToDestination: argument 1 as a vector (by value), 2 as a float, 3 as a flag go to 0x3AF10 of what 0x3AEE0 gives.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/xb_0003D6C0.cpp --va 0x0003D6C0 --bin xb --match 'RoadGraph_ShowHintsToDestination'
+// bin: xb
+// va: 0x0003D6C0
+// what: Script command RoadGraph_ShowHintsToDestination: argument 1 as a vector (by value), 2 as a float, 3 as a flag go to 0x3AF10 of what 0x3AEE0 gives.
+// unit: script command (examiner WO19 list K)
+// tool: Claude Fable 5.2 (from the bytes)
+
+extern "C" double __cdecl sub_00099E50(const char* text);   // text to number
+extern "C" bool __cdecl sub_00099BC0(const char* text);   // text to true / false
+// Three floats, no constructors.
+struct Vector
+{
+    float x, y, z;
+};
+
+// Reads "x y z" into the vector it is given and hands the same vector back.
+extern "C" Vector& __cdecl sub_0009A6D0(Vector& out, const char* text);
+class Class_0003AF10
+{
+public:
+    void sub_0003AF10(Vector destination, float a2, bool flag);
+};
+extern "C" Class_0003AF10* __cdecl sub_0003AEE0();
+
+namespace Script {
+
+void __cdecl RoadGraph_ShowHintsToDestination(void* object, int argc, const char** argv)
+{
+    Vector destination;
+    if (argc > 3) {
+        sub_0003AEE0()->sub_0003AF10(sub_0009A6D0(destination, argv[1]), (float)sub_00099E50(argv[2]), sub_00099BC0(argv[3]));
+    } else {
+        sub_0003AEE0()->sub_0003AF10(sub_0009A6D0(destination, argv[1]), (float)sub_00099E50(argv[2]), false);
+    }
+}
+
+}
+
 // ============================================================================
 // [VERIFIED] sub_0003D770 (0x0003D770, 12 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -31341,7 +31383,41 @@ L_3B:
     ((Object*)(int)(&local_4))->sub_00026EE0();
 }
 
-// [TODO] 0x00049830 sub_00049830 (55 B)
+// ============================================================================
+// [VERIFIED] sub_00049830 (0x00049830, 55 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_00464000 (PC 0x00464000), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00049830.cpp --va 0x00049830 --bin pc --match sub_00049830
+// bin: pc
+// va: 0x00049830
+// what: Returns the draw distance for a box (six floats by value): hands the box on to 0x46F7A0.
+// unit: draw distance setting (DrawDistance in the game's settings file); PC only so far, written from the PC bytes
+// tool: claude-fable-5-2
+
+// A box: its lowest and highest corner (six floats, passed by value).
+struct Class_004202D0
+{
+    void sub_004202D0(struct Class_004202D0_Sphere* out) const;   // the sphere around it
+    float m_Field00, m_Field04, m_Field08;   // lowest corner
+    float m_Field0C, m_Field10, m_Field14;   // highest corner
+};
+
+// Centre and radius.
+struct Class_004202D0_Sphere
+{
+    float m_Field00, m_Field04, m_Field08;
+    float m_Field0C;   // radius
+};
+
+extern "C" float __cdecl sub_000542A0(Class_004202D0 box);
+
+float __cdecl sub_00049830(Class_004202D0 box)
+{
+    return sub_000542A0(box);
+}
+
 // ============================================================================
 // [VERIFIED] sub_00049870 (0x00049870, 5 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -176075,7 +176151,52 @@ void __cdecl sub_001780B0(int a1, int a2, int a3)
     ((Object*)a1)->sub_00165DB0(*(int*)(a3 + 8));
 }
 
-// [TODO] 0x001780D0 sub_001780D0 (102 B)
+// ============================================================================
+// [VERIFIED] sub_001780D0 (0x001780D0, 102 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: Script command CharacterObject_RequestAnimation: returns 0x168B80 of the object for the key of argument 1, 2 as a number (else 0x48AA9C) and 0.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/xb_001780D0.cpp --va 0x001780D0 --bin xb --match 'CharacterObject_RequestAnimation'
+// bin: xb
+// va: 0x001780D0
+// what: Script command CharacterObject_RequestAnimation: returns 0x168B80 of the object for the key of argument 1, 2 as a number (else 0x48AA9C) and 0.
+// unit: script command (examiner WO19 list K)
+// tool: Claude Fable 5.2 (from the bytes)
+
+extern "C" int __cdecl sub_002FC43E(const char* text);   // atoi
+// A name key made from text (0x242DF0). Its destructor is empty in the game (the shared one-byte function).
+struct Class_00242DF0
+{
+    void sub_00242DF0(const char* text);
+    ~Class_00242DF0();
+    unsigned int m_Field00;
+};
+class Class_00168B80
+{
+public:
+    int sub_00168B80(const Class_00242DF0& name, int a2, int a3);
+};
+extern "C" int DAT_0048AA9C;
+
+namespace Script {
+
+int __cdecl CharacterObject_RequestAnimation(Class_00168B80* object, int argc, const char** argv)
+{
+    int result;
+    if (argc == 4) {
+        Class_00242DF0 name;
+        name.sub_00242DF0(argv[2]);   // ctor-as-call: 0x00242DF0
+        result = object->sub_00168B80(name, sub_002FC43E(argv[3]), 0);
+    } else {
+        Class_00242DF0 name;
+        name.sub_00242DF0(argv[2]);   // ctor-as-call: 0x00242DF0
+        result = object->sub_00168B80(name, DAT_0048AA9C, 0);
+    }
+    return result;
+}
+
+}
+
 // ============================================================================
 // [VERIFIED] sub_00178140 (0x00178140, 35 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
@@ -176894,7 +177015,57 @@ void __cdecl sub_00178560(Object* object)
     object->sub_00166970();
 }
 
-// [TODO] 0x00178570 sub_00178570 (56 B)
+// ============================================================================
+// [VERIFIED] sub_00178570 (0x00178570, 56 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: Script command CharacterObject_KillMe: sets up damage information (0x165C60 with 0), sets its flag +0x30 and hands it to 0x16A660 of the object; true.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/xb_00178570.cpp --va 0x00178570 --bin xb --match 'CharacterObject_KillMe'
+// bin: xb
+// va: 0x00178570
+// what: Script command CharacterObject_KillMe: sets up damage information (0x165C60 with 0), sets its flag +0x30 and hands it to 0x16A660 of the object; true.
+// unit: script command (examiner WO19 list K)
+// tool: Claude Fable 5.2 (from the bytes)
+
+// A four-byte member whose destructor is empty in the game (the shared one-byte function).
+struct Class_00178570_Part
+{
+    ~Class_00178570_Part();
+    int m_Field00;
+};
+
+// 0x34 bytes of damage information, set up by 0x165C60.
+struct Class_00165C60
+{
+    void sub_00165C60(int a1);
+    char m_pad00[0x10];
+    int m_Field10;   // +0x10
+    int m_Field14;
+    Class_00178570_Part m_Field18;   // +0x18
+    Class_00178570_Part m_Field1C;   // +0x1C
+    char m_pad20[0x10];
+    bool m_Field30;   // +0x30
+};
+
+class Class_0016A660
+{
+public:
+    void sub_0016A660(Class_00165C60* info);
+};
+
+namespace Script {
+
+bool __cdecl CharacterObject_KillMe(Class_0016A660* object, int argc, const char** argv)
+{
+    Class_00165C60 info;
+    info.sub_00165C60(0);   // ctor-as-call: 0x00165C60
+    info.m_Field30 = true;
+    object->sub_0016A660(&info);
+    return true;
+}
+
+}
+
 // ============================================================================
 // [VERIFIED] sub_001785B0 (0x001785B0, 35 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
@@ -178104,7 +178275,55 @@ bool __cdecl CharacterObject_FixVehicleSeat(Class_00178930* object, int argc, co
 }
 
 // [TODO] 0x001789A0 sub_001789A0 (518 B)
-// [TODO] 0x00178BB0 sub_00178BB0 (73 B)
+// ============================================================================
+// [VERIFIED] sub_00178BB0 (0x00178BB0, 73 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: Script command CharacterObject_RequestVocal: 0x1789A0 fills a request from the arguments; returns 0x163B00 of the object for it, then releases its two buffers.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/xb_00178BB0.cpp --va 0x00178BB0 --bin xb --match 'CharacterObject_RequestVocal'
+// bin: xb
+// va: 0x00178BB0
+// what: Script command CharacterObject_RequestVocal: 0x1789A0 fills a request from the arguments; returns 0x163B00 of the object for it, then releases its two buffers.
+// unit: script command (examiner WO19 list K)
+// tool: Claude Fable 5.2 (from the bytes)
+
+// A counted text buffer, released by 0x2CE560.
+struct Class_002CE560
+{
+    void sub_002CE560();
+    int m_Field00[4];
+};
+
+struct Class_001789A0
+{
+    Class_002CE560 m_Field00;   // +0x00
+    Class_002CE560 m_Field10;   // +0x10
+    int m_Field20[3];
+};
+
+struct Class_00163B00;
+extern "C" void __cdecl sub_001789A0(Class_001789A0* request, Class_00163B00* object, int argc, const char** argv);
+
+class Class_00163B00
+{
+public:
+    bool sub_00163B00(Class_001789A0* request);
+};
+
+namespace Script {
+
+bool __cdecl CharacterObject_RequestVocal(Class_00163B00* object, int argc, const char** argv)
+{
+    Class_001789A0 request;
+    sub_001789A0(&request, object, argc, argv);
+    bool result = object->sub_00163B00(&request);
+    request.m_Field10.sub_002CE560();   // dtor-as-call: 0x002CE560
+    request.m_Field00.sub_002CE560();   // dtor-as-call: 0x002CE560
+    return result;
+}
+
+}
+
 // [TODO] 0x00178C00 sub_00178C00 (150 B)
 // ============================================================================
 // [VERIFIED] sub_00178CA0 (0x00178CA0, 72 B)
@@ -178302,7 +178521,58 @@ int __cdecl sub_00178F00(int a1)
     return 0;
 }
 
-// [TODO] 0x00178F20 sub_00178F20 (74 B)
+// ============================================================================
+// [VERIFIED] sub_00178F20 (0x00178F20, 74 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: Script command CharacterObject_ApplyDamage: sets up damage information (0x165C60 with 0), stores argument 1 as a number at +0x10 and hands it to 0x16A660.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/xb_00178F20.cpp --va 0x00178F20 --bin xb --match 'CharacterObject_ApplyDamage'
+// bin: xb
+// va: 0x00178F20
+// what: Script command CharacterObject_ApplyDamage: sets up damage information (0x165C60 with 0), stores argument 1 as a number at +0x10 and hands it to 0x16A660.
+// unit: script command (examiner WO19 list K)
+// tool: Claude Fable 5.2 (from the bytes)
+
+extern "C" int __cdecl sub_002FC43E(const char* text);   // atoi
+// A four-byte member whose destructor is empty in the game (the shared one-byte function).
+struct Class_00178570_Part
+{
+    ~Class_00178570_Part();
+    int m_Field00;
+};
+
+// 0x34 bytes of damage information, set up by 0x165C60.
+struct Class_00165C60
+{
+    void sub_00165C60(int a1);
+    char m_pad00[0x10];
+    int m_Field10;   // +0x10
+    int m_Field14;
+    Class_00178570_Part m_Field18;   // +0x18
+    Class_00178570_Part m_Field1C;   // +0x1C
+    char m_pad20[0x10];
+    bool m_Field30;   // +0x30
+};
+
+class Class_0016A660
+{
+public:
+    void sub_0016A660(Class_00165C60* info);
+};
+
+namespace Script {
+
+void __cdecl CharacterObject_ApplyDamage(Class_0016A660* object, int argc, const char** argv)
+{
+    int amount = sub_002FC43E(argv[2]);
+    Class_00165C60 info;
+    info.sub_00165C60(0);   // ctor-as-call: 0x00165C60
+    info.m_Field10 = amount;
+    object->sub_0016A660(&info);
+}
+
+}
+
 // [TODO] 0x00178F70 sub_00178F70 (180 B)
 // ============================================================================
 // [VERIFIED] sub_00179030 (0x00179030, 21 B)
@@ -222193,7 +222463,43 @@ const char* __cdecl MapHUD2_GetCameraFocalPoint(Class_001A6DA0* object, int argc
 
 }
 
-// [TODO] 0x001BEF40 sub_001BEF40 (180 B)
+// ============================================================================
+// [VERIFIED] sub_001BEF40 (0x001BEF40, 180 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: Script command MapHUD2_SetConstraintVecs: hands arguments 1 to 3 as vectors (by value) and 4 to 6 as floats to 0x1A6760 of the object.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/xb_001BEF40.cpp --va 0x001BEF40 --bin xb --match 'MapHUD2_SetConstraintVecs'
+// bin: xb
+// va: 0x001BEF40
+// what: Script command MapHUD2_SetConstraintVecs: hands arguments 1 to 3 as vectors (by value) and 4 to 6 as floats to 0x1A6760 of the object.
+// unit: script command (examiner WO19 list K)
+// tool: Claude Fable 5.2 (from the bytes)
+
+extern "C" double __cdecl sub_00099E50(const char* text);   // text to number
+// Three floats, no constructors.
+struct Vector
+{
+    float x, y, z;
+};
+
+// Reads "x y z" into the vector it is given and hands the same vector back.
+extern "C" Vector& __cdecl sub_0009A6D0(Vector& out, const char* text);
+class Class_001A6760
+{
+public:
+    void sub_001A6760(Vector a, Vector b, Vector c, float a4, float a5, float a6);
+};
+
+namespace Script {
+
+void __cdecl MapHUD2_SetConstraintVecs(Class_001A6760* object, int argc, const char** argv)
+{
+    Vector a, b, c;
+    object->sub_001A6760(sub_0009A6D0(a, argv[2]), sub_0009A6D0(b, argv[3]), sub_0009A6D0(c, argv[4]), (float)sub_00099E50(argv[5]), (float)sub_00099E50(argv[6]), (float)sub_00099E50(argv[7]));
+}
+
+}
+
 // ============================================================================
 // [VERIFIED] sub_001BF000 (0x001BF000, 27 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -222267,7 +222573,53 @@ void __cdecl UpdateMapPostSerialize(int a1, int argc, const char** argv)
 
 }
 
-// [TODO] 0x001BF070 sub_001BF070 (141 B)
+// ============================================================================
+// [VERIFIED] sub_001BF070 (0x001BF070, 141 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: Script command SetMapBlendDestination: argument 1 as a vector with y from 2, 3 and 4 as floats, 5 as a flag go to 0x1A6E40 of 0x48C898.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/xb_001BF070.cpp --va 0x001BF070 --bin xb --match 'SetMapBlendDestination'
+// bin: xb
+// va: 0x001BF070
+// what: Script command SetMapBlendDestination: argument 1 as a vector with y from 2, 3 and 4 as floats, 5 as a flag go to 0x1A6E40 of 0x48C898.
+// unit: script command (examiner WO19 list K)
+// tool: Claude Fable 5.2 (from the bytes)
+
+extern "C" double __cdecl sub_00099E50(const char* text);   // text to number
+extern "C" bool __cdecl sub_00099BC0(const char* text);   // text to true / false
+// Three floats, no constructors.
+struct Vector
+{
+    float x, y, z;
+};
+
+// Reads "x y z" into the vector it is given and hands the same vector back.
+extern "C" Vector& __cdecl sub_0009A6D0(Vector& out, const char* text);
+class Class_001A6E40
+{
+public:
+    void sub_001A6E40(Vector position, float a2, float a3, bool flag);
+};
+extern "C" Class_001A6E40* DAT_0048C898;
+
+namespace Script {
+
+void __cdecl SetMapBlendDestination(void* object, int argc, const char** argv)
+{
+    Class_001A6E40* map = DAT_0048C898;
+    if (map) {
+        Vector position;
+        sub_0009A6D0(position, argv[1]);
+        position.y = (float)sub_00099E50(argv[2]);
+        float a2 = (float)sub_00099E50(argv[3]);
+        float a3 = (float)sub_00099E50(argv[4]);
+        bool flag = sub_00099BC0(argv[5]);
+        map->sub_001A6E40(position, a2, a3, flag);
+    }
+}
+
+}
+
 // ============================================================================
 // [VERIFIED] sub_001BF100 (0x001BF100, 19 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -223487,7 +223839,52 @@ void __cdecl sub_001BF8D0(Object* object)
     object->sub_001C1DA0();
 }
 
-// [TODO] 0x001BF8E0 sub_001BF8E0 (153 B)
+// ============================================================================
+// [VERIFIED] sub_001BF8E0 (0x001BF8E0, 153 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: Script command TeleportHUD_SetBlendDestination: argument 1 as a vector (by value), 2 to 4 as floats, 5 as a flag go to 0x1AFA30 of the object.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/xb_001BF8E0.cpp --va 0x001BF8E0 --bin xb --match 'TeleportHUD_SetBlendDestination'
+// bin: xb
+// va: 0x001BF8E0
+// what: Script command TeleportHUD_SetBlendDestination: argument 1 as a vector (by value), 2 to 4 as floats, 5 as a flag go to 0x1AFA30 of the object.
+// unit: script command (examiner WO19 list K)
+// tool: Claude Fable 5.2 (from the bytes)
+
+extern "C" double __cdecl sub_00099E50(const char* text);   // text to number
+extern "C" bool __cdecl sub_00099BC0(const char* text);   // text to true / false
+// Three floats, no constructors.
+struct Vector
+{
+    float x, y, z;
+};
+
+// Reads "x y z" into the vector it is given and hands the same vector back.
+extern "C" Vector& __cdecl sub_0009A6D0(Vector& out, const char* text);
+class Class_001AFA30
+{
+public:
+    void sub_001AFA30(Vector position, float a2, float a3, float a4, bool flag);
+};
+
+namespace Script {
+
+void __cdecl TeleportHUD_SetBlendDestination(Class_001AFA30* object, int argc, const char** argv)
+{
+    Vector position;
+    sub_0009A6D0(position, argv[2]);
+    float a2 = (float)sub_00099E50(argv[3]);
+    float a3 = (float)sub_00099E50(argv[4]);
+    float a4 = (float)sub_00099E50(argv[5]);
+    bool flag = false;
+    if (argc >= 7) {
+        flag = sub_00099BC0(argv[6]);
+    }
+    object->sub_001AFA30(position, a2, a3, a4, flag);
+}
+
+}
+
 // ============================================================================
 // [VERIFIED] sub_001BF980 (0x001BF980, 43 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
@@ -223523,7 +223920,43 @@ const char* __cdecl TeleportHUD_SetNextSelection(Class_001AFAD0* object, int arg
 
 }
 
-// [TODO] 0x001BF9B0 sub_001BF9B0 (199 B)
+// ============================================================================
+// [VERIFIED] sub_001BF9B0 (0x001BF9B0, 199 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: Script command TeleportHUD_PushSelection: hands argument 1 as a number, 2, 3 as text and 4 to 7 as vectors (by value) to 0x1B2510 of the object.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/xb_001BF9B0.cpp --va 0x001BF9B0 --bin xb --match 'TeleportHUD_PushSelection'
+// bin: xb
+// va: 0x001BF9B0
+// what: Script command TeleportHUD_PushSelection: hands argument 1 as a number, 2, 3 as text and 4 to 7 as vectors (by value) to 0x1B2510 of the object.
+// unit: script command (examiner WO19 list K)
+// tool: Claude Fable 5.2 (from the bytes)
+
+extern "C" int __cdecl sub_002FC43E(const char* text);   // atoi
+// Three floats, no constructors.
+struct Vector
+{
+    float x, y, z;
+};
+
+// Reads "x y z" into the vector it is given and hands the same vector back.
+extern "C" Vector& __cdecl sub_0009A6D0(Vector& out, const char* text);
+class Class_001B2510
+{
+public:
+    void sub_001B2510(int id, const char* a2, const char* a3, Vector a, Vector b, Vector c, Vector d);
+};
+
+namespace Script {
+
+void __cdecl TeleportHUD_PushSelection(Class_001B2510* object, int argc, const char** argv)
+{
+    Vector a, b, c, d;
+    object->sub_001B2510(sub_002FC43E(argv[2]), argv[3], argv[4], sub_0009A6D0(a, argv[5]), sub_0009A6D0(b, argv[6]), sub_0009A6D0(c, argv[7]), sub_0009A6D0(d, argv[8]));
+}
+
+}
+
 // [TODO] 0x001BFA80 sub_001BFA80 (225 B)
 // ============================================================================
 // [VERIFIED] ConcreteClassRep<TeleportHUD>::vfunc_01 (0x001BFB70, 45 B)
@@ -302513,7 +302946,40 @@ void Class_00222C00::sub_00222C00()
     sub_0021FA00();
 }
 
-// [TODO] 0x00222C10 sub_00222C10 (101 B)
+// ============================================================================
+// [VERIFIED] sub_00222C10 (0x00222C10, 101 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: Script command MGM_VisibilityAddSphere: returns 0x220060 of argument 1 as a number, 2 as a vector (by value) and 3, 4 as floats.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/xb_00222C10.cpp --va 0x00222C10 --bin xb --match 'MGM_VisibilityAddSphere'
+// bin: xb
+// va: 0x00222C10
+// what: Script command MGM_VisibilityAddSphere: returns 0x220060 of argument 1 as a number, 2 as a vector (by value) and 3, 4 as floats.
+// unit: script command (examiner WO19 list K)
+// tool: Claude Fable 5.2 (from the bytes)
+
+extern "C" int __cdecl sub_002FC43E(const char* text);   // atoi
+extern "C" double __cdecl sub_00099E50(const char* text);   // text to number
+// Three floats, no constructors.
+struct Vector
+{
+    float x, y, z;
+};
+
+// Reads "x y z" into the vector it is given and hands the same vector back.
+extern "C" Vector& __cdecl sub_0009A6D0(Vector& out, const char* text);
+extern "C" bool __cdecl sub_00220060(int id, Vector centre, float a3, float a4);
+
+namespace Script {
+
+bool __cdecl MGM_VisibilityAddSphere(void* object, int argc, const char** argv)
+{
+    Vector centre;
+    return sub_00220060(sub_002FC43E(argv[1]), sub_0009A6D0(centre, argv[2]), (float)sub_00099E50(argv[3]), (float)sub_00099E50(argv[4]));
+}
+
+}
+
 // ============================================================================
 // [VERIFIED] sub_00222C80 (0x00222C80, 40 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4

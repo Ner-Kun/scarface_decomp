@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/WorldAmbienceSpawnObject.cpp (4 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/WorldAmbienceSpawnObject.cpp (9 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 4 of 13 functions matched (30.77%). NOT COMPLETE YET.
-// The 9 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 9 of 13 functions matched (69.23%). NOT COMPLETE YET.
+// The 4 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -57,6 +57,130 @@ public:
 bool Class_00605400::sub_00605400()
 {
     return m_Flag4;
+}
+
+// ============================================================================
+// [VERIFIED] WorldAmbienceSpawnObject::vfunc_47 (0x00605410, 14 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00605410.cpp --va 0x00605410 --bin pc --match 'vfunc_47@WorldAmbienceSpawnObject@@|vfunc_47@WorldAmbienceSpawnObject@' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x00605410
+// unit: same source as xb 0x001EAFF0 (WorldAmbienceSpawnObject::vfunc_47): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
+
+// WorldAmbienceSpawnObject::vfunc_47 (0x001EAFF0, 12 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+class WorldAmbienceSpawnObject
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual void vfunc_44();
+    virtual void vfunc_45();
+    virtual void vfunc_46();
+    virtual int vfunc_47();
+    char m_pad04[0xAF];
+    unsigned char m_FieldB3; // +0xB3
+};
+
+int WorldAmbienceSpawnObject::vfunc_47()
+{
+    return (m_FieldB3 >> 5) - 1;
+}
+
+// ============================================================================
+// [VERIFIED] WorldAmbienceSpawnObject::vfunc_04 (0x00605420, 52 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00605420.cpp --va 0x00605420 --bin pc --match 'vfunc_04@WorldAmbienceSpawnObject@@|vfunc_04@WorldAmbienceSpawnObject@' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x00605420
+// unit: same source as xb 0x001EB000 (WorldAmbienceSpawnObject::vfunc_04): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
+
+// WorldAmbienceSpawnObject::vfunc_04 (0x001EB000, 53 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    int sub_006027F0(int, int);
+};
+
+extern "C" int DAT_0082C020;
+extern "C" void __stdcall sub_006043A0(int);
+
+class WorldAmbienceSpawnObject
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04(int a1);
+    char m_pad04[0x80];
+    int m_Field84; // +0x84
+    char m_pad88[0xC];
+    int m_Field94; // +0x94
+    int m_Field98; // +0x98
+};
+
+void WorldAmbienceSpawnObject::vfunc_04(int a1)
+{
+    int r_eax;
+
+    r_eax = a1;
+    sub_006043A0(a1);
+    r_eax = m_Field98;
+    if (!r_eax) {
+        r_eax = ((Object*)DAT_0082C020)->sub_006027F0(m_Field84, 0);
+        m_Field94 = r_eax;
+    }
 }
 
 // ============================================================================
@@ -124,6 +248,227 @@ public:
 void WorldAmbienceSpawnObject::vfunc_41(int a1, int a2)
 {
     ((Object*)a1)->sub_0065AE30(0);
+}
+
+// ============================================================================
+// [VERIFIED] WorldAmbienceSpawnObject::vfunc_42 (0x00605470, 28 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00605470.cpp --va 0x00605470 --bin pc --match 'vfunc_42@WorldAmbienceSpawnObject@@|vfunc_42@WorldAmbienceSpawnObject@' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x00605470
+// unit: same source as xb 0x001EB050 (WorldAmbienceSpawnObject::vfunc_42): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: Claude Opus 5.5 (the xb match), carried over by port_twins.py
+
+// WorldAmbienceSpawnObject::vfunc_42 (0x001EB050, 30 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+class WorldAmbienceSpawnObject
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual int vfunc_42();
+    char m_pad04[0x90];
+    int m_Field94; // +0x94
+    char m_pad98[0x1B];
+    bool m_FieldB3; // +0xB3
+};
+
+int WorldAmbienceSpawnObject::vfunc_42()
+{
+    int r_eax;
+
+    r_eax = 1;
+    if (1 & m_FieldB3) {
+        if (*(int*)(m_Field94 + 22) & 127) goto L_1D;
+    }
+    r_eax = 0;
+L_1D:
+    return r_eax;
+}
+
+// ============================================================================
+// [VERIFIED] WorldAmbienceSpawnObject::vfunc_13 (0x00605570, 105 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00605570.cpp --va 0x00605570 --bin pc --match 'vfunc_13@WorldAmbienceSpawnObject@@|vfunc_13@WorldAmbienceSpawnObject@' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x00605570
+// unit: same source as xb 0x001EB090 (WorldAmbienceSpawnObject::vfunc_13): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: the portal's starter code (no AI) (the xb match), carried over by port_twins.py
+
+// WorldAmbienceSpawnObject::vfunc_13 (0x001EB090, 110 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+extern "C" char DAT_007B8C70[];
+extern "C" char DAT_007DB4C0[];
+extern "C" char DAT_007DB4E4[];
+extern "C" int __cdecl sub_004447B0(int);
+extern "C" int __cdecl sub_007027CC(int, int, int, int, int);
+
+class WorldAmbienceSpawnObject
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    char m_pad04[0x1A];
+    unsigned char m_Field1E; // +0x1E
+    char m_pad1F[0x79];
+    int m_Field98; // +0x98
+    int m_Field9C; // +0x9C
+};
+
+void WorldAmbienceSpawnObject::vfunc_13()
+{
+    int t1, t4;
+
+    t1 = m_Field98;
+    m_Field1E = (unsigned char)(m_Field1E | 2);
+    if (m_Field98) {
+        m_Field98 = sub_007027CC(sub_004447B0(t1), 0, (int)DAT_007B8C70, (int)DAT_007DB4C0, 0);
+    }
+    t4 = m_Field9C;
+    if (m_Field9C) {
+        m_Field9C = sub_007027CC(sub_004447B0(t4), 0, (int)DAT_007B8C70, (int)DAT_007DB4E4, 0);
+    }
+}
+
+// ============================================================================
+// [VERIFIED] WorldAmbienceSpawnObject::vfunc_37 (0x00605AF0, 52 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00605AF0.cpp --va 0x00605AF0 --bin pc --match 'vfunc_37@WorldAmbienceSpawnObject@@|vfunc_37@WorldAmbienceSpawnObject@' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x00605AF0
+// unit: same source as xb 0x001EB680 (WorldAmbienceSpawnObject::vfunc_37): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
+// tool: the portal's starter code (no AI) (the xb match), carried over by port_twins.py
+
+// WorldAmbienceSpawnObject::vfunc_37 (0x001EB680, 54 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Field94
+{
+    int sub_005F76A0(int);
+};
+
+class WorldAmbienceSpawnObject
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual int vfunc_37();
+    char m_pad04[0x90];
+    Field94* m_Field94; // +0x94
+    int m_Field98; // +0x98
+    char m_pad9C[0x17];
+    unsigned char m_FieldB3; // +0xB3
+};
+
+int WorldAmbienceSpawnObject::vfunc_37()
+{
+    int r_eax;
+
+    r_eax = *(int*)this;
+    r_eax = ((int (__cdecl*)(void))*(int*)(r_eax + 180))();
+    if (m_Field98) {
+        r_eax |= 1;
+    }
+    if (m_FieldB3 & 1) {
+        r_eax = m_Field94->sub_005F76A0(r_eax);
+        m_FieldB3 &= 254;
+    }
+    return r_eax;
 }
 
 // ============================================================================
