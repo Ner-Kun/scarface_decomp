@@ -5,8 +5,176 @@
   <link href="https://scarface-decomp.pages.dev/feed.xml" rel="self"/>
   <link href="https://scarface-decomp.pages.dev/"/>
   <id>tag:scarface-decomp.pages.dev,2026:matches</id>
-  <updated>2026-12-02T20:08:20Z</updated>
+  <updated>2026-12-02T21:43:46Z</updated>
   <author><name>Scarface decomp contributors</name></author>
+  <entry>
+    <title>pure3d::d3dPrimBuffer::vfunc_08 (PC, 27 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00703B10"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00703B10</id>
+    <updated>2026-12-02T21:43:46Z</updated>
+    <summary>Clears the locked flag (+0x35), calls function 12 of the Direct3D index buffer at +0x2C (its unlock) and keeps the count given at +0x24. 0x00703B10 in the PC version, matched byte for byte with its original.</summary>
+  </entry>
+  <entry>
+    <title>pure3d::ShadowSkin::vfunc_12 (Xbox prototype, 10 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=proto%3A0x0024F080"/>
+    <id>tag:scarface-decomp.pages.dev,2026:proto:0x0024F080</id>
+    <updated>2026-12-02T21:43:44Z</updated>
+    <summary>0x0024F080 in the Xbox prototype version, matched byte for byte with its original.</summary>
+  </entry>
+  <entry>
+    <title>pure3d::ShadowSkin::vfunc_33 (Xbox prototype, 10 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=proto%3A0x0024F060"/>
+    <id>tag:scarface-decomp.pages.dev,2026:proto:0x0024F060</id>
+    <updated>2026-12-02T21:43:43Z</updated>
+    <summary>0x0024F060 in the Xbox prototype version, matched byte for byte with its original.</summary>
+  </entry>
+  <entry>
+    <title>core::ControllerInputPointDirectInput::vfunc_12 (PC, 29 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x006DD1E0"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x006DD1E0</id>
+    <updated>2026-12-02T21:43:43Z</updated>
+    <summary>Writes the input point's range (+0x24 and +0x28) to the two pointers given, each only when it is not null. 0x006DD1E0 in the PC version, matched byte for byte with its original.</summary>
+  </entry>
+  <entry>
+    <title>pure3d::ShadowSkin::vfunc_35 (PC, 10 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x006A44A0"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x006A44A0</id>
+    <updated>2026-12-02T21:43:42Z</updated>
+    <summary>0x006A44A0 in the PC version, matched byte for byte with its original.</summary>
+  </entry>
+  <entry>
+    <title>pure3d::ShadowSkin::vfunc_12 (PC, 10 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x006A44D0"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x006A44D0</id>
+    <updated>2026-12-02T21:43:41Z</updated>
+    <summary>Passes the pose on to the object the pointer at +0x44 points at (0x00680F00). 0x006A44D0 in the PC version, matched byte for byte with its original.</summary>
+  </entry>
+  <entry>
+    <title>pure3d::prop::StateProp::vfunc_12 (PC, 23 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x0069CF70"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x0069CF70</id>
+    <updated>2026-12-02T21:43:40Z</updated>
+    <summary>Passes the pose on to the object at +0x98, when there is one. 0x0069CF70 in the PC version, matched byte for byte with its original.</summary>
+  </entry>
+  <entry>
+    <title>pure3d::ImageFont::vfunc_15 (Xbox prototype, 18 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=proto%3A0x0022ED10"/>
+    <id>tag:scarface-decomp.pages.dev,2026:proto:0x0022ED10</id>
+    <updated>2026-12-02T21:43:39Z</updated>
+    <summary>0x0022ED10 in the Xbox prototype version, matched byte for byte with its original.</summary>
+  </entry>
+  <entry>
+    <title>pure3d::ImageFont::vfunc_15 (PC, 18 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00699450"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00699450</id>
+    <updated>2026-12-02T21:43:38Z</updated>
+    <summary>Sets the font's line spacing (+0x1C); nothing below zero is kept. 0x00699450 in the PC version, matched byte for byte with its original.</summary>
+  </entry>
+  <entry>
+    <title>pure3d::Image32::vfunc_13 (PC, 46 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x0068C120"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x0068C120</id>
+    <updated>2026-12-02T21:43:36Z</updated>
+    <summary>Clears the colour, depth and/or stencil buffers chosen by the mask, using the stored clear values. 0x0068C120 in the PC version, matched byte for byte with its original.</summary>
+  </entry>
+  <entry>
+    <title>pure3d::Image32::vfunc_08 (PC, 56 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x0068BF80"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x0068BF80</id>
+    <updated>2026-12-02T21:43:34Z</updated>
+    <summary>Sets the image's size (its virtual function 7) and copies width times height four-byte pixels into it (+0x20). 0x0068BF80 in the PC version, matched byte for byte with its original.</summary>
+  </entry>
+  <entry>
+    <title>pure3d::Image8::vfunc_13 (Xbox prototype, 49 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=proto%3A0x0021C910"/>
+    <id>tag:scarface-decomp.pages.dev,2026:proto:0x0021C910</id>
+    <updated>2026-12-02T21:43:33Z</updated>
+    <summary>0x0021C910 in the Xbox prototype version, matched byte for byte with its original.</summary>
+  </entry>
+  <entry>
+    <title>pure3d::Image8::vfunc_13 (PC, 49 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x0068BF00"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x0068BF00</id>
+    <updated>2026-12-02T21:43:32Z</updated>
+    <summary>Fills the image's pixels (+0x20, width +0x0C times height +0x10 bytes) with one palette index. 0x0068BF00 in the PC version, matched byte for byte with its original.</summary>
+  </entry>
+  <entry>
+    <title>pure3d::Image8::vfunc_18 (Xbox prototype, 44 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=proto%3A0x0021C8C0"/>
+    <id>tag:scarface-decomp.pages.dev,2026:proto:0x0021C8C0</id>
+    <updated>2026-12-02T21:43:30Z</updated>
+    <summary>0x0021C8C0 in the Xbox prototype version, matched byte for byte with its original.</summary>
+  </entry>
+  <entry>
+    <title>pure3d::Image8::vfunc_18 (PC, 44 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x0068BEB0"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x0068BEB0</id>
+    <updated>2026-12-02T21:43:29Z</updated>
+    <summary>Copies the given number of colours into the image's 256-colour palette (+0x28), clearing the palette first unless all 256 are given. 0x0068BEB0 in the PC version, matched byte for byte with its original.</summary>
+  </entry>
+  <entry>
+    <title>pure3d::Image8::vfunc_08 (Xbox prototype, 52 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=proto%3A0x0021C740"/>
+    <id>tag:scarface-decomp.pages.dev,2026:proto:0x0021C740</id>
+    <updated>2026-12-02T21:43:28Z</updated>
+    <summary>0x0021C740 in the Xbox prototype version, matched byte for byte with its original.</summary>
+  </entry>
+  <entry>
+    <title>pure3d::Image8::vfunc_08 (PC, 52 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x0068BD40"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x0068BD40</id>
+    <updated>2026-12-02T21:43:27Z</updated>
+    <summary>Sets the image's size (its virtual function 7) and copies width times height bytes of pixels into it (+0x20). 0x0068BD40 in the PC version, matched byte for byte with its original.</summary>
+  </entry>
+  <entry>
+    <title>pure3d::Light::vfunc_08 (PC, 41 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00688BF0"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00688BF0</id>
+    <updated>2026-12-02T21:43:25Z</updated>
+    <summary>Frees the light's hardware slot. 0x00688BF0 in the PC version, matched byte for byte with its original.</summary>
+  </entry>
+  <entry>
+    <title>pure3d::pddiBaseContext::vfunc_82 (PC, 42 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00659CB0"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00659CB0</id>
+    <updated>2026-12-02T21:43:23Z</updated>
+    <summary>Stores the three stencil operations in the context's state block (+0x15C: +0x18, +0x1C, +0x20). 0x00659CB0 in the PC version, matched byte for byte with its original.</summary>
+  </entry>
+  <entry>
+    <title>pure3d::d3dPrimStream::vfunc_05 (PC, 28 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00657AC0"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00657AC0</id>
+    <updated>2026-12-02T21:43:21Z</updated>
+    <summary>Writes a pair of texture coordinates into the numbered slot of the stream's UV array (+0x14). 0x00657AC0 in the PC version, matched byte for byte with its original.</summary>
+  </entry>
+  <entry>
+    <title>pure3d::d3dPrimStream::vfunc_04 (PC, 17 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00657AA0"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00657AA0</id>
+    <updated>2026-12-02T21:43:20Z</updated>
+    <summary>Writes a colour into the numbered slot of the stream's colour array (+0x10). 0x00657AA0 in the PC version, matched byte for byte with its original.</summary>
+  </entry>
+  <entry>
+    <title>pure3d::d3dPrimStream::vfunc_01 (PC, 32 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00657A80"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00657A80</id>
+    <updated>2026-12-02T21:43:18Z</updated>
+    <summary>Writes a normal's three numbers where the stream's normal pointer (+0x0C) points. 0x00657A80 in the PC version, matched byte for byte with its original.</summary>
+  </entry>
+  <entry>
+    <title>pure3d::d3dPrimStream::vfunc_00 (PC, 37 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x006579D0"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x006579D0</id>
+    <updated>2026-12-02T21:43:16Z</updated>
+    <summary>Writes a position's three numbers where the stream's position pointer (+0x08) points, then calls the stream's own function 0x00657A00. 0x006579D0 in the PC version, matched byte for byte with its original.</summary>
+  </entry>
+  <entry>
+    <title>pure3d::d3dVertexProgram::vfunc_00 (PC, 10 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00656BB0"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00656BB0</id>
+    <updated>2026-12-02T21:42:37Z</updated>
+    <summary>Keeps its first argument (the context, by the 2003 declaration) at +0x18. 0x00656BB0 in the PC version, matched byte for byte with its original.</summary>
+  </entry>
   <entry>
     <title>sub_00641D70 (PC, 103 bytes) by RRutherrfordd (Founder)</title>
     <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00641D70"/>
@@ -188,173 +356,5 @@
     <id>tag:scarface-decomp.pages.dev,2026:pc:0x005885F0</id>
     <updated>2026-12-02T20:07:31Z</updated>
     <summary>Constructor of CScript::Method0&lt;bool &gt;: base set up for 0 arguments, keeps the function at +0x0C and the return type's code (from 0x00488230) at +0x09. 0x005885F0 in the PC version, matched byte for byte with its original.</summary>
-  </entry>
-  <entry>
-    <title>sub_00545A80 (PC, 103 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00545A80"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00545A80</id>
-    <updated>2026-12-02T20:07:29Z</updated>
-    <summary>Constructor of CScript::Method2&lt;void, unsigned int, float &gt;: 2 arguments, function at +0x0C, return-type code at +0x09. 0x00545A80 in the PC version, matched byte for byte with its original.</summary>
-  </entry>
-  <entry>
-    <title>sub_005459E0 (PC, 103 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x005459E0"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x005459E0</id>
-    <updated>2026-12-02T20:07:27Z</updated>
-    <summary>Constructor of CScript::Method3&lt;void, unsigned int, const char*, const char* &gt;: 3 arguments, function at +0x0C, return-type code at +0x09. 0x005459E0 in the PC version, matched byte for byte with its original.</summary>
-  </entry>
-  <entry>
-    <title>sub_00545910 (PC, 103 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00545910"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00545910</id>
-    <updated>2026-12-02T20:07:25Z</updated>
-    <summary>Constructor of CScript::Method4&lt;void, unsigned int, const char*, int, bool &gt;: 4 arguments, function at +0x0C, return-type code at +0x09. 0x00545910 in the PC version, matched byte for byte with its original.</summary>
-  </entry>
-  <entry>
-    <title>sub_00545870 (PC, 103 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00545870"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00545870</id>
-    <updated>2026-12-02T20:07:23Z</updated>
-    <summary>Constructor of CScript::Method3&lt;void, unsigned int, unsigned int, const char* &gt;: 3 arguments, function at +0x0C, return-type code at +0x09. 0x00545870 in the PC version, matched byte for byte with its original.</summary>
-  </entry>
-  <entry>
-    <title>sub_005457C0 (PC, 103 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x005457C0"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x005457C0</id>
-    <updated>2026-12-02T20:07:21Z</updated>
-    <summary>Constructor of CScript::Method3&lt;void, unsigned int, const char*, float &gt;: 3 arguments, function at +0x0C, return-type code at +0x09. 0x005457C0 in the PC version, matched byte for byte with its original.</summary>
-  </entry>
-  <entry>
-    <title>sub_005456C0 (PC, 103 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x005456C0"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x005456C0</id>
-    <updated>2026-12-02T20:07:19Z</updated>
-    <summary>Constructor of CScript::Method4&lt;void, unsigned int, math::Vector, float, bool &gt;: 4 arguments, function at +0x0C, return-type code at +0x09. 0x005456C0 in the PC version, matched byte for byte with its original.</summary>
-  </entry>
-  <entry>
-    <title>sub_005455F0 (PC, 103 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x005455F0"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x005455F0</id>
-    <updated>2026-12-02T20:07:17Z</updated>
-    <summary>Constructor of CScript::Method4&lt;void, unsigned int, const char*, float, bool &gt;: 4 arguments, function at +0x0C, return-type code at +0x09. 0x005455F0 in the PC version, matched byte for byte with its original.</summary>
-  </entry>
-  <entry>
-    <title>sub_00545560 (PC, 103 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00545560"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00545560</id>
-    <updated>2026-12-02T20:07:15Z</updated>
-    <summary>Constructor of CScript::Method2&lt;void, unsigned int, unsigned int &gt;: 2 arguments, function at +0x0C, return-type code at +0x09. 0x00545560 in the PC version, matched byte for byte with its original.</summary>
-  </entry>
-  <entry>
-    <title>sub_005454D0 (PC, 103 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x005454D0"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x005454D0</id>
-    <updated>2026-12-02T20:07:13Z</updated>
-    <summary>Constructor of CScript::Method2&lt;void, unsigned int, const char* &gt;: 2 arguments, function at +0x0C, return-type code at +0x09. 0x005454D0 in the PC version, matched byte for byte with its original.</summary>
-  </entry>
-  <entry>
-    <title>sub_00545430 (PC, 103 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00545430"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00545430</id>
-    <updated>2026-12-02T20:07:12Z</updated>
-    <summary>Constructor of CScript::Method2&lt;void, float, float &gt;: 2 arguments, function at +0x0C, return-type code at +0x09. 0x00545430 in the PC version, matched byte for byte with its original.</summary>
-  </entry>
-  <entry>
-    <title>sub_00545350 (PC, 103 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00545350"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00545350</id>
-    <updated>2026-12-02T20:07:10Z</updated>
-    <summary>Constructor of CScript::Method4&lt;void, float, float, float, float &gt;: 4 arguments, function at +0x0C, return-type code at +0x09. 0x00545350 in the PC version, matched byte for byte with its original.</summary>
-  </entry>
-  <entry>
-    <title>sub_005452A0 (PC, 103 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x005452A0"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x005452A0</id>
-    <updated>2026-12-02T20:07:08Z</updated>
-    <summary>Constructor of CScript::Method3&lt;void, unsigned int, float, bool &gt;: 3 arguments, function at +0x0C, return-type code at +0x09. 0x005452A0 in the PC version, matched byte for byte with its original.</summary>
-  </entry>
-  <entry>
-    <title>sub_00545230 (PC, 103 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00545230"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00545230</id>
-    <updated>2026-12-02T20:07:05Z</updated>
-    <summary>Constructor of CScript::Method1&lt;void, unsigned int &gt;: 1 argument, function at +0x0C, return-type code at +0x09. 0x00545230 in the PC version, matched byte for byte with its original.</summary>
-  </entry>
-  <entry>
-    <title>sub_00545140 (PC, 103 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00545140"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00545140</id>
-    <updated>2026-12-02T20:07:04Z</updated>
-    <summary>Constructor of CScript::Method5&lt;void, float, float, float, float, float &gt;: 5 arguments, function at +0x0C, return-type code at +0x09. 0x00545140 in the PC version, matched byte for byte with its original.</summary>
-  </entry>
-  <entry>
-    <title>sub_00545090 (PC, 103 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00545090"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00545090</id>
-    <updated>2026-12-02T20:07:02Z</updated>
-    <summary>Constructor of CScript::Method3&lt;void, const char*, float, bool &gt;: 3 arguments, function at +0x0C, return-type code at +0x09. 0x00545090 in the PC version, matched byte for byte with its original.</summary>
-  </entry>
-  <entry>
-    <title>sub_00544FA0 (PC, 103 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00544FA0"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00544FA0</id>
-    <updated>2026-12-02T20:07:00Z</updated>
-    <summary>Constructor of CScript::Method2&lt;void, math::Vector, float &gt;: 2 arguments, function at +0x0C, return-type code at +0x09. 0x00544FA0 in the PC version, matched byte for byte with its original.</summary>
-  </entry>
-  <entry>
-    <title>sub_00544F00 (PC, 103 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00544F00"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00544F00</id>
-    <updated>2026-12-02T20:06:58Z</updated>
-    <summary>Constructor of CScript::Method3&lt;void, const char*, unsigned int, int &gt;: 3 arguments, function at +0x0C, return-type code at +0x09. 0x00544F00 in the PC version, matched byte for byte with its original.</summary>
-  </entry>
-  <entry>
-    <title>sub_00544E20 (PC, 103 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00544E20"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00544E20</id>
-    <updated>2026-12-02T20:06:56Z</updated>
-    <summary>Constructor of CScript::Method4&lt;void, const char*, float, float, bool &gt;: 4 arguments, function at +0x0C, return-type code at +0x09. 0x00544E20 in the PC version, matched byte for byte with its original.</summary>
-  </entry>
-  <entry>
-    <title>sub_00544D10 (PC, 103 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00544D10"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00544D10</id>
-    <updated>2026-12-02T20:06:54Z</updated>
-    <summary>Constructor of CScript::Method4&lt;void, math::Vector, float, float, bool &gt;: 4 arguments, function at +0x0C, return-type code at +0x09. 0x00544D10 in the PC version, matched byte for byte with its original.</summary>
-  </entry>
-  <entry>
-    <title>sub_00544C10 (PC, 103 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00544C10"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00544C10</id>
-    <updated>2026-12-02T20:06:52Z</updated>
-    <summary>Constructor of CScript::Method7&lt;void, const char*, float, bool, bool, bool, bool, bool &gt;: 7 arguments, function at +0x0C, return-type code at +0x09. 0x00544C10 in the PC version, matched byte for byte with its original.</summary>
-  </entry>
-  <entry>
-    <title>sub_00544B60 (PC, 103 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00544B60"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00544B60</id>
-    <updated>2026-12-02T20:06:50Z</updated>
-    <summary>Constructor of CScript::Method3&lt;void, const char*, float, float &gt;: 3 arguments, function at +0x0C, return-type code at +0x09. 0x00544B60 in the PC version, matched byte for byte with its original.</summary>
-  </entry>
-  <entry>
-    <title>sub_005449D0 (PC, 103 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x005449D0"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x005449D0</id>
-    <updated>2026-12-02T20:06:48Z</updated>
-    <summary>Constructor of CScript::Method2&lt;void, const char*, int &gt;: 2 arguments, function at +0x0C, return-type code at +0x09. 0x005449D0 in the PC version, matched byte for byte with its original.</summary>
-  </entry>
-  <entry>
-    <title>sub_00544900 (PC, 103 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00544900"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00544900</id>
-    <updated>2026-12-02T20:06:46Z</updated>
-    <summary>Constructor of CScript::Method4&lt;void, const char*, int, int, float &gt;: 4 arguments, function at +0x0C, return-type code at +0x09. 0x00544900 in the PC version, matched byte for byte with its original.</summary>
-  </entry>
-  <entry>
-    <title>sub_00544890 (PC, 103 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00544890"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00544890</id>
-    <updated>2026-12-02T20:06:44Z</updated>
-    <summary>Constructor of CScript::Method1&lt;unsigned int, const char* &gt;: 1 argument, function at +0x0C, return-type code at +0x09. 0x00544890 in the PC version, matched byte for byte with its original.</summary>
   </entry>
 </feed>

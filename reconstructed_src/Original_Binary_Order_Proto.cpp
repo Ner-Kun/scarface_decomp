@@ -1,8 +1,8 @@
 // ============================================================================
 // SCARFACE: THE WORLD IS YOURS — April 2006 prototype game.xbe, every function in address order
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 11,791 of 21,834 functions matched (54.00%). NOT COMPLETE YET.
-// The 10,043 still to do are listed in their place below as "// [TODO] address name (size)"
+// PROGRESS: 11,797 of 21,834 functions matched (54.03%). NOT COMPLETE YET.
+// The 10,037 still to do are listed in their place below as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -283001,7 +283001,50 @@ int Image8::vfunc_22(int a1, int a2)
 
 }
 
-// [TODO] 0x0021C740 pure3d::Image8::vfunc_08 (52 B)
+// ============================================================================
+// [VERIFIED] pure3d::Image8::vfunc_08 (0x0021C740, 52 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as pure3d::Image8::vfunc_08 (PC 0x0068BD40), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_0021C740.cpp --va 0x0021C740 --bin pc --match '?SetImage@'
+// bin: pc
+// va: 0x0021C740
+// what: Sets the image's size (its virtual function 7) and copies width times height bytes of pixels into it (+0x20).
+// tool: claude-fable-5-2
+
+// pure3d::Image8::vfunc_08 (PC 0x0021C740, 52 bytes)
+// The function's name is hnr-src-2003: the 2003 engine's name for the same code in the same slot of the
+// twin class (declared there as `void SetImage(int, int, unsigned char*)`). Member names are stand-ins read from this function's own instructions.
+
+#include <string.h>
+
+namespace pure3d {
+
+class Image8
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07(int, int);
+    virtual void SetImage(int width, int height, unsigned char* pixels);
+    char m_pad04[0x1C];
+    unsigned char* m_Field20; // +0x20  the pixels
+};
+
+void Image8::SetImage(int width, int height, unsigned char* pixels)
+{
+    vfunc_07(width, height);
+    memcpy(m_Field20, pixels, width * height);
+}
+
+}
+
 // [TODO] 0x0021C780 pure3d::Image8::vfunc_07 (49 B)
 // [TODO] 0x0021C7C0 pure3d::Image8::vfunc_09 (199 B)
 // ============================================================================
@@ -283087,7 +283130,63 @@ void* Image8::vfunc_20()
 
 }
 
-// [TODO] 0x0021C8C0 pure3d::Image8::vfunc_18 (44 B)
+// ============================================================================
+// [VERIFIED] pure3d::Image8::vfunc_18 (0x0021C8C0, 44 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as pure3d::Image8::vfunc_18 (PC 0x0068BEB0), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_0021C8C0.cpp --va 0x0021C8C0 --bin pc --match '?SetPalette@'
+// bin: pc
+// va: 0x0021C8C0
+// what: Copies the given number of colours into the image's 256-colour palette (+0x28), clearing the palette first unless all 256 are given.
+// tool: claude-fable-5-2
+
+// pure3d::Image8::vfunc_18 (PC 0x0021C8C0, 44 bytes)
+// The function's name is hnr-src-2003: the 2003 engine's name for the same code in the same slot of the
+// twin class (declared there as `void SetPalette(unsigned int*, int)`). Member names are stand-ins read from this function's own instructions.
+// Note: esi is not known here (left as 0).
+
+#include <string.h>
+
+namespace pure3d {
+
+class Image8
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void SetPalette(unsigned int* colours, int count);
+    char m_pad04[0x24];
+    unsigned int m_Field28[256]; // +0x28  the palette
+};
+
+void Image8::SetPalette(unsigned int* colours, int count)
+{
+    if (count != 256) {
+        memset(m_Field28, 0, sizeof(m_Field28));
+    }
+    memcpy(m_Field28, colours, count * 4);
+}
+
+}
+
 // ============================================================================
 // [VERIFIED] pure3d::Image8::vfunc_17 (0x0021C8F0, 15 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -283171,7 +283270,58 @@ int Image8::vfunc_19(int a1)
 
 }
 
-// [TODO] 0x0021C910 pure3d::Image8::vfunc_13 (49 B)
+// ============================================================================
+// [VERIFIED] pure3d::Image8::vfunc_13 (0x0021C910, 49 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as pure3d::Image8::vfunc_13 (PC 0x0068BF00), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_0021C910.cpp --va 0x0021C910 --bin pc --match '?Clear@'
+// bin: pc
+// va: 0x0021C910
+// what: Fills the image's pixels (+0x20, width +0x0C times height +0x10 bytes) with one palette index.
+// tool: claude-fable-5-2
+
+// pure3d::Image8::vfunc_13 (PC 0x0021C910, 49 bytes)
+// The function's name is hnr-src-2003: the 2003 engine's name for the same code in the same slot of the
+// twin class (declared there as `void Clear(unsigned int)`). Member names are stand-ins read from this function's own instructions.
+// Note: ebx is not known here (left as 0).
+
+#include <string.h>
+
+namespace pure3d {
+
+class Image8
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void Clear(unsigned int colour);
+    char m_pad04[0x8];
+    int m_Field0C; // +0x0C
+    int m_Field10; // +0x10
+    char m_pad14[0xC];
+    unsigned char* m_Field20; // +0x20  the pixels
+};
+
+void Image8::Clear(unsigned int colour)
+{
+    memset(m_Field20, colour, m_Field10 * m_Field0C);
+}
+
+}
+
 // ============================================================================
 // [VERIFIED] sub_0021C950 (0x0021C950, 52 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -291292,7 +291442,55 @@ int BillboardObjectLoader::vfunc_06(int a1, int a2, int a3, int a4)
 
 }
 
-// [TODO] 0x0022ED10 pure3d::ImageFont::vfunc_15 (18 B)
+// ============================================================================
+// [VERIFIED] pure3d::ImageFont::vfunc_15 (0x0022ED10, 18 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as pure3d::ImageFont::vfunc_15 (PC 0x00699450), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_0022ED10.cpp --va 0x0022ED10 --bin pc --match '?SetLineSpacing@'
+// bin: pc
+// va: 0x0022ED10
+// what: Sets the font's line spacing (+0x1C); nothing below zero is kept.
+// tool: claude-fable-5-2
+
+// pure3d::ImageFont::vfunc_15 (PC 0x0022ED10, 18 bytes)
+// The function's name is hnr-src-2003: the 2003 engine's name for the same code in the same slot of the
+// twin class (declared there as `void SetLineSpacing(unsigned int)`). Member names are stand-ins read from this function's own instructions.
+// Note: edx is not known here (left as 0).
+
+namespace pure3d {
+
+class ImageFont
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void SetLineSpacing(unsigned int spacing);
+    char m_pad04[0x18];
+    unsigned int m_Field1C; // +0x1C
+};
+
+void ImageFont::SetLineSpacing(unsigned int spacing)
+{
+    m_Field1C = spacing > 0 ? spacing : 0;
+}
+
+}
+
 // [TODO] 0x0022ED30 pure3d::ImageFont::vfunc_11 (56 B)
 // [TODO] 0x0022ED70 pure3d::ImageFont::vfunc_12 (105 B)
 // [TODO] 0x0022EDE0 pure3d::ImageFont::vfunc_13 (166 B)
@@ -305646,7 +305844,57 @@ int ShadowMesh::vfunc_32(int a1)
 
 }
 
-// [TODO] 0x0024F060 pure3d::ShadowSkin::vfunc_33 (10 B)
+// ============================================================================
+// [VERIFIED] pure3d::ShadowSkin::vfunc_33 (0x0024F060, 10 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as pure3d::ShadowSkin::vfunc_12 (PC 0x006A44D0), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_0024F060.cpp --va 0x0024F060 --bin pc --match '?SetPose@'
+// bin: pc
+// va: 0x0024F060
+// what: Passes the pose on to the object the pointer at +0x44 points at (0x00215530).
+// tool: claude-fable-5-2
+
+// pure3d::ShadowSkin::SetPose (PC 0x0024F060, 10 bytes)
+// The function's name is hnr-src-2003: the 2003 engine's name for the same code in the same slot of the
+// twin class (declared there as `void SetPose(pure3d::Pose*)`). The argument and member types below are stand-ins read from
+// this function's own instructions, not that declaration's.
+
+struct Object
+{
+    void sub_00215530(int);
+};
+
+namespace pure3d {
+
+class ShadowSkin
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void SetPose(int a1);
+    char m_pad04[0x40];
+    int m_Field44; // +0x44
+};
+
+void ShadowSkin::SetPose(int a1)
+{
+    ((Object*)*(int*)m_Field44)->sub_00215530(a1);
+}
+
+}
+
 // ============================================================================
 // [VERIFIED] pure3d::ShadowMesh::vfunc_28 (0x0024F070, 10 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -305705,7 +305953,57 @@ void ShadowMesh::vfunc_28()
 
 }
 
-// [TODO] 0x0024F080 pure3d::ShadowSkin::vfunc_12 (10 B)
+// ============================================================================
+// [VERIFIED] pure3d::ShadowSkin::vfunc_12 (0x0024F080, 10 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as pure3d::ShadowSkin::vfunc_12 (PC 0x006A44D0), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_0024F080.cpp --va 0x0024F080 --bin pc --match '?SetPose@'
+// bin: pc
+// va: 0x0024F080
+// what: Passes the pose on to the object the pointer at +0x44 points at (0x00214600).
+// tool: claude-fable-5-2
+
+// pure3d::ShadowSkin::SetPose (PC 0x0024F080, 10 bytes)
+// The function's name is hnr-src-2003: the 2003 engine's name for the same code in the same slot of the
+// twin class (declared there as `void SetPose(pure3d::Pose*)`). The argument and member types below are stand-ins read from
+// this function's own instructions, not that declaration's.
+
+struct Object
+{
+    void sub_00214600(int);
+};
+
+namespace pure3d {
+
+class ShadowSkin
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void SetPose(int a1);
+    char m_pad04[0x40];
+    int m_Field44; // +0x44
+};
+
+void ShadowSkin::SetPose(int a1)
+{
+    ((Object*)*(int*)m_Field44)->sub_00214600(a1);
+}
+
+}
+
 // ============================================================================
 // [VERIFIED] pure3d::ShadowSkin::vfunc_34 (0x0024F090, 12 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4

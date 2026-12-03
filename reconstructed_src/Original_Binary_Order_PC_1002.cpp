@@ -1,8 +1,8 @@
 // ============================================================================
 // SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, every function in address order
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 12,407 of 23,870 functions matched (51.98%). NOT COMPLETE YET.
-// The 11,463 still to do are listed in their place below as "// [TODO] address name (size)"
+// PROGRESS: 12,425 of 23,870 functions matched (52.05%). NOT COMPLETE YET.
+// The 11,445 still to do are listed in their place below as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -323130,7 +323130,40 @@ d3dTexture* d3dTexture::vfunc_03(int a1)
 // [TODO] 0x00656AC0 sub_00656AC0 (157 B)
 // [TODO] 0x00656B60 sub_00656B60 (46 B)
 // [TODO] 0x00656B90 sub_00656B90 (17 B)
-// [TODO] 0x00656BB0 pure3d::d3dVertexProgram::vfunc_00 (10 B)
+// ============================================================================
+// [VERIFIED] pure3d::d3dVertexProgram::vfunc_00 (0x00656BB0, 10 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Keeps its first argument (the context, by the 2003 declaration) at +0x18.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00656BB0.cpp --va 0x00656BB0 --bin pc --match '?Setup@'
+// bin: pc
+// va: 0x00656BB0
+// what: Keeps its first argument (the context, by the 2003 declaration) at +0x18.
+// tool: the portal's starter code, named by claude-fable-5-2
+
+// pure3d::d3dVertexProgram::Setup (PC 0x00656BB0, 10 bytes)
+// The function's name is hnr-src-2003: the 2003 engine's name for the same code in the same slot of the
+// twin class (declared there as `void Setup(pure3d::d3dContext*, pure3d::d3dShader*)`). The argument and member types below are stand-ins read from
+// this function's own instructions, not that declaration's.
+
+namespace pure3d {
+
+class d3dVertexProgram
+{
+public:
+    virtual int Setup(int a1, int a2);
+    char m_pad04[0x14];
+    int m_Field18; // +0x18
+};
+
+int d3dVertexProgram::Setup(int a1, int a2)
+{
+    m_Field18 = a1;
+    return a1;
+}
+
+}
+
 // [TODO] 0x00656BC0 sub_00656BC0 (29 B)
 // [TODO] 0x00656BE0 sub_00656BE0 (54 B)
 // [TODO] 0x00656C20 sub_00656C20 (37 B)
@@ -323142,11 +323175,165 @@ d3dTexture* d3dTexture::vfunc_03(int a1)
 // [TODO] 0x00657930 sub_00657930 (55 B)
 // [TODO] 0x00657970 pure3d::d3dPrimStream::vfunc_06 (20 B)
 // [TODO] 0x00657990 sub_00657990 (64 B)
-// [TODO] 0x006579D0 pure3d::d3dPrimStream::vfunc_00 (37 B)
+// ============================================================================
+// [VERIFIED] pure3d::d3dPrimStream::vfunc_00 (0x006579D0, 37 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Writes a position's three numbers where the stream's position pointer (+0x08) points, then calls the stream's own function 0x00657A00.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_006579D0.cpp --va 0x006579D0 --bin pc --match '?Coord@'
+// bin: pc
+// va: 0x006579D0
+// what: Writes a position's three numbers where the stream's position pointer (+0x08) points, then calls the stream's own function 0x00657A00.
+// tool: claude-fable-5-2
+
+// pure3d::d3dPrimStream::Coord (PC 0x006579D0, 37 bytes)
+// The function's name is hnr-src-2003: the 2003 engine's name for the same code in the same slot of the
+// twin class (declared there as `void Coord(float, float, float)`). The argument and member types below are stand-ins read from
+// this function's own instructions, not that declaration's.
+
+namespace pure3d {
+
+class d3dPrimStream
+{
+public:
+    virtual void Coord(int a1, int a2, int a3);
+    void sub_00657A00();
+    char m_pad04[0x4];
+    int m_Field08; // +0x08
+};
+
+void d3dPrimStream::Coord(int a1, int a2, int a3)
+{
+    *(int*)m_Field08 = a1;
+    *(int*)(m_Field08 + 4) = a2;
+    *(int*)(m_Field08 + 8) = a3;
+    sub_00657A00();
+}
+
+}
+
 // [TODO] 0x00657A00 sub_00657A00 (124 B)
-// [TODO] 0x00657A80 pure3d::d3dPrimStream::vfunc_01 (32 B)
-// [TODO] 0x00657AA0 pure3d::d3dPrimStream::vfunc_04 (17 B)
-// [TODO] 0x00657AC0 pure3d::d3dPrimStream::vfunc_05 (28 B)
+// ============================================================================
+// [VERIFIED] pure3d::d3dPrimStream::vfunc_01 (0x00657A80, 32 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Writes a normal's three numbers where the stream's normal pointer (+0x0C) points.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00657A80.cpp --va 0x00657A80 --bin pc --match '?Normal@'
+// bin: pc
+// va: 0x00657A80
+// what: Writes a normal's three numbers where the stream's normal pointer (+0x0C) points.
+// tool: the portal's starter code, named by claude-fable-5-2
+
+// pure3d::d3dPrimStream::Normal (PC 0x00657A80, 32 bytes)
+// The function's name is hnr-src-2003: the 2003 engine's name for the same code in the same slot of the
+// twin class (declared there as `void Normal(float, float, float)`). The argument and member types below are stand-ins read from
+// this function's own instructions, not that declaration's.
+
+namespace pure3d {
+
+class d3dPrimStream
+{
+public:
+    virtual void vfunc_00();
+    virtual int Normal(int a1, int a2, int a3);
+    char m_pad04[0x8];
+    int m_Field0C; // +0x0C
+};
+
+int d3dPrimStream::Normal(int a1, int a2, int a3)
+{
+    int t1;
+
+    *(int*)m_Field0C = a1;
+    *(int*)(m_Field0C + 4) = a2;
+    t1 = m_Field0C;
+    *(int*)(m_Field0C + 8) = a3;
+    return t1;
+}
+
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::d3dPrimStream::vfunc_04 (0x00657AA0, 17 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Writes a colour into the numbered slot of the stream's colour array (+0x10).
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00657AA0.cpp --va 0x00657AA0 --bin pc --match '?Colour@'
+// bin: pc
+// va: 0x00657AA0
+// what: Writes a colour into the numbered slot of the stream's colour array (+0x10).
+// tool: the portal's starter code, named by claude-fable-5-2
+
+// pure3d::d3dPrimStream::Colour (PC 0x00657AA0, 17 bytes)
+// The function's name is hnr-src-2003: the 2003 engine's name for the same code in the same slot of the
+// twin class (declared there as `void Colour(pddiColour, int)`). The argument and member types below are stand-ins read from
+// this function's own instructions, not that declaration's.
+
+namespace pure3d {
+
+class d3dPrimStream
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual int Colour(int a1, int a2);
+    char m_pad04[0xC];
+    int m_Field10; // +0x10
+};
+
+int d3dPrimStream::Colour(int a1, int a2)
+{
+    int t1;
+
+    t1 = m_Field10;
+    *(int*)(m_Field10 + (a2 * 4)) = a1;
+    return t1;
+}
+
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::d3dPrimStream::vfunc_05 (0x00657AC0, 28 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Writes a pair of texture coordinates into the numbered slot of the stream's UV array (+0x14).
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00657AC0.cpp --va 0x00657AC0 --bin pc --match '?UV@'
+// bin: pc
+// va: 0x00657AC0
+// what: Writes a pair of texture coordinates into the numbered slot of the stream's UV array (+0x14).
+// tool: the portal's starter code, named by claude-fable-5-2
+
+// pure3d::d3dPrimStream::UV (PC 0x00657AC0, 28 bytes)
+// The function's name is hnr-src-2003: the 2003 engine's name for the same code in the same slot of the
+// twin class (declared there as `void UV(float, float, int)`). The argument and member types below are stand-ins read from
+// this function's own instructions, not that declaration's.
+
+namespace pure3d {
+
+class d3dPrimStream
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual int UV(float a1, float a2, int a3);
+    char m_pad04[0x10];
+    int m_Field14; // +0x14
+};
+
+int d3dPrimStream::UV(float a1, float a2, int a3)
+{
+    *(float*)(m_Field14 + (a3 * 8)) = a1;
+    *(float*)(m_Field14 + (a3 * 8) + 4) = a2;
+    return a3;
+}
+
+}
+
 // [TODO] 0x00657AE0 pure3d::d3dPrimStream::vfunc_14 (42 B)
 // [TODO] 0x00657B10 pure3d::d3dPrimStream::vfunc_13 (56 B)
 // [TODO] 0x00657B50 pure3d::d3dPrimStream::vfunc_12 (50 B)
@@ -331158,7 +331345,127 @@ int d3dContext::vfunc_81()
 
 }
 
-// [TODO] 0x00659CB0 pure3d::pddiBaseContext::vfunc_82 (42 B)
+// ============================================================================
+// [VERIFIED] pure3d::pddiBaseContext::vfunc_82 (0x00659CB0, 42 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Stores the three stencil operations in the context's state block (+0x15C: +0x18, +0x1C, +0x20).
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00659CB0.cpp --va 0x00659CB0 --bin pc --match '?SetStencilOp@'
+// bin: pc
+// va: 0x00659CB0
+// what: Stores the three stencil operations in the context's state block (+0x15C: +0x18, +0x1C, +0x20).
+// tool: the portal's starter code, named by claude-fable-5-2
+
+// pure3d::pddiBaseContext::SetStencilOp (PC 0x00659CB0, 42 bytes)
+// The function's name is hnr-src-2003: the 2003 engine's name for the same code in the same slot of the
+// twin class (declared there as `void SetStencilOp(pddiStencilOp, pddiStencilOp, pddiStencilOp)`). The argument and member types below are stand-ins read from
+// this function's own instructions, not that declaration's.
+
+namespace pure3d {
+
+class pddiBaseContext
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual void vfunc_44();
+    virtual void vfunc_45();
+    virtual void vfunc_46();
+    virtual void vfunc_47();
+    virtual void vfunc_48();
+    virtual void vfunc_49();
+    virtual void vfunc_50();
+    virtual void vfunc_51();
+    virtual void vfunc_52();
+    virtual void vfunc_53();
+    virtual void vfunc_54();
+    virtual void vfunc_55();
+    virtual void vfunc_56();
+    virtual void vfunc_57();
+    virtual void vfunc_58();
+    virtual void vfunc_59();
+    virtual void vfunc_60();
+    virtual void vfunc_61();
+    virtual void vfunc_62();
+    virtual void vfunc_63();
+    virtual void vfunc_64();
+    virtual void vfunc_65();
+    virtual void vfunc_66();
+    virtual void vfunc_67();
+    virtual void vfunc_68();
+    virtual void vfunc_69();
+    virtual void vfunc_70();
+    virtual void vfunc_71();
+    virtual void vfunc_72();
+    virtual void vfunc_73();
+    virtual void vfunc_74();
+    virtual void vfunc_75();
+    virtual void vfunc_76();
+    virtual void vfunc_77();
+    virtual void vfunc_78();
+    virtual void vfunc_79();
+    virtual void vfunc_80();
+    virtual void vfunc_81();
+    virtual int SetStencilOp(int a1, int a2, int a3);
+    char m_pad04[0x158];
+    int m_Field15C; // +0x15C
+};
+
+int pddiBaseContext::SetStencilOp(int a1, int a2, int a3)
+{
+    int t1;
+
+    *(int*)(m_Field15C + 24) = a1;
+    *(int*)(m_Field15C + 28) = a2;
+    t1 = m_Field15C;
+    *(int*)(m_Field15C + 32) = a3;
+    return t1;
+}
+
+}
+
 // ============================================================================
 // [VERIFIED] pure3d::d3dContext::vfunc_83 (0x00659CE0, 48 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -348876,7 +349183,110 @@ void Light::vfunc_07(int a1)
 
 }
 
-// [TODO] 0x00688BF0 pure3d::Light::vfunc_08 (41 B)
+// ============================================================================
+// [VERIFIED] pure3d::Light::vfunc_08 (0x00688BF0, 41 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Frees the light's hardware slot.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00688BF0.cpp --va 0x00688BF0 --bin pc --match '?Deactivate@'
+// bin: pc
+// va: 0x00688BF0
+// what: Frees the light's hardware slot.
+// tool: the portal's starter code, named by claude-fable-5-2
+
+// pure3d::Light::Deactivate (PC 0x00688BF0, 41 bytes)
+// The function's name is hnr-src-2003: the 2003 engine's name for the same code in the same slot of the
+// twin class (declared there as `void Deactivate()`). The argument and member types below are stand-ins read from
+// this function's own instructions, not that declaration's.
+
+struct Object
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void Deactivate();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual void vfunc_44();
+    virtual void vfunc_45();
+    virtual int vfunc_46(int, int);
+};
+
+extern "C" int DAT_00831684;
+
+namespace pure3d {
+
+class Light
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual int Deactivate();
+    char m_pad04[0x8];
+    bool m_Field0C; // +0x0C
+    char m_pad0D[0x17];
+    int m_Field24; // +0x24
+};
+
+int Light::Deactivate()
+{
+    int r_eax;
+
+    r_eax = m_Field24;
+    if (r_eax != -1) {
+        r_eax = ((Object*)DAT_00831684)->vfunc_46(r_eax, 0);
+        m_Field0C = false;
+        m_Field24 = -1;
+    }
+    return r_eax;
+}
+
+}
+
 // ============================================================================
 // [VERIFIED] sub_00688C20 (0x00688C20, 20 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -350850,7 +351260,49 @@ int Image8::vfunc_16()
 
 // [TODO] 0x0068BD00 pure3d::Image8::vfunc_12 (25 B)
 // [TODO] 0x0068BD20 pure3d::Image8::vfunc_22 (22 B)
-// [TODO] 0x0068BD40 pure3d::Image8::vfunc_08 (52 B)
+// ============================================================================
+// [VERIFIED] pure3d::Image8::vfunc_08 (0x0068BD40, 52 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Sets the image's size (its virtual function 7) and copies width times height bytes of pixels into it (+0x20).
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0068BD40.cpp --va 0x0068BD40 --bin pc --match '?SetImage@'
+// bin: pc
+// va: 0x0068BD40
+// what: Sets the image's size (its virtual function 7) and copies width times height bytes of pixels into it (+0x20).
+// tool: claude-fable-5-2
+
+// pure3d::Image8::vfunc_08 (PC 0x0068BD40, 52 bytes)
+// The function's name is hnr-src-2003: the 2003 engine's name for the same code in the same slot of the
+// twin class (declared there as `void SetImage(int, int, unsigned char*)`). Member names are stand-ins read from this function's own instructions.
+
+#include <string.h>
+
+namespace pure3d {
+
+class Image8
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07(int, int);
+    virtual void SetImage(int width, int height, unsigned char* pixels);
+    char m_pad04[0x1C];
+    unsigned char* m_Field20; // +0x20  the pixels
+};
+
+void Image8::SetImage(int width, int height, unsigned char* pixels)
+{
+    vfunc_07(width, height);
+    memcpy(m_Field20, pixels, width * height);
+}
+
+}
+
 // [TODO] 0x0068BD80 pure3d::Image8::vfunc_07 (49 B)
 // [TODO] 0x0068BDC0 pure3d::Image8::vfunc_09 (191 B)
 // ============================================================================
@@ -350932,7 +351384,62 @@ void* CharacterAnimationLayer::vfunc_12()
 
 }
 
-// [TODO] 0x0068BEB0 pure3d::Image8::vfunc_18 (44 B)
+// ============================================================================
+// [VERIFIED] pure3d::Image8::vfunc_18 (0x0068BEB0, 44 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Copies the given number of colours into the image's 256-colour palette (+0x28), clearing the palette first unless all 256 are given.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0068BEB0.cpp --va 0x0068BEB0 --bin pc --match '?SetPalette@'
+// bin: pc
+// va: 0x0068BEB0
+// what: Copies the given number of colours into the image's 256-colour palette (+0x28), clearing the palette first unless all 256 are given.
+// tool: claude-fable-5-2
+
+// pure3d::Image8::vfunc_18 (PC 0x0068BEB0, 44 bytes)
+// The function's name is hnr-src-2003: the 2003 engine's name for the same code in the same slot of the
+// twin class (declared there as `void SetPalette(unsigned int*, int)`). Member names are stand-ins read from this function's own instructions.
+// Note: esi is not known here (left as 0).
+
+#include <string.h>
+
+namespace pure3d {
+
+class Image8
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void SetPalette(unsigned int* colours, int count);
+    char m_pad04[0x24];
+    unsigned int m_Field28[256]; // +0x28  the palette
+};
+
+void Image8::SetPalette(unsigned int* colours, int count)
+{
+    if (count != 256) {
+        memset(m_Field28, 0, sizeof(m_Field28));
+    }
+    memcpy(m_Field28, colours, count * 4);
+}
+
+}
+
 // ============================================================================
 // [VERIFIED] pure3d::Image8::vfunc_17 (0x0068BEE0, 15 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -351020,7 +351527,57 @@ int Image8::vfunc_19(int a1)
 
 }
 
-// [TODO] 0x0068BF00 pure3d::Image8::vfunc_13 (49 B)
+// ============================================================================
+// [VERIFIED] pure3d::Image8::vfunc_13 (0x0068BF00, 49 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Fills the image's pixels (+0x20, width +0x0C times height +0x10 bytes) with one palette index.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0068BF00.cpp --va 0x0068BF00 --bin pc --match '?Clear@'
+// bin: pc
+// va: 0x0068BF00
+// what: Fills the image's pixels (+0x20, width +0x0C times height +0x10 bytes) with one palette index.
+// tool: claude-fable-5-2
+
+// pure3d::Image8::vfunc_13 (PC 0x0068BF00, 49 bytes)
+// The function's name is hnr-src-2003: the 2003 engine's name for the same code in the same slot of the
+// twin class (declared there as `void Clear(unsigned int)`). Member names are stand-ins read from this function's own instructions.
+// Note: ebx is not known here (left as 0).
+
+#include <string.h>
+
+namespace pure3d {
+
+class Image8
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void Clear(unsigned int colour);
+    char m_pad04[0x8];
+    int m_Field0C; // +0x0C
+    int m_Field10; // +0x10
+    char m_pad14[0xC];
+    unsigned char* m_Field20; // +0x20  the pixels
+};
+
+void Image8::Clear(unsigned int colour)
+{
+    memset(m_Field20, colour, m_Field10 * m_Field0C);
+}
+
+}
+
 // ============================================================================
 // [VERIFIED] sub_0068BF40 (0x0068BF40, 52 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -351071,12 +351628,117 @@ Class_0068BF40* Class_0068BF40::sub_0068BF40()
     return this;
 }
 
-// [TODO] 0x0068BF80 pure3d::Image32::vfunc_08 (56 B)
+// ============================================================================
+// [VERIFIED] pure3d::Image32::vfunc_08 (0x0068BF80, 56 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Sets the image's size (its virtual function 7) and copies width times height four-byte pixels into it (+0x20).
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0068BF80.cpp --va 0x0068BF80 --bin pc --match '?SetImage@'
+// bin: pc
+// va: 0x0068BF80
+// what: Sets the image's size (its virtual function 7) and copies width times height four-byte pixels into it (+0x20).
+// tool: claude-fable-5-2
+
+// pure3d::Image32::vfunc_08 (PC 0x0068BF80, 56 bytes)
+// The function's name is hnr-src-2003: the 2003 engine's name for the same code in the same slot of the
+// twin class (declared there as `void SetImage(int, int, unsigned char*)`). Member names are stand-ins read from this function's own instructions.
+
+#include <string.h>
+
+namespace pure3d {
+
+class Image32
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07(int, int);
+    virtual void SetImage(int width, int height, unsigned char* pixels);
+    char m_pad04[0x1C];
+    unsigned char* m_Field20; // +0x20  the pixels
+};
+
+void Image32::SetImage(int width, int height, unsigned char* pixels)
+{
+    vfunc_07(width, height);
+    memcpy(m_Field20, pixels, width * height * 4);
+}
+
+}
+
 // [TODO] 0x0068BFC0 pure3d::Image32::vfunc_07 (53 B)
 // [TODO] 0x0068C000 pure3d::Image32::vfunc_09 (219 B)
 // [TODO] 0x0068C0E0 pure3d::Image32::vfunc_11 (21 B)
 // [TODO] 0x0068C100 pure3d::Image32::vfunc_12 (25 B)
-// [TODO] 0x0068C120 pure3d::Image32::vfunc_13 (46 B)
+// ============================================================================
+// [VERIFIED] pure3d::Image32::vfunc_13 (0x0068C120, 46 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Clears the colour, depth and/or stencil buffers chosen by the mask, using the stored clear values.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0068C120.cpp --va 0x0068C120 --bin pc --match '?Clear@'
+// bin: pc
+// va: 0x0068C120
+// what: Clears the colour, depth and/or stencil buffers chosen by the mask, using the stored clear values.
+// tool: the portal's starter code, named by claude-fable-5-2
+
+// pure3d::Image32::Clear (PC 0x0068C120, 46 bytes)
+// The function's name is hnr-src-2003: the 2003 engine's name for the same code in the same slot of the
+// twin class (declared there as `void Clear(unsigned int)`). The argument and member types below are stand-ins read from
+// this function's own instructions, not that declaration's.
+
+namespace pure3d {
+
+class Image32
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual int Clear(int a1);
+    char m_pad04[0x8];
+    int m_Field0C; // +0x0C
+    int m_Field10; // +0x10
+    char m_pad14[0xC];
+    int m_Field20; // +0x20
+};
+
+int Image32::Clear(int a1)
+{
+    int r_eax, r_edx, r_esi, t1;
+
+    r_eax = m_Field20;
+    r_esi = m_Field10;
+    r_esi *= m_Field0C;
+    r_edx = 0;
+    if (r_esi > 0) {
+        r_esi = a1;
+        do {
+            *(int*)r_eax = r_esi;
+            t1 = m_Field10 * m_Field0C;
+            r_edx += 1;
+            r_eax += 4;
+        } while (r_edx < t1);
+    }
+    return r_eax;
+}
+
+}
+
 // [TODO] 0x0068C150 sub_0068C150 (56 B)
 // [TODO] 0x0068C190 sub_0068C190 (101 B)
 // [TODO] 0x0068C200 sub_0068C200 (140 B)
@@ -355964,7 +356626,54 @@ BillboardCutOffQuadGroup* BillboardCutOffQuadGroup::vfunc_03(int a1)
 // [TODO] 0x006990E4 sub_006990E4 (744 B)
 // [TODO] 0x00699217 sub_00699217 (437 B)
 // [TODO] 0x006993D0 pure3d::BillboardObjectLoader::vfunc_06 (119 B)
-// [TODO] 0x00699450 pure3d::ImageFont::vfunc_15 (18 B)
+// ============================================================================
+// [VERIFIED] pure3d::ImageFont::vfunc_15 (0x00699450, 18 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Sets the font's line spacing (+0x1C); nothing below zero is kept.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00699450.cpp --va 0x00699450 --bin pc --match '?SetLineSpacing@'
+// bin: pc
+// va: 0x00699450
+// what: Sets the font's line spacing (+0x1C); nothing below zero is kept.
+// tool: claude-fable-5-2
+
+// pure3d::ImageFont::vfunc_15 (PC 0x00699450, 18 bytes)
+// The function's name is hnr-src-2003: the 2003 engine's name for the same code in the same slot of the
+// twin class (declared there as `void SetLineSpacing(unsigned int)`). Member names are stand-ins read from this function's own instructions.
+// Note: edx is not known here (left as 0).
+
+namespace pure3d {
+
+class ImageFont
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void SetLineSpacing(unsigned int spacing);
+    char m_pad04[0x18];
+    unsigned int m_Field1C; // +0x1C
+};
+
+void ImageFont::SetLineSpacing(unsigned int spacing)
+{
+    m_Field1C = spacing > 0 ? spacing : 0;
+}
+
+}
+
 // ============================================================================
 // [VERIFIED] pure3d::ImageFont::vfunc_16 (0x00699470, 12 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -356838,7 +357547,71 @@ int StateProp::vfunc_13()
 }
 }
 
-// [TODO] 0x0069CF70 pure3d::prop::StateProp::vfunc_12 (23 B)
+// ============================================================================
+// [VERIFIED] pure3d::prop::StateProp::vfunc_12 (0x0069CF70, 23 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Passes the pose on to the object at +0x98, when there is one.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0069CF70.cpp --va 0x0069CF70 --bin pc --match '?SetPose@'
+// bin: pc
+// va: 0x0069CF70
+// what: Passes the pose on to the object at +0x98, when there is one.
+// tool: the portal's starter code, named by claude-fable-5-2
+
+// pure3d::prop::StateProp::SetPose (PC 0x0069CF70, 23 bytes)
+// The function's name is hnr-src-2003: the 2003 engine's name for the same code in the same slot of the
+// twin class (declared there as `void SetPose(pure3d::Pose*)`). The argument and member types below are stand-ins read from
+// this function's own instructions, not that declaration's.
+
+struct Field98
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void SetPose(int);
+};
+
+namespace pure3d { namespace prop {
+
+class StateProp
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void SetPose(int a1);
+    char m_pad04[0x94];
+    Field98* m_Field98; // +0x98
+};
+
+void StateProp::SetPose(int a1)
+{
+    if (m_Field98) {
+        m_Field98->SetPose(a1);
+        return;
+    }
+}
+
+} }
+
 // [TODO] 0x0069CF90 pure3d::prop::StateProp::vfunc_10 (219 B)
 // [TODO] 0x0069D070 sub_0069D070 (37 B)
 // [TODO] 0x0069D0A0 sub_0069D0A0 (43 B)
@@ -360740,7 +361513,57 @@ int ShadowMesh::vfunc_31(bool a1, int a2)
 
 }
 
-// [TODO] 0x006A44A0 pure3d::ShadowSkin::vfunc_35 (10 B)
+// ============================================================================
+// [VERIFIED] pure3d::ShadowSkin::vfunc_35 (0x006A44A0, 10 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as pure3d::ShadowSkin::vfunc_12 (PC 0x006A44D0), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_006A44A0.cpp --va 0x006A44A0 --bin pc --match '?SetPose@'
+// bin: pc
+// va: 0x006A44A0
+// what: Passes the pose on to the object the pointer at +0x44 points at (0x00682050).
+// tool: claude-fable-5-2
+
+// pure3d::ShadowSkin::SetPose (PC 0x006A44A0, 10 bytes)
+// The function's name is hnr-src-2003: the 2003 engine's name for the same code in the same slot of the
+// twin class (declared there as `void SetPose(pure3d::Pose*)`). The argument and member types below are stand-ins read from
+// this function's own instructions, not that declaration's.
+
+struct Object
+{
+    void sub_00682050(int);
+};
+
+namespace pure3d {
+
+class ShadowSkin
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void SetPose(int a1);
+    char m_pad04[0x40];
+    int m_Field44; // +0x44
+};
+
+void ShadowSkin::SetPose(int a1)
+{
+    ((Object*)*(int*)m_Field44)->sub_00682050(a1);
+}
+
+}
+
 // ============================================================================
 // [VERIFIED] pure3d::ShadowMesh::vfunc_34 (0x006A44B0, 15 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -360868,7 +361691,56 @@ void ShadowMesh::vfunc_30()
 
 }
 
-// [TODO] 0x006A44D0 pure3d::ShadowSkin::vfunc_12 (10 B)
+// ============================================================================
+// [VERIFIED] pure3d::ShadowSkin::vfunc_12 (0x006A44D0, 10 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Passes the pose on to the object the pointer at +0x44 points at (0x00680F00).
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_006A44D0.cpp --va 0x006A44D0 --bin pc --match '?SetPose@'
+// bin: pc
+// va: 0x006A44D0
+// what: Passes the pose on to the object the pointer at +0x44 points at (0x00680F00).
+// tool: claude-fable-5-2
+
+// pure3d::ShadowSkin::SetPose (PC 0x006A44D0, 10 bytes)
+// The function's name is hnr-src-2003: the 2003 engine's name for the same code in the same slot of the
+// twin class (declared there as `void SetPose(pure3d::Pose*)`). The argument and member types below are stand-ins read from
+// this function's own instructions, not that declaration's.
+
+struct Object
+{
+    void sub_00680F00(int);
+};
+
+namespace pure3d {
+
+class ShadowSkin
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void SetPose(int a1);
+    char m_pad04[0x40];
+    int m_Field44; // +0x44
+};
+
+void ShadowSkin::SetPose(int a1)
+{
+    ((Object*)*(int*)m_Field44)->sub_00680F00(a1);
+}
+
+}
+
 // ============================================================================
 // [VERIFIED] pure3d::ShadowSkin::vfunc_36 (0x006A44E0, 12 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -370558,7 +371430,61 @@ ControllerOutputPointDirectInput* ControllerOutputPointDirectInput::vfunc_03(int
 // [TODO] 0x006DD0E0 sub_006DD0E0 (91 B)
 // [TODO] 0x006DD140 sub_006DD140 (125 B)
 // [TODO] 0x006DD1C0 core::ControllerInputPointDirectInput::vfunc_11 (17 B)
-// [TODO] 0x006DD1E0 core::ControllerInputPointDirectInput::vfunc_12 (29 B)
+// ============================================================================
+// [VERIFIED] core::ControllerInputPointDirectInput::vfunc_12 (0x006DD1E0, 29 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Writes the input point's range (+0x24 and +0x28) to the two pointers given, each only when it is not null.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_006DD1E0.cpp --va 0x006DD1E0 --bin pc --match '?GetRange@'
+// bin: pc
+// va: 0x006DD1E0
+// what: Writes the input point's range (+0x24 and +0x28) to the two pointers given, each only when it is not null.
+// tool: the portal's starter code, named by claude-fable-5-2
+
+// core::ControllerInputPointDirectInput::GetRange (PC 0x006DD1E0, 29 bytes)
+// The function's name is hnr-src-2003: the 2003 engine's name for the same code in the same slot of the
+// twin class (declared there as `void GetRange(float*, float*)`). The argument and member types below are stand-ins read from
+// this function's own instructions, not that declaration's.
+
+namespace core {
+
+class ControllerInputPointDirectInput
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual int GetRange(int a1, int a2);
+};
+
+int ControllerInputPointDirectInput::GetRange(int a1, int a2)
+{
+    int r_eax, r_ecx;
+
+    r_ecx = (int)this;
+    r_eax = a1;
+    if (a1) {
+        *(int*)r_eax = *(int*)(r_ecx + 36);
+    }
+    r_eax = a2;
+    if (a2) {
+        r_ecx = *(int*)(r_ecx + 40);
+        *(int*)r_eax = r_ecx;
+    }
+    return r_eax;
+}
+
+}
+
 // [TODO] 0x006DD200 core::ControllerInputPointDirectInput::vfunc_06 (64 B)
 // [TODO] 0x006DD240 core::ControllerInputPointDirectInput::vfunc_15 (140 B)
 // [TODO] 0x006DD2D0 sub_006DD2D0 (192 B)
@@ -409851,7 +410777,74 @@ pddiPrimBuffer* pddiPrimBuffer::vfunc_03(int a1)
 // [TODO] 0x00703A00 pure3d::d3dPrimBuffer::vfunc_04 (138 B)
 // [TODO] 0x00703A90 pure3d::d3dPrimBuffer::vfunc_05 (70 B)
 // [TODO] 0x00703AE0 pure3d::d3dPrimBuffer::vfunc_07 (48 B)
-// [TODO] 0x00703B10 pure3d::d3dPrimBuffer::vfunc_08 (27 B)
+// ============================================================================
+// [VERIFIED] pure3d::d3dPrimBuffer::vfunc_08 (0x00703B10, 27 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Clears the locked flag (+0x35), calls function 12 of the Direct3D index buffer at +0x2C (its unlock) and keeps the count given at +0x24.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00703B10.cpp --va 0x00703B10 --bin pc --match '?UnlockIndexBuffer@'
+// bin: pc
+// va: 0x00703B10
+// what: Clears the locked flag (+0x35), calls function 12 of the Direct3D index buffer at +0x2C (its unlock) and keeps the count given at +0x24.
+// tool: claude-fable-5-2
+
+// pure3d::d3dPrimBuffer::UnlockIndexBuffer (PC 0x00703B10, 27 bytes)
+// The function's name is hnr-src-2003: the 2003 engine's name for the same code in the same slot of the
+// twin class (declared there as `void UnlockIndexBuffer(int)`). The argument and member types below are stand-ins read from
+// this function's own instructions, not that declaration's.
+
+// The Direct3D object at +0x2C: a COM interface (its functions take the object on the stack).
+struct Object
+{
+    virtual int __stdcall vfunc_00();
+    virtual int __stdcall vfunc_01();
+    virtual int __stdcall vfunc_02();
+    virtual int __stdcall vfunc_03();
+    virtual int __stdcall vfunc_04();
+    virtual int __stdcall vfunc_05();
+    virtual int __stdcall vfunc_06();
+    virtual int __stdcall vfunc_07();
+    virtual int __stdcall UnlockIndexBuffer();
+    virtual int __stdcall vfunc_09();
+    virtual int __stdcall vfunc_10();
+    virtual int __stdcall vfunc_11();
+    virtual int __stdcall vfunc_12();
+};
+
+namespace pure3d {
+
+class d3dPrimBuffer
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void UnlockIndexBuffer(int a1);
+    char m_pad04[0x20];
+    int m_Field24; // +0x24
+    char m_pad28[0x4];
+    int m_Field2C; // +0x2C
+    char m_pad30[0x5];
+    bool m_Field35; // +0x35
+};
+
+void d3dPrimBuffer::UnlockIndexBuffer(int a1)
+{
+    int t1;
+
+    t1 = m_Field2C;
+    m_Field35 = false;
+    ((Object*)t1)->vfunc_12();
+    m_Field24 = a1;
+}
+
+}
+
 // ============================================================================
 // [VERIFIED] pure3d::d3dPrimBuffer::vfunc_10 (0x00703B30, 16 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
