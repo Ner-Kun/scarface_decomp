@@ -77,7 +77,7 @@
 
       <h2>What everyone needs</h2>
       <ul>
-        <li><b>Your own copy of the game</b> (Xbox is the main one; PC 1.00.2 also works). The project never hands out game files.</li>
+        <li><b>Your own copy of the game</b> (PC 1.00.2 is the main one; the US Xbox disc also works). The project never hands out game files.</li>
         <li><b>Visual C++ Toolkit 2003</b> (<code>VCToolkitSetup.exe</code>), the compiler the game was built with. Without it
           you can still work, and a maintainer checks your matches for you.</li>
         <li><b>Python 3 and Git</b>, both free. On Windows, <a href="scarface-setup.bat" download>scarface-setup.bat</a>
@@ -115,10 +115,10 @@
       <p class="say">Read AGENTS.md in this repository and follow it.</p>
       <p>That file gives the agent its rules and this loop, which it runs by itself:</p>
 <pre>python portal/doctor.py            # what is missing: game files, compiler
-python portal/agent.py next --bin xb --max-size 40     # pick one, smallest first
-python portal/agent.py packet xb 0x00248810            # disassembly and a starter file
-python portal/agent.py check work/xb_00248810.cpp      # compile, compare, repeat
-python portal/agent.py keep work/xb_00248810.cpp       # ready to record</pre>
+python portal/agent.py next --bin pc --max-size 40     # pick one, smallest first
+python portal/agent.py packet pc 0x006B7390            # disassembly and a starter file
+python portal/agent.py check work/pc_006B7390.cpp      # compile, compare, repeat
+python portal/agent.py keep work/pc_006B7390.cpp       # ready to record</pre>
       <p>When it has a batch, you record them yourself with <code>python portal/scripts/submit_matches.py</code>. That step
         asks for your name and PIN, which the agent never sees.</p>
 

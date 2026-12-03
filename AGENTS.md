@@ -49,13 +49,14 @@ the work that needs neither: **writing descriptions** (below).
 ## The loop
 
     python portal/tools/similar.py rank                    # once per session: open functions by their nearest match
-    python portal/agent.py next --bin xb --order similar --who NAME   # pick one: most like a matched function first
-    python portal/agent.py packet xb 0x00248810            # disassembly, bytes, classmates, starter file
-    #   edit work/xb_00248810.cpp
-    python portal/agent.py check work/xb_00248810.cpp      # compile and compare; repeat until MATCH
+    python portal/agent.py next --bin pc --order similar --who NAME   # pick one: most like a matched function first
+    python portal/agent.py packet pc 0x006B7390            # disassembly, bytes, classmates, starter file
+    #   edit work/pc_006B7390.cpp
+    python portal/agent.py check work/pc_006B7390.cpp      # compile and compare; repeat until MATCH
     #   fill in '// what:' and '// tool:' at the top of the file
-    python portal/agent.py keep work/xb_00248810.cpp       # copies it to reports/to_submit/
+    python portal/agent.py keep work/pc_006B7390.cpp       # copies it to reports/to_submit/
 
+- **The PC game (`--bin pc`) is the main target**; `--bin xb` works the same way for the Xbox game.
 - `--who` with the person's name (their Discord or GitHub handle) gives them an order of their own near the
   top of the list, so several people's agents don't all start on the same functions.
 - `check` on the untouched starter first: for many small functions it already matches.
@@ -88,6 +89,13 @@ the work that needs neither: **writing descriptions** (below).
 - When `check` says how many bytes match, read the differing offsets against the disassembly and change
   one thing at a time. `docs/METHODOLOGY.md` section 5 lists what MSVC 7.1 does that surprises people
   (who cleans the stack, branch layout, `/G6` against `/G7` on PC, thunks that have no source).
+- **On PC, three things explain most "nearly matches"** (`docs/COMPILER_NOTES.md`, "PC build: what rounds 1248
+  and 1249 found"). (1) The game imports the C run-time library: put `#define _DLL` before the real header
+  (`<stdio.h>`, `<string.h>`, `<math.h>`) and a run-time call becomes the game's 6-byte `call [slot]`. (2) The game
+  has an exception frame (`push -1; push handler; mov eax,fs:[0]`) and your code has none: a function you call is
+  declared `extern "C"`, which the compiler takes as "cannot throw"; declare it as an ordinary C++ function.
+  (3) The function is one of a family: when the queue gives it a `lookalike_group`, match one member and the same
+  text with the other members' addresses (and class names) matches the rest.
 - **Give up honestly.** After about ten tries with no gain, stop on that function: leave the best version
   in `work/` with a comment at the top saying what you tried and where it is stuck, and take the next one.
   A note like that saves the next person the same hour.
