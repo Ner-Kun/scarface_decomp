@@ -7,6 +7,16 @@
       "by": "the game's run-time type information, read by claude-fable-5-2 and checked in the code",
       "why": "It calls the base constructor 0x00643E50, stores the vtable 0x007351B4, whose type information names FightAction, and returns this: the default constructor. The constructors of the fight actions (0x0058E900 and ten like it) call it first, and their destructors end in FightAction's (0x00434970)."
     },
+    "pc:0x0043CE00": {
+      "name": "OperatorNew",
+      "by": "Read from the code (Claude (AI), for RRutherrfordd)",
+      "why": "Twenty bytes: it calls 0x006DC350 with no arguments (the current heap), then 0x006DC390 with that and its one argument (the size), and returns the result: the game's operator new. Its Xbox twin 0x00027590 carries the same name."
+    },
+    "pc:0x0043CE70": {
+      "name": "OperatorDelete",
+      "by": "Read from the code (Claude (AI), for RRutherrfordd)",
+      "why": "Eighteen bytes: when its one argument is not null it jumps to 0x006DC520 (the heap's free) with it, else it returns: the game's operator delete. Its Xbox twin 0x00027600 carries the same name."
+    },
     "pc:0x00488200": {
       "name": "CScript::RegisteredFunction::RegisteredFunction",
       "decorated": "??0RegisteredFunction@CScript@@QAE@H@Z",
@@ -68,10 +78,25 @@
       "by": "the game's run-time type information, read by claude-fable-5-2 and checked in the code",
       "why": "It stores the vtable 0x00768BD4, whose type information names pure3d::Entity, clears the reference count at +0x04 and the name key at +0x08 and returns this: the default constructor. The constructors of the fight factories (0x00410CD0 and its look-alikes) call it first on the object they build."
     },
+    "pc:0x00669F30": {
+      "name": "pure3d::SimpleFrameController::SimpleFrameController",
+      "by": "the game's run-time type information, read by claude-fable-5-2 and checked in the code",
+      "why": "It runs pure3d::Entity's constructor (0x006683F0) on the object, sets its members and stores the vtable 0x00768E74, whose type information names pure3d::SimpleFrameController: the default constructor. Its Xbox twin 0x00273350 carries the same name."
+    },
     "pc:0x006727A0": {
       "name": "pure3d::SimpleChannel::~SimpleChannel",
       "by": "hnr-src-2003: the 2003 Hit & Run reference pack (reader: Claude for RRutherrfordd), checked against the PC 1.00.2 code",
       "why": "The class has a twin in the 2003 engine, and the function in this slot of its vtable is identical code to the 2003 one of that name (addresses aside), compared on PC 1.00.2. It is the deleting form the vtable holds."
+    },
+    "pc:0x006731F0": {
+      "name": "pure3d::ChannelLoader::ChannelLoader",
+      "by": "the game's run-time type information, read by claude-fable-5-2 and checked in the code",
+      "why": "It clears the reference count at +0x04, stores the vtable 0x0076924C, whose type information names pure3d::ChannelLoader, clears sixteen words at +0x0C and allocates its first block: the default constructor. pure3d::AnimationLoader's constructor (0x0066EF90) calls it on a fresh object right after operator new."
+    },
+    "pc:0x006832F0": {
+      "name": "pure3d::RenderObjectLoader::RenderObjectLoader",
+      "by": "the game's run-time type information, read by claude-fable-5-2 and checked in the code",
+      "why": "Sixteen bytes: it clears the reference count at +0x04, stores the vtable 0x00769DF0, whose type information names pure3d::RenderObjectLoader, and returns this: the default constructor. Its Xbox twin 0x0025A4B0 carries the same name."
     },
     "pc:0x00688BF0": {
       "name": "pure3d::Light::Deactivate",
@@ -103,6 +128,11 @@
       "by": "hnr-src-2003: the 2003 Hit & Run reference pack (reader: Claude for RRutherrfordd), checked against the PC 1.00.2 code",
       "why": "The class has a twin in the 2003 engine, and the function in this slot of its vtable is near-identical code to the 2003 one of that name (addresses aside), compared on PC 1.00.2. The 2003 declaration is `void Clear(unsigned int)`; the argument types are that declaration's, not checked one by one here."
     },
+    "pc:0x0068C960": {
+      "name": "pure3d::ImageLoader::ImageLoader",
+      "by": "the game's run-time type information, read by claude-fable-5-2 and checked in the code",
+      "why": "It clears the reference count, stores the chunk id 0x19001 and the vtable 0x0076A804, whose type information names pure3d::ImageLoader, builds its helper object and returns this: the default constructor. Its Xbox twin 0x00263C90 carries the same name."
+    },
     "pc:0x00693C20": {
       "name": "pure3d::CompositeDrawable::SetPose",
       "by": "hnr-src-2003: the 2003 Hit & Run reference pack (reader: Claude for RRutherrfordd), checked against the PC 1.00.2 code",
@@ -128,10 +158,135 @@
       "by": "hnr-src-2003: the 2003 Hit & Run reference pack (reader: Claude for RRutherrfordd), checked against the PC 1.00.2 code",
       "why": "The class has a twin in the 2003 engine, and the function in this slot of its vtable is identical code to the 2003 one of that name (addresses aside), compared on PC 1.00.2. The 2003 declaration is `bool CheckFormat(tImageHandler::Format)`; the argument types are that declaration's, not checked one by one here."
     },
+    "pc:0x006A95B0": {
+      "name": "pure3d::ImageConverter::ImageConverter",
+      "by": "the game's run-time type information, read by claude-fable-5-2 and checked in the code",
+      "why": "Nine bytes: it stores the vtable 0x0076C52C, whose type information names pure3d::ImageConverter, and returns this: the default constructor. Its Xbox twin 0x00298410 carries the same name."
+    },
     "pc:0x006A9960": {
       "name": "pure3d::ImageConverter::UpdateTexture",
       "by": "hnr-src-2003: the 2003 Hit & Run reference pack (reader: Claude for RRutherrfordd), checked against the PC 1.00.2 code",
       "why": "The class has a twin in the 2003 engine, and the function in this slot of its vtable is near-identical code to the 2003 one of that name (addresses aside), compared on PC 1.00.2. The 2003 declaration is `void UpdateTexture(pure3d::Image*, pure3d::Texture*, int)`; the argument types are that declaration's, not checked one by one here."
+    },
+    "pc:0x006B76C0": {
+      "name": "png_zalloc",
+      "by": "the public libpng 1.2.8 source (SPEC-014 section 5)",
+      "why": "The matched PC code at 0x006B7CB0 calls this address (at +0x168) exactly where the same source text, verified on that function's Xbox twin, calls png_zalloc; this function's own Xbox twin 0x002B8600 carries the name."
+    },
+    "pc:0x006B7710": {
+      "name": "png_zfree",
+      "by": "the public libpng 1.2.8 source (SPEC-014 section 5)",
+      "why": "The matched PC code at 0x006B7CB0 calls this address (at +0x17A) exactly where the same source text, verified on that function's Xbox twin, calls png_zfree; this function's own Xbox twin 0x002B8650 carries the name."
+    },
+    "pc:0x006B7740": {
+      "name": "png_calculate_crc",
+      "by": "the public libpng 1.2.8 source (SPEC-014 section 5)",
+      "why": "The matched PC code at 0x006C09B0 calls this address (at +0xB8) exactly where the same source text, verified on that function's Xbox twin, calls png_calculate_crc; this function's own Xbox twin 0x002B8680 carries the name."
+    },
+    "pc:0x006B7C10": {
+      "name": "png_init_mmx_flags",
+      "by": "the public libpng 1.2.8 source (SPEC-014 section 5)",
+      "why": "The matched PC code at 0x006B7CB0 calls this address (at +0x26) exactly where the same source text, verified on that function's Xbox twin, calls png_init_mmx_flags; this function's own Xbox twin 0x002B8B50 carries the name."
+    },
+    "pc:0x006BD240": {
+      "name": "png_read_data",
+      "by": "the public libpng 1.2.8 source (SPEC-014 section 5)",
+      "why": "The matched PC code at 0x006C09B0 calls this address (at +0xAB) exactly where the same source text, verified on that function's Xbox twin, calls png_read_data; this function's own Xbox twin 0x002BE180 carries the name."
+    },
+    "pc:0x006BD2A0": {
+      "name": "png_set_read_fn",
+      "by": "the public libpng 1.2.8 source (SPEC-014 section 5)",
+      "why": "The matched PC code at 0x006B7CB0 calls this address (at +0x1D6) exactly where the same source text, verified on that function's Xbox twin, calls png_set_read_fn; this function's own Xbox twin 0x002BE1E0 carries the name."
+    },
+    "pc:0x006BD300": {
+      "name": "png_format_buffer",
+      "by": "the public libpng 1.2.8 source (SPEC-014 section 5)",
+      "why": "The matched PC code at 0x006BD700 calls this address (at +0x12) exactly where the same source text, verified on that function's Xbox twin, calls png_format_buffer; this function's own Xbox twin 0x002C6510 carries the name."
+    },
+    "pc:0x006BD390": {
+      "name": "png_default_error",
+      "by": "the public libpng 1.2.8 source (SPEC-014 section 5)",
+      "why": "The matched PC code at 0x006BD610 calls this address (at +0x95) exactly where the same source text, verified on that function's Xbox twin, calls png_default_error; this function's own Xbox twin 0x002C65A0 carries the name."
+    },
+    "pc:0x006BD5F0": {
+      "name": "png_set_error_fn",
+      "by": "the public libpng 1.2.8 source (SPEC-014 section 5)",
+      "why": "The matched PC code at 0x006B7CB0 calls this address (at +0x9E) exactly where the same source text, verified on that function's Xbox twin, calls png_set_error_fn; this function's own Xbox twin 0x002C67E0 carries the name."
+    },
+    "pc:0x006BD610": {
+      "name": "png_error",
+      "by": "the public libpng 1.2.8 source (SPEC-014 section 5)",
+      "why": "The matched PC code at 0x006B7CB0 calls this address (at +0x13E) exactly where the same source text, verified on that function's Xbox twin, calls png_error; this function's own Xbox twin 0x002C6800 carries the name."
+    },
+    "pc:0x006BD6B0": {
+      "name": "png_warning",
+      "by": "the public libpng 1.2.8 source (SPEC-014 section 5)",
+      "why": "The matched PC code at 0x006B7CB0 calls this address (at +0x10F) exactly where the same source text, verified on that function's Xbox twin, calls png_warning; this function's own Xbox twin 0x002C68A0 carries the name."
+    },
+    "pc:0x006BD760": {
+      "name": "png_create_struct_2",
+      "by": "the public libpng 1.2.8 source (SPEC-014 section 5)",
+      "why": "The matched PC code at 0x006B7CB0 calls this address (at +0x14) exactly where the same source text, verified on that function's Xbox twin, calls png_create_struct_2; this function's own Xbox twin 0x002C6950 carries the name."
+    },
+    "pc:0x006BD7E0": {
+      "name": "png_destroy_struct_2",
+      "by": "the public libpng 1.2.8 source (SPEC-014 section 5)",
+      "why": "The matched PC code at 0x006B7CB0 calls this address (at +0x6E) exactly where the same source text, verified on that function's Xbox twin, calls png_destroy_struct_2; this function's own Xbox twin 0x002C69D0 carries the name."
+    },
+    "pc:0x006BD8A0": {
+      "name": "png_set_mem_fn",
+      "by": "the public libpng 1.2.8 source (SPEC-014 section 5)",
+      "why": "The matched PC code at 0x006B7CB0 calls this address (at +0x8C) exactly where the same source text, verified on that function's Xbox twin, calls png_set_mem_fn; this function's own Xbox twin 0x002C6A90 carries the name."
+    },
+    "pc:0x006BD8D0": {
+      "name": "png_malloc",
+      "by": "the public libpng 1.2.8 source (SPEC-014 section 5)",
+      "why": "The matched PC code at 0x006B7CB0 calls this address (at +0x156) exactly where the same source text, verified on that function's Xbox twin, calls png_malloc; this function's own Xbox twin 0x002C6AC0 carries the name."
+    },
+    "pc:0x006BD930": {
+      "name": "png_free",
+      "by": "the public libpng 1.2.8 source (SPEC-014 section 5)",
+      "why": "The matched PC code at 0x006B7CB0 calls this address (at +0x56) exactly where the same source text, verified on that function's Xbox twin, calls png_free; this function's own Xbox twin 0x002C6B20 carries the name."
+    },
+    "pc:0x006BD960": {
+      "name": "png_malloc_warn",
+      "by": "the public libpng 1.2.8 source (SPEC-014 section 5)",
+      "why": "The matched PC code at 0x006BF480 calls this address (at +0x9D) exactly where the same source text, verified on that function's Xbox twin, calls png_malloc_warn; this function's own Xbox twin 0x002C6B50 carries the name."
+    },
+    "pc:0x006BDC90": {
+      "name": "inflateReset",
+      "by": "the public zlib 1.2.1 source (SPEC-014 section 5)",
+      "why": "The matched PC code at 0x006BF480 calls this address (at +0x203) exactly where the same source text, verified on that function's Xbox twin, calls inflateReset; this function's own Xbox twin 0x002C6E80 carries the name."
+    },
+    "pc:0x006BDDB0": {
+      "name": "inflateInit_",
+      "by": "the public zlib 1.2.1 source (SPEC-014 section 5)",
+      "why": "The matched PC code at 0x006B7CB0 calls this address (at +0x186) exactly where the same source text, verified on that function's Xbox twin, calls inflateInit_; this function's own Xbox twin 0x002C6FA0 carries the name."
+    },
+    "pc:0x006BDEF0": {
+      "name": "inflate",
+      "by": "the public zlib 1.2.1 source (SPEC-014 section 5)",
+      "why": "The matched PC code at 0x006BF480 calls this address (at +0x58) exactly where the same source text, verified on that function's Xbox twin, calls inflate; this function's own Xbox twin 0x002C70E0 carries the name."
+    },
+    "pc:0x006C3C30": {
+      "name": "png_set_gAMA",
+      "by": "the public libpng 1.2.8 source (SPEC-014 section 5)",
+      "why": "The matched PC code at 0x006C09B0 calls this address (at +0x166) exactly where the same source text, verified on that function's Xbox twin, calls png_set_gAMA; this function's own Xbox twin 0x002CD300 carries the name."
+    },
+    "pc:0x006C3CC0": {
+      "name": "png_set_gAMA_fixed",
+      "by": "the public libpng 1.2.8 source (SPEC-014 section 5)",
+      "why": "The matched PC code at 0x006C09B0 calls this address (at +0x16E) exactly where the same source text, verified on that function's Xbox twin, calls png_set_gAMA_fixed; this function's own Xbox twin 0x002CD390 carries the name."
+    },
+    "pc:0x006C4240": {
+      "name": "png_set_sCAL",
+      "by": "the public libpng 1.2.8 source (SPEC-014 section 5)",
+      "why": "The matched PC code at 0x006C22D0 calls this address (at +0x185) exactly where the same source text, verified on that function's Xbox twin, calls png_set_sCAL; this function's own Xbox twin 0x002CD910 carries the name."
+    },
+    "pc:0x006C4390": {
+      "name": "png_set_sRGB_gAMA_and_cHRM",
+      "by": "the public libpng 1.2.8 source (SPEC-014 section 5)",
+      "why": "The matched PC code at 0x006C11D0 calls this address (at +0x1EB) exactly where the same source text, verified on that function's Xbox twin, calls png_set_sRGB_gAMA_and_cHRM; this function's own Xbox twin 0x002CDA60 carries the name."
     },
     "pc:0x006DD1E0": {
       "name": "core::ControllerInputPointDirectInput::GetRange",
@@ -147,6 +302,16 @@
       "name": "core::CementLibrary::OpenFile",
       "by": "Read from the code; the hash function it calls is the one RCFRedirect by GangstaTeam names",
       "why": "Skips a leading backslash in the file name, hashes the name (0x006DCC70, the file-name hash RCFRedirect uses) and hands the hash to OpenFileByHash at 0x006E6D90."
+    },
+    "pc:0x006E97D0": {
+      "name": "OperatorNew_Lib",
+      "by": "Read from the code (Claude (AI), for RRutherrfordd)",
+      "why": "Five bytes that jump straight to OperatorNew (0x0043CE00): the engine libraries' own entry to operator new. Its Xbox twin 0x0023F760 carries the same name."
+    },
+    "pc:0x0070297C": {
+      "name": "_ftol2",
+      "by": "the compiler's own run-time library (libcmt.lib of Visual C++ .NET 2003, the project's compiler)",
+      "why": "The same 117 bytes as __ftol2 in that library's ftol2 object, which has no addresses to fill in; the compiler calls it for a float-to-integer conversion."
     },
     "pc:0x00703B10": {
       "name": "pure3d::d3dPrimBuffer::UnlockIndexBuffer",
@@ -46864,6 +47029,11 @@
       "type": "core::MemoryPool*",
       "by": "the game's own pool name, passed to CreateMemoryPool (portal/tools/vtypes.py types it)",
       "why": "Made by CreateMemoryPool (0x00251B90), which stores the new pool through this address; the call names it \"InstanceDrive\"."
+    },
+    "pc:0x0076C9E0": {
+      "name": "png_libpng_ver",
+      "by": "the public libpng 1.2.8 source (SPEC-014 section 5)",
+      "why": "It holds the text \"1.2.8\", and the matched PC code at 0x006B7CB0 reads this address exactly where the same source text, verified on its Xbox twin, uses png_libpng_ver (xb 0x003DAF38)."
     }
   }
 }

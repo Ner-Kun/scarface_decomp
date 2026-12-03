@@ -583,6 +583,36 @@
    "va": "0x00314180",
    "value": "0x0002D400",
    "why": "An amount added to a value: `mov eax,[0x41B1DC]; add eax, 0x2D400; mov [0x47B36C], eax` in a start-up function (an arithmetic immediate, never used as a pointer)."
+  },
+  {
+   "file": "Scarface.exe",
+   "va": "0x006B8C50",
+   "value": "0x00600000",
+   "why": "libpng flag bits, not an address: `test dword ptr [edx+0x70], 0x600000` tests two flag bits of png_struct's flags word (the Xbox twin xb 0x002C1DA0 tests the same mask)."
+  },
+  {
+   "file": "Scarface.exe",
+   "va": "0x006B8C50",
+   "value": "0x01000000",
+   "why": "libpng flag bit, not an address: `test dword ptr [edx+0x70], 0x1000000` tests one flag bit of png_struct's flags word."
+  },
+  {
+   "file": "Scarface.exe",
+   "va": "0x006BB800",
+   "value": "0x00600080",
+   "why": "libpng flag bits, not an address: `test dword ptr [esi+0x70], 0x600080` (twice) tests three flag bits of png_struct's flags word."
+  },
+  {
+   "file": "Scarface.exe",
+   "va": "0x004580D0",
+   "value": "0x00500006",
+   "why": "A Pure3D extension id, not an address: `push 0x500006` passes the id to the context's get-extension slot (ids 0x101..0x10A, 0x200200, 0x200300, 0x400001, 0x500001..0x500006)."
+  },
+  {
+   "file": "Scarface.exe",
+   "va": "0x0045A620",
+   "value": "0x00200200",
+   "why": "A Pure3D extension id, not an address: `push 0x200200` passes the id to the context's get-extension slot, as the Xbox entries for 0x002661B0 record."
   }
  ]
 }
