@@ -13,11 +13,11 @@
     "stubs": 2217
   },
   "readable": {
-    "pc": 112,
+    "pc": 117,
     "xb": 153,
     "proto": 27,
     "ps2": 866,
-    "total": 265
+    "total": 270
   },
   "source": {
     "member_functions": {
@@ -33,10 +33,10 @@
       "total": 3032
     },
     "named": {
-      "pc": 165,
+      "pc": 239,
       "xb": 2839,
       "proto": 2334,
-      "total": 3004
+      "total": 3078
     }
   },
   "described": {
