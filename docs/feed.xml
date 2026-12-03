@@ -5,356 +5,356 @@
   <link href="https://scarface-decomp.pages.dev/feed.xml" rel="self"/>
   <link href="https://scarface-decomp.pages.dev/"/>
   <id>tag:scarface-decomp.pages.dev,2026:matches</id>
-  <updated>2026-12-01T22:23:44Z</updated>
+  <updated>2026-12-02T18:17:01Z</updated>
   <author><name>Scarface decomp contributors</name></author>
   <entry>
-    <title>sub_00729500 (PC, 11 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00729500"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00729500</id>
-    <updated>2026-12-01T22:23:44Z</updated>
-    <summary>Sets the global at 0x0082ED54 to 0x3E000000. 0x00729500 in the PC version, matched byte for byte with its original.</summary>
+    <title>sub_00649110 (PC, 95 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00649110"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00649110</id>
+    <updated>2026-12-02T18:17:01Z</updated>
+    <summary>Destructor of fight::SequenceTrack: runs the destructors of the members at +0x20 (0x006457E0), +0x14 (0x00644980), then that of its base fight::Track. 0x00649110 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_007294F0 (PC, 11 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x007294F0"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x007294F0</id>
-    <updated>2026-12-01T22:23:43Z</updated>
-    <summary>Sets the global at 0x0082ED50 to 0x4139CE74. 0x007294F0 in the PC version, matched byte for byte with its original.</summary>
+    <title>sub_00648660 (PC, 86 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00648660"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00648660</id>
+    <updated>2026-12-02T18:16:59Z</updated>
+    <summary>Constructor of fight::ConditionFactoryTemplate&lt;fight::MaybeCondition &gt;: builds the base entity, sets its name (0x006683C0) and calls the function 0x006485C0. 0x00648660 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_007294E0 (PC, 11 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x007294E0"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x007294E0</id>
-    <updated>2026-12-01T22:23:42Z</updated>
-    <summary>Sets the global at 0x0082ED4C to 0x3DB05B06. 0x007294E0 in the PC version, matched byte for byte with its original.</summary>
+    <title>sub_00642740 (PC, 115 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00642740"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00642740</id>
+    <updated>2026-12-02T18:16:57Z</updated>
+    <summary>Builds the script class record for VisibilityTriggerObject: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680). 0x00642740 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_0072A500 (PC, 33 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x0072A500"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x0072A500</id>
-    <updated>2026-12-01T22:23:41Z</updated>
-    <summary>0x0072A500 in the PC version, matched byte for byte with its original.</summary>
+    <title>sub_00642650 (PC, 115 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00642650"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00642650</id>
+    <updated>2026-12-02T18:16:54Z</updated>
+    <summary>Builds the script class record for TurfTriggerObject: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680). 0x00642650 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_0072A150 (PC, 33 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x0072A150"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x0072A150</id>
-    <updated>2026-12-01T22:23:41Z</updated>
-    <summary>0x0072A150 in the PC version, matched byte for byte with its original.</summary>
+    <title>sub_00641F90 (PC, 115 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00641F90"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00641F90</id>
+    <updated>2026-12-02T18:16:51Z</updated>
+    <summary>Builds the script class record for AddressObject: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680). 0x00641F90 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_0072A120 (PC, 33 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x0072A120"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x0072A120</id>
-    <updated>2026-12-01T22:23:40Z</updated>
-    <summary>0x0072A120 in the PC version, matched byte for byte with its original.</summary>
+    <title>sub_00641CC0 (PC, 115 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00641CC0"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00641CC0</id>
+    <updated>2026-12-02T18:16:49Z</updated>
+    <summary>Builds the script class record for AddressManager: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680). 0x00641CC0 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_00729BD0 (PC, 33 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00729BD0"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00729BD0</id>
-    <updated>2026-12-01T22:23:40Z</updated>
-    <summary>0x00729BD0 in the PC version, matched byte for byte with its original.</summary>
+    <title>sub_0063EB90 (PC, 79 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x0063EB90"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x0063EB90</id>
+    <updated>2026-12-02T18:16:46Z</updated>
+    <summary>Destructor of MetaGameManager::MetaGameManagerFlowClient: calls the shared empty function 0x005E1BB0, then the destructor of its base FlowClient. 0x0063EB90 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_007294D0 (PC, 11 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x007294D0"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x007294D0</id>
-    <updated>2026-12-01T22:23:40Z</updated>
-    <summary>Sets the global at 0x0082ED48 to 0x3E800000. 0x007294D0 in the PC version, matched byte for byte with its original.</summary>
+    <title>sub_0063CC20 (PC, 115 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x0063CC20"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x0063CC20</id>
+    <updated>2026-12-02T18:16:44Z</updated>
+    <summary>Builds the script class record for WakeObject: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680). 0x0063CC20 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_00729B60 (PC, 33 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00729B60"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00729B60</id>
-    <updated>2026-12-01T22:23:39Z</updated>
-    <summary>0x00729B60 in the PC version, matched byte for byte with its original.</summary>
+    <title>sub_0063CB50 (PC, 115 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x0063CB50"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x0063CB50</id>
+    <updated>2026-12-02T18:16:42Z</updated>
+    <summary>Builds the script class record for LightsVolumeObject: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680). 0x0063CB50 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_00729220 (PC, 33 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00729220"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00729220</id>
-    <updated>2026-12-01T22:23:39Z</updated>
-    <summary>0x00729220 in the PC version, matched byte for byte with its original.</summary>
+    <title>sub_0063C770 (PC, 115 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x0063C770"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x0063C770</id>
+    <updated>2026-12-02T18:16:40Z</updated>
+    <summary>Builds the script class record for CarDrivingRewardsObject: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680). 0x0063C770 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_007291F0 (PC, 33 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x007291F0"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x007291F0</id>
-    <updated>2026-12-01T22:23:39Z</updated>
-    <summary>0x007291F0 in the PC version, matched byte for byte with its original.</summary>
+    <title>sub_0063C690 (PC, 115 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x0063C690"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x0063C690</id>
+    <updated>2026-12-02T18:16:37Z</updated>
+    <summary>Builds the script class record for BoatDrivingRewardsObject: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680). 0x0063C690 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_007291C0 (PC, 33 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x007291C0"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x007291C0</id>
-    <updated>2026-12-01T22:23:38Z</updated>
-    <summary>0x007291C0 in the PC version, matched byte for byte with its original.</summary>
+    <title>sub_0063C5B0 (PC, 115 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x0063C5B0"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x0063C5B0</id>
+    <updated>2026-12-02T18:16:34Z</updated>
+    <summary>Builds the script class record for DrivingRewardsObject: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680). 0x0063C5B0 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_00729190 (PC, 33 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00729190"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00729190</id>
-    <updated>2026-12-01T22:23:38Z</updated>
-    <summary>0x00729190 in the PC version, matched byte for byte with its original.</summary>
+    <title>sub_0063BAF0 (PC, 85 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x0063BAF0"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x0063BAF0</id>
+    <updated>2026-12-02T18:16:32Z</updated>
+    <summary>Destructor of CarDrivingRewardsObject: runs the destructor of the member at +0x1CC (0x005E1BB0), then that of its base DrivingRewardsObject. 0x0063BAF0 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_00729160 (PC, 33 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00729160"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00729160</id>
-    <updated>2026-12-01T22:23:38Z</updated>
-    <summary>0x00729160 in the PC version, matched byte for byte with its original.</summary>
+    <title>sub_0063B9D0 (PC, 85 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x0063B9D0"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x0063B9D0</id>
+    <updated>2026-12-02T18:16:30Z</updated>
+    <summary>Destructor of BoatDrivingRewardsObject: runs the destructor of the member at +0x18C (0x005E1BB0), then that of its base DrivingRewardsObject. 0x0063B9D0 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_00729090 (PC, 33 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00729090"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00729090</id>
-    <updated>2026-12-01T22:23:38Z</updated>
-    <summary>0x00729090 in the PC version, matched byte for byte with its original.</summary>
+    <title>sub_006362C0 (PC, 115 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x006362C0"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x006362C0</id>
+    <updated>2026-12-02T18:16:27Z</updated>
+    <summary>Builds the script class record for ScriptCar: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680). 0x006362C0 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_00729060 (PC, 33 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00729060"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00729060</id>
-    <updated>2026-12-01T22:23:37Z</updated>
-    <summary>0x00729060 in the PC version, matched byte for byte with its original.</summary>
+    <title>sub_006361E0 (PC, 115 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x006361E0"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x006361E0</id>
+    <updated>2026-12-02T18:16:24Z</updated>
+    <summary>Builds the script class record for CubeVan: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680). 0x006361E0 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_00729030 (PC, 33 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00729030"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00729030</id>
-    <updated>2026-12-01T22:23:37Z</updated>
-    <summary>0x00729030 in the PC version, matched byte for byte with its original.</summary>
+    <title>sub_00636130 (PC, 115 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00636130"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00636130</id>
+    <updated>2026-12-02T18:16:21Z</updated>
+    <summary>Builds the script class record for TrafficCar: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680). 0x00636130 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_00728C00 (PC, 33 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00728C00"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00728C00</id>
-    <updated>2026-12-01T22:23:37Z</updated>
-    <summary>0x00728C00 in the PC version, matched byte for byte with its original.</summary>
+    <title>sub_006359C0 (PC, 115 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x006359C0"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x006359C0</id>
+    <updated>2026-12-02T18:16:19Z</updated>
+    <summary>Builds the script class record for VehicleObject: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680). 0x006359C0 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_00728BB0 (PC, 33 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00728BB0"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00728BB0</id>
-    <updated>2026-12-01T22:23:37Z</updated>
-    <summary>0x00728BB0 in the PC version, matched byte for byte with its original.</summary>
+    <title>sub_00635100 (PC, 115 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00635100"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00635100</id>
+    <updated>2026-12-02T18:16:17Z</updated>
+    <summary>Builds the script class record for HelicopterObject: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680). 0x00635100 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_00728B80 (PC, 33 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00728B80"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00728B80</id>
-    <updated>2026-12-01T22:23:36Z</updated>
-    <summary>0x00728B80 in the PC version, matched byte for byte with its original.</summary>
+    <title>sub_00635030 (PC, 115 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00635030"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00635030</id>
+    <updated>2026-12-02T18:16:14Z</updated>
+    <summary>Builds the script class record for BoatObject: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680). 0x00635030 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_00728B30 (PC, 33 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00728B30"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00728B30</id>
-    <updated>2026-12-01T22:23:36Z</updated>
-    <summary>0x00728B30 in the PC version, matched byte for byte with its original.</summary>
+    <title>sub_00634ED0 (PC, 115 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00634ED0"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00634ED0</id>
+    <updated>2026-12-02T18:16:12Z</updated>
+    <summary>Builds the script class record for WheeledVehicleObject: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680). 0x00634ED0 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_00728B00 (PC, 33 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00728B00"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00728B00</id>
-    <updated>2026-12-01T22:23:36Z</updated>
-    <summary>0x00728B00 in the PC version, matched byte for byte with its original.</summary>
+    <title>sub_00634D40 (PC, 115 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00634D40"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00634D40</id>
+    <updated>2026-12-02T18:16:09Z</updated>
+    <summary>Builds the script class record for AirplaneObject: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680). 0x00634D40 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_00728A10 (PC, 33 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00728A10"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00728A10</id>
-    <updated>2026-12-01T22:23:36Z</updated>
-    <summary>0x00728A10 in the PC version, matched byte for byte with its original.</summary>
+    <title>sub_00634660 (PC, 101 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00634660"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00634660</id>
+    <updated>2026-12-02T18:16:07Z</updated>
+    <summary>Destructor of ActiveHelicopterObject: member destructors at +0x6D8 (0x004CB200), +0x660 (0x004CA620), then that of its base ActiveVehicleObject. 0x00634660 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_007289E0 (PC, 33 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x007289E0"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x007289E0</id>
-    <updated>2026-12-01T22:23:35Z</updated>
-    <summary>0x007289E0 in the PC version, matched byte for byte with its original.</summary>
+    <title>sub_00633A80 (PC, 101 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00633A80"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00633A80</id>
+    <updated>2026-12-02T18:16:05Z</updated>
+    <summary>Destructor of ActiveBoatObject: runs the destructors of the members at +0x788 (0x004CB200), +0x660 (0x004C6AC0), then that of its base ActiveVehicleObject. 0x00633A80 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_007289B0 (PC, 33 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x007289B0"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x007289B0</id>
-    <updated>2026-12-01T22:23:35Z</updated>
-    <summary>0x007289B0 in the PC version, matched byte for byte with its original.</summary>
+    <title>sub_00632210 (PC, 101 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00632210"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00632210</id>
+    <updated>2026-12-02T18:16:02Z</updated>
+    <summary>Destructor of ActiveAirplaneObject: runs the destructors of the members at +0x6E0 (0x004CB200), +0x660 (0x004C1A50), then that of its base ActiveVehicleObject. 0x00632210 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_00728980 (PC, 33 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00728980"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00728980</id>
-    <updated>2026-12-01T22:23:35Z</updated>
-    <summary>0x00728980 in the PC version, matched byte for byte with its original.</summary>
+    <title>sub_00631880 (PC, 115 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00631880"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00631880</id>
+    <updated>2026-12-02T18:16:00Z</updated>
+    <summary>Builds the script class record for MissionTriggerObject: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680). 0x00631880 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_00728950 (PC, 33 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00728950"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00728950</id>
-    <updated>2026-12-01T22:23:34Z</updated>
-    <summary>0x00728950 in the PC version, matched byte for byte with its original.</summary>
+    <title>sub_006317A0 (PC, 115 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x006317A0"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x006317A0</id>
+    <updated>2026-12-02T18:15:58Z</updated>
+    <summary>Builds the script class record for LOSTriggerVolumeObject: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680). 0x006317A0 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_007288F0 (PC, 33 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x007288F0"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x007288F0</id>
-    <updated>2026-12-01T22:23:34Z</updated>
-    <summary>0x007288F0 in the PC version, matched byte for byte with its original.</summary>
+    <title>sub_006316F0 (PC, 115 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x006316F0"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x006316F0</id>
+    <updated>2026-12-02T18:15:56Z</updated>
+    <summary>Builds the script class record for TriggerVolumeObject: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680). 0x006316F0 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_007288C0 (PC, 33 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x007288C0"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x007288C0</id>
-    <updated>2026-12-01T22:23:34Z</updated>
-    <summary>0x007288C0 in the PC version, matched byte for byte with its original.</summary>
+    <title>sub_006314D0 (PC, 115 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x006314D0"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x006314D0</id>
+    <updated>2026-12-02T18:15:53Z</updated>
+    <summary>Builds the script class record for RoomTriggerObject: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680). 0x006314D0 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_00728890 (PC, 33 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00728890"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00728890</id>
-    <updated>2026-12-01T22:23:34Z</updated>
-    <summary>0x00728890 in the PC version, matched byte for byte with its original.</summary>
+    <title>sub_00631050 (PC, 115 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00631050"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00631050</id>
+    <updated>2026-12-02T18:15:50Z</updated>
+    <summary>Builds the script class record for TimerObject: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680). 0x00631050 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_00728860 (PC, 33 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00728860"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00728860</id>
-    <updated>2026-12-01T22:23:33Z</updated>
-    <summary>0x00728860 in the PC version, matched byte for byte with its original.</summary>
+    <title>sub_00630A70 (PC, 88 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00630A70"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00630A70</id>
+    <updated>2026-12-02T18:15:48Z</updated>
+    <summary>Destructor of StatePropTemplate: runs the destructor of the member at +0x24 (0x004AC800), then that of its base Template. 0x00630A70 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_00728830 (PC, 33 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00728830"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00728830</id>
-    <updated>2026-12-01T22:23:33Z</updated>
-    <summary>0x00728830 in the PC version, matched byte for byte with its original.</summary>
+    <title>sub_006309C0 (PC, 88 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x006309C0"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x006309C0</id>
+    <updated>2026-12-02T18:15:46Z</updated>
+    <summary>Destructor of StatePropPhysicsTemplate: runs the destructor of the member at +0x24 (0x005E1BB0), then that of its base Template. 0x006309C0 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_00728800 (PC, 33 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00728800"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00728800</id>
-    <updated>2026-12-01T22:23:33Z</updated>
-    <summary>0x00728800 in the PC version, matched byte for byte with its original.</summary>
+    <title>sub_00630840 (PC, 115 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00630840"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00630840</id>
+    <updated>2026-12-02T18:15:44Z</updated>
+    <summary>Builds the script class record for EffectCollectionTemplate: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680). 0x00630840 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_007287D0 (PC, 33 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x007287D0"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x007287D0</id>
-    <updated>2026-12-01T22:23:33Z</updated>
-    <summary>0x007287D0 in the PC version, matched byte for byte with its original.</summary>
+    <title>sub_00630760 (PC, 115 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00630760"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00630760</id>
+    <updated>2026-12-02T18:15:41Z</updated>
+    <summary>Builds the script class record for StatePropTemplate: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680). 0x00630760 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_007287A0 (PC, 33 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x007287A0"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x007287A0</id>
-    <updated>2026-12-01T22:23:32Z</updated>
-    <summary>0x007287A0 in the PC version, matched byte for byte with its original.</summary>
+    <title>sub_006303F0 (PC, 115 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x006303F0"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x006303F0</id>
+    <updated>2026-12-02T18:15:39Z</updated>
+    <summary>Builds the script class record for StatePropPhysicsTemplate: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680). 0x006303F0 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_00728770 (PC, 33 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00728770"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00728770</id>
-    <updated>2026-12-01T22:23:32Z</updated>
-    <summary>0x00728770 in the PC version, matched byte for byte with its original.</summary>
+    <title>sub_0062F660 (PC, 117 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x0062F660"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x0062F660</id>
+    <updated>2026-12-02T18:15:36Z</updated>
+    <summary>Destructor of WheeledVehicleArtTemplate: member destructors at +0x194 (0x004AC3E0), +0x170 (0x004AC3E0), +0x148 (0x004E4D30), then its base's destructor. 0x0062F660 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_00728740 (PC, 33 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00728740"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00728740</id>
-    <updated>2026-12-01T22:23:32Z</updated>
-    <summary>0x00728740 in the PC version, matched byte for byte with its original.</summary>
+    <title>sub_0062D350 (PC, 82 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x0062D350"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x0062D350</id>
+    <updated>2026-12-02T18:15:34Z</updated>
+    <summary>Destructor of VehicleDamageEffectProperties: runs the destructor of the member at +0x58 (0x005E1BB0), then that of its base ScriptObject. 0x0062D350 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_00728710 (PC, 33 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00728710"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00728710</id>
-    <updated>2026-12-01T22:23:31Z</updated>
-    <summary>0x00728710 in the PC version, matched byte for byte with its original.</summary>
+    <title>sub_0062D240 (PC, 82 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x0062D240"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x0062D240</id>
+    <updated>2026-12-02T18:15:32Z</updated>
+    <summary>Destructor of VehicleDamageProperties: runs the destructor of the member at +0x20 (0x005E1BB0), then that of its base ScriptObject. 0x0062D240 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_007286E0 (PC, 33 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x007286E0"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x007286E0</id>
-    <updated>2026-12-01T22:23:31Z</updated>
-    <summary>0x007286E0 in the PC version, matched byte for byte with its original.</summary>
+    <title>sub_0062D1B0 (PC, 82 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x0062D1B0"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x0062D1B0</id>
+    <updated>2026-12-02T18:15:30Z</updated>
+    <summary>Destructor of VehicleTemplate: runs the destructor of the member at +0x40 (0x005E1BB0), then that of its base StreamedTemplate. 0x0062D1B0 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_007286B0 (PC, 33 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x007286B0"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x007286B0</id>
-    <updated>2026-12-01T22:23:31Z</updated>
-    <summary>0x007286B0 in the PC version, matched byte for byte with its original.</summary>
+    <title>sub_0062B7B0 (PC, 82 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x0062B7B0"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x0062B7B0</id>
+    <updated>2026-12-02T18:15:28Z</updated>
+    <summary>Destructor of VehicleZoneMeshProperties: runs the destructor of the member at +0x20 (0x004CF490), then that of its base ScriptObject. 0x0062B7B0 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_00728680 (PC, 33 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00728680"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00728680</id>
-    <updated>2026-12-01T22:23:30Z</updated>
-    <summary>0x00728680 in the PC version, matched byte for byte with its original.</summary>
+    <title>sub_0062B6F0 (PC, 82 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x0062B6F0"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x0062B6F0</id>
+    <updated>2026-12-02T18:15:26Z</updated>
+    <summary>Destructor of VehicleZoneProperties: runs the destructor of the member at +0x20 (0x004CC8D0), then that of its base ScriptObject. 0x0062B6F0 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_00728650 (PC, 33 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00728650"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00728650</id>
-    <updated>2026-12-01T22:23:30Z</updated>
-    <summary>0x00728650 in the PC version, matched byte for byte with its original.</summary>
+    <title>sub_0062B330 (PC, 82 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x0062B330"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x0062B330</id>
+    <updated>2026-12-02T18:15:24Z</updated>
+    <summary>Destructor of VehicleSirenTemplate: member destructors at +0x24 (0x004AC540) (declared in its base VehicleBehaviourTemplate), then that of its base Template. 0x0062B330 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_00728620 (PC, 33 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00728620"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00728620</id>
-    <updated>2026-12-01T22:23:30Z</updated>
-    <summary>0x00728620 in the PC version, matched byte for byte with its original.</summary>
+    <title>sub_0062AF80 (PC, 82 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x0062AF80"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x0062AF80</id>
+    <updated>2026-12-02T18:15:21Z</updated>
+    <summary>Destructor of VehiclePropellerTemplate: member destructors at +0x24 (0x004AC540) (declared in its base VehicleBehaviourTemplate), then its base's destructor. 0x0062AF80 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_007285F0 (PC, 33 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x007285F0"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x007285F0</id>
-    <updated>2026-12-01T22:23:30Z</updated>
-    <summary>0x007285F0 in the PC version, matched byte for byte with its original.</summary>
+    <title>sub_0062A5F0 (PC, 82 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x0062A5F0"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x0062A5F0</id>
+    <updated>2026-12-02T18:15:19Z</updated>
+    <summary>Destructor of VehicleDamagePropagationProperties: runs the destructor of the member at +0x20 (0x005E1BB0), then that of its base ScriptObject. 0x0062A5F0 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_007285C0 (PC, 33 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x007285C0"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x007285C0</id>
-    <updated>2026-12-01T22:23:29Z</updated>
-    <summary>0x007285C0 in the PC version, matched byte for byte with its original.</summary>
+    <title>sub_0062A520 (PC, 82 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x0062A520"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x0062A520</id>
+    <updated>2026-12-02T18:15:17Z</updated>
+    <summary>Destructor of VehicleDamageTransmitProperties: runs the destructor of the member at +0x20 (0x005E1BB0), then that of its base ScriptObject. 0x0062A520 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_00728590 (PC, 33 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00728590"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00728590</id>
-    <updated>2026-12-01T22:23:29Z</updated>
-    <summary>0x00728590 in the PC version, matched byte for byte with its original.</summary>
+    <title>sub_00629F10 (PC, 101 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00629F10"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00629F10</id>
+    <updated>2026-12-02T18:15:16Z</updated>
+    <summary>Destructor of VehicleArtTemplate: runs the destructors of the members at +0x34 (0x004CEC90), +0x24 (0x005E1BB0), then that of its base Template. 0x00629F10 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_00728560 (PC, 33 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00728560"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00728560</id>
-    <updated>2026-12-01T22:23:29Z</updated>
-    <summary>0x00728560 in the PC version, matched byte for byte with its original.</summary>
+    <title>sub_00629CC0 (PC, 115 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00629CC0"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00629CC0</id>
+    <updated>2026-12-02T18:15:13Z</updated>
+    <summary>Builds the script class record for WheeledVehicleTemplate: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680). 0x00629CC0 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_00728530 (PC, 33 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00728530"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00728530</id>
-    <updated>2026-12-01T22:23:29Z</updated>
-    <summary>0x00728530 in the PC version, matched byte for byte with its original.</summary>
+    <title>sub_00629BE0 (PC, 115 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00629BE0"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00629BE0</id>
+    <updated>2026-12-02T18:15:11Z</updated>
+    <summary>Builds the script class record for WheeledVehicleCoverProperties: stores its name, sets type byte +0x28 to 9 and adds it to the class list (0x00495680). 0x00629BE0 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_00728500 (PC, 33 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00728500"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00728500</id>
-    <updated>2026-12-01T22:23:28Z</updated>
-    <summary>0x00728500 in the PC version, matched byte for byte with its original.</summary>
+    <title>sub_00629B00 (PC, 115 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00629B00"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00629B00</id>
+    <updated>2026-12-02T18:15:08Z</updated>
+    <summary>Builds the script class record for WheeledVehicleDamageProperties: stores its name, sets type byte +0x28 to 9 and adds it to the class list (0x00495680). 0x00629B00 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_007284D0 (PC, 33 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x007284D0"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x007284D0</id>
-    <updated>2026-12-01T22:23:28Z</updated>
-    <summary>0x007284D0 in the PC version, matched byte for byte with its original.</summary>
+    <title>sub_00629A20 (PC, 115 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00629A20"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00629A20</id>
+    <updated>2026-12-02T18:15:06Z</updated>
+    <summary>Builds the script class record for WheeledVehicleLightsTemplate: stores its name, sets type byte +0x28 to 9 and adds it to the class list (0x00495680). 0x00629A20 in the PC version, matched byte for byte with its original.</summary>
   </entry>
 </feed>
