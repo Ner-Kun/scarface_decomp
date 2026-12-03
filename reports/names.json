@@ -13,10 +13,130 @@
       "by": "the game's run-time type information, read by claude-fable-5-2 and checked in the code",
       "why": "It stores the vtable 0x007399C8, whose type information names CScript::RegisteredFunction, clears +0x04 and +0x0A, keeps its one argument (a count; 0 when not positive) in the byte at +0x08 and returns this: the constructor that takes the number of arguments. The constructors of CScript::Function0 to Function8 and Method0 to Method8 call it with that number (0x0041FB90 and 80 like it). The argument is written as int."
     },
+    "pc:0x0064BAE0": {
+      "name": "pure3d::d3dContext::SetStencilOp",
+      "by": "hnr-src-2003: the 2003 Hit & Run reference pack (reader: Claude for RRutherrfordd), checked against the PC 1.00.2 code",
+      "why": "The class has a twin in the 2003 engine, and the function in this slot of its vtable is near-identical code to the 2003 one of that name (addresses aside), compared on PC 1.00.2. The 2003 declaration is `void SetStencilOp(pddiStencilOp, pddiStencilOp, pddiStencilOp)`; the argument types are that declaration's, not checked one by one here."
+    },
+    "pc:0x0064BF50": {
+      "name": "pure3d::d3dContext::VerifyExtension",
+      "by": "hnr-src-2003: the 2003 Hit & Run reference pack (reader: Claude for RRutherrfordd), checked against the PC 1.00.2 code",
+      "why": "The class has a twin in the 2003 engine, and the function in this slot of its vtable is identical code to the 2003 one of that name (addresses aside), compared on PC 1.00.2. The 2003 declaration is `bool VerifyExtension(unsigned int)`; the argument types are that declaration's, not checked one by one here."
+    },
+    "pc:0x00656BB0": {
+      "name": "pure3d::d3dVertexProgram::Setup",
+      "by": "hnr-src-2003: the 2003 Hit & Run reference pack (reader: Claude for RRutherrfordd), checked against the PC 1.00.2 code",
+      "why": "The class has a twin in the 2003 engine, and the function in this slot of its vtable is identical code to the 2003 one of that name (addresses aside), compared on PC 1.00.2. The 2003 declaration is `void Setup(pure3d::d3dContext*, pure3d::d3dShader*)`; the argument types are that declaration's, not checked one by one here."
+    },
+    "pc:0x006579D0": {
+      "name": "pure3d::d3dPrimStream::Coord",
+      "by": "hnr-src-2003: the 2003 Hit & Run reference pack (reader: Claude for RRutherrfordd), checked against the PC 1.00.2 code",
+      "why": "The class has a twin in the 2003 engine, and the function in this slot of its vtable is identical code to the 2003 one of that name (addresses aside), compared on PC 1.00.2. The 2003 declaration is `void Coord(float, float, float)`; the argument types are that declaration's, not checked one by one here."
+    },
+    "pc:0x00657A80": {
+      "name": "pure3d::d3dPrimStream::Normal",
+      "by": "hnr-src-2003: the 2003 Hit & Run reference pack (reader: Claude for RRutherrfordd), checked against the PC 1.00.2 code",
+      "why": "The class has a twin in the 2003 engine, and the function in this slot of its vtable is identical code to the 2003 one of that name (addresses aside), compared on PC 1.00.2. The 2003 declaration is `void Normal(float, float, float)`; the argument types are that declaration's, not checked one by one here."
+    },
+    "pc:0x00657AA0": {
+      "name": "pure3d::d3dPrimStream::Colour",
+      "by": "hnr-src-2003: the 2003 Hit & Run reference pack (reader: Claude for RRutherrfordd), checked against the PC 1.00.2 code",
+      "why": "The class has a twin in the 2003 engine, and the function in this slot of its vtable is identical code to the 2003 one of that name (addresses aside), compared on PC 1.00.2. The 2003 declaration is `void Colour(pddiColour, int)`; the argument types are that declaration's, not checked one by one here."
+    },
+    "pc:0x00657AC0": {
+      "name": "pure3d::d3dPrimStream::UV",
+      "by": "hnr-src-2003: the 2003 Hit & Run reference pack (reader: Claude for RRutherrfordd), checked against the PC 1.00.2 code",
+      "why": "The class has a twin in the 2003 engine, and the function in this slot of its vtable is identical code to the 2003 one of that name (addresses aside), compared on PC 1.00.2. The 2003 declaration is `void UV(float, float, int)`; the argument types are that declaration's, not checked one by one here."
+    },
+    "pc:0x00659CB0": {
+      "name": "pure3d::pddiBaseContext::SetStencilOp",
+      "by": "hnr-src-2003: the 2003 Hit & Run reference pack (reader: Claude for RRutherrfordd), checked against the PC 1.00.2 code",
+      "why": "The class has a twin in the 2003 engine, and the function in this slot of its vtable is near-identical code to the 2003 one of that name (addresses aside), compared on PC 1.00.2. The 2003 declaration is `void SetStencilOp(pddiStencilOp, pddiStencilOp, pddiStencilOp)`; the argument types are that declaration's, not checked one by one here."
+    },
+    "pc:0x00659EC0": {
+      "name": "pure3d::pddiBaseContext::VerifyExtension",
+      "by": "hnr-src-2003: the 2003 Hit & Run reference pack (reader: Claude for RRutherrfordd), checked against the PC 1.00.2 code",
+      "why": "The class has a twin in the 2003 engine, and the function in this slot of its vtable is identical code to the 2003 one of that name (addresses aside), compared on PC 1.00.2. The 2003 declaration is `bool VerifyExtension(unsigned int)`; the argument types are that declaration's, not checked one by one here."
+    },
+    "pc:0x0065D0B0": {
+      "name": "pure3d::d3dExtStaticShadowGen::~d3dExtStaticShadowGen",
+      "by": "hnr-src-2003: the 2003 Hit & Run reference pack (reader: Claude for RRutherrfordd), checked against the PC 1.00.2 code",
+      "why": "The class has a twin in the 2003 engine, and the function in this slot of its vtable is identical code to the 2003 one of that name (addresses aside), compared on PC 1.00.2. It is the deleting form the vtable holds."
+    },
     "pc:0x006683F0": {
       "name": "pure3d::Entity::Entity",
       "by": "the game's run-time type information, read by claude-fable-5-2 and checked in the code",
       "why": "It stores the vtable 0x00768BD4, whose type information names pure3d::Entity, clears the reference count at +0x04 and the name key at +0x08 and returns this: the default constructor. The constructors of the fight factories (0x00410CD0 and its look-alikes) call it first on the object they build."
+    },
+    "pc:0x006727A0": {
+      "name": "pure3d::SimpleChannel::~SimpleChannel",
+      "by": "hnr-src-2003: the 2003 Hit & Run reference pack (reader: Claude for RRutherrfordd), checked against the PC 1.00.2 code",
+      "why": "The class has a twin in the 2003 engine, and the function in this slot of its vtable is identical code to the 2003 one of that name (addresses aside), compared on PC 1.00.2. It is the deleting form the vtable holds."
+    },
+    "pc:0x00688BF0": {
+      "name": "pure3d::Light::Deactivate",
+      "by": "hnr-src-2003: the 2003 Hit & Run reference pack (reader: Claude for RRutherrfordd), checked against the PC 1.00.2 code",
+      "why": "The class has a twin in the 2003 engine, and the function in this slot of its vtable is near-identical code to the 2003 one of that name (addresses aside), compared on PC 1.00.2. The 2003 declaration is `void Deactivate()`; the argument types are that declaration's, not checked one by one here."
+    },
+    "pc:0x0068BD40": {
+      "name": "pure3d::Image8::SetImage",
+      "by": "hnr-src-2003: the 2003 Hit & Run reference pack (reader: Claude for RRutherrfordd), checked against the PC 1.00.2 code",
+      "why": "The class has a twin in the 2003 engine, and the function in this slot of its vtable is near-identical code to the 2003 one of that name (addresses aside), compared on PC 1.00.2. The 2003 declaration is `void SetImage(int, int, unsigned char*)`; the argument types are that declaration's, not checked one by one here."
+    },
+    "pc:0x0068BEB0": {
+      "name": "pure3d::Image8::SetPalette",
+      "by": "hnr-src-2003: the 2003 Hit & Run reference pack (reader: Claude for RRutherrfordd), checked against the PC 1.00.2 code",
+      "why": "The class has a twin in the 2003 engine, and the function in this slot of its vtable is near-identical code to the 2003 one of that name (addresses aside), compared on PC 1.00.2. The 2003 declaration is `void SetPalette(unsigned int*, int)`; the argument types are that declaration's, not checked one by one here."
+    },
+    "pc:0x0068BF00": {
+      "name": "pure3d::Image8::Clear",
+      "by": "hnr-src-2003: the 2003 Hit & Run reference pack (reader: Claude for RRutherrfordd), checked against the PC 1.00.2 code",
+      "why": "The class has a twin in the 2003 engine, and the function in this slot of its vtable is near-identical code to the 2003 one of that name (addresses aside), compared on PC 1.00.2. The 2003 declaration is `void Clear(unsigned int)`; the argument types are that declaration's, not checked one by one here."
+    },
+    "pc:0x0068BF80": {
+      "name": "pure3d::Image32::SetImage",
+      "by": "hnr-src-2003: the 2003 Hit & Run reference pack (reader: Claude for RRutherrfordd), checked against the PC 1.00.2 code",
+      "why": "The class has a twin in the 2003 engine, and the function in this slot of its vtable is near-identical code to the 2003 one of that name (addresses aside), compared on PC 1.00.2. The 2003 declaration is `void SetImage(int, int, unsigned char*)`; the argument types are that declaration's, not checked one by one here."
+    },
+    "pc:0x0068C120": {
+      "name": "pure3d::Image32::Clear",
+      "by": "hnr-src-2003: the 2003 Hit & Run reference pack (reader: Claude for RRutherrfordd), checked against the PC 1.00.2 code",
+      "why": "The class has a twin in the 2003 engine, and the function in this slot of its vtable is near-identical code to the 2003 one of that name (addresses aside), compared on PC 1.00.2. The 2003 declaration is `void Clear(unsigned int)`; the argument types are that declaration's, not checked one by one here."
+    },
+    "pc:0x00693C20": {
+      "name": "pure3d::CompositeDrawable::SetPose",
+      "by": "hnr-src-2003: the 2003 Hit & Run reference pack (reader: Claude for RRutherrfordd), checked against the PC 1.00.2 code",
+      "why": "The class has a twin in the 2003 engine, and the function in this slot of its vtable is near-identical code to the 2003 one of that name (addresses aside), compared on PC 1.00.2. The 2003 declaration is `void SetPose(pure3d::Pose*)`; the argument types are that declaration's, not checked one by one here."
+    },
+    "pc:0x00699450": {
+      "name": "pure3d::ImageFont::SetLineSpacing",
+      "by": "hnr-src-2003: the 2003 Hit & Run reference pack (reader: Claude for RRutherrfordd), checked against the PC 1.00.2 code",
+      "why": "The class has a twin in the 2003 engine, and the function in this slot of its vtable is near-identical code to the 2003 one of that name (addresses aside), compared on PC 1.00.2. The 2003 declaration is `void SetLineSpacing(unsigned int)`; the argument types are that declaration's, not checked one by one here."
+    },
+    "pc:0x0069CF70": {
+      "name": "pure3d::prop::StateProp::SetPose",
+      "by": "hnr-src-2003: the 2003 Hit & Run reference pack (reader: Claude for RRutherrfordd), checked against the PC 1.00.2 code",
+      "why": "The class has a twin in the 2003 engine, and the function in this slot of its vtable is near-identical code to the 2003 one of that name (addresses aside), compared on PC 1.00.2. The 2003 declaration is `void SetPose(pure3d::Pose*)`; the argument types are that declaration's, not checked one by one here."
+    },
+    "pc:0x006A44D0": {
+      "name": "pure3d::ShadowSkin::SetPose",
+      "by": "hnr-src-2003: the 2003 Hit & Run reference pack (reader: Claude for RRutherrfordd), checked against the PC 1.00.2 code",
+      "why": "The class has a twin in the 2003 engine, and the function in this slot of its vtable is near-identical code to the 2003 one of that name (addresses aside), compared on PC 1.00.2. The 2003 declaration is `void SetPose(pure3d::Pose*)`; the argument types are that declaration's, not checked one by one here."
+    },
+    "pc:0x006A8A80": {
+      "name": "pure3d::RawImageHandler::CheckFormat",
+      "by": "hnr-src-2003: the 2003 Hit & Run reference pack (reader: Claude for RRutherrfordd), checked against the PC 1.00.2 code",
+      "why": "The class has a twin in the 2003 engine, and the function in this slot of its vtable is identical code to the 2003 one of that name (addresses aside), compared on PC 1.00.2. The 2003 declaration is `bool CheckFormat(tImageHandler::Format)`; the argument types are that declaration's, not checked one by one here."
+    },
+    "pc:0x006A9960": {
+      "name": "pure3d::ImageConverter::UpdateTexture",
+      "by": "hnr-src-2003: the 2003 Hit & Run reference pack (reader: Claude for RRutherrfordd), checked against the PC 1.00.2 code",
+      "why": "The class has a twin in the 2003 engine, and the function in this slot of its vtable is near-identical code to the 2003 one of that name (addresses aside), compared on PC 1.00.2. The 2003 declaration is `void UpdateTexture(pure3d::Image*, pure3d::Texture*, int)`; the argument types are that declaration's, not checked one by one here."
+    },
+    "pc:0x006DD1E0": {
+      "name": "core::ControllerInputPointDirectInput::GetRange",
+      "by": "hnr-src-2003: the 2003 Hit & Run reference pack (reader: Claude for RRutherrfordd), checked against the PC 1.00.2 code",
+      "why": "The class has a twin in the 2003 engine, and the function in this slot of its vtable is identical code to the 2003 one of that name (addresses aside), compared on PC 1.00.2. The 2003 declaration is `void GetRange(float*, float*)`; the argument types are that declaration's, not checked one by one here."
     },
     "pc:0x006E6D90": {
       "name": "core::CementLibrary::OpenFileByHash",
@@ -27,6 +147,16 @@
       "name": "core::CementLibrary::OpenFile",
       "by": "Read from the code; the hash function it calls is the one RCFRedirect by GangstaTeam names",
       "why": "Skips a leading backslash in the file name, hashes the name (0x006DCC70, the file-name hash RCFRedirect uses) and hands the hash to OpenFileByHash at 0x006E6D90."
+    },
+    "pc:0x00703B10": {
+      "name": "pure3d::d3dPrimBuffer::UnlockIndexBuffer",
+      "by": "hnr-src-2003: the 2003 Hit & Run reference pack (reader: Claude for RRutherrfordd), checked against the PC 1.00.2 code",
+      "why": "The class has a twin in the 2003 engine, and the function in this slot of its vtable is identical code to the 2003 one of that name (addresses aside), compared on PC 1.00.2. The 2003 declaration is `void UnlockIndexBuffer(int)`; the argument types are that declaration's, not checked one by one here."
+    },
+    "pc:0x00703BC0": {
+      "name": "pure3d::d3dPrimBuffer::SetIndices",
+      "by": "hnr-src-2003: the 2003 Hit & Run reference pack (reader: Claude for RRutherrfordd), checked against the PC 1.00.2 code",
+      "why": "The class has a twin in the 2003 engine, and the function in this slot of its vtable is near-identical code to the 2003 one of that name (addresses aside), compared on PC 1.00.2. The 2003 declaration is `void SetIndices(unsigned short*, int)`; the argument types are that declaration's, not checked one by one here."
     },
     "proto:0x00011680": {
       "name": "Script::LOSSetBehaviourTypeGroup",
