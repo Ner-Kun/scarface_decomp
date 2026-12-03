@@ -168,6 +168,11 @@
       "by": "hnr-src-2003: the 2003 Hit & Run reference pack (reader: Claude for RRutherrfordd), checked against the PC 1.00.2 code",
       "why": "The class has a twin in the 2003 engine, and the function in this slot of its vtable is near-identical code to the 2003 one of that name (addresses aside), compared on PC 1.00.2. The 2003 declaration is `void UpdateTexture(pure3d::Image*, pure3d::Texture*, int)`; the argument types are that declaration's, not checked one by one here."
     },
+    "pc:0x006B7640": {
+      "name": "png_sig_cmp",
+      "by": "the public libpng 1.2.8 source (SPEC-014 section 5)",
+      "why": "The published libpng 1.2.8 source (png.c), compiled with the PC build's flags and the C run-time library imported, gives this function's 123 bytes for png_sig_cmp (addresses aside), and at no other address of the library's code (0x006B7000 to 0x006C6200)."
+    },
     "pc:0x006B76C0": {
       "name": "png_zalloc",
       "by": "the public libpng 1.2.8 source (SPEC-014 section 5)",
@@ -178,20 +183,270 @@
       "by": "the public libpng 1.2.8 source (SPEC-014 section 5)",
       "why": "The matched PC code at 0x006B7CB0 calls this address (at +0x17A) exactly where the same source text, verified on that function's Xbox twin, calls png_zfree; this function's own Xbox twin 0x002B8650 carries the name."
     },
+    "pc:0x006B7720": {
+      "name": "png_reset_crc",
+      "by": "the public libpng 1.2.8 source (SPEC-014 section 5)",
+      "why": "The published libpng 1.2.8 source (png.c), compiled with the PC build's flags and the C run-time library imported, gives this function's 25 bytes for png_reset_crc (addresses aside), and at no other address of the library's code (0x006B7000 to 0x006C6200)."
+    },
     "pc:0x006B7740": {
       "name": "png_calculate_crc",
       "by": "the public libpng 1.2.8 source (SPEC-014 section 5)",
       "why": "The matched PC code at 0x006C09B0 calls this address (at +0xB8) exactly where the same source text, verified on that function's Xbox twin, calls png_calculate_crc; this function's own Xbox twin 0x002B8680 carries the name."
+    },
+    "pc:0x006B7790": {
+      "name": "png_free_data",
+      "by": "the public libpng 1.2.8 source (SPEC-014 section 5)",
+      "why": "The published libpng 1.2.8 source (png.c), compiled with the PC build's flags and the C run-time library imported, gives this function's 951 bytes for png_free_data (addresses aside), and at no other address of the library's code (0x006B7000 to 0x006C6200)."
+    },
+    "pc:0x006B7B50": {
+      "name": "png_info_destroy",
+      "by": "the public libpng 1.2.8 source (SPEC-014 section 5)",
+      "why": "The published libpng 1.2.8 source (png.c), compiled with the PC build's flags and the C run-time library imported, gives this function's 85 bytes for png_info_destroy (addresses aside), and at no other address of the library's code (0x006B7000 to 0x006C6200)."
+    },
+    "pc:0x006B7BB0": {
+      "name": "png_get_io_ptr",
+      "by": "the public libpng 1.2.8 source (SPEC-014 section 5)",
+      "why": "The published libpng 1.2.8 source (png.c), compiled with the PC build's flags and the C run-time library imported, gives this function's 8 bytes for png_get_io_ptr (addresses aside), and at no other address of the library's code (0x006B7000 to 0x006C6200)."
+    },
+    "pc:0x006B7BC0": {
+      "name": "png_handle_as_unknown",
+      "by": "the public libpng 1.2.8 source (SPEC-014 section 5)",
+      "why": "The published libpng 1.2.8 source (png.c), compiled with the PC build's flags and the C run-time library imported, gives this function's 77 bytes for png_handle_as_unknown (addresses aside), and at no other address of the library's code (0x006B7000 to 0x006C6200)."
     },
     "pc:0x006B7C10": {
       "name": "png_init_mmx_flags",
       "by": "the public libpng 1.2.8 source (SPEC-014 section 5)",
       "why": "The matched PC code at 0x006B7CB0 calls this address (at +0x26) exactly where the same source text, verified on that function's Xbox twin, calls png_init_mmx_flags; this function's own Xbox twin 0x002B8B50 carries the name."
     },
+    "pc:0x006B7C30": {
+      "name": "png_create_info_struct",
+      "by": "the public libpng 1.2.8 source (SPEC-014 section 5)",
+      "why": "The published libpng 1.2.8 source (png.c), compiled with the PC build's flags and the C run-time library imported, gives this function's 55 bytes for png_create_info_struct (addresses aside), and at no other address of the library's code (0x006B7000 to 0x006C6200)."
+    },
+    "pc:0x006B7C70": {
+      "name": "png_destroy_info_struct",
+      "by": "the public libpng 1.2.8 source (SPEC-014 section 5)",
+      "why": "The published libpng 1.2.8 source (png.c), compiled with the PC build's flags and the C run-time library imported, gives this function's 61 bytes for png_destroy_info_struct (addresses aside), and at no other address of the library's code (0x006B7000 to 0x006C6200)."
+    },
+    "pc:0x006B7CB0": {
+      "name": "png_create_read_struct_2",
+      "by": "the public libpng 1.2.8 source (SPEC-014 section 5)",
+      "why": "The published libpng 1.2.8 source (pngread.c), compiled with the PC build's flags and the C run-time library imported, gives this function's 536 bytes for png_create_read_struct_2 (addresses aside), and at no other address of the library's code (0x006B7000 to 0x006C6200)."
+    },
+    "pc:0x006B7ED0": {
+      "name": "png_read_info",
+      "by": "the public libpng 1.2.8 source (SPEC-014 section 5)",
+      "why": "The published libpng 1.2.8 source (pngread.c), compiled with the PC build's flags and the C run-time library imported, gives this function's 868 bytes for png_read_info (addresses aside), and at no other address of the library's code (0x006B7000 to 0x006C6200)."
+    },
+    "pc:0x006B8240": {
+      "name": "png_read_update_info",
+      "by": "the public libpng 1.2.8 source (SPEC-014 section 5)",
+      "why": "The published libpng 1.2.8 source (pngread.c), compiled with the PC build's flags and the C run-time library imported, gives this function's 66 bytes for png_read_update_info (addresses aside), and at no other address of the library's code (0x006B7000 to 0x006C6200)."
+    },
+    "pc:0x006B8290": {
+      "name": "png_read_row",
+      "by": "the public libpng 1.2.8 source (SPEC-014 section 5)",
+      "why": "The published libpng 1.2.8 source (pngread.c), compiled with the PC build's flags and the C run-time library imported, gives this function's 1172 bytes for png_read_row (addresses aside), and at no other address of the library's code (0x006B7000 to 0x006C6200)."
+    },
+    "pc:0x006B8730": {
+      "name": "png_read_destroy",
+      "by": "the public libpng 1.2.8 source (SPEC-014 section 5)",
+      "why": "The published libpng 1.2.8 source (pngread.c), compiled with the PC build's flags and the C run-time library imported, gives this function's 654 bytes for png_read_destroy (addresses aside), and at no other address of the library's code (0x006B7000 to 0x006C6200)."
+    },
+    "pc:0x006B89C0": {
+      "name": "png_destroy_read_struct",
+      "by": "the public libpng 1.2.8 source (SPEC-014 section 5)",
+      "why": "The published libpng 1.2.8 source (pngread.c), compiled with the PC build's flags and the C run-time library imported, gives this function's 183 bytes for png_destroy_read_struct (addresses aside), and at no other address of the library's code (0x006B7000 to 0x006C6200)."
+    },
+    "pc:0x006B8A80": {
+      "name": "png_get_valid",
+      "by": "the public libpng 1.2.8 source (SPEC-014 section 5)",
+      "why": "The published libpng 1.2.8 source (pngget.c), compiled with the PC build's flags and the C run-time library imported, gives this function's 27 bytes for png_get_valid (addresses aside), and at no other address of the library's code (0x006B7000 to 0x006C6200)."
+    },
+    "pc:0x006B8AA0": {
+      "name": "png_get_rowbytes",
+      "by": "the public libpng 1.2.8 source (SPEC-014 section 5)",
+      "why": "The published libpng 1.2.8 source (pngget.c), compiled with the PC build's flags and the C run-time library imported, gives this function's 23 bytes for png_get_rowbytes (addresses aside), and at no other address of the library's code (0x006B7000 to 0x006C6200)."
+    },
+    "pc:0x006B8AC0": {
+      "name": "png_get_image_width",
+      "by": "the public libpng 1.2.8 source (SPEC-014 section 5)",
+      "why": "The published libpng 1.2.8 source (pngget.c), compiled with the PC build's flags and the C run-time library imported, gives this function's 22 bytes for png_get_image_width (addresses aside), and at no other address of the library's code (0x006B7000 to 0x006C6200)."
+    },
+    "pc:0x006B8AE0": {
+      "name": "png_get_image_height",
+      "by": "the public libpng 1.2.8 source (SPEC-014 section 5)",
+      "why": "The published libpng 1.2.8 source (pngget.c), compiled with the PC build's flags and the C run-time library imported, gives this function's 23 bytes for png_get_image_height (addresses aside), and at no other address of the library's code (0x006B7000 to 0x006C6200)."
+    },
+    "pc:0x006B8B00": {
+      "name": "png_get_bit_depth",
+      "by": "the public libpng 1.2.8 source (SPEC-014 section 5)",
+      "why": "The published libpng 1.2.8 source (pngget.c), compiled with the PC build's flags and the C run-time library imported, gives this function's 23 bytes for png_get_bit_depth (addresses aside), and at no other address of the library's code (0x006B7000 to 0x006C6200)."
+    },
+    "pc:0x006B8B20": {
+      "name": "png_get_color_type",
+      "by": "the public libpng 1.2.8 source (SPEC-014 section 5)",
+      "why": "The published libpng 1.2.8 source (pngget.c), compiled with the PC build's flags and the C run-time library imported, gives this function's 23 bytes for png_get_color_type (addresses aside), and at no other address of the library's code (0x006B7000 to 0x006C6200)."
+    },
+    "pc:0x006B8B40": {
+      "name": "png_get_interlace_type",
+      "by": "the public libpng 1.2.8 source (SPEC-014 section 5)",
+      "why": "The published libpng 1.2.8 source (pngget.c), compiled with the PC build's flags and the C run-time library imported, gives this function's 23 bytes for png_get_interlace_type (addresses aside), and at no other address of the library's code (0x006B7000 to 0x006C6200)."
+    },
+    "pc:0x006B8B60": {
+      "name": "png_get_PLTE",
+      "by": "the public libpng 1.2.8 source (SPEC-014 section 5)",
+      "why": "The published libpng 1.2.8 source (pngget.c), compiled with the PC build's flags and the C run-time library imported, gives this function's 54 bytes for png_get_PLTE (addresses aside), and at no other address of the library's code (0x006B7000 to 0x006C6200)."
+    },
+    "pc:0x006B8BA0": {
+      "name": "png_get_tRNS",
+      "by": "the public libpng 1.2.8 source (SPEC-014 section 5)",
+      "why": "The published libpng 1.2.8 source (pngget.c), compiled with the PC build's flags and the C run-time library imported, gives this function's 115 bytes for png_get_tRNS (addresses aside), and at no other address of the library's code (0x006B7000 to 0x006C6200)."
+    },
+    "pc:0x006B8C20": {
+      "name": "png_set_strip_16",
+      "by": "the public libpng 1.2.8 source (SPEC-014 section 5)",
+      "why": "The published libpng 1.2.8 source (pngrtran.c), compiled with the PC build's flags and the C run-time library imported, gives this function's 12 bytes for png_set_strip_16 (addresses aside), and at no other address of the library's code (0x006B7000 to 0x006C6200)."
+    },
+    "pc:0x006B8C30": {
+      "name": "png_set_strip_alpha",
+      "by": "the public libpng 1.2.8 source (SPEC-014 section 5)",
+      "why": "The published libpng 1.2.8 source (pngrtran.c), compiled with the PC build's flags and the C run-time library imported, gives this function's 12 bytes for png_set_strip_alpha (addresses aside), and at no other address of the library's code (0x006B7000 to 0x006C6200)."
+    },
+    "pc:0x006B8C50": {
+      "name": "png_read_transform_info",
+      "by": "the public libpng 1.2.8 source (SPEC-014 section 5)",
+      "why": "The published libpng 1.2.8 source (pngrtran.c), compiled with the PC build's flags and the C run-time library imported, gives this function's 399 bytes for png_read_transform_info (addresses aside), and at no other address of the library's code (0x006B7000 to 0x006C6200)."
+    },
+    "pc:0x006B8DE0": {
+      "name": "png_do_unpack",
+      "by": "the public libpng 1.2.8 source (SPEC-014 section 5)",
+      "why": "The published libpng 1.2.8 source (pngrtran.c), compiled with the PC build's flags and the C run-time library imported, gives this function's 290 bytes for png_do_unpack (addresses aside), and at no other address of the library's code (0x006B7000 to 0x006C6200)."
+    },
+    "pc:0x006B8F10": {
+      "name": "png_do_unshift",
+      "by": "the public libpng 1.2.8 source (SPEC-014 section 5)",
+      "why": "The published libpng 1.2.8 source (pngrtran.c), compiled with the PC build's flags and the C run-time library imported, gives this function's 455 bytes for png_do_unshift (addresses aside), and at no other address of the library's code (0x006B7000 to 0x006C6200)."
+    },
+    "pc:0x006B90E0": {
+      "name": "png_do_chop",
+      "by": "the public libpng 1.2.8 source (SPEC-014 section 5)",
+      "why": "The published libpng 1.2.8 source (pngrtran.c), compiled with the PC build's flags and the C run-time library imported, gives this function's 70 bytes for png_do_chop (addresses aside), and at no other address of the library's code (0x006B7000 to 0x006C6200)."
+    },
+    "pc:0x006B9130": {
+      "name": "png_do_read_swap_alpha",
+      "by": "the public libpng 1.2.8 source (SPEC-014 section 5)",
+      "why": "The published libpng 1.2.8 source (pngrtran.c), compiled with the PC build's flags and the C run-time library imported, gives this function's 265 bytes for png_do_read_swap_alpha (addresses aside), and at no other address of the library's code (0x006B7000 to 0x006C6200)."
+    },
+    "pc:0x006B9240": {
+      "name": "png_do_read_invert_alpha",
+      "by": "the public libpng 1.2.8 source (SPEC-014 section 5)",
+      "why": "The published libpng 1.2.8 source (pngrtran.c), compiled with the PC build's flags and the C run-time library imported, gives this function's 212 bytes for png_do_read_invert_alpha (addresses aside), and at no other address of the library's code (0x006B7000 to 0x006C6200)."
+    },
+    "pc:0x006B9320": {
+      "name": "png_do_read_filler",
+      "by": "the public libpng 1.2.8 source (SPEC-014 section 5)",
+      "why": "The published libpng 1.2.8 source (pngrtran.c), compiled with the PC build's flags and the C run-time library imported, gives this function's 654 bytes for png_do_read_filler (addresses aside), and at no other address of the library's code (0x006B7000 to 0x006C6200)."
+    },
+    "pc:0x006B95B0": {
+      "name": "png_do_gray_to_rgb",
+      "by": "the public libpng 1.2.8 source (SPEC-014 section 5)",
+      "why": "The published libpng 1.2.8 source (pngrtran.c), compiled with the PC build's flags and the C run-time library imported, gives this function's 343 bytes for png_do_gray_to_rgb (addresses aside), and at no other address of the library's code (0x006B7000 to 0x006C6200)."
+    },
+    "pc:0x006B9710": {
+      "name": "png_do_rgb_to_gray",
+      "by": "the public libpng 1.2.8 source (SPEC-014 section 5)",
+      "why": "The published libpng 1.2.8 source (pngrtran.c), compiled with the PC build's flags and the C run-time library imported, gives this function's 1685 bytes for png_do_rgb_to_gray (addresses aside), and at no other address of the library's code (0x006B7000 to 0x006C6200)."
+    },
+    "pc:0x006B9DB0": {
+      "name": "png_do_background",
+      "by": "the public libpng 1.2.8 source (SPEC-014 section 5)",
+      "why": "The published libpng 1.2.8 source (pngrtran.c), compiled with the PC build's flags and the C run-time library imported, gives this function's 4012 bytes for png_do_background (addresses aside), and at no other address of the library's code (0x006B7000 to 0x006C6200)."
+    },
+    "pc:0x006BAD60": {
+      "name": "png_do_gamma",
+      "by": "the public libpng 1.2.8 source (SPEC-014 section 5)",
+      "why": "The published libpng 1.2.8 source (pngrtran.c), compiled with the PC build's flags and the C run-time library imported, gives this function's 900 bytes for png_do_gamma (addresses aside), and at no other address of the library's code (0x006B7000 to 0x006C6200)."
+    },
+    "pc:0x006BB0F0": {
+      "name": "png_do_expand_palette",
+      "by": "the public libpng 1.2.8 source (SPEC-014 section 5)",
+      "why": "The published libpng 1.2.8 source (pngrtran.c), compiled with the PC build's flags and the C run-time library imported, gives this function's 539 bytes for png_do_expand_palette (addresses aside), and at no other address of the library's code (0x006B7000 to 0x006C6200)."
+    },
+    "pc:0x006BB310": {
+      "name": "png_do_expand",
+      "by": "the public libpng 1.2.8 source (SPEC-014 section 5)",
+      "why": "The published libpng 1.2.8 source (pngrtran.c), compiled with the PC build's flags and the C run-time library imported, gives this function's 911 bytes for png_do_expand (addresses aside), and at no other address of the library's code (0x006B7000 to 0x006C6200)."
+    },
+    "pc:0x006BB6A0": {
+      "name": "png_do_dither",
+      "by": "the public libpng 1.2.8 source (SPEC-014 section 5)",
+      "why": "The published libpng 1.2.8 source (pngrtran.c), compiled with the PC build's flags and the C run-time library imported, gives this function's 338 bytes for png_do_dither (addresses aside), and at no other address of the library's code (0x006B7000 to 0x006C6200)."
+    },
+    "pc:0x006BB800": {
+      "name": "png_build_gamma_table",
+      "by": "the public libpng 1.2.8 source (SPEC-014 section 5)",
+      "why": "The published libpng 1.2.8 source (pngrtran.c), compiled with the PC build's flags and the C run-time library imported, gives this function's 1615 bytes for png_build_gamma_table (addresses aside), and at no other address of the library's code (0x006B7000 to 0x006C6200)."
+    },
+    "pc:0x006BBE50": {
+      "name": "png_do_read_intrapixel",
+      "by": "the public libpng 1.2.8 source (SPEC-014 section 5)",
+      "why": "The published libpng 1.2.8 source (pngrtran.c), compiled with the PC build's flags and the C run-time library imported, gives this function's 199 bytes for png_do_read_intrapixel (addresses aside), and at no other address of the library's code (0x006B7000 to 0x006C6200)."
+    },
+    "pc:0x006BBF20": {
+      "name": "png_init_read_transformations",
+      "by": "the public libpng 1.2.8 source (SPEC-014 section 5)",
+      "why": "The published libpng 1.2.8 source (pngrtran.c), compiled with the PC build's flags and the C run-time library imported, gives this function's 2624 bytes for png_init_read_transformations (addresses aside), and at no other address of the library's code (0x006B7000 to 0x006C6200)."
+    },
+    "pc:0x006BC960": {
+      "name": "png_do_read_transformations",
+      "by": "the public libpng 1.2.8 source (SPEC-014 section 5)",
+      "why": "The published libpng 1.2.8 source (pngrtran.c), compiled with the PC build's flags and the C run-time library imported, gives this function's 1117 bytes for png_do_read_transformations (addresses aside), and at no other address of the library's code (0x006B7000 to 0x006C6200)."
+    },
+    "pc:0x006BCDC0": {
+      "name": "png_set_bgr",
+      "by": "the public libpng 1.2.8 source (SPEC-014 section 5)",
+      "why": "The published libpng 1.2.8 source (pngtrans.c), compiled with the PC build's flags and the C run-time library imported, gives this function's 9 bytes for png_set_bgr (addresses aside), and at no other address of the library's code (0x006B7000 to 0x006C6200)."
+    },
+    "pc:0x006BCDD0": {
+      "name": "png_set_filler",
+      "by": "the public libpng 1.2.8 source (SPEC-014 section 5)",
+      "why": "The published libpng 1.2.8 source (pngtrans.c), compiled with the PC build's flags and the C run-time library imported, gives this function's 90 bytes for png_set_filler (addresses aside), and at no other address of the library's code (0x006B7000 to 0x006C6200)."
+    },
+    "pc:0x006BCE30": {
+      "name": "png_do_invert",
+      "by": "the public libpng 1.2.8 source (SPEC-014 section 5)",
+      "why": "The published libpng 1.2.8 source (pngtrans.c), compiled with the PC build's flags and the C run-time library imported, gives this function's 125 bytes for png_do_invert (addresses aside), and at no other address of the library's code (0x006B7000 to 0x006C6200)."
+    },
+    "pc:0x006BCEB0": {
+      "name": "png_do_swap",
+      "by": "the public libpng 1.2.8 source (SPEC-014 section 5)",
+      "why": "The published libpng 1.2.8 source (pngtrans.c), compiled with the PC build's flags and the C run-time library imported, gives this function's 50 bytes for png_do_swap (addresses aside), and at no other address of the library's code (0x006B7000 to 0x006C6200)."
+    },
+    "pc:0x006BCEF0": {
+      "name": "png_do_packswap",
+      "by": "the public libpng 1.2.8 source (SPEC-014 section 5)",
+      "why": "The published libpng 1.2.8 source (pngtrans.c), compiled with the PC build's flags and the C run-time library imported, gives this function's 79 bytes for png_do_packswap (addresses aside), and at no other address of the library's code (0x006B7000 to 0x006C6200)."
+    },
+    "pc:0x006BCF40": {
+      "name": "png_do_strip_filler",
+      "by": "the public libpng 1.2.8 source (SPEC-014 section 5)",
+      "why": "The published libpng 1.2.8 source (pngtrans.c), compiled with the PC build's flags and the C run-time library imported, gives this function's 547 bytes for png_do_strip_filler (addresses aside), and at no other address of the library's code (0x006B7000 to 0x006C6200)."
+    },
+    "pc:0x006BD170": {
+      "name": "png_do_bgr",
+      "by": "the public libpng 1.2.8 source (SPEC-014 section 5)",
+      "why": "The published libpng 1.2.8 source (pngtrans.c), compiled with the PC build's flags and the C run-time library imported, gives this function's 195 bytes for png_do_bgr (addresses aside), and at no other address of the library's code (0x006B7000 to 0x006C6200)."
+    },
     "pc:0x006BD240": {
       "name": "png_read_data",
       "by": "the public libpng 1.2.8 source (SPEC-014 section 5)",
       "why": "The matched PC code at 0x006C09B0 calls this address (at +0xAB) exactly where the same source text, verified on that function's Xbox twin, calls png_read_data; this function's own Xbox twin 0x002BE180 carries the name."
+    },
+    "pc:0x006BD260": {
+      "name": "png_default_read_data",
+      "by": "the public libpng 1.2.8 source (SPEC-014 section 5)",
+      "why": "The published libpng 1.2.8 source (pngrio.c), compiled with the PC build's flags and the C run-time library imported, gives this function's 52 bytes for png_default_read_data (addresses aside), and at no other address of the library's code (0x006B7000 to 0x006C6200)."
     },
     "pc:0x006BD2A0": {
       "name": "png_set_read_fn",
@@ -208,6 +463,11 @@
       "by": "the public libpng 1.2.8 source (SPEC-014 section 5)",
       "why": "The matched PC code at 0x006BD610 calls this address (at +0x95) exactly where the same source text, verified on that function's Xbox twin, calls png_default_error; this function's own Xbox twin 0x002C65A0 carries the name."
     },
+    "pc:0x006BD4C0": {
+      "name": "png_default_warning",
+      "by": "the public libpng 1.2.8 source (SPEC-014 section 5)",
+      "why": "The published libpng 1.2.8 source (pngerror.c), compiled with the PC build's flags and the C run-time library imported, gives this function's 293 bytes for png_default_warning (addresses aside), and at no other address of the library's code (0x006B7000 to 0x006C6200)."
+    },
     "pc:0x006BD5F0": {
       "name": "png_set_error_fn",
       "by": "the public libpng 1.2.8 source (SPEC-014 section 5)",
@@ -223,6 +483,16 @@
       "by": "the public libpng 1.2.8 source (SPEC-014 section 5)",
       "why": "The matched PC code at 0x006B7CB0 calls this address (at +0x10F) exactly where the same source text, verified on that function's Xbox twin, calls png_warning; this function's own Xbox twin 0x002C68A0 carries the name."
     },
+    "pc:0x006BD700": {
+      "name": "png_chunk_error",
+      "by": "the public libpng 1.2.8 source (SPEC-014 section 5)",
+      "why": "The published libpng 1.2.8 source (pngerror.c), compiled with the PC build's flags and the C run-time library imported, gives this function's 37 bytes for png_chunk_error (addresses aside), and at no other address of the library's code (0x006B7000 to 0x006C6200)."
+    },
+    "pc:0x006BD730": {
+      "name": "png_chunk_warning",
+      "by": "the public libpng 1.2.8 source (SPEC-014 section 5)",
+      "why": "The published libpng 1.2.8 source (pngerror.c), compiled with the PC build's flags and the C run-time library imported, gives this function's 41 bytes for png_chunk_warning (addresses aside), and at no other address of the library's code (0x006B7000 to 0x006C6200)."
+    },
     "pc:0x006BD760": {
       "name": "png_create_struct_2",
       "by": "the public libpng 1.2.8 source (SPEC-014 section 5)",
@@ -232,6 +502,16 @@
       "name": "png_destroy_struct_2",
       "by": "the public libpng 1.2.8 source (SPEC-014 section 5)",
       "why": "The matched PC code at 0x006B7CB0 calls this address (at +0x6E) exactly where the same source text, verified on that function's Xbox twin, calls png_destroy_struct_2; this function's own Xbox twin 0x002C69D0 carries the name."
+    },
+    "pc:0x006BD830": {
+      "name": "png_memcpy_check",
+      "by": "the public libpng 1.2.8 source (SPEC-014 section 5)",
+      "why": "The published libpng 1.2.8 source (pngmem.c), compiled with the PC build's flags and the C run-time library imported, gives this function's 35 bytes for png_memcpy_check (addresses aside), and at no other address of the library's code (0x006B7000 to 0x006C6200)."
+    },
+    "pc:0x006BD860": {
+      "name": "png_memset_check",
+      "by": "the public libpng 1.2.8 source (SPEC-014 section 5)",
+      "why": "The published libpng 1.2.8 source (pngmem.c), compiled with the PC build's flags and the C run-time library imported, gives this function's 49 bytes for png_memset_check (addresses aside), and at no other address of the library's code (0x006B7000 to 0x006C6200)."
     },
     "pc:0x006BD8A0": {
       "name": "png_set_mem_fn",
@@ -253,20 +533,235 @@
       "by": "the public libpng 1.2.8 source (SPEC-014 section 5)",
       "why": "The matched PC code at 0x006BF480 calls this address (at +0x9D) exactly where the same source text, verified on that function's Xbox twin, calls png_malloc_warn; this function's own Xbox twin 0x002C6B50 carries the name."
     },
+    "pc:0x006BD990": {
+      "name": "crc32_little",
+      "by": "the public zlib 1.2.1 source (SPEC-014 section 5)",
+      "why": "The published zlib 1.2.1 source (crc32.c), compiled with the PC build's flags and the C run-time library imported, gives this function's 722 bytes for crc32_little (addresses aside), and at no other address of the library's code (0x006B7000 to 0x006C6200)."
+    },
+    "pc:0x006BDC70": {
+      "name": "crc32",
+      "by": "the public zlib 1.2.1 source (SPEC-014 section 5)",
+      "why": "The published zlib 1.2.1 source (crc32.c), compiled with the PC build's flags and the C run-time library imported, gives this function's 24 bytes for crc32 (addresses aside), and at no other address of the library's code (0x006B7000 to 0x006C6200)."
+    },
     "pc:0x006BDC90": {
       "name": "inflateReset",
       "by": "the public zlib 1.2.1 source (SPEC-014 section 5)",
       "why": "The matched PC code at 0x006BF480 calls this address (at +0x203) exactly where the same source text, verified on that function's Xbox twin, calls inflateReset; this function's own Xbox twin 0x002C6E80 carries the name."
+    },
+    "pc:0x006BDCE0": {
+      "name": "inflateInit2_",
+      "by": "the public zlib 1.2.1 source (SPEC-014 section 5)",
+      "why": "The published zlib 1.2.1 source (inflate.c), compiled with the PC build's flags and the C run-time library imported, gives this function's 199 bytes for inflateInit2_ (addresses aside), and at no other address of the library's code (0x006B7000 to 0x006C6200)."
     },
     "pc:0x006BDDB0": {
       "name": "inflateInit_",
       "by": "the public zlib 1.2.1 source (SPEC-014 section 5)",
       "why": "The matched PC code at 0x006B7CB0 calls this address (at +0x186) exactly where the same source text, verified on that function's Xbox twin, calls inflateInit_; this function's own Xbox twin 0x002C6FA0 carries the name."
     },
+    "pc:0x006BDDD0": {
+      "name": "updatewindow",
+      "by": "the public zlib 1.2.1 source (SPEC-014 section 5)",
+      "why": "The published zlib 1.2.1 source (inflate.c), compiled with the PC build's flags and the C run-time library imported, gives this function's 277 bytes for updatewindow (addresses aside), and at no other address of the library's code (0x006B7000 to 0x006C6200)."
+    },
     "pc:0x006BDEF0": {
       "name": "inflate",
       "by": "the public zlib 1.2.1 source (SPEC-014 section 5)",
       "why": "The matched PC code at 0x006BF480 calls this address (at +0x58) exactly where the same source text, verified on that function's Xbox twin, calls inflate; this function's own Xbox twin 0x002C70E0 carries the name."
+    },
+    "pc:0x006BF350": {
+      "name": "inflateEnd",
+      "by": "the public zlib 1.2.1 source (SPEC-014 section 5)",
+      "why": "The published zlib 1.2.1 source (inflate.c), compiled with the PC build's flags and the C run-time library imported, gives this function's 72 bytes for inflateEnd (addresses aside), and at no other address of the library's code (0x006B7000 to 0x006C6200)."
+    },
+    "pc:0x006BF3D0": {
+      "name": "png_crc_read",
+      "by": "the public libpng 1.2.8 source (SPEC-014 section 5)",
+      "why": "The published libpng 1.2.8 source (pngrutil.c), compiled with the PC build's flags and the C run-time library imported, gives this function's 38 bytes for png_crc_read (addresses aside), and at no other address of the library's code (0x006B7000 to 0x006C6200)."
+    },
+    "pc:0x006BF400": {
+      "name": "png_crc_error",
+      "by": "the public libpng 1.2.8 source (SPEC-014 section 5)",
+      "why": "The published libpng 1.2.8 source (pngrutil.c), compiled with the PC build's flags and the C run-time library imported, gives this function's 124 bytes for png_crc_error (addresses aside), and at no other address of the library's code (0x006B7000 to 0x006C6200)."
+    },
+    "pc:0x006BF480": {
+      "name": "png_decompress_chunk",
+      "by": "the public libpng 1.2.8 source (SPEC-014 section 5)",
+      "why": "The published libpng 1.2.8 source (pngrutil.c), compiled with the PC build's flags and the C run-time library imported, gives this function's 970 bytes for png_decompress_chunk (addresses aside), and at no other address of the library's code (0x006B7000 to 0x006C6200)."
+    },
+    "pc:0x006BF850": {
+      "name": "png_check_chunk_name",
+      "by": "the public libpng 1.2.8 source (SPEC-014 section 5)",
+      "why": "The published libpng 1.2.8 source (pngrutil.c), compiled with the PC build's flags and the C run-time library imported, gives this function's 93 bytes for png_check_chunk_name (addresses aside), and at no other address of the library's code (0x006B7000 to 0x006C6200)."
+    },
+    "pc:0x006BF8B0": {
+      "name": "png_combine_row",
+      "by": "the public libpng 1.2.8 source (SPEC-014 section 5)",
+      "why": "The published libpng 1.2.8 source (pngrutil.c), compiled with the PC build's flags and the C run-time library imported, gives this function's 785 bytes for png_combine_row (addresses aside), and at no other address of the library's code (0x006B7000 to 0x006C6200)."
+    },
+    "pc:0x006BFBD0": {
+      "name": "png_do_read_interlace",
+      "by": "the public libpng 1.2.8 source (SPEC-014 section 5)",
+      "why": "The published libpng 1.2.8 source (pngrutil.c), compiled with the PC build's flags and the C run-time library imported, gives this function's 1106 bytes for png_do_read_interlace (addresses aside), and at no other address of the library's code (0x006B7000 to 0x006C6200)."
+    },
+    "pc:0x006C0030": {
+      "name": "png_read_filter_row",
+      "by": "the public libpng 1.2.8 source (SPEC-014 section 5)",
+      "why": "The published libpng 1.2.8 source (pngrutil.c), compiled with the PC build's flags and the C run-time library imported, gives this function's 468 bytes for png_read_filter_row (addresses aside), and at no other address of the library's code (0x006B7000 to 0x006C6200)."
+    },
+    "pc:0x006C0210": {
+      "name": "png_read_start_row",
+      "by": "the public libpng 1.2.8 source (SPEC-014 section 5)",
+      "why": "The published libpng 1.2.8 source (pngrutil.c), compiled with the PC build's flags and the C run-time library imported, gives this function's 691 bytes for png_read_start_row (addresses aside), and at no other address of the library's code (0x006B7000 to 0x006C6200)."
+    },
+    "pc:0x006C04D0": {
+      "name": "png_get_uint_31",
+      "by": "the public libpng 1.2.8 source (SPEC-014 section 5)",
+      "why": "The published libpng 1.2.8 source (pngrutil.c), compiled with the PC build's flags and the C run-time library imported, gives this function's 65 bytes for png_get_uint_31 (addresses aside), and at no other address of the library's code (0x006B7000 to 0x006C6200)."
+    },
+    "pc:0x006C0520": {
+      "name": "png_crc_finish",
+      "by": "the public libpng 1.2.8 source (SPEC-014 section 5)",
+      "why": "The published libpng 1.2.8 source (pngrutil.c), compiled with the PC build's flags and the C run-time library imported, gives this function's 198 bytes for png_crc_finish (addresses aside), and at no other address of the library's code (0x006B7000 to 0x006C6200)."
+    },
+    "pc:0x006C05F0": {
+      "name": "png_handle_IHDR",
+      "by": "the public libpng 1.2.8 source (SPEC-014 section 5)",
+      "why": "The published libpng 1.2.8 source (pngrutil.c), compiled with the PC build's flags and the C run-time library imported, gives this function's 452 bytes for png_handle_IHDR (addresses aside), and at no other address of the library's code (0x006B7000 to 0x006C6200)."
+    },
+    "pc:0x006C07C0": {
+      "name": "png_handle_PLTE",
+      "by": "the public libpng 1.2.8 source (SPEC-014 section 5)",
+      "why": "The published libpng 1.2.8 source (pngrutil.c), compiled with the PC build's flags and the C run-time library imported, gives this function's 411 bytes for png_handle_PLTE (addresses aside), and at no other address of the library's code (0x006B7000 to 0x006C6200)."
+    },
+    "pc:0x006C0960": {
+      "name": "png_handle_IEND",
+      "by": "the public libpng 1.2.8 source (SPEC-014 section 5)",
+      "why": "The published libpng 1.2.8 source (pngrutil.c), compiled with the PC build's flags and the C run-time library imported, gives this function's 75 bytes for png_handle_IEND (addresses aside), and at no other address of the library's code (0x006B7000 to 0x006C6200)."
+    },
+    "pc:0x006C09B0": {
+      "name": "png_handle_gAMA",
+      "by": "the public libpng 1.2.8 source (SPEC-014 section 5)",
+      "why": "The published libpng 1.2.8 source (pngrutil.c), compiled with the PC build's flags and the C run-time library imported, gives this function's 378 bytes for png_handle_gAMA (addresses aside), and at no other address of the library's code (0x006B7000 to 0x006C6200)."
+    },
+    "pc:0x006C0B30": {
+      "name": "png_handle_sBIT",
+      "by": "the public libpng 1.2.8 source (SPEC-014 section 5)",
+      "why": "The published libpng 1.2.8 source (pngrutil.c), compiled with the PC build's flags and the C run-time library imported, gives this function's 374 bytes for png_handle_sBIT (addresses aside), and at no other address of the library's code (0x006B7000 to 0x006C6200)."
+    },
+    "pc:0x006C0CB0": {
+      "name": "png_handle_cHRM",
+      "by": "the public libpng 1.2.8 source (SPEC-014 section 5)",
+      "why": "The published libpng 1.2.8 source (pngrutil.c), compiled with the PC build's flags and the C run-time library imported, gives this function's 1311 bytes for png_handle_cHRM (addresses aside), and at no other address of the library's code (0x006B7000 to 0x006C6200)."
+    },
+    "pc:0x006C11D0": {
+      "name": "png_handle_sRGB",
+      "by": "the public libpng 1.2.8 source (SPEC-014 section 5)",
+      "why": "The published libpng 1.2.8 source (pngrutil.c), compiled with the PC build's flags and the C run-time library imported, gives this function's 502 bytes for png_handle_sRGB (addresses aside), and at no other address of the library's code (0x006B7000 to 0x006C6200)."
+    },
+    "pc:0x006C13D0": {
+      "name": "png_handle_iCCP",
+      "by": "the public libpng 1.2.8 source (SPEC-014 section 5)",
+      "why": "The published libpng 1.2.8 source (pngrutil.c), compiled with the PC build's flags and the C run-time library imported, gives this function's 433 bytes for png_handle_iCCP (addresses aside), and at no other address of the library's code (0x006B7000 to 0x006C6200)."
+    },
+    "pc:0x006C17E0": {
+      "name": "png_handle_tRNS",
+      "by": "the public libpng 1.2.8 source (SPEC-014 section 5)",
+      "why": "The published libpng 1.2.8 source (pngrutil.c), compiled with the PC build's flags and the C run-time library imported, gives this function's 602 bytes for png_handle_tRNS (addresses aside), and at no other address of the library's code (0x006B7000 to 0x006C6200)."
+    },
+    "pc:0x006C1A40": {
+      "name": "png_handle_bKGD",
+      "by": "the public libpng 1.2.8 source (SPEC-014 section 5)",
+      "why": "The published libpng 1.2.8 source (pngrutil.c), compiled with the PC build's flags and the C run-time library imported, gives this function's 536 bytes for png_handle_bKGD (addresses aside), and at no other address of the library's code (0x006B7000 to 0x006C6200)."
+    },
+    "pc:0x006C1C60": {
+      "name": "png_handle_hIST",
+      "by": "the public libpng 1.2.8 source (SPEC-014 section 5)",
+      "why": "The published libpng 1.2.8 source (pngrutil.c), compiled with the PC build's flags and the C run-time library imported, gives this function's 367 bytes for png_handle_hIST (addresses aside), and at no other address of the library's code (0x006B7000 to 0x006C6200)."
+    },
+    "pc:0x006C1DD0": {
+      "name": "png_handle_pHYs",
+      "by": "the public libpng 1.2.8 source (SPEC-014 section 5)",
+      "why": "The published libpng 1.2.8 source (pngrutil.c), compiled with the PC build's flags and the C run-time library imported, gives this function's 286 bytes for png_handle_pHYs (addresses aside), and at no other address of the library's code (0x006B7000 to 0x006C6200)."
+    },
+    "pc:0x006C1EF0": {
+      "name": "png_handle_oFFs",
+      "by": "the public libpng 1.2.8 source (SPEC-014 section 5)",
+      "why": "The published libpng 1.2.8 source (pngrutil.c), compiled with the PC build's flags and the C run-time library imported, gives this function's 287 bytes for png_handle_oFFs (addresses aside), and at no other address of the library's code (0x006B7000 to 0x006C6200)."
+    },
+    "pc:0x006C2010": {
+      "name": "png_handle_pCAL",
+      "by": "the public libpng 1.2.8 source (SPEC-014 section 5)",
+      "why": "The published libpng 1.2.8 source (pngrutil.c), compiled with the PC build's flags and the C run-time library imported, gives this function's 693 bytes for png_handle_pCAL (addresses aside), and at no other address of the library's code (0x006B7000 to 0x006C6200)."
+    },
+    "pc:0x006C22D0": {
+      "name": "png_handle_sCAL",
+      "by": "the public libpng 1.2.8 source (SPEC-014 section 5)",
+      "why": "The published libpng 1.2.8 source (pngrutil.c), compiled with the PC build's flags and the C run-time library imported, gives this function's 442 bytes for png_handle_sCAL (addresses aside), and at no other address of the library's code (0x006B7000 to 0x006C6200)."
+    },
+    "pc:0x006C2490": {
+      "name": "png_handle_tIME",
+      "by": "the public libpng 1.2.8 source (SPEC-014 section 5)",
+      "why": "The published libpng 1.2.8 source (pngrutil.c), compiled with the PC build's flags and the C run-time library imported, gives this function's 252 bytes for png_handle_tIME (addresses aside), and at no other address of the library's code (0x006B7000 to 0x006C6200)."
+    },
+    "pc:0x006C2590": {
+      "name": "png_handle_tEXt",
+      "by": "the public libpng 1.2.8 source (SPEC-014 section 5)",
+      "why": "The published libpng 1.2.8 source (pngrutil.c), compiled with the PC build's flags and the C run-time library imported, gives this function's 292 bytes for png_handle_tEXt (addresses aside), and at no other address of the library's code (0x006B7000 to 0x006C6200)."
+    },
+    "pc:0x006C26C0": {
+      "name": "png_handle_zTXt",
+      "by": "the public libpng 1.2.8 source (SPEC-014 section 5)",
+      "why": "The published libpng 1.2.8 source (pngrutil.c), compiled with the PC build's flags and the C run-time library imported, gives this function's 349 bytes for png_handle_zTXt (addresses aside), and at no other address of the library's code (0x006B7000 to 0x006C6200)."
+    },
+    "pc:0x006C2820": {
+      "name": "png_handle_unknown",
+      "by": "the public libpng 1.2.8 source (SPEC-014 section 5)",
+      "why": "The published libpng 1.2.8 source (pngrutil.c), compiled with the PC build's flags and the C run-time library imported, gives this function's 341 bytes for png_handle_unknown (addresses aside), and at no other address of the library's code (0x006B7000 to 0x006C6200)."
+    },
+    "pc:0x006C2980": {
+      "name": "png_read_finish_row",
+      "by": "the public libpng 1.2.8 source (SPEC-014 section 5)",
+      "why": "The published libpng 1.2.8 source (pngrutil.c), compiled with the PC build's flags and the C run-time library imported, gives this function's 762 bytes for png_read_finish_row (addresses aside), and at no other address of the library's code (0x006B7000 to 0x006C6200)."
+    },
+    "pc:0x006C2C80": {
+      "name": "zcalloc",
+      "by": "the public zlib 1.2.1 source (SPEC-014 section 5)",
+      "why": "The published zlib 1.2.1 source (zutil.c), compiled with the PC build's flags and the C run-time library imported, gives this function's 20 bytes for zcalloc (addresses aside), and at no other address of the library's code (0x006B7000 to 0x006C6200)."
+    },
+    "pc:0x006C2CA0": {
+      "name": "zcfree",
+      "by": "the public zlib 1.2.1 source (SPEC-014 section 5)",
+      "why": "The published zlib 1.2.1 source (zutil.c), compiled with the PC build's flags and the C run-time library imported, gives this function's 13 bytes for zcfree (addresses aside), and at no other address of the library's code (0x006B7000 to 0x006C6200)."
+    },
+    "pc:0x006C2CB0": {
+      "name": "inflate_fast",
+      "by": "the public zlib 1.2.1 source (SPEC-014 section 5)",
+      "why": "The published zlib 1.2.1 source (inffast.c), compiled with the PC build's flags and the C run-time library imported, gives this function's 1131 bytes for inflate_fast (addresses aside), and at no other address of the library's code (0x006B7000 to 0x006C6200)."
+    },
+    "pc:0x006C3120": {
+      "name": "inflate_table",
+      "by": "the public zlib 1.2.1 source (SPEC-014 section 5)",
+      "why": "The published zlib 1.2.1 source (inftrees.c), compiled with the PC build's flags and the C run-time library imported, gives this function's 1210 bytes for inflate_table (addresses aside), and at no other address of the library's code (0x006B7000 to 0x006C6200)."
+    },
+    "pc:0x006C35E0": {
+      "name": "adler32",
+      "by": "the public zlib 1.2.1 source (SPEC-014 section 5)",
+      "why": "The published zlib 1.2.1 source (adler32.c), compiled with the PC build's flags and the C run-time library imported, gives this function's 297 bytes for adler32 (addresses aside), and at no other address of the library's code (0x006B7000 to 0x006C6200)."
+    },
+    "pc:0x006C3710": {
+      "name": "png_set_bKGD",
+      "by": "the public libpng 1.2.8 source (SPEC-014 section 5)",
+      "why": "The published libpng 1.2.8 source (pngset.c), compiled with the PC build's flags and the C run-time library imported, gives this function's 48 bytes for png_set_bKGD (addresses aside), and at no other address of the library's code (0x006B7000 to 0x006C6200)."
+    },
+    "pc:0x006C3740": {
+      "name": "png_set_cHRM",
+      "by": "the public libpng 1.2.8 source (SPEC-014 section 5)",
+      "why": "The published libpng 1.2.8 source (pngset.c), compiled with the PC build's flags and the C run-time library imported, gives this function's 695 bytes for png_set_cHRM (addresses aside), and at no other address of the library's code (0x006B7000 to 0x006C6200)."
+    },
+    "pc:0x006C3A00": {
+      "name": "png_set_cHRM_fixed",
+      "by": "the public libpng 1.2.8 source (SPEC-014 section 5)",
+      "why": "The published libpng 1.2.8 source (pngset.c), compiled with the PC build's flags and the C run-time library imported, gives this function's 560 bytes for png_set_cHRM_fixed (addresses aside), and at no other address of the library's code (0x006B7000 to 0x006C6200)."
     },
     "pc:0x006C3C30": {
       "name": "png_set_gAMA",
@@ -278,15 +773,80 @@
       "by": "the public libpng 1.2.8 source (SPEC-014 section 5)",
       "why": "The matched PC code at 0x006C09B0 calls this address (at +0x16E) exactly where the same source text, verified on that function's Xbox twin, calls png_set_gAMA_fixed; this function's own Xbox twin 0x002CD390 carries the name."
     },
+    "pc:0x006C3D40": {
+      "name": "png_set_hIST",
+      "by": "the public libpng 1.2.8 source (SPEC-014 section 5)",
+      "why": "The published libpng 1.2.8 source (pngset.c), compiled with the PC build's flags and the C run-time library imported, gives this function's 188 bytes for png_set_hIST (addresses aside), and at no other address of the library's code (0x006B7000 to 0x006C6200)."
+    },
+    "pc:0x006C3E00": {
+      "name": "png_set_IHDR",
+      "by": "the public libpng 1.2.8 source (SPEC-014 section 5)",
+      "why": "The published libpng 1.2.8 source (pngset.c), compiled with the PC build's flags and the C run-time library imported, gives this function's 553 bytes for png_set_IHDR (addresses aside), and at no other address of the library's code (0x006B7000 to 0x006C6200)."
+    },
+    "pc:0x006C4030": {
+      "name": "png_set_oFFs",
+      "by": "the public libpng 1.2.8 source (SPEC-014 section 5)",
+      "why": "The published libpng 1.2.8 source (pngset.c), compiled with the PC build's flags and the C run-time library imported, gives this function's 50 bytes for png_set_oFFs (addresses aside), and at no other address of the library's code (0x006B7000 to 0x006C6200)."
+    },
+    "pc:0x006C4070": {
+      "name": "png_set_pCAL",
+      "by": "the public libpng 1.2.8 source (SPEC-014 section 5)",
+      "why": "The published libpng 1.2.8 source (pngset.c), compiled with the PC build's flags and the C run-time library imported, gives this function's 455 bytes for png_set_pCAL (addresses aside), and at no other address of the library's code (0x006B7000 to 0x006C6200)."
+    },
     "pc:0x006C4240": {
       "name": "png_set_sCAL",
       "by": "the public libpng 1.2.8 source (SPEC-014 section 5)",
       "why": "The matched PC code at 0x006C22D0 calls this address (at +0x185) exactly where the same source text, verified on that function's Xbox twin, calls png_set_sCAL; this function's own Xbox twin 0x002CD910 carries the name."
     },
+    "pc:0x006C4280": {
+      "name": "png_set_pHYs",
+      "by": "the public libpng 1.2.8 source (SPEC-014 section 5)",
+      "why": "The published libpng 1.2.8 source (pngset.c), compiled with the PC build's flags and the C run-time library imported, gives this function's 50 bytes for png_set_pHYs (addresses aside), and at no other address of the library's code (0x006B7000 to 0x006C6200)."
+    },
+    "pc:0x006C42C0": {
+      "name": "png_set_PLTE",
+      "by": "the public libpng 1.2.8 source (SPEC-014 section 5)",
+      "why": "The published libpng 1.2.8 source (pngset.c), compiled with the PC build's flags and the C run-time library imported, gives this function's 152 bytes for png_set_PLTE (addresses aside), and at no other address of the library's code (0x006B7000 to 0x006C6200)."
+    },
+    "pc:0x006C4360": {
+      "name": "png_set_sBIT",
+      "by": "the public libpng 1.2.8 source (SPEC-014 section 5)",
+      "why": "The published libpng 1.2.8 source (pngset.c), compiled with the PC build's flags and the C run-time library imported, gives this function's 40 bytes for png_set_sBIT (addresses aside), and at no other address of the library's code (0x006B7000 to 0x006C6200)."
+    },
     "pc:0x006C4390": {
       "name": "png_set_sRGB_gAMA_and_cHRM",
       "by": "the public libpng 1.2.8 source (SPEC-014 section 5)",
       "why": "The matched PC code at 0x006C11D0 calls this address (at +0x1EB) exactly where the same source text, verified on that function's Xbox twin, calls png_set_sRGB_gAMA_and_cHRM; this function's own Xbox twin 0x002CDA60 carries the name."
+    },
+    "pc:0x006C4470": {
+      "name": "png_set_iCCP",
+      "by": "the public libpng 1.2.8 source (SPEC-014 section 5)",
+      "why": "The published libpng 1.2.8 source (pngset.c), compiled with the PC build's flags and the C run-time library imported, gives this function's 297 bytes for png_set_iCCP (addresses aside), and at no other address of the library's code (0x006B7000 to 0x006C6200)."
+    },
+    "pc:0x006C45A0": {
+      "name": "png_set_text_2",
+      "by": "the public libpng 1.2.8 source (SPEC-014 section 5)",
+      "why": "The published libpng 1.2.8 source (pngset.c), compiled with the PC build's flags and the C run-time library imported, gives this function's 561 bytes for png_set_text_2 (addresses aside), and at no other address of the library's code (0x006B7000 to 0x006C6200)."
+    },
+    "pc:0x006C47E0": {
+      "name": "png_set_tIME",
+      "by": "the public libpng 1.2.8 source (SPEC-014 section 5)",
+      "why": "The published libpng 1.2.8 source (pngset.c), compiled with the PC build's flags and the C run-time library imported, gives this function's 49 bytes for png_set_tIME (addresses aside), and at no other address of the library's code (0x006B7000 to 0x006C6200)."
+    },
+    "pc:0x006C4820": {
+      "name": "png_set_tRNS",
+      "by": "the public libpng 1.2.8 source (SPEC-014 section 5)",
+      "why": "The published libpng 1.2.8 source (pngset.c), compiled with the PC build's flags and the C run-time library imported, gives this function's 169 bytes for png_set_tRNS (addresses aside), and at no other address of the library's code (0x006B7000 to 0x006C6200)."
+    },
+    "pc:0x006C48D0": {
+      "name": "png_set_sPLT",
+      "by": "the public libpng 1.2.8 source (SPEC-014 section 5)",
+      "why": "The published libpng 1.2.8 source (pngset.c), compiled with the PC build's flags and the C run-time library imported, gives this function's 381 bytes for png_set_sPLT (addresses aside), and at no other address of the library's code (0x006B7000 to 0x006C6200)."
+    },
+    "pc:0x006C4A50": {
+      "name": "png_set_unknown_chunks",
+      "by": "the public libpng 1.2.8 source (SPEC-014 section 5)",
+      "why": "The published libpng 1.2.8 source (pngset.c), compiled with the PC build's flags and the C run-time library imported, gives this function's 382 bytes for png_set_unknown_chunks (addresses aside), and at no other address of the library's code (0x006B7000 to 0x006C6200)."
     },
     "pc:0x006DD1E0": {
       "name": "core::ControllerInputPointDirectInput::GetRange",
