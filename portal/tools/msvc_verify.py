@@ -687,6 +687,7 @@ def same_code_there(coff: "CoffObject", sym, image, va: int) -> bool:
 
 _DTOR_TAILS = ("QAE@XZ", "UAE@XZ", "IAE@XZ", "MAE@XZ")      # public/virtual/protected: void __thiscall ~X()
 _DTOR_OF_ADDRESS_CLASS = re.compile(r"^\?\?1Class_([0-9A-Fa-f]{8})@(?:[A-Za-z_]\w*@)*@[QUIM]AE@XZ$")
+_CTOR_OF_ADDRESS_CLASS = re.compile(r"^\?\?0Class_([0-9A-Fa-f]{8})@(?:[A-Za-z_]\w*@)*@QAE@[A-Za-z0-9_@$?]*Z$")
 
 
 def destructor_named_for(name: str) -> Optional[int]:
@@ -696,6 +697,16 @@ def destructor_named_for(name: str) -> Optional[int]:
     like any other address-named call. A class named for another of its functions is simply not checked
     this way (the caller compares the address; a difference is not an error)."""
     m = _DTOR_OF_ADDRESS_CLASS.match(name)
+    return int(m.group(1), 16) if m else None
+
+
+def constructor_named_for(name: str) -> Optional[int]:
+    """The same for a constructor: `??0Class_0040E880@@QAE@XZ` is 0x0040E880. A constructor cannot carry a
+    `sub_` name either, so a class without type information may be called Class_<address of its constructor>
+    and a call to that constructor (any arguments) is then checked against the address. One class has one
+    name: where a file needs both its constructor and its destructor checked, the other one takes a
+    `decorated` name in reports/names.json."""
+    m = _CTOR_OF_ADDRESS_CLASS.match(name)
     return int(m.group(1), 16) if m else None
 
 
@@ -1192,6 +1203,8 @@ def compare_function(target: bytes, fn: ObjFunction, coff: CoffObject, fn_va: Op
                         verdict, why = "bad", (f"+0x{off:X}: '{import_named(sym.name)}' is imported here, but the "
                                                f"original uses the import slot of '{there}' (0x{sym_va_in_orig:08X})")
                 elif sym.section == 0 and destructor_named_for(sym.name) == sym_va_in_orig:
+                    verdict = "ok"
+                elif sym.section == 0 and constructor_named_for(sym.name) == sym_va_in_orig:
                     verdict = "ok"
                 elif sym.section == 0 and sym.name.startswith("_") and "@" not in sym.name \
                         and import_thunk_name(image, sym_va_in_orig):

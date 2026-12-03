@@ -186,6 +186,9 @@ Constructors and destructors:
   that class; or the class has no type information and is called `Class_<address of its destructor>`
   (`struct Class_004F8590 { ~Class_004F8590(); ... };` is checked against 0x004F8590). A `Class_` name
   made from another of the class's functions is not an error; that destructor call is just not checked.
+* A call to a **constructor** of a class without type information is checked the same way when the class
+  is called `Class_<address of its constructor>` (`struct Class_0040E880 { Class_0040E880(); ... };` is
+  checked against 0x0040E880, whatever the constructor's arguments).
 
 Two calls are checked by the registry instead of a name:
 

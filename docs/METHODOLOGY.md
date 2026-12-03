@@ -164,6 +164,10 @@ A submission counts only if all of the following hold:
      the address first stores a vtable whose type information names exactly the class written (a
      destructor of a class with virtual functions starts that way); or the class's name, when a class
      without type information is called `Class_<address of its destructor>` (`Class_004F8590`);
+   * a **constructor** cannot carry one either. A call to one is checked by a `decorated` name in
+     `reports/names.json`, or by the class's name when a class without type information is called
+     `Class_<address of its constructor>` (`Class_0040E880`); one class has one name, so a file that needs
+     both its constructor and its destructor checked gives the other a `decorated` name;
    * a small function the compiler writes itself and the same file defines (the destructor of a class
      that adds nothing to its base's, the out-of-line copy of an inline one) is checked by its code: the
      same bytes at the address, and everything it refers to tied the same way;
