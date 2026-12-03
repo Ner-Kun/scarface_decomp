@@ -2,6 +2,191 @@
   "schema": "scarface_names_v1",
   "note": "Names people worked out for functions that aren't matched yet. See docs/NAMES.md. Keys: version:address. Checked by portal/scripts/check_repo.py.",
   "names": {
+    "pc:0x0040F340": {
+      "name": "UpperBodyAnimStateCondition::UpperBodyAnimStateCondition",
+      "by": "the game's run-time type information, read by claude-fable-5-2 and checked in the code",
+      "why": "The create function of this class's factory (0x00410EE0, slot 7 of its vtable) calls it as the constructor of its new-expression, on memory fresh from operator new; the last vtable it stores (0x0072FC24) is the one the type information names UpperBodyAnimStateCondition."
+    },
+    "pc:0x0040F460": {
+      "name": "AreFeetOnGround::AreFeetOnGround",
+      "by": "the game's run-time type information, read by claude-fable-5-2 and checked in the code",
+      "why": "The create function of this class's factory (0x00593FB0, slot 7 of its vtable) calls it as the constructor of its new-expression, on memory fresh from operator new; the last vtable it stores (0x0072FC94) is the one the type information names AreFeetOnGround."
+    },
+    "pc:0x0040F490": {
+      "name": "DirectionalGetHitCondition::DirectionalGetHitCondition",
+      "by": "the game's run-time type information, read by claude-fable-5-2 and checked in the code",
+      "why": "The create function of this class's factory (0x00411B60, slot 7 of its vtable) calls it as the constructor of its new-expression, on memory fresh from operator new; the last vtable it stores (0x0072FCDC) is the one the type information names DirectionalGetHitCondition."
+    },
+    "pc:0x0040F4E0": {
+      "name": "MeleeAttackDirectionCondition::MeleeAttackDirectionCondition",
+      "by": "the game's run-time type information, read by claude-fable-5-2 and checked in the code",
+      "why": "The create function of this class's factory (0x00412060, slot 7 of its vtable) calls it as the constructor of its new-expression, on memory fresh from operator new; the last vtable it stores (0x0072FD24) is the one the type information names MeleeAttackDirectionCondition."
+    },
+    "pc:0x0040F530": {
+      "name": "MeleeGetHitDirectionCondition::MeleeGetHitDirectionCondition",
+      "by": "the game's run-time type information, read by claude-fable-5-2 and checked in the code",
+      "why": "The create function of this class's factory (0x004122E0, slot 7 of its vtable) calls it as the constructor of its new-expression, on memory fresh from operator new; the last vtable it stores (0x0072FD6C) is the one the type information names MeleeGetHitDirectionCondition."
+    },
+    "pc:0x0040F580": {
+      "name": "MeleeGetHitTypeCondition::MeleeGetHitTypeCondition",
+      "by": "the game's run-time type information, read by claude-fable-5-2 and checked in the code",
+      "why": "The create function of this class's factory (0x004121A0, slot 7 of its vtable) calls it as the constructor of its new-expression, on memory fresh from operator new; the last vtable it stores (0x0072FDB4) is the one the type information names MeleeGetHitTypeCondition."
+    },
+    "pc:0x0040F600": {
+      "name": "SpeedCondition::SpeedCondition",
+      "by": "the game's run-time type information, read by claude-fable-5-2 and checked in the code",
+      "why": "The create function of this class's factory (0x00412420, slot 7 of its vtable) calls it as the constructor of its new-expression, on memory fresh from operator new; the last vtable it stores (0x0072FDFC) is the one the type information names SpeedCondition."
+    },
+    "pc:0x0040F660": {
+      "name": "DistanceToTargetCondition::DistanceToTargetCondition",
+      "by": "the game's run-time type information, read by claude-fable-5-2 and checked in the code",
+      "why": "The create function of this class's factory (0x00411CA0, slot 7 of its vtable) calls it as the constructor of its new-expression, on memory fresh from operator new; the last vtable it stores (0x0072FE44) is the one the type information names DistanceToTargetCondition."
+    },
+    "pc:0x0040F6C0": {
+      "name": "WeaponGroupCondition::WeaponGroupCondition",
+      "by": "the game's run-time type information, read by claude-fable-5-2 and checked in the code",
+      "why": "The create function of this class's factory (0x00411DE0, slot 7 of its vtable) calls it as the constructor of its new-expression, on memory fresh from operator new; the last vtable it stores (0x0072FE8C) is the one the type information names WeaponGroupCondition."
+    },
+    "pc:0x0040F6F0": {
+      "name": "AnimationStateCondition::AnimationStateCondition",
+      "by": "the game's run-time type information, read by claude-fable-5-2 and checked in the code",
+      "why": "The create function of this class's factory (0x00410DA0, slot 7 of its vtable) calls it as the constructor of its new-expression, on memory fresh from operator new; the last vtable it stores (0x0072FED4) is the one the type information names AnimationStateCondition."
+    },
+    "pc:0x0040F7F0": {
+      "name": "CharacterTypeCondition::CharacterTypeCondition",
+      "by": "the game's run-time type information, read by claude-fable-5-2 and checked in the code",
+      "why": "The create function of this class's factory (0x00411020, slot 7 of its vtable) calls it as the constructor of its new-expression, on memory fresh from operator new; the last vtable it stores (0x0072FF1C) is the one the type information names CharacterTypeCondition."
+    },
+    "pc:0x0040F8C0": {
+      "name": "LocomotionTypeCondition::LocomotionTypeCondition",
+      "by": "the game's run-time type information, read by claude-fable-5-2 and checked in the code",
+      "why": "The create function of this class's factory (0x00411160, slot 7 of its vtable) calls it as the constructor of its new-expression, on memory fresh from operator new; the last vtable it stores (0x0072FF64) is the one the type information names LocomotionTypeCondition."
+    },
+    "pc:0x0040F9C0": {
+      "name": "ConversationTypeCondition::ConversationTypeCondition",
+      "by": "the game's run-time type information, read by claude-fable-5-2 and checked in the code",
+      "why": "The create function of this class's factory (0x004112A0, slot 7 of its vtable) calls it as the constructor of its new-expression, on memory fresh from operator new; the last vtable it stores (0x0072FFAC) is the one the type information names ConversationTypeCondition."
+    },
+    "pc:0x0040FA90": {
+      "name": "AlertStatusCondition::AlertStatusCondition",
+      "by": "the game's run-time type information, read by claude-fable-5-2 and checked in the code",
+      "why": "The create function of this class's factory (0x004113E0, slot 7 of its vtable) calls it as the constructor of its new-expression, on memory fresh from operator new; the last vtable it stores (0x0072FFF4) is the one the type information names AlertStatusCondition."
+    },
+    "pc:0x0040FB80": {
+      "name": "IsInjuredCondition::IsInjuredCondition",
+      "by": "the game's run-time type information, read by claude-fable-5-2 and checked in the code",
+      "why": "The create function of this class's factory (0x004117A0, slot 7 of its vtable) calls it as the constructor of its new-expression, on memory fresh from operator new; the last vtable it stores (0x0073003C) is the one the type information names IsInjuredCondition."
+    },
+    "pc:0x0040FBB0": {
+      "name": "IsWeaponRaised::IsWeaponRaised",
+      "by": "the game's run-time type information, read by claude-fable-5-2 and checked in the code",
+      "why": "The create function of this class's factory (0x004118E0, slot 7 of its vtable) calls it as the constructor of its new-expression, on memory fresh from operator new; the last vtable it stores (0x00730084) is the one the type information names IsWeaponRaised."
+    },
+    "pc:0x0040FBE0": {
+      "name": "IsRageMode::IsRageMode",
+      "by": "the game's run-time type information, read by claude-fable-5-2 and checked in the code",
+      "why": "The create function of this class's factory (0x00411A20, slot 7 of its vtable) calls it as the constructor of its new-expression, on memory fresh from operator new; the last vtable it stores (0x007300CC) is the one the type information names IsRageMode."
+    },
+    "pc:0x0040FC40": {
+      "name": "IsCrouchingCondition::IsCrouchingCondition",
+      "by": "the game's run-time type information, read by claude-fable-5-2 and checked in the code",
+      "why": "The create function of this class's factory (0x00411520, slot 7 of its vtable) calls it as the constructor of its new-expression, on memory fresh from operator new; the last vtable it stores (0x00730114) is the one the type information names IsCrouchingCondition."
+    },
+    "pc:0x0040FC70": {
+      "name": "IsCrouchRunCondition::IsCrouchRunCondition",
+      "by": "the game's run-time type information, read by claude-fable-5-2 and checked in the code",
+      "why": "The create function of this class's factory (0x00411660, slot 7 of its vtable) calls it as the constructor of its new-expression, on memory fresh from operator new; the last vtable it stores (0x0073015C) is the one the type information names IsCrouchRunCondition."
+    },
+    "pc:0x0040FCA0": {
+      "name": "ButtonEventCondition::ButtonEventCondition",
+      "by": "the game's run-time type information, read by claude-fable-5-2 and checked in the code",
+      "why": "The create function of this class's factory (0x00411F20, slot 7 of its vtable) calls it as the constructor of its new-expression, on memory fresh from operator new; the last vtable it stores (0x007301A4) is the one the type information names ButtonEventCondition."
+    },
+    "pc:0x0041B8B0": {
+      "name": "Animation360Track::Animation360Track",
+      "by": "the game's run-time type information, read by claude-fable-5-2 and checked in the code",
+      "why": "The create function of this class's factory (0x004126A0, slot 7 of its vtable) calls it as the constructor of its new-expression, on memory fresh from operator new; the last vtable it stores (0x0073123C) is the one the type information names Animation360Track."
+    },
+    "pc:0x0041BAF0": {
+      "name": "AnimationTrack::AnimationTrack",
+      "by": "the game's run-time type information, read by claude-fable-5-2 and checked in the code",
+      "why": "The create function of this class's factory (0x00412560, slot 7 of its vtable) calls it as the constructor of its new-expression, on memory fresh from operator new; the last vtable it stores (0x0073135C) is the one the type information names AnimationTrack."
+    },
+    "pc:0x0041C1C0": {
+      "name": "AnimationRetargetingTrack::AnimationRetargetingTrack",
+      "by": "the game's run-time type information, read by claude-fable-5-2 and checked in the code",
+      "why": "The create function of this class's factory (0x00412F60, slot 7 of its vtable) calls it as the constructor of its new-expression, on memory fresh from operator new; the last vtable it stores (0x007315DC) is the one the type information names AnimationRetargetingTrack."
+    },
+    "pc:0x0041C600": {
+      "name": "AnimationRewinderTrack::AnimationRewinderTrack",
+      "by": "the game's run-time type information, read by claude-fable-5-2 and checked in the code",
+      "why": "The create function of this class's factory (0x004127E0, slot 7 of its vtable) calls it as the constructor of its new-expression, on memory fresh from operator new; the last vtable it stores (0x00731794) is the one the type information names AnimationRewinderTrack."
+    },
+    "pc:0x0041C840": {
+      "name": "BlendTrack::BlendTrack",
+      "by": "the game's run-time type information, read by claude-fable-5-2 and checked in the code",
+      "why": "The create function of this class's factory (0x00412A60, slot 7 of its vtable) calls it as the constructor of its new-expression, on memory fresh from operator new; the last vtable it stores (0x0073188C) is the one the type information names BlendTrack."
+    },
+    "pc:0x0041C9E0": {
+      "name": "CameraShakeTrack::CameraShakeTrack",
+      "by": "the game's run-time type information, read by claude-fable-5-2 and checked in the code",
+      "why": "The create function of this class's factory (0x00413960, slot 7 of its vtable) calls it as the constructor of its new-expression, on memory fresh from operator new; the last vtable it stores (0x007319BC) is the one the type information names CameraShakeTrack."
+    },
+    "pc:0x0041CC90": {
+      "name": "JointCollisionTrack::JointCollisionTrack",
+      "by": "the game's run-time type information, read by claude-fable-5-2 and checked in the code",
+      "why": "The create function of this class's factory (0x00412BA0, slot 7 of its vtable) calls it as the constructor of its new-expression, on memory fresh from operator new; the last vtable it stores (0x00731ABC) is the one the type information names JointCollisionTrack."
+    },
+    "pc:0x0041D090": {
+      "name": "DismemberTrack::DismemberTrack",
+      "by": "the game's run-time type information, read by claude-fable-5-2 and checked in the code",
+      "why": "The create function of this class's factory (0x004130A0, slot 7 of its vtable) calls it as the constructor of its new-expression, on memory fresh from operator new; the last vtable it stores (0x00731C04) is the one the type information names DismemberTrack."
+    },
+    "pc:0x0041D620": {
+      "name": "DramaticCameraTrack::DramaticCameraTrack",
+      "by": "the game's run-time type information, read by claude-fable-5-2 and checked in the code",
+      "why": "The create function of this class's factory (0x00413AA0, slot 7 of its vtable) calls it as the constructor of its new-expression, on memory fresh from operator new; the last vtable it stores (0x00731D84) is the one the type information names DramaticCameraTrack."
+    },
+    "pc:0x0041DF50": {
+      "name": "ExitConditionTrack::ExitConditionTrack",
+      "by": "the game's run-time type information, read by claude-fable-5-2 and checked in the code",
+      "why": "The create function of this class's factory (0x00413320, slot 7 of its vtable) calls it as the constructor of its new-expression, on memory fresh from operator new; the last vtable it stores (0x00731FCC) is the one the type information names ExitConditionTrack."
+    },
+    "pc:0x0041E390": {
+      "name": "LayeredAnimationTrack::LayeredAnimationTrack",
+      "by": "the game's run-time type information, read by claude-fable-5-2 and checked in the code",
+      "why": "The create function of this class's factory (0x00412920, slot 7 of its vtable) calls it as the constructor of its new-expression, on memory fresh from operator new; the last vtable it stores (0x00732124) is the one the type information names LayeredAnimationTrack."
+    },
+    "pc:0x0041E710": {
+      "name": "LocomotionAnimDataTrack::LocomotionAnimDataTrack",
+      "by": "the game's run-time type information, read by claude-fable-5-2 and checked in the code",
+      "why": "The create function of this class's factory (0x00412E20, slot 7 of its vtable) calls it as the constructor of its new-expression, on memory fresh from operator new; the last vtable it stores (0x007322A4) is the one the type information names LocomotionAnimDataTrack."
+    },
+    "pc:0x0041E8F0": {
+      "name": "LocomotionTrack::LocomotionTrack",
+      "by": "the game's run-time type information, read by claude-fable-5-2 and checked in the code",
+      "why": "The create function of this class's factory (0x00412CE0, slot 7 of its vtable) calls it as the constructor of its new-expression, on memory fresh from operator new; the last vtable it stores (0x007323C4) is the one the type information names LocomotionTrack."
+    },
+    "pc:0x0041EC40": {
+      "name": "ExecScriptFunctionTrack::ExecScriptFunctionTrack",
+      "by": "the game's run-time type information, read by claude-fable-5-2 and checked in the code",
+      "why": "The create function of this class's factory (0x004131E0, slot 7 of its vtable) calls it as the constructor of its new-expression, on memory fresh from operator new; the last vtable it stores (0x00732504) is the one the type information names ExecScriptFunctionTrack."
+    },
+    "pc:0x0041ED50": {
+      "name": "SoundPlayTrack::SoundPlayTrack",
+      "by": "the game's run-time type information, read by claude-fable-5-2 and checked in the code",
+      "why": "The create function of this class's factory (0x004135A0, slot 7 of its vtable) calls it as the constructor of its new-expression, on memory fresh from operator new; the last vtable it stores (0x007325DC) is the one the type information names SoundPlayTrack."
+    },
+    "pc:0x0041EE80": {
+      "name": "SoundCueTrack::SoundCueTrack",
+      "by": "the game's run-time type information, read by claude-fable-5-2 and checked in the code",
+      "why": "The create function of this class's factory (0x00413460, slot 7 of its vtable) calls it as the constructor of its new-expression, on memory fresh from operator new; the last vtable it stores (0x00732664) is the one the type information names SoundCueTrack."
+    },
+    "pc:0x0041F570": {
+      "name": "TargetAnimationTrack::TargetAnimationTrack",
+      "by": "the game's run-time type information, read by claude-fable-5-2 and checked in the code",
+      "why": "The create function of this class's factory (0x00413820, slot 7 of its vtable) calls it as the constructor of its new-expression, on memory fresh from operator new; the last vtable it stores (0x007328BC) is the one the type information names TargetAnimationTrack."
+    },
     "pc:0x00434950": {
       "name": "FightAction::FightAction",
       "by": "the game's run-time type information, read by claude-fable-5-2 and checked in the code",
@@ -17,11 +202,184 @@
       "by": "Read from the code (Claude (AI), for RRutherrfordd)",
       "why": "Eighteen bytes: when its one argument is not null it jumps to 0x006DC520 (the heap's free) with it, else it returns: the game's operator delete. Its Xbox twin 0x00027600 carries the same name."
     },
+    "pc:0x00444D00": {
+      "name": "ScriptObject::ScriptObject",
+      "by": "the game's run-time type information, read by claude-fable-5-2 and checked in the code",
+      "why": "The last vtable it stores is the one the type information names ScriptObject, and the constructors of the classes derived from it (0x00615440 and its look-alikes) call it first, with their own two arguments, before storing their own vtable. The two argument types in the compiled name are stand-ins (int, int).",
+      "decorated": "??0ScriptObject@@QAE@HH@Z"
+    },
     "pc:0x00488200": {
       "name": "CScript::RegisteredFunction::RegisteredFunction",
       "decorated": "??0RegisteredFunction@CScript@@QAE@H@Z",
       "by": "the game's run-time type information, read by claude-fable-5-2 and checked in the code",
       "why": "It stores the vtable 0x007399C8, whose type information names CScript::RegisteredFunction, clears +0x04 and +0x0A, keeps its one argument (a count; 0 when not positive) in the byte at +0x08 and returns this: the constructor that takes the number of arguments. The constructors of CScript::Function0 to Function8 and Method0 to Method8 call it with that number (0x0041FB90 and 80 like it). The argument is written as int."
+    },
+    "pc:0x00593340": {
+      "name": "DamageJointCondition::DamageJointCondition",
+      "by": "the game's run-time type information, read by claude-fable-5-2 and checked in the code",
+      "why": "The create function of this class's factory (0x00593E70, slot 7 of its vtable) calls it as the constructor of its new-expression, on memory fresh from operator new; the last vtable it stores (0x0074A3FC) is the one the type information names DamageJointCondition."
+    },
+    "pc:0x00593390": {
+      "name": "IsMainCharacterCondition::IsMainCharacterCondition",
+      "by": "the game's run-time type information, read by claude-fable-5-2 and checked in the code",
+      "why": "The create function of this class's factory (0x005940F0, slot 7 of its vtable) calls it as the constructor of its new-expression, on memory fresh from operator new; the last vtable it stores (0x0074A444) is the one the type information names IsMainCharacterCondition."
+    },
+    "pc:0x005933C0": {
+      "name": "IsFemaleCharacterCondition::IsFemaleCharacterCondition",
+      "by": "the game's run-time type information, read by claude-fable-5-2 and checked in the code",
+      "why": "The create function of this class's factory (0x00594230, slot 7 of its vtable) calls it as the constructor of its new-expression, on memory fresh from operator new; the last vtable it stores (0x0074A48C) is the one the type information names IsFemaleCharacterCondition."
+    },
+    "pc:0x005933F0": {
+      "name": "WeaponCondition::WeaponCondition",
+      "by": "the game's run-time type information, read by claude-fable-5-2 and checked in the code",
+      "why": "The create function of this class's factory (0x00594370, slot 7 of its vtable) calls it as the constructor of its new-expression, on memory fresh from operator new; the last vtable it stores (0x0074A4D4) is the one the type information names WeaponCondition."
+    },
+    "pc:0x00593440": {
+      "name": "DamageWeaponCondition::DamageWeaponCondition",
+      "by": "the game's run-time type information, read by claude-fable-5-2 and checked in the code",
+      "why": "The create function of this class's factory (0x005944B0, slot 7 of its vtable) calls it as the constructor of its new-expression, on memory fresh from operator new; the last vtable it stores (0x0074A51C) is the one the type information names DamageWeaponCondition."
+    },
+    "pc:0x00593490": {
+      "name": "CheckCameraCondition::CheckCameraCondition",
+      "by": "the game's run-time type information, read by claude-fable-5-2 and checked in the code",
+      "why": "The create function of this class's factory (0x005945F0, slot 7 of its vtable) calls it as the constructor of its new-expression, on memory fresh from operator new; the last vtable it stores (0x0074A564) is the one the type information names CheckCameraCondition."
+    },
+    "pc:0x005976F0": {
+      "name": "NISCharacterDamageTrack::NISCharacterDamageTrack",
+      "by": "the game's run-time type information, read by claude-fable-5-2 and checked in the code",
+      "why": "The create function of this class's factory (0x00594C30, slot 7 of its vtable) calls it as the constructor of its new-expression, on memory fresh from operator new; the last vtable it stores (0x0074AECC) is the one the type information names NISCharacterDamageTrack."
+    },
+    "pc:0x00597820": {
+      "name": "NISVehiclePropertyTrack::NISVehiclePropertyTrack",
+      "by": "the game's run-time type information, read by claude-fable-5-2 and checked in the code",
+      "why": "The create function of this class's factory (0x005967B0, slot 7 of its vtable) calls it as the constructor of its new-expression, on memory fresh from operator new; the last vtable it stores (0x0074AF54) is the one the type information names NISVehiclePropertyTrack."
+    },
+    "pc:0x00597940": {
+      "name": "NISFadeTrack::NISFadeTrack",
+      "by": "the game's run-time type information, read by claude-fable-5-2 and checked in the code",
+      "why": "The create function of this class's factory (0x00595770, slot 7 of its vtable) calls it as the constructor of its new-expression, on memory fresh from operator new; the last vtable it stores (0x0074AFDC) is the one the type information names NISFadeTrack."
+    },
+    "pc:0x005979E0": {
+      "name": "NISCharacterEffectTrack::NISCharacterEffectTrack",
+      "by": "the game's run-time type information, read by claude-fable-5-2 and checked in the code",
+      "why": "The create function of this class's factory (0x00594D70, slot 7 of its vtable) calls it as the constructor of its new-expression, on memory fresh from operator new; the last vtable it stores (0x0074B064) is the one the type information names NISCharacterEffectTrack."
+    },
+    "pc:0x00597B30": {
+      "name": "NISCharacterAttachTrack::NISCharacterAttachTrack",
+      "by": "the game's run-time type information, read by claude-fable-5-2 and checked in the code",
+      "why": "The create function of this class's factory (0x005949B0, slot 7 of its vtable) calls it as the constructor of its new-expression, on memory fresh from operator new; the last vtable it stores (0x0074B0EC) is the one the type information names NISCharacterAttachTrack."
+    },
+    "pc:0x00597D70": {
+      "name": "NISStatePropStateTrack::NISStatePropStateTrack",
+      "by": "the game's run-time type information, read by claude-fable-5-2 and checked in the code",
+      "why": "The create function of this class's factory (0x00596030, slot 7 of its vtable) calls it as the constructor of its new-expression, on memory fresh from operator new; the last vtable it stores (0x0074B1FC) is the one the type information names NISStatePropStateTrack."
+    },
+    "pc:0x00597EA0": {
+      "name": "NISCharacterVisibilityTrack::NISCharacterVisibilityTrack",
+      "by": "the game's run-time type information, read by claude-fable-5-2 and checked in the code",
+      "why": "The create function of this class's factory (0x00595130, slot 7 of its vtable) calls it as the constructor of its new-expression, on memory fresh from operator new; the last vtable it stores (0x0074B284) is the one the type information names NISCharacterVisibilityTrack."
+    },
+    "pc:0x00597FC0": {
+      "name": "NISWeaponAttachTrack::NISWeaponAttachTrack",
+      "by": "the game's run-time type information, read by claude-fable-5-2 and checked in the code",
+      "why": "The create function of this class's factory (0x005968F0, slot 7 of its vtable) calls it as the constructor of its new-expression, on memory fresh from operator new; the last vtable it stores (0x0074B30C) is the one the type information names NISWeaponAttachTrack."
+    },
+    "pc:0x005980F0": {
+      "name": "NISWeaponFireTrack::NISWeaponFireTrack",
+      "by": "the game's run-time type information, read by claude-fable-5-2 and checked in the code",
+      "why": "The create function of this class's factory (0x00596A30, slot 7 of its vtable) calls it as the constructor of its new-expression, on memory fresh from operator new; the last vtable it stores (0x0074B394) is the one the type information names NISWeaponFireTrack."
+    },
+    "pc:0x00598350": {
+      "name": "NISRenderableAnimationTrack::NISRenderableAnimationTrack",
+      "by": "the game's run-time type information, read by claude-fable-5-2 and checked in the code",
+      "why": "The create function of this class's factory (0x005959F0, slot 7 of its vtable) calls it as the constructor of its new-expression, on memory fresh from operator new; the last vtable it stores (0x0074B4A4) is the one the type information names NISRenderableAnimationTrack."
+    },
+    "pc:0x00598480": {
+      "name": "NISVehicleAnimationTrack::NISVehicleAnimationTrack",
+      "by": "the game's run-time type information, read by claude-fable-5-2 and checked in the code",
+      "why": "The create function of this class's factory (0x00596670, slot 7 of its vtable) calls it as the constructor of its new-expression, on memory fresh from operator new; the last vtable it stores (0x0074B52C) is the one the type information names NISVehicleAnimationTrack."
+    },
+    "pc:0x005985B0": {
+      "name": "NISActivateVehicleTrack::NISActivateVehicleTrack",
+      "by": "the game's run-time type information, read by claude-fable-5-2 and checked in the code",
+      "why": "The create function of this class's factory (0x00594730, slot 7 of its vtable) calls it as the constructor of its new-expression, on memory fresh from operator new; the last vtable it stores (0x0074B5B4) is the one the type information names NISActivateVehicleTrack."
+    },
+    "pc:0x005986D0": {
+      "name": "NISObjectPositionTrack::NISObjectPositionTrack",
+      "by": "the game's run-time type information, read by claude-fable-5-2 and checked in the code",
+      "why": "The create function of this class's factory (0x005958B0, slot 7 of its vtable) calls it as the constructor of its new-expression, on memory fresh from operator new; the last vtable it stores (0x0074B63C) is the one the type information names NISObjectPositionTrack."
+    },
+    "pc:0x005987F0": {
+      "name": "NISCharacterAnimationTrack::NISCharacterAnimationTrack",
+      "by": "the game's run-time type information, read by claude-fable-5-2 and checked in the code",
+      "why": "The create function of this class's factory (0x00594AF0, slot 7 of its vtable) calls it as the constructor of its new-expression, on memory fresh from operator new; the last vtable it stores (0x0074B6C4) is the one the type information names NISCharacterAnimationTrack."
+    },
+    "pc:0x00598920": {
+      "name": "NISSwapModelTrack::NISSwapModelTrack",
+      "by": "the game's run-time type information, read by claude-fable-5-2 and checked in the code",
+      "why": "The create function of this class's factory (0x00596530, slot 7 of its vtable) calls it as the constructor of its new-expression, on memory fresh from operator new; the last vtable it stores (0x0074B74C) is the one the type information names NISSwapModelTrack."
+    },
+    "pc:0x00598A60": {
+      "name": "NISExpAnimationTrack::NISExpAnimationTrack",
+      "by": "the game's run-time type information, read by claude-fable-5-2 and checked in the code",
+      "why": "The create function of this class's factory (0x00595630, slot 7 of its vtable) calls it as the constructor of its new-expression, on memory fresh from operator new; the last vtable it stores (0x0074B7D4) is the one the type information names NISExpAnimationTrack."
+    },
+    "pc:0x00598CB0": {
+      "name": "NISCameraAnimationTrack::NISCameraAnimationTrack",
+      "by": "the game's run-time type information, read by claude-fable-5-2 and checked in the code",
+      "why": "The create function of this class's factory (0x00594870, slot 7 of its vtable) calls it as the constructor of its new-expression, on memory fresh from operator new; the last vtable it stores (0x0074B8E4) is the one the type information names NISCameraAnimationTrack."
+    },
+    "pc:0x00598D90": {
+      "name": "NISDeleteCharacterTrack::NISDeleteCharacterTrack",
+      "by": "the game's run-time type information, read by claude-fable-5-2 and checked in the code",
+      "why": "The create function of this class's factory (0x00595270, slot 7 of its vtable) calls it as the constructor of its new-expression, on memory fresh from operator new; the last vtable it stores (0x0074B96C) is the one the type information names NISDeleteCharacterTrack."
+    },
+    "pc:0x00598E90": {
+      "name": "NISDeleteScriptObjectTrack::NISDeleteScriptObjectTrack",
+      "by": "the game's run-time type information, read by claude-fable-5-2 and checked in the code",
+      "why": "The create function of this class's factory (0x005953B0, slot 7 of its vtable) calls it as the constructor of its new-expression, on memory fresh from operator new; the last vtable it stores (0x0074B9F4) is the one the type information names NISDeleteScriptObjectTrack."
+    },
+    "pc:0x00598F70": {
+      "name": "NISCharacterPositionTrack::NISCharacterPositionTrack",
+      "by": "the game's run-time type information, read by claude-fable-5-2 and checked in the code",
+      "why": "The create function of this class's factory (0x00594EB0, slot 7 of its vtable) calls it as the constructor of its new-expression, on memory fresh from operator new; the last vtable it stores (0x0074BA7C) is the one the type information names NISCharacterPositionTrack."
+    },
+    "pc:0x005990D0": {
+      "name": "NISHoldCameraPositionTrack::NISHoldCameraPositionTrack",
+      "by": "the game's run-time type information, read by claude-fable-5-2 and checked in the code",
+      "why": "The create function of this class's factory (0x00594FF0, slot 7 of its vtable) calls it as the constructor of its new-expression, on memory fresh from operator new; the last vtable it stores (0x0074BB04) is the one the type information names NISHoldCameraPositionTrack."
+    },
+    "pc:0x00599280": {
+      "name": "NISSequencePlayTrack::NISSequencePlayTrack",
+      "by": "the game's run-time type information, read by claude-fable-5-2 and checked in the code",
+      "why": "The create function of this class's factory (0x005962B0, slot 7 of its vtable) calls it as the constructor of its new-expression, on memory fresh from operator new; the last vtable it stores (0x0074BC9C) is the one the type information names NISSequencePlayTrack."
+    },
+    "pc:0x005993D0": {
+      "name": "NISDriveWorldStreamerTrack::NISDriveWorldStreamerTrack",
+      "by": "the game's run-time type information, read by claude-fable-5-2 and checked in the code",
+      "why": "The create function of this class's factory (0x005954F0, slot 7 of its vtable) calls it as the constructor of its new-expression, on memory fresh from operator new; the last vtable it stores (0x0074BDAC) is the one the type information names NISDriveWorldStreamerTrack."
+    },
+    "pc:0x005998F0": {
+      "name": "NISSequenceCueTrack::NISSequenceCueTrack",
+      "by": "the game's run-time type information, read by claude-fable-5-2 and checked in the code",
+      "why": "The create function of this class's factory (0x00596170, slot 7 of its vtable) calls it as the constructor of its new-expression, on memory fresh from operator new; the last vtable it stores (0x0074BC14) is the one the type information names NISSequenceCueTrack."
+    },
+    "pc:0x005999A0": {
+      "name": "NISSequenceBranchTrack::NISSequenceBranchTrack",
+      "by": "the game's run-time type information, read by claude-fable-5-2 and checked in the code",
+      "why": "The create function of this class's factory (0x00595EF0, slot 7 of its vtable) calls it as the constructor of its new-expression, on memory fresh from operator new; the last vtable it stores (0x0074BD24) is the one the type information names NISSequenceBranchTrack."
+    },
+    "pc:0x00643850": {
+      "name": "fight::ParamValueString::ParamValueString",
+      "by": "the game's run-time type information, read by claude-fable-5-2 and checked in the code",
+      "why": "Eighteen bytes: it stores the vtable the type information names fight::ParamValueString and keeps its one argument; the constructor of every fight::ParamString<...> (0x0040FCF0 and its look-alikes) calls it first with its own first argument. The argument type in the compiled name is a stand-in (int).",
+      "decorated": "??0ParamValueString@fight@@QAE@H@Z"
+    },
+    "pc:0x00643930": {
+      "name": "fight::ParamValueEnum::ParamValueEnum",
+      "by": "the game's run-time type information, read by claude-fable-5-2 and checked in the code",
+      "why": "Eighteen bytes: it stores the vtable the type information names fight::ParamValueEnum and keeps its one argument; the constructor of every fight::ParamEnumConstList<...> (0x0040FD10 and its look-alikes) calls it first with its own first argument. The argument type in the compiled name is a stand-in (int).",
+      "decorated": "??0ParamValueEnum@fight@@QAE@H@Z"
     },
     "pc:0x0064BAE0": {
       "name": "pure3d::d3dContext::SetStencilOp",
@@ -867,6 +1225,30 @@
       "name": "OperatorNew_Lib",
       "by": "Read from the code (Claude (AI), for RRutherrfordd)",
       "why": "Five bytes that jump straight to OperatorNew (0x0043CE00): the engine libraries' own entry to operator new. Its Xbox twin 0x0023F760 carries the same name."
+    },
+    "pc:0x006EC7A0": {
+      "name": "om::MetaTypeBase::OperatorNew",
+      "by": "Read from the code (Claude (AI), for RRutherrfordd)",
+      "why": "Thirteen bytes: it puts the allocator object 0x007F64D8 in front of its one argument (the size) and jumps to the allocation function 0x006EE870. The create functions of the om::MetaType<...> records (0x00480C30 and its look-alikes) call it with the record's size, 0x58, right before the constructor 0x006ECAC0, and their clean-up code hands the block to 0x006EC7B0: the operator new of the records' common base, the only class they share.",
+      "decorated": "??2MetaTypeBase@om@@SAPAXI@Z"
+    },
+    "pc:0x006EC7B0": {
+      "name": "om::MetaTypeBase::OperatorDelete",
+      "by": "Read from the code (Claude (AI), for RRutherrfordd)",
+      "why": "Nineteen bytes: it calls the free function 0x006EE890 with the allocator object 0x007F64D8 and its one argument (the block). The clean-up code of every `new om::MetaType<...>` calls it when the constructor fails: the operator delete that goes with 0x006EC7A0.",
+      "decorated": "??3MetaTypeBase@om@@SAXPAX@Z"
+    },
+    "pc:0x006ECAC0": {
+      "name": "om::MetaTypeBase::MetaTypeBase",
+      "by": "the game's run-time type information, read by claude-fable-5-2 and checked in the code",
+      "why": "The first thing it does is store the vtable 0x00772564, which the type information names om::MetaTypeBase, and every om::MetaType<...> record is built by calling it with two arguments before the record's own vtable is stored. The two argument types in the compiled name are stand-ins (int, int).",
+      "decorated": "??0MetaTypeBase@om@@QAE@HH@Z"
+    },
+    "pc:0x006ED350": {
+      "name": "om::EntityTypeBase::EntityTypeBase",
+      "by": "the game's run-time type information, read by claude-fable-5-2 and checked in the code",
+      "why": "The only vtable it stores is 0x007725AC, which the type information names om::EntityTypeBase, and the constructor of every om::EntityType<...> (0x00481610 and its look-alikes) calls it first, with its own four arguments, before storing its own vtable. The four argument types in the compiled name are stand-ins (int).",
+      "decorated": "??0EntityTypeBase@om@@QAE@HHHH@Z"
     },
     "pc:0x0070297C": {
       "name": "_ftol2",
