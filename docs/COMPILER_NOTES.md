@@ -203,6 +203,18 @@ where the vector is then passed **by value** the caller copies through the retur
 `Vector t; g(n, f(t, argv[2]), a, b);`. The reference-returning calls are made first, right to left, before the other
 arguments are evaluated. `Vector p; f(p, text); p.y = ..; o->Set(p, a, b, flag);` copies from the local instead.
 
+## PC build: carrying a verified Xbox twin over (Lane B, 165 functions)
+
+Measured by the implementer on 165 PC functions written from the verified source of their Xbox twins
+(`reports/pairing_xb_pc.json`), each checked again by the examiner with every address tied.
+
+| The game has | The source is |
+| :--- | :--- |
+| `call dword ptr [slot]` (6 bytes) where the Xbox twin has a 5-byte `call` to its own copy of the C run-time library | The PC build imports the C run-time library (`MSVCR71.dll`): `extern "C" __declspec(dllimport) int __cdecl atoi(const char*);` with the import's own name. The PC function is one byte longer per such call, so its size is the PC list's, never the pair's. 84 of 84. |
+| a Pure3D function around 0x0066EF90..0x006A1380 with **no exception frame** where the usual flags give one (`push -1; mov eax,fs:[0]`), and a base destructor reached by `jmp` | The unit was built **without `/EHsc`**: the Xbox text unchanged under `/O2 /Ot /Oy /G6 /Gd /GR /Zp4` (`--flags`; `/G7` gives the same text). 9 of 9: 0x0066EF90, 0x0068E6F0, 0x00690B10, 0x00694040, 0x006948C0, 0x00698790, 0x0069C4E0, 0x0069CEE0, 0x006A1380. Try this row first on an open Pure3D function of that range. |
+| a class registration (`ConcreteClassRep<T>`'s slot 2 and the field-registration bodies): global stores, `push 0x10`, a call of 0x0043CE20, a constructor call on the result when it is not null, then a seven-argument call of 0x00492270 | `stores; void* m = sub_0043CE20(0x10, 4); C* r = m ? ((C*)m)->ctor((int)arg) : 0; sub_00492270(nameA, nameB, f, (int)rep, f, k, k);` with the stores written **before** the allocation: the compiler puts them between `push 0x10` and the call, as the game has. The Xbox form passes the argument straight, without the record. 28 of 28. |
+| a member or virtual slot a few bytes or one slot off the Xbox twin's | A layout difference of the whole class, not of the function: `core::Drive` has its library list at +0x3C (Xbox +0x40), so every later member is 4 lower; `core::DriveThread`'s thread object is 0x40 bytes (Xbox 0x4C), so later members are 0xC lower; the global device's get-by-id is slot 100 (Xbox 101). Fix the class once and its other functions follow. |
+
 ## PC build: idioms from the Direct3D context class (rounds 1235, 1236)
 
 All "pc:" (measured on PC functions that VERIFIED; not re-measured on Xbox).

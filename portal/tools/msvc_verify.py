@@ -699,6 +699,24 @@ def destructor_named_for(name: str) -> Optional[int]:
     return int(m.group(1), 16) if m else None
 
 
+def import_named(name: str) -> str:
+    """The function an import-cell symbol stands for, as an import table spells it, or "": `__imp__atoi` is
+    atoi, `__imp__Sleep@4` is Sleep (a C name loses its underscore and its argument-byte suffix),
+    `__imp_??2@YAPAXI@Z` keeps its C++ name whole."""
+    if not name.startswith("__imp_"):
+        return ""
+    rest = name[len("__imp_"):]
+    if rest.startswith("?"):
+        return rest
+    if not rest.startswith("_") or len(rest) < 2:
+        return ""
+    rest = rest[1:]
+    at = rest.rfind("@")
+    if at > 0 and rest[at + 1:].isdigit():
+        rest = rest[:at]
+    return rest
+
+
 def pe_import_name(image, slot_va: int) -> str:
     """The name a PE file imports into the import-address-table slot at slot_va, or "" (not a PE file, not a
     slot, or imported by number). Read from the import directory the file's header names and, for the
@@ -726,6 +744,50 @@ def pe_import_name(image, slot_va: int) -> str:
         except AttributeError:
             pass
     return table.get(slot_va, "")
+
+
+def import_thunk_name(image, va: int) -> str:
+    """The import the six bytes at va jump to (`jmp dword ptr [slot]`, the small function a linker writes for
+    a call to an import that was not declared __declspec(dllimport)), or ""."""
+    b = image.read(va, 6) if image is not None else None
+    if not b or len(b) < 6 or b[0] != 0xFF or b[1] != 0x25:
+        return ""
+    return pe_import_name(image, struct.unpack_from("<I", b, 2)[0])
+
+
+def vtable_slot_vouches(coff: "CoffObject", sym, fn, target: bytes, image, va: int) -> str:
+    """Why the function at va is the virtual function `sym`, or "". The object file compiled here holds the
+    class's vtable, and the linker would write sym's address into one slot of it. When the function being
+    compared uses that vtable, the original's address for it is known; when the game's type information
+    names that vtable for the same class and the original holds va in that same slot, sym is the function
+    at va: the original's own vtable says so."""
+    if image is None or sym is None:
+        return ""
+    for sec_no, sec in enumerate(coff.sections, 1):
+        if sec.chars & IMAGE_SCN_CNT_CODE:
+            continue
+        for o, si, typ in sec.relocs:
+            if typ != REL_DIR32 or coff.symbols.get(si) is not sym:
+                continue
+            tables = [(i, v) for i, v in coff.symbols.items()
+                      if v is not None and v.section == sec_no and v.value <= o
+                      and v.name.startswith("??_7") and v.name.endswith("@@6B@")]
+            if not tables:
+                continue
+            vi, vt = max(tables, key=lambda t: t[1].value)
+            for off, fsi, ftyp in fn.relocs:
+                if fsi != vi or ftyp != REL_DIR32 or off + 4 > len(target):
+                    continue
+                if off + 4 > len(fn.code):
+                    continue
+                there = (struct.unpack_from("<I", target, off)[0]
+                         - struct.unpack_from("<i", fn.code, off)[0]) & 0xFFFFFFFF
+                slot = image.read(there + (o - vt.value), 4)
+                if rtti_class_of_vtable(image, there) == vt.name[4:-3] and slot is not None \
+                        and struct.unpack("<I", slot)[0] == va:
+                    return (f"(slot {(o - vt.value) // 4} of the vtable 0x{there:08X}, which the game's type "
+                            f"information names for this class, holds it)")
+    return ""
 
 
 def rtti_class_of_vtable(image, vt: int) -> str:
@@ -1113,8 +1175,38 @@ def compare_function(target: bytes, fn: ObjFunction, coff: CoffObject, fn_va: Op
                     verdict = "ok"
                     notes.append(f"+0x{off:X}: '{sym.name}' accepted via registry helper 0x{sym_va_in_orig:08X} "
                                  f"{registry_vouches(sym.name, image, sym_va_in_orig, _defined_body(coff, sym))}")
+                elif sym.section == 0 and typ == REL_DIR32 and addend == 0 and import_named(sym.name) \
+                        and pe_import_name(image, sym_va_in_orig):
+                    # An imported function (__declspec(dllimport)): the slot the original reads must be the
+                    # slot of the import with this very name.
+                    there = pe_import_name(image, sym_va_in_orig)
+                    if there == import_named(sym.name):
+                        verdict = "ok"
+                    elif qualified_name(import_named(sym.name)) == there:
+                        # the right function declared without extern "C": the same bytes, but a name the
+                        # import table does not have, so it is left unchecked instead of accepted
+                        verdict = "unverified"
+                        notes.append(f"+0x{off:X}: '{there}' is a C function: declare it extern \"C\" and the "
+                                     "import is checked by its name")
+                    else:
+                        verdict, why = "bad", (f"+0x{off:X}: '{import_named(sym.name)}' is imported here, but the "
+                                               f"original uses the import slot of '{there}' (0x{sym_va_in_orig:08X})")
                 elif sym.section == 0 and destructor_named_for(sym.name) == sym_va_in_orig:
                     verdict = "ok"
+                elif sym.section == 0 and sym.name.startswith("_") and "@" not in sym.name \
+                        and import_thunk_name(image, sym_va_in_orig):
+                    # A C function reached through the linker's `jmp [import slot]`: the slot must be the
+                    # import of this very name.
+                    there = import_thunk_name(image, sym_va_in_orig)
+                    if there == sym.name[1:]:
+                        verdict = "ok"
+                    else:
+                        verdict, why = "bad", (f"+0x{off:X}: '{sym.name[1:]}' is called here, but the original "
+                                               f"calls the import '{there}' (through 0x{sym_va_in_orig:08X})")
+                elif sym.section == 0 and vtable_slot_vouches(coff, sym, fn, target, image, sym_va_in_orig):
+                    verdict = "ok"
+                    notes.append(f"+0x{off:X}: '{sym.name}' is the function at 0x{sym_va_in_orig:08X} "
+                                 f"{vtable_slot_vouches(coff, sym, fn, target, image, sym_va_in_orig)}")
                 elif same_checked_code_there(coff, sym, image, sym_va_in_orig, known_symbols, known_names):
                     verdict = "ok"          # a small compiler-written function: same bytes there, every address in it tied
                 elif sym.section == 0 and rtti_vouches_destructor(sym.name, image, sym_va_in_orig):

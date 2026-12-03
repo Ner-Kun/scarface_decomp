@@ -167,6 +167,19 @@ A submission counts only if all of the following hold:
    * a small function the compiler writes itself and the same file defines (the destructor of a class
      that adds nothing to its base's, the out-of-line copy of an inline one) is checked by its code: the
      same bytes at the address, and everything it refers to tied the same way;
+   * an **imported function** (`extern "C" __declspec(dllimport)`, the PC build's C run-time library and
+     Windows calls) is checked by its name: the address the original reads must be the import slot of that
+     very function in the game's own import table (`reports/pc_imports.json` lists the slots). The slot of
+     another import is a mismatch. A C function declared without `extern "C"` compiles to the same bytes
+     and a name no import table has, and is left unchecked with a note;
+   * a C function reached through the linker's six-byte `jmp [import slot]` (`_setjmp3`, `_CIpow`,
+     `__RTDynamicCast`, called without `dllimport`) is checked the same way: the jump at the address must
+     go through the slot of the import with that name;
+   * a **virtual function called by name** (`vfunc_16()` in the class's own destructor, a direct call)
+     is checked by the vtable: the file compiled here holds the class's vtable and says which slot the
+     function is in; the function being compared uses that vtable, so its address in the original is
+     known; when the game's type information names that vtable for the same class and the original holds
+     the called address in that slot, the call is tied;
    * a symbol named after an address (`DAT_00439DA4`, `sub_00412340`, `g_007F5A70`, decorated or
      `extern "C"`) must refer to exactly that address;
    * a C++ name that `reports/names.json` ties to an address may be used instead of the address name:
@@ -311,8 +324,9 @@ binaries. A function that stops matching drops out of the count.
   `reports/progress.json` reports "readable" separately from "verified".
 * **Nothing is linked or run.** Each function is proven against the original bytes on its own. No
   matched code is linked into a program, and no test calls a matched function and checks its result.
-* **Unchecked externals exist.** A reference to an ordinary external (an import, `operator delete`) is
-  counted and reported, not proven.
+* **Unchecked externals exist.** A reference to an ordinary external that none of the checks above
+  covers (`operator delete`, a function called by a name `reports/names.json` does not have) is counted
+  and reported, not proven. `portal/agent.py check` prints `MATCH` only when there are none.
 * **Function boundaries are not all settled** (section 3).
 * **The reference is the original program.** A matching decompilation reads the binary, so it is not
   a clean-room reimplementation; see [CLEAN_ROOM.md](CLEAN_ROOM.md) for what that term covers here.
