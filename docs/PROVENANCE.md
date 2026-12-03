@@ -66,7 +66,10 @@ development files of *The Simpsons: Hit & Run* (same engine, three years older: 
 symbol files, tool schemas, design documents) were read by one reader, who wrote a **reference pack**: a
 letter and lookup tables holding method names, class layouts, chunk field lists and descriptions. The pack
 holds no source code. It was done as a clean-room look: one reader read the material and wrote the pack
-in their own words, no code crosses, and nobody who writes code for the project has opened those files.
+in their own words, no code crosses, and the implementer has not opened those files. The reader also
+writes matching code (founder's decision, the same day): only from the game's own file, its type
+information and the compiler, with anything taken from the pack marked as below, and with each such round
+listed in [the clean-room record](CLEAN_ROOM.md).
 It widens the clean room described above in one stated way: method names and class shapes cross the wall
 too, each marked, where the earlier specs carried no name from leaked material.
 
