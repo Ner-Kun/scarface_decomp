@@ -54,3 +54,21 @@ def test_portal_refuses_other_game_versions(tmp_path, monkeypatch):
     assert srv.image_for("xb") is None and srv.accepted_binaries() == {}
     assert "not the Xbox, US disc copy" in srv.BINARY_PROBLEMS["xb"]
     assert "docs/GAME_VERSIONS.md" in srv.BINARY_PROBLEMS["xb"]
+
+
+def test_a_start_listed_as_not_a_function_is_not_counted_from_an_older_queue(tmp_path):
+    """The queue file is built once from the game files; a start added to queue_exclusions.json later must not
+    be counted as open work on the computers whose queue still has it."""
+    import json
+    import registry_outputs as RO
+    reports = tmp_path / "reports"
+    reports.mkdir()
+    (reports / "queue_exclusions.json").write_text(json.dumps(
+        {"starts": {"pc": [{"va": "0x006BC12B", "kind": "nonstart", "why": "inside another function"},
+                           {"va": "0x006DE900", "kind": "protection", "why": "still a function"}]}}))
+    queue = [{"bin": "pc", "fva_int": 0x006BBF20, "size": 2624}, {"bin": "pc", "fva_int": 0x006BC12B, "size": 2065},
+             {"bin": "pc", "fva_int": 0x006DE900, "size": 40}, {"bin": "xb", "fva_int": 0x006BC12B, "size": 10}]
+    kept = RO.drop_excluded(queue, reports)
+    assert [(t["bin"], t["fva_int"]) for t in kept] == [("pc", 0x006BBF20), ("pc", 0x006DE900), ("xb", 0x006BC12B)]
+    assert RO.drop_excluded(None, reports) is None
+    assert RO.drop_excluded(queue, tmp_path / "nowhere") == queue

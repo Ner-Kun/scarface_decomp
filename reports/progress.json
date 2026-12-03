@@ -68,18 +68,18 @@
   },
   "unattributed": 0,
   "queue": {
-    "pc": 11122,
+    "pc": 11118,
     "xb": 9178,
     "proto": 10037,
     "ps2": 20504,
-    "total": 20300,
+    "total": 20296,
     "tiers": {
       "TIER_1_QUICK": 211,
       "TIER_2_SMALL": 1341,
       "TIER_3_MEDIUM": 4159,
-      "TIER_4_LARGE": 14589
+      "TIER_4_LARGE": 14585
     },
-    "bytes": 4898643,
+    "bytes": 4891123,
     "stubs": 92
   },
   "good_first": [
