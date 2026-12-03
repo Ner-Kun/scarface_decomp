@@ -2168,6 +2168,26 @@
   ],
   "pc": [
    {
+    "va": "0x006BA0ED",
+    "kind": "nonstart",
+    "why": "not a function start: inside libpng's png_do_background (0x006B9DB0, 4,012 bytes), which matches the public libpng 1.2.8 source as one function; the only reference is bytes read as a call"
+   },
+   {
+    "va": "0x006BC12B",
+    "kind": "nonstart",
+    "why": "not a function start: inside libpng's png_init_read_transformations (0x006BBF20, 2,624 bytes), which matches the public libpng 1.2.8 source as one function; the only reference is bytes read as a call"
+   },
+   {
+    "va": "0x006BECC5",
+    "kind": "nonstart",
+    "why": "not a function start: inside zlib's inflate (0x006BDEF0, 5,204 bytes with its switch tables), which matches the public zlib 1.2.1 source as one function"
+   },
+   {
+    "va": "0x006BEE1A",
+    "kind": "nonstart",
+    "why": "not a function start: inside zlib's inflate (0x006BDEF0, 5,204 bytes with its switch tables), which matches the public zlib 1.2.1 source as one function"
+   },
+   {
     "va": "0x006DE900",
     "kind": "protection",
     "why": "The copy protection's jump is in this function's bytes in the accepted Scarface.exe (at +0x23): a jump into the encrypted part of the code where a copy of the same build with the protection removed has the game's own instructions. It cannot be matched against the accepted file."

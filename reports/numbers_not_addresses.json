@@ -613,6 +613,18 @@
    "va": "0x0045A620",
    "value": "0x00200200",
    "why": "A Pure3D extension id, not an address: `push 0x200200` passes the id to the context's get-extension slot, as the Xbox entries for 0x002661B0 record."
+  },
+  {
+   "file": "Scarface.exe",
+   "va": "0x006BBF20",
+   "value": "0x00602000",
+   "why": "libpng transformation bits, not an address: `test eax, 0x602000` tests PNG_GAMMA | PNG_RGB_TO_GRAY (0x2000 | 0x600000, png.h) in png_struct's transformations word."
+  },
+  {
+   "file": "Scarface.exe",
+   "va": "0x006BC960",
+   "value": "0x00600000",
+   "why": "libpng transformation bits, not an address: `test dword ptr [esi+0x70], 0x600000` tests PNG_RGB_TO_GRAY (png.h) in png_struct's transformations word."
   }
  ]
 }
