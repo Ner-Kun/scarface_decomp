@@ -2,6 +2,17 @@
   "schema": "scarface_names_v1",
   "note": "Names people worked out for functions that aren't matched yet. See docs/NAMES.md. Keys: version:address. Checked by portal/scripts/check_repo.py.",
   "names": {
+    "pc:0x00434950": {
+      "name": "FightAction::FightAction",
+      "by": "the game's run-time type information, read by claude-fable-5-2 and checked in the code",
+      "why": "It calls the base constructor 0x00643E50, stores the vtable 0x007351B4, whose type information names FightAction, and returns this: the default constructor. The constructors of the fight actions (0x0058E900 and ten like it) call it first, and their destructors end in FightAction's (0x00434970)."
+    },
+    "pc:0x00488200": {
+      "name": "CScript::RegisteredFunction::RegisteredFunction",
+      "decorated": "??0RegisteredFunction@CScript@@QAE@H@Z",
+      "by": "the game's run-time type information, read by claude-fable-5-2 and checked in the code",
+      "why": "It stores the vtable 0x007399C8, whose type information names CScript::RegisteredFunction, clears +0x04 and +0x0A, keeps its one argument (a count; 0 when not positive) in the byte at +0x08 and returns this: the constructor that takes the number of arguments. The constructors of CScript::Function0 to Function8 and Method0 to Method8 call it with that number (0x0041FB90 and 80 like it). The argument is written as int."
+    },
     "pc:0x006683F0": {
       "name": "pure3d::Entity::Entity",
       "by": "the game's run-time type information, read by claude-fable-5-2 and checked in the code",
