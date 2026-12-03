@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/GlobalFunctions.cpp (7947 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/GlobalFunctions.cpp (8193 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 7,947 of 16,996 functions matched (46.76%). NOT COMPLETE YET.
-// The 9,049 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 8,193 of 16,992 functions matched (48.22%). NOT COMPLETE YET.
+// The 8,799 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -3769,6 +3769,28 @@ int __cdecl sub_0040A540(void)
 }
 
 // ============================================================================
+// [VERIFIED] sub_0040A680 (0x0040A680, 20 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Rounds a float down to the nearest whole number (the C++ floorf overload from <math.h>).
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0040A680.cpp --va 0x0040A680 --bin pc --match 'sub_0040A680'
+// bin: pc
+// va: 0x0040A680
+// what: Rounds a float down to the nearest whole number (the C++ floorf overload from <math.h>).
+// unit: same class as its Xbox twin xb 0x00026740; the same text under both PC rows
+// how: the verified source of its Xbox twin with the addresses renamed to the PC ones; the C runtime calls go through the PC import table (__declspec(dllimport))
+// tool: claude-opus-5-5
+
+#define _DLL
+
+// The original is the Toolkit's own header inline, <math.h>'s floorf(float), emitted out of line
+// because something takes or keeps a call to it that the compiler did not inline.
+#include <math.h>
+
+// Taking floorf's address makes the compiler emit the header's copy of it.
+float (*g_FloorF)(float) = floorf;
+
+// ============================================================================
 // [VERIFIED] sub_0040A6C0 (0x0040A6C0, 78 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -6354,6 +6376,470 @@ void Class_0040FCC0::sub_0040FCC0()
 {
     m_Field00 = (int)DAT_007301A4;
     sub_004349D0();
+}
+
+// ============================================================================
+// [VERIFIED] sub_0040FCF0 (0x0040FCF0, 32 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Sets up one settable value of a UpperBodyAnimStateCondition for the fight system's data: the common part from the first value given, then its own.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0040FCF0.cpp --va 0x0040FCF0 --bin pc --match '??0?$Param'
+// bin: pc
+// va: 0x0040FCF0
+// what: Sets up one settable value of a UpperBodyAnimStateCondition for the fight system's data: the common part from the first value given, then its own.
+// unit: the constructor of fight::ParamString<UpperBodyAnimStateCondition>; class names are the game's own type information (vtable 0x007301E8)
+// tool: claude-fable-5-2
+
+namespace fight
+{
+class ParamValueString
+{
+public:
+    ParamValueString(int a1);       // 0x00643850
+    virtual void vfunc_00();
+    int m_Field04;      // +0x04
+};
+
+template <class T0> class ParamString : public ParamValueString
+{
+public:
+    ParamString(int a1, int a2, int a3);
+    int m_Field08;      // +0x08
+};
+}
+
+class UpperBodyAnimStateCondition;
+
+template <> fight::ParamString<UpperBodyAnimStateCondition >::ParamString(int a1, int a2, int a3) : fight::ParamValueString(a1)
+{
+    m_Field08 = a3;
+}
+
+// ============================================================================
+// [VERIFIED] sub_0040FD10 (0x0040FD10, 46 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Sets up one settable value of a DirectionalGetHitCondition for the fight system's data: the common part from the first value given, then its own.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0040FD10.cpp --va 0x0040FD10 --bin pc --match '??0?$Param'
+// bin: pc
+// va: 0x0040FD10
+// what: Sets up one settable value of a DirectionalGetHitCondition for the fight system's data: the common part from the first value given, then its own.
+// unit: the constructor of fight::ParamEnumConstList<DirectionalGetHitCondition>; class names are the game's own type information (vtable 0x00730204)
+// tool: claude-fable-5-2
+
+namespace fight
+{
+class ParamValueEnum
+{
+public:
+    ParamValueEnum(int a1);       // 0x00643930
+    virtual void vfunc_00();
+    int m_Field04;      // +0x04
+};
+
+template <class T0> class ParamEnumConstList : public ParamValueEnum
+{
+public:
+    ParamEnumConstList(int a1, int a2, int a3, int a4, int a5);
+    int m_Field08;      // +0x08
+    int m_Field0C;      // +0x0C
+    int m_Field10;      // +0x10
+};
+}
+
+class DirectionalGetHitCondition;
+
+template <> fight::ParamEnumConstList<DirectionalGetHitCondition >::ParamEnumConstList(int a1, int a2, int a3, int a4, int a5) : fight::ParamValueEnum(a1)
+{
+    m_Field08 = a2;
+    m_Field0C = a3;
+    m_Field10 = a5;
+}
+
+// ============================================================================
+// [VERIFIED] sub_0040FD40 (0x0040FD40, 46 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Sets up one settable value of a MeleeAttackDirectionCondition for the fight system's data: the common part from the first value given, then its own.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0040FD40.cpp --va 0x0040FD40 --bin pc --match '??0?$Param'
+// bin: pc
+// va: 0x0040FD40
+// what: Sets up one settable value of a MeleeAttackDirectionCondition for the fight system's data: the common part from the first value given, then its own.
+// unit: the constructor of fight::ParamEnumConstList<MeleeAttackDirectionCondition>; class names are the game's own type information (vtable 0x00730228)
+// tool: claude-fable-5-2
+
+namespace fight
+{
+class ParamValueEnum
+{
+public:
+    ParamValueEnum(int a1);       // 0x00643930
+    virtual void vfunc_00();
+    int m_Field04;      // +0x04
+};
+
+template <class T0> class ParamEnumConstList : public ParamValueEnum
+{
+public:
+    ParamEnumConstList(int a1, int a2, int a3, int a4, int a5);
+    int m_Field08;      // +0x08
+    int m_Field0C;      // +0x0C
+    int m_Field10;      // +0x10
+};
+}
+
+class MeleeAttackDirectionCondition;
+
+template <> fight::ParamEnumConstList<MeleeAttackDirectionCondition >::ParamEnumConstList(int a1, int a2, int a3, int a4, int a5) : fight::ParamValueEnum(a1)
+{
+    m_Field08 = a2;
+    m_Field0C = a3;
+    m_Field10 = a5;
+}
+
+// ============================================================================
+// [VERIFIED] sub_0040FD70 (0x0040FD70, 46 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Sets up one settable value of a MeleeGetHitDirectionCondition for the fight system's data: the common part from the first value given, then its own.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0040FD70.cpp --va 0x0040FD70 --bin pc --match '??0?$Param'
+// bin: pc
+// va: 0x0040FD70
+// what: Sets up one settable value of a MeleeGetHitDirectionCondition for the fight system's data: the common part from the first value given, then its own.
+// unit: the constructor of fight::ParamEnumConstList<MeleeGetHitDirectionCondition>; class names are the game's own type information (vtable 0x0073024C)
+// tool: claude-fable-5-2
+
+namespace fight
+{
+class ParamValueEnum
+{
+public:
+    ParamValueEnum(int a1);       // 0x00643930
+    virtual void vfunc_00();
+    int m_Field04;      // +0x04
+};
+
+template <class T0> class ParamEnumConstList : public ParamValueEnum
+{
+public:
+    ParamEnumConstList(int a1, int a2, int a3, int a4, int a5);
+    int m_Field08;      // +0x08
+    int m_Field0C;      // +0x0C
+    int m_Field10;      // +0x10
+};
+}
+
+class MeleeGetHitDirectionCondition;
+
+template <> fight::ParamEnumConstList<MeleeGetHitDirectionCondition >::ParamEnumConstList(int a1, int a2, int a3, int a4, int a5) : fight::ParamValueEnum(a1)
+{
+    m_Field08 = a2;
+    m_Field0C = a3;
+    m_Field10 = a5;
+}
+
+// ============================================================================
+// [VERIFIED] sub_0040FDA0 (0x0040FDA0, 46 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Sets up one settable value of a MeleeGetHitTypeCondition for the fight system's data: the common part from the first value given, then its own.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0040FDA0.cpp --va 0x0040FDA0 --bin pc --match '??0?$Param'
+// bin: pc
+// va: 0x0040FDA0
+// what: Sets up one settable value of a MeleeGetHitTypeCondition for the fight system's data: the common part from the first value given, then its own.
+// unit: the constructor of fight::ParamEnumConstList<MeleeGetHitTypeCondition>; class names are the game's own type information (vtable 0x00730270)
+// tool: claude-fable-5-2
+
+namespace fight
+{
+class ParamValueEnum
+{
+public:
+    ParamValueEnum(int a1);       // 0x00643930
+    virtual void vfunc_00();
+    int m_Field04;      // +0x04
+};
+
+template <class T0> class ParamEnumConstList : public ParamValueEnum
+{
+public:
+    ParamEnumConstList(int a1, int a2, int a3, int a4, int a5);
+    int m_Field08;      // +0x08
+    int m_Field0C;      // +0x0C
+    int m_Field10;      // +0x10
+};
+}
+
+class MeleeGetHitTypeCondition;
+
+template <> fight::ParamEnumConstList<MeleeGetHitTypeCondition >::ParamEnumConstList(int a1, int a2, int a3, int a4, int a5) : fight::ParamValueEnum(a1)
+{
+    m_Field08 = a2;
+    m_Field0C = a3;
+    m_Field10 = a5;
+}
+
+// ============================================================================
+// [VERIFIED] sub_0040FDD0 (0x0040FDD0, 32 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Sets up one settable value of a AnimationStateCondition for the fight system's data: the common part from the first value given, then its own.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0040FDD0.cpp --va 0x0040FDD0 --bin pc --match '??0?$Param'
+// bin: pc
+// va: 0x0040FDD0
+// what: Sets up one settable value of a AnimationStateCondition for the fight system's data: the common part from the first value given, then its own.
+// unit: the constructor of fight::ParamString<AnimationStateCondition>; class names are the game's own type information (vtable 0x00730294)
+// tool: claude-fable-5-2
+
+namespace fight
+{
+class ParamValueString
+{
+public:
+    ParamValueString(int a1);       // 0x00643850
+    virtual void vfunc_00();
+    int m_Field04;      // +0x04
+};
+
+template <class T0> class ParamString : public ParamValueString
+{
+public:
+    ParamString(int a1, int a2, int a3);
+    int m_Field08;      // +0x08
+};
+}
+
+class AnimationStateCondition;
+
+template <> fight::ParamString<AnimationStateCondition >::ParamString(int a1, int a2, int a3) : fight::ParamValueString(a1)
+{
+    m_Field08 = a3;
+}
+
+// ============================================================================
+// [VERIFIED] sub_0040FDF0 (0x0040FDF0, 32 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Sets up one settable value of a CharacterTypeCondition for the fight system's data: the common part from the first value given, then its own.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0040FDF0.cpp --va 0x0040FDF0 --bin pc --match '??0?$Param'
+// bin: pc
+// va: 0x0040FDF0
+// what: Sets up one settable value of a CharacterTypeCondition for the fight system's data: the common part from the first value given, then its own.
+// unit: the constructor of fight::ParamString<CharacterTypeCondition>; class names are the game's own type information (vtable 0x007302B0)
+// tool: claude-fable-5-2
+
+namespace fight
+{
+class ParamValueString
+{
+public:
+    ParamValueString(int a1);       // 0x00643850
+    virtual void vfunc_00();
+    int m_Field04;      // +0x04
+};
+
+template <class T0> class ParamString : public ParamValueString
+{
+public:
+    ParamString(int a1, int a2, int a3);
+    int m_Field08;      // +0x08
+};
+}
+
+class CharacterTypeCondition;
+
+template <> fight::ParamString<CharacterTypeCondition >::ParamString(int a1, int a2, int a3) : fight::ParamValueString(a1)
+{
+    m_Field08 = a3;
+}
+
+// ============================================================================
+// [VERIFIED] sub_0040FE10 (0x0040FE10, 32 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Sets up one settable value of a LocomotionTypeCondition for the fight system's data: the common part from the first value given, then its own.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0040FE10.cpp --va 0x0040FE10 --bin pc --match '??0?$Param'
+// bin: pc
+// va: 0x0040FE10
+// what: Sets up one settable value of a LocomotionTypeCondition for the fight system's data: the common part from the first value given, then its own.
+// unit: the constructor of fight::ParamString<LocomotionTypeCondition>; class names are the game's own type information (vtable 0x007302CC)
+// tool: claude-fable-5-2
+
+namespace fight
+{
+class ParamValueString
+{
+public:
+    ParamValueString(int a1);       // 0x00643850
+    virtual void vfunc_00();
+    int m_Field04;      // +0x04
+};
+
+template <class T0> class ParamString : public ParamValueString
+{
+public:
+    ParamString(int a1, int a2, int a3);
+    int m_Field08;      // +0x08
+};
+}
+
+class LocomotionTypeCondition;
+
+template <> fight::ParamString<LocomotionTypeCondition >::ParamString(int a1, int a2, int a3) : fight::ParamValueString(a1)
+{
+    m_Field08 = a3;
+}
+
+// ============================================================================
+// [VERIFIED] sub_0040FE30 (0x0040FE30, 32 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Sets up one settable value of a AlertStatusCondition for the fight system's data: the common part from the first value given, then its own.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0040FE30.cpp --va 0x0040FE30 --bin pc --match '??0?$Param'
+// bin: pc
+// va: 0x0040FE30
+// what: Sets up one settable value of a AlertStatusCondition for the fight system's data: the common part from the first value given, then its own.
+// unit: the constructor of fight::ParamString<AlertStatusCondition>; class names are the game's own type information (vtable 0x007302E8)
+// tool: claude-fable-5-2
+
+namespace fight
+{
+class ParamValueString
+{
+public:
+    ParamValueString(int a1);       // 0x00643850
+    virtual void vfunc_00();
+    int m_Field04;      // +0x04
+};
+
+template <class T0> class ParamString : public ParamValueString
+{
+public:
+    ParamString(int a1, int a2, int a3);
+    int m_Field08;      // +0x08
+};
+}
+
+class AlertStatusCondition;
+
+template <> fight::ParamString<AlertStatusCondition >::ParamString(int a1, int a2, int a3) : fight::ParamValueString(a1)
+{
+    m_Field08 = a3;
+}
+
+// ============================================================================
+// [VERIFIED] sub_0040FE50 (0x0040FE50, 32 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Sets up one settable value of a ConversationTypeCondition for the fight system's data: the common part from the first value given, then its own.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0040FE50.cpp --va 0x0040FE50 --bin pc --match '??0?$Param'
+// bin: pc
+// va: 0x0040FE50
+// what: Sets up one settable value of a ConversationTypeCondition for the fight system's data: the common part from the first value given, then its own.
+// unit: the constructor of fight::ParamString<ConversationTypeCondition>; class names are the game's own type information (vtable 0x00730304)
+// tool: claude-fable-5-2
+
+namespace fight
+{
+class ParamValueString
+{
+public:
+    ParamValueString(int a1);       // 0x00643850
+    virtual void vfunc_00();
+    int m_Field04;      // +0x04
+};
+
+template <class T0> class ParamString : public ParamValueString
+{
+public:
+    ParamString(int a1, int a2, int a3);
+    int m_Field08;      // +0x08
+};
+}
+
+class ConversationTypeCondition;
+
+template <> fight::ParamString<ConversationTypeCondition >::ParamString(int a1, int a2, int a3) : fight::ParamValueString(a1)
+{
+    m_Field08 = a3;
+}
+
+// ============================================================================
+// [VERIFIED] sub_0040FE70 (0x0040FE70, 32 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Sets up one settable value of a AnimationSetLoadedCondition for the fight system's data: the common part from the first value given, then its own.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0040FE70.cpp --va 0x0040FE70 --bin pc --match '??0?$Param'
+// bin: pc
+// va: 0x0040FE70
+// what: Sets up one settable value of a AnimationSetLoadedCondition for the fight system's data: the common part from the first value given, then its own.
+// unit: the constructor of fight::ParamString<AnimationSetLoadedCondition>; class names are the game's own type information (vtable 0x00730320)
+// tool: claude-fable-5-2
+
+namespace fight
+{
+class ParamValueString
+{
+public:
+    ParamValueString(int a1);       // 0x00643850
+    virtual void vfunc_00();
+    int m_Field04;      // +0x04
+};
+
+template <class T0> class ParamString : public ParamValueString
+{
+public:
+    ParamString(int a1, int a2, int a3);
+    int m_Field08;      // +0x08
+};
+}
+
+class AnimationSetLoadedCondition;
+
+template <> fight::ParamString<AnimationSetLoadedCondition >::ParamString(int a1, int a2, int a3) : fight::ParamValueString(a1)
+{
+    m_Field08 = a3;
+}
+
+// ============================================================================
+// [VERIFIED] sub_0040FE90 (0x0040FE90, 46 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Sets up one settable value of a ButtonEventCondition for the fight system's data: the common part from the first value given, then its own.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0040FE90.cpp --va 0x0040FE90 --bin pc --match '??0?$Param'
+// bin: pc
+// va: 0x0040FE90
+// what: Sets up one settable value of a ButtonEventCondition for the fight system's data: the common part from the first value given, then its own.
+// unit: the constructor of fight::ParamEnumConstList<ButtonEventCondition>; class names are the game's own type information (vtable 0x0073033C)
+// tool: claude-fable-5-2
+
+namespace fight
+{
+class ParamValueEnum
+{
+public:
+    ParamValueEnum(int a1);       // 0x00643930
+    virtual void vfunc_00();
+    int m_Field04;      // +0x04
+};
+
+template <class T0> class ParamEnumConstList : public ParamValueEnum
+{
+public:
+    ParamEnumConstList(int a1, int a2, int a3, int a4, int a5);
+    int m_Field08;      // +0x08
+    int m_Field0C;      // +0x0C
+    int m_Field10;      // +0x10
+};
+}
+
+class ButtonEventCondition;
+
+template <> fight::ParamEnumConstList<ButtonEventCondition >::ParamEnumConstList(int a1, int a2, int a3, int a4, int a5) : fight::ParamValueEnum(a1)
+{
+    m_Field08 = a2;
+    m_Field0C = a3;
+    m_Field10 = a5;
 }
 
 // ============================================================================
@@ -13186,6 +13672,84 @@ bool Class_0041E800::sub_0041E800(int a1)
 }
 
 // ============================================================================
+// [VERIFIED] sub_0041E820 (0x0041E820, 32 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Sets up one settable value of a LocomotionAnimDataTrack for the fight system's data: the common part from the first value given, then its own.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0041E820.cpp --va 0x0041E820 --bin pc --match '??0?$Param'
+// bin: pc
+// va: 0x0041E820
+// what: Sets up one settable value of a LocomotionAnimDataTrack for the fight system's data: the common part from the first value given, then its own.
+// unit: the constructor of fight::ParamString<LocomotionAnimDataTrack>; class names are the game's own type information (vtable 0x00732328)
+// tool: claude-fable-5-2
+
+namespace fight
+{
+class ParamValueString
+{
+public:
+    ParamValueString(int a1);       // 0x00643850
+    virtual void vfunc_00();
+    int m_Field04;      // +0x04
+};
+
+template <class T0> class ParamString : public ParamValueString
+{
+public:
+    ParamString(int a1, int a2, int a3);
+    int m_Field08;      // +0x08
+};
+}
+
+class LocomotionAnimDataTrack;
+
+template <> fight::ParamString<LocomotionAnimDataTrack >::ParamString(int a1, int a2, int a3) : fight::ParamValueString(a1)
+{
+    m_Field08 = a3;
+}
+
+// ============================================================================
+// [VERIFIED] sub_0041E840 (0x0041E840, 46 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Sets up one settable value of a LocomotionAnimDataTrack for the fight system's data: the common part from the first value given, then its own.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0041E840.cpp --va 0x0041E840 --bin pc --match '??0?$Param'
+// bin: pc
+// va: 0x0041E840
+// what: Sets up one settable value of a LocomotionAnimDataTrack for the fight system's data: the common part from the first value given, then its own.
+// unit: the constructor of fight::ParamEnumConstList<LocomotionAnimDataTrack>; class names are the game's own type information (vtable 0x00732344)
+// tool: claude-fable-5-2
+
+namespace fight
+{
+class ParamValueEnum
+{
+public:
+    ParamValueEnum(int a1);       // 0x00643930
+    virtual void vfunc_00();
+    int m_Field04;      // +0x04
+};
+
+template <class T0> class ParamEnumConstList : public ParamValueEnum
+{
+public:
+    ParamEnumConstList(int a1, int a2, int a3, int a4, int a5);
+    int m_Field08;      // +0x08
+    int m_Field0C;      // +0x0C
+    int m_Field10;      // +0x10
+};
+}
+
+class LocomotionAnimDataTrack;
+
+template <> fight::ParamEnumConstList<LocomotionAnimDataTrack >::ParamEnumConstList(int a1, int a2, int a3, int a4, int a5) : fight::ParamValueEnum(a1)
+{
+    m_Field08 = a2;
+    m_Field0C = a3;
+    m_Field10 = a5;
+}
+
+// ============================================================================
 // [VERIFIED] sub_0041E8E0 (0x0041E8E0, 6 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -13334,6 +13898,47 @@ bool Class_0041E9D0::sub_0041E9D0(bool value)
 {
     m_Flag1 = value;
     return true;
+}
+
+// ============================================================================
+// [VERIFIED] sub_0041E9F0 (0x0041E9F0, 46 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Sets up one settable value of a LocomotionTrack for the fight system's data: the common part from the first value given, then its own.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0041E9F0.cpp --va 0x0041E9F0 --bin pc --match '??0?$Param'
+// bin: pc
+// va: 0x0041E9F0
+// what: Sets up one settable value of a LocomotionTrack for the fight system's data: the common part from the first value given, then its own.
+// unit: the constructor of fight::ParamEnumConstList<LocomotionTrack>; class names are the game's own type information (vtable 0x00732448)
+// tool: claude-fable-5-2
+
+namespace fight
+{
+class ParamValueEnum
+{
+public:
+    ParamValueEnum(int a1);       // 0x00643930
+    virtual void vfunc_00();
+    int m_Field04;      // +0x04
+};
+
+template <class T0> class ParamEnumConstList : public ParamValueEnum
+{
+public:
+    ParamEnumConstList(int a1, int a2, int a3, int a4, int a5);
+    int m_Field08;      // +0x08
+    int m_Field0C;      // +0x0C
+    int m_Field10;      // +0x10
+};
+}
+
+class LocomotionTrack;
+
+template <> fight::ParamEnumConstList<LocomotionTrack >::ParamEnumConstList(int a1, int a2, int a3, int a4, int a5) : fight::ParamValueEnum(a1)
+{
+    m_Field08 = a2;
+    m_Field0C = a3;
+    m_Field10 = a5;
 }
 
 // ============================================================================
@@ -13489,6 +14094,43 @@ void Class_0041EC60::sub_0041EC60()
 {
     m_Field00 = (int)DAT_00732504;
     sub_00435D70();
+}
+
+// ============================================================================
+// [VERIFIED] sub_0041ECE0 (0x0041ECE0, 32 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Sets up one settable value of a ExecScriptFunctionTrack for the fight system's data: the common part from the first value given, then its own.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0041ECE0.cpp --va 0x0041ECE0 --bin pc --match '??0?$Param'
+// bin: pc
+// va: 0x0041ECE0
+// what: Sets up one settable value of a ExecScriptFunctionTrack for the fight system's data: the common part from the first value given, then its own.
+// unit: the constructor of fight::ParamString<ExecScriptFunctionTrack>; class names are the game's own type information (vtable 0x00732588)
+// tool: claude-fable-5-2
+
+namespace fight
+{
+class ParamValueString
+{
+public:
+    ParamValueString(int a1);       // 0x00643850
+    virtual void vfunc_00();
+    int m_Field04;      // +0x04
+};
+
+template <class T0> class ParamString : public ParamValueString
+{
+public:
+    ParamString(int a1, int a2, int a3);
+    int m_Field08;      // +0x08
+};
+}
+
+class ExecScriptFunctionTrack;
+
+template <> fight::ParamString<ExecScriptFunctionTrack >::ParamString(int a1, int a2, int a3) : fight::ParamValueString(a1)
+{
+    m_Field08 = a3;
 }
 
 // ============================================================================
@@ -17274,6 +17916,176 @@ float __cdecl sub_0042DBA0(void)
 }
 
 // ============================================================================
+// [VERIFIED] sub_0042E140 (0x0042E140, 39 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Frees the held block when the kind byte at +0x41 is 3 or 4.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0042E140.cpp --va 0x0042E140 --bin pc --match sub_0042E140
+// bin: pc
+// va: 0x0042E140
+// what: Frees the held block when the kind byte at +0x41 is 3 or 4.
+// unit: same class as its Xbox twin xb 0x0001FB50; the same text under both PC rows
+// how: the verified source of its Xbox twin with the addresses renamed to the PC ones and the member offsets / virtual slots moved to the PC layout
+// tool: claude-opus-5-5
+
+// sub_0042E140 (0x0001FB50, 39 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+extern "C" void __cdecl sub_0043CE70(int);
+
+class Class_0042E140
+{
+public:
+    void sub_0042E140();
+    int m_Field00; // +0x00
+    char m_pad04[0x3D];
+    unsigned char m_Field41; // +0x41
+};
+
+void Class_0042E140::sub_0042E140()
+{
+    if (m_Field41 == 3) {
+        sub_0043CE70(m_Field00);
+    }
+    if (m_Field41 == 4) {
+        sub_0043CE70(m_Field00);
+    }
+}
+
+// ============================================================================
+// [VERIFIED] sub_0042E2E0 (0x0042E2E0, 65 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Frees the held block when the kind byte is 3 or 4, then holds the new value with kind 1.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0042E2E0.cpp --va 0x0042E2E0 --bin pc --match sub_0042E2E0
+// bin: pc
+// va: 0x0042E2E0
+// what: Frees the held block when the kind byte is 3 or 4, then holds the new value with kind 1.
+// unit: same class as its Xbox twin xb 0x0001FC80; the same text under both PC rows
+// how: the verified source of its Xbox twin with the addresses renamed to the PC ones and the member offsets / virtual slots moved to the PC layout
+// tool: claude-opus-5-5
+
+// sub_0042E2E0 (0x0001FC80, 65 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+extern "C" int __cdecl sub_0043CE70(int);
+
+class Class_0042E2E0
+{
+public:
+    int sub_0042E2E0(int a1);
+    int m_Field00; // +0x00
+    char m_pad04[0x3D];
+    unsigned char m_Field41; // +0x41
+};
+
+int Class_0042E2E0::sub_0042E2E0(int a1)
+{
+    int t2;
+
+    if (m_Field41 == 3) {
+        sub_0043CE70(m_Field00);
+    }
+    if (m_Field41 == 4) {
+        t2 = sub_0043CE70(m_Field00);
+        m_Field00 = a1;
+        m_Field41 = 1;
+        return t2;
+    }
+    m_Field00 = a1;
+    m_Field41 = 1;
+    return a1;
+}
+
+// ============================================================================
+// [VERIFIED] sub_0042E330 (0x0042E330, 66 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Frees the held block when the kind byte is 3 or 4, then allocates a new one for the argument and marks kind 3.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0042E330.cpp --va 0x0042E330 --bin pc --match sub_0042E330
+// bin: pc
+// va: 0x0042E330
+// what: Frees the held block when the kind byte is 3 or 4, then allocates a new one for the argument and marks kind 3.
+// unit: same class as its Xbox twin xb 0x0001FCD0; the same text under both PC rows
+// how: the verified source of its Xbox twin with the addresses renamed to the PC ones and the member offsets / virtual slots moved to the PC layout
+// tool: claude-opus-5-5
+
+// sub_0042E330 (0x0001FCD0, 66 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+extern "C" void __cdecl sub_0043CE70(int);
+extern "C" int __cdecl sub_004C0630(int, int, int, int);
+
+class Class_0042E330
+{
+public:
+    void sub_0042E330(int a1);
+    int m_Field00; // +0x00
+    char m_pad04[0x3D];
+    unsigned char m_Field41; // +0x41
+};
+
+void Class_0042E330::sub_0042E330(int a1)
+{
+    if (m_Field41 == 3) {
+        sub_0043CE70(m_Field00);
+    }
+    if (m_Field41 == 4) {
+        sub_0043CE70(m_Field00);
+    }
+    m_Field00 = sub_004C0630(2, a1, 0, 0);
+    m_Field41 = 3;
+}
+
+// ============================================================================
+// [VERIFIED] sub_0042E380 (0x0042E380, 73 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Frees the held block when the kind byte is 3 or 4, allocates a new one, stores the flag at +0x3D and marks kind 4.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0042E380.cpp --va 0x0042E380 --bin pc --match sub_0042E380
+// bin: pc
+// va: 0x0042E380
+// what: Frees the held block when the kind byte is 3 or 4, allocates a new one, stores the flag at +0x3D and marks kind 4.
+// unit: same class as its Xbox twin xb 0x0001FD20; the same text under both PC rows
+// how: the verified source of its Xbox twin with the addresses renamed to the PC ones and the member offsets / virtual slots moved to the PC layout
+// tool: claude-opus-5-5
+
+// sub_0042E380 (0x0001FD20, 73 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+extern "C" void __cdecl sub_0043CE70(int);
+extern "C" int __cdecl sub_004C0630(int, int, int, int);
+
+class Class_0042E380
+{
+public:
+    bool sub_0042E380(int a1, bool a2);
+    int m_Field00; // +0x00
+    char m_pad04[0x39];
+    bool m_Field3D; // +0x3D
+    char m_pad3E[0x3];
+    unsigned char m_Field41; // +0x41
+};
+
+bool Class_0042E380::sub_0042E380(int a1, bool a2)
+{
+    if (m_Field41 == 3) {
+        sub_0043CE70(m_Field00);
+    }
+    if (m_Field41 == 4) {
+        sub_0043CE70(m_Field00);
+    }
+    m_Field00 = sub_004C0630(2, a1, 0, 0);
+    m_Field3D = a2;
+    m_Field41 = 4;
+    return a2;
+}
+
+// ============================================================================
 // [VERIFIED] sub_0042F660 (0x0042F660, 9 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -20765,6 +21577,43 @@ bool Class_00435DC0::sub_00435DC0(int a1)
 }
 
 // ============================================================================
+// [VERIFIED] sub_00435E20 (0x00435E20, 32 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Sets up one settable value of a TimedCharacterFightTrack for the fight system's data: the common part from the first value given, then its own.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00435E20.cpp --va 0x00435E20 --bin pc --match '??0?$Param'
+// bin: pc
+// va: 0x00435E20
+// what: Sets up one settable value of a TimedCharacterFightTrack for the fight system's data: the common part from the first value given, then its own.
+// unit: the constructor of fight::ParamString<TimedCharacterFightTrack>; class names are the game's own type information (vtable 0x00735564)
+// tool: claude-fable-5-2
+
+namespace fight
+{
+class ParamValueString
+{
+public:
+    ParamValueString(int a1);       // 0x00643850
+    virtual void vfunc_00();
+    int m_Field04;      // +0x04
+};
+
+template <class T0> class ParamString : public ParamValueString
+{
+public:
+    ParamString(int a1, int a2, int a3);
+    int m_Field08;      // +0x08
+};
+}
+
+class TimedCharacterFightTrack;
+
+template <> fight::ParamString<TimedCharacterFightTrack >::ParamString(int a1, int a2, int a3) : fight::ParamValueString(a1)
+{
+    m_Field08 = a3;
+}
+
+// ============================================================================
 // [VERIFIED] sub_00435EA0 (0x00435EA0, 92 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -22657,6 +23506,36 @@ void __cdecl sub_00439B30(int a1)
 }
 
 // ============================================================================
+// [VERIFIED] sub_00439B40 (0x00439B40, 76 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Script command CreateScroobyProject: calls 0x24530 with arguments 1 to 3, 4 as a number and 5 as true / false (else false).
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00439B40.cpp --va 0x00439B40 --bin pc --match 'CreateScroobyProject'
+// bin: pc
+// va: 0x00439B40
+// what: Script command CreateScroobyProject: calls 0x24530 with arguments 1 to 3, 4 as a number and 5 as true / false (else false).
+// unit: same class as its Xbox twin xb 0x00024A50; the same text under both PC rows
+// how: the verified source of its Xbox twin with the addresses renamed to the PC ones; the C runtime calls go through the PC import table (__declspec(dllimport))
+// tool: claude-opus-5-5
+
+extern "C" bool __cdecl sub_004C05C0(const char* text);   // text to true / false
+extern "C" __declspec(dllimport) int __cdecl atoi(const char* text);   // atoi
+extern "C" void __cdecl sub_00439630(const char* a1, const char* a2, const char* a3, int a4, bool a5);
+
+namespace Script {
+
+void __cdecl CreateScroobyProject(void* object, int argc, const char** argv)
+{
+    bool flag = false;
+    if (argc == 6) {
+        flag = sub_004C05C0(argv[5]);
+    }
+    sub_00439630(argv[1], argv[2], argv[3], atoi(argv[4]), flag);
+}
+
+}
+
+// ============================================================================
 // [VERIFIED] sub_00439B90 (0x00439B90, 15 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -22688,6 +23567,31 @@ extern "C" void __cdecl sub_00438D20(int);
 void __cdecl sub_00439BA0(int a1, int a2, int a3)
 {
     sub_00438D20(*(int*)(a3 + 4));
+}
+
+// ============================================================================
+// [VERIFIED] sub_00439BB0 (0x00439BB0, 35 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Script command GenerateFormattedNumericString: turns a number from the script into text using the format the script gives.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00439BB0.cpp --va 0x00439BB0 --bin pc --match 'sub_00439BB0'
+// bin: pc
+// va: 0x00439BB0
+// what: Script command GenerateFormattedNumericString: turns a number from the script into text using the format the script gives.
+// unit: same class as its Xbox twin xb 0x00024AC0; the same text under both PC rows
+// how: the verified source of its Xbox twin with the addresses renamed to the PC ones; the C runtime calls go through the PC import table (__declspec(dllimport))
+// tool: claude-opus-5-5
+
+// sub_00439BB0 (0x00024AC0, 34 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+extern "C" void __cdecl sub_00437A40(int, int, int);
+extern "C" __declspec(dllimport) int __cdecl atoi(int);
+
+void __cdecl sub_00439BB0(int a1, int a2, int a3)
+{
+    sub_00437A40(atoi(*(int*)(a3 + 4)), *(int*)(a3 + 8), *(int*)(a3 + 12));
 }
 
 // ============================================================================
@@ -22735,6 +23639,69 @@ extern "C" void __cdecl sub_00677DC0(int, int);
 void __cdecl sub_00439C70(int a1, int a2, int a3)
 {
     sub_00677DC0(*(int*)(a3 + 4), *(int*)(a3 + 8));
+}
+
+// ============================================================================
+// [VERIFIED] sub_00439C90 (0x00439C90, 79 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Script command AddTextbibleEntryToLoad: copies argument 2 to 0x467C20; unless 0x24D980 knows it, registers it (0x23CF0) under argument 1 as a number.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00439C90.cpp --va 0x00439C90 --bin pc --match 'AddTextbibleEntryToLoad'
+// bin: pc
+// va: 0x00439C90
+// what: Script command AddTextbibleEntryToLoad: copies argument 2 to 0x467C20; unless 0x24D980 knows it, registers it (0x23CF0) under argument 1 as a number.
+// unit: same class as its Xbox twin xb 0x00024B60; the same text under both PC rows
+// how: the verified source of its Xbox twin with the addresses renamed to the PC ones; the C runtime calls go through the PC import table (__declspec(dllimport))
+// tool: claude-opus-5-5
+
+extern "C" __declspec(dllimport) int __cdecl atoi(const char* text);   // atoi
+extern "C" char DAT_007FCBC8[];
+extern "C" void __cdecl sub_006DE9B0(char* to, const char* from, int size);
+extern "C" int __cdecl sub_00678420(const char* text);
+extern "C" int __cdecl sub_00438D60(const char* text);
+extern "C" void __cdecl sub_00677E60(int a1, int a2);
+
+namespace Script {
+
+void __cdecl AddTextbibleEntryToLoad(void* object, int argc, const char** argv)
+{
+    sub_006DE9B0(DAT_007FCBC8, argv[2], 0x200);
+    if (!sub_00678420(DAT_007FCBC8)) {
+        sub_00677E60(atoi(argv[1]), sub_00438D60(DAT_007FCBC8));
+    }
+}
+
+}
+
+// ============================================================================
+// [VERIFIED] sub_00439CE0 (0x00439CE0, 34 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Script command GetNumTextbibleEntriesToLoad: returns how many text bank entries are waiting to load in the given slot, or 0 for a negative slot.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00439CE0.cpp --va 0x00439CE0 --bin pc --match 'sub_00439CE0'
+// bin: pc
+// va: 0x00439CE0
+// what: Script command GetNumTextbibleEntriesToLoad: returns how many text bank entries are waiting to load in the given slot, or 0 for a negative slot.
+// unit: same class as its Xbox twin xb 0x00024BB0; the same text under both PC rows
+// how: the verified source of its Xbox twin with the addresses renamed to the PC ones; the C runtime calls go through the PC import table (__declspec(dllimport))
+// tool: claude-opus-5-5
+
+// sub_00439CE0 (0x00024BB0, 33 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+extern "C" int __cdecl sub_00677ED0(int);
+extern "C" __declspec(dllimport) int __cdecl atoi(int);
+
+int __cdecl sub_00439CE0(int a1, int a2, int a3)
+{
+    int t1;
+
+    t1 = atoi(*(int*)(a3 + 4));
+    if (t1 >= 0) {
+        return sub_00677ED0(t1);
+    }
+    return 0;
 }
 
 // ============================================================================
@@ -26000,6 +26967,41 @@ void __cdecl CallAnyNISActivate(void* object, int argc, const char** argv)
 }
 
 // ============================================================================
+// [VERIFIED] sub_00441670 (0x00441670, 38 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Script command CallAnyNISChangeCounter: adds the number in its text argument to the counter at +0x278 of the object at 0x4870D0 and hands the sum to 0xCBCF0.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00441670.cpp --va 0x00441670 --bin pc --match 'CallAnyNISChangeCounter'
+// bin: pc
+// va: 0x00441670
+// what: Script command CallAnyNISChangeCounter: adds the number in its text argument to the counter at +0x278 of the object at 0x4870D0 and hands the sum to 0xCBCF0.
+// unit: same class as its Xbox twin xb 0x000CEDB0; the same text under both PC rows
+// how: the verified source of its Xbox twin with the addresses renamed to the PC ones; the C runtime calls go through the PC import table (__declspec(dllimport))
+// tool: claude-opus-5-5
+
+extern "C" __declspec(dllimport) int __cdecl atoi(const char* text);     // text to number
+
+class Class_0043E1D0
+{
+public:
+    void sub_0043E1D0(int value);
+    char m_pad00[0x278];
+    int m_Field278;              // +0x278
+};
+
+extern "C" Class_0043E1D0* DAT_0080ECF4;
+
+namespace Script {
+
+void __cdecl CallAnyNISChangeCounter(int a1, int argc, const char** argv)
+{
+    int change = atoi(argv[1]);
+    DAT_0080ECF4->sub_0043E1D0(DAT_0080ECF4->m_Field278 + change);
+}
+
+}
+
+// ============================================================================
 // [VERIFIED] sub_004416A0 (0x004416A0, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -27226,6 +28228,42 @@ int __stdcall sub_00443C00(int a1, int a2, int a3)
 }
 
 // ============================================================================
+// [VERIFIED] sub_00443E60 (0x00443E60, 46 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Formats the member at +0x10 into the global text buffer and passes the text on with it.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00443E60.cpp --va 0x00443E60 --bin pc --match 'sub_00443E60'
+// bin: pc
+// va: 0x00443E60
+// what: Formats the member at +0x10 into the global text buffer and passes the text on with it.
+// unit: same class as its Xbox twin xb 0x0002B060; the same text under both PC rows
+// how: the verified source of its Xbox twin with the addresses renamed to the PC ones; the C runtime calls go through the PC import table (__declspec(dllimport))
+// tool: claude-opus-5-5
+
+// sub_00443E60 (0x0002B060, 45 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+extern "C" char DAT_00736EA0[];
+extern "C" char DAT_0080EEA0[];
+extern "C" void __cdecl sub_00489B70(int, int, int, int);
+extern "C" __declspec(dllimport) void __cdecl sprintf(int, int, int);
+
+class Class_00443E60
+{
+public:
+    void sub_00443E60();
+    char m_pad00[0x10];
+    int m_Field10; // +0x10
+};
+
+void Class_00443E60::sub_00443E60()
+{
+    sprintf((int)DAT_0080EEA0, (int)DAT_00736EA0, m_Field10);
+    sub_00489B70(0, (int)DAT_0080EEA0, m_Field10, 0);
+}
+
+// ============================================================================
 // [VERIFIED] sub_00444310 (0x00444310, 35 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -27781,6 +28819,52 @@ template <> CScript::Method0<void >::Method0(void* function) : RegisteredFunctio
 }
 
 // ============================================================================
+// [VERIFIED] sub_00446300 (0x00446300, 76 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Class registration for GameGroup: builds its class record and registers it with the script class table.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00446300.cpp --va 0x00446300 --bin pc --match 'vfunc_02@?$ConcreteClassRep@VGameGroup@@'
+// bin: pc
+// va: 0x00446300
+// what: Class registration for GameGroup: builds its class record and registers it with the script class table.
+// unit: same class as its Xbox twin xb 0x0002D2E0; the same text under both PC rows
+// how: written from the PC bytes after the Xbox twin's verified source: on PC the class record is allocated and constructed here and passed to the register call
+// tool: claude-opus-5-5
+
+extern "C" char DAT_0072FC64[];
+extern "C" char DAT_007BE9E4[];
+extern "C" char DAT_007BE9F0[];
+extern "C" int DAT_0080EFE4;
+extern "C" char DAT_0080F09C[];
+extern "C" char sub_00441B60[];
+extern "C" void* __cdecl sub_0043CE20(int size, int align);
+extern "C" void __cdecl sub_00492270(int, int, int, int, int, int, int);
+
+class Class_00446280
+{
+public:
+    Class_00446280* sub_00446280(int arg);
+};
+
+class GameGroup;
+
+template <class T0> class ConcreteClassRep
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+};
+
+template <> void ConcreteClassRep<GameGroup>::vfunc_02()
+{
+    DAT_0080EFE4 = (int)DAT_0080F09C;
+    void* memory = sub_0043CE20(0x10, 4);
+    Class_00446280* rep = memory ? ((Class_00446280*)memory)->sub_00446280((int)sub_00441B60) : 0;
+    sub_00492270((int)DAT_007BE9E4, (int)DAT_007BE9F0, (int)DAT_0072FC64, (int)rep, (int)DAT_0072FC64, 2, 2);
+}
+
+// ============================================================================
 // [VERIFIED] sub_00446370 (0x00446370, 48 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Script command GameObject_SetDirection: with an object, turns argument 1 into a vector and hands it to its slot 30.
@@ -28126,6 +29210,81 @@ bool __cdecl sub_00446580(int a1, int a2, int a3)
 }
 
 // ============================================================================
+// [VERIFIED] sub_004465B0 (0x004465B0, 68 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Script command GameSet_Remove: finds a member by number (0x29990) or by name (0x29910); hands it to slot 30 and returns true, else false.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_004465B0.cpp --va 0x004465B0 --bin pc --match 'GameSet_Remove'
+// bin: pc
+// va: 0x004465B0
+// what: Script command GameSet_Remove: finds a member by number (0x29990) or by name (0x29910); hands it to slot 30 and returns true, else false.
+// unit: same class as its Xbox twin xb 0x0002D520; the same text under both PC rows
+// how: the verified source of its Xbox twin with the addresses renamed to the PC ones; the C runtime calls go through the PC import table (__declspec(dllimport))
+// tool: claude-opus-5-5
+
+extern "C" __declspec(dllimport) int __cdecl atoi(const char* text);   // atoi
+class Class_0002D520_Member
+{
+public:
+    char m_pad00[0x10];
+    int m_Field10;   // +0x10
+};
+class Class_004465B0
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30(Class_0002D520_Member* member);
+    Class_0002D520_Member* sub_00442580(int id);
+    Class_0002D520_Member* sub_00442500(const char* name);
+};
+
+namespace Script {
+
+bool __cdecl GameSet_Remove(Class_004465B0* object, int argc, const char** argv)
+{
+    Class_0002D520_Member* member = object->sub_00442580(atoi(argv[1]));
+    if (!member) {
+        member = object->sub_00442500(argv[2]);
+    }
+    if (member) {
+        object->vfunc_30(member);
+        return true;
+    }
+    return false;
+}
+
+}
+
+// ============================================================================
 // [VERIFIED] sub_00446600 (0x00446600, 9 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: A script command's body: calls slot 31 of the object it is given (a tail jump through its vtable).
@@ -28239,6 +29398,51 @@ extern "C" const void* __cdecl sub_00446640(void)
 }
 
 // ============================================================================
+// [VERIFIED] sub_00446650 (0x00446650, 66 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Script command GameSet_Find: finds a member by argument 1 as a number (0x29990) or by name (0x29910) and returns its +0x10, or 0.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00446650.cpp --va 0x00446650 --bin pc --match 'GameSet_Find'
+// bin: pc
+// va: 0x00446650
+// what: Script command GameSet_Find: finds a member by argument 1 as a number (0x29990) or by name (0x29910) and returns its +0x10, or 0.
+// unit: same class as its Xbox twin xb 0x0002D5C0; the same text under both PC rows
+// how: the verified source of its Xbox twin with the addresses renamed to the PC ones; the C runtime calls go through the PC import table (__declspec(dllimport))
+// tool: claude-opus-5-5
+
+extern "C" __declspec(dllimport) int __cdecl atoi(const char* text);   // atoi
+class Class_0002D5C0_Member
+{
+public:
+    char m_pad00[0x10];
+    int m_Field10;   // +0x10
+};
+class Class_00446650
+{
+public:
+    virtual void vfunc_00();
+    Class_0002D5C0_Member* sub_00442580(int id);
+    Class_0002D5C0_Member* sub_00442500(const char* name);
+};
+
+namespace Script {
+
+int __cdecl GameSet_Find(Class_00446650* object, int argc, const char** argv)
+{
+    int result = 0;
+    Class_0002D5C0_Member* member = object->sub_00442580(atoi(argv[2]));
+    if (!member) {
+        member = object->sub_00442500(argv[2]);
+    }
+    if (member) {
+        result = member->m_Field10;
+    }
+    return result;
+}
+
+}
+
+// ============================================================================
 // [VERIFIED] sub_004466A0 (0x004466A0, 9 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -28322,6 +29526,90 @@ template <> ConcreteClassRep<GameSet>::ConcreteClassRep(const char* name, int a2
 }
 
 // ============================================================================
+// [VERIFIED] sub_00446770 (0x00446770, 54 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Script command GameSet_GetObject: returns +0x10 of the member at the index in argument 1 (0 up to the count at +0x38), or 0.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00446770.cpp --va 0x00446770 --bin pc --match 'GameSet_GetObject'
+// bin: pc
+// va: 0x00446770
+// what: Script command GameSet_GetObject: returns +0x10 of the member at the index in argument 1 (0 up to the count at +0x38), or 0.
+// unit: same class as its Xbox twin xb 0x0002D660; the same text under both PC rows
+// how: the verified source of its Xbox twin with the addresses renamed to the PC ones; the C runtime calls go through the PC import table (__declspec(dllimport))
+// tool: claude-opus-5-5
+
+extern "C" __declspec(dllimport) int __cdecl atoi(const char* text);   // atoi
+struct Class_0002D660_Item
+{
+    char m_pad00[0x10];
+    int m_Field10;   // +0x10
+};
+
+struct Class_00446770
+{
+    char m_pad00[0x30];
+    Class_0002D660_Item** m_Field30;   // +0x30
+    char m_pad34[0x04];
+    short m_Field38;              // +0x38
+};
+
+namespace Script {
+
+int __cdecl GameSet_GetObject(Class_00446770* object, int argc, const char** argv)
+{
+    int result = 0;
+    int index = atoi(argv[2]);
+    if (index >= 0 && index < object->m_Field38) {
+        result = object->m_Field30[(short)index]->m_Field10;
+    }
+    return result;
+}
+
+}
+
+// ============================================================================
+// [VERIFIED] sub_004467B0 (0x004467B0, 50 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Script command GameSet_GetMemberUsingIndex: returns +0x10 of the member at the index in argument 1 (below the count at +0x38, unsigned), or 0.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_004467B0.cpp --va 0x004467B0 --bin pc --match 'GameSet_GetMemberUsingIndex'
+// bin: pc
+// va: 0x004467B0
+// what: Script command GameSet_GetMemberUsingIndex: returns +0x10 of the member at the index in argument 1 (below the count at +0x38, unsigned), or 0.
+// unit: same class as its Xbox twin xb 0x0002D6A0; the same text under both PC rows
+// how: the verified source of its Xbox twin with the addresses renamed to the PC ones; the C runtime calls go through the PC import table (__declspec(dllimport))
+// tool: claude-opus-5-5
+
+extern "C" __declspec(dllimport) int __cdecl atoi(const char* text);   // atoi
+struct Class_0002D6A0_Item
+{
+    char m_pad00[0x10];
+    int m_Field10;   // +0x10
+};
+
+struct Class_004467B0
+{
+    char m_pad00[0x30];
+    Class_0002D6A0_Item** m_Field30;   // +0x30
+    char m_pad34[0x04];
+    short m_Field38;              // +0x38
+};
+
+namespace Script {
+
+int __cdecl GameSet_GetMemberUsingIndex(Class_004467B0* object, int argc, const char** argv)
+{
+    int result = 0;
+    unsigned int index = atoi(argv[2]);
+    if (index < (unsigned int)object->m_Field38) {
+        result = object->m_Field30[(short)index]->m_Field10;
+    }
+    return result;
+}
+
+}
+
+// ============================================================================
 // [VERIFIED] sub_004467F0 (0x004467F0, 103 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Constructor of CScript::Method0<int >: base set up for 0 arguments, keeps the function at +0x0C and the return type's code (from 0x00488230) at +0x09.
@@ -28364,6 +29652,52 @@ template <> CScript::Method0<int >::Method0(void* function) : RegisteredFunction
     m_Field0C = function;
     function = (void*)sub_00446640;          // the return type; the game keeps it in the argument's own slot
     m_Field09 = sub_00488230((Class_004467F0_Type*)&function, 4);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00446860 (0x00446860, 76 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Class registration for GameSet: builds its class record and registers it with the script class table.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00446860.cpp --va 0x00446860 --bin pc --match 'vfunc_02@?$ConcreteClassRep@VGameSet@@'
+// bin: pc
+// va: 0x00446860
+// what: Class registration for GameSet: builds its class record and registers it with the script class table.
+// unit: same class as its Xbox twin xb 0x0002D6E0; the same text under both PC rows
+// how: written from the PC bytes after the Xbox twin's verified source: on PC the class record is allocated and constructed here and passed to the register call
+// tool: claude-opus-5-5
+
+extern "C" char DAT_0072FC64[];
+extern "C" char DAT_007BEB44[];
+extern "C" char DAT_007BEB4C[];
+extern "C" int DAT_0080F0C0;
+extern "C" char DAT_0080F228[];
+extern "C" char sub_0040A530[];
+extern "C" void* __cdecl sub_0043CE20(int size, int align);
+extern "C" void __cdecl sub_00492270(int, int, int, int, int, int, int);
+
+class Class_004467F0
+{
+public:
+    Class_004467F0* sub_004467F0(int arg);
+};
+
+class GameSet;
+
+template <class T0> class ConcreteClassRep
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+};
+
+template <> void ConcreteClassRep<GameSet>::vfunc_02()
+{
+    DAT_0080F0C0 = (int)DAT_0080F228;
+    void* memory = sub_0043CE20(0x10, 4);
+    Class_004467F0* rep = memory ? ((Class_004467F0*)memory)->sub_004467F0((int)sub_0040A530) : 0;
+    sub_00492270((int)DAT_007BEB44, (int)DAT_007BEB4C, (int)DAT_0072FC64, (int)rep, (int)DAT_0072FC64, 2, 2);
 }
 
 // ============================================================================
@@ -28688,6 +30022,74 @@ template <> CScript::Method1<void, float >::Method1(void* function) : Registered
     m_Field0C = function;
     function = (void*)sub_0041F6C0;          // the return type; the game keeps it in the argument's own slot
     m_Field09 = sub_00488230((Class_00446C20_Type*)&function, 0);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00446D20 (0x00446D20, 309 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Registers its fields, then builds a class record and registers it with the script class table.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00446D20.cpp --va 0x00446D20 --bin pc --match 'sub_00446D20'
+// bin: pc
+// va: 0x00446D20
+// what: Registers its fields, then builds a class record and registers it with the script class table.
+// unit: same class as its Xbox twin xb 0x0002D990; the same text under both PC rows
+// how: written from the PC bytes after the Xbox twin's verified source: on PC the class record is allocated and constructed here and passed to the register call
+// tool: claude-opus-5-5
+
+extern "C" char DAT_0072FC64[];
+extern "C" char DAT_007BEC4C[];
+extern "C" char DAT_007BEC5C[];
+extern "C" char DAT_007BEC6C[];
+extern "C" char DAT_007BEC74[];
+extern "C" char DAT_007BEC84[];
+extern "C" char DAT_007BEC90[];
+extern "C" char DAT_007BECA0[];
+extern "C" char DAT_007BECB0[];
+extern "C" char DAT_007BECBC[];
+extern "C" char DAT_007BECCC[];
+extern "C" char sub_0041BD00[];
+extern "C" char sub_00442E40[];
+extern "C" char sub_00442F00[];
+extern "C" char sub_00442F30[];
+extern "C" char sub_004431F0[];
+extern "C" void __cdecl sub_00495A00(int, int, int, int, int, int, int, int, int);
+extern "C" void* __cdecl sub_0043CE20(int size, int align);
+extern "C" void __cdecl sub_00492270(int, int, int, int, int, int, int);
+
+class Class_00446AB0
+{
+public:
+    Class_00446AB0* sub_00446AB0(int arg);
+};
+
+class Class_00446B20
+{
+public:
+    Class_00446B20* sub_00446B20(int arg);
+};
+
+class Class_00446C20
+{
+public:
+    Class_00446C20* sub_00446C20(int arg);
+};
+
+void __cdecl sub_00446D20(void)
+{
+    sub_00495A00((int)DAT_007BECCC, 19, 0, 0, 116, 0, 0, 0, 0);
+    sub_00495A00((int)DAT_007BECBC, 19, 0, 0, 128, 0, 0, 0, 0);
+    sub_00495A00((int)DAT_007BECB0, 6, 0, 0, 140, 0, 0, 0, 0);
+    void* memory = sub_0043CE20(0x10, 4);
+    Class_00446AB0* rep = memory ? ((Class_00446AB0*)memory)->sub_00446AB0((int)sub_004431F0) : 0;
+    sub_00492270((int)DAT_007BEC90, (int)DAT_007BECA0, (int)DAT_0072FC64, (int)rep, (int)DAT_0072FC64, 2, 2);
+    void* memory2 = sub_0043CE20(0x10, 4);
+    Class_00446B20* rep2 = memory2 ? ((Class_00446B20*)memory2)->sub_00446B20((int)sub_0041BD00) : 0;
+    sub_00492270((int)DAT_007BEC74, (int)DAT_007BEC84, (int)DAT_0072FC64, (int)rep2, (int)DAT_0072FC64, 3, 3);
+    void* memory3 = sub_0043CE20(0x10, 4);
+    Class_00446C20* rep3 = memory3 ? ((Class_00446C20*)memory3)->sub_00446C20((int)sub_00442E40) : 0;
+    sub_00492270((int)DAT_007BEC5C, (int)DAT_007BEC6C, (int)DAT_0072FC64, (int)rep3, (int)DAT_0072FC64, 3, 3);
+    sub_00495A00((int)DAT_007BEC4C, 4, 0, 0, 0, 0, 0, (int)sub_00442F00, (int)sub_00442F30);
 }
 
 // ============================================================================
@@ -29746,6 +31148,102 @@ int __cdecl sub_00447AB0(void)
     }
 L_52:
     return (int)DAT_0072FC64;
+}
+
+// ============================================================================
+// [VERIFIED] sub_00447B10 (0x00447B10, 500 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Registers its fields, then builds a class record and registers it with the script class table.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00447B10.cpp --va 0x00447B10 --bin pc --match 'sub_00447B10'
+// bin: pc
+// va: 0x00447B10
+// what: Registers its fields, then builds a class record and registers it with the script class table.
+// unit: same class as its Xbox twin xb 0x0002E3B0; the same text under both PC rows
+// how: written from the PC bytes after the Xbox twin's verified source: on PC the class record is allocated and constructed here and passed to the register call
+// tool: claude-opus-5-5
+
+extern "C" char DAT_0072FC64[];
+extern "C" char DAT_007BF024[];
+extern "C" char DAT_007BF034[];
+extern "C" char DAT_007BF040[];
+extern "C" char DAT_007BF050[];
+extern "C" char DAT_007BF05C[];
+extern "C" char DAT_007BF06C[];
+extern "C" char DAT_007BF078[];
+extern "C" char DAT_007BF088[];
+extern "C" char DAT_007BF094[];
+extern "C" char DAT_007BF0A4[];
+extern "C" char DAT_007BF0B0[];
+extern "C" char DAT_007BF0C0[];
+extern "C" char DAT_007BF0CC[];
+extern "C" char DAT_007BF0D8[];
+extern "C" char DAT_007BF0E4[];
+extern "C" char sub_0041BD00[];
+extern "C" char sub_00443F50[];
+extern "C" char sub_00444540[];
+extern "C" char sub_004473C0[];
+extern "C" char sub_004473D0[];
+extern "C" char sub_004473E0[];
+extern "C" char sub_004477A0[];
+extern "C" char sub_004477B0[];
+extern "C" char sub_00657E30[];
+extern "C" char sub_006E03E0[];
+extern "C" char sub_006EFB60[];
+extern "C" void __cdecl sub_00495A00(int, int, int, int, int, int, int, int, int);
+extern "C" void* __cdecl sub_0043CE20(int size, int align);
+extern "C" void __cdecl sub_00491A30(int, int, int, int, int, int);
+extern "C" void __cdecl sub_00492270(int, int, int, int, int, int, int);
+
+class Class_004478B0
+{
+public:
+    Class_004478B0* sub_004478B0(int arg);
+};
+
+class Class_004479B0
+{
+public:
+    Class_004479B0* sub_004479B0(int arg);
+};
+
+class Class_00446280
+{
+public:
+    Class_00446280* sub_00446280(int arg);
+};
+
+class Class_00446B20
+{
+public:
+    Class_00446B20* sub_00446B20(int arg);
+};
+
+void __cdecl sub_00447B10(void)
+{
+    sub_00495A00((int)DAT_007BF0E4, 8, 0, 0, 0, 0, 0, (int)sub_004473C0, (int)sub_004473D0);
+    sub_00495A00((int)DAT_007BF0D8, 8, 0, 0, 0, 0, 0, (int)sub_004473E0, (int)sub_006EFB60);
+    void* memory = sub_0043CE20(0x10, 4);
+    Class_004478B0* rep = memory ? ((Class_004478B0*)memory)->sub_004478B0((int)sub_00444540) : 0;
+    sub_00491A30((int)DAT_007BF0CC, (int)DAT_0072FC64, (int)rep, (int)DAT_0072FC64, 2, 2);
+    void* memory2 = sub_0043CE20(0x10, 4);
+    Class_004479B0* rep2 = memory2 ? ((Class_004479B0*)memory2)->sub_004479B0((int)sub_00443F50) : 0;
+    sub_00492270((int)DAT_007BF0B0, (int)DAT_007BF0C0, (int)DAT_0072FC64, (int)rep2, (int)DAT_0072FC64, 4, 10);
+    void* memory3 = sub_0043CE20(0x10, 4);
+    Class_00446280* rep3 = memory3 ? ((Class_00446280*)memory3)->sub_00446280((int)sub_004477A0) : 0;
+    sub_00492270((int)DAT_007BF094, (int)DAT_007BF0A4, (int)DAT_0072FC64, (int)rep3, (int)DAT_0072FC64, 2, 2);
+    void* memory4 = sub_0043CE20(0x10, 4);
+    Class_00446280* rep4 = memory4 ? ((Class_00446280*)memory4)->sub_00446280((int)sub_004477B0) : 0;
+    sub_00492270((int)DAT_007BF078, (int)DAT_007BF088, (int)DAT_0072FC64, (int)rep4, (int)DAT_0072FC64, 2, 2);
+    void* memory5 = sub_0043CE20(0x10, 4);
+    Class_00446280* rep5 = memory5 ? ((Class_00446280*)memory5)->sub_00446280((int)sub_006E03E0) : 0;
+    sub_00492270((int)DAT_007BF05C, (int)DAT_007BF06C, (int)DAT_0072FC64, (int)rep5, (int)DAT_0072FC64, 2, 2);
+    void* memory6 = sub_0043CE20(0x10, 4);
+    Class_00446280* rep6 = memory6 ? ((Class_00446280*)memory6)->sub_00446280((int)sub_00657E30) : 0;
+    sub_00492270((int)DAT_007BF040, (int)DAT_007BF050, (int)DAT_0072FC64, (int)rep6, (int)DAT_0072FC64, 2, 2);
+    void* memory7 = sub_0043CE20(0x10, 4);
+    Class_00446B20* rep7 = memory7 ? ((Class_00446B20*)memory7)->sub_00446B20((int)sub_0041BD00) : 0;
+    sub_00492270((int)DAT_007BF024, (int)DAT_007BF034, (int)DAT_0072FC64, (int)rep7, (int)DAT_0072FC64, 3, 3);
 }
 
 // ============================================================================
@@ -31873,6 +33371,56 @@ void __cdecl sub_004569B0(int a1, int a2, int a3)
 }
 
 // ============================================================================
+// [VERIFIED] sub_004569D0 (0x004569D0, 78 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Script command RoadGraph_ShowHintsWithPath: finds the PathGroup argument 1 names; when found, gives it, 0 and argument 2 as a number to 0x3CA20.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_004569D0.cpp --va 0x004569D0 --bin pc --match 'RoadGraph_ShowHintsWithPath'
+// bin: pc
+// va: 0x004569D0
+// what: Script command RoadGraph_ShowHintsWithPath: finds the PathGroup argument 1 names; when found, gives it, 0 and argument 2 as a number to 0x3CA20.
+// unit: same class as its Xbox twin xb 0x0003D7F0; the same text under both PC rows
+// how: the verified source of its Xbox twin with the addresses renamed to the PC ones; the C runtime calls go through the PC import table (__declspec(dllimport))
+// tool: claude-opus-5-5
+
+extern "C" __declspec(dllimport) int __cdecl atoi(const char* text);   // atoi
+class ScriptObject
+{
+public:
+    virtual void vfunc_00();
+};
+
+class PathGroup : public ScriptObject
+{
+};
+
+extern "C" ScriptObject* __cdecl sub_00444540(const char* name, int a2);   // FindObject
+
+inline ScriptObject* FindByName(const char* name)
+{
+    return sub_00444540(name, 0);
+}
+class Class_00454BD0
+{
+public:
+    void sub_00454BD0(PathGroup* path, int a2, int a3);
+};
+extern "C" Class_00454BD0* __cdecl sub_00454250();
+
+namespace Script {
+
+void __cdecl RoadGraph_ShowHintsWithPath(void* object, int argc, const char** argv)
+{
+    ScriptObject* found = FindByName(argv[1]);
+    PathGroup* path = dynamic_cast<PathGroup*>(found);
+    if (path) {
+        sub_00454250()->sub_00454BD0(path, 0, atoi(argv[2]));
+    }
+}
+
+}
+
+// ============================================================================
 // [VERIFIED] sub_00456A20 (0x00456A20, 25 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -32525,6 +34073,397 @@ void Class_004578A0::sub_004578A0(int a1)
 }
 
 // ============================================================================
+// [VERIFIED] sub_004580D0 (0x004580D0, 50 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Gets extension 0x500006 from the global context and passes it two of its arguments through its slots 2 and 3.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_004580D0.cpp --va 0x004580D0 --bin pc --match 'sub_004580D0'
+// bin: pc
+// va: 0x004580D0
+// what: Gets extension 0x500006 from the global context and passes it two of its arguments through its slots 2 and 3.
+// unit: same class as its Xbox twin xb 0x0003E420; the same text under both PC rows
+// how: the verified source of its Xbox twin with the addresses renamed to the PC ones; one virtual slot lower on PC, extension id 0x500006 listed in reports/numbers_not_addresses.json
+// tool: claude-opus-5-5
+
+// sub_004580D0 (0x0003E420, 50 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02(int);
+    virtual void vfunc_03(int);
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual void vfunc_44();
+    virtual void vfunc_45();
+    virtual void vfunc_46();
+    virtual void vfunc_47();
+    virtual void vfunc_48();
+    virtual void vfunc_49();
+    virtual void vfunc_50();
+    virtual void vfunc_51();
+    virtual void vfunc_52();
+    virtual void vfunc_53();
+    virtual void vfunc_54();
+    virtual void vfunc_55();
+    virtual void vfunc_56();
+    virtual void vfunc_57();
+    virtual void vfunc_58();
+    virtual void vfunc_59();
+    virtual void vfunc_60();
+    virtual void vfunc_61();
+    virtual void vfunc_62();
+    virtual void vfunc_63();
+    virtual void vfunc_64();
+    virtual void vfunc_65();
+    virtual void vfunc_66();
+    virtual void vfunc_67();
+    virtual void vfunc_68();
+    virtual void vfunc_69();
+    virtual void vfunc_70();
+    virtual void vfunc_71();
+    virtual void vfunc_72();
+    virtual void vfunc_73();
+    virtual void vfunc_74();
+    virtual void vfunc_75();
+    virtual void vfunc_76();
+    virtual void vfunc_77();
+    virtual void vfunc_78();
+    virtual void vfunc_79();
+    virtual void vfunc_80();
+    virtual void vfunc_81();
+    virtual void vfunc_82();
+    virtual void vfunc_83();
+    virtual void vfunc_84();
+    virtual void vfunc_85();
+    virtual void vfunc_86();
+    virtual void vfunc_87();
+    virtual void vfunc_88();
+    virtual void vfunc_89();
+    virtual void vfunc_90();
+    virtual void vfunc_91();
+    virtual void vfunc_92();
+    virtual void vfunc_93();
+    virtual void vfunc_94();
+    virtual void vfunc_95();
+    virtual void vfunc_96();
+    virtual void vfunc_97();
+    virtual void vfunc_98();
+    virtual void vfunc_99();
+    virtual int vfunc_100(int);
+};
+
+extern "C" int DAT_00831684;
+
+void __stdcall sub_004580D0(int a1, int a2, int a3, int a4)
+{
+    int t2;
+
+    t2 = ((Object*)DAT_00831684)->vfunc_100(0x500006);
+    ((Object*)t2)->vfunc_02(a1);
+    ((Object*)t2)->vfunc_03(a4);
+}
+
+// ============================================================================
+// [VERIFIED] sub_004581B0 (0x004581B0, 26 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Looks up entry 259 in the global manager and calls its virtual slot 12.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_004581B0.cpp --va 0x004581B0 --bin pc --match sub_004581B0
+// bin: pc
+// va: 0x004581B0
+// what: Looks up entry 259 in the global manager and calls its virtual slot 12.
+// unit: same class as its Xbox twin xb 0x0003E500; the same text under both PC rows
+// how: the verified source of its Xbox twin with the addresses renamed to the PC ones and the member offsets / virtual slots moved to the PC layout
+// tool: claude-opus-5-5
+
+// sub_004581B0 (0x0003E500, 26 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual void vfunc_44();
+    virtual void vfunc_45();
+    virtual void vfunc_46();
+    virtual void vfunc_47();
+    virtual void vfunc_48();
+    virtual void vfunc_49();
+    virtual void vfunc_50();
+    virtual void vfunc_51();
+    virtual void vfunc_52();
+    virtual void vfunc_53();
+    virtual void vfunc_54();
+    virtual void vfunc_55();
+    virtual void vfunc_56();
+    virtual void vfunc_57();
+    virtual void vfunc_58();
+    virtual void vfunc_59();
+    virtual void vfunc_60();
+    virtual void vfunc_61();
+    virtual void vfunc_62();
+    virtual void vfunc_63();
+    virtual void vfunc_64();
+    virtual void vfunc_65();
+    virtual void vfunc_66();
+    virtual void vfunc_67();
+    virtual void vfunc_68();
+    virtual void vfunc_69();
+    virtual void vfunc_70();
+    virtual void vfunc_71();
+    virtual void vfunc_72();
+    virtual void vfunc_73();
+    virtual void vfunc_74();
+    virtual void vfunc_75();
+    virtual void vfunc_76();
+    virtual void vfunc_77();
+    virtual void vfunc_78();
+    virtual void vfunc_79();
+    virtual void vfunc_80();
+    virtual void vfunc_81();
+    virtual void vfunc_82();
+    virtual void vfunc_83();
+    virtual void vfunc_84();
+    virtual void vfunc_85();
+    virtual void vfunc_86();
+    virtual void vfunc_87();
+    virtual void vfunc_88();
+    virtual void vfunc_89();
+    virtual void vfunc_90();
+    virtual void vfunc_91();
+    virtual void vfunc_92();
+    virtual void vfunc_93();
+    virtual void vfunc_94();
+    virtual void vfunc_95();
+    virtual void vfunc_96();
+    virtual void vfunc_97();
+    virtual void vfunc_98();
+    virtual void vfunc_99();
+    virtual int vfunc_100(int);
+};
+
+extern "C" int DAT_00831684;
+
+void __cdecl sub_004581B0(void)
+{
+    ((Object*)((Object*)DAT_00831684)->vfunc_100(259))->vfunc_12();
+}
+
+// ============================================================================
+// [VERIFIED] sub_004581D0 (0x004581D0, 26 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Looks up entry 259 in the global manager and calls its virtual slot 15.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_004581D0.cpp --va 0x004581D0 --bin pc --match sub_004581D0
+// bin: pc
+// va: 0x004581D0
+// what: Looks up entry 259 in the global manager and calls its virtual slot 15.
+// unit: same class as its Xbox twin xb 0x0003E520; the same text under both PC rows
+// how: the verified source of its Xbox twin with the addresses renamed to the PC ones and the member offsets / virtual slots moved to the PC layout
+// tool: claude-opus-5-5
+
+// sub_004581D0 (0x0003E520, 26 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual void vfunc_44();
+    virtual void vfunc_45();
+    virtual void vfunc_46();
+    virtual void vfunc_47();
+    virtual void vfunc_48();
+    virtual void vfunc_49();
+    virtual void vfunc_50();
+    virtual void vfunc_51();
+    virtual void vfunc_52();
+    virtual void vfunc_53();
+    virtual void vfunc_54();
+    virtual void vfunc_55();
+    virtual void vfunc_56();
+    virtual void vfunc_57();
+    virtual void vfunc_58();
+    virtual void vfunc_59();
+    virtual void vfunc_60();
+    virtual void vfunc_61();
+    virtual void vfunc_62();
+    virtual void vfunc_63();
+    virtual void vfunc_64();
+    virtual void vfunc_65();
+    virtual void vfunc_66();
+    virtual void vfunc_67();
+    virtual void vfunc_68();
+    virtual void vfunc_69();
+    virtual void vfunc_70();
+    virtual void vfunc_71();
+    virtual void vfunc_72();
+    virtual void vfunc_73();
+    virtual void vfunc_74();
+    virtual void vfunc_75();
+    virtual void vfunc_76();
+    virtual void vfunc_77();
+    virtual void vfunc_78();
+    virtual void vfunc_79();
+    virtual void vfunc_80();
+    virtual void vfunc_81();
+    virtual void vfunc_82();
+    virtual void vfunc_83();
+    virtual void vfunc_84();
+    virtual void vfunc_85();
+    virtual void vfunc_86();
+    virtual void vfunc_87();
+    virtual void vfunc_88();
+    virtual void vfunc_89();
+    virtual void vfunc_90();
+    virtual void vfunc_91();
+    virtual void vfunc_92();
+    virtual void vfunc_93();
+    virtual void vfunc_94();
+    virtual void vfunc_95();
+    virtual void vfunc_96();
+    virtual void vfunc_97();
+    virtual void vfunc_98();
+    virtual void vfunc_99();
+    virtual int vfunc_100(int);
+};
+
+extern "C" int DAT_00831684;
+
+void __cdecl sub_004581D0(void)
+{
+    ((Object*)((Object*)DAT_00831684)->vfunc_100(259))->vfunc_15();
+}
+
+// ============================================================================
 // [VERIFIED] sub_004581F0 (0x004581F0, 22 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -33152,6 +35091,161 @@ void Class_00459500::sub_00459500()
 }
 
 // ============================================================================
+// [VERIFIED] sub_0045A620 (0x0045A620, 95 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Gets extension 0x200200 from the global context, begins it, runs two steps on each item of the member list at +0x378, then ends it.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0045A620.cpp --va 0x0045A620 --bin pc --match 'sub_0045A620'
+// bin: pc
+// va: 0x0045A620
+// what: Gets extension 0x200200 from the global context, begins it, runs two steps on each item of the member list at +0x378, then ends it.
+// unit: same class as its Xbox twin xb 0x0003F740; the same text under both PC rows
+// how: the verified source of its Xbox twin with the addresses renamed to the PC ones; one virtual slot lower on PC, extension id 0x200200 listed in reports/numbers_not_addresses.json
+// tool: claude-opus-5-5
+
+// sub_0045A620 (0x0003F740, 95 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06(int);
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual void vfunc_44();
+    virtual void vfunc_45();
+    virtual void vfunc_46();
+    virtual void vfunc_47();
+    virtual void vfunc_48();
+    virtual void vfunc_49();
+    virtual void vfunc_50();
+    virtual void vfunc_51();
+    virtual void vfunc_52();
+    virtual void vfunc_53();
+    virtual void vfunc_54();
+    virtual void vfunc_55();
+    virtual void vfunc_56();
+    virtual void vfunc_57();
+    virtual void vfunc_58();
+    virtual void vfunc_59();
+    virtual void vfunc_60();
+    virtual void vfunc_61();
+    virtual void vfunc_62();
+    virtual void vfunc_63();
+    virtual void vfunc_64();
+    virtual void vfunc_65();
+    virtual void vfunc_66();
+    virtual void vfunc_67();
+    virtual void vfunc_68();
+    virtual void vfunc_69();
+    virtual void vfunc_70();
+    virtual void vfunc_71();
+    virtual void vfunc_72();
+    virtual void vfunc_73();
+    virtual void vfunc_74();
+    virtual void vfunc_75();
+    virtual void vfunc_76();
+    virtual void vfunc_77();
+    virtual void vfunc_78();
+    virtual void vfunc_79();
+    virtual void vfunc_80();
+    virtual void vfunc_81();
+    virtual void vfunc_82();
+    virtual void vfunc_83();
+    virtual void vfunc_84();
+    virtual void vfunc_85();
+    virtual void vfunc_86();
+    virtual void vfunc_87();
+    virtual void vfunc_88();
+    virtual void vfunc_89();
+    virtual void vfunc_90();
+    virtual void vfunc_91();
+    virtual void vfunc_92();
+    virtual void vfunc_93();
+    virtual void vfunc_94();
+    virtual void vfunc_95();
+    virtual void vfunc_96();
+    virtual void vfunc_97();
+    virtual void vfunc_98();
+    virtual void vfunc_99();
+    virtual int vfunc_100(int);
+    void sub_0046F030();
+    void sub_0046F0F0();
+};
+
+extern "C" int DAT_00831684;
+extern "C" char sub_00200200[];
+
+class Class_0045A620
+{
+public:
+    void sub_0045A620();
+    char m_pad00[0x30];
+    int m_Field30; // +0x30
+};
+
+void Class_0045A620::sub_0045A620()
+{
+    int r_ebx, r_esi, t5;
+
+    r_esi = *(int*)(m_Field30 + 888);
+    r_ebx = ((Object*)DAT_00831684)->vfunc_100(0x200200);
+    ((Object*)r_ebx)->vfunc_06(0);
+    ((Object*)r_ebx)->vfunc_01();
+    if (r_esi) {
+        do {
+            t5 = *(int*)*(int*)(r_esi + 80);
+            ((Object*)*(int*)*(int*)(r_esi + 80))->sub_0046F030();
+            ((Object*)t5)->vfunc_08();
+            ((Object*)t5)->sub_0046F0F0();
+            r_esi = *(int*)r_esi;
+        } while (r_esi);
+    }
+    ((Object*)r_ebx)->vfunc_02();
+}
+
+// ============================================================================
 // [VERIFIED] sub_0045B0C0 (0x0045B0C0, 71 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -33206,6 +35300,181 @@ void Class_0045B0C0::sub_0045B0C0()
         }
         r_ebx += 12;
     } while (r_ebx < 1008);
+}
+
+// ============================================================================
+// [VERIFIED] sub_0045CCD0 (0x0045CCD0, 290 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Walks two linked lists of items held at +0x1B0 and +0x1F8 of the member at +0x30 and, for each one that passes the check, draws it between begin and end calls.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0045CCD0.cpp --va 0x0045CCD0 --bin pc --match 'sub_0045CCD0'
+// bin: pc
+// va: 0x0045CCD0
+// what: Walks two linked lists of items held at +0x1B0 and +0x1F8 of the member at +0x30 and, for each one that passes the check, draws it between begin and end calls.
+// unit: same class as its Xbox twin xb 0x00042CA0; the same text under both PC rows
+// how: the verified source of its Xbox twin with the addresses renamed to the PC ones and the member offsets / virtual slots moved to the PC layout
+// tool: claude-opus-5-5
+
+// sub_0045CCD0 (0x00042CA0, 290 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17(int);
+    virtual void vfunc_18(int);
+    virtual void vfunc_19(int, int);
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual void vfunc_44();
+    virtual void vfunc_45();
+    virtual void vfunc_46();
+    virtual void vfunc_47();
+    virtual void vfunc_48();
+    virtual void vfunc_49();
+    virtual void vfunc_50();
+    virtual void vfunc_51();
+    virtual void vfunc_52();
+    virtual void vfunc_53();
+    virtual void vfunc_54();
+    virtual void vfunc_55();
+    virtual void vfunc_56();
+    virtual void vfunc_57();
+    virtual void vfunc_58();
+    virtual void vfunc_59();
+    virtual void vfunc_60();
+    virtual void vfunc_61();
+    virtual void vfunc_62();
+    virtual void vfunc_63();
+    virtual void vfunc_64();
+    virtual void vfunc_65();
+    virtual void vfunc_66();
+    virtual void vfunc_67();
+    virtual void vfunc_68();
+    virtual void vfunc_69();
+    virtual void vfunc_70();
+    virtual void vfunc_71();
+    virtual void vfunc_72();
+    virtual void vfunc_73();
+    virtual void vfunc_74();
+    virtual void vfunc_75();
+    virtual void vfunc_76();
+    virtual void vfunc_77();
+    virtual void vfunc_78();
+    virtual void vfunc_79();
+    virtual void vfunc_80();
+    virtual void vfunc_81();
+    virtual void vfunc_82();
+    virtual void vfunc_83();
+    virtual void vfunc_84();
+    virtual void vfunc_85();
+    virtual void vfunc_86();
+    virtual void vfunc_87();
+    virtual void vfunc_88();
+    virtual void vfunc_89();
+    virtual void vfunc_90();
+    virtual void vfunc_91();
+    virtual void vfunc_92();
+    virtual void vfunc_93();
+    virtual void vfunc_94();
+    virtual void vfunc_95();
+    virtual void vfunc_96();
+    virtual void vfunc_97();
+    virtual void vfunc_98();
+    virtual void vfunc_99();
+    virtual int vfunc_100(int);
+};
+
+extern "C" int DAT_00831684;
+extern "C" int DAT_00831688;
+extern "C" int __cdecl sub_00461AD0(void);
+
+class Class_0045CCD0
+{
+public:
+    void sub_0045CCD0();
+    bool sub_0045B110(int, int, int);
+    char m_pad00[0x30];
+    int m_Field30; // +0x30
+};
+
+void Class_0045CCD0::sub_0045CCD0()
+{
+    int local_4, local_8, r_esi, t3, t6, t13, t15;
+
+    local_8 = sub_00461AD0();
+    r_esi = *(int*)(m_Field30 + 432);
+    if (r_esi) {
+        t3 = ((Object*)DAT_00831684)->vfunc_100(267);
+        local_4 = t3;
+        ((Object*)t3)->vfunc_12();
+        do {
+            t6 = *(int*)*(int*)(r_esi + 80);
+            if (sub_0045B110(local_8, *(int*)(r_esi + 80), r_esi + 8)) {
+                ((Object*)*(int*)DAT_00831688)->vfunc_17(0);
+                ((Object*)*(int*)DAT_00831688)->vfunc_19(0, r_esi + 8);
+                ((Object*)t6)->vfunc_08();
+                ((Object*)*(int*)DAT_00831688)->vfunc_18(0);
+            }
+            r_esi = *(int*)r_esi;
+        } while (r_esi);
+        ((Object*)local_4)->vfunc_13();
+    }
+    t13 = sub_00461AD0();
+    r_esi = *(int*)(m_Field30 + 504);
+    local_4 = t13;
+    if (r_esi) {
+        ((Object*)DAT_00831684)->vfunc_100(267);
+        do {
+            t15 = *(int*)*(int*)(r_esi + 80);
+            if (sub_0045B110(local_4, *(int*)(r_esi + 80), r_esi + 8)) {
+                ((Object*)*(int*)DAT_00831688)->vfunc_17(0);
+                ((Object*)*(int*)DAT_00831688)->vfunc_19(0, r_esi + 8);
+                ((Object*)t15)->vfunc_08();
+                ((Object*)*(int*)DAT_00831688)->vfunc_18(0);
+            }
+            r_esi = *(int*)r_esi;
+        } while (r_esi);
+    }
 }
 
 // ============================================================================
@@ -35119,6 +37388,73 @@ public:
 int Class_004675B0::sub_004675B0(int a1)
 {
     return *(int*)((a1 << 4) + (int)this + 76);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00467610 (0x00467610, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: When the byte at +0x40 differs from the argument, passes it to the global object and stores it.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00467610.cpp --va 0x00467610 --bin pc --match sub_00467610
+// bin: pc
+// va: 0x00467610
+// what: When the byte at +0x40 differs from the argument, passes it to the global object and stores it.
+// unit: same class as its Xbox twin xb 0x0004C330; the same text under both PC rows
+// how: the verified source of its Xbox twin with the addresses renamed to the PC ones and the member offsets / virtual slots moved to the PC layout
+// tool: claude-opus-5-5
+
+// sub_00467610 (0x0004C330, 33 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_pad22_0();
+    virtual void vfunc_pad22_1();
+    virtual void vfunc_pad22_2();
+    virtual void vfunc_pad22_3();
+    virtual void vfunc_pad22_4();
+    virtual void vfunc_27(int);
+};
+
+extern "C" int DAT_00831680;
+
+class Class_00467610
+{
+public:
+    void sub_00467610(int a1);
+    char m_pad00[0x40];
+    unsigned char m_Field40; // +0x40
+};
+
+void Class_00467610::sub_00467610(int a1)
+{
+    if (m_Field40 != ((unsigned char)a1)) {
+        ((Object*)DAT_00831680)->vfunc_27(a1);
+        m_Field40 = (unsigned char)a1;
+    }
 }
 
 // ============================================================================
@@ -38790,6 +41126,186 @@ L_18:
 }
 
 // ============================================================================
+// [VERIFIED] sub_0047B680 (0x0047B680, 125 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Script command LoadResource: like LoadScriptResource (default byte 0x8FD90): 0x63A60 gets 0x63A30 of argument 1, 0xCB9A0 of 2, 3, the byte, 0x100.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0047B680.cpp --va 0x0047B680 --bin pc --match 'LoadResource'
+// bin: pc
+// va: 0x0047B680
+// what: Script command LoadResource: like LoadScriptResource (default byte 0x8FD90): 0x63A60 gets 0x63A30 of argument 1, 0xCB9A0 of 2, 3, the byte, 0x100.
+// unit: same class as its Xbox twin xb 0x000604B0; the same text under both PC rows
+// how: the verified source of its Xbox twin with the addresses renamed to the PC ones; the C runtime calls go through the PC import table (__declspec(dllimport))
+// tool: claude-opus-5-5
+
+extern "C" __declspec(dllimport) int __cdecl atoi(const char* text);   // atoi
+extern "C" char DAT_0073894C[];   // "default"
+extern "C" unsigned char __cdecl sub_004B4410();
+extern "C" int __cdecl sub_0047F070(const char* name);
+extern "C" int __cdecl sub_0042BF10(const char* text);
+extern "C" void __cdecl sub_0047F0A0(int inventory, int key, const char* a3, unsigned char priority, int a5);
+
+namespace Script {
+
+void __cdecl LoadResource(void* object, int argc, const char** argv)
+{
+    const char* name = argv[1];
+    const char* a2 = name;
+    const char* a3 = DAT_0073894C;
+    unsigned char priority = sub_004B4410();
+    if (argc > 2) {
+        a2 = argv[2];
+    }
+    if (argc > 3) {
+        a3 = argv[3];
+    }
+    if (argc > 4) {
+        int value = atoi(argv[4]);
+        if (value < 0 || value > 255) {
+            priority = 255;
+        } else {
+            priority = (unsigned char)value;
+        }
+    }
+    int inventory = sub_0047F070(name);
+    int key = sub_0042BF10(a2);
+    sub_0047F0A0(inventory, key, a3, priority, 0x100);
+}
+
+}
+
+// ============================================================================
+// [VERIFIED] sub_0047B700 (0x0047B700, 108 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Script command LoadScriptResource: hands argument 1, 2 (else 1), 3 (else "default"), a byte from argument 4 (else 0x8FD70) and -1 to 0x64730.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0047B700.cpp --va 0x0047B700 --bin pc --match 'LoadScriptResource'
+// bin: pc
+// va: 0x0047B700
+// what: Script command LoadScriptResource: hands argument 1, 2 (else 1), 3 (else "default"), a byte from argument 4 (else 0x8FD70) and -1 to 0x64730.
+// unit: same class as its Xbox twin xb 0x00060530; the same text under both PC rows
+// how: the verified source of its Xbox twin with the addresses renamed to the PC ones; the C runtime calls go through the PC import table (__declspec(dllimport))
+// tool: claude-opus-5-5
+
+extern "C" __declspec(dllimport) int __cdecl atoi(const char* text);   // atoi
+extern "C" char DAT_0073894C[];   // "default"
+extern "C" unsigned char __cdecl sub_004B43F0();
+extern "C" void __cdecl sub_0047FFE0(const char* name, const char* a2, const char* a3, unsigned char priority, int a5);
+
+namespace Script {
+
+void __cdecl LoadScriptResource(void* object, int argc, const char** argv)
+{
+    const char* name = argv[1];
+    const char* a2 = name;
+    const char* a3 = DAT_0073894C;
+    unsigned char priority = sub_004B43F0();
+    if (argc > 2) {
+        a2 = argv[2];
+    }
+    if (argc > 3) {
+        a3 = argv[3];
+    }
+    if (argc > 4) {
+        int value = atoi(argv[4]);
+        if (value < 0 || value > 255) {
+            priority = 255;
+        } else {
+            priority = (unsigned char)value;
+        }
+    }
+    sub_0047FFE0(name, a2, a3, priority, -1);
+}
+
+}
+
+// ============================================================================
+// [VERIFIED] sub_0047B770 (0x0047B770, 57 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Script command IsLoadingComplete: returns what 0x642B0 answers for argument 1 as a number 0..254 (255 when left out or out of range).
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0047B770.cpp --va 0x0047B770 --bin pc --match 'IsLoadingComplete'
+// bin: pc
+// va: 0x0047B770
+// what: Script command IsLoadingComplete: returns what 0x642B0 answers for argument 1 as a number 0..254 (255 when left out or out of range).
+// unit: same class as its Xbox twin xb 0x000605A0; the same text under both PC rows
+// how: the verified source of its Xbox twin with the addresses renamed to the PC ones; the C runtime calls go through the PC import table (__declspec(dllimport))
+// tool: claude-opus-5-5
+
+extern "C" __declspec(dllimport) int __cdecl atoi(const char* text);   // atoi
+extern "C" bool __cdecl sub_0047F9C0(unsigned char id);
+
+namespace Script {
+
+bool __cdecl IsLoadingComplete(void* object, int argc, const char** argv)
+{
+    unsigned char id = 0xFF;
+    if (argc > 1) {
+        int value = atoi(argv[1]);
+        if (value > -1 && value < 0xFF) {
+            id = (unsigned char)value;
+        }
+    }
+    return sub_0047F9C0(id);
+}
+
+}
+
+// ============================================================================
+// [VERIFIED] sub_0047B7B0 (0x0047B7B0, 47 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Script command ResourceListCreate: calls 0x64560 with arguments 1 and 2 and argument 3 as a byte-size number; returns its 16-bit answer.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0047B7B0.cpp --va 0x0047B7B0 --bin pc --match 'ResourceListCreate'
+// bin: pc
+// va: 0x0047B7B0
+// what: Script command ResourceListCreate: calls 0x64560 with arguments 1 and 2 and argument 3 as a byte-size number; returns its 16-bit answer.
+// unit: same class as its Xbox twin xb 0x000605E0; the same text under both PC rows
+// how: the verified source of its Xbox twin with the addresses renamed to the PC ones; the C runtime calls go through the PC import table (__declspec(dllimport))
+// tool: claude-opus-5-5
+
+extern "C" __declspec(dllimport) int __cdecl atoi(const char* text);   // atoi
+extern "C" unsigned short __cdecl sub_0047FCE0(const char* a1, const char* a2, char flag);
+
+namespace Script {
+
+int __cdecl ResourceListCreate(void* object, int argc, const char** argv)
+{
+    const char* a1 = argv[1];
+    const char* a2 = argv[2];
+    char flag = (char)atoi(argv[3]);
+    return sub_0047FCE0(a1, a2, flag);
+}
+
+}
+
+// ============================================================================
+// [VERIFIED] sub_0047B930 (0x0047B930, 30 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Script command ResourceListAddResource: turns its first text argument into a number and hands it, with the second text, to 0x64870.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0047B930.cpp --va 0x0047B930 --bin pc --match 'ResourceListAddResource'
+// bin: pc
+// va: 0x0047B930
+// what: Script command ResourceListAddResource: turns its first text argument into a number and hands it, with the second text, to 0x64870.
+// unit: same class as its Xbox twin xb 0x00060740; the same text under both PC rows
+// how: the verified source of its Xbox twin with the addresses renamed to the PC ones; the C runtime calls go through the PC import table (__declspec(dllimport))
+// tool: claude-opus-5-5
+
+extern "C" __declspec(dllimport) int __cdecl atoi(const char* text);     // text to number
+extern "C" void __cdecl sub_0047FD90(int list, const char* name);
+
+namespace Script {
+
+void __cdecl ResourceListAddResource(int a1, int argc, const char** argv)
+{
+    int list = atoi(argv[1]);
+    sub_0047FD90(list, argv[2]);
+}
+
+}
+
+// ============================================================================
 // [VERIFIED] sub_0047B950 (0x0047B950, 24 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 1 external relocation(s) unchecked
 // What it does: Script command: turns its first argument into a number and hands it to 0x004801D0.
@@ -39117,6 +41633,76 @@ extern "C" void __cdecl sub_006DCAD0(void);
 void __stdcall sub_0047BDD0(int a1)
 {
     sub_006DCAD0();
+}
+
+// ============================================================================
+// [VERIFIED] sub_0047BE60 (0x0047BE60, 132 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Drops one registration of a cement library: finds its entry, lowers the count and, at zero, releases the library and clears the entry.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0047BE60.cpp --va 0x0047BE60 --bin pc --match 'sub_0047BE60@Class_0047BE60@@' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x0047BE60
+// what: Drops one registration of a cement library: finds its entry, lowers the count and, at zero, releases the library and clears the entry.
+// unit: same class as its Xbox twin xb 0x00060BD0; matched on the /G7 row (the other row gives other bytes)
+// how: the verified source of its Xbox twin with the addresses renamed to the PC ones; the PC table holds 0x19 libraries (0x34 on Xbox) and its assertion sits on line 0x271
+// tool: claude-opus-5-5
+
+// game-side report (shared, WO8): the same callee as pure3d's, sub_006DED30(message, file, line), pushed line
+// first; true when the debugger should stop. The assert form passes its condition's text (0x0C7010: "NULL != pHandler"). Braced breakpoint per founder ruling Q132.
+#ifndef NULL
+#define NULL 0
+#endif
+extern "C" bool __cdecl sub_006DED30(const char* message, const char* file, int line);
+#define GAMEASSERT(cond, file, line) do { if (!(cond) && sub_006DED30(#cond, (file), (line))) { __asm { int 3 } } } while (0)
+#define GAMEREPORT(msg, file, line) do { if (sub_006DED30((msg), (file), (line))) { __asm { int 3 } } } while (0)
+#define DRIVEMANAGER_CPP "\\scarface\\code\\engine\\resource\\src\\drivemanager.cpp"
+
+// A reference-counted cement library (no type information here).
+class Class_00060BD0_Library
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();   // drops a reference
+};
+
+// The drive manager's object (its unit is drivemanager.cpp; no type information).
+// m_pCementLibraries and registerCount are the names the game's own assert text uses.
+class Class_0047BE60
+{
+public:
+    struct Entry
+    {
+        int m_Field00;                    // +0x00
+        int registerCount;                // +0x04
+        Class_00060BD0_Library* pCementFile;  // +0x08 (the name in 0x060D80's assert text)
+    };
+
+    void sub_0047BE60(Class_00060BD0_Library* library);
+    char m_pad00[0x108];
+    Entry m_pCementLibraries[0x19];       // +0x108
+};
+
+void Class_0047BE60::sub_0047BE60(Class_00060BD0_Library* library)
+{
+    if (library)
+    {
+        for (unsigned int i = 0; i < 0x19; i++)
+        {
+            if (library == m_pCementLibraries[i].pCementFile)
+            {
+                m_pCementLibraries[i].registerCount--;
+                GAMEASSERT(m_pCementLibraries[ i ].registerCount >= 0, DRIVEMANAGER_CPP, 0x271);
+                if (m_pCementLibraries[i].registerCount == 0)
+                {
+                    m_pCementLibraries[i].pCementFile->vfunc_01();
+                    m_pCementLibraries[i].pCementFile = 0;
+                    m_pCementLibraries[i].m_Field00 = 0;
+                }
+                return;
+            }
+        }
+    }
 }
 
 // ============================================================================
@@ -40539,6 +43125,405 @@ void Class_004809F0::sub_004809F0()
 }
 
 // ============================================================================
+// [VERIFIED] sub_00480C30 (0x00480C30, 115 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Creates the type record for GlobalVehicleSound objects (their name and size go to its base) and stores it in the game's slot for it.
+// ============================================================================
+// bin: pc
+// va: 0x00480C30
+// what: Creates the type record for GlobalVehicleSound objects (their name and size go to its base) and stores it in the game's slot for it.
+// unit: om::MetaType<GlobalVehicleSound>, created once; class names are the game's own type information (vtable 0x00738DB4)
+// tool: claude-fable-5-2
+
+namespace om
+{
+class MetaTypeBase
+{
+public:
+    static void* operator new(unsigned int size);     // 0x006EC7A0: from the type records' own allocator
+    static void operator delete(void* block);         // 0x006EC7B0
+    MetaTypeBase(int a1, int a2);                     // 0x006ECAC0
+    virtual void vfunc_00();
+    char m_Pad04[0x54];                               // 0x58 bytes in all
+};
+
+template <class T0> class MetaType : public MetaTypeBase
+{
+public:
+    MetaType(int a1, int a2) : MetaTypeBase(a1, a2) {}
+};
+}
+
+class GlobalVehicleSound;
+
+extern "C" om::MetaType<GlobalVehicleSound >* DAT_00811DB0;
+
+void __cdecl sub_00480C30(int a1, int a2)
+{
+    DAT_00811DB0 = new om::MetaType<GlobalVehicleSound >(a1, a2);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00480CB0 (0x00480CB0, 115 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_00480C30 (PC 0x00480C30), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: pc
+// va: 0x00480CB0
+// what: Creates the type record for GlobalVehicleSound objects (their name and size go to its base) and stores it in the game's slot for it.
+// unit: om::MetaType<GlobalVehicleSound>, created once; class names are the game's own type information (vtable 0x00738DC4)
+// tool: claude-fable-5-2
+
+namespace om
+{
+class MetaTypeBase
+{
+public:
+    static void* operator new(unsigned int size);     // 0x006EC7A0: from the type records' own allocator
+    static void operator delete(void* block);         // 0x006EC7B0
+    MetaTypeBase(int a1, int a2);                     // 0x006ECAC0
+    virtual void vfunc_00();
+    char m_Pad04[0x54];                               // 0x58 bytes in all
+};
+
+template <class T0> class MetaType : public MetaTypeBase
+{
+public:
+    MetaType(int a1, int a2) : MetaTypeBase(a1, a2) {}
+};
+}
+
+class GlobalVehicleSound;
+
+extern "C" om::MetaType<GlobalVehicleSound >* DAT_00811DB4;
+
+void __cdecl sub_00480CB0(int a1, int a2)
+{
+    DAT_00811DB4 = new om::MetaType<GlobalVehicleSound >(a1, a2);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00480D30 (0x00480D30, 115 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_00480C30 (PC 0x00480C30), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: pc
+// va: 0x00480D30
+// what: Creates the type record for GlobalVehicleSound objects (their name and size go to its base) and stores it in the game's slot for it.
+// unit: om::MetaType<GlobalVehicleSound>, created once; class names are the game's own type information (vtable 0x00738DD4)
+// tool: claude-fable-5-2
+
+namespace om
+{
+class MetaTypeBase
+{
+public:
+    static void* operator new(unsigned int size);     // 0x006EC7A0: from the type records' own allocator
+    static void operator delete(void* block);         // 0x006EC7B0
+    MetaTypeBase(int a1, int a2);                     // 0x006ECAC0
+    virtual void vfunc_00();
+    char m_Pad04[0x54];                               // 0x58 bytes in all
+};
+
+template <class T0> class MetaType : public MetaTypeBase
+{
+public:
+    MetaType(int a1, int a2) : MetaTypeBase(a1, a2) {}
+};
+}
+
+class GlobalVehicleSound;
+
+extern "C" om::MetaType<GlobalVehicleSound >* DAT_00811DB8;
+
+void __cdecl sub_00480D30(int a1, int a2)
+{
+    DAT_00811DB8 = new om::MetaType<GlobalVehicleSound >(a1, a2);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00480DB0 (0x00480DB0, 115 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_00480C30 (PC 0x00480C30), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: pc
+// va: 0x00480DB0
+// what: Creates the type record for GlobalVehicleSound objects (their name and size go to its base) and stores it in the game's slot for it.
+// unit: om::MetaType<GlobalVehicleSound>, created once; class names are the game's own type information (vtable 0x00738DE4)
+// tool: claude-fable-5-2
+
+namespace om
+{
+class MetaTypeBase
+{
+public:
+    static void* operator new(unsigned int size);     // 0x006EC7A0: from the type records' own allocator
+    static void operator delete(void* block);         // 0x006EC7B0
+    MetaTypeBase(int a1, int a2);                     // 0x006ECAC0
+    virtual void vfunc_00();
+    char m_Pad04[0x54];                               // 0x58 bytes in all
+};
+
+template <class T0> class MetaType : public MetaTypeBase
+{
+public:
+    MetaType(int a1, int a2) : MetaTypeBase(a1, a2) {}
+};
+}
+
+class GlobalVehicleSound;
+
+extern "C" om::MetaType<GlobalVehicleSound >* DAT_00811DBC;
+
+void __cdecl sub_00480DB0(int a1, int a2)
+{
+    DAT_00811DBC = new om::MetaType<GlobalVehicleSound >(a1, a2);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00480E30 (0x00480E30, 115 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_00480C30 (PC 0x00480C30), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: pc
+// va: 0x00480E30
+// what: Creates the type record for GlobalVehicleSound objects (their name and size go to its base) and stores it in the game's slot for it.
+// unit: om::MetaType<GlobalVehicleSound>, created once; class names are the game's own type information (vtable 0x00738DF4)
+// tool: claude-fable-5-2
+
+namespace om
+{
+class MetaTypeBase
+{
+public:
+    static void* operator new(unsigned int size);     // 0x006EC7A0: from the type records' own allocator
+    static void operator delete(void* block);         // 0x006EC7B0
+    MetaTypeBase(int a1, int a2);                     // 0x006ECAC0
+    virtual void vfunc_00();
+    char m_Pad04[0x54];                               // 0x58 bytes in all
+};
+
+template <class T0> class MetaType : public MetaTypeBase
+{
+public:
+    MetaType(int a1, int a2) : MetaTypeBase(a1, a2) {}
+};
+}
+
+class GlobalVehicleSound;
+
+extern "C" om::MetaType<GlobalVehicleSound >* DAT_00811DC0;
+
+void __cdecl sub_00480E30(int a1, int a2)
+{
+    DAT_00811DC0 = new om::MetaType<GlobalVehicleSound >(a1, a2);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00480EB0 (0x00480EB0, 115 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_00480C30 (PC 0x00480C30), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: pc
+// va: 0x00480EB0
+// what: Creates the type record for GlobalVehicleSound objects (their name and size go to its base) and stores it in the game's slot for it.
+// unit: om::MetaType<GlobalVehicleSound>, created once; class names are the game's own type information (vtable 0x00738E04)
+// tool: claude-fable-5-2
+
+namespace om
+{
+class MetaTypeBase
+{
+public:
+    static void* operator new(unsigned int size);     // 0x006EC7A0: from the type records' own allocator
+    static void operator delete(void* block);         // 0x006EC7B0
+    MetaTypeBase(int a1, int a2);                     // 0x006ECAC0
+    virtual void vfunc_00();
+    char m_Pad04[0x54];                               // 0x58 bytes in all
+};
+
+template <class T0> class MetaType : public MetaTypeBase
+{
+public:
+    MetaType(int a1, int a2) : MetaTypeBase(a1, a2) {}
+};
+}
+
+class GlobalVehicleSound;
+
+extern "C" om::MetaType<GlobalVehicleSound >* DAT_00811DC4;
+
+void __cdecl sub_00480EB0(int a1, int a2)
+{
+    DAT_00811DC4 = new om::MetaType<GlobalVehicleSound >(a1, a2);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00480F30 (0x00480F30, 115 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_00480C30 (PC 0x00480C30), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: pc
+// va: 0x00480F30
+// what: Creates the type record for GlobalVehicleSound objects (their name and size go to its base) and stores it in the game's slot for it.
+// unit: om::MetaType<GlobalVehicleSound>, created once; class names are the game's own type information (vtable 0x00738E14)
+// tool: claude-fable-5-2
+
+namespace om
+{
+class MetaTypeBase
+{
+public:
+    static void* operator new(unsigned int size);     // 0x006EC7A0: from the type records' own allocator
+    static void operator delete(void* block);         // 0x006EC7B0
+    MetaTypeBase(int a1, int a2);                     // 0x006ECAC0
+    virtual void vfunc_00();
+    char m_Pad04[0x54];                               // 0x58 bytes in all
+};
+
+template <class T0> class MetaType : public MetaTypeBase
+{
+public:
+    MetaType(int a1, int a2) : MetaTypeBase(a1, a2) {}
+};
+}
+
+class GlobalVehicleSound;
+
+extern "C" om::MetaType<GlobalVehicleSound >* DAT_00811DC8;
+
+void __cdecl sub_00480F30(int a1, int a2)
+{
+    DAT_00811DC8 = new om::MetaType<GlobalVehicleSound >(a1, a2);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00480FB0 (0x00480FB0, 115 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_00480C30 (PC 0x00480C30), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: pc
+// va: 0x00480FB0
+// what: Creates the type record for GlobalVehicleSound objects (their name and size go to its base) and stores it in the game's slot for it.
+// unit: om::MetaType<GlobalVehicleSound>, created once; class names are the game's own type information (vtable 0x00738E24)
+// tool: claude-fable-5-2
+
+namespace om
+{
+class MetaTypeBase
+{
+public:
+    static void* operator new(unsigned int size);     // 0x006EC7A0: from the type records' own allocator
+    static void operator delete(void* block);         // 0x006EC7B0
+    MetaTypeBase(int a1, int a2);                     // 0x006ECAC0
+    virtual void vfunc_00();
+    char m_Pad04[0x54];                               // 0x58 bytes in all
+};
+
+template <class T0> class MetaType : public MetaTypeBase
+{
+public:
+    MetaType(int a1, int a2) : MetaTypeBase(a1, a2) {}
+};
+}
+
+class GlobalVehicleSound;
+
+extern "C" om::MetaType<GlobalVehicleSound >* DAT_00811DCC;
+
+void __cdecl sub_00480FB0(int a1, int a2)
+{
+    DAT_00811DCC = new om::MetaType<GlobalVehicleSound >(a1, a2);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00481030 (0x00481030, 115 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_00480C30 (PC 0x00480C30), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: pc
+// va: 0x00481030
+// what: Creates the type record for GlobalVehicleSound objects (their name and size go to its base) and stores it in the game's slot for it.
+// unit: om::MetaType<GlobalVehicleSound>, created once; class names are the game's own type information (vtable 0x00738E34)
+// tool: claude-fable-5-2
+
+namespace om
+{
+class MetaTypeBase
+{
+public:
+    static void* operator new(unsigned int size);     // 0x006EC7A0: from the type records' own allocator
+    static void operator delete(void* block);         // 0x006EC7B0
+    MetaTypeBase(int a1, int a2);                     // 0x006ECAC0
+    virtual void vfunc_00();
+    char m_Pad04[0x54];                               // 0x58 bytes in all
+};
+
+template <class T0> class MetaType : public MetaTypeBase
+{
+public:
+    MetaType(int a1, int a2) : MetaTypeBase(a1, a2) {}
+};
+}
+
+class GlobalVehicleSound;
+
+extern "C" om::MetaType<GlobalVehicleSound >* DAT_00811DD0;
+
+void __cdecl sub_00481030(int a1, int a2)
+{
+    DAT_00811DD0 = new om::MetaType<GlobalVehicleSound >(a1, a2);
+}
+
+// ============================================================================
+// [VERIFIED] sub_004810B0 (0x004810B0, 115 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_00480C30 (PC 0x00480C30), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: pc
+// va: 0x004810B0
+// what: Creates the type record for GlobalVehicleSound objects (their name and size go to its base) and stores it in the game's slot for it.
+// unit: om::MetaType<GlobalVehicleSound>, created once; class names are the game's own type information (vtable 0x00738E44)
+// tool: claude-fable-5-2
+
+namespace om
+{
+class MetaTypeBase
+{
+public:
+    static void* operator new(unsigned int size);     // 0x006EC7A0: from the type records' own allocator
+    static void operator delete(void* block);         // 0x006EC7B0
+    MetaTypeBase(int a1, int a2);                     // 0x006ECAC0
+    virtual void vfunc_00();
+    char m_Pad04[0x54];                               // 0x58 bytes in all
+};
+
+template <class T0> class MetaType : public MetaTypeBase
+{
+public:
+    MetaType(int a1, int a2) : MetaTypeBase(a1, a2) {}
+};
+}
+
+class GlobalVehicleSound;
+
+extern "C" om::MetaType<GlobalVehicleSound >* DAT_00811DD4;
+
+void __cdecl sub_004810B0(int a1, int a2)
+{
+    DAT_00811DD4 = new om::MetaType<GlobalVehicleSound >(a1, a2);
+}
+
+// ============================================================================
 // [VERIFIED] sub_00481130 (0x00481130, 83 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -40627,6 +43612,43 @@ L_50:
 }
 
 // ============================================================================
+// [VERIFIED] sub_00481610 (0x00481610, 103 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Sets up the entity type for GlobalVehicleSound objects: the common type part from the four values given, then creates their type record.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00481610.cpp --va 0x00481610 --bin pc --match '??0?$EntityType@'
+// bin: pc
+// va: 0x00481610
+// what: Sets up the entity type for GlobalVehicleSound objects: the common type part from the four values given, then creates their type record.
+// unit: the constructor of om::EntityType<GlobalVehicleSound>; class names are the game's own type information (vtable 0x00738EAC)
+// tool: claude-fable-5-2
+
+void __cdecl sub_00480C30(int a1, int a2);     // creates om::MetaType<GlobalVehicleSound>
+
+namespace om
+{
+class EntityTypeBase
+{
+public:
+    EntityTypeBase(int a1, int a2, int a3, int a4);   // 0x006ED350
+    virtual ~EntityTypeBase();
+};
+
+template <class T0> class EntityType : public EntityTypeBase
+{
+public:
+    EntityType(int a1, int a2, int a3, int a4);
+};
+}
+
+class GlobalVehicleSound;
+
+template <> om::EntityType<GlobalVehicleSound >::EntityType(int a1, int a2, int a3, int a4) : om::EntityTypeBase(a1, a2, a3, a4)
+{
+    sub_00480C30(a1, 0);
+}
+
+// ============================================================================
 // [VERIFIED] sub_004816C0 (0x004816C0, 5 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -40650,6 +43672,28 @@ void Class_004816C0::sub_004816C0()
 }
 
 // ============================================================================
+// [VERIFIED] sub_00481760 (0x00481760, 44 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Hands a block of memory back to the allocator one group of game objects shares (the default allocator when none is set).
+// ============================================================================
+// bin: pc
+// va: 0x00481760
+// what: Hands a block of memory back to the allocator one group of game objects shares (the default allocator when none is set).
+// tool: claude-fable-5-2
+
+struct Class_006EE890_First { int m_Field00; };
+struct Class_006EE890_Second { int m_Field00; };
+struct Class_00811D80 : Class_006EE890_First, Class_006EE890_Second { };
+
+extern "C" Class_00811D80* DAT_00811D80;
+extern "C" void __cdecl sub_006EE890(Class_006EE890_Second* allocator, void* block);
+
+void __cdecl sub_00481760(void* block)
+{
+    sub_006EE890(DAT_00811D80, block);
+}
+
+// ============================================================================
 // [VERIFIED] sub_004817D0 (0x004817D0, 5 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -40670,6 +43714,66 @@ public:
 void Class_004817D0::sub_004817D0()
 {
     sub_006ED0C0();
+}
+
+// ============================================================================
+// [VERIFIED] sub_004817E0 (0x004817E0, 103 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Sets up the entity type for CarSound objects: the common type part from the four values given, then creates their type record.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_004817E0.cpp --va 0x004817E0 --bin pc --match '??0?$EntityType@'
+// bin: pc
+// va: 0x004817E0
+// what: Sets up the entity type for CarSound objects: the common type part from the four values given, then creates their type record.
+// unit: the constructor of om::EntityType<CarSound>; class names are the game's own type information (vtable 0x00738EF8)
+// tool: claude-fable-5-2
+
+void __cdecl sub_00480CB0(int a1, int a2);     // creates om::MetaType<CarSound>
+
+namespace om
+{
+class EntityTypeBase
+{
+public:
+    EntityTypeBase(int a1, int a2, int a3, int a4);   // 0x006ED350
+    virtual ~EntityTypeBase();
+};
+
+template <class T0> class EntityType : public EntityTypeBase
+{
+public:
+    EntityType(int a1, int a2, int a3, int a4);
+};
+}
+
+class CarSound;
+
+template <> om::EntityType<CarSound >::EntityType(int a1, int a2, int a3, int a4) : om::EntityTypeBase(a1, a2, a3, a4)
+{
+    sub_00480CB0(a1, 0);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00481960 (0x00481960, 44 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_00481760 (PC 0x00481760), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: pc
+// va: 0x00481960
+// what: Hands a block of memory back to the allocator one group of game objects shares (the default allocator when none is set).
+// tool: claude-fable-5-2
+
+struct Class_006EE890_First { int m_Field00; };
+struct Class_006EE890_Second { int m_Field00; };
+struct Class_00811D84 : Class_006EE890_First, Class_006EE890_Second { };
+
+extern "C" Class_00811D84* DAT_00811D84;
+extern "C" void __cdecl sub_006EE890(Class_006EE890_Second* allocator, void* block);
+
+void __cdecl sub_00481960(void* block)
+{
+    sub_006EE890(DAT_00811D84, block);
 }
 
 // ============================================================================
@@ -40719,6 +43823,126 @@ CarSound::CarSound()
 }
 
 // ============================================================================
+// [VERIFIED] sub_00481A40 (0x00481A40, 103 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Sets up the entity type for BoatSound objects: the common type part from the four values given, then creates their type record.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00481A40.cpp --va 0x00481A40 --bin pc --match '??0?$EntityType@'
+// bin: pc
+// va: 0x00481A40
+// what: Sets up the entity type for BoatSound objects: the common type part from the four values given, then creates their type record.
+// unit: the constructor of om::EntityType<BoatSound>; class names are the game's own type information (vtable 0x00738F44)
+// tool: claude-fable-5-2
+
+void __cdecl sub_00480D30(int a1, int a2);     // creates om::MetaType<BoatSound>
+
+namespace om
+{
+class EntityTypeBase
+{
+public:
+    EntityTypeBase(int a1, int a2, int a3, int a4);   // 0x006ED350
+    virtual ~EntityTypeBase();
+};
+
+template <class T0> class EntityType : public EntityTypeBase
+{
+public:
+    EntityType(int a1, int a2, int a3, int a4);
+};
+}
+
+class BoatSound;
+
+template <> om::EntityType<BoatSound >::EntityType(int a1, int a2, int a3, int a4) : om::EntityTypeBase(a1, a2, a3, a4)
+{
+    sub_00480D30(a1, 0);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00481B70 (0x00481B70, 44 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_00481760 (PC 0x00481760), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: pc
+// va: 0x00481B70
+// what: Hands a block of memory back to the allocator one group of game objects shares (the default allocator when none is set).
+// tool: claude-fable-5-2
+
+struct Class_006EE890_First { int m_Field00; };
+struct Class_006EE890_Second { int m_Field00; };
+struct Class_00811D88 : Class_006EE890_First, Class_006EE890_Second { };
+
+extern "C" Class_00811D88* DAT_00811D88;
+extern "C" void __cdecl sub_006EE890(Class_006EE890_Second* allocator, void* block);
+
+void __cdecl sub_00481B70(void* block)
+{
+    sub_006EE890(DAT_00811D88, block);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00481BE0 (0x00481BE0, 103 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Sets up the entity type for PlaneSound objects: the common type part from the four values given, then creates their type record.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00481BE0.cpp --va 0x00481BE0 --bin pc --match '??0?$EntityType@'
+// bin: pc
+// va: 0x00481BE0
+// what: Sets up the entity type for PlaneSound objects: the common type part from the four values given, then creates their type record.
+// unit: the constructor of om::EntityType<PlaneSound>; class names are the game's own type information (vtable 0x00738F90)
+// tool: claude-fable-5-2
+
+void __cdecl sub_00480DB0(int a1, int a2);     // creates om::MetaType<PlaneSound>
+
+namespace om
+{
+class EntityTypeBase
+{
+public:
+    EntityTypeBase(int a1, int a2, int a3, int a4);   // 0x006ED350
+    virtual ~EntityTypeBase();
+};
+
+template <class T0> class EntityType : public EntityTypeBase
+{
+public:
+    EntityType(int a1, int a2, int a3, int a4);
+};
+}
+
+class PlaneSound;
+
+template <> om::EntityType<PlaneSound >::EntityType(int a1, int a2, int a3, int a4) : om::EntityTypeBase(a1, a2, a3, a4)
+{
+    sub_00480DB0(a1, 0);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00481D10 (0x00481D10, 44 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_00481760 (PC 0x00481760), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: pc
+// va: 0x00481D10
+// what: Hands a block of memory back to the allocator one group of game objects shares (the default allocator when none is set).
+// tool: claude-fable-5-2
+
+struct Class_006EE890_First { int m_Field00; };
+struct Class_006EE890_Second { int m_Field00; };
+struct Class_00811D8C : Class_006EE890_First, Class_006EE890_Second { };
+
+extern "C" Class_00811D8C* DAT_00811D8C;
+extern "C" void __cdecl sub_006EE890(Class_006EE890_Second* allocator, void* block);
+
+void __cdecl sub_00481D10(void* block)
+{
+    sub_006EE890(DAT_00811D8C, block);
+}
+
+// ============================================================================
 // [VERIFIED] sub_00481D80 (0x00481D80, 76 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: The destructor the compiler wrote for BoatSound: runs the destructor of the member at +0x28 (0x006EBBD0), then that of its base om::Entity.
@@ -40761,6 +43985,103 @@ public:
 // vtable). This constructor is only here to make the compiler write the destructor out; it is not the game's.
 BoatSound::BoatSound()
 {
+}
+
+// ============================================================================
+// [VERIFIED] sub_00481DD0 (0x00481DD0, 103 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Sets up the entity type for CollisionSound objects: the common type part from the four values given, then creates their type record.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00481DD0.cpp --va 0x00481DD0 --bin pc --match '??0?$EntityType@'
+// bin: pc
+// va: 0x00481DD0
+// what: Sets up the entity type for CollisionSound objects: the common type part from the four values given, then creates their type record.
+// unit: the constructor of om::EntityType<CollisionSound>; class names are the game's own type information (vtable 0x00738FDC)
+// tool: claude-fable-5-2
+
+void __cdecl sub_00480E30(int a1, int a2);     // creates om::MetaType<CollisionSound>
+
+namespace om
+{
+class EntityTypeBase
+{
+public:
+    EntityTypeBase(int a1, int a2, int a3, int a4);   // 0x006ED350
+    virtual ~EntityTypeBase();
+};
+
+template <class T0> class EntityType : public EntityTypeBase
+{
+public:
+    EntityType(int a1, int a2, int a3, int a4);
+};
+}
+
+class CollisionSound;
+
+template <> om::EntityType<CollisionSound >::EntityType(int a1, int a2, int a3, int a4) : om::EntityTypeBase(a1, a2, a3, a4)
+{
+    sub_00480E30(a1, 0);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00481E60 (0x00481E60, 103 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Sets up the entity type for FeHudSound objects: the common type part from the four values given, then creates their type record.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00481E60.cpp --va 0x00481E60 --bin pc --match '??0?$EntityType@'
+// bin: pc
+// va: 0x00481E60
+// what: Sets up the entity type for FeHudSound objects: the common type part from the four values given, then creates their type record.
+// unit: the constructor of om::EntityType<FeHudSound>; class names are the game's own type information (vtable 0x00738FF0)
+// tool: claude-fable-5-2
+
+void __cdecl sub_00480EB0(int a1, int a2);     // creates om::MetaType<FeHudSound>
+
+namespace om
+{
+class EntityTypeBase
+{
+public:
+    EntityTypeBase(int a1, int a2, int a3, int a4);   // 0x006ED350
+    virtual ~EntityTypeBase();
+};
+
+template <class T0> class EntityType : public EntityTypeBase
+{
+public:
+    EntityType(int a1, int a2, int a3, int a4);
+};
+}
+
+class FeHudSound;
+
+template <> om::EntityType<FeHudSound >::EntityType(int a1, int a2, int a3, int a4) : om::EntityTypeBase(a1, a2, a3, a4)
+{
+    sub_00480EB0(a1, 0);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00481FA0 (0x00481FA0, 44 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_00481760 (PC 0x00481760), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: pc
+// va: 0x00481FA0
+// what: Hands a block of memory back to the allocator one group of game objects shares (the default allocator when none is set).
+// tool: claude-fable-5-2
+
+struct Class_006EE890_First { int m_Field00; };
+struct Class_006EE890_Second { int m_Field00; };
+struct Class_00811D94 : Class_006EE890_First, Class_006EE890_Second { };
+
+extern "C" Class_00811D94* DAT_00811D94;
+extern "C" void __cdecl sub_006EE890(Class_006EE890_Second* allocator, void* block);
+
+void __cdecl sub_00481FA0(void* block)
+{
+    sub_006EE890(DAT_00811D94, block);
 }
 
 // ============================================================================
@@ -40808,6 +44129,66 @@ FeHudSound::FeHudSound()
 }
 
 // ============================================================================
+// [VERIFIED] sub_00482070 (0x00482070, 103 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Sets up the entity type for StatePropSound objects: the common type part from the four values given, then creates their type record.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00482070.cpp --va 0x00482070 --bin pc --match '??0?$EntityType@'
+// bin: pc
+// va: 0x00482070
+// what: Sets up the entity type for StatePropSound objects: the common type part from the four values given, then creates their type record.
+// unit: the constructor of om::EntityType<StatePropSound>; class names are the game's own type information (vtable 0x0073903C)
+// tool: claude-fable-5-2
+
+void __cdecl sub_00480F30(int a1, int a2);     // creates om::MetaType<StatePropSound>
+
+namespace om
+{
+class EntityTypeBase
+{
+public:
+    EntityTypeBase(int a1, int a2, int a3, int a4);   // 0x006ED350
+    virtual ~EntityTypeBase();
+};
+
+template <class T0> class EntityType : public EntityTypeBase
+{
+public:
+    EntityType(int a1, int a2, int a3, int a4);
+};
+}
+
+class StatePropSound;
+
+template <> om::EntityType<StatePropSound >::EntityType(int a1, int a2, int a3, int a4) : om::EntityTypeBase(a1, a2, a3, a4)
+{
+    sub_00480F30(a1, 0);
+}
+
+// ============================================================================
+// [VERIFIED] sub_004821F0 (0x004821F0, 44 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_00481760 (PC 0x00481760), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: pc
+// va: 0x004821F0
+// what: Hands a block of memory back to the allocator one group of game objects shares (the default allocator when none is set).
+// tool: claude-fable-5-2
+
+struct Class_006EE890_First { int m_Field00; };
+struct Class_006EE890_Second { int m_Field00; };
+struct Class_00811D98 : Class_006EE890_First, Class_006EE890_Second { };
+
+extern "C" Class_00811D98* DAT_00811D98;
+extern "C" void __cdecl sub_006EE890(Class_006EE890_Second* allocator, void* block);
+
+void __cdecl sub_004821F0(void* block)
+{
+    sub_006EE890(DAT_00811D98, block);
+}
+
+// ============================================================================
 // [VERIFIED] sub_00482260 (0x00482260, 108 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Destructor of StatePropSound: member destructors at +0x40 (0x006EBBD0), +0x34 (0x006EBBD0), +0x28 (0x006EBBD0), then that of its base om::Entity.
@@ -40849,6 +44230,66 @@ public:
 
 StatePropSound::~StatePropSound()
 {
+}
+
+// ============================================================================
+// [VERIFIED] sub_004822D0 (0x004822D0, 103 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Sets up the entity type for FirearmSound objects: the common type part from the four values given, then creates their type record.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_004822D0.cpp --va 0x004822D0 --bin pc --match '??0?$EntityType@'
+// bin: pc
+// va: 0x004822D0
+// what: Sets up the entity type for FirearmSound objects: the common type part from the four values given, then creates their type record.
+// unit: the constructor of om::EntityType<FirearmSound>; class names are the game's own type information (vtable 0x00739088)
+// tool: claude-fable-5-2
+
+void __cdecl sub_00480FB0(int a1, int a2);     // creates om::MetaType<FirearmSound>
+
+namespace om
+{
+class EntityTypeBase
+{
+public:
+    EntityTypeBase(int a1, int a2, int a3, int a4);   // 0x006ED350
+    virtual ~EntityTypeBase();
+};
+
+template <class T0> class EntityType : public EntityTypeBase
+{
+public:
+    EntityType(int a1, int a2, int a3, int a4);
+};
+}
+
+class FirearmSound;
+
+template <> om::EntityType<FirearmSound >::EntityType(int a1, int a2, int a3, int a4) : om::EntityTypeBase(a1, a2, a3, a4)
+{
+    sub_00480FB0(a1, 0);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00482450 (0x00482450, 44 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_00481760 (PC 0x00481760), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: pc
+// va: 0x00482450
+// what: Hands a block of memory back to the allocator one group of game objects shares (the default allocator when none is set).
+// tool: claude-fable-5-2
+
+struct Class_006EE890_First { int m_Field00; };
+struct Class_006EE890_Second { int m_Field00; };
+struct Class_00811D9C : Class_006EE890_First, Class_006EE890_Second { };
+
+extern "C" Class_00811D9C* DAT_00811D9C;
+extern "C" void __cdecl sub_006EE890(Class_006EE890_Second* allocator, void* block);
+
+void __cdecl sub_00482450(void* block)
+{
+    sub_006EE890(DAT_00811D9C, block);
 }
 
 // ============================================================================
@@ -40896,6 +44337,103 @@ FirearmSound::~FirearmSound()
 }
 
 // ============================================================================
+// [VERIFIED] sub_00482530 (0x00482530, 103 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Sets up the entity type for SoundBank objects: the common type part from the four values given, then creates their type record.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00482530.cpp --va 0x00482530 --bin pc --match '??0?$EntityType@'
+// bin: pc
+// va: 0x00482530
+// what: Sets up the entity type for SoundBank objects: the common type part from the four values given, then creates their type record.
+// unit: the constructor of om::EntityType<SoundBank>; class names are the game's own type information (vtable 0x007390D4)
+// tool: claude-fable-5-2
+
+void __cdecl sub_00481030(int a1, int a2);     // creates om::MetaType<SoundBank>
+
+namespace om
+{
+class EntityTypeBase
+{
+public:
+    EntityTypeBase(int a1, int a2, int a3, int a4);   // 0x006ED350
+    virtual ~EntityTypeBase();
+};
+
+template <class T0> class EntityType : public EntityTypeBase
+{
+public:
+    EntityType(int a1, int a2, int a3, int a4);
+};
+}
+
+class SoundBank;
+
+template <> om::EntityType<SoundBank >::EntityType(int a1, int a2, int a3, int a4) : om::EntityTypeBase(a1, a2, a3, a4)
+{
+    sub_00481030(a1, 0);
+}
+
+// ============================================================================
+// [VERIFIED] sub_004825C0 (0x004825C0, 103 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Sets up the entity type for SoundDialogueText objects: the common type part from the four values given, then creates their type record.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_004825C0.cpp --va 0x004825C0 --bin pc --match '??0?$EntityType@'
+// bin: pc
+// va: 0x004825C0
+// what: Sets up the entity type for SoundDialogueText objects: the common type part from the four values given, then creates their type record.
+// unit: the constructor of om::EntityType<SoundDialogueText>; class names are the game's own type information (vtable 0x007390E8)
+// tool: claude-fable-5-2
+
+void __cdecl sub_004810B0(int a1, int a2);     // creates om::MetaType<SoundDialogueText>
+
+namespace om
+{
+class EntityTypeBase
+{
+public:
+    EntityTypeBase(int a1, int a2, int a3, int a4);   // 0x006ED350
+    virtual ~EntityTypeBase();
+};
+
+template <class T0> class EntityType : public EntityTypeBase
+{
+public:
+    EntityType(int a1, int a2, int a3, int a4);
+};
+}
+
+class SoundDialogueText;
+
+template <> om::EntityType<SoundDialogueText >::EntityType(int a1, int a2, int a3, int a4) : om::EntityTypeBase(a1, a2, a3, a4)
+{
+    sub_004810B0(a1, 0);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00483010 (0x00483010, 44 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_00481760 (PC 0x00481760), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: pc
+// va: 0x00483010
+// what: Hands a block of memory back to the allocator one group of game objects shares (the default allocator when none is set).
+// tool: claude-fable-5-2
+
+struct Class_006EE890_First { int m_Field00; };
+struct Class_006EE890_Second { int m_Field00; };
+struct Class_00811DA4 : Class_006EE890_First, Class_006EE890_Second { };
+
+extern "C" Class_00811DA4* DAT_00811DA4;
+extern "C" void __cdecl sub_006EE890(Class_006EE890_Second* allocator, void* block);
+
+void __cdecl sub_00483010(void* block)
+{
+    sub_006EE890(DAT_00811DA4, block);
+}
+
+// ============================================================================
 // [VERIFIED] sub_00483080 (0x00483080, 76 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: The destructor the compiler wrote for SoundDialogueText: runs the destructor of the member at +0x28 (0x0055C110), then that of its base om::Entity.
@@ -40935,6 +44473,52 @@ public:
 // vtable). This constructor is only here to make the compiler write the destructor out; it is not the game's.
 SoundDialogueText::SoundDialogueText()
 {
+}
+
+// ============================================================================
+// [VERIFIED] sub_00483170 (0x00483170, 44 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_00481760 (PC 0x00481760), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: pc
+// va: 0x00483170
+// what: Hands a block of memory back to the allocator one group of game objects shares (the default allocator when none is set).
+// tool: claude-fable-5-2
+
+struct Class_006EE890_First { int m_Field00; };
+struct Class_006EE890_Second { int m_Field00; };
+struct Class_00811DA0 : Class_006EE890_First, Class_006EE890_Second { };
+
+extern "C" Class_00811DA0* DAT_00811DA0;
+extern "C" void __cdecl sub_006EE890(Class_006EE890_Second* allocator, void* block);
+
+void __cdecl sub_00483170(void* block)
+{
+    sub_006EE890(DAT_00811DA0, block);
+}
+
+// ============================================================================
+// [VERIFIED] sub_004832E0 (0x004832E0, 44 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_00481760 (PC 0x00481760), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: pc
+// va: 0x004832E0
+// what: Hands a block of memory back to the allocator one group of game objects shares (the default allocator when none is set).
+// tool: claude-fable-5-2
+
+struct Class_006EE890_First { int m_Field00; };
+struct Class_006EE890_Second { int m_Field00; };
+struct Class_00811D90 : Class_006EE890_First, Class_006EE890_Second { };
+
+extern "C" Class_00811D90* DAT_00811D90;
+extern "C" void __cdecl sub_006EE890(Class_006EE890_Second* allocator, void* block);
+
+void __cdecl sub_004832E0(void* block)
+{
+    sub_006EE890(DAT_00811D90, block);
 }
 
 // ============================================================================
@@ -43257,6 +46841,102 @@ void Class_00486E60::sub_00486E60(int a1)
 }
 
 // ============================================================================
+// [VERIFIED] sub_00487380 (0x00487380, 66 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Allocates and builds the global 0xC0-byte object, stores it in the global, then runs its start-up calls.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00487380.cpp --va 0x00487380 --bin pc --match 'sub_00487380'
+// bin: pc
+// va: 0x00487380
+// what: Allocates and builds the global 0xC0-byte object, stores it in the global, then runs its start-up calls.
+// unit: same class as its Xbox twin xb 0x000C9510; the same text under both PC rows
+// how: the verified source of its Xbox twin with the addresses renamed to the PC ones and the member offsets / virtual slots moved to the PC layout
+// tool: claude-opus-5-5
+
+// sub_00487380 (0x000C9510, 66 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    int sub_00485BA0(int, int);
+    void sub_00486770();
+};
+
+extern "C" char DAT_007398F4[];
+extern "C" int DAT_00811E0C;
+extern "C" int __cdecl sub_0043CE20(int, int);
+
+int __cdecl sub_00487380(void)
+{
+    int r_eax;
+
+    r_eax = sub_0043CE20(192, 7);
+    if (r_eax) {
+        r_eax = ((Object*)r_eax)->sub_00485BA0((int)DAT_007398F4, 7);
+    } else {
+        r_eax = 0;
+    }
+    DAT_00811E0C = r_eax;
+    ((Object*)r_eax)->vfunc_07();
+    ((Object*)DAT_00811E0C)->sub_00486770();
+    r_eax = DAT_00811E0C;
+    return r_eax;
+}
+
+// ============================================================================
+// [VERIFIED] sub_00487C50 (0x00487C50, 62 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Script command SaveGameController::EnforceReleaseAssert: reports that the named save object's name is over 13 characters.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00487C50.cpp --va 0x00487C50 --bin pc --match 'SaveGameController_EnforceReleaseAssert'
+// bin: pc
+// va: 0x00487C50
+// what: Script command SaveGameController::EnforceReleaseAssert: reports that the named save object's name is over 13 characters.
+// unit: same class as its Xbox twin xb 0x000C9FE0; the same text under both PC rows
+// how: the verified source of its Xbox twin with the addresses renamed to the PC ones; the C runtime calls go through the PC import table (__declspec(dllimport))
+// tool: claude-opus-5-5
+
+// game-side report (shared, WO8): the same callee as pure3d's, sub_006DED30(message, file, line), pushed line
+// first; true when the debugger should stop. The assert form passes its condition's text (0x0C7010: "NULL != pHandler"). Braced breakpoint per founder ruling Q132.
+#ifndef NULL
+#define NULL 0
+#endif
+extern "C" bool __cdecl sub_006DED30(const char* message, const char* file, int line);
+#define GAMEASSERT(cond, file, line) do { if (!(cond) && sub_006DED30(#cond, (file), (line))) { __asm { int 3 } } } while (0)
+#define GAMEREPORT(msg, file, line) do { if (sub_006DED30((msg), (file), (line))) { __asm { int 3 } } } while (0)
+#define SI_SAVEGAMEOBJECT_CPP "\\scarface\\code\\engine\\savegame\\si_SaveGameObject.cpp"
+
+extern "C" __declspec(dllimport) int __cdecl sprintf(char* buffer, const char* format, ...);   // 0x2FB7E0
+
+namespace Script {
+
+// The command's arguments (no type information; the name is the third word).
+struct Arguments
+{
+    int m_Field00;               // +0x00
+    int m_Field04;               // +0x04
+    const char* m_Name;          // +0x08
+};
+
+void __cdecl SaveGameController_EnforceReleaseAssert(void* context, void* object, Arguments* arguments)
+{
+    char message[0x80];
+    sprintf(message, "(%s) is larger than 13 characters!", arguments->m_Name);
+    GAMEREPORT(message, SI_SAVEGAMEOBJECT_CPP, 0x79);
+}
+
+}
+
+// ============================================================================
 // [VERIFIED] sub_00487C90 (0x00487C90, 14 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -44691,6 +48371,30 @@ int __cdecl sub_0048A300(int a1, int a2)
         r_ecx += 1;
     } while (t1);
     return a1;
+}
+
+// ============================================================================
+// [VERIFIED] sub_0048A320 (0x0048A320, 25 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Formats a message from a format text and the following arguments into the given buffer (vsprintf).
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0048A320.cpp --va 0x0048A320 --bin pc --match 'sub_0048A320'
+// bin: pc
+// va: 0x0048A320
+// what: Formats a message from a format text and the following arguments into the given buffer (vsprintf).
+// unit: same class as its Xbox twin xb 0x00068E40; the same text under both PC rows
+// how: the verified source of its Xbox twin with the addresses renamed to the PC ones; the C runtime calls go through the PC import table (__declspec(dllimport))
+// tool: claude-opus-5-5
+
+// sub_0048A320 (0x00068E40, 24 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+extern "C" __declspec(dllimport) void __cdecl vsprintf(int, int, int);
+
+void __cdecl sub_0048A320(int a1, int a2, int a3, int a4)
+{
+    vsprintf(a1, a3, (int)(&a4));
 }
 
 // ============================================================================
@@ -46270,6 +49974,36 @@ int __cdecl sub_004918D0(int a1)
 }
 
 // ============================================================================
+// [VERIFIED] sub_004918E0 (0x004918E0, 37 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Formats a debug message into a local buffer; this build prints it nowhere.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_004918E0.cpp --va 0x004918E0 --bin pc --match 'sub_004918E0'
+// bin: pc
+// va: 0x004918E0
+// what: Formats a debug message into a local buffer; this build prints it nowhere.
+// unit: same class as its Xbox twin xb 0x0006F9C0; the same text under both PC rows
+// how: the verified source of its Xbox twin with the addresses renamed to the PC ones; the C runtime calls go through the PC import table (__declspec(dllimport))
+// tool: claude-opus-5-5
+
+// sub_004918E0 (0x0006F9C0, 36 bytes)
+
+#include <stdarg.h>
+
+extern "C" __declspec(dllimport) int __cdecl vsprintf(char *buffer, const char *format, va_list args);
+
+// Formats the message; the output step is compiled out of the retail build.
+void __cdecl sub_004918E0(const char *format, ...)
+{
+    char buffer[1024];
+    va_list args;
+
+    va_start(args, format);
+    vsprintf(buffer, format, args);
+    va_end(args);
+}
+
+// ============================================================================
 // [VERIFIED] sub_00491A10 (0x00491A10, 32 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -46824,6 +50558,36 @@ int __cdecl strcmp(void* object, int argc, const char** argv)
 }
 
 // ============================================================================
+// [VERIFIED] sub_00493020 (0x00493020, 22 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Script command stricmp: compares its two text arguments without regard to case (0x2FDD41) and returns the result.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00493020.cpp --va 0x00493020 --bin pc --match 'stricmp@Script'
+// bin: pc
+// va: 0x00493020
+// what: Script command stricmp: compares its two text arguments without regard to case (0x2FDD41) and returns the result.
+// unit: same class as its Xbox twin xb 0x00070EF0; the same text under both PC rows
+// how: the verified source of its Xbox twin with the addresses renamed to the PC ones; the C runtime calls go through the PC import table (__declspec(dllimport))
+// tool: claude-opus-5-5
+
+extern "C" __declspec(dllimport) int __cdecl _strcmpi(const char* a, const char* b);
+
+// The engine's own name for the case-blind compare, kept inline.
+inline int CompareNoCase(const char* a, const char* b)
+{
+    return _strcmpi(a, b);
+}
+
+namespace Script {
+
+int __cdecl stricmp(int a1, int argc, const char** argv)
+{
+    return CompareNoCase(argv[1], argv[2]);
+}
+
+}
+
+// ============================================================================
 // [VERIFIED] sub_004930A0 (0x004930A0, 28 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // What it does: Script command strlen: returns how many characters the script's text has.
@@ -46955,6 +50719,37 @@ void __cdecl trace(void* object, int argc, const char** argv)
 {
     DAT_00816680->m_Field08 = ToBool(argv[1]);
     sub_004918E0(DAT_0073A2C4, DAT_00816680->m_Field08 ? DAT_0073A2E0 : DAT_0073A2D8);
+}
+
+}
+
+// ============================================================================
+// [VERIFIED] sub_00493D00 (0x00493D00, 24 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Script command setLogMode: turns its text argument into a number (0x2FC43E) and hands it to 0x2A9290.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00493D00.cpp --va 0x00493D00 --bin pc --match 'setLogMode'
+// bin: pc
+// va: 0x00493D00
+// what: Script command setLogMode: turns its text argument into a number (0x2FC43E) and hands it to 0x2A9290.
+// unit: same class as its Xbox twin xb 0x00071B90; the same text under both PC rows
+// how: the verified source of its Xbox twin with the addresses renamed to the PC ones; the C runtime calls go through the PC import table (__declspec(dllimport))
+// tool: claude-opus-5-5
+
+extern "C" __declspec(dllimport) int __cdecl atoi(const char* text);     // text to number
+extern "C" void __cdecl sub_005E1BB0(int mode);
+
+// The engine's own name for the text-to-number call, kept inline.
+inline int TextToInt(const char* text)
+{
+    return atoi(text);
+}
+
+namespace Script {
+
+void __cdecl setLogMode(int a1, int argc, const char** argv)
+{
+    sub_005E1BB0(TextToInt(argv[1]));
 }
 
 }
@@ -47890,6 +51685,99 @@ void __cdecl sub_00495CA0(int a1, int a2, int a3)
 }
 
 // ============================================================================
+// [VERIFIED] sub_00495D70 (0x00495D70, 42 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Reads one number argument into a byte; with the wrong argument count reports the usage text.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00495D70.cpp --va 0x00495D70 --bin pc --match 'sub_00495D70'
+// bin: pc
+// va: 0x00495D70
+// what: Reads one number argument into a byte; with the wrong argument count reports the usage text.
+// unit: same class as its Xbox twin xb 0x00073AE0; the same text under both PC rows
+// how: the verified source of its Xbox twin with the addresses renamed to the PC ones; the C runtime calls go through the PC import table (__declspec(dllimport))
+// tool: claude-opus-5-5
+
+extern "C" char DAT_0073A6D4[];
+extern "C" void __cdecl sub_004918E0(const char* message);
+extern "C" __declspec(dllimport) int __cdecl atoi(const char* text);
+
+// Takes exactly one argument, turns its text into a number and stores the low byte in *out;
+// any other count is reported.
+extern "C" void __cdecl sub_00495D70(unsigned char* out, int argc, const char** argv)
+{
+    if (argc == 1) {
+        const char* text = argv[0];
+        *out = (unsigned char)atoi(text);
+        return;
+    }
+    sub_004918E0(DAT_0073A6D4);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00495DA0 (0x00495DA0, 43 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: A script type setter: with exactly one text argument, stores its number as a 16-bit value; otherwise reports the error text at 0x3A2E60.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00495DA0.cpp --va 0x00495DA0 --bin pc --match 'sub_00495DA0'
+// bin: pc
+// va: 0x00495DA0
+// what: A script type setter: with exactly one text argument, stores its number as a 16-bit value; otherwise reports the error text at 0x3A2E60.
+// unit: same class as its Xbox twin xb 0x00073B10; the same text under both PC rows
+// how: the verified source of its Xbox twin with the addresses renamed to the PC ones; the C runtime calls go through the PC import table (__declspec(dllimport))
+// tool: claude-opus-5-5
+
+extern "C" __declspec(dllimport) int __cdecl atoi(const char* text);     // text to number
+extern "C" void __cdecl sub_004918E0(const char* text);
+extern "C" char DAT_0073A708[];
+
+// The engine's own name for the text-to-number call, kept inline.
+inline int TextToInt(const char* text)
+{
+    return atoi(text);
+}
+
+void __cdecl sub_00495DA0(unsigned short* out, int argc, const char** argv)
+{
+    if (argc == 1) {
+        *out = (unsigned short)TextToInt(argv[0]);
+        return;
+    }
+    sub_004918E0(DAT_0073A708);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00495DD0 (0x00495DD0, 42 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: A script type setter: with exactly one text argument, stores its number as a 32-bit value; otherwise reports the error text at 0x3A2E94.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00495DD0.cpp --va 0x00495DD0 --bin pc --match 'sub_00495DD0'
+// bin: pc
+// va: 0x00495DD0
+// what: A script type setter: with exactly one text argument, stores its number as a 32-bit value; otherwise reports the error text at 0x3A2E94.
+// unit: same class as its Xbox twin xb 0x00073B40; the same text under both PC rows
+// how: the verified source of its Xbox twin with the addresses renamed to the PC ones; the C runtime calls go through the PC import table (__declspec(dllimport))
+// tool: claude-opus-5-5
+
+extern "C" __declspec(dllimport) int __cdecl atoi(const char* text);     // text to number
+extern "C" void __cdecl sub_004918E0(const char* text);
+extern "C" char DAT_0073A73C[];
+
+// The engine's own name for the text-to-number call, kept inline.
+inline int TextToInt(const char* text)
+{
+    return atoi(text);
+}
+
+void __cdecl sub_00495DD0(int* out, int argc, const char** argv)
+{
+    if (argc == 1) {
+        *out = TextToInt(argv[0]);
+        return;
+    }
+    sub_004918E0(DAT_0073A73C);
+}
+
+// ============================================================================
 // [VERIFIED] sub_00495E00 (0x00495E00, 41 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: A script type setter: with exactly one text argument, stores its number as a float; otherwise reports the error text at 0x3A2EC8.
@@ -48172,6 +52060,38 @@ int __cdecl sub_00497BE0(void)
     DAT_008195CC = sub_00498B10((int)&DAT_0081B678, 0);
     DAT_008195D0 = DAT_0081B678 == 36;
     return 283;
+}
+
+// ============================================================================
+// [VERIFIED] sub_00497D50 (0x00497D50, 48 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Reads a number from the global text with a format, stores it in a global and returns 281.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00497D50.cpp --va 0x00497D50 --bin pc --match 'sub_00497D50'
+// bin: pc
+// va: 0x00497D50
+// what: Reads a number from the global text with a format, stores it in a global and returns 281.
+// unit: same class as its Xbox twin xb 0x00075AA0; the same text under both PC rows
+// how: the verified source of its Xbox twin with the addresses renamed to the PC ones; the C runtime calls go through the PC import table (__declspec(dllimport))
+// tool: claude-opus-5-5
+
+// sub_00497D50 (0x00075AA0, 47 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+extern "C" char DAT_0073AA40[];
+extern "C" int DAT_008195CC;
+extern "C" char DAT_0081B678[];
+extern "C" __declspec(dllimport) void __cdecl sscanf(int, int, int);
+
+int __cdecl sub_00497D50(void)
+{
+    int local_4;
+
+    local_4 = 0;
+    sscanf((int)DAT_0081B678, (int)DAT_0073AA40, (int)(&local_4));
+    DAT_008195CC = local_4;
+    return 281;
 }
 
 // ============================================================================
@@ -49023,6 +52943,88 @@ float __cdecl SoundGetFaderValue(void* object, int argc, const char** argv)
 }
 
 // ============================================================================
+// [VERIFIED] sub_0049A210 (0x0049A210, 145 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Script command SoundFadeinMix: hands 0x78800 of argument 1, 2 and 3 as numbers (else 500, 0), a mode from argument 4 (b.. 1, .e.. 2, else 3) and 0 to 0x788D0.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0049A210.cpp --va 0x0049A210 --bin pc --match 'SoundFadeinMix'
+// bin: pc
+// va: 0x0049A210
+// what: Script command SoundFadeinMix: hands 0x78800 of argument 1, 2 and 3 as numbers (else 500, 0), a mode from argument 4 (b.. 1, .e.. 2, else 3) and 0 to 0x788D0.
+// unit: same class as its Xbox twin xb 0x000770A0; the same text under both PC rows
+// how: the verified source of its Xbox twin with the addresses renamed to the PC ones; the C runtime calls go through the PC import table (__declspec(dllimport))
+// tool: claude-opus-5-5
+
+extern "C" __declspec(dllimport) int __cdecl atoi(const char* text);   // atoi
+extern "C" int __cdecl sub_0049BE20(const char* name);
+extern "C" void __cdecl sub_0049BF00(int mix, int time, int a3, int mode, int a5);
+
+// First letter b = 1, second letter e = 2 (either case), anything else 3.
+inline int ModeFromText(const char* text)
+{
+    if (text[0] == 'b' || text[0] == 'B') {
+        return 1;
+    }
+    if (text[1] == 'e' || text[1] == 'E') {
+        return 2;
+    }
+    return 3;
+}
+
+namespace Script {
+
+void __cdecl SoundFadeinMix(void* object, int argc, const char** argv)
+{
+    int time = 500;
+    int a3 = 0;
+    if (argc > 2) {
+        time = atoi(argv[2]);
+    }
+    if (argc > 3) {
+        a3 = atoi(argv[3]);
+    }
+    int mode = 3;
+    if (argc > 4) {
+        mode = ModeFromText(argv[4]);
+    }
+    sub_0049BF00(sub_0049BE20(argv[1]), time, a3, mode, 0);
+}
+
+}
+
+// ============================================================================
+// [VERIFIED] sub_0049A3A0 (0x0049A3A0, 42 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_00642520 (PC 0x00642520), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_0049A3A0.cpp --va 0x0049A3A0 --bin pc --match 'sub_0049A3A0'
+// bin: pc
+// va: 0x0049A3A0
+// what: Script command: passes argument 1 as a number and argument 2 as a flag to the setter.
+// unit: same class as its Xbox twin xb 0x00222DE0; the same text under both PC rows
+// how: the verified source of its Xbox twin with the addresses renamed to the PC ones; the C runtime calls go through the PC import table (__declspec(dllimport))
+// tool: claude-opus-5-5
+
+// Same machine code as sub_000771E0 (0x000771E0), which was matched first;
+// its addresses and names were swapped for this function's.
+// sub_0049A3A0 (0x00222DE0, 41 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+extern "C" void __cdecl sub_004A2DC0(int, int);
+extern "C" int __cdecl sub_004C05C0(int);
+extern "C" __declspec(dllimport) int __cdecl atoi(int);
+
+void __cdecl sub_0049A3A0(int a1, int a2, int a3)
+{
+    int t2;
+
+    t2 = sub_004C05C0(*(int*)(a3 + 8));
+    sub_004A2DC0(atoi(*(int*)(a3 + 4)), t2);
+}
+
+// ============================================================================
 // [VERIFIED] sub_0049A3D0 (0x0049A3D0, 24 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 1 external relocation(s) unchecked
 // What it does: Script command: turns its first argument into a number and hands it to 0x004A2DF0.
@@ -49630,6 +53632,59 @@ extern "C" int __cdecl sub_006F04B0(int);
 int __cdecl sub_0049AC20(int a1, int a2)
 {
     return sub_006F04B0(a2);
+}
+
+// ============================================================================
+// [VERIFIED] sub_0049AC30 (0x0049AC30, 29 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Follows the global root through +0x10 and +0x68 and returns the value at +0x10 there, or 0 when a link is null.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0049AC30.cpp --va 0x0049AC30 --bin pc --match sub_0049AC30
+// bin: pc
+// va: 0x0049AC30
+// what: Follows the global root through +0x10 and +0x68 and returns the value at +0x10 there, or 0 when a link is null.
+// unit: same class as its Xbox twin xb 0x000778A0; the same text under both PC rows
+// how: the verified source of its Xbox twin with the addresses renamed to the PC ones and the member offsets / virtual slots moved to the PC layout
+// tool: claude-opus-5-5
+
+struct Leaf_0049AC30
+{
+    char m_pad00[0x10];
+    int m_Field10;               // +0x10
+};
+
+struct Node_0049AC30
+{
+    int Get()
+    {
+        if (m_Field68) {
+            return m_Field68->m_Field10;
+        }
+        return 0;
+    }
+    char m_pad00[0x68];
+    Leaf_0049AC30* m_Field68;    // +0x68
+};
+
+struct Root_0049AC30
+{
+    int Get()
+    {
+        int result = 0;
+        if (m_Field10) {
+            result = m_Field10->Get();
+        }
+        return result;
+    }
+    char m_pad00[0x10];
+    Node_0049AC30* m_Field10;    // +0x10
+};
+
+extern "C" Root_0049AC30* DAT_0081CBF8;
+
+int __cdecl sub_0049AC30()
+{
+    return DAT_0081CBF8->Get();
 }
 
 // ============================================================================
@@ -51746,6 +55801,52 @@ void __cdecl sub_004A5480(int a1)
 }
 
 // ============================================================================
+// [VERIFIED] sub_004A54D0 (0x004A54D0, 60 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Reads two pointers from the object reached through +0x68 and +0x10, optionally writes them out, returns the first.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_004A54D0.cpp --va 0x004A54D0 --bin pc --match sub_004A54D0
+// bin: pc
+// va: 0x004A54D0
+// what: Reads two pointers from the object reached through +0x68 and +0x10, optionally writes them out, returns the first.
+// unit: same class as its Xbox twin xb 0x000819D0; the same text under both PC rows
+// how: the verified source of its Xbox twin with the addresses renamed to the PC ones and the member offsets / virtual slots moved to the PC layout
+// tool: claude-opus-5-5
+
+// sub_004A54D0 (0x000819D0, 60 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+class Class_004A54D0
+{
+public:
+    int sub_004A54D0(int a1, int a2);
+};
+
+int Class_004A54D0::sub_004A54D0(int a1, int a2)
+{
+    int r_eax, r_ecx;
+
+    r_ecx = (int)this;
+    r_eax = *(int*)(r_ecx + 104);
+    if (!r_eax) {
+        return r_eax;
+    }
+    r_eax = *(int*)(r_eax + 16);
+    r_ecx = *(int*)(r_eax + 196);
+    r_eax = *(int*)(r_eax + 192);
+    if (r_ecx) {
+        if (!a1) goto L_2F;
+        *(int*)a1 = *(int*)(*(int*)(r_ecx + 20) + 36);
+    }
+L_2F:
+    if (a2) {
+        *(int*)a2 = r_ecx;
+    }
+    return r_eax;
+}
+
+// ============================================================================
 // [VERIFIED] sub_004A62C0 (0x004A62C0, 13 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -52274,6 +56375,41 @@ extern "C" int DAT_0081CDB8;
 void __cdecl sub_004ABC80(void)
 {
     DAT_0081CDB8 = 0;
+}
+
+// ============================================================================
+// [VERIFIED] sub_004ABD10 (0x004ABD10, 35 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Loops forever: runs one step on the global at +0x18, then posts the step callback to the global queue.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_004ABD10.cpp --va 0x004ABD10 --bin pc --match sub_004ABD10
+// bin: pc
+// va: 0x004ABD10
+// what: Loops forever: runs one step on the global at +0x18, then posts the step callback to the global queue.
+// unit: same class as its Xbox twin xb 0x000871B0; the same text under both PC rows
+// how: the verified source of its Xbox twin with the addresses renamed to the PC ones and the member offsets / virtual slots moved to the PC layout
+// tool: claude-opus-5-5
+
+// sub_004ABD10 (0x000871B0, 35 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    void sub_004A7720(int);
+};
+
+extern "C" int DAT_0081CDAC;
+extern "C" int DAT_0081CDB4;
+extern "C" char sub_004ABC90[];
+extern "C" void __cdecl sub_006DF3F0(int);
+
+void __cdecl sub_004ABD10(void)
+{
+L_00:
+    sub_006DF3F0(*(int*)(DAT_0081CDB4 + 24));
+    ((Object*)DAT_0081CDAC)->sub_004A7720((int)sub_004ABC90);
+    goto L_00;
 }
 
 // ============================================================================
@@ -54420,6 +58556,54 @@ void __cdecl sub_004AEF00()
 }
 
 // ============================================================================
+// [VERIFIED] sub_004AF6F0 (0x004AF6F0, 130 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Looks up a packed table entry through the record lists at +0x2CD0 / +0x2CE0 and returns a 4-bit field of the found item, or 0.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_004AF6F0.cpp --va 0x004AF6F0 --bin pc --match sub_004AF6F0
+// bin: pc
+// va: 0x004AF6F0
+// what: Looks up a packed table entry through the record lists at +0x2CD0 / +0x2CE0 and returns a 4-bit field of the found item, or 0.
+// unit: same class as its Xbox twin xb 0x0008A7F0; the same text under both PC rows
+// how: the verified source of its Xbox twin with the addresses renamed to the PC ones and the member offsets / virtual slots moved to the PC layout
+// tool: claude-opus-5-5
+
+// sub_004AF6F0 (0x0008A7F0, 130 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    bool sub_0041FE70();
+    int sub_0041FEB0();
+};
+
+class Class_004AF6F0
+{
+public:
+    int sub_004AF6F0(int a1);
+    char m_pad00[0x2CD0];
+    int m_Field2CD0; // +0x2CD0
+    char m_pad2CD4[0xC];
+    int m_Field2CE0; // +0x2CE0
+};
+
+int Class_004AF6F0::sub_004AF6F0(int a1)
+{
+    int t3, t4;
+
+    if (((Object*)a1)->sub_0041FE70()) {
+        if (((unsigned short)((Object*)a1)->sub_0041FEB0()) == 61453) goto L_7B;
+        t3 = ((Object*)a1)->sub_0041FEB0();
+        t4 = *(int*)((int)this + ((((((unsigned int)*(int*)(m_Field2CD0 + ((*(short*)((int)this + ((*(short*)(m_Field2CE0 + (((unsigned short)((unsigned short)t3)) * 8) + 4) + (*(short*)(m_Field2CE0 + (((unsigned short)((unsigned short)t3)) * 8) + 4) * 4)) * 4) + 2364) + *(short*)(m_Field2CE0 + (((unsigned short)((unsigned short)t3)) * 8) + 6) + ((*(short*)((int)this + ((*(short*)(m_Field2CE0 + (((unsigned short)((unsigned short)t3)) * 8) + 4) + (*(short*)(m_Field2CE0 + (((unsigned short)((unsigned short)t3)) * 8) + 4) * 4)) * 4) + 2364) + *(short*)(m_Field2CE0 + (((unsigned short)((unsigned short)t3)) * 8) + 6)) * 2)) * 8) + 12)) >> 10) & 255) + 118 + ((((((unsigned int)*(int*)(m_Field2CD0 + ((*(short*)((int)this + ((*(short*)(m_Field2CE0 + (((unsigned short)((unsigned short)t3)) * 8) + 4) + (*(short*)(m_Field2CE0 + (((unsigned short)((unsigned short)t3)) * 8) + 4) * 4)) * 4) + 2364) + *(short*)(m_Field2CE0 + (((unsigned short)((unsigned short)t3)) * 8) + 6) + ((*(short*)((int)this + ((*(short*)(m_Field2CE0 + (((unsigned short)((unsigned short)t3)) * 8) + 4) + (*(short*)(m_Field2CE0 + (((unsigned short)((unsigned short)t3)) * 8) + 4) * 4)) * 4) + 2364) + *(short*)(m_Field2CE0 + (((unsigned short)((unsigned short)t3)) * 8) + 6)) * 2)) * 8) + 12)) >> 10) & 255) + 118) * 4)) * 4));
+        if (!*(int*)((int)this + ((((((unsigned int)*(int*)(m_Field2CD0 + ((*(short*)((int)this + ((*(short*)(m_Field2CE0 + (((unsigned short)((unsigned short)t3)) * 8) + 4) + (*(short*)(m_Field2CE0 + (((unsigned short)((unsigned short)t3)) * 8) + 4) * 4)) * 4) + 2364) + *(short*)(m_Field2CE0 + (((unsigned short)((unsigned short)t3)) * 8) + 6) + ((*(short*)((int)this + ((*(short*)(m_Field2CE0 + (((unsigned short)((unsigned short)t3)) * 8) + 4) + (*(short*)(m_Field2CE0 + (((unsigned short)((unsigned short)t3)) * 8) + 4) * 4)) * 4) + 2364) + *(short*)(m_Field2CE0 + (((unsigned short)((unsigned short)t3)) * 8) + 6)) * 2)) * 8) + 12)) >> 10) & 255) + 118 + ((((((unsigned int)*(int*)(m_Field2CD0 + ((*(short*)((int)this + ((*(short*)(m_Field2CE0 + (((unsigned short)((unsigned short)t3)) * 8) + 4) + (*(short*)(m_Field2CE0 + (((unsigned short)((unsigned short)t3)) * 8) + 4) * 4)) * 4) + 2364) + *(short*)(m_Field2CE0 + (((unsigned short)((unsigned short)t3)) * 8) + 6) + ((*(short*)((int)this + ((*(short*)(m_Field2CE0 + (((unsigned short)((unsigned short)t3)) * 8) + 4) + (*(short*)(m_Field2CE0 + (((unsigned short)((unsigned short)t3)) * 8) + 4) * 4)) * 4) + 2364) + *(short*)(m_Field2CE0 + (((unsigned short)((unsigned short)t3)) * 8) + 6)) * 2)) * 8) + 12)) >> 10) & 255) + 118) * 4)) * 4))) goto L_7B;
+        return (((unsigned int)*(int*)(t4 + 368)) >> 8) & 15;
+    }
+L_7B:
+    return 0;
+}
+
+// ============================================================================
 // [VERIFIED] sub_004AF930 (0x004AF930, 60 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -54572,6 +58756,53 @@ Class_004B0660* Class_004B0660::sub_004B0660()
 {
     m_Field00 = (int)DAT_0073BB88;
     return this;
+}
+
+// ============================================================================
+// [VERIFIED] sub_004B1110 (0x004B1110, 52 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Runs the release call on each 16-byte entry of the array, empties it and clears the count at +0x2D50.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_004B1110.cpp --va 0x004B1110 --bin pc --match 'sub_004B1110'
+// bin: pc
+// va: 0x004B1110
+// what: Runs the release call on each 16-byte entry of the array, empties it and clears the count at +0x2D50.
+// unit: same class as its Xbox twin xb 0x0008C770; the same text under both PC rows
+// how: the verified source of its Xbox twin with the addresses renamed to the PC ones and the member offsets / virtual slots moved to the PC layout
+// tool: claude-opus-5-5
+
+// sub_004B1110 (0x0008C770, 52 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    void sub_004B0AB0(int, int);
+};
+
+class Class_004B1110
+{
+public:
+    int sub_004B1110();
+};
+
+int Class_004B1110::sub_004B1110()
+{
+    int r_ebx, r_edi, r_esi, t2;
+
+    r_edi = (int)this;
+    r_esi = *(int*)r_edi;
+    r_ebx = *(int*)(r_edi + 4);
+    if ((unsigned int)r_esi < (unsigned int)r_ebx) {
+        do {
+            ((Object*)r_edi)->sub_004B0AB0(r_esi, 0);
+            r_esi += 16;
+        } while ((unsigned int)r_esi < (unsigned int)r_ebx);
+    }
+    t2 = *(int*)r_edi;
+    *(int*)(r_edi + 4) = *(int*)r_edi;
+    *(int*)(r_edi + 11600) = 0;
+    return t2;
 }
 
 // ============================================================================
@@ -57621,6 +61852,38 @@ void Class_004BEC30::sub_004BEC30(int a1)
 }
 
 // ============================================================================
+// [VERIFIED] sub_004BEE20 (0x004BEE20, 43 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Creates the global pool of 9,080 12-byte entries on first use.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_004BEE20.cpp --va 0x004BEE20 --bin pc --match 'sub_004BEE20' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
+// bin: pc
+// va: 0x004BEE20
+// what: Creates the global pool of 9,080 12-byte entries on first use.
+// unit: same class as its Xbox twin xb 0x000984A0; matched on the /G7 row (the other row gives other bytes)
+// how: the verified source of its Xbox twin with the addresses renamed to the PC ones and the member offsets / virtual slots moved to the PC layout
+// tool: claude-opus-5-5
+
+// sub_004BEE20 (0x000984A0, 43 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+extern "C" char DAT_0073C35C[];
+extern "C" int DAT_0081D8B0;
+extern "C" int __cdecl sub_006DCA60(int, int, int, int, int, int, int, int);
+
+void __cdecl sub_004BEE20(void)
+{
+    int r_eax;
+
+    r_eax = DAT_0081D8B0;
+    if (!r_eax) {
+        r_eax = sub_006DCA60((int)&DAT_0081D8B0, 12, 9080, 0, 3, (int)DAT_0073C35C, 4, 0);
+    }
+    return;
+}
+
+// ============================================================================
 // [VERIFIED] sub_004BF1E0 (0x004BF1E0, 18 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -58052,6 +62315,53 @@ struct Vector_004BF9E0
 float __cdecl VectorMagnitude(Vector_004BF9E0 a)
 {
     return (float)sqrt(a.y * a.y + a.x * a.x + a.z * a.z);
+}
+
+// ============================================================================
+// [VERIFIED] sub_004BFA50 (0x004BFA50, 103 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Constructor of CScript::Function2<ScriptObject*, const char*, unsigned int >: 2 arguments, function at +0x0C, return-type code at +0x09.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_004BFA50.cpp --va 0x004BFA50 --bin pc --match '??0?$'
+// bin: pc
+// va: 0x004BFA50
+// what: Constructor of CScript::Function2<ScriptObject*, const char*, unsigned int >: 2 arguments, function at +0x0C, return-type code at +0x09.
+// unit: CScript::Function2<...>::Function2; the class names are the game's own type information (vtable 0x00737124)
+// tool: claude-fable-5-2
+
+// A function that stands for a type: it returns its own address, and 0x00488230 turns it into a one-letter code.
+typedef void* (__cdecl* Class_004BFA50_Type)();
+void* __cdecl sub_00488160();
+unsigned char __cdecl sub_00488230(Class_004BFA50_Type* type, int a2);
+
+namespace CScript
+{
+class RegisteredFunction
+{
+public:
+    RegisteredFunction(int count);      // 0x00488200
+    virtual ~RegisteredFunction();      // 0x00487F00: this constructor's unwind function goes there
+    int m_Field04;                      // +0x04
+    unsigned char m_Field08;            // +0x08  the number of arguments
+    unsigned char m_Field09;            // +0x09  the return type's code
+    unsigned char m_Field0A;            // +0x0A
+};
+
+template <class T0, class T1, class T2> class Function2 : public RegisteredFunction
+{
+public:
+    Function2(void* function);
+    void* m_Field0C;                    // +0x0C  the function this record calls
+};
+}
+
+class ScriptObject;
+
+template <> CScript::Function2<ScriptObject*, const char*, unsigned int >::Function2(void* function) : RegisteredFunction(2)
+{
+    m_Field0C = function;
+    function = (void*)sub_00488160;          // the return type; the game keeps it in the argument's own slot
+    m_Field09 = sub_00488230((Class_004BFA50_Type*)&function, 4);
 }
 
 // ============================================================================
@@ -71506,6 +75816,40 @@ void __cdecl sub_004F4C60(int a1, int a2, int a3)
         return;
     }
     sub_00604CD0(0);
+}
+
+// ============================================================================
+// [VERIFIED] sub_004F4C90 (0x004F4C90, 48 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Script command: finds the object named by argument 1 and passes it with argument 2 as a number to the spawn manager.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_004F4C90.cpp --va 0x004F4C90 --bin pc --match 'sub_004F4C90'
+// bin: pc
+// va: 0x004F4C90
+// what: Script command: finds the object named by argument 1 and passes it with argument 2 as a number to the spawn manager.
+// unit: same class as its Xbox twin xb 0x002306E0; the same text under both PC rows
+// how: the verified source of its Xbox twin with the addresses renamed to the PC ones; the C runtime calls go through the PC import table (__declspec(dllimport))
+// tool: claude-opus-5-5
+
+// sub_004F4C90 (0x002306E0, 47 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    void sub_004EA1D0(int, int);
+};
+
+extern "C" int DAT_00822AF8;
+extern "C" int __cdecl sub_00444540(int, int);
+extern "C" __declspec(dllimport) int __cdecl atoi(int);
+
+void __cdecl sub_004F4C90(int a1, int a2, int a3)
+{
+    int t2;
+
+    t2 = sub_00444540(*(int*)(a3 + 4), 0);
+    ((Object*)DAT_00822AF8)->sub_004EA1D0(t2, atoi(*(int*)(a3 + 8)));
 }
 
 // ============================================================================
@@ -85942,6 +90286,154 @@ template <> CScript::Method3<void, int, int, int >::Method3(void* function) : Re
 }
 
 // ============================================================================
+// [VERIFIED] sub_00526C90 (0x00526C90, 355 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Registers its fields, then builds a class record and registers it with the script class table.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00526C90.cpp --va 0x00526C90 --bin pc --match 'sub_00526C90'
+// bin: pc
+// va: 0x00526C90
+// what: Registers its fields, then builds a class record and registers it with the script class table.
+// unit: same class as its Xbox twin xb 0x0011BFA0; the same text under both PC rows
+// how: written from the PC bytes after the Xbox twin's verified source: on PC the class record is allocated and constructed here and passed to the register call
+// tool: claude-opus-5-5
+
+extern "C" char DAT_0072FC64[];
+extern "C" char DAT_007CAB6C[];
+extern "C" char DAT_007CAB74[];
+extern "C" char DAT_007CAB7C[];
+extern "C" char DAT_007CAB84[];
+extern "C" char DAT_007CAB8C[];
+extern "C" char DAT_007CAB94[];
+extern "C" char DAT_007CAB9C[];
+extern "C" char DAT_007CABAC[];
+extern "C" char DAT_007CABBC[];
+extern "C" char DAT_007CABC8[];
+extern "C" char DAT_007CABD4[];
+extern "C" char DAT_007CABE0[];
+extern "C" char sub_005E1BB0[];
+extern "C" void __cdecl sub_00495A00(int, int, int, int, int, int, int, int, int);
+extern "C" void* __cdecl sub_0043CE20(int size, int align);
+extern "C" void __cdecl sub_00492270(int, int, int, int, int, int, int);
+
+class Class_00446280
+{
+public:
+    Class_00446280* sub_00446280(int arg);
+};
+
+void __cdecl sub_00526C90(void)
+{
+    sub_00495A00((int)DAT_007CABE0, 2, 0, 0, 40, 0, 0, 0, 0);
+    sub_00495A00((int)DAT_007CABD4, 2, 0, 0, 48, 0, 0, 0, 0);
+    sub_00495A00((int)DAT_007CABC8, 4, 0, 0, 52, 0, 0, 0, 0);
+    sub_00495A00((int)DAT_007CABBC, 2, 0, 0, 44, 0, 0, 0, 0);
+    sub_00495A00((int)DAT_007CABAC, 0, 0, 0, 54, 0, 0, 0, 0);
+    sub_00495A00((int)DAT_007CAB9C, 0, 0, 0, 53, 0, 0, 0, 0);
+    void* memory = sub_0043CE20(0x10, 4);
+    Class_00446280* rep = memory ? ((Class_00446280*)memory)->sub_00446280((int)sub_005E1BB0) : 0;
+    sub_00492270((int)DAT_007CAB8C, (int)DAT_007CAB94, (int)DAT_0072FC64, (int)rep, (int)DAT_0072FC64, 2, 2);
+    void* memory2 = sub_0043CE20(0x10, 4);
+    Class_00446280* rep2 = memory2 ? ((Class_00446280*)memory2)->sub_00446280((int)sub_005E1BB0) : 0;
+    sub_00492270((int)DAT_007CAB7C, (int)DAT_007CAB84, (int)DAT_0072FC64, (int)rep2, (int)DAT_0072FC64, 2, 2);
+    void* memory3 = sub_0043CE20(0x10, 4);
+    Class_00446280* rep3 = memory3 ? ((Class_00446280*)memory3)->sub_00446280((int)sub_005E1BB0) : 0;
+    sub_00492270((int)DAT_007CAB6C, (int)DAT_007CAB74, (int)DAT_0072FC64, (int)rep3, (int)DAT_0072FC64, 2, 2);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00527780 (0x00527780, 76 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Class registration for AITask_Engage: builds its class record and registers it with the script class table.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00527780.cpp --va 0x00527780 --bin pc --match 'vfunc_02@?$ConcreteClassRep@VAITask_Engage@@'
+// bin: pc
+// va: 0x00527780
+// what: Class registration for AITask_Engage: builds its class record and registers it with the script class table.
+// unit: same class as its Xbox twin xb 0x0011C7F0; the same text under both PC rows
+// how: written from the PC bytes after the Xbox twin's verified source: on PC the class record is allocated and constructed here and passed to the register call
+// tool: claude-opus-5-5
+
+extern "C" char DAT_0072FC64[];
+extern "C" char DAT_007CAC3C[];
+extern "C" char DAT_007CAC4C[];
+extern "C" char DAT_00823D9C[];
+extern "C" int DAT_00823DEC;
+extern "C" char sub_0066CC30[];
+extern "C" void* __cdecl sub_0043CE20(int size, int align);
+extern "C" void __cdecl sub_00492270(int, int, int, int, int, int, int);
+
+class Class_00526940
+{
+public:
+    Class_00526940* sub_00526940(int arg);
+};
+
+class AITask_Engage;
+
+template <class T0> class ConcreteClassRep
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+};
+
+template <> void ConcreteClassRep<AITask_Engage>::vfunc_02()
+{
+    DAT_00823DEC = (int)DAT_00823D9C;
+    void* memory = sub_0043CE20(0x10, 4);
+    Class_00526940* rep = memory ? ((Class_00526940*)memory)->sub_00526940((int)sub_0066CC30) : 0;
+    sub_00492270((int)DAT_007CAC3C, (int)DAT_007CAC4C, (int)DAT_0072FC64, (int)rep, (int)DAT_0072FC64, 3, 3);
+}
+
+// ============================================================================
+// [VERIFIED] sub_005277D0 (0x005277D0, 76 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Class registration for AITask_ForcedIntimidation: builds its class record and registers it with the script class table.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_005277D0.cpp --va 0x005277D0 --bin pc --match 'vfunc_02@?$ConcreteClassRep@VAITask_ForcedIntimidation@@'
+// bin: pc
+// va: 0x005277D0
+// what: Class registration for AITask_ForcedIntimidation: builds its class record and registers it with the script class table.
+// unit: same class as its Xbox twin xb 0x0011C840; the same text under both PC rows
+// how: written from the PC bytes after the Xbox twin's verified source: on PC the class record is allocated and constructed here and passed to the register call
+// tool: claude-opus-5-5
+
+extern "C" char DAT_0072FC64[];
+extern "C" char DAT_007CB2A0[];
+extern "C" char DAT_007CB2BC[];
+extern "C" char DAT_00823D9C[];
+extern "C" int DAT_00824340;
+extern "C" char sub_00532C60[];
+extern "C" void* __cdecl sub_0043CE20(int size, int align);
+extern "C" void __cdecl sub_00492270(int, int, int, int, int, int, int);
+
+class Class_00526A60
+{
+public:
+    Class_00526A60* sub_00526A60(int arg);
+};
+
+class AITask_ForcedIntimidation;
+
+template <class T0> class ConcreteClassRep
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+};
+
+template <> void ConcreteClassRep<AITask_ForcedIntimidation>::vfunc_02()
+{
+    DAT_00824340 = (int)DAT_00823D9C;
+    void* memory = sub_0043CE20(0x10, 4);
+    Class_00526A60* rep = memory ? ((Class_00526A60*)memory)->sub_00526A60((int)sub_00532C60) : 0;
+    sub_00492270((int)DAT_007CB2A0, (int)DAT_007CB2BC, (int)DAT_0072FC64, (int)rep, (int)DAT_0072FC64, 3, 3);
+}
+
+// ============================================================================
 // [VERIFIED] sub_00527B00 (0x00527B00, 76 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Compiler-written destructor of a class that was not identified: member destructor 0x004F8590 at +0x38, then the destructor of the base ScriptObject.
@@ -86231,6 +90723,39 @@ template <> ConcreteClassRep<CoverObject>::ConcreteClassRep(const char* name, in
     m_Field18 = 0;
     m_Field28 = 9;
     sub_00495680(this);
+}
+
+// ============================================================================
+// [VERIFIED] sub_005281B0 (0x005281B0, 34 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Script command NME_SetDefinedTunablesCount: sets how many tunable values the NME manager has, from the script's number.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_005281B0.cpp --va 0x005281B0 --bin pc --match 'sub_005281B0'
+// bin: pc
+// va: 0x005281B0
+// what: Script command NME_SetDefinedTunablesCount: sets how many tunable values the NME manager has, from the script's number.
+// unit: same class as its Xbox twin xb 0x0011CED0; the same text under both PC rows
+// how: the verified source of its Xbox twin with the addresses renamed to the PC ones; the C runtime calls go through the PC import table (__declspec(dllimport))
+// tool: claude-opus-5-5
+
+// sub_005281B0 (0x0011CED0, 33 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    void sub_0051DBE0(int);
+};
+
+extern "C" int DAT_00823A20;
+extern "C" __declspec(dllimport) int __cdecl atoi(int);
+
+void __cdecl sub_005281B0(int a1, int a2, int a3)
+{
+    int t1;
+
+    t1 = DAT_00823A20;
+    ((Object*)t1)->sub_0051DBE0(atoi(*(int*)(a3 + 4)));
 }
 
 // ============================================================================
@@ -88098,6 +92623,50 @@ public:
 // vtable). This constructor is only here to make the compiler write the destructor out; it is not the game's.
 AITask_FollowActor::AITask_FollowActor()
 {
+}
+
+// ============================================================================
+// [VERIFIED] sub_00532C60 (0x00532C60, 105 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Sets the flag at +0x58 and the owner's mode to 2, then picks another mode when the given name matches known names.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00532C60.cpp --va 0x00532C60 --bin pc --match 'sub_00532C60'
+// bin: pc
+// va: 0x00532C60
+// what: Sets the flag at +0x58 and the owner's mode to 2, then picks another mode when the given name matches known names.
+// unit: same class as its Xbox twin xb 0x00125EE0; the same text under both PC rows
+// how: the verified source of its Xbox twin with the addresses renamed to the PC ones; the C runtime calls go through the PC import table (__declspec(dllimport))
+// tool: claude-opus-5-5
+
+// sub_00532C60 (0x00125EE0, 104 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+extern "C" char DAT_00743860[];
+extern "C" int __cdecl sub_00443A00(int);
+extern "C" __declspec(dllimport) int __cdecl _strcmpi(int, int);
+
+class Class_00532C60
+{
+public:
+    void sub_00532C60(int a1);
+    char m_pad00[0x24];
+    int m_Field24; // +0x24
+    char m_pad28[0x30];
+    bool m_Field58; // +0x58
+};
+
+void Class_00532C60::sub_00532C60(int a1)
+{
+    m_Field58 = true;
+    *(unsigned short*)(sub_00443A00(m_Field24) + 1242) = 2;
+    if (a1) {
+        if (_strcmpi(a1, (int)DAT_00743860)) goto L_4F;
+        *(unsigned short*)(sub_00443A00(m_Field24) + 1242) = 2;
+        return;
+    }
+L_4F:
+    *(unsigned short*)(sub_00443A00(m_Field24) + 1242) = 1;
 }
 
 // ============================================================================
@@ -90849,6 +95418,53 @@ template <> CScript::Method2<void, const char*, int >::Method2(void* function) :
     m_Field0C = function;
     function = (void*)sub_0041F6C0;          // the return type; the game keeps it in the argument's own slot
     m_Field09 = sub_00488230((Class_005449D0_Type*)&function, 0);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00544A60 (0x00544A60, 103 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Constructor of CScript::Function1<void, ScriptObject* >: 1 argument, function at +0x0C, return-type code at +0x09.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00544A60.cpp --va 0x00544A60 --bin pc --match '??0?$'
+// bin: pc
+// va: 0x00544A60
+// what: Constructor of CScript::Function1<void, ScriptObject* >: 1 argument, function at +0x0C, return-type code at +0x09.
+// unit: CScript::Function1<...>::Function1; the class names are the game's own type information (vtable 0x00732A50)
+// tool: claude-fable-5-2
+
+// A function that stands for a type: it returns its own address, and 0x00488230 turns it into a one-letter code.
+typedef void* (__cdecl* Class_00544A60_Type)();
+void* __cdecl sub_0041F6C0();
+unsigned char __cdecl sub_00488230(Class_00544A60_Type* type, int a2);
+
+namespace CScript
+{
+class RegisteredFunction
+{
+public:
+    RegisteredFunction(int count);      // 0x00488200
+    virtual ~RegisteredFunction();      // 0x00487F00: this constructor's unwind function goes there
+    int m_Field04;                      // +0x04
+    unsigned char m_Field08;            // +0x08  the number of arguments
+    unsigned char m_Field09;            // +0x09  the return type's code
+    unsigned char m_Field0A;            // +0x0A
+};
+
+template <class T0, class T1> class Function1 : public RegisteredFunction
+{
+public:
+    Function1(void* function);
+    void* m_Field0C;                    // +0x0C  the function this record calls
+};
+}
+
+class ScriptObject;
+
+template <> CScript::Function1<void, ScriptObject* >::Function1(void* function) : RegisteredFunction(1)
+{
+    m_Field0C = function;
+    function = (void*)sub_0041F6C0;          // the return type; the game keeps it in the argument's own slot
+    m_Field09 = sub_00488230((Class_00544A60_Type*)&function, 0);
 }
 
 // ============================================================================
@@ -94407,6 +99023,52 @@ template <> ConcreteClassRep<VehicleAI>::ConcreteClassRep(const char* name, int 
 }
 
 // ============================================================================
+// [VERIFIED] sub_00558DA0 (0x00558DA0, 92 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Class registration for VehicleAI: builds its class record and registers it with the script class table.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00558DA0.cpp --va 0x00558DA0 --bin pc --match 'vfunc_02@?$ConcreteClassRep@VVehicleAI@@'
+// bin: pc
+// va: 0x00558DA0
+// what: Class registration for VehicleAI: builds its class record and registers it with the script class table.
+// unit: same class as its Xbox twin xb 0x0014A0E0; the same text under both PC rows
+// how: written from the PC bytes after the Xbox twin's verified source: on PC the class record is allocated and constructed here and passed to the register call
+// tool: claude-opus-5-5
+
+extern "C" char DAT_0072FC64[];
+extern "C" char DAT_007CE494[];
+extern "C" char DAT_007CE4A0[];
+extern "C" char DAT_007CE4B4[];
+extern "C" char sub_00559160[];
+extern "C" void __cdecl sub_00495A00(int, int, int, int, int, int, int, int, int);
+extern "C" void* __cdecl sub_0043CE20(int size, int align);
+extern "C" void __cdecl sub_00492270(int, int, int, int, int, int, int);
+
+class Class_00526940
+{
+public:
+    Class_00526940* sub_00526940(int arg);
+};
+
+class VehicleAI;
+
+template <class T0> class ConcreteClassRep
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+};
+
+template <> void ConcreteClassRep<VehicleAI>::vfunc_02()
+{
+    sub_00495A00((int)DAT_007CE4B4, 2, 0, 0, 32, 0, 0, 0, 0);
+    void* memory = sub_0043CE20(0x10, 4);
+    Class_00526940* rep = memory ? ((Class_00526940*)memory)->sub_00526940((int)sub_00559160) : 0;
+    sub_00492270((int)DAT_007CE494, (int)DAT_007CE4A0, (int)DAT_0072FC64, (int)rep, (int)DAT_0072FC64, 3, 3);
+}
+
+// ============================================================================
 // [VERIFIED] sub_00558E30 (0x00558E30, 5 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -94521,6 +99183,44 @@ template <> ConcreteClassRep<VehicleAITask>::ConcreteClassRep(const char* name, 
     m_Field18 = 0;
     m_Field28 = 9;
     sub_00495680(this);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00558EF0 (0x00558EF0, 121 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Registers its fields, then builds a class record and registers it with the script class table.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00558EF0.cpp --va 0x00558EF0 --bin pc --match 'sub_00558EF0'
+// bin: pc
+// va: 0x00558EF0
+// what: Registers its fields, then builds a class record and registers it with the script class table.
+// unit: same class as its Xbox twin xb 0x0014A180; the same text under both PC rows
+// how: written from the PC bytes after the Xbox twin's verified source: on PC the class record is allocated and constructed here and passed to the register call
+// tool: claude-opus-5-5
+
+extern "C" char DAT_0072FC64[];
+extern "C" char DAT_007CE4F0[];
+extern "C" char DAT_007CE500[];
+extern "C" char DAT_007CE508[];
+extern "C" char DAT_007CE510[];
+extern "C" char sub_00558E30[];
+extern "C" void __cdecl sub_00495A00(int, int, int, int, int, int, int, int, int);
+extern "C" void* __cdecl sub_0043CE20(int size, int align);
+extern "C" void __cdecl sub_00492270(int, int, int, int, int, int, int);
+
+class Class_00446280
+{
+public:
+    Class_00446280* sub_00446280(int arg);
+};
+
+void __cdecl sub_00558EF0(void)
+{
+    sub_00495A00((int)DAT_007CE510, 2, 0, 0, 32, 0, 0, 0, 0);
+    sub_00495A00((int)DAT_007CE508, 2, 0, 0, 36, 0, 0, 0, 0);
+    void* memory = sub_0043CE20(0x10, 4);
+    Class_00446280* rep = memory ? ((Class_00446280*)memory)->sub_00446280((int)sub_00558E30) : 0;
+    sub_00492270((int)DAT_007CE4F0, (int)DAT_007CE500, (int)DAT_0072FC64, (int)rep, (int)DAT_0072FC64, 2, 2);
 }
 
 // ============================================================================
@@ -96386,6 +101086,85 @@ void __cdecl CameraObject_SetFacingDirection(Object_0056A780* object, int argc, 
 }
 
 // ============================================================================
+// [VERIFIED] sub_0056A800 (0x0056A800, 58 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Script command CameraObject::SetActionMap: gives the camera its action map, which the script passes as an object number or an object's name.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0056A800.cpp --va 0x0056A800 --bin pc --match 'sub_0056A800'
+// bin: pc
+// va: 0x0056A800
+// what: Script command CameraObject::SetActionMap: gives the camera its action map, which the script passes as an object number or an object's name.
+// unit: same class as its Xbox twin xb 0x0015C780; the same text under both PC rows
+// how: the verified source of its Xbox twin with the addresses renamed to the PC ones; the C runtime calls go through the PC import table (__declspec(dllimport))
+// tool: claude-opus-5-5
+
+// sub_0056A800 (0x0015C780, 57 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37(int);
+};
+
+extern "C" int __cdecl sub_00444540(int, int);
+extern "C" __declspec(dllimport) int __cdecl atoi(int);
+
+void __cdecl sub_0056A800(int a1, int a2, int a3)
+{
+    int r_eax;
+
+    r_eax = *(int*)(a3 + 8);
+    r_eax = atoi(r_eax);
+    if (r_eax <= 0) {
+        r_eax = *(int*)(a3 + 8);
+        r_eax = sub_00444540(r_eax, 0);
+        if (!r_eax) goto L_37;
+        r_eax = *(int*)(r_eax + 16);
+    }
+    ((Object*)a1)->vfunc_37(r_eax);
+L_37:
+    ;
+}
+
+// ============================================================================
 // [VERIFIED] sub_0056A840 (0x0056A840, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for CameraObject: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
@@ -97122,6 +101901,37 @@ struct Object
 void __cdecl sub_0056B5F0(Object* object)
 {
     object->sub_00568A00();
+}
+
+// ============================================================================
+// [VERIFIED] sub_0056B600 (0x0056B600, 48 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Script command NISCamera_SetBlend: hands argument 1 as a float and argument 2 as a number to 0x15A620 of the object.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0056B600.cpp --va 0x0056B600 --bin pc --match 'NISCamera_SetBlend'
+// bin: pc
+// va: 0x0056B600
+// what: Script command NISCamera_SetBlend: hands argument 1 as a float and argument 2 as a number to 0x15A620 of the object.
+// unit: same class as its Xbox twin xb 0x0015D400; the same text under both PC rows
+// how: the verified source of its Xbox twin with the addresses renamed to the PC ones; the C runtime calls go through the PC import table (__declspec(dllimport))
+// tool: claude-opus-5-5
+
+extern "C" double __cdecl sub_004C0880(const char* text);   // text to number
+extern "C" __declspec(dllimport) int __cdecl atoi(const char* text);   // atoi
+class Class_00568A10
+{
+public:
+    void sub_00568A10(float blend, int a2);
+};
+
+namespace Script {
+
+void __cdecl NISCamera_SetBlend(Class_00568A10* object, int argc, const char** argv)
+{
+    float blend = (float)sub_004C0880(argv[2]);
+    object->sub_00568A10(blend, atoi(argv[3]));
+}
+
 }
 
 // ============================================================================
@@ -107904,6 +112714,40 @@ void __cdecl CharacterObject_AddWeaponTemplateToInventory(Class_00572760* object
 }
 
 // ============================================================================
+// [VERIFIED] sub_005875D0 (0x005875D0, 32 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Script command CharacterObject::RemoveWeaponFromInventory: takes the weapon whose number the script gives out of the character's inventory, if above 0.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_005875D0.cpp --va 0x005875D0 --bin pc --match 'sub_005875D0'
+// bin: pc
+// va: 0x005875D0
+// what: Script command CharacterObject::RemoveWeaponFromInventory: takes the weapon whose number the script gives out of the character's inventory, if above 0.
+// unit: same class as its Xbox twin xb 0x001783B0; the same text under both PC rows
+// how: the verified source of its Xbox twin with the addresses renamed to the PC ones; the C runtime calls go through the PC import table (__declspec(dllimport))
+// tool: claude-opus-5-5
+
+// sub_005875D0 (0x001783B0, 31 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    void sub_00572770(int);
+};
+
+extern "C" __declspec(dllimport) int __cdecl atoi(int);
+
+void __cdecl sub_005875D0(int a1, int a2, int a3)
+{
+    int t1;
+
+    t1 = atoi(*(int*)(a3 + 8));
+    if (t1 > 0) {
+        ((Object*)a1)->sub_00572770(t1);
+    }
+}
+
+// ============================================================================
 // [VERIFIED] sub_005875F0 (0x005875F0, 9 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -107934,6 +112778,45 @@ struct Object
 void __cdecl sub_00587600(Object* object)
 {
     object->sub_00571EF0();
+}
+
+// ============================================================================
+// [VERIFIED] sub_00587610 (0x00587610, 73 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Script command CharacterObject_SetAlertStatus: gives argument 1 as a number and 2 as true / false (else false) to 0x168C00; returns alertStatus.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00587610.cpp --va 0x00587610 --bin pc --match 'CharacterObject_SetAlertStatus'
+// bin: pc
+// va: 0x00587610
+// what: Script command CharacterObject_SetAlertStatus: gives argument 1 as a number and 2 as true / false (else false) to 0x168C00; returns alertStatus.
+// unit: same class as its Xbox twin xb 0x001783F0; the same text under both PC rows
+// how: the verified source of its Xbox twin with the addresses renamed to the PC ones; the C runtime calls go through the PC import table (__declspec(dllimport))
+// tool: claude-opus-5-5
+
+extern "C" bool __cdecl sub_004C05C0(const char* text);   // text to true / false
+extern "C" __declspec(dllimport) int __cdecl atoi(const char* text);   // atoi
+class CharacterObject
+{
+public:
+    void sub_00577040(int status, bool flag);
+    char m_pad00[0xAC];
+    int m_alertStatus;   // +0xAC
+};
+
+namespace Script {
+
+int __cdecl CharacterObject_SetAlertStatus(CharacterObject* object, int argc, const char** argv)
+{
+    bool flag;
+    if (argc >= 4) {
+        flag = sub_004C05C0(argv[3]);
+    } else {
+        flag = false;
+    }
+    object->sub_00577040(atoi(argv[2]), flag);
+    return object->m_alertStatus;
+}
+
 }
 
 // ============================================================================
@@ -108022,6 +112905,178 @@ public:
 void __cdecl sub_005876C0(Class_005876C0* object, int argc, const char** argv)
 {
     object->sub_00577650(atoi(argv[2]));
+}
+
+// ============================================================================
+// [VERIFIED] sub_005876E0 (0x005876E0, 58 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Script command CharacterObject::FireWeapon: when the character has a weapon in hand, tells that weapon to fire.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_005876E0.cpp --va 0x005876E0 --bin pc --match 'sub_005876E0'
+// bin: pc
+// va: 0x005876E0
+// what: Script command CharacterObject::FireWeapon: when the character has a weapon in hand, tells that weapon to fire.
+// unit: same class as its Xbox twin xb 0x001784C0; the same text under both PC rows
+// how: the verified source of its Xbox twin with the addresses renamed to the PC ones; the C runtime calls go through the PC import table (__declspec(dllimport))
+// tool: claude-opus-5-5
+
+// sub_005876E0 (0x001784C0, 57 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual void vfunc_44();
+    virtual void vfunc_45();
+    virtual void vfunc_46();
+    virtual void vfunc_47();
+    virtual void vfunc_48();
+    virtual void vfunc_49();
+    virtual void vfunc_50();
+    virtual void vfunc_51();
+    virtual void vfunc_52();
+    virtual void vfunc_53();
+    virtual void vfunc_54();
+    virtual void vfunc_55();
+    virtual void vfunc_56();
+    virtual void vfunc_57();
+    virtual void vfunc_58();
+    virtual void vfunc_59();
+    virtual void vfunc_60();
+    virtual void vfunc_61();
+    virtual void vfunc_62();
+    virtual void vfunc_63();
+    virtual void vfunc_64();
+    virtual void vfunc_65();
+    virtual void vfunc_66();
+    virtual void vfunc_67();
+    virtual void vfunc_68();
+    virtual void vfunc_69();
+    virtual void vfunc_70();
+    virtual void vfunc_71();
+    virtual void vfunc_72(int);
+    int sub_00575CE0();
+};
+
+extern "C" __declspec(dllimport) void __cdecl atoi(int);
+
+void __cdecl sub_005876E0(int a1, int a2, int a3)
+{
+    atoi(*(int*)(a3 + 8));
+    if (a1) {
+        if (!((Object*)a1)->sub_00575CE0()) goto L_37;
+        ((Object*)((Object*)a1)->sub_00575CE0())->vfunc_72(0);
+    }
+L_37:
+    ;
+}
+
+// ============================================================================
+// [VERIFIED] sub_00587720 (0x00587720, 37 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Script command CharacterObject_SetKnockedDown: stores whether argument 1 is a non-zero number at +0x165 of the object, when there is one.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00587720.cpp --va 0x00587720 --bin pc --match 'CharacterObject_SetKnockedDown'
+// bin: pc
+// va: 0x00587720
+// what: Script command CharacterObject_SetKnockedDown: stores whether argument 1 is a non-zero number at +0x165 of the object, when there is one.
+// unit: same class as its Xbox twin xb 0x00178500; the same text under both PC rows
+// how: the verified source of its Xbox twin with the addresses renamed to the PC ones; the C runtime calls go through the PC import table (__declspec(dllimport))
+// tool: claude-opus-5-5
+
+extern "C" __declspec(dllimport) int __cdecl atoi(const char* text);   // atoi
+struct Class_00587720
+{
+    char m_pad00[0x165];
+    bool m_Field165;   // +0x165
+};
+
+namespace Script {
+
+void __cdecl CharacterObject_SetKnockedDown(Class_00587720* object, int argc, const char** argv)
+{
+    bool value = atoi(argv[2]) != 0;
+    if (object) {
+        object->m_Field165 = value;
+    }
+}
+
+}
+
+// ============================================================================
+// [VERIFIED] sub_00587750 (0x00587750, 45 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Script command CharacterObject_SetCanCounterMeleeAttack: hands whether argument 1 is a non-zero number to 0x164290 of the object, when there is one.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00587750.cpp --va 0x00587750 --bin pc --match 'CharacterObject_SetCanCounterMeleeAttack'
+// bin: pc
+// va: 0x00587750
+// what: Script command CharacterObject_SetCanCounterMeleeAttack: hands whether argument 1 is a non-zero number to 0x164290 of the object, when there is one.
+// unit: same class as its Xbox twin xb 0x00178530; the same text under both PC rows
+// how: the verified source of its Xbox twin with the addresses renamed to the PC ones; the C runtime calls go through the PC import table (__declspec(dllimport))
+// tool: claude-opus-5-5
+
+extern "C" __declspec(dllimport) int __cdecl atoi(const char* text);   // atoi
+class Class_005727D0
+{
+public:
+    void sub_005727D0(bool value);
+};
+
+namespace Script {
+
+void __cdecl CharacterObject_SetCanCounterMeleeAttack(Class_005727D0* object, int argc, const char** argv)
+{
+    bool value = atoi(argv[2]) != 0;
+    if (object) {
+        object->sub_005727D0(value);
+    }
+}
+
 }
 
 // ============================================================================
@@ -108308,6 +113363,35 @@ void __cdecl sub_00587940(int a1)
 }
 
 // ============================================================================
+// [VERIFIED] sub_00587970 (0x00587970, 46 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: A script command: looks up its second text argument (0x244040) and hands that and the number in its third to 0x164BE0 of the object.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00587970.cpp --va 0x00587970 --bin pc --match 'sub_00587970'
+// bin: pc
+// va: 0x00587970
+// what: A script command: looks up its second text argument (0x244040) and hands that and the number in its third to 0x164BE0 of the object.
+// unit: same class as its Xbox twin xb 0x001786E0; the same text under both PC rows
+// how: the verified source of its Xbox twin with the addresses renamed to the PC ones; the C runtime calls go through the PC import table (__declspec(dllimport))
+// tool: claude-opus-5-5
+
+extern "C" int __cdecl sub_006DC230(int text, int a2);
+extern "C" __declspec(dllimport) int __cdecl atoi(int text);     // text to number
+
+class Class_00573180
+{
+public:
+    void sub_00573180(int a1, int a2);
+};
+
+void __cdecl sub_00587970(Class_00573180* object, int argc, int* argv)
+{
+    int t2;
+    t2 = sub_006DC230(argv[2], 0);
+    object->sub_00573180(t2, atoi(argv[3]));
+}
+
+// ============================================================================
 // [VERIFIED] sub_005879A0 (0x005879A0, 9 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -108321,6 +113405,36 @@ struct Object
 void __cdecl sub_005879A0(Object* object)
 {
     object->sub_00574070();
+}
+
+// ============================================================================
+// [VERIFIED] sub_005879B0 (0x005879B0, 34 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Script command CharacterObject_PlayCarjackCopRadio: hands argument 1 as a number and argument 2 as text to 0x16C2D0 of the object.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_005879B0.cpp --va 0x005879B0 --bin pc --match 'CharacterObject_PlayCarjackCopRadio'
+// bin: pc
+// va: 0x005879B0
+// what: Script command CharacterObject_PlayCarjackCopRadio: hands argument 1 as a number and argument 2 as text to 0x16C2D0 of the object.
+// unit: same class as its Xbox twin xb 0x00178720; the same text under both PC rows
+// how: the verified source of its Xbox twin with the addresses renamed to the PC ones; the C runtime calls go through the PC import table (__declspec(dllimport))
+// tool: claude-opus-5-5
+
+extern "C" __declspec(dllimport) int __cdecl atoi(const char* text);   // atoi
+class Class_0057A940
+{
+public:
+    void sub_0057A940(int a1, const char* a2);
+};
+
+namespace Script {
+
+void __cdecl CharacterObject_PlayCarjackCopRadio(Class_0057A940* object, int argc, const char** argv)
+{
+    int id = atoi(argv[2]);
+    object->sub_0057A940(id, argv[3]);
+}
+
 }
 
 // ============================================================================
@@ -108402,6 +113516,96 @@ void __cdecl CharacterObject_SetCharacterVisible(Class_00587A00* object, int arg
     }
 }
 
+}
+
+// ============================================================================
+// [VERIFIED] sub_00587A30 (0x00587A30, 37 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Script command CharacterObject::SetSpawnUsage: passes the script's number to the character's own spawn usage setter.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00587A30.cpp --va 0x00587A30 --bin pc --match 'sub_00587A30'
+// bin: pc
+// va: 0x00587A30
+// what: Script command CharacterObject::SetSpawnUsage: passes the script's number to the character's own spawn usage setter.
+// unit: same class as its Xbox twin xb 0x001787A0; the same text under both PC rows
+// how: the verified source of its Xbox twin with the addresses renamed to the PC ones; the C runtime calls go through the PC import table (__declspec(dllimport))
+// tool: claude-opus-5-5
+
+// sub_00587A30 (0x001787A0, 36 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual void vfunc_44();
+    virtual void vfunc_45();
+    virtual void vfunc_46();
+    virtual void vfunc_47();
+    virtual void vfunc_48();
+    virtual void vfunc_49();
+    virtual void vfunc_50();
+    virtual void vfunc_51();
+    virtual void vfunc_52();
+    virtual void vfunc_53();
+    virtual void vfunc_54();
+    virtual void vfunc_55();
+    virtual void vfunc_56();
+    virtual void vfunc_57();
+    virtual void vfunc_58();
+    virtual void vfunc_59();
+    virtual void vfunc_60();
+    virtual void vfunc_61(int);
+};
+
+extern "C" __declspec(dllimport) int __cdecl atoi(int);
+
+void __cdecl sub_00587A30(int a1, int a2, int a3)
+{
+    ((Object*)a1)->vfunc_61(atoi(*(int*)(a3 + 8)));
 }
 
 // ============================================================================
@@ -109092,6 +114296,100 @@ void Class_00587C60::sub_00587C60()
 }
 
 // ============================================================================
+// [VERIFIED] sub_00588060 (0x00588060, 73 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Script command CharacterObject_StartRailShooter: finds the VehicleObject argument 1 names; gives it and argument 2 as a number to 0x174860 of +0x2E8.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00588060.cpp --va 0x00588060 --bin pc --match 'CharacterObject_StartRailShooter'
+// bin: pc
+// va: 0x00588060
+// what: Script command CharacterObject_StartRailShooter: finds the VehicleObject argument 1 names; gives it and argument 2 as a number to 0x174860 of +0x2E8.
+// unit: same class as its Xbox twin xb 0x00178CA0; the same text under both PC rows
+// how: the verified source of its Xbox twin with the addresses renamed to the PC ones; the C runtime calls go through the PC import table (__declspec(dllimport))
+// tool: claude-opus-5-5
+
+extern "C" __declspec(dllimport) int __cdecl atoi(const char* text);   // atoi
+class ScriptObject
+{
+public:
+    virtual void vfunc_00();
+};
+
+class VehicleObject : public ScriptObject
+{
+};
+
+extern "C" ScriptObject* __cdecl sub_00444540(const char* name, int a2);   // FindObject
+
+inline ScriptObject* FindByName(const char* name)
+{
+    return sub_00444540(name, 0);
+}
+struct Class_00588060;
+class Class_005837B0
+{
+public:
+    void sub_005837B0(Class_00588060* owner, VehicleObject* path, int a3);
+    int m_Field00;
+};
+struct Class_00588060
+{
+    char m_pad00[0x2E8];
+    Class_005837B0 m_Field2E8;   // +0x2E8
+};
+
+namespace Script {
+
+void __cdecl CharacterObject_StartRailShooter(Class_00588060* object, int argc, const char** argv)
+{
+    ScriptObject* found = FindByName(argv[2]);
+    VehicleObject* path = dynamic_cast<VehicleObject*>(found);
+    object->m_Field2E8.sub_005837B0(object, path, atoi(argv[3]));
+}
+
+}
+
+// ============================================================================
+// [VERIFIED] sub_005881D0 (0x005881D0, 67 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Script command CharacterObject::SetActionMap: gives the character its action map, which the script passes as an object number or an object's name.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_005881D0.cpp --va 0x005881D0 --bin pc --match 'sub_005881D0'
+// bin: pc
+// va: 0x005881D0
+// what: Script command CharacterObject::SetActionMap: gives the character its action map, which the script passes as an object number or an object's name.
+// unit: same class as its Xbox twin xb 0x00178E10; the same text under both PC rows
+// how: the verified source of its Xbox twin with the addresses renamed to the PC ones; the C runtime calls go through the PC import table (__declspec(dllimport))
+// tool: claude-opus-5-5
+
+// sub_005881D0 (0x00178E10, 66 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    void sub_00575080(int);
+};
+
+extern "C" int __cdecl sub_00444540(int, int);
+extern "C" __declspec(dllimport) int __cdecl atoi(int);
+
+void __cdecl sub_005881D0(int a1, int a2, int a3)
+{
+    int t2, t4;
+
+    t2 = atoi(*(int*)(a3 + 8));
+    if (t2 > 0) {
+        ((Object*)a1)->sub_00575080(t2);
+        return;
+    }
+    t4 = sub_00444540(*(int*)(a3 + 8), 0);
+    if (t4) {
+        ((Object*)a1)->sub_00575080(*(int*)(t4 + 16));
+    }
+}
+
+// ============================================================================
 // [VERIFIED] sub_00588220 (0x00588220, 117 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4 | 1 external relocation(s) unchecked
 // What it does: Script command CharacterObject_SwitchToWeaponType: argument 1 cast to WeaponTemplate, 2 as true / false and 0 go to 0x166B70; no weapon: 0 to 0x164200.
@@ -109290,6 +114588,56 @@ int __cdecl sub_00588470(int a1)
 }
 
 // ============================================================================
+// [VERIFIED] sub_00588490 (0x00588490, 110 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Script command CharacterObject_SpawnPickup: hands the key of argument 1, 2, 3, 4 as true / false, 5 as a number to 0x169640; returns +0x10 of the result or 0.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00588490.cpp --va 0x00588490 --bin pc --match 'CharacterObject_SpawnPickup'
+// bin: pc
+// va: 0x00588490
+// what: Script command CharacterObject_SpawnPickup: hands the key of argument 1, 2, 3, 4 as true / false, 5 as a number to 0x169640; returns +0x10 of the result or 0.
+// unit: same class as its Xbox twin xb 0x00179070; the same text under both PC rows
+// how: the verified source of its Xbox twin with the addresses renamed to the PC ones; the C runtime calls go through the PC import table (__declspec(dllimport))
+// tool: claude-opus-5-5
+
+extern "C" bool __cdecl sub_004C05C0(const char* text);   // text to true / false
+extern "C" __declspec(dllimport) int __cdecl atoi(const char* text);   // atoi
+extern "C" unsigned int __cdecl sub_006DC230(const char* name, int a2);
+
+struct Class_00179070_Pickup
+{
+    char m_pad00[0x10];
+    int m_Field10;   // +0x10
+};
+
+class Class_00577CC0
+{
+public:
+    Class_00179070_Pickup* sub_00577CC0(unsigned int key, const char* a2, const char* a3, bool flag, int count);
+};
+
+namespace Script {
+
+int __cdecl CharacterObject_SpawnPickup(Class_00577CC0* object, int argc, const char** argv)
+{
+    bool flag = false;
+    if (argc >= 6) {
+        flag = sub_004C05C0(argv[5]);
+    }
+    int count = 0;
+    if (argc >= 7) {
+        count = atoi(argv[6]);
+    }
+    Class_00179070_Pickup* pickup = object->sub_00577CC0(sub_006DC230(argv[2], 0), argv[3], argv[4], flag, count);
+    if (pickup) {
+        return pickup->m_Field10;
+    }
+    return 0;
+}
+
+}
+
+// ============================================================================
 // [VERIFIED] sub_00588500 (0x00588500, 57 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Script command CharacterObject_SyncWeaponToInventory: finds the object argument 1 names; when found, gives it and argument 2 as true / false to 0x164FC0.
@@ -109435,6 +114783,51 @@ template <> CScript::Method0<bool >::Method0(void* function) : RegisteredFunctio
     m_Field0C = function;
     function = (void*)sub_00439F90;          // the return type; the game keeps it in the argument's own slot
     m_Field09 = sub_00488230((Class_005885F0_Type*)&function, 1);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00588680 (0x00588680, 103 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Constructor of CScript::Method5<void, float, float, float, float, float >: 5 arguments, function at +0x0C, return-type code at +0x09.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00588680.cpp --va 0x00588680 --bin pc --match '??0?$'
+// bin: pc
+// va: 0x00588680
+// what: Constructor of CScript::Method5<void, float, float, float, float, float >: 5 arguments, function at +0x0C, return-type code at +0x09.
+// unit: CScript::Method5<...>::Method5; the class names are the game's own type information (vtable 0x00745A54)
+// tool: claude-fable-5-2
+
+// A function that stands for a type: it returns its own address, and 0x00488230 turns it into a one-letter code.
+typedef void* (__cdecl* Class_00588680_Type)();
+void* __cdecl sub_0041F6C0();
+unsigned char __cdecl sub_00488230(Class_00588680_Type* type, int a2);
+
+namespace CScript
+{
+class RegisteredFunction
+{
+public:
+    RegisteredFunction(int count);      // 0x00488200
+    virtual ~RegisteredFunction();      // 0x00487F00: this constructor's unwind function goes there
+    int m_Field04;                      // +0x04
+    unsigned char m_Field08;            // +0x08  the number of arguments
+    unsigned char m_Field09;            // +0x09  the return type's code
+    unsigned char m_Field0A;            // +0x0A
+};
+
+template <class T0, class T1, class T2, class T3, class T4, class T5> class Method5 : public RegisteredFunction
+{
+public:
+    Method5(void* function);
+    void* m_Field0C;                    // +0x0C  the function this record calls
+};
+}
+
+template <> CScript::Method5<void, float, float, float, float, float >::Method5(void* function) : RegisteredFunction(5)
+{
+    m_Field0C = function;
+    function = (void*)sub_0041F6C0;          // the return type; the game keeps it in the argument's own slot
+    m_Field09 = sub_00488230((Class_00588680_Type*)&function, 0);
 }
 
 // ============================================================================
@@ -110381,6 +115774,54 @@ template <> CScript::Function3<void, ScriptObject*, unsigned int, bool >::Functi
 }
 
 // ============================================================================
+// [VERIFIED] sub_0058A280 (0x0058A280, 83 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Class registration for CivilianInterior: builds its class record and registers it with the script class table.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0058A280.cpp --va 0x0058A280 --bin pc --match 'vfunc_02@?$ConcreteClassRep@VCivilianInterior@@'
+// bin: pc
+// va: 0x0058A280
+// what: Class registration for CivilianInterior: builds its class record and registers it with the script class table.
+// unit: same class as its Xbox twin xb 0x0017A530; the same text under both PC rows
+// how: written from the PC bytes after the Xbox twin's verified source: on PC the class record is allocated and constructed here and passed to the register call
+// tool: claude-opus-5-5
+
+extern "C" char DAT_0072FC64[];
+extern "C" char DAT_007D0F28[];
+extern "C" char DAT_007D0F3C[];
+extern "C" char DAT_00826D68[];
+extern "C" int DAT_00826DE4;
+extern "C" char DAT_00826DE8;
+extern "C" char sub_004477A0[];
+extern "C" void* __cdecl sub_0043CE20(int size, int align);
+extern "C" void __cdecl sub_00492270(int, int, int, int, int, int, int);
+
+class Class_00446280
+{
+public:
+    Class_00446280* sub_00446280(int arg);
+};
+
+class CivilianInterior;
+
+template <class T0> class ConcreteClassRep
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+};
+
+template <> void ConcreteClassRep<CivilianInterior>::vfunc_02()
+{
+    DAT_00826DE4 = (int)DAT_00826D68;
+    DAT_00826DE8 = 10;
+    void* memory = sub_0043CE20(0x10, 4);
+    Class_00446280* rep = memory ? ((Class_00446280*)memory)->sub_00446280((int)sub_004477A0) : 0;
+    sub_00492270((int)DAT_007D0F28, (int)DAT_007D0F3C, (int)DAT_0072FC64, (int)rep, (int)DAT_0072FC64, 2, 2);
+}
+
+// ============================================================================
 // [VERIFIED] sub_0058A3F0 (0x0058A3F0, 85 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Registers 3 fields of a class with the script system (sub_00073780 once per field, with the field's record, kind and offset).
@@ -110519,6 +115960,41 @@ public:
 void __cdecl sub_0058A4F0(Class_0058A4F0* object, int argc, const char** argv)
 {
     object->sub_005801B0(atoi(argv[2]));
+}
+
+// ============================================================================
+// [VERIFIED] sub_0058A510 (0x0058A510, 38 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Script command InventoryBox::GetInventoryType: returns the id of the inventory box's item type at the position the script gives, or 0 when there is none.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0058A510.cpp --va 0x0058A510 --bin pc --match 'sub_0058A510'
+// bin: pc
+// va: 0x0058A510
+// what: Script command InventoryBox::GetInventoryType: returns the id of the inventory box's item type at the position the script gives, or 0 when there is none.
+// unit: same class as its Xbox twin xb 0x0017A760; the same text under both PC rows
+// how: the verified source of its Xbox twin with the addresses renamed to the PC ones; the C runtime calls go through the PC import table (__declspec(dllimport))
+// tool: claude-opus-5-5
+
+// sub_0058A510 (0x0017A760, 37 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    int sub_00580070(int);
+};
+
+extern "C" __declspec(dllimport) int __cdecl atoi(int);
+
+int __cdecl sub_0058A510(int a1, int a2, int a3)
+{
+    int t2;
+
+    t2 = ((Object*)a1)->sub_00580070(atoi(*(int*)(a3 + 8)));
+    if (t2) {
+        return *(int*)(t2 + 16);
+    }
+    return 0;
 }
 
 // ============================================================================
@@ -113020,6 +118496,29 @@ void Class_0058FD70::sub_0058FD70()
 }
 
 // ============================================================================
+// [VERIFIED] sub_0058FD80 (0x0058FD80, 28 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Calls the registration helper at 0x00439630 with three data addresses and the values 3 and 0.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0058FD80.cpp --va 0x0058FD80 --bin pc --match 'sub_0058FD80'
+// bin: pc
+// va: 0x0058FD80
+// what: Calls the registration helper at 0x00439630 with three data addresses and the values 3 and 0.
+// unit: not known (the pairing's Xbox twin xb 0x00180A70 is a different function); the same text under both PC rows
+// how: written from the PC bytes
+// tool: claude-opus-5-5
+
+extern "C" char DAT_00736508[];
+extern "C" char DAT_007365A0[];
+extern "C" char DAT_0074A0F8[];
+extern "C" void __cdecl sub_00439630(int, int, int, int, int);
+
+void __cdecl sub_0058FD80(void)
+{
+    sub_00439630((int)DAT_0074A0F8, (int)DAT_007365A0, (int)DAT_00736508, 3, 0);
+}
+
+// ============================================================================
 // [VERIFIED] sub_005901D0 (0x005901D0, 93 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Destructor of NISDriveWorldStreamerAction: releases the object at +0x08 (virtual function 1), clears the pointer, then the destructor of its base FightAction.
@@ -113457,6 +118956,166 @@ public:
 
 CheckCameraCondition::~CheckCameraCondition()
 {
+}
+
+// ============================================================================
+// [VERIFIED] sub_00593570 (0x00593570, 46 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Sets up one settable value of a DamageJointCondition for the fight system's data: the common part from the first value given, then its own.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00593570.cpp --va 0x00593570 --bin pc --match '??0?$Param'
+// bin: pc
+// va: 0x00593570
+// what: Sets up one settable value of a DamageJointCondition for the fight system's data: the common part from the first value given, then its own.
+// unit: the constructor of fight::ParamEnumConstList<DamageJointCondition>; class names are the game's own type information (vtable 0x0074A5A8)
+// tool: claude-fable-5-2
+
+namespace fight
+{
+class ParamValueEnum
+{
+public:
+    ParamValueEnum(int a1);       // 0x00643930
+    virtual void vfunc_00();
+    int m_Field04;      // +0x04
+};
+
+template <class T0> class ParamEnumConstList : public ParamValueEnum
+{
+public:
+    ParamEnumConstList(int a1, int a2, int a3, int a4, int a5);
+    int m_Field08;      // +0x08
+    int m_Field0C;      // +0x0C
+    int m_Field10;      // +0x10
+};
+}
+
+class DamageJointCondition;
+
+template <> fight::ParamEnumConstList<DamageJointCondition >::ParamEnumConstList(int a1, int a2, int a3, int a4, int a5) : fight::ParamValueEnum(a1)
+{
+    m_Field08 = a2;
+    m_Field0C = a3;
+    m_Field10 = a5;
+}
+
+// ============================================================================
+// [VERIFIED] sub_005935A0 (0x005935A0, 46 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Sets up one settable value of a WeaponCondition for the fight system's data: the common part from the first value given, then its own.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_005935A0.cpp --va 0x005935A0 --bin pc --match '??0?$Param'
+// bin: pc
+// va: 0x005935A0
+// what: Sets up one settable value of a WeaponCondition for the fight system's data: the common part from the first value given, then its own.
+// unit: the constructor of fight::ParamEnumConstList<WeaponCondition>; class names are the game's own type information (vtable 0x0074A5CC)
+// tool: claude-fable-5-2
+
+namespace fight
+{
+class ParamValueEnum
+{
+public:
+    ParamValueEnum(int a1);       // 0x00643930
+    virtual void vfunc_00();
+    int m_Field04;      // +0x04
+};
+
+template <class T0> class ParamEnumConstList : public ParamValueEnum
+{
+public:
+    ParamEnumConstList(int a1, int a2, int a3, int a4, int a5);
+    int m_Field08;      // +0x08
+    int m_Field0C;      // +0x0C
+    int m_Field10;      // +0x10
+};
+}
+
+class WeaponCondition;
+
+template <> fight::ParamEnumConstList<WeaponCondition >::ParamEnumConstList(int a1, int a2, int a3, int a4, int a5) : fight::ParamValueEnum(a1)
+{
+    m_Field08 = a2;
+    m_Field0C = a3;
+    m_Field10 = a5;
+}
+
+// ============================================================================
+// [VERIFIED] sub_005935D0 (0x005935D0, 46 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Sets up one settable value of a DamageWeaponCondition for the fight system's data: the common part from the first value given, then its own.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_005935D0.cpp --va 0x005935D0 --bin pc --match '??0?$Param'
+// bin: pc
+// va: 0x005935D0
+// what: Sets up one settable value of a DamageWeaponCondition for the fight system's data: the common part from the first value given, then its own.
+// unit: the constructor of fight::ParamEnumConstList<DamageWeaponCondition>; class names are the game's own type information (vtable 0x0074A5F0)
+// tool: claude-fable-5-2
+
+namespace fight
+{
+class ParamValueEnum
+{
+public:
+    ParamValueEnum(int a1);       // 0x00643930
+    virtual void vfunc_00();
+    int m_Field04;      // +0x04
+};
+
+template <class T0> class ParamEnumConstList : public ParamValueEnum
+{
+public:
+    ParamEnumConstList(int a1, int a2, int a3, int a4, int a5);
+    int m_Field08;      // +0x08
+    int m_Field0C;      // +0x0C
+    int m_Field10;      // +0x10
+};
+}
+
+class DamageWeaponCondition;
+
+template <> fight::ParamEnumConstList<DamageWeaponCondition >::ParamEnumConstList(int a1, int a2, int a3, int a4, int a5) : fight::ParamValueEnum(a1)
+{
+    m_Field08 = a2;
+    m_Field0C = a3;
+    m_Field10 = a5;
+}
+
+// ============================================================================
+// [VERIFIED] sub_00593620 (0x00593620, 32 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Sets up one settable value of a CheckCameraCondition for the fight system's data: the common part from the first value given, then its own.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00593620.cpp --va 0x00593620 --bin pc --match '??0?$Param'
+// bin: pc
+// va: 0x00593620
+// what: Sets up one settable value of a CheckCameraCondition for the fight system's data: the common part from the first value given, then its own.
+// unit: the constructor of fight::ParamString<CheckCameraCondition>; class names are the game's own type information (vtable 0x0074A614)
+// tool: claude-fable-5-2
+
+namespace fight
+{
+class ParamValueString
+{
+public:
+    ParamValueString(int a1);       // 0x00643850
+    virtual void vfunc_00();
+    int m_Field04;      // +0x04
+};
+
+template <class T0> class ParamString : public ParamValueString
+{
+public:
+    ParamString(int a1, int a2, int a3);
+    int m_Field08;      // +0x08
+};
+}
+
+class CheckCameraCondition;
+
+template <> fight::ParamString<CheckCameraCondition >::ParamString(int a1, int a2, int a3) : fight::ParamValueString(a1)
+{
+    m_Field08 = a3;
 }
 
 // ============================================================================
@@ -119356,6 +125015,98 @@ template <> ConcreteClassRep<FireObject>::ConcreteClassRep(const char* name, int
 }
 
 // ============================================================================
+// [VERIFIED] sub_0059C5E0 (0x0059C5E0, 103 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Constructor of CScript::Function1<int, int >: base set up for 1 argument, keeps the function at +0x0C and the return type's code (from 0x00488230) at +0x09.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0059C5E0.cpp --va 0x0059C5E0 --bin pc --match '??0?$'
+// bin: pc
+// va: 0x0059C5E0
+// what: Constructor of CScript::Function1<int, int >: base set up for 1 argument, keeps the function at +0x0C and the return type's code (from 0x00488230) at +0x09.
+// unit: CScript::Function1<...>::Function1; the class names are the game's own type information (vtable 0x0073A1D0)
+// tool: claude-fable-5-2
+
+// A function that stands for a type: it returns its own address, and 0x00488230 turns it into a one-letter code.
+typedef void* (__cdecl* Class_0059C5E0_Type)();
+void* __cdecl sub_00447790();
+unsigned char __cdecl sub_00488230(Class_0059C5E0_Type* type, int a2);
+
+namespace CScript
+{
+class RegisteredFunction
+{
+public:
+    RegisteredFunction(int count);      // 0x00488200
+    virtual ~RegisteredFunction();      // 0x00487F00: this constructor's unwind function goes there
+    int m_Field04;                      // +0x04
+    unsigned char m_Field08;            // +0x08  the number of arguments
+    unsigned char m_Field09;            // +0x09  the return type's code
+    unsigned char m_Field0A;            // +0x0A
+};
+
+template <class T0, class T1> class Function1 : public RegisteredFunction
+{
+public:
+    Function1(void* function);
+    void* m_Field0C;                    // +0x0C  the function this record calls
+};
+}
+
+template <> CScript::Function1<int, int >::Function1(void* function) : RegisteredFunction(1)
+{
+    m_Field0C = function;
+    function = (void*)sub_00447790;          // the return type; the game keeps it in the argument's own slot
+    m_Field09 = sub_00488230((Class_0059C5E0_Type*)&function, 4);
+}
+
+// ============================================================================
+// [VERIFIED] sub_0059C670 (0x0059C670, 103 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Constructor of CScript::Function2<ScriptObject*, const char*, unsigned int >: 2 arguments, function at +0x0C, return-type code at +0x09.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0059C670.cpp --va 0x0059C670 --bin pc --match '??0?$'
+// bin: pc
+// va: 0x0059C670
+// what: Constructor of CScript::Function2<ScriptObject*, const char*, unsigned int >: 2 arguments, function at +0x0C, return-type code at +0x09.
+// unit: CScript::Function2<...>::Function2; the class names are the game's own type information (vtable 0x00737124)
+// tool: claude-fable-5-2
+
+// A function that stands for a type: it returns its own address, and 0x00488230 turns it into a one-letter code.
+typedef void* (__cdecl* Class_0059C670_Type)();
+void* __cdecl sub_00447790();
+unsigned char __cdecl sub_00488230(Class_0059C670_Type* type, int a2);
+
+namespace CScript
+{
+class RegisteredFunction
+{
+public:
+    RegisteredFunction(int count);      // 0x00488200
+    virtual ~RegisteredFunction();      // 0x00487F00: this constructor's unwind function goes there
+    int m_Field04;                      // +0x04
+    unsigned char m_Field08;            // +0x08  the number of arguments
+    unsigned char m_Field09;            // +0x09  the return type's code
+    unsigned char m_Field0A;            // +0x0A
+};
+
+template <class T0, class T1, class T2> class Function2 : public RegisteredFunction
+{
+public:
+    Function2(void* function);
+    void* m_Field0C;                    // +0x0C  the function this record calls
+};
+}
+
+class ScriptObject;
+
+template <> CScript::Function2<ScriptObject*, const char*, unsigned int >::Function2(void* function) : RegisteredFunction(2)
+{
+    m_Field0C = function;
+    function = (void*)sub_00447790;          // the return type; the game keeps it in the argument's own slot
+    m_Field09 = sub_00488230((Class_0059C670_Type*)&function, 4);
+}
+
+// ============================================================================
 // [VERIFIED] sub_0059C8B0 (0x0059C8B0, 195 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Registers 7 script fields (0x73780): InventoryOverride, DrawableName, Radius, CollidableName, CollisionObjectName, DamagePerSecondAtCentre, ... .
@@ -119450,6 +125201,141 @@ template <> ConcreteClassRep<FireTemplate>::ConcreteClassRep(const char* name, i
     m_Field18 = 0;
     m_Field28 = 9;
     sub_00495680(this);
+}
+
+// ============================================================================
+// [VERIFIED] sub_0059CE30 (0x0059CE30, 103 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: For each of the two named parts at +0x100 / +0x104 that is set, looks up its text and passes it to the matching widget.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0059CE30.cpp --va 0x0059CE30 --bin pc --match 'sub_0059CE30'
+// bin: pc
+// va: 0x0059CE30
+// what: For each of the two named parts at +0x100 / +0x104 that is set, looks up its text and passes it to the matching widget.
+// unit: same class as its Xbox twin xb 0x00189A80; the same text under both PC rows
+// how: the verified source of its Xbox twin with the addresses renamed to the PC ones and the member offsets / virtual slots moved to the PC layout
+// tool: claude-opus-5-5
+
+// sub_0059CE30 (0x00189A80, 103 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Field38
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39(int);
+};
+
+struct Field3C
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39(int);
+};
+
+struct FieldFC
+{
+    int sub_005DC550(int, int);
+};
+
+extern "C" char DAT_00735658[];
+extern "C" int __cdecl sub_004C0D70(int, int);
+
+class Class_0059CE30
+{
+public:
+    void sub_0059CE30();
+    char m_pad00[0x38];
+    Field38* m_Field38; // +0x38
+    Field3C* m_Field3C; // +0x3C
+    char m_pad40[0xC0];
+    FieldFC* m_Field100; // +0x100
+    FieldFC* m_Field104; // +0x104
+};
+
+void Class_0059CE30::sub_0059CE30()
+{
+    if (m_Field100) {
+        m_Field38->vfunc_39(sub_004C0D70((int)DAT_00735658, m_Field100->sub_005DC550(0, 1)));
+    }
+    if (m_Field104) {
+        m_Field3C->vfunc_39(sub_004C0D70((int)DAT_00735658, m_Field104->sub_005DC550(0, 1)));
+    }
 }
 
 // ============================================================================
@@ -123705,6 +129591,98 @@ template <> ConcreteClassRep<GameOverHUD>::ConcreteClassRep(const char* name, in
 }
 
 // ============================================================================
+// [VERIFIED] sub_005BFAF0 (0x005BFAF0, 37 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Script command: turns argument 2 into a number and passes it to its object's virtual slot 63.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_005BFAF0.cpp --va 0x005BFAF0 --bin pc --match 'sub_005BFAF0'
+// bin: pc
+// va: 0x005BFAF0
+// what: Script command: turns argument 2 into a number and passes it to its object's virtual slot 63.
+// unit: same class as its Xbox twin xb 0x001BCAB0; the same text under both PC rows
+// how: the verified source of its Xbox twin with the addresses renamed to the PC ones; the C runtime calls go through the PC import table (__declspec(dllimport))
+// tool: claude-opus-5-5
+
+// sub_005BFAF0 (0x001BCAB0, 36 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual void vfunc_44();
+    virtual void vfunc_45();
+    virtual void vfunc_46();
+    virtual void vfunc_47();
+    virtual void vfunc_48();
+    virtual void vfunc_49();
+    virtual void vfunc_50();
+    virtual void vfunc_51();
+    virtual void vfunc_52();
+    virtual void vfunc_53();
+    virtual void vfunc_54();
+    virtual void vfunc_55();
+    virtual void vfunc_56();
+    virtual void vfunc_57();
+    virtual void vfunc_58();
+    virtual void vfunc_59();
+    virtual void vfunc_60();
+    virtual void vfunc_61();
+    virtual void vfunc_62();
+    virtual void vfunc_63(int);
+};
+
+extern "C" __declspec(dllimport) int __cdecl atoi(int);
+
+void __cdecl sub_005BFAF0(int a1, int a2, int a3)
+{
+    ((Object*)a1)->vfunc_63(atoi(*(int*)(a3 + 8)));
+}
+
+// ============================================================================
 // [VERIFIED] sub_005BFB20 (0x005BFB20, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for GenericWeaponHUD: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
@@ -124723,6 +130701,48 @@ void __cdecl IntimidationHUD_SetIntimidatedNPC(Class_005C0460* object, int argc,
 }
 
 // ============================================================================
+// [VERIFIED] sub_005C0480 (0x005C0480, 102 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Script command: sets sequence 0x4A's intimidation parameters from eight text arguments.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_005C0480.cpp --va 0x005C0480 --bin pc --match SetIntimidationSequenceParams
+// bin: pc
+// va: 0x005C0480
+// what: Script command: sets sequence 0x4A's intimidation parameters from eight text arguments.
+// unit: same class as its Xbox twin xb 0x001BEBA0; the same text under both PC rows
+// how: the verified source of its Xbox twin with the addresses renamed to the PC ones and the member offsets / virtual slots moved to the PC layout
+// tool: claude-opus-5-5
+
+extern "C" bool __cdecl sub_004C05C0(const char* text);   // text to true / false
+class Class_005A78E0
+{
+public:
+    void sub_005A78E0(const char* a1, const char* a2, const char* a3);
+    void sub_005A7860(const char* a1, const char* a2, const char* a3);
+    void sub_005A7B40(bool flag);
+    void sub_005A7B60(bool flag);
+};
+class Class_005A52B0
+{
+public:
+    Class_005A78E0* sub_005A52B0(int id);
+};
+extern "C" Class_005A52B0* DAT_00827508;
+
+namespace Script {
+
+void __cdecl SetIntimidationSequenceParams(void* object, int argc, const char** argv)
+{
+    Class_005A78E0* sequence = DAT_00827508->sub_005A52B0(0x4A);
+    sequence->sub_005A78E0(argv[1], argv[2], argv[3]);
+    sequence->sub_005A7860(argv[4], argv[5], argv[6]);
+    sequence->sub_005A7B40(sub_004C05C0(argv[7]));
+    sequence->sub_005A7B60(sub_004C05C0(argv[8]));
+}
+
+}
+
+// ============================================================================
 // [VERIFIED] sub_005C04F0 (0x005C04F0, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for IntimidationHUD: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
@@ -125397,6 +131417,44 @@ namespace Script {
 const char* __cdecl TeleportHUD_SetNextSelection(Class_005B28D0* object, int argc, const char** argv)
 {
     return sub_004C1250(object->sub_005B28D0(sub_004C05C0(argv[2])));
+}
+
+}
+
+// ============================================================================
+// [VERIFIED] sub_005C0D60 (0x005C0D60, 200 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Script command TeleportHUD_PushSelection: hands argument 1 as a number, 2, 3 as text and 4 to 7 as vectors (by value) to 0x1B2510 of the object.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_005C0D60.cpp --va 0x005C0D60 --bin pc --match 'TeleportHUD_PushSelection'
+// bin: pc
+// va: 0x005C0D60
+// what: Script command TeleportHUD_PushSelection: hands argument 1 as a number, 2, 3 as text and 4 to 7 as vectors (by value) to 0x1B2510 of the object.
+// unit: same class as its Xbox twin xb 0x001BF9B0; the same text under both PC rows
+// how: the verified source of its Xbox twin with the addresses renamed to the PC ones; the C runtime calls go through the PC import table (__declspec(dllimport))
+// tool: claude-opus-5-5
+
+extern "C" __declspec(dllimport) int __cdecl atoi(const char* text);   // atoi
+// Three floats, no constructors.
+struct Vector
+{
+    float x, y, z;
+};
+
+// Reads "x y z" into the vector it is given and hands the same vector back.
+extern "C" Vector& __cdecl sub_004C11A0(Vector& out, const char* text);
+class Class_005B50D0
+{
+public:
+    void sub_005B50D0(int id, const char* a2, const char* a3, Vector a, Vector b, Vector c, Vector d);
+};
+
+namespace Script {
+
+void __cdecl TeleportHUD_PushSelection(Class_005B50D0* object, int argc, const char** argv)
+{
+    Vector a, b, c, d;
+    object->sub_005B50D0(atoi(argv[2]), argv[3], argv[4], sub_004C11A0(a, argv[5]), sub_004C11A0(b, argv[6]), sub_004C11A0(c, argv[7]), sub_004C11A0(d, argv[8]));
 }
 
 }
@@ -127997,6 +134055,34 @@ void __cdecl sub_005D16E0(void)
 }
 
 // ============================================================================
+// [VERIFIED] sub_005D1700 (0x005D1700, 42 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Script command: with two arguments passes argument 1 as a number, else 0, to the selector.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_005D1700.cpp --va 0x005D1700 --bin pc --match 'sub_005D1700'
+// bin: pc
+// va: 0x005D1700
+// what: Script command: with two arguments passes argument 1 as a number, else 0, to the selector.
+// unit: same class as its Xbox twin xb 0x001BD740; the same text under both PC rows
+// how: the verified source of its Xbox twin with the addresses renamed to the PC ones; the C runtime calls go through the PC import table (__declspec(dllimport))
+// tool: claude-opus-5-5
+
+// sub_005D1700 (0x001BD740, 41 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+extern "C" int __cdecl sub_005C74E0(int);
+extern "C" __declspec(dllimport) int __cdecl atoi(int);
+
+int __cdecl sub_005D1700(int a1, int a2, int a3)
+{
+    if (a2 == 2) {
+        return sub_005C74E0(atoi(*(int*)(a3 + 4)));
+    }
+    return sub_005C74E0(0);
+}
+
+// ============================================================================
 // [VERIFIED] sub_005D1DE0 (0x005D1DE0, 280 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Registers 9 script fields (0x73780): MeterName, LayerName, IconName, DataValue, DataValueMax, MeterAlpha, MeterRed, MeterGreen, MeterBlue.
@@ -128723,6 +134809,44 @@ template <> ConcreteClassRep<RepGainHUD>::ConcreteClassRep(const char* name, int
 }
 
 // ============================================================================
+// [VERIFIED] sub_005D27E0 (0x005D27E0, 41 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Returns 1 when sequence 75 is in state 2 and its check with argument 2 passes, else 0.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_005D27E0.cpp --va 0x005D27E0 --bin pc --match sub_005D27E0
+// bin: pc
+// va: 0x005D27E0
+// what: Returns 1 when sequence 75 is in state 2 and its check with argument 2 passes, else 0.
+// unit: same class as its Xbox twin xb 0x001BE340; the same text under both PC rows
+// how: the verified source of its Xbox twin with the addresses renamed to the PC ones and the member offsets / virtual slots moved to the PC layout
+// tool: claude-opus-5-5
+
+// sub_005D27E0 (0x001BE340, 41 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    int sub_005A52B0(int);
+    bool sub_005CC150(int);
+};
+
+extern "C" int DAT_00827508;
+
+int __cdecl sub_005D27E0(void)
+{
+    int t1;
+
+    t1 = ((Object*)DAT_00827508)->sub_005A52B0(75);
+    if (*(int*)(t1 + 112) == 2) {
+        if (!((Object*)t1)->sub_005CC150(2)) goto L_26;
+        return 1;
+    }
+L_26:
+    return 0;
+}
+
+// ============================================================================
 // [VERIFIED] sub_005D2890 (0x005D2890, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for HUDScreenFX: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
@@ -128784,6 +134908,109 @@ template <> ConcreteClassRep<HUDScreenFX>::ConcreteClassRep(const char* name, in
     m_Field18 = 0;
     m_Field28 = 9;
     sub_00495680(this);
+}
+
+// ============================================================================
+// [VERIFIED] sub_005D29B0 (0x005D29B0, 117 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Script command HUDTapePlayer_Stop: tells slot 61 of the object argument 1 as a number (else 500) and 2, 3 as true / false (else false, true).
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_005D29B0.cpp --va 0x005D29B0 --bin pc --match 'HUDTapePlayer_Stop'
+// bin: pc
+// va: 0x005D29B0
+// what: Script command HUDTapePlayer_Stop: tells slot 61 of the object argument 1 as a number (else 500) and 2, 3 as true / false (else false, true).
+// unit: same class as its Xbox twin xb 0x001BE490; the same text under both PC rows
+// how: the verified source of its Xbox twin with the addresses renamed to the PC ones; the C runtime calls go through the PC import table (__declspec(dllimport))
+// tool: claude-opus-5-5
+
+extern "C" __declspec(dllimport) int __cdecl atoi(const char* text);   // atoi
+extern "C" bool __cdecl sub_004C05C0(const char* text);   // text to true / false
+class Class_005D29B0
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual void vfunc_44();
+    virtual void vfunc_45();
+    virtual void vfunc_46();
+    virtual void vfunc_47();
+    virtual void vfunc_48();
+    virtual void vfunc_49();
+    virtual void vfunc_50();
+    virtual void vfunc_51();
+    virtual void vfunc_52();
+    virtual void vfunc_53();
+    virtual void vfunc_54();
+    virtual void vfunc_55();
+    virtual void vfunc_56();
+    virtual void vfunc_57();
+    virtual void vfunc_58();
+    virtual void vfunc_59();
+    virtual void vfunc_60();
+    virtual void vfunc_61(int time, bool a2, bool a3);
+};
+
+namespace Script {
+
+void __cdecl HUDTapePlayer_Stop(Class_005D29B0* object, int argc, const char** argv)
+{
+    int time = 500;
+    if (argc >= 3) {
+        time = atoi(argv[2]);
+    }
+    bool a2 = false;
+    if (argc >= 4) {
+        a2 = sub_004C05C0(argv[3]);
+    }
+    bool a3 = true;
+    if (argc >= 5) {
+        a3 = sub_004C05C0(argv[4]);
+    }
+    object->vfunc_61(time, a2, a3);
+}
+
 }
 
 // ============================================================================
@@ -128977,6 +135204,32 @@ void __cdecl sub_005CD9E0(int value);
 void __cdecl sub_005D2AC0(void* object, int argc, const char** argv)
 {
     sub_005CD9E0(atoi(argv[1]));
+}
+
+// ============================================================================
+// [VERIFIED] sub_005D2AE0 (0x005D2AE0, 37 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Script command HUDTapePlayer_SetShuffle: hands whether argument 1 is a non-zero number to 0x1A1020.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_005D2AE0.cpp --va 0x005D2AE0 --bin pc --match 'HUDTapePlayer_SetShuffle'
+// bin: pc
+// va: 0x005D2AE0
+// what: Script command HUDTapePlayer_SetShuffle: hands whether argument 1 is a non-zero number to 0x1A1020.
+// unit: same class as its Xbox twin xb 0x001BE5C0; the same text under both PC rows
+// how: the verified source of its Xbox twin with the addresses renamed to the PC ones; the C runtime calls go through the PC import table (__declspec(dllimport))
+// tool: claude-opus-5-5
+
+extern "C" __declspec(dllimport) int __cdecl atoi(const char* text);   // atoi
+extern "C" void __cdecl sub_005CD9D0(bool value);
+
+namespace Script {
+
+void __cdecl HUDTapePlayer_SetShuffle(void* object, int argc, const char** argv)
+{
+    bool value = atoi(argv[1]) != 0;
+    sub_005CD9D0(value);
+}
+
 }
 
 // ============================================================================
@@ -129617,6 +135870,36 @@ struct Object
 void __cdecl sub_005D3440(Object* object)
 {
     object->sub_005D06C0();
+}
+
+// ============================================================================
+// [VERIFIED] sub_005D3450 (0x005D3450, 38 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Script command InvSelectionHUD_SetSelectionCallback: hands argument 1 as a number and arguments 2 and 3 as text to 0x1A5340 of the object.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_005D3450.cpp --va 0x005D3450 --bin pc --match 'InvSelectionHUD_SetSelectionCallback'
+// bin: pc
+// va: 0x005D3450
+// what: Script command InvSelectionHUD_SetSelectionCallback: hands argument 1 as a number and arguments 2 and 3 as text to 0x1A5340 of the object.
+// unit: same class as its Xbox twin xb 0x001BED40; the same text under both PC rows
+// how: the verified source of its Xbox twin with the addresses renamed to the PC ones; the C runtime calls go through the PC import table (__declspec(dllimport))
+// tool: claude-opus-5-5
+
+extern "C" __declspec(dllimport) int __cdecl atoi(const char* text);   // atoi
+class Class_005D06F0
+{
+public:
+    void sub_005D06F0(int a1, const char* a2, const char* a3);
+};
+
+namespace Script {
+
+void __cdecl InvSelectionHUD_SetSelectionCallback(Class_005D06F0* object, int argc, const char** argv)
+{
+    int id = atoi(argv[2]);
+    object->sub_005D06F0(id, argv[3], argv[4]);
+}
+
 }
 
 // ============================================================================
@@ -130691,6 +136974,46 @@ void Class_005D4890::sub_005D4890()
 }
 
 // ============================================================================
+// [VERIFIED] sub_005D5F20 (0x005D5F20, 59 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Reads a global value, sets the done flag, and unless bit 1 of sequence 78 is set, posts the named event with that value.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_005D5F20.cpp --va 0x005D5F20 --bin pc --match sub_005D5F20
+// bin: pc
+// va: 0x005D5F20
+// what: Reads a global value, sets the done flag, and unless bit 1 of sequence 78 is set, posts the named event with that value.
+// unit: same class as its Xbox twin xb 0x0019EEA0; the same text under both PC rows
+// how: the verified source of its Xbox twin with the addresses renamed to the PC ones and the member offsets / virtual slots moved to the PC layout
+// tool: claude-opus-5-5
+
+// sub_005D5F20 (0x0019EEA0, 59 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    int sub_005A52B0(int);
+};
+
+extern "C" char DAT_007563C8[];
+extern "C" int DAT_00827508;
+extern "C" int DAT_00829E54;
+extern "C" bool DAT_00829E58;
+extern "C" int __cdecl sub_0043CCA0(int);
+extern "C" void __cdecl sub_00491A70(int, int);
+
+void __cdecl sub_005D5F20(void)
+{
+    int t2;
+
+    t2 = sub_0043CCA0(DAT_00829E54);
+    DAT_00829E58 = true;
+    if (!(*(int*)(((Object*)DAT_00827508)->sub_005A52B0(78) + 96) & 2)) {
+        sub_00491A70((int)DAT_007563C8, t2);
+    }
+}
+
+// ============================================================================
 // [VERIFIED] sub_005D60C0 (0x005D60C0, 5 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -131130,6 +137453,36 @@ L_27:
 }
 
 // ============================================================================
+// [VERIFIED] sub_005D9490 (0x005D9490, 34 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Script command HUDCallout2_ActivateCallout: hands argument 1 as a number and argument 2 as text to 0x1926A0 of the object.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_005D9490.cpp --va 0x005D9490 --bin pc --match 'HUDCallout2_ActivateCallout'
+// bin: pc
+// va: 0x005D9490
+// what: Script command HUDCallout2_ActivateCallout: hands argument 1 as a number and argument 2 as text to 0x1926A0 of the object.
+// unit: same class as its Xbox twin xb 0x001BCE50; the same text under both PC rows
+// how: the verified source of its Xbox twin with the addresses renamed to the PC ones; the C runtime calls go through the PC import table (__declspec(dllimport))
+// tool: claude-opus-5-5
+
+extern "C" __declspec(dllimport) int __cdecl atoi(const char* text);   // atoi
+class Class_005D8470
+{
+public:
+    void sub_005D8470(int a1, const char* a2);
+};
+
+namespace Script {
+
+void __cdecl HUDCallout2_ActivateCallout(Class_005D8470* object, int argc, const char** argv)
+{
+    int id = atoi(argv[2]);
+    object->sub_005D8470(id, argv[3]);
+}
+
+}
+
+// ============================================================================
 // [VERIFIED] sub_005D9540 (0x005D9540, 46 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -131289,6 +137642,32 @@ template <> ConcreteClassRep<HUDSubtitle>::ConcreteClassRep(const char* name, in
     m_Field18 = 0;
     m_Field28 = 9;
     sub_00495680(this);
+}
+
+// ============================================================================
+// [VERIFIED] sub_005D97C0 (0x005D97C0, 26 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Script command ContextualActionDialog_Exit: turns its text argument into a number and hands it, with 1, to 0x1ACC10.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_005D97C0.cpp --va 0x005D97C0 --bin pc --match 'ContextualActionDialog_Exit'
+// bin: pc
+// va: 0x005D97C0
+// what: Script command ContextualActionDialog_Exit: turns its text argument into a number and hands it, with 1, to 0x1ACC10.
+// unit: same class as its Xbox twin xb 0x001BF400; the same text under both PC rows
+// how: the verified source of its Xbox twin with the addresses renamed to the PC ones; the C runtime calls go through the PC import table (__declspec(dllimport))
+// tool: claude-opus-5-5
+
+extern "C" __declspec(dllimport) int __cdecl atoi(const char* text);     // text to number
+extern "C" void __cdecl sub_005D92D0(int value, int a2);
+
+namespace Script {
+
+void __cdecl ContextualActionDialog_Exit(int a1, int argc, const char** argv)
+{
+    int value = atoi(argv[1]);
+    sub_005D92D0(value, 1);
+}
+
 }
 
 // ============================================================================
@@ -131475,6 +137854,54 @@ template <> ConcreteClassRep<SystemDialogBox>::ConcreteClassRep(const char* name
     m_Field18 = 0;
     m_Field28 = 9;
     sub_00495680(this);
+}
+
+// ============================================================================
+// [VERIFIED] sub_005D9B20 (0x005D9B20, 83 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Class registration for SystemDialogBox: builds its class record and registers it with the script class table.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_005D9B20.cpp --va 0x005D9B20 --bin pc --match 'vfunc_02@?$ConcreteClassRep@VSystemDialogBox@@'
+// bin: pc
+// va: 0x005D9B20
+// what: Class registration for SystemDialogBox: builds its class record and registers it with the script class table.
+// unit: same class as its Xbox twin xb 0x001C3440; the same text under both PC rows
+// how: written from the PC bytes after the Xbox twin's verified source: on PC the class record is allocated and constructed here and passed to the register call
+// tool: claude-opus-5-5
+
+extern "C" char DAT_0072FC64[];
+extern "C" char DAT_007D7770[];
+extern "C" char DAT_007D7780[];
+extern "C" char DAT_00827FB0[];
+extern "C" int DAT_0082A240;
+extern "C" char DAT_0082A244;
+extern "C" char sub_005DAAE0[];
+extern "C" void* __cdecl sub_0043CE20(int size, int align);
+extern "C" void __cdecl sub_00492270(int, int, int, int, int, int, int);
+
+class Class_005D9A20
+{
+public:
+    Class_005D9A20* sub_005D9A20(int arg);
+};
+
+class SystemDialogBox;
+
+template <class T0> class ConcreteClassRep
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+};
+
+template <> void ConcreteClassRep<SystemDialogBox>::vfunc_02()
+{
+    DAT_0082A240 = (int)DAT_00827FB0;
+    DAT_0082A244 = 7;
+    void* memory = sub_0043CE20(0x10, 4);
+    Class_005D9A20* rep = memory ? ((Class_005D9A20*)memory)->sub_005D9A20((int)sub_005DAAE0) : 0;
+    sub_00492270((int)DAT_007D7770, (int)DAT_007D7780, (int)DAT_0072FC64, (int)rep, (int)DAT_0072FC64, 4, 10);
 }
 
 // ============================================================================
@@ -132806,6 +139233,36 @@ template <> ConcreteClassRep<LoadPackage>::ConcreteClassRep(const char* name, in
 }
 
 // ============================================================================
+// [VERIFIED] sub_005DE370 (0x005DE370, 30 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Reads one named setting of the object as text and returns it as a number.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_005DE370.cpp --va 0x005DE370 --bin pc --match 'sub_005DE370'
+// bin: pc
+// va: 0x005DE370
+// what: Reads one named setting of the object as text and returns it as a number.
+// unit: same class as its Xbox twin xb 0x001C7240; the same text under both PC rows
+// how: the verified source of its Xbox twin with the addresses renamed to the PC ones; the C runtime calls go through the PC import table (__declspec(dllimport))
+// tool: claude-opus-5-5
+
+// sub_005DE370 (0x001C7240, 29 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    int sub_00444130(int, int);
+};
+
+extern "C" int DAT_0082A444;
+extern "C" __declspec(dllimport) int __cdecl atoi(int);
+
+int __stdcall sub_005DE370(int a1)
+{
+    return atoi(((Object*)a1)->sub_00444130(DAT_0082A444, 0));
+}
+
+// ============================================================================
 // [VERIFIED] sub_005DE390 (0x005DE390, 51 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -132834,6 +139291,37 @@ void Class_005DE390::sub_005DE390(int a1, int a2)
 {
     ((Object*)a1)->sub_00444EA0(DAT_0082A444, 0, sub_004C0CE0(a2));
     sub_005DEB50(a1);
+}
+
+// ============================================================================
+// [VERIFIED] sub_005DE3D0 (0x005DE3D0, 30 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_005DE370 (PC 0x005DE370), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_005DE3D0.cpp --va 0x005DE3D0 --bin pc --match 'sub_005DE3D0'
+// bin: pc
+// va: 0x005DE3D0
+// what: Reads one named setting of the object as text and returns it as a number.
+// unit: same class as its Xbox twin xb 0x001C7240; the same text under both PC rows
+// how: the verified source of its Xbox twin with the addresses renamed to the PC ones; the C runtime calls go through the PC import table (__declspec(dllimport))
+// tool: claude-opus-5-5
+
+// sub_005DE3D0 (0x001C7240, 29 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    int sub_00444130(int, int);
+};
+
+extern "C" int DAT_0082A44C;
+extern "C" __declspec(dllimport) int __cdecl atoi(int);
+
+int __stdcall sub_005DE3D0(int a1)
+{
+    return atoi(((Object*)a1)->sub_00444130(DAT_0082A44C, 0));
 }
 
 // ============================================================================
@@ -132983,6 +139471,74 @@ void Class_005DF380::sub_005DF380()
 }
 
 // ============================================================================
+// [VERIFIED] sub_005DF600 (0x005DF600, 34 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_005281B0 (PC 0x005281B0), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_005DF600.cpp --va 0x005DF600 --bin pc --match 'sub_005DF600'
+// bin: pc
+// va: 0x005DF600
+// what: Script command NME_SetDefinedTunablesCount: sets how many tunable values the NME manager has, from the script's number.
+// unit: same class as its Xbox twin xb 0x0011CED0; the same text under both PC rows
+// how: the verified source of its Xbox twin with the addresses renamed to the PC ones; the C runtime calls go through the PC import table (__declspec(dllimport))
+// tool: claude-opus-5-5
+
+// sub_005DF600 (0x0011CED0, 33 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    void sub_005DED60(int);
+};
+
+extern "C" int DAT_0082A408;
+extern "C" __declspec(dllimport) int __cdecl atoi(int);
+
+void __cdecl sub_005DF600(int a1, int a2, int a3)
+{
+    int t1;
+
+    t1 = DAT_0082A408;
+    ((Object*)t1)->sub_005DED60(atoi(*(int*)(a3 + 4)));
+}
+
+// ============================================================================
+// [VERIFIED] sub_005DF630 (0x005DF630, 34 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_005281B0 (PC 0x005281B0), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_005DF630.cpp --va 0x005DF630 --bin pc --match 'sub_005DF630'
+// bin: pc
+// va: 0x005DF630
+// what: Script command NME_SetDefinedTunablesCount: sets how many tunable values the NME manager has, from the script's number.
+// unit: same class as its Xbox twin xb 0x0011CED0; the same text under both PC rows
+// how: the verified source of its Xbox twin with the addresses renamed to the PC ones; the C runtime calls go through the PC import table (__declspec(dllimport))
+// tool: claude-opus-5-5
+
+// sub_005DF630 (0x0011CED0, 33 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    void sub_005DEDB0(int);
+};
+
+extern "C" int DAT_0082A408;
+extern "C" __declspec(dllimport) int __cdecl atoi(int);
+
+void __cdecl sub_005DF630(int a1, int a2, int a3)
+{
+    int t1;
+
+    t1 = DAT_0082A408;
+    ((Object*)t1)->sub_005DEDB0(atoi(*(int*)(a3 + 4)));
+}
+
+// ============================================================================
 // [VERIFIED] sub_005DF660 (0x005DF660, 20 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -133049,6 +139605,41 @@ void __cdecl sub_005DF6D0(int a1, int a2, int a3)
 }
 
 // ============================================================================
+// [VERIFIED] sub_005DF6F0 (0x005DF6F0, 48 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_004F4C90 (PC 0x004F4C90), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_005DF6F0.cpp --va 0x005DF6F0 --bin pc --match 'sub_005DF6F0'
+// bin: pc
+// va: 0x005DF6F0
+// what: Script command: finds the object named by argument 1 and passes it with argument 2 as a number to the spawn manager.
+// unit: same class as its Xbox twin xb 0x002306E0; the same text under both PC rows
+// how: the verified source of its Xbox twin with the addresses renamed to the PC ones; the C runtime calls go through the PC import table (__declspec(dllimport))
+// tool: claude-opus-5-5
+
+// sub_005DF6F0 (0x002306E0, 47 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    void sub_005DF0C0(int, int);
+};
+
+extern "C" int DAT_0082A408;
+extern "C" int __cdecl sub_00444540(int, int);
+extern "C" __declspec(dllimport) int __cdecl atoi(int);
+
+void __cdecl sub_005DF6F0(int a1, int a2, int a3)
+{
+    int t2;
+
+    t2 = sub_00444540(*(int*)(a3 + 4), 0);
+    ((Object*)DAT_0082A408)->sub_005DF0C0(t2, atoi(*(int*)(a3 + 8)));
+}
+
+// ============================================================================
 // [VERIFIED] sub_005DF720 (0x005DF720, 31 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: A script command: turns its text argument into a value (0x2B770) and hands it to the object the global 0x48E654 points to (0x1C76C0).
@@ -133096,6 +139687,69 @@ extern "C" int DAT_0082A408;
 void __cdecl sub_005DF740(void)
 {
     ((Object*)DAT_0082A408)->sub_005DF2D0();
+}
+
+// ============================================================================
+// [VERIFIED] sub_005DF750 (0x005DF750, 36 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: A script command: turns its text argument into a number and hands it, with 1, to 0x1C7CA0 of the object the global 0x48E654 points to.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_005DF750.cpp --va 0x005DF750 --bin pc --match 'sub_005DF750'
+// bin: pc
+// va: 0x005DF750
+// what: A script command: turns its text argument into a number and hands it, with 1, to 0x1C7CA0 of the object the global 0x48E654 points to.
+// unit: same class as its Xbox twin xb 0x001C8550; the same text under both PC rows
+// how: the verified source of its Xbox twin with the addresses renamed to the PC ones; the C runtime calls go through the PC import table (__declspec(dllimport))
+// tool: claude-opus-5-5
+
+struct Object
+{
+    void sub_005DEED0(int, int);
+};
+
+extern "C" int DAT_0082A408;
+extern "C" __declspec(dllimport) int __cdecl atoi(int);
+
+void __cdecl sub_005DF750(int a1, int a2, int a3)
+{
+    int t1;
+
+    t1 = DAT_0082A408;
+    ((Object*)t1)->sub_005DEED0(atoi(*(int*)(a3 + 4)), 1);
+}
+
+// ============================================================================
+// [VERIFIED] sub_005DF780 (0x005DF780, 34 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_005281B0 (PC 0x005281B0), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_005DF780.cpp --va 0x005DF780 --bin pc --match 'sub_005DF780'
+// bin: pc
+// va: 0x005DF780
+// what: Script command NME_SetDefinedTunablesCount: sets how many tunable values the NME manager has, from the script's number.
+// unit: same class as its Xbox twin xb 0x0011CED0; the same text under both PC rows
+// how: the verified source of its Xbox twin with the addresses renamed to the PC ones; the C runtime calls go through the PC import table (__declspec(dllimport))
+// tool: claude-opus-5-5
+
+// sub_005DF780 (0x0011CED0, 33 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    void sub_005DE3F0(int);
+};
+
+extern "C" int DAT_0082A408;
+extern "C" __declspec(dllimport) int __cdecl atoi(int);
+
+void __cdecl sub_005DF780(int a1, int a2, int a3)
+{
+    int t1;
+
+    t1 = DAT_0082A408;
+    ((Object*)t1)->sub_005DE3F0(atoi(*(int*)(a3 + 4)));
 }
 
 // ============================================================================
@@ -133189,6 +139843,43 @@ int __cdecl sub_005DF8F0(int a1, int a2, int a3)
 }
 
 // ============================================================================
+// [VERIFIED] sub_005DF920 (0x005DF920, 59 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Script command: finds the object named by argument 1 and, if found, passes it with argument 2 as a number to the global manager.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_005DF920.cpp --va 0x005DF920 --bin pc --match 'sub_005DF920'
+// bin: pc
+// va: 0x005DF920
+// what: Script command: finds the object named by argument 1 and, if found, passes it with argument 2 as a number to the global manager.
+// unit: same class as its Xbox twin xb 0x001C8720; the same text under both PC rows
+// how: the verified source of its Xbox twin with the addresses renamed to the PC ones; the C runtime calls go through the PC import table (__declspec(dllimport))
+// tool: claude-opus-5-5
+
+// sub_005DF920 (0x001C8720, 58 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    void sub_005DE390(int, int);
+};
+
+extern "C" int DAT_0082A408;
+extern "C" int __cdecl sub_00444540(int, int);
+extern "C" __declspec(dllimport) int __cdecl atoi(int);
+
+void __cdecl sub_005DF920(int a1, int a2, int a3)
+{
+    int t2, t3;
+
+    t2 = sub_00444540(*(int*)(a3 + 4), 0);
+    if (t2) {
+        t3 = DAT_0082A408;
+        ((Object*)t3)->sub_005DE390(t2, atoi(*(int*)(a3 + 8)));
+    }
+}
+
+// ============================================================================
 // [VERIFIED] sub_005DF960 (0x005DF960, 41 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -133220,6 +139911,44 @@ int __cdecl sub_005DF960(int a1, int a2, int a3)
         return ((Object*)DAT_0082A408)->sub_005DE3D0(t1);
     }
     return 100;
+}
+
+// ============================================================================
+// [VERIFIED] sub_005DF990 (0x005DF990, 59 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_005DF920 (PC 0x005DF920), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_005DF990.cpp --va 0x005DF990 --bin pc --match 'sub_005DF990'
+// bin: pc
+// va: 0x005DF990
+// what: Script command: finds the object named by argument 1 and, if found, passes it with argument 2 as a number to the global manager.
+// unit: same class as its Xbox twin xb 0x001C8720; the same text under both PC rows
+// how: the verified source of its Xbox twin with the addresses renamed to the PC ones; the C runtime calls go through the PC import table (__declspec(dllimport))
+// tool: claude-opus-5-5
+
+// sub_005DF990 (0x001C8720, 58 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    void sub_005DECC0(int, int);
+};
+
+extern "C" int DAT_0082A408;
+extern "C" int __cdecl sub_00444540(int, int);
+extern "C" __declspec(dllimport) int __cdecl atoi(int);
+
+void __cdecl sub_005DF990(int a1, int a2, int a3)
+{
+    int t2, t3;
+
+    t2 = sub_00444540(*(int*)(a3 + 4), 0);
+    if (t2) {
+        t3 = DAT_0082A408;
+        ((Object*)t3)->sub_005DECC0(t2, atoi(*(int*)(a3 + 8)));
+    }
 }
 
 // ============================================================================
@@ -133556,6 +140285,56 @@ template <> CScript::Method0<char* >::Method0(void* function) : RegisteredFuncti
 }
 
 // ============================================================================
+// [VERIFIED] sub_005DFDA0 (0x005DFDA0, 289 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Registers its fields, then builds a class record and registers it with the script class table.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_005DFDA0.cpp --va 0x005DFDA0 --bin pc --match 'sub_005DFDA0'
+// bin: pc
+// va: 0x005DFDA0
+// what: Registers its fields, then builds a class record and registers it with the script class table.
+// unit: same class as its Xbox twin xb 0x001C8A90; the same text under both PC rows
+// how: written from the PC bytes after the Xbox twin's verified source: on PC the class record is allocated and constructed here and passed to the register call
+// tool: claude-opus-5-5
+
+extern "C" char DAT_0072FC64[];
+extern "C" char DAT_007D7E18[];
+extern "C" char DAT_007D7E28[];
+extern "C" char DAT_007D7E34[];
+extern "C" char DAT_007D7E3C[];
+extern "C" char DAT_007D7E48[];
+extern "C" char DAT_007D7E54[];
+extern "C" char DAT_007D7E60[];
+extern "C" char DAT_007D7E78[];
+extern "C" char DAT_007D7E90[];
+extern "C" char DAT_007D7EAC[];
+extern "C" char sub_005DFA20[];
+extern "C" void __cdecl sub_00495A00(int, int, int, int, int, int, int, int, int);
+extern "C" void* __cdecl sub_0043CE20(int size, int align);
+extern "C" void __cdecl sub_00492270(int, int, int, int, int, int, int);
+
+class Class_005DFBF0
+{
+public:
+    Class_005DFBF0* sub_005DFBF0(int arg);
+};
+
+void __cdecl sub_005DFDA0(void)
+{
+    sub_00495A00((int)DAT_007D7EAC, 19, 0, 0, 64, 0, 0, 0, 0);
+    sub_00495A00((int)DAT_007D7E90, 19, 0, 0, 76, 0, 0, 0, 0);
+    sub_00495A00((int)DAT_007D7E78, 19, 0, 0, 88, 0, 0, 0, 0);
+    sub_00495A00((int)DAT_007D7E60, 19, 0, 0, 100, 0, 0, 0, 0);
+    sub_00495A00((int)DAT_007D7E54, 8, 0, 0, 112, 0, 0, 0, 0);
+    sub_00495A00((int)DAT_007D7E48, 8, 0, 0, 116, 0, 0, 0, 0);
+    sub_00495A00((int)DAT_007D7E3C, 8, 0, 0, 120, 0, 0, 0, 0);
+    sub_00495A00((int)DAT_007D7E34, 8, 0, 0, 140, 0, 0, 0, 0);
+    void* memory = sub_0043CE20(0x10, 4);
+    Class_005DFBF0* rep = memory ? ((Class_005DFBF0*)memory)->sub_005DFBF0((int)sub_005DFA20) : 0;
+    sub_00492270((int)DAT_007D7E18, (int)DAT_007D7E28, (int)DAT_0072FC64, (int)rep, (int)DAT_0072FC64, 2, 2);
+}
+
+// ============================================================================
 // [VERIFIED] sub_005DFF30 (0x005DFF30, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -133805,6 +140584,242 @@ template <> ConcreteClassRep<EnvironmentObject>::ConcreteClassRep(const char* na
     m_Field18 = 0;
     m_Field28 = 9;
     sub_00495680(this);
+}
+
+// ============================================================================
+// [VERIFIED] sub_005E0750 (0x005E0750, 2537 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Registers its fields, then builds a class record and registers it with the script class table.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_005E0750.cpp --va 0x005E0750 --bin pc --match 'sub_005E0750'
+// bin: pc
+// va: 0x005E0750
+// what: Registers its fields, then builds a class record and registers it with the script class table.
+// unit: same class as its Xbox twin xb 0x001C93A0; the same text under both PC rows
+// how: written from the PC bytes after the Xbox twin's verified source: on PC the class record is allocated and constructed here and passed to the register call
+// tool: claude-opus-5-5
+
+extern "C" char DAT_0072FC64[];
+extern "C" char DAT_007D7F7C[];
+extern "C" char DAT_007D7F90[];
+extern "C" char DAT_007D7FA0[];
+extern "C" char DAT_007D7FB4[];
+extern "C" char DAT_007D7FC4[];
+extern "C" char DAT_007D7FD4[];
+extern "C" char DAT_007D7FE4[];
+extern "C" char DAT_007D7FF4[];
+extern "C" char DAT_007D8004[];
+extern "C" char DAT_007D8018[];
+extern "C" char DAT_007D8030[];
+extern "C" char DAT_007D8048[];
+extern "C" char DAT_007D8060[];
+extern "C" char DAT_007D8074[];
+extern "C" char DAT_007D8088[];
+extern "C" char DAT_007D809C[];
+extern "C" char DAT_007D80B4[];
+extern "C" char DAT_007D80C8[];
+extern "C" char DAT_007D80DC[];
+extern "C" char DAT_007D80F8[];
+extern "C" char DAT_007D8114[];
+extern "C" char DAT_007D8130[];
+extern "C" char DAT_007D814C[];
+extern "C" char DAT_007D8168[];
+extern "C" char DAT_007D8184[];
+extern "C" char DAT_007D8198[];
+extern "C" char DAT_007D81AC[];
+extern "C" char DAT_007D81B8[];
+extern "C" char DAT_007D81D0[];
+extern "C" char DAT_007D81E4[];
+extern "C" char DAT_007D81FC[];
+extern "C" char DAT_007D8214[];
+extern "C" char DAT_007D822C[];
+extern "C" char DAT_007D823C[];
+extern "C" char DAT_007D824C[];
+extern "C" char DAT_007D825C[];
+extern "C" char DAT_007D826C[];
+extern "C" char DAT_007D827C[];
+extern "C" char DAT_007D828C[];
+extern "C" char DAT_007D829C[];
+extern "C" char DAT_007D82B0[];
+extern "C" char DAT_007D82BC[];
+extern "C" char DAT_007D82CC[];
+extern "C" char DAT_007D82DC[];
+extern "C" char DAT_007D82EC[];
+extern "C" char DAT_007D8300[];
+extern "C" char DAT_007D8310[];
+extern "C" char DAT_007D8320[];
+extern "C" char DAT_007D8330[];
+extern "C" char DAT_007D8340[];
+extern "C" char DAT_007D8350[];
+extern "C" char DAT_007D8360[];
+extern "C" char DAT_007D8370[];
+extern "C" char DAT_007D8384[];
+extern "C" char DAT_007D8398[];
+extern "C" char DAT_007D83AC[];
+extern "C" char DAT_007D83C0[];
+extern "C" char DAT_007D83D0[];
+extern "C" char DAT_007D83EC[];
+extern "C" char DAT_007D8408[];
+extern "C" char DAT_007D8424[];
+extern "C" char DAT_007D8438[];
+extern "C" char DAT_007D844C[];
+extern "C" char DAT_007D8464[];
+extern "C" char DAT_007D847C[];
+extern "C" char DAT_007D8494[];
+extern "C" char DAT_007D84AC[];
+extern "C" char DAT_007D84C4[];
+extern "C" char DAT_007D84E0[];
+extern "C" char DAT_007D84FC[];
+extern "C" char DAT_007D8514[];
+extern "C" char DAT_007D8528[];
+extern "C" char DAT_007D8534[];
+extern "C" char DAT_007D8544[];
+extern "C" char DAT_007D8554[];
+extern "C" char DAT_007D8564[];
+extern "C" char DAT_007D8574[];
+extern "C" char DAT_007D8584[];
+extern "C" char DAT_007D8590[];
+extern "C" char DAT_007D859C[];
+extern "C" char DAT_007D85AC[];
+extern "C" char DAT_007D85BC[];
+extern "C" char DAT_007D85CC[];
+extern "C" char DAT_007D85DC[];
+extern "C" char DAT_007D85E4[];
+extern "C" char sub_005DFF50[];
+extern "C" char sub_005DFF60[];
+extern "C" void __cdecl sub_00495A00(int, int, int, int, int, int, int, int, int);
+extern "C" void* __cdecl sub_0043CE20(int size, int align);
+extern "C" void __cdecl sub_00492270(int, int, int, int, int, int, int);
+
+class Class_00446280
+{
+public:
+    Class_00446280* sub_00446280(int arg);
+};
+
+void __cdecl sub_005E0750(void)
+{
+    sub_00495A00((int)DAT_007D85E4, 6, 0, 0, 72, 0, 0, 0, 0);
+    sub_00495A00((int)DAT_007D85DC, 6, 0, 0, 76, 0, 0, 0, 0);
+    sub_00495A00((int)DAT_007D85CC, 2, 0, 0, 56, 0, 0, 0, 0);
+    sub_00495A00((int)DAT_007D85BC, 2, 0, 0, 60, 0, 0, 0, 0);
+    sub_00495A00((int)DAT_007D85AC, 2, 0, 0, 64, 0, 0, 0, 0);
+    sub_00495A00((int)DAT_007D859C, 2, 0, 0, 68, 0, 0, 0, 0);
+    sub_00495A00((int)DAT_007D8590, 4, 0, 0, 52, 0, 0, 0, 0);
+    sub_00495A00((int)DAT_007D8584, 6, 0, 0, 80, 0, 0, 0, 0);
+    sub_00495A00((int)DAT_007D8574, 6, 0, 0, 88, 0, 0, 0, 0);
+    sub_00495A00((int)DAT_007D8564, 6, 0, 0, 104, 0, 0, 0, 0);
+    sub_00495A00((int)DAT_007D8554, 2, 0, 0, 92, 0, 0, 0, 0);
+    sub_00495A00((int)DAT_007D8544, 2, 0, 0, 96, 0, 0, 0, 0);
+    sub_00495A00((int)DAT_007D8534, 2, 0, 0, 100, 0, 0, 0, 0);
+    sub_00495A00((int)DAT_007D8528, 4, 0, 0, 84, 0, 0, 0, 0);
+    sub_00495A00((int)DAT_007D8514, 4, 0, 0, 108, 0, 0, 0, 0);
+    sub_00495A00((int)DAT_007D84FC, 4, 0, 0, 109, 0, 0, 0, 0);
+    sub_00495A00((int)DAT_007D84E0, 2, 0, 0, 112, 0, 0, 0, 0);
+    sub_00495A00((int)DAT_007D84C4, 2, 0, 0, 116, 0, 0, 0, 0);
+    sub_00495A00((int)DAT_007D84AC, 6, 0, 0, 120, 0, 0, 0, 0);
+    sub_00495A00((int)DAT_007D8494, 6, 0, 0, 124, 0, 0, 0, 0);
+    sub_00495A00((int)DAT_007D847C, 6, 0, 0, 128, 0, 0, 0, 0);
+    sub_00495A00((int)DAT_007D8464, 6, 0, 0, 132, 0, 0, 0, 0);
+    sub_00495A00((int)DAT_007D844C, 6, 0, 0, 136, 0, 0, 0, 0);
+    sub_00495A00((int)DAT_007D8438, 6, 0, 0, 140, 0, 0, 0, 0);
+    sub_00495A00((int)DAT_007D8424, 6, 0, 0, 144, 0, 0, 0, 0);
+    sub_00495A00((int)DAT_007D8408, 6, 0, 0, 148, 0, 0, 0, 0);
+    sub_00495A00((int)DAT_007D83EC, 6, 0, 0, 152, 0, 0, 0, 0);
+    sub_00495A00((int)DAT_007D83D0, 6, 0, 0, 156, 0, 0, 0, 0);
+    sub_00495A00((int)DAT_007D83C0, 4, 0, 0, 276, 0, 0, 0, 0);
+    sub_00495A00((int)DAT_007D83AC, 6, 0, 0, 160, 0, 0, 0, 0);
+    sub_00495A00((int)DAT_007D8398, 6, 0, 0, 164, 0, 0, 0, 0);
+    sub_00495A00((int)DAT_007D8384, 6, 0, 0, 168, 0, 0, 0, 0);
+    sub_00495A00((int)DAT_007D8370, 2, 0, 0, 172, 0, 0, 0, 0);
+    sub_00495A00((int)DAT_007D8360, 2, 0, 0, 176, 0, 0, 0, 0);
+    sub_00495A00((int)DAT_007D8350, 2, 0, 0, 180, 0, 0, 0, 0);
+    sub_00495A00((int)DAT_007D8340, 2, 0, 0, 184, 0, 0, 0, 0);
+    sub_00495A00((int)DAT_007D8330, 4, 0, 0, 277, 0, 0, 0, 0);
+    sub_00495A00((int)DAT_007D8320, 2, 0, 0, 208, 0, 0, 0, 0);
+    sub_00495A00((int)DAT_007D8310, 2, 0, 0, 212, 0, 0, 0, 0);
+    sub_00495A00((int)DAT_007D8300, 2, 0, 0, 216, 0, 0, 0, 0);
+    sub_00495A00((int)DAT_007D82EC, 6, 0, 0, 200, 0, 0, 0, 0);
+    sub_00495A00((int)DAT_007D82DC, 6, 0, 0, 204, 0, 0, 0, 0);
+    sub_00495A00((int)DAT_007D82CC, 6, 0, 0, 220, 0, 0, 0, 0);
+    sub_00495A00((int)DAT_007D82BC, 6, 0, 0, 196, 0, 0, 0, 0);
+    sub_00495A00((int)DAT_007D82B0, 6, 0, 0, 188, 0, 0, 0, 0);
+    sub_00495A00((int)DAT_007D829C, 6, 0, 0, 192, 0, 0, 0, 0);
+    sub_00495A00((int)DAT_007D828C, 2, 0, 0, 224, 0, 0, 0, 0);
+    sub_00495A00((int)DAT_007D827C, 2, 0, 0, 228, 0, 0, 0, 0);
+    sub_00495A00((int)DAT_007D826C, 2, 0, 0, 232, 0, 0, 0, 0);
+    sub_00495A00((int)DAT_007D825C, 2, 0, 0, 236, 0, 0, 0, 0);
+    sub_00495A00((int)DAT_007D824C, 2, 0, 0, 240, 0, 0, 0, 0);
+    sub_00495A00((int)DAT_007D823C, 2, 0, 0, 244, 0, 0, 0, 0);
+    sub_00495A00((int)DAT_007D822C, 2, 0, 0, 248, 0, 0, 0, 0);
+    sub_00495A00((int)DAT_007D8214, 2, 0, 0, 252, 0, 0, 0, 0);
+    sub_00495A00((int)DAT_007D81FC, 2, 0, 0, 256, 0, 0, 0, 0);
+    sub_00495A00((int)DAT_007D81E4, 2, 0, 0, 260, 0, 0, 0, 0);
+    sub_00495A00((int)DAT_007D81D0, 6, 0, 0, 264, 0, 0, 0, 0);
+    sub_00495A00((int)DAT_007D81B8, 6, 0, 0, 268, 0, 0, 0, 0);
+    sub_00495A00((int)DAT_007D81AC, 2, 0, 0, 272, 0, 0, 0, 0);
+    sub_00495A00((int)DAT_007D8198, 6, 0, 0, 280, 0, 0, 0, 0);
+    sub_00495A00((int)DAT_007D8184, 6, 0, 0, 284, 0, 0, 0, 0);
+    sub_00495A00((int)DAT_007D8168, 6, 0, 0, 292, 0, 0, 0, 0);
+    sub_00495A00((int)DAT_007D814C, 6, 0, 0, 296, 0, 0, 0, 0);
+    sub_00495A00((int)DAT_007D8130, 6, 0, 0, 300, 0, 0, 0, 0);
+    sub_00495A00((int)DAT_007D8114, 6, 0, 0, 304, 0, 0, 0, 0);
+    sub_00495A00((int)DAT_007D80F8, 6, 0, 0, 308, 0, 0, 0, 0);
+    sub_00495A00((int)DAT_007D80DC, 6, 0, 0, 312, 0, 0, 0, 0);
+    sub_00495A00((int)DAT_007D80C8, 6, 0, 0, 316, 0, 0, 0, 0);
+    sub_00495A00((int)DAT_007D80B4, 6, 0, 0, 320, 0, 0, 0, 0);
+    sub_00495A00((int)DAT_007D809C, 4, 0, 0, 288, 0, 0, 0, 0);
+    sub_00495A00((int)DAT_007D8088, 6, 0, 0, 324, 0, 0, 0, 0);
+    sub_00495A00((int)DAT_007D8074, 6, 0, 0, 328, 0, 0, 0, 0);
+    sub_00495A00((int)DAT_007D8060, 6, 0, 0, 332, 0, 0, 0, 0);
+    sub_00495A00((int)DAT_007D8048, 6, 0, 0, 336, 0, 0, 0, 0);
+    sub_00495A00((int)DAT_007D8030, 6, 0, 0, 340, 0, 0, 0, 0);
+    sub_00495A00((int)DAT_007D8018, 6, 0, 0, 344, 0, 0, 0, 0);
+    sub_00495A00((int)DAT_007D8004, 6, 0, 0, 348, 0, 0, 0, 0);
+    sub_00495A00((int)DAT_007D7FF4, 6, 0, 0, 352, 0, 0, 0, 0);
+    sub_00495A00((int)DAT_007D7FE4, 6, 0, 0, 356, 0, 0, 0, 0);
+    sub_00495A00((int)DAT_007D7FD4, 6, 0, 0, 364, 0, 0, 0, 0);
+    sub_00495A00((int)DAT_007D7FC4, 6, 0, 0, 360, 0, 0, 0, 0);
+    void* memory = sub_0043CE20(0x10, 4);
+    Class_00446280* rep = memory ? ((Class_00446280*)memory)->sub_00446280((int)sub_005DFF50) : 0;
+    sub_00492270((int)DAT_007D7FA0, (int)DAT_007D7FB4, (int)DAT_0072FC64, (int)rep, (int)DAT_0072FC64, 2, 2);
+    void* memory2 = sub_0043CE20(0x10, 4);
+    Class_00446280* rep2 = memory2 ? ((Class_00446280*)memory2)->sub_00446280((int)sub_005DFF60) : 0;
+    sub_00492270((int)DAT_007D7F7C, (int)DAT_007D7F90, (int)DAT_0072FC64, (int)rep2, (int)DAT_0072FC64, 2, 2);
+}
+
+// ============================================================================
+// [VERIFIED] sub_005E1170 (0x005E1170, 36 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Script command: when the object is set, passes argument 2 as a number to its method.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_005E1170.cpp --va 0x005E1170 --bin pc --match 'sub_005E1170'
+// bin: pc
+// va: 0x005E1170
+// what: Script command: when the object is set, passes argument 2 as a number to its method.
+// unit: same class as its Xbox twin xb 0x001C9D90; the same text under both PC rows
+// how: the verified source of its Xbox twin with the addresses renamed to the PC ones; the C runtime calls go through the PC import table (__declspec(dllimport))
+// tool: claude-opus-5-5
+
+// Same machine code as sub_00193510 (Proto 0x00193510), which was matched first;
+// its addresses and names were swapped for this function's.
+
+// sub_005E1170 (Proto 0x001C9D90, 35 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    void sub_005E0170(int);
+};
+
+extern "C" __declspec(dllimport) int __cdecl atoi(int);
+
+void __cdecl sub_005E1170(int a1, int a2, int a3)
+{
+    if (a1) {
+        ((Object*)a1)->sub_005E0170(atoi(*(int*)(a3 + 8)));
+    }
 }
 
 // ============================================================================
@@ -134765,6 +141780,210 @@ public:
 void Class_005E6300::sub_005E6300()
 {
     sub_005C4910();
+}
+
+// ============================================================================
+// [VERIFIED] sub_005E6310 (0x005E6310, 85 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Script command PauseMenuPage_Move: argument 1 as a number (0 to 3) picks slot 59, 60, 61 or 62 of the object.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_005E6310.cpp --va 0x005E6310 --bin pc --match 'PauseMenuPage_Move'
+// bin: pc
+// va: 0x005E6310
+// what: Script command PauseMenuPage_Move: argument 1 as a number (0 to 3) picks slot 59, 60, 61 or 62 of the object.
+// unit: same class as its Xbox twin xb 0x001CDFE0; the same text under both PC rows
+// how: the verified source of its Xbox twin with the addresses renamed to the PC ones; the C runtime calls go through the PC import table (__declspec(dllimport))
+// tool: claude-opus-5-5
+
+extern "C" __declspec(dllimport) int __cdecl atoi(const char* text);   // atoi
+class Class_005E6310
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual void vfunc_44();
+    virtual void vfunc_45();
+    virtual void vfunc_46();
+    virtual void vfunc_47();
+    virtual void vfunc_48();
+    virtual void vfunc_49();
+    virtual void vfunc_50();
+    virtual void vfunc_51();
+    virtual void vfunc_52();
+    virtual void vfunc_53();
+    virtual void vfunc_54();
+    virtual void vfunc_55();
+    virtual void vfunc_56();
+    virtual void vfunc_57();
+    virtual void vfunc_58();
+    virtual void vfunc_59();
+    virtual void vfunc_60();
+    virtual void vfunc_61();
+    virtual void vfunc_62();
+};
+
+namespace Script {
+
+void __cdecl PauseMenuPage_Move(Class_005E6310* object, int argc, const char** argv)
+{
+    int move = atoi(argv[2]);
+    if (move == 0) {
+        object->vfunc_59();
+    } else if (move == 1) {
+        object->vfunc_60();
+    } else if (move == 2) {
+        object->vfunc_61();
+    } else if (move == 3) {
+        object->vfunc_62();
+    }
+}
+
+}
+
+// ============================================================================
+// [VERIFIED] sub_005E6370 (0x005E6370, 77 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Script command PauseMenuPage_Action: unless 0x22C1D0 says so, argument 1 as a number picks slot 64 (2), 63 (1) or 65 (0) of the object.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_005E6370.cpp --va 0x005E6370 --bin pc --match 'PauseMenuPage_Action'
+// bin: pc
+// va: 0x005E6370
+// what: Script command PauseMenuPage_Action: unless 0x22C1D0 says so, argument 1 as a number picks slot 64 (2), 63 (1) or 65 (0) of the object.
+// unit: same class as its Xbox twin xb 0x001CE040; the same text under both PC rows
+// how: the verified source of its Xbox twin with the addresses renamed to the PC ones; the C runtime calls go through the PC import table (__declspec(dllimport))
+// tool: claude-opus-5-5
+
+extern "C" __declspec(dllimport) int __cdecl atoi(const char* text);   // atoi
+extern "C" bool __cdecl sub_004F06B0();
+class Class_005E6370
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual void vfunc_44();
+    virtual void vfunc_45();
+    virtual void vfunc_46();
+    virtual void vfunc_47();
+    virtual void vfunc_48();
+    virtual void vfunc_49();
+    virtual void vfunc_50();
+    virtual void vfunc_51();
+    virtual void vfunc_52();
+    virtual void vfunc_53();
+    virtual void vfunc_54();
+    virtual void vfunc_55();
+    virtual void vfunc_56();
+    virtual void vfunc_57();
+    virtual void vfunc_58();
+    virtual void vfunc_59();
+    virtual void vfunc_60();
+    virtual void vfunc_61();
+    virtual void vfunc_62();
+    virtual void vfunc_63();
+    virtual void vfunc_64();
+    virtual void vfunc_65();
+};
+
+namespace Script {
+
+void __cdecl PauseMenuPage_Action(Class_005E6370* object, int argc, const char** argv)
+{
+    if (!sub_004F06B0()) {
+        int action = atoi(argv[2]);
+        if (action == 2) {
+            object->vfunc_64();
+        } else if (action == 1) {
+            object->vfunc_63();
+        } else if (action == 0) {
+            object->vfunc_65();
+        }
+    }
+}
+
 }
 
 // ============================================================================
@@ -136675,6 +143894,38 @@ template <> ConcreteClassRep<EffectsObject>::ConcreteClassRep(const char* name, 
 }
 
 // ============================================================================
+// [VERIFIED] sub_005EB420 (0x005EB420, 46 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Script command InstanceObject_SetStateByIndex: a number from its third text argument and a look-up of its fourth (0x244040) go to 0x1D05A0 of the object.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_005EB420.cpp --va 0x005EB420 --bin pc --match 'InstanceObject_SetStateByIndex'
+// bin: pc
+// va: 0x005EB420
+// what: Script command InstanceObject_SetStateByIndex: a number from its third text argument and a look-up of its fourth (0x244040) go to 0x1D05A0 of the object.
+// unit: same class as its Xbox twin xb 0x001D2840; the same text under both PC rows
+// how: the verified source of its Xbox twin with the addresses renamed to the PC ones; the C runtime calls go through the PC import table (__declspec(dllimport))
+// tool: claude-opus-5-5
+
+extern "C" __declspec(dllimport) int __cdecl atoi(const char* text);     // text to number
+extern "C" int __cdecl sub_006DC230(const char* text, int a2);
+
+class Class_005E9270
+{
+public:
+    void sub_005E9270(int a1, int a2);
+};
+
+namespace Script {
+
+void __cdecl InstanceObject_SetStateByIndex(Class_005E9270* object, int argc, const char** argv)
+{
+    int first = atoi(argv[2]);
+    object->sub_005E9270(first, sub_006DC230(argv[3], 0));
+}
+
+}
+
+// ============================================================================
 // [VERIFIED] sub_005EB450 (0x005EB450, 16 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -138446,6 +145697,38 @@ void Class_005EFB80::sub_005EFB80()
 }
 
 // ============================================================================
+// [VERIFIED] sub_005EFB90 (0x005EFB90, 61 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Registers its fields, then builds a class record and registers it with the script class table.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_005EFB90.cpp --va 0x005EFB90 --bin pc --match 'sub_005EFB90'
+// bin: pc
+// va: 0x005EFB90
+// what: Registers its fields, then builds a class record and registers it with the script class table.
+// unit: same class as its Xbox twin xb 0x001D6CF0; the same text under both PC rows
+// how: written from the PC bytes after the Xbox twin's verified source: on PC the class record is allocated and constructed here and passed to the register call
+// tool: claude-opus-5-5
+
+extern "C" char DAT_0072FC64[];
+extern "C" char DAT_007DAA90[];
+extern "C" char sub_005EE6A0[];
+extern "C" void* __cdecl sub_0043CE20(int size, int align);
+extern "C" void __cdecl sub_00491A30(int, int, int, int, int, int);
+
+class Class_0041FAA0
+{
+public:
+    Class_0041FAA0* sub_0041FAA0(int arg);
+};
+
+void __cdecl sub_005EFB90(void)
+{
+    void* memory = sub_0043CE20(0x10, 4);
+    Class_0041FAA0* rep = memory ? ((Class_0041FAA0*)memory)->sub_0041FAA0((int)sub_005EE6A0) : 0;
+    sub_00491A30((int)DAT_007DAA90, (int)DAT_0072FC64, (int)rep, (int)DAT_0072FC64, 2, 2);
+}
+
+// ============================================================================
 // [VERIFIED] sub_005EFBD0 (0x005EFBD0, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for LocatableSoundObject: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
@@ -138507,6 +145790,49 @@ template <> ConcreteClassRep<LocatableSoundObject>::ConcreteClassRep(const char*
     m_Field18 = 0;
     m_Field28 = 9;
     sub_00495680(this);
+}
+
+// ============================================================================
+// [VERIFIED] sub_005EFC80 (0x005EFC80, 191 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Registers its fields, then builds a class record and registers it with the script class table.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_005EFC80.cpp --va 0x005EFC80 --bin pc --match 'sub_005EFC80'
+// bin: pc
+// va: 0x005EFC80
+// what: Registers its fields, then builds a class record and registers it with the script class table.
+// unit: same class as its Xbox twin xb 0x001D6D50; the same text under both PC rows
+// how: written from the PC bytes after the Xbox twin's verified source: on PC the class record is allocated and constructed here and passed to the register call
+// tool: claude-opus-5-5
+
+extern "C" char DAT_0072FC64[];
+extern "C" char DAT_007DAAE4[];
+extern "C" char DAT_007DAAFC[];
+extern "C" char DAT_007DAB0C[];
+extern "C" char DAT_007DAB1C[];
+extern "C" char DAT_007DAB28[];
+extern "C" char DAT_007DAB34[];
+extern "C" char sub_005E1BB0[];
+extern "C" char sub_005EF7B0[];
+extern "C" void __cdecl sub_00495A00(int, int, int, int, int, int, int, int, int);
+extern "C" void* __cdecl sub_0043CE20(int size, int align);
+extern "C" void __cdecl sub_00492270(int, int, int, int, int, int, int);
+
+class Class_00526A60
+{
+public:
+    Class_00526A60* sub_00526A60(int arg);
+};
+
+void __cdecl sub_005EFC80(void)
+{
+    sub_00495A00((int)DAT_007DAB34, 8, 0, 0, 208, 0, (int)sub_005E1BB0, 0, 0);
+    sub_00495A00((int)DAT_007DAB28, 6, 0, 0, 196, 0, 0, 0, 0);
+    sub_00495A00((int)DAT_007DAB1C, 4, 0, 0, 212, 0, 0, 0, 0);
+    sub_00495A00((int)DAT_007DAB0C, 4, 0, 0, 214, 0, 0, 0, 0);
+    void* memory = sub_0043CE20(0x10, 4);
+    Class_00526A60* rep = memory ? ((Class_00526A60*)memory)->sub_00526A60((int)sub_005EF7B0) : 0;
+    sub_00492270((int)DAT_007DAAE4, (int)DAT_007DAAFC, (int)DAT_0072FC64, (int)rep, (int)DAT_0072FC64, 3, 3);
 }
 
 // ============================================================================
@@ -138688,6 +146014,47 @@ template <> ConcreteClassRep<SoundLocationObject>::ConcreteClassRep(const char* 
 }
 
 // ============================================================================
+// [VERIFIED] sub_005EFF80 (0x005EFF80, 177 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Registers its fields, then builds a class record and registers it with the script class table.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_005EFF80.cpp --va 0x005EFF80 --bin pc --match 'sub_005EFF80'
+// bin: pc
+// va: 0x005EFF80
+// what: Registers its fields, then builds a class record and registers it with the script class table.
+// unit: same class as its Xbox twin xb 0x001D6F40; the same text under both PC rows
+// how: written from the PC bytes after the Xbox twin's verified source: on PC the class record is allocated and constructed here and passed to the register call
+// tool: claude-opus-5-5
+
+extern "C" char DAT_0072FC64[];
+extern "C" char DAT_007DABE4[];
+extern "C" char DAT_007DABF0[];
+extern "C" char DAT_007DABFC[];
+extern "C" char DAT_007DAC08[];
+extern "C" char DAT_007DAC14[];
+extern "C" char sub_005EFEC0[];
+extern "C" void* __cdecl sub_0043CE20(int size, int align);
+extern "C" void __cdecl sub_00491A30(int, int, int, int, int, int);
+extern "C" void __cdecl sub_00495A00(int, int, int, int, int, int, int, int, int);
+
+class Class_004928D0
+{
+public:
+    Class_004928D0* sub_004928D0(int arg);
+};
+
+void __cdecl sub_005EFF80(void)
+{
+    void* memory = sub_0043CE20(0x10, 4);
+    Class_004928D0* rep = memory ? ((Class_004928D0*)memory)->sub_004928D0((int)sub_005EFEC0) : 0;
+    sub_00491A30((int)DAT_007DAC14, (int)DAT_0072FC64, (int)rep, (int)DAT_0072FC64, 1, 1);
+    sub_00495A00((int)DAT_007DAC08, 6, 0, 0, 124, 0, 0, 0, 0);
+    sub_00495A00((int)DAT_007DABFC, 6, 0, 0, 128, 0, 0, 0, 0);
+    sub_00495A00((int)DAT_007DABF0, 8, 0, 0, 132, 0, 0, 0, 0);
+    sub_00495A00((int)DAT_007DABE4, 4, 0, 0, 140, 0, 0, 0, 0);
+}
+
+// ============================================================================
 // [VERIFIED] sub_005F0070 (0x005F0070, 24 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -138822,6 +146189,51 @@ template <> CScript::Function1<int, bool >::Function1(void* function) : Register
     m_Field0C = function;
     function = (void*)sub_00446640;          // the return type; the game keeps it in the argument's own slot
     m_Field09 = sub_00488230((Class_005F0140_Type*)&function, 4);
+}
+
+// ============================================================================
+// [VERIFIED] sub_005F01E0 (0x005F01E0, 90 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Class registration for SoundPoiObject: builds its class record and registers it with the script class table.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_005F01E0.cpp --va 0x005F01E0 --bin pc --match 'vfunc_02@?$ConcreteClassRep@VSoundPoiObject@@'
+// bin: pc
+// va: 0x005F01E0
+// what: Class registration for SoundPoiObject: builds its class record and registers it with the script class table.
+// unit: same class as its Xbox twin xb 0x001D7100; the same text under both PC rows
+// how: written from the PC bytes after the Xbox twin's verified source: on PC the class record is allocated and constructed here and passed to the register call
+// tool: claude-opus-5-5
+
+extern "C" char DAT_0072FC64[];
+extern "C" char DAT_007DAC8C[];
+extern "C" char DAT_007DACA0[];
+extern "C" char sub_005F0070[];
+extern "C" void* __cdecl sub_0043CE20(int size, int align);
+extern "C" void __cdecl sub_00491A30(int, int, int, int, int, int);
+extern "C" void __cdecl sub_00495A00(int, int, int, int, int, int, int, int, int);
+
+class Class_005F0140
+{
+public:
+    Class_005F0140* sub_005F0140(int arg);
+};
+
+class SoundPoiObject;
+
+template <class T0> class ConcreteClassRep
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+};
+
+template <> void ConcreteClassRep<SoundPoiObject>::vfunc_02()
+{
+    void* memory = sub_0043CE20(0x10, 4);
+    Class_005F0140* rep = memory ? ((Class_005F0140*)memory)->sub_005F0140((int)sub_005F0070) : 0;
+    sub_00491A30((int)DAT_007DACA0, (int)DAT_0072FC64, (int)rep, (int)DAT_0072FC64, 2, 2);
+    sub_00495A00((int)DAT_007DAC8C, 8, 0, 0, 136, 0, 0, 0, 0);
 }
 
 // ============================================================================
@@ -139141,6 +146553,50 @@ void __cdecl sub_005F0760(int a1, int a2, int a3)
 }
 
 // ============================================================================
+// [VERIFIED] sub_005F0780 (0x005F0780, 48 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Script command TapeTrackLibrary_GetTrack: asks slot 1 of the part at +0x40 of the object for argument 1 as a number; returns +0x10 of the answer, or 0.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_005F0780.cpp --va 0x005F0780 --bin pc --match 'TapeTrackLibrary_GetTrack'
+// bin: pc
+// va: 0x005F0780
+// what: Script command TapeTrackLibrary_GetTrack: asks slot 1 of the part at +0x40 of the object for argument 1 as a number; returns +0x10 of the answer, or 0.
+// unit: same class as its Xbox twin xb 0x001D75D0; the same text under both PC rows
+// how: the verified source of its Xbox twin with the addresses renamed to the PC ones; the C runtime calls go through the PC import table (__declspec(dllimport))
+// tool: claude-opus-5-5
+
+extern "C" __declspec(dllimport) int __cdecl atoi(const char* text);   // atoi
+struct Class_001D75D0_Track
+{
+    char m_pad00[0x10];
+    int m_Field10;   // +0x10
+};
+class Class_001D75D0_Part
+{
+public:
+    virtual void vfunc_00();
+    virtual Class_001D75D0_Track* vfunc_01(int index);
+};
+struct Class_005F0780
+{
+    char m_pad00[0x40];
+    Class_001D75D0_Part m_Field40;   // +0x40
+};
+
+namespace Script {
+
+int __cdecl TapeTrackLibrary_GetTrack(Class_005F0780* object, int argc, const char** argv)
+{
+    Class_001D75D0_Track* track = object->m_Field40.vfunc_01(atoi(argv[2]));
+    if (track) {
+        return track->m_Field10;
+    }
+    return 0;
+}
+
+}
+
+// ============================================================================
 // [VERIFIED] sub_005F07B0 (0x005F07B0, 53 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 1 external relocation(s) unchecked
 // What it does: Script command TapeTrackLibrary_GetTrackIndex: finds the TapeTrack argument 1 names and returns what slot 2 of the part at +0x40 of the object answers for it.
@@ -139191,6 +146647,50 @@ int __cdecl TapeTrackLibrary_GetTrackIndex(Class_005F07B0* object, int argc, con
     ScriptObject* found = FindByName(argv[2]);
     TapeTrack* track = dynamic_cast<TapeTrack*>(found);
     return object->m_Field40.vfunc_02(track);
+}
+
+}
+
+// ============================================================================
+// [VERIFIED] sub_005F07F0 (0x005F07F0, 48 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Script command TapeMixTape_GetTrack: asks slot 1 of the part at +0x20 of the object for argument 1 as a number; returns +0x10 of the answer, or 0.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_005F07F0.cpp --va 0x005F07F0 --bin pc --match 'TapeMixTape_GetTrack'
+// bin: pc
+// va: 0x005F07F0
+// what: Script command TapeMixTape_GetTrack: asks slot 1 of the part at +0x20 of the object for argument 1 as a number; returns +0x10 of the answer, or 0.
+// unit: same class as its Xbox twin xb 0x001D7640; the same text under both PC rows
+// how: the verified source of its Xbox twin with the addresses renamed to the PC ones; the C runtime calls go through the PC import table (__declspec(dllimport))
+// tool: claude-opus-5-5
+
+extern "C" __declspec(dllimport) int __cdecl atoi(const char* text);   // atoi
+struct Class_001D7640_Track
+{
+    char m_pad00[0x10];
+    int m_Field10;   // +0x10
+};
+class Class_001D7640_Part
+{
+public:
+    virtual void vfunc_00();
+    virtual Class_001D7640_Track* vfunc_01(int index);
+};
+struct Class_005F07F0
+{
+    char m_pad00[0x20];
+    Class_001D7640_Part m_Field20;   // +0x20
+};
+
+namespace Script {
+
+int __cdecl TapeMixTape_GetTrack(Class_005F07F0* object, int argc, const char** argv)
+{
+    Class_001D7640_Track* track = object->m_Field20.vfunc_01(atoi(argv[2]));
+    if (track) {
+        return track->m_Field10;
+    }
+    return 0;
 }
 
 }
@@ -142177,6 +149677,84 @@ template <> ConcreteClassRep<PropSpawnObject>::ConcreteClassRep(const char* name
 }
 
 // ============================================================================
+// [VERIFIED] sub_005FEFA0 (0x005FEFA0, 431 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Registers its fields, then builds a class record and registers it with the script class table.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_005FEFA0.cpp --va 0x005FEFA0 --bin pc --match 'sub_005FEFA0'
+// bin: pc
+// va: 0x005FEFA0
+// what: Registers its fields, then builds a class record and registers it with the script class table.
+// unit: same class as its Xbox twin xb 0x001E5A70; the same text under both PC rows
+// how: written from the PC bytes after the Xbox twin's verified source: on PC the class record is allocated and constructed here and passed to the register call
+// tool: claude-opus-5-5
+
+extern "C" char DAT_0072FC64[];
+extern "C" char DAT_007DB67C[];
+extern "C" char DAT_007DB68C[];
+extern "C" char DAT_007DB698[];
+extern "C" char DAT_007DB6A8[];
+extern "C" char DAT_007DB6B4[];
+extern "C" char DAT_007DB6C4[];
+extern "C" char DAT_007DB6D4[];
+extern "C" char DAT_007DB6E0[];
+extern "C" char DAT_007DB6EC[];
+extern "C" char DAT_007DB6F4[];
+extern "C" char DAT_007DB700[];
+extern "C" char DAT_007DB710[];
+extern "C" char DAT_007DB724[];
+extern "C" char DAT_007DB730[];
+extern "C" char sub_005FD1E0[];
+extern "C" char sub_005FDA50[];
+extern "C" char sub_005FDAD0[];
+extern "C" char sub_005FEE00[];
+extern "C" char sub_005FEE40[];
+extern "C" char sub_005FEE60[];
+extern "C" char sub_005FEE80[];
+extern "C" void __cdecl sub_00495A00(int, int, int, int, int, int, int, int, int);
+extern "C" void* __cdecl sub_0043CE20(int size, int align);
+extern "C" void __cdecl sub_00492270(int, int, int, int, int, int, int);
+
+class Class_00446280
+{
+public:
+    Class_00446280* sub_00446280(int arg);
+};
+
+class Class_00446B20
+{
+public:
+    Class_00446B20* sub_00446B20(int arg);
+};
+
+class Class_005885F0
+{
+public:
+    Class_005885F0* sub_005885F0(int arg);
+};
+
+void __cdecl sub_005FEFA0(void)
+{
+    sub_00495A00((int)DAT_007DB730, 8, 0, 0, 120, 0, 0, 0, 0);
+    sub_00495A00((int)DAT_007DB724, 8, 0, 0, 128, 0, 0, 0, 0);
+    sub_00495A00((int)DAT_007DB710, 8, 0, 0, 124, 0, 0, 0, 0);
+    sub_00495A00((int)DAT_007DB700, 2, 0, 0, 132, 0, 0, 0, 0);
+    sub_00495A00((int)DAT_007DB6F4, 6, 0, 0, 136, 0, 0, 0, 0);
+    sub_00495A00((int)DAT_007DB6EC, 8, 0, 0, 0, 0, 0, (int)sub_005FEE00, 0);
+    sub_00495A00((int)DAT_007DB6E0, 8, 0, 0, 0, 0, 0, (int)sub_005FEE40, (int)sub_005FEE60);
+    sub_00495A00((int)DAT_007DB6D4, 8, 0, 0, 0, 0, 0, (int)sub_005FEE80, 0);
+    void* memory = sub_0043CE20(0x10, 4);
+    Class_00446280* rep = memory ? ((Class_00446280*)memory)->sub_00446280((int)sub_005FDAD0) : 0;
+    sub_00492270((int)DAT_007DB6B4, (int)DAT_007DB6C4, (int)DAT_0072FC64, (int)rep, (int)DAT_0072FC64, 2, 2);
+    void* memory2 = sub_0043CE20(0x10, 4);
+    Class_00446B20* rep2 = memory2 ? ((Class_00446B20*)memory2)->sub_00446B20((int)sub_005FDA50) : 0;
+    sub_00492270((int)DAT_007DB698, (int)DAT_007DB6A8, (int)DAT_0072FC64, (int)rep2, (int)DAT_0072FC64, 3, 3);
+    void* memory3 = sub_0043CE20(0x10, 4);
+    Class_005885F0* rep3 = memory3 ? ((Class_005885F0*)memory3)->sub_005885F0((int)sub_005FD1E0) : 0;
+    sub_00492270((int)DAT_007DB67C, (int)DAT_007DB68C, (int)DAT_0072FC64, (int)rep3, (int)DAT_0072FC64, 2, 2);
+}
+
+// ============================================================================
 // [VERIFIED] sub_005FF200 (0x005FF200, 92 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -144233,6 +151811,257 @@ template <> CScript::Method5<void, int, int, int, int, int >::Method5(void* func
 }
 
 // ============================================================================
+// [VERIFIED] sub_00601CA0 (0x00601CA0, 355 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Registers its fields, then builds a class record and registers it with the script class table.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00601CA0.cpp --va 0x00601CA0 --bin pc --match 'sub_00601CA0'
+// bin: pc
+// va: 0x00601CA0
+// what: Registers its fields, then builds a class record and registers it with the script class table.
+// unit: same class as its Xbox twin xb 0x001E7C70; the same text under both PC rows
+// how: written from the PC bytes after the Xbox twin's verified source: on PC the class record is allocated and constructed here and passed to the register call
+// tool: claude-opus-5-5
+
+extern "C" char DAT_0072FC64[];
+extern "C" char DAT_007DC938[];
+extern "C" char DAT_007DC944[];
+extern "C" char DAT_007DC954[];
+extern "C" char DAT_007DC964[];
+extern "C" char DAT_007DC978[];
+extern "C" char DAT_007DC984[];
+extern "C" char DAT_007DC994[];
+extern "C" char DAT_007DC9A4[];
+extern "C" char DAT_007DC9B0[];
+extern "C" char DAT_007DC9BC[];
+extern "C" char DAT_007DC9C8[];
+extern "C" char sub_004E8520[];
+extern "C" char sub_005F23C0[];
+extern "C" char sub_005FF260[];
+extern "C" char sub_005FF280[];
+extern "C" char sub_005FF2A0[];
+extern "C" char sub_005FF2C0[];
+extern "C" char sub_005FF2E0[];
+extern "C" char sub_005FF300[];
+extern "C" char sub_005FF320[];
+extern "C" char sub_005FF340[];
+extern "C" char sub_005FF360[];
+extern "C" char sub_005FF380[];
+extern "C" char sub_006044A0[];
+extern "C" char sub_00604510[];
+extern "C" void* __cdecl sub_0043CE20(int size, int align);
+extern "C" void __cdecl sub_00492270(int, int, int, int, int, int, int);
+extern "C" void __cdecl sub_00495A00(int, int, int, int, int, int, int, int, int);
+
+class Class_00446B20
+{
+public:
+    Class_00446B20* sub_00446B20(int arg);
+};
+
+class Class_005885F0
+{
+public:
+    Class_005885F0* sub_005885F0(int arg);
+};
+
+void __cdecl sub_00601CA0(void)
+{
+    void* memory = sub_0043CE20(0x10, 4);
+    Class_00446B20* rep = memory ? ((Class_00446B20*)memory)->sub_00446B20((int)sub_004E8520) : 0;
+    sub_00492270((int)DAT_007DC9BC, (int)DAT_007DC9C8, (int)DAT_0072FC64, (int)rep, (int)DAT_0072FC64, 3, 3);
+    void* memory2 = sub_0043CE20(0x10, 4);
+    Class_005885F0* rep2 = memory2 ? ((Class_005885F0*)memory2)->sub_005885F0((int)sub_005F23C0) : 0;
+    sub_00492270((int)DAT_007DC9A4, (int)DAT_007DC9B0, (int)DAT_0072FC64, (int)rep2, (int)DAT_0072FC64, 2, 2);
+    sub_00495A00((int)DAT_007DC994, 4, 0, 0, 0, 0, 0, (int)sub_005FF2A0, (int)sub_005FF2C0);
+    sub_00495A00((int)DAT_007DC984, 4, 0, 0, 0, 0, 0, (int)sub_005FF2E0, (int)sub_005FF300);
+    sub_00495A00((int)DAT_007DC978, 4, 0, 0, 0, 0, 0, (int)sub_005FF260, (int)sub_005FF280);
+    sub_00495A00((int)DAT_007DC964, 4, 0, 0, 0, 0, 0, (int)sub_005FF320, (int)sub_005FF340);
+    sub_00495A00((int)DAT_007DC954, 4, 0, 0, 0, 0, 0, (int)sub_005FF360, (int)sub_005FF380);
+    sub_00495A00((int)DAT_007DC944, 0, 0, 0, 0, 0, 0, (int)sub_006044A0, (int)sub_00604510);
+    sub_00495A00((int)DAT_007DC938, 1, 0, 0, 116, 0, 0, 0, 0);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00601E10 (0x00601E10, 369 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Registers its fields, then builds a class record and registers it with the script class table.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00601E10.cpp --va 0x00601E10 --bin pc --match 'sub_00601E10'
+// bin: pc
+// va: 0x00601E10
+// what: Registers its fields, then builds a class record and registers it with the script class table.
+// unit: same class as its Xbox twin xb 0x001E7DA0; the same text under both PC rows
+// how: written from the PC bytes after the Xbox twin's verified source: on PC the class record is allocated and constructed here and passed to the register call
+// tool: claude-opus-5-5
+
+extern "C" char DAT_0072FC64[];
+extern "C" char DAT_007DC9D4[];
+extern "C" char DAT_007DC9E8[];
+extern "C" char DAT_007DCA08[];
+extern "C" char DAT_007DCA1C[];
+extern "C" char DAT_007DCA34[];
+extern "C" char DAT_007DCA48[];
+extern "C" char DAT_007DCA60[];
+extern "C" char DAT_007DCA74[];
+extern "C" char DAT_007DCA8C[];
+extern "C" char DAT_007DCAA0[];
+extern "C" char DAT_007DCAB4[];
+extern "C" char DAT_007DCAC4[];
+extern "C" char sub_005F8F00[];
+extern "C" char sub_005F8F20[];
+extern "C" char sub_005F8F30[];
+extern "C" char sub_005F9210[];
+extern "C" char sub_0068D5E0[];
+extern "C" void __cdecl sub_00495A00(int, int, int, int, int, int, int, int, int);
+extern "C" void* __cdecl sub_0043CE20(int size, int align);
+extern "C" void __cdecl sub_00492270(int, int, int, int, int, int, int);
+
+class Class_004467F0
+{
+public:
+    Class_004467F0* sub_004467F0(int arg);
+};
+
+class Class_00446B20
+{
+public:
+    Class_00446B20* sub_00446B20(int arg);
+};
+
+class Class_005885F0
+{
+public:
+    Class_005885F0* sub_005885F0(int arg);
+};
+
+void __cdecl sub_00601E10(void)
+{
+    sub_00495A00((int)DAT_007DCAC4, 2, 0, 0, 76, 0, 0, 0, 0);
+    sub_00495A00((int)DAT_007DCAB4, 2, 0, 0, 80, 0, 0, 0, 0);
+    void* memory = sub_0043CE20(0x10, 4);
+    Class_004467F0* rep = memory ? ((Class_004467F0*)memory)->sub_004467F0((int)sub_005F9210) : 0;
+    sub_00492270((int)DAT_007DCA8C, (int)DAT_007DCAA0, (int)DAT_0072FC64, (int)rep, (int)DAT_0072FC64, 2, 2);
+    void* memory2 = sub_0043CE20(0x10, 4);
+    Class_004467F0* rep2 = memory2 ? ((Class_004467F0*)memory2)->sub_004467F0((int)sub_0068D5E0) : 0;
+    sub_00492270((int)DAT_007DCA60, (int)DAT_007DCA74, (int)DAT_0072FC64, (int)rep2, (int)DAT_0072FC64, 2, 2);
+    void* memory3 = sub_0043CE20(0x10, 4);
+    Class_00446B20* rep3 = memory3 ? ((Class_00446B20*)memory3)->sub_00446B20((int)sub_005F8F00) : 0;
+    sub_00492270((int)DAT_007DCA34, (int)DAT_007DCA48, (int)DAT_0072FC64, (int)rep3, (int)DAT_0072FC64, 3, 3);
+    void* memory4 = sub_0043CE20(0x10, 4);
+    Class_005885F0* rep4 = memory4 ? ((Class_005885F0*)memory4)->sub_005885F0((int)sub_005F8F20) : 0;
+    sub_00492270((int)DAT_007DCA08, (int)DAT_007DCA1C, (int)DAT_0072FC64, (int)rep4, (int)DAT_0072FC64, 2, 2);
+    void* memory5 = sub_0043CE20(0x10, 4);
+    Class_00446B20* rep5 = memory5 ? ((Class_00446B20*)memory5)->sub_00446B20((int)sub_005F8F30) : 0;
+    sub_00492270((int)DAT_007DC9D4, (int)DAT_007DC9E8, (int)DAT_0072FC64, (int)rep5, (int)DAT_0072FC64, 3, 3);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00602010 (0x00602010, 432 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Registers its fields, then builds a class record and registers it with the script class table.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00602010.cpp --va 0x00602010 --bin pc --match 'sub_00602010'
+// bin: pc
+// va: 0x00602010
+// what: Registers its fields, then builds a class record and registers it with the script class table.
+// unit: same class as its Xbox twin xb 0x001E7E90; the same text under both PC rows
+// how: written from the PC bytes after the Xbox twin's verified source: on PC the class record is allocated and constructed here and passed to the register call
+// tool: claude-opus-5-5
+
+extern "C" char DAT_0072FC64[];
+extern "C" char DAT_007DCB38[];
+extern "C" char DAT_007DCB64[];
+extern "C" char DAT_007DCB74[];
+extern "C" char DAT_007DCB84[];
+extern "C" char DAT_007DCB9C[];
+extern "C" char DAT_007DCBAC[];
+extern "C" char DAT_007DCBB4[];
+extern "C" char DAT_007DCBC4[];
+extern "C" char DAT_007DCBD0[];
+extern "C" char DAT_007DCBDC[];
+extern "C" char DAT_007DCBE8[];
+extern "C" char DAT_007DCBF4[];
+extern "C" char DAT_007DCC00[];
+extern "C" char DAT_007DCC14[];
+extern "C" char sub_005FE800[];
+extern "C" char sub_005FEAC0[];
+extern "C" void __cdecl sub_00495A00(int, int, int, int, int, int, int, int, int);
+extern "C" void* __cdecl sub_0043CE20(int size, int align);
+extern "C" void __cdecl sub_00492270(int, int, int, int, int, int, int);
+
+class Class_00446280
+{
+public:
+    Class_00446280* sub_00446280(int arg);
+};
+
+void __cdecl sub_00602010(void)
+{
+    sub_00495A00((int)DAT_007DCC14, 8, 0, 0, 180, 0, 0, 0, 0);
+    sub_00495A00((int)DAT_007DCC00, 8, 0, 0, 184, 0, 0, 0, 0);
+    sub_00495A00((int)DAT_007DCBF4, 8, 0, 0, 188, 0, 0, 0, 0);
+    sub_00495A00((int)DAT_007DCBE8, 8, 0, 0, 192, 0, 0, 0, 0);
+    sub_00495A00((int)DAT_007DCBDC, 8, 0, 0, 196, 0, 0, 0, 0);
+    sub_00495A00((int)DAT_007DCBD0, 0, 0, 0, 200, 0, 0, 0, 0);
+    sub_00495A00((int)DAT_007DCBC4, 0, 0, 0, 201, 0, 0, 0, 0);
+    sub_00495A00((int)DAT_007DCBB4, 2, 0, 0, 176, 0, 0, 0, 0);
+    sub_00495A00((int)DAT_007DCBAC, 6, 0, 0, 168, 0, 0, 0, 0);
+    sub_00495A00((int)DAT_007DCB9C, 6, 0, 0, 164, 0, 0, 0, 0);
+    sub_00495A00((int)DAT_007DCB84, 6, 0, 0, 160, 0, 0, 0, 0);
+    sub_00495A00((int)DAT_007DCB74, 8, 0, 0, 0, 0, 0, (int)sub_005FEAC0, 0);
+    void* memory = sub_0043CE20(0x10, 4);
+    Class_00446280* rep = memory ? ((Class_00446280*)memory)->sub_00446280((int)sub_005FE800) : 0;
+    sub_00492270((int)DAT_007DCB38, (int)DAT_007DCB64, (int)DAT_0072FC64, (int)rep, (int)DAT_0072FC64, 2, 2);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00602280 (0x00602280, 76 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Class registration for DealerSpawnObject: builds its class record and registers it with the script class table.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00602280.cpp --va 0x00602280 --bin pc --match 'vfunc_02@?$ConcreteClassRep@VDealerSpawnObject@@'
+// bin: pc
+// va: 0x00602280
+// what: Class registration for DealerSpawnObject: builds its class record and registers it with the script class table.
+// unit: same class as its Xbox twin xb 0x001E81E0; the same text under both PC rows
+// how: written from the PC bytes after the Xbox twin's verified source: on PC the class record is allocated and constructed here and passed to the register call
+// tool: claude-opus-5-5
+
+extern "C" char DAT_0072FC64[];
+extern "C" char DAT_007DCCA0[];
+extern "C" char DAT_007DCCB4[];
+extern "C" char DAT_0082BC2C[];
+extern "C" int DAT_0082BF68;
+extern "C" char sub_005F7C80[];
+extern "C" void* __cdecl sub_0043CE20(int size, int align);
+extern "C" void __cdecl sub_00492270(int, int, int, int, int, int, int);
+
+class Class_00523020
+{
+public:
+    Class_00523020* sub_00523020(int arg);
+};
+
+class DealerSpawnObject;
+
+template <class T0> class ConcreteClassRep
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+};
+
+template <> void ConcreteClassRep<DealerSpawnObject>::vfunc_02()
+{
+    DAT_0082BF68 = (int)DAT_0082BC2C;
+    void* memory = sub_0043CE20(0x10, 4);
+    Class_00523020* rep = memory ? ((Class_00523020*)memory)->sub_00523020((int)sub_005F7C80) : 0;
+    sub_00492270((int)DAT_007DCCA0, (int)DAT_007DCCB4, (int)DAT_0072FC64, (int)rep, (int)DAT_0072FC64, 3, 3);
+}
+
+// ============================================================================
 // [VERIFIED] sub_00602420 (0x00602420, 31 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Returns whether its second argument is non-zero and equals the entry with the given index in the array at +0x90.
@@ -145701,6 +153530,155 @@ template <> CScript::Method3<void, const char*, bool, bool >::Method3(void* func
 }
 
 // ============================================================================
+// [VERIFIED] sub_00608390 (0x00608390, 103 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Constructor of CScript::Method3<void, int, int, int >: 3 arguments, function at +0x0C, return-type code at +0x09.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00608390.cpp --va 0x00608390 --bin pc --match '??0?$'
+// bin: pc
+// va: 0x00608390
+// what: Constructor of CScript::Method3<void, int, int, int >: 3 arguments, function at +0x0C, return-type code at +0x09.
+// unit: CScript::Method3<...>::Method3; the class names are the game's own type information (vtable 0x00741A8C)
+// tool: claude-fable-5-2
+
+// A function that stands for a type: it returns its own address, and 0x00488230 turns it into a one-letter code.
+typedef void* (__cdecl* Class_00608390_Type)();
+void* __cdecl sub_0041F6C0();
+unsigned char __cdecl sub_00488230(Class_00608390_Type* type, int a2);
+
+namespace CScript
+{
+class RegisteredFunction
+{
+public:
+    RegisteredFunction(int count);      // 0x00488200
+    virtual ~RegisteredFunction();      // 0x00487F00: this constructor's unwind function goes there
+    int m_Field04;                      // +0x04
+    unsigned char m_Field08;            // +0x08  the number of arguments
+    unsigned char m_Field09;            // +0x09  the return type's code
+    unsigned char m_Field0A;            // +0x0A
+};
+
+template <class T0, class T1, class T2, class T3> class Method3 : public RegisteredFunction
+{
+public:
+    Method3(void* function);
+    void* m_Field0C;                    // +0x0C  the function this record calls
+};
+}
+
+template <> CScript::Method3<void, int, int, int >::Method3(void* function) : RegisteredFunction(3)
+{
+    m_Field0C = function;
+    function = (void*)sub_0041F6C0;          // the return type; the game keeps it in the argument's own slot
+    m_Field09 = sub_00488230((Class_00608390_Type*)&function, 0);
+}
+
+// ============================================================================
+// [VERIFIED] sub_006084B0 (0x006084B0, 493 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Registers its fields, then builds a class record and registers it with the script class table.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_006084B0.cpp --va 0x006084B0 --bin pc --match 'sub_006084B0'
+// bin: pc
+// va: 0x006084B0
+// what: Registers its fields, then builds a class record and registers it with the script class table.
+// unit: same class as its Xbox twin xb 0x001EDF40; the same text under both PC rows
+// how: written from the PC bytes after the Xbox twin's verified source: on PC the class record is allocated and constructed here and passed to the register call
+// tool: claude-opus-5-5
+
+extern "C" char DAT_0072FC64[];
+extern "C" char DAT_007DD040[];
+extern "C" char DAT_007DD050[];
+extern "C" char DAT_007DD064[];
+extern "C" char DAT_007DD074[];
+extern "C" char DAT_007DD084[];
+extern "C" char DAT_007DD094[];
+extern "C" char DAT_007DD0A8[];
+extern "C" char DAT_007DD0B8[];
+extern "C" char DAT_007DD0C4[];
+extern "C" char DAT_007DD0D4[];
+extern "C" char DAT_007DD0DC[];
+extern "C" char DAT_007DD0EC[];
+extern "C" char DAT_007DD0F4[];
+extern "C" char DAT_007DD104[];
+extern "C" char DAT_007DD110[];
+extern "C" char DAT_007DD11C[];
+extern "C" char sub_00606100[];
+extern "C" char sub_00606110[];
+extern "C" char sub_00606230[];
+extern "C" char sub_00606240[];
+extern "C" char sub_00606260[];
+extern "C" char sub_00606720[];
+extern "C" char sub_006069F0[];
+extern "C" void __cdecl sub_00495A00(int, int, int, int, int, int, int, int, int);
+extern "C" void* __cdecl sub_0043CE20(int size, int align);
+extern "C" void __cdecl sub_00492270(int, int, int, int, int, int, int);
+
+class Class_005885F0
+{
+public:
+    Class_005885F0* sub_005885F0(int arg);
+};
+
+class Class_00523020
+{
+public:
+    Class_00523020* sub_00523020(int arg);
+};
+
+class Class_00446280
+{
+public:
+    Class_00446280* sub_00446280(int arg);
+};
+
+class Class_006082E0
+{
+public:
+    Class_006082E0* sub_006082E0(int arg);
+};
+
+class Class_00588760
+{
+public:
+    Class_00588760* sub_00588760(int arg);
+};
+
+class Class_00608390
+{
+public:
+    Class_00608390* sub_00608390(int arg);
+};
+
+void __cdecl sub_006084B0(void)
+{
+    sub_00495A00((int)DAT_007DD11C, 6, 0, 0, 32, 0, 0, 0, 0);
+    sub_00495A00((int)DAT_007DD110, 8, 0, 0, 36, 0, 0, 0, 0);
+    void* memory = sub_0043CE20(0x10, 4);
+    Class_005885F0* rep = memory ? ((Class_005885F0*)memory)->sub_005885F0((int)sub_00606100) : 0;
+    sub_00492270((int)DAT_007DD0F4, (int)DAT_007DD104, (int)DAT_0072FC64, (int)rep, (int)DAT_0072FC64, 2, 2);
+    void* memory2 = sub_0043CE20(0x10, 4);
+    Class_00523020* rep2 = memory2 ? ((Class_00523020*)memory2)->sub_00523020((int)sub_00606260) : 0;
+    sub_00492270((int)DAT_007DD0DC, (int)DAT_007DD0EC, (int)DAT_0072FC64, (int)rep2, (int)DAT_0072FC64, 3, 3);
+    void* memory3 = sub_0043CE20(0x10, 4);
+    Class_00446280* rep3 = memory3 ? ((Class_00446280*)memory3)->sub_00446280((int)sub_00606240) : 0;
+    sub_00492270((int)DAT_007DD0C4, (int)DAT_007DD0D4, (int)DAT_0072FC64, (int)rep3, (int)DAT_0072FC64, 2, 2);
+    void* memory4 = sub_0043CE20(0x10, 4);
+    Class_006082E0* rep4 = memory4 ? ((Class_006082E0*)memory4)->sub_006082E0((int)sub_00606720) : 0;
+    sub_00492270((int)DAT_007DD0A8, (int)DAT_007DD0B8, (int)DAT_0072FC64, (int)rep4, (int)DAT_0072FC64, 4, 5);
+    void* memory5 = sub_0043CE20(0x10, 4);
+    Class_00588760* rep5 = memory5 ? ((Class_00588760*)memory5)->sub_00588760((int)sub_00606110) : 0;
+    sub_00492270((int)DAT_007DD084, (int)DAT_007DD094, (int)DAT_0072FC64, (int)rep5, (int)DAT_0072FC64, 3, 3);
+    void* memory6 = sub_0043CE20(0x10, 4);
+    Class_00608390* rep6 = memory6 ? ((Class_00608390*)memory6)->sub_00608390((int)sub_006069F0) : 0;
+    sub_00492270((int)DAT_007DD064, (int)DAT_007DD074, (int)DAT_0072FC64, (int)rep6, (int)DAT_0072FC64, 5, 5);
+    void* memory7 = sub_0043CE20(0x10, 4);
+    Class_00446280* rep7 = memory7 ? ((Class_00446280*)memory7)->sub_00446280((int)sub_00606230) : 0;
+    sub_00492270((int)DAT_007DD040, (int)DAT_007DD050, (int)DAT_0072FC64, (int)rep7, (int)DAT_0072FC64, 2, 2);
+}
+
+// ============================================================================
 // [VERIFIED] sub_006086D0 (0x006086D0, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for StatePropBehaviourTemplate: stores its name, sets type byte +0x28 to 9 and adds it to the class list (0x00495680).
@@ -146766,6 +154744,44 @@ template <> ConcreteClassRep<WeaponPickup>::ConcreteClassRep(const char* name, i
     m_Field18 = 0;
     m_Field28 = 9;
     sub_00495680(this);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00609320 (0x00609320, 127 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Registers its fields, then builds a class record and registers it with the script class table.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00609320.cpp --va 0x00609320 --bin pc --match 'sub_00609320'
+// bin: pc
+// va: 0x00609320
+// what: Registers its fields, then builds a class record and registers it with the script class table.
+// unit: same class as its Xbox twin xb 0x001EE8E0; the same text under both PC rows
+// how: written from the PC bytes after the Xbox twin's verified source: on PC the class record is allocated and constructed here and passed to the register call
+// tool: claude-opus-5-5
+
+extern "C" char DAT_0072FC64[];
+extern "C" char DAT_007DD72C[];
+extern "C" char DAT_007DD73C[];
+extern "C" char DAT_007DD748[];
+extern "C" char DAT_007DD75C[];
+extern "C" char sub_004477A0[];
+extern "C" void __cdecl sub_00495A00(int, int, int, int, int, int, int, int, int);
+extern "C" void* __cdecl sub_0043CE20(int size, int align);
+extern "C" void __cdecl sub_00492270(int, int, int, int, int, int, int);
+
+class Class_00446280
+{
+public:
+    Class_00446280* sub_00446280(int arg);
+};
+
+void __cdecl sub_00609320(void)
+{
+    sub_00495A00((int)DAT_007DD75C, 4, 0, 0, 300, 0, 0, 0, 0);
+    sub_00495A00((int)DAT_007DD748, 4, 0, 0, 301, 0, 0, 0, 0);
+    void* memory = sub_0043CE20(0x10, 4);
+    Class_00446280* rep = memory ? ((Class_00446280*)memory)->sub_00446280((int)sub_004477A0) : 0;
+    sub_00492270((int)DAT_007DD72C, (int)DAT_007DD73C, (int)DAT_0072FC64, (int)rep, (int)DAT_0072FC64, 2, 2);
 }
 
 // ============================================================================
@@ -150850,6 +158866,44 @@ void Class_00615420::sub_00615420()
 }
 
 // ============================================================================
+// [VERIFIED] sub_00615440 (0x00615440, 88 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Sets up a new CharacterTunablesObject for the script system: the script object part from the two values given, then its block of settings at +0x20.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00615440.cpp --va 0x00615440 --bin pc --match '??0CharacterTunablesObject@'
+// bin: pc
+// va: 0x00615440
+// what: Sets up a new CharacterTunablesObject for the script system: the script object part from the two values given, then its block of settings at +0x20.
+// unit: the constructor of CharacterTunablesObject; class names are the game's own type information (vtable 0x0075EDBC)
+// tool: claude-fable-5-2
+
+class ScriptObject
+{
+public:
+    ScriptObject(int a1, int a2);     // 0x00444D00
+    virtual ~ScriptObject();          // 0x00445550
+    char m_Pad04[0x1C];
+};
+
+// The settings the object holds. The class has no type information; it is named for its constructor, 0x0040E880.
+struct Class_0040E880
+{
+    Class_0040E880();
+    int m_Field00;
+};
+
+class CharacterTunablesObject : public ::ScriptObject
+{
+public:
+    CharacterTunablesObject(int a1, int a2);
+    Class_0040E880 m_Field20;      // +0x20
+};
+
+CharacterTunablesObject::CharacterTunablesObject(int a1, int a2) : ScriptObject(a1, a2)
+{
+}
+
+// ============================================================================
 // [VERIFIED] sub_006154B0 (0x006154B0, 82 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Destructor of CharacterTunablesObject: runs the destructor of the member at +0x20 (0x005E1BB0), then that of its base ScriptObject.
@@ -154318,6 +162372,44 @@ void Class_0061C0A0::sub_0061C0A0()
 }
 
 // ============================================================================
+// [VERIFIED] sub_0061C0C0 (0x0061C0C0, 88 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Sets up a new BoatPitchClampProperties for the script system: the script object part from the two values given, then its block of settings at +0x20.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0061C0C0.cpp --va 0x0061C0C0 --bin pc --match '??0BoatPitchClampProperties@'
+// bin: pc
+// va: 0x0061C0C0
+// what: Sets up a new BoatPitchClampProperties for the script system: the script object part from the two values given, then its block of settings at +0x20.
+// unit: the constructor of BoatPitchClampProperties; class names are the game's own type information (vtable 0x0076003C)
+// tool: claude-fable-5-2
+
+class ScriptObject
+{
+public:
+    ScriptObject(int a1, int a2);     // 0x00444D00
+    virtual ~ScriptObject();          // 0x00445550
+    char m_Pad04[0x1C];
+};
+
+// The settings the object holds. The class has no type information; it is named for its constructor, 0x004C4BB0.
+struct Class_004C4BB0
+{
+    Class_004C4BB0();
+    int m_Field00;
+};
+
+class BoatPitchClampProperties : public ::ScriptObject
+{
+public:
+    BoatPitchClampProperties(int a1, int a2);
+    Class_004C4BB0 m_Field20;      // +0x20
+};
+
+BoatPitchClampProperties::BoatPitchClampProperties(int a1, int a2) : ScriptObject(a1, a2)
+{
+}
+
+// ============================================================================
 // [VERIFIED] sub_0061C170 (0x0061C170, 126 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // What it does: Looks a name up, casts the object to the wanted type, stores it, and returns the address 0x20 bytes into it.
@@ -157637,6 +165729,48 @@ template <> ConcreteClassRep<VehicleInWaterProperties>::ConcreteClassRep(const c
     m_Field18 = 0;
     m_Field28 = 9;
     sub_00495680(this);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00622990 (0x00622990, 176 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Registers its fields, then builds a class record and registers it with the script class table.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00622990.cpp --va 0x00622990 --bin pc --match 'sub_00622990'
+// bin: pc
+// va: 0x00622990
+// what: Registers its fields, then builds a class record and registers it with the script class table.
+// unit: same class as its Xbox twin xb 0x00206600; the same text under both PC rows
+// how: written from the PC bytes after the Xbox twin's verified source: on PC the class record is allocated and constructed here and passed to the register call
+// tool: claude-opus-5-5
+
+extern "C" char DAT_0072FC64[];
+extern "C" char DAT_007E41CC[];
+extern "C" char DAT_007E41F4[];
+extern "C" char DAT_007E4200[];
+extern "C" char DAT_007E4210[];
+extern "C" char DAT_007E4224[];
+extern "C" char DAT_007E4234[];
+extern "C" char sub_0062A9D0[];
+extern "C" void __cdecl sub_00495A00(int, int, int, int, int, int, int, int, int);
+extern "C" void* __cdecl sub_0043CE20(int size, int align);
+extern "C" void __cdecl sub_00492270(int, int, int, int, int, int, int);
+
+class Class_00446C20
+{
+public:
+    Class_00446C20* sub_00446C20(int arg);
+};
+
+void __cdecl sub_00622990(void)
+{
+    sub_00495A00((int)DAT_007E4234, 6, 0, 0, 40, 0, 0, 0, 0);
+    sub_00495A00((int)DAT_007E4224, 8, 0, 0, 48, 0, 0, 0, 0);
+    sub_00495A00((int)DAT_007E4210, 6, 0, 0, 44, 0, 0, 0, 0);
+    sub_00495A00((int)DAT_007E4200, 8, 0, 0, 52, 0, 0, 0, 0);
+    void* memory = sub_0043CE20(0x10, 4);
+    Class_00446C20* rep = memory ? ((Class_00446C20*)memory)->sub_00446C20((int)sub_0062A9D0) : 0;
+    sub_00492270((int)DAT_007E41CC, (int)DAT_007E41F4, (int)DAT_0072FC64, (int)rep, (int)DAT_0072FC64, 3, 3);
 }
 
 // ============================================================================
@@ -162477,6 +170611,44 @@ Class_00629DB0* Class_00629DB0::sub_00629DB0(int a1, int a2)
 }
 
 // ============================================================================
+// [VERIFIED] sub_00629E90 (0x00629E90, 88 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Sets up a new VehicleTargetingLocatorProperties for the script system: the script object part from the two values given, then its block of settings at +0x20.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00629E90.cpp --va 0x00629E90 --bin pc --match '??0VehicleTargetingLocatorProperties@'
+// bin: pc
+// va: 0x00629E90
+// what: Sets up a new VehicleTargetingLocatorProperties for the script system: the script object part from the two values given, then its block of settings at +0x20.
+// unit: the constructor of VehicleTargetingLocatorProperties; class names are the game's own type information (vtable 0x007613F4)
+// tool: claude-fable-5-2
+
+class ScriptObject
+{
+public:
+    ScriptObject(int a1, int a2);     // 0x00444D00
+    virtual ~ScriptObject();          // 0x00445550
+    char m_Pad04[0x1C];
+};
+
+// The settings the object holds. The class has no type information; it is named for its constructor, 0x004CCA10.
+struct Class_004CCA10
+{
+    Class_004CCA10();
+    int m_Field00;
+};
+
+class VehicleTargetingLocatorProperties : public ::ScriptObject
+{
+public:
+    VehicleTargetingLocatorProperties(int a1, int a2);
+    Class_004CCA10 m_Field20;      // +0x20
+};
+
+VehicleTargetingLocatorProperties::VehicleTargetingLocatorProperties(int a1, int a2) : ScriptObject(a1, a2)
+{
+}
+
+// ============================================================================
 // [VERIFIED] sub_00629F00 (0x00629F00, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -162555,6 +170727,44 @@ VehicleArtTemplate::~VehicleArtTemplate()
 }
 
 // ============================================================================
+// [VERIFIED] sub_0062A4B0 (0x0062A4B0, 88 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Sets up a new VehicleDamageTransmitProperties for the script system: the script object part from the two values given, then its block of settings at +0x20.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0062A4B0.cpp --va 0x0062A4B0 --bin pc --match '??0VehicleDamageTransmitProperties@'
+// bin: pc
+// va: 0x0062A4B0
+// what: Sets up a new VehicleDamageTransmitProperties for the script system: the script object part from the two values given, then its block of settings at +0x20.
+// unit: the constructor of VehicleDamageTransmitProperties; class names are the game's own type information (vtable 0x007614EC)
+// tool: claude-fable-5-2
+
+class ScriptObject
+{
+public:
+    ScriptObject(int a1, int a2);     // 0x00444D00
+    virtual ~ScriptObject();          // 0x00445550
+    char m_Pad04[0x1C];
+};
+
+// The settings the object holds. The class has no type information; it is named for its constructor, 0x004CC710.
+struct Class_004CC710
+{
+    Class_004CC710();
+    int m_Field00;
+};
+
+class VehicleDamageTransmitProperties : public ::ScriptObject
+{
+public:
+    VehicleDamageTransmitProperties(int a1, int a2);
+    Class_004CC710 m_Field20;      // +0x20
+};
+
+VehicleDamageTransmitProperties::VehicleDamageTransmitProperties(int a1, int a2) : ScriptObject(a1, a2)
+{
+}
+
+// ============================================================================
 // [VERIFIED] sub_0062A520 (0x0062A520, 82 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Destructor of VehicleDamageTransmitProperties: runs the destructor of the member at +0x20 (0x005E1BB0), then that of its base ScriptObject.
@@ -162588,6 +170798,44 @@ public:
 };
 
 VehicleDamageTransmitProperties::~VehicleDamageTransmitProperties()
+{
+}
+
+// ============================================================================
+// [VERIFIED] sub_0062A580 (0x0062A580, 88 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Sets up a new VehicleDamagePropagationProperties for the script system: the script object part from the two values given, then its block of settings at +0x20.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0062A580.cpp --va 0x0062A580 --bin pc --match '??0VehicleDamagePropagationProperties@'
+// bin: pc
+// va: 0x0062A580
+// what: Sets up a new VehicleDamagePropagationProperties for the script system: the script object part from the two values given, then its block of settings at +0x20.
+// unit: the constructor of VehicleDamagePropagationProperties; class names are the game's own type information (vtable 0x00761564)
+// tool: claude-fable-5-2
+
+class ScriptObject
+{
+public:
+    ScriptObject(int a1, int a2);     // 0x00444D00
+    virtual ~ScriptObject();          // 0x00445550
+    char m_Pad04[0x1C];
+};
+
+// The settings the object holds. The class has no type information; it is named for its constructor, 0x004CFE80.
+struct Class_004CFE80
+{
+    Class_004CFE80();
+    int m_Field00;
+};
+
+class VehicleDamagePropagationProperties : public ::ScriptObject
+{
+public:
+    VehicleDamagePropagationProperties(int a1, int a2);
+    Class_004CFE80 m_Field20;      // +0x20
+};
+
+VehicleDamagePropagationProperties::VehicleDamagePropagationProperties(int a1, int a2) : ScriptObject(a1, a2)
 {
 }
 
@@ -162661,6 +170909,44 @@ Class_0062A670* Class_0062A670::sub_0062A670(int a1, int a2)
 }
 
 // ============================================================================
+// [VERIFIED] sub_0062A760 (0x0062A760, 88 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Sets up a new VehicleMaterialProperties for the script system: the script object part from the two values given, then its block of settings at +0x20.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0062A760.cpp --va 0x0062A760 --bin pc --match '??0VehicleMaterialProperties@'
+// bin: pc
+// va: 0x0062A760
+// what: Sets up a new VehicleMaterialProperties for the script system: the script object part from the two values given, then its block of settings at +0x20.
+// unit: the constructor of VehicleMaterialProperties; class names are the game's own type information (vtable 0x007616E4)
+// tool: claude-fable-5-2
+
+class ScriptObject
+{
+public:
+    ScriptObject(int a1, int a2);     // 0x00444D00
+    virtual ~ScriptObject();          // 0x00445550
+    char m_Pad04[0x1C];
+};
+
+// The settings the object holds. The class has no type information; it is named for its constructor, 0x004CC5B0.
+struct Class_004CC5B0
+{
+    Class_004CC5B0();
+    int m_Field00;
+};
+
+class VehicleMaterialProperties : public ::ScriptObject
+{
+public:
+    VehicleMaterialProperties(int a1, int a2);
+    Class_004CC5B0 m_Field20;      // +0x20
+};
+
+VehicleMaterialProperties::VehicleMaterialProperties(int a1, int a2) : ScriptObject(a1, a2)
+{
+}
+
+// ============================================================================
 // [VERIFIED] sub_0062A7D0 (0x0062A7D0, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -162684,6 +170970,44 @@ void Class_0062A7D0::sub_0062A7D0()
 {
     m_Field00 = (int)DAT_007616E4;
     sub_00445550();
+}
+
+// ============================================================================
+// [VERIFIED] sub_0062A800 (0x0062A800, 88 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Sets up a new VehicleSimpleThrustProperties for the script system: the script object part from the two values given, then its block of settings at +0x20.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0062A800.cpp --va 0x0062A800 --bin pc --match '??0VehicleSimpleThrustProperties@'
+// bin: pc
+// va: 0x0062A800
+// what: Sets up a new VehicleSimpleThrustProperties for the script system: the script object part from the two values given, then its block of settings at +0x20.
+// unit: the constructor of VehicleSimpleThrustProperties; class names are the game's own type information (vtable 0x0076175C)
+// tool: claude-fable-5-2
+
+class ScriptObject
+{
+public:
+    ScriptObject(int a1, int a2);     // 0x00444D00
+    virtual ~ScriptObject();          // 0x00445550
+    char m_Pad04[0x1C];
+};
+
+// The settings the object holds. The class has no type information; it is named for its constructor, 0x004CD3E0.
+struct Class_004CD3E0
+{
+    Class_004CD3E0();
+    int m_Field00;
+};
+
+class VehicleSimpleThrustProperties : public ::ScriptObject
+{
+public:
+    VehicleSimpleThrustProperties(int a1, int a2);
+    Class_004CD3E0 m_Field20;      // +0x20
+};
+
+VehicleSimpleThrustProperties::VehicleSimpleThrustProperties(int a1, int a2) : ScriptObject(a1, a2)
+{
 }
 
 // ============================================================================
@@ -162713,6 +171037,44 @@ void Class_0062A870::sub_0062A870()
 }
 
 // ============================================================================
+// [VERIFIED] sub_0062A8A0 (0x0062A8A0, 88 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Sets up a new VehicleDestroyPhysicsProperties for the script system: the script object part from the two values given, then its block of settings at +0x20.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0062A8A0.cpp --va 0x0062A8A0 --bin pc --match '??0VehicleDestroyPhysicsProperties@'
+// bin: pc
+// va: 0x0062A8A0
+// what: Sets up a new VehicleDestroyPhysicsProperties for the script system: the script object part from the two values given, then its block of settings at +0x20.
+// unit: the constructor of VehicleDestroyPhysicsProperties; class names are the game's own type information (vtable 0x007617D4)
+// tool: claude-fable-5-2
+
+class ScriptObject
+{
+public:
+    ScriptObject(int a1, int a2);     // 0x00444D00
+    virtual ~ScriptObject();          // 0x00445550
+    char m_Pad04[0x1C];
+};
+
+// The settings the object holds. The class has no type information; it is named for its constructor, 0x004CCB30.
+struct Class_004CCB30
+{
+    Class_004CCB30();
+    int m_Field00;
+};
+
+class VehicleDestroyPhysicsProperties : public ::ScriptObject
+{
+public:
+    VehicleDestroyPhysicsProperties(int a1, int a2);
+    Class_004CCB30 m_Field20;      // +0x20
+};
+
+VehicleDestroyPhysicsProperties::VehicleDestroyPhysicsProperties(int a1, int a2) : ScriptObject(a1, a2)
+{
+}
+
+// ============================================================================
 // [VERIFIED] sub_0062A910 (0x0062A910, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -162739,6 +171101,44 @@ void Class_0062A910::sub_0062A910()
 }
 
 // ============================================================================
+// [VERIFIED] sub_0062A940 (0x0062A940, 88 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Sets up a new VehicleSuspensionProperties for the script system: the script object part from the two values given, then its block of settings at +0x20.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0062A940.cpp --va 0x0062A940 --bin pc --match '??0VehicleSuspensionProperties@'
+// bin: pc
+// va: 0x0062A940
+// what: Sets up a new VehicleSuspensionProperties for the script system: the script object part from the two values given, then its block of settings at +0x20.
+// unit: the constructor of VehicleSuspensionProperties; class names are the game's own type information (vtable 0x0076184C)
+// tool: claude-fable-5-2
+
+class ScriptObject
+{
+public:
+    ScriptObject(int a1, int a2);     // 0x00444D00
+    virtual ~ScriptObject();          // 0x00445550
+    char m_Pad04[0x1C];
+};
+
+// The settings the object holds. The class has no type information; it is named for its constructor, 0x004CCAB0.
+struct Class_004CCAB0
+{
+    Class_004CCAB0();
+    int m_Field00;
+};
+
+class VehicleSuspensionProperties : public ::ScriptObject
+{
+public:
+    VehicleSuspensionProperties(int a1, int a2);
+    Class_004CCAB0 m_Field20;      // +0x20
+};
+
+VehicleSuspensionProperties::VehicleSuspensionProperties(int a1, int a2) : ScriptObject(a1, a2)
+{
+}
+
+// ============================================================================
 // [VERIFIED] sub_0062A9D0 (0x0062A9D0, 8 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -162762,6 +171162,44 @@ public:
 void Class_0062A9D0::sub_0062A9D0()
 {
     ((Object*)(int)this + 32)->sub_004CD250();
+}
+
+// ============================================================================
+// [VERIFIED] sub_0062A9E0 (0x0062A9E0, 88 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Sets up a new VehicleSinkingProperties for the script system: the script object part from the two values given, then its block of settings at +0x20.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0062A9E0.cpp --va 0x0062A9E0 --bin pc --match '??0VehicleSinkingProperties@'
+// bin: pc
+// va: 0x0062A9E0
+// what: Sets up a new VehicleSinkingProperties for the script system: the script object part from the two values given, then its block of settings at +0x20.
+// unit: the constructor of VehicleSinkingProperties; class names are the game's own type information (vtable 0x007618C4)
+// tool: claude-fable-5-2
+
+class ScriptObject
+{
+public:
+    ScriptObject(int a1, int a2);     // 0x00444D00
+    virtual ~ScriptObject();          // 0x00445550
+    char m_Pad04[0x1C];
+};
+
+// The settings the object holds. The class has no type information; it is named for its constructor, 0x004CFD50.
+struct Class_004CFD50
+{
+    Class_004CFD50();
+    int m_Field00;
+};
+
+class VehicleSinkingProperties : public ::ScriptObject
+{
+public:
+    VehicleSinkingProperties(int a1, int a2);
+    Class_004CFD50 m_Field20;      // +0x20
+};
+
+VehicleSinkingProperties::VehicleSinkingProperties(int a1, int a2) : ScriptObject(a1, a2)
+{
 }
 
 // ============================================================================
@@ -163032,6 +171470,44 @@ void Class_0062B0E0::sub_0062B0E0()
 }
 
 // ============================================================================
+// [VERIFIED] sub_0062B140 (0x0062B140, 88 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Sets up a new VehicleFlappingPhysicsProperties for the script system: the script object part from the two values given, then its block of settings at +0x20.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0062B140.cpp --va 0x0062B140 --bin pc --match '??0VehicleFlappingPhysicsProperties@'
+// bin: pc
+// va: 0x0062B140
+// what: Sets up a new VehicleFlappingPhysicsProperties for the script system: the script object part from the two values given, then its block of settings at +0x20.
+// unit: the constructor of VehicleFlappingPhysicsProperties; class names are the game's own type information (vtable 0x00761C24)
+// tool: claude-fable-5-2
+
+class ScriptObject
+{
+public:
+    ScriptObject(int a1, int a2);     // 0x00444D00
+    virtual ~ScriptObject();          // 0x00445550
+    char m_Pad04[0x1C];
+};
+
+// The settings the object holds. The class has no type information; it is named for its constructor, 0x004CD8C0.
+struct Class_004CD8C0
+{
+    Class_004CD8C0();
+    int m_Field00;
+};
+
+class VehicleFlappingPhysicsProperties : public ::ScriptObject
+{
+public:
+    VehicleFlappingPhysicsProperties(int a1, int a2);
+    Class_004CD8C0 m_Field20;      // +0x20
+};
+
+VehicleFlappingPhysicsProperties::VehicleFlappingPhysicsProperties(int a1, int a2) : ScriptObject(a1, a2)
+{
+}
+
+// ============================================================================
 // [VERIFIED] sub_0062B1B0 (0x0062B1B0, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -163227,6 +171703,44 @@ void Class_0062B590::sub_0062B590()
 {
     m_Field00 = (int)DAT_00761F2C;
     sub_00619F60();
+}
+
+// ============================================================================
+// [VERIFIED] sub_0062B610 (0x0062B610, 88 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Sets up a new VehicleZoneDamageProperties for the script system: the script object part from the two values given, then its block of settings at +0x20.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0062B610.cpp --va 0x0062B610 --bin pc --match '??0VehicleZoneDamageProperties@'
+// bin: pc
+// va: 0x0062B610
+// what: Sets up a new VehicleZoneDamageProperties for the script system: the script object part from the two values given, then its block of settings at +0x20.
+// unit: the constructor of VehicleZoneDamageProperties; class names are the game's own type information (vtable 0x00761FB4)
+// tool: claude-fable-5-2
+
+class ScriptObject
+{
+public:
+    ScriptObject(int a1, int a2);     // 0x00444D00
+    virtual ~ScriptObject();          // 0x00445550
+    char m_Pad04[0x1C];
+};
+
+// The settings the object holds. The class has no type information; it is named for its constructor, 0x004C98B0.
+struct Class_004C98B0
+{
+    Class_004C98B0();
+    int m_Field00;
+};
+
+class VehicleZoneDamageProperties : public ::ScriptObject
+{
+public:
+    VehicleZoneDamageProperties(int a1, int a2);
+    Class_004C98B0 m_Field20;      // +0x20
+};
+
+VehicleZoneDamageProperties::VehicleZoneDamageProperties(int a1, int a2) : ScriptObject(a1, a2)
+{
 }
 
 // ============================================================================
@@ -163538,6 +172052,44 @@ int Class_0062CCD0::sub_0062CCD0(int a1, int a2)
 }
 
 // ============================================================================
+// [VERIFIED] sub_0062D130 (0x0062D130, 88 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Sets up a new VehicleControllerTemplate for the script system: the script object part from the two values given, then its block of settings at +0x20.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0062D130.cpp --va 0x0062D130 --bin pc --match '??0VehicleControllerTemplate@'
+// bin: pc
+// va: 0x0062D130
+// what: Sets up a new VehicleControllerTemplate for the script system: the script object part from the two values given, then its block of settings at +0x20.
+// unit: the constructor of VehicleControllerTemplate; class names are the game's own type information (vtable 0x007623A4)
+// tool: claude-fable-5-2
+
+class ScriptObject
+{
+public:
+    ScriptObject(int a1, int a2);     // 0x00444D00
+    virtual ~ScriptObject();          // 0x00445550
+    char m_Pad04[0x1C];
+};
+
+// The settings the object holds. The class has no type information; it is named for its constructor, 0x004CC630.
+struct Class_004CC630
+{
+    Class_004CC630();
+    int m_Field00;
+};
+
+class VehicleControllerTemplate : public ::ScriptObject
+{
+public:
+    VehicleControllerTemplate(int a1, int a2);
+    Class_004CC630 m_Field20;      // +0x20
+};
+
+VehicleControllerTemplate::VehicleControllerTemplate(int a1, int a2) : ScriptObject(a1, a2)
+{
+}
+
+// ============================================================================
 // [VERIFIED] sub_0062D1A0 (0x0062D1A0, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -163666,6 +172218,44 @@ VehicleDamageProperties::~VehicleDamageProperties()
 }
 
 // ============================================================================
+// [VERIFIED] sub_0062D2B0 (0x0062D2B0, 88 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Sets up a new VehicleParticleTriggerProperties for the script system: the script object part from the two values given, then its block of settings at +0x20.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0062D2B0.cpp --va 0x0062D2B0 --bin pc --match '??0VehicleParticleTriggerProperties@'
+// bin: pc
+// va: 0x0062D2B0
+// what: Sets up a new VehicleParticleTriggerProperties for the script system: the script object part from the two values given, then its block of settings at +0x20.
+// unit: the constructor of VehicleParticleTriggerProperties; class names are the game's own type information (vtable 0x0076250C)
+// tool: claude-fable-5-2
+
+class ScriptObject
+{
+public:
+    ScriptObject(int a1, int a2);     // 0x00444D00
+    virtual ~ScriptObject();          // 0x00445550
+    char m_Pad04[0x1C];
+};
+
+// The settings the object holds. The class has no type information; it is named for its constructor, 0x004CF4E0.
+struct Class_004CF4E0
+{
+    Class_004CF4E0();
+    int m_Field00;
+};
+
+class VehicleParticleTriggerProperties : public ::ScriptObject
+{
+public:
+    VehicleParticleTriggerProperties(int a1, int a2);
+    Class_004CF4E0 m_Field20;      // +0x20
+};
+
+VehicleParticleTriggerProperties::VehicleParticleTriggerProperties(int a1, int a2) : ScriptObject(a1, a2)
+{
+}
+
+// ============================================================================
 // [VERIFIED] sub_0062D320 (0x0062D320, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -163729,6 +172319,44 @@ VehicleDamageEffectProperties::~VehicleDamageEffectProperties()
 }
 
 // ============================================================================
+// [VERIFIED] sub_0062D3C0 (0x0062D3C0, 88 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Sets up a new VehicleKamikazeProperties for the script system: the script object part from the two values given, then its block of settings at +0x20.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0062D3C0.cpp --va 0x0062D3C0 --bin pc --match '??0VehicleKamikazeProperties@'
+// bin: pc
+// va: 0x0062D3C0
+// what: Sets up a new VehicleKamikazeProperties for the script system: the script object part from the two values given, then its block of settings at +0x20.
+// unit: the constructor of VehicleKamikazeProperties; class names are the game's own type information (vtable 0x007625FC)
+// tool: claude-fable-5-2
+
+class ScriptObject
+{
+public:
+    ScriptObject(int a1, int a2);     // 0x00444D00
+    virtual ~ScriptObject();          // 0x00445550
+    char m_Pad04[0x1C];
+};
+
+// The settings the object holds. The class has no type information; it is named for its constructor, 0x004CC9D0.
+struct Class_004CC9D0
+{
+    Class_004CC9D0();
+    int m_Field00;
+};
+
+class VehicleKamikazeProperties : public ::ScriptObject
+{
+public:
+    VehicleKamikazeProperties(int a1, int a2);
+    Class_004CC9D0 m_Field20;      // +0x20
+};
+
+VehicleKamikazeProperties::VehicleKamikazeProperties(int a1, int a2) : ScriptObject(a1, a2)
+{
+}
+
+// ============================================================================
 // [VERIFIED] sub_0062D430 (0x0062D430, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -163755,6 +172383,44 @@ void Class_0062D430::sub_0062D430()
 }
 
 // ============================================================================
+// [VERIFIED] sub_0062D460 (0x0062D460, 88 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Sets up a new VehicleDamageScaleProperties for the script system: the script object part from the two values given, then its block of settings at +0x20.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0062D460.cpp --va 0x0062D460 --bin pc --match '??0VehicleDamageScaleProperties@'
+// bin: pc
+// va: 0x0062D460
+// what: Sets up a new VehicleDamageScaleProperties for the script system: the script object part from the two values given, then its block of settings at +0x20.
+// unit: the constructor of VehicleDamageScaleProperties; class names are the game's own type information (vtable 0x00762674)
+// tool: claude-fable-5-2
+
+class ScriptObject
+{
+public:
+    ScriptObject(int a1, int a2);     // 0x00444D00
+    virtual ~ScriptObject();          // 0x00445550
+    char m_Pad04[0x1C];
+};
+
+// The settings the object holds. The class has no type information; it is named for its constructor, 0x004CCA90.
+struct Class_004CCA90
+{
+    Class_004CCA90();
+    int m_Field00;
+};
+
+class VehicleDamageScaleProperties : public ::ScriptObject
+{
+public:
+    VehicleDamageScaleProperties(int a1, int a2);
+    Class_004CCA90 m_Field20;      // +0x20
+};
+
+VehicleDamageScaleProperties::VehicleDamageScaleProperties(int a1, int a2) : ScriptObject(a1, a2)
+{
+}
+
+// ============================================================================
 // [VERIFIED] sub_0062D4D0 (0x0062D4D0, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -163778,6 +172444,44 @@ void Class_0062D4D0::sub_0062D4D0()
 {
     m_Field00 = (int)DAT_00762674;
     sub_00445550();
+}
+
+// ============================================================================
+// [VERIFIED] sub_0062D4E0 (0x0062D4E0, 88 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Sets up a new VehicleCollisionImpulseScaleProperties for the script system: the script object part from two values, then its settings at +0x20.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0062D4E0.cpp --va 0x0062D4E0 --bin pc --match '??0VehicleCollisionImpulseScaleProperties@'
+// bin: pc
+// va: 0x0062D4E0
+// what: Sets up a new VehicleCollisionImpulseScaleProperties for the script system: the script object part from two values, then its settings at +0x20.
+// unit: the constructor of VehicleCollisionImpulseScaleProperties; class names are the game's own type information (vtable 0x007626EC)
+// tool: claude-fable-5-2
+
+class ScriptObject
+{
+public:
+    ScriptObject(int a1, int a2);     // 0x00444D00
+    virtual ~ScriptObject();          // 0x00445550
+    char m_Pad04[0x1C];
+};
+
+// The settings the object holds. The class has no type information; it is named for its constructor, 0x004CF510.
+struct Class_004CF510
+{
+    Class_004CF510();
+    int m_Field00;
+};
+
+class VehicleCollisionImpulseScaleProperties : public ::ScriptObject
+{
+public:
+    VehicleCollisionImpulseScaleProperties(int a1, int a2);
+    Class_004CF510 m_Field20;      // +0x20
+};
+
+VehicleCollisionImpulseScaleProperties::VehicleCollisionImpulseScaleProperties(int a1, int a2) : ScriptObject(a1, a2)
+{
 }
 
 // ============================================================================
@@ -163908,6 +172612,44 @@ void Class_0062D5E0::sub_0062D5E0()
 {
     m_Field00 = (int)DAT_007628CC;
     sub_00445550();
+}
+
+// ============================================================================
+// [VERIFIED] sub_0062D600 (0x0062D600, 88 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Sets up a new VehicleDirtAccumulationProperties for the script system: the script object part from the two values given, then its block of settings at +0x20.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0062D600.cpp --va 0x0062D600 --bin pc --match '??0VehicleDirtAccumulationProperties@'
+// bin: pc
+// va: 0x0062D600
+// what: Sets up a new VehicleDirtAccumulationProperties for the script system: the script object part from the two values given, then its block of settings at +0x20.
+// unit: the constructor of VehicleDirtAccumulationProperties; class names are the game's own type information (vtable 0x00762944)
+// tool: claude-fable-5-2
+
+class ScriptObject
+{
+public:
+    ScriptObject(int a1, int a2);     // 0x00444D00
+    virtual ~ScriptObject();          // 0x00445550
+    char m_Pad04[0x1C];
+};
+
+// The settings the object holds. The class has no type information; it is named for its constructor, 0x004CCD50.
+struct Class_004CCD50
+{
+    Class_004CCD50();
+    int m_Field00;
+};
+
+class VehicleDirtAccumulationProperties : public ::ScriptObject
+{
+public:
+    VehicleDirtAccumulationProperties(int a1, int a2);
+    Class_004CCD50 m_Field20;      // +0x20
+};
+
+VehicleDirtAccumulationProperties::VehicleDirtAccumulationProperties(int a1, int a2) : ScriptObject(a1, a2)
+{
 }
 
 // ============================================================================
@@ -164954,6 +173696,82 @@ void Class_0062F830::sub_0062F830()
 }
 
 // ============================================================================
+// [VERIFIED] sub_0062F840 (0x0062F840, 88 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Sets up a new WheelPlayerControlProperties for the script system: the script object part from the two values given, then its block of settings at +0x20.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0062F840.cpp --va 0x0062F840 --bin pc --match '??0WheelPlayerControlProperties@'
+// bin: pc
+// va: 0x0062F840
+// what: Sets up a new WheelPlayerControlProperties for the script system: the script object part from the two values given, then its block of settings at +0x20.
+// unit: the constructor of WheelPlayerControlProperties; class names are the game's own type information (vtable 0x0076301C)
+// tool: claude-fable-5-2
+
+class ScriptObject
+{
+public:
+    ScriptObject(int a1, int a2);     // 0x00444D00
+    virtual ~ScriptObject();          // 0x00445550
+    char m_Pad04[0x1C];
+};
+
+// The settings the object holds. The class has no type information; it is named for its constructor, 0x004E5780.
+struct Class_004E5780
+{
+    Class_004E5780();
+    int m_Field00;
+};
+
+class WheelPlayerControlProperties : public ::ScriptObject
+{
+public:
+    WheelPlayerControlProperties(int a1, int a2);
+    Class_004E5780 m_Field20;      // +0x20
+};
+
+WheelPlayerControlProperties::WheelPlayerControlProperties(int a1, int a2) : ScriptObject(a1, a2)
+{
+}
+
+// ============================================================================
+// [VERIFIED] sub_0062F8D0 (0x0062F8D0, 88 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Sets up a new WheeledVehicleCrashedPhysicsProperties for the script system: the script object part from two values, then its settings at +0x20.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0062F8D0.cpp --va 0x0062F8D0 --bin pc --match '??0WheeledVehicleCrashedPhysicsProperties@'
+// bin: pc
+// va: 0x0062F8D0
+// what: Sets up a new WheeledVehicleCrashedPhysicsProperties for the script system: the script object part from two values, then its settings at +0x20.
+// unit: the constructor of WheeledVehicleCrashedPhysicsProperties; class names are the game's own type information (vtable 0x00763094)
+// tool: claude-fable-5-2
+
+class ScriptObject
+{
+public:
+    ScriptObject(int a1, int a2);     // 0x00444D00
+    virtual ~ScriptObject();          // 0x00445550
+    char m_Pad04[0x1C];
+};
+
+// The settings the object holds. The class has no type information; it is named for its constructor, 0x004E3FC0.
+struct Class_004E3FC0
+{
+    Class_004E3FC0();
+    int m_Field00;
+};
+
+class WheeledVehicleCrashedPhysicsProperties : public ::ScriptObject
+{
+public:
+    WheeledVehicleCrashedPhysicsProperties(int a1, int a2);
+    Class_004E3FC0 m_Field20;      // +0x20
+};
+
+WheeledVehicleCrashedPhysicsProperties::WheeledVehicleCrashedPhysicsProperties(int a1, int a2) : ScriptObject(a1, a2)
+{
+}
+
+// ============================================================================
 // [VERIFIED] sub_0062F9E0 (0x0062F9E0, 126 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -165955,6 +174773,44 @@ template <> ConcreteClassRep<RoomTriggerObject>::ConcreteClassRep(const char* na
     m_Field18 = 0;
     m_Field28 = 9;
     sub_00495680(this);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00631580 (0x00631580, 121 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Registers its fields, then builds a class record and registers it with the script class table.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00631580.cpp --va 0x00631580 --bin pc --match 'sub_00631580'
+// bin: pc
+// va: 0x00631580
+// what: Registers its fields, then builds a class record and registers it with the script class table.
+// unit: same class as its Xbox twin xb 0x002129F0; the same text under both PC rows
+// how: written from the PC bytes after the Xbox twin's verified source: on PC the class record is allocated and constructed here and passed to the register call
+// tool: claude-opus-5-5
+
+extern "C" char DAT_0072FC64[];
+extern "C" char DAT_007E9A28[];
+extern "C" char DAT_007E9A3C[];
+extern "C" char DAT_007E9A50[];
+extern "C" char DAT_007E9A60[];
+extern "C" char sub_006312E0[];
+extern "C" void __cdecl sub_00495A00(int, int, int, int, int, int, int, int, int);
+extern "C" void* __cdecl sub_0043CE20(int size, int align);
+extern "C" void __cdecl sub_00492270(int, int, int, int, int, int, int);
+
+class Class_00446B20
+{
+public:
+    Class_00446B20* sub_00446B20(int arg);
+};
+
+void __cdecl sub_00631580(void)
+{
+    sub_00495A00((int)DAT_007E9A60, 8, 0, 0, 36, 0, 0, 0, 0);
+    sub_00495A00((int)DAT_007E9A50, 8, 0, 0, 40, 0, 0, 0, 0);
+    void* memory = sub_0043CE20(0x10, 4);
+    Class_00446B20* rep = memory ? ((Class_00446B20*)memory)->sub_00446B20((int)sub_006312E0) : 0;
+    sub_00492270((int)DAT_007E9A28, (int)DAT_007E9A3C, (int)DAT_0072FC64, (int)rep, (int)DAT_0072FC64, 3, 3);
 }
 
 // ============================================================================
@@ -167360,6 +176216,48 @@ void __cdecl VehicleObject_SetHornEnabled(Class_00217470_00216070* object, int a
 }
 
 // ============================================================================
+// [VERIFIED] sub_00635460 (0x00635460, 74 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Script command VehicleObject_SetHealthOnZone: argument 1 as a number, when not negative, and argument 2 as a float go to 0xAB750 of what 0x217470 gives.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00635460.cpp --va 0x00635460 --bin pc --match 'VehicleObject_SetHealthOnZone'
+// bin: pc
+// va: 0x00635460
+// what: Script command VehicleObject_SetHealthOnZone: argument 1 as a number, when not negative, and argument 2 as a float go to 0xAB750 of what 0x217470 gives.
+// unit: same class as its Xbox twin xb 0x002160A0; the same text under both PC rows
+// how: the verified source of its Xbox twin with the addresses renamed to the PC ones; the C runtime calls go through the PC import table (__declspec(dllimport))
+// tool: claude-opus-5-5
+
+extern "C" __declspec(dllimport) int __cdecl atoi(const char* text);   // atoi
+extern "C" double __cdecl sub_004C0880(const char* text);   // text to number
+class Class_004D0F80
+{
+public:
+    void sub_004D0F80(int zone, float health);
+};
+class Class_00217470_002160A0
+{
+public:
+    Class_004D0F80* sub_00636740();
+};
+
+namespace Script {
+
+void __cdecl VehicleObject_SetHealthOnZone(Class_00217470_002160A0* object, int argc, const char** argv)
+{
+    int zone = atoi(argv[2]);
+    if (zone >= 0) {
+        Class_004D0F80* damage = object->sub_00636740();
+        if (damage) {
+            float health = (float)sub_004C0880(argv[3]);
+            damage->sub_004D0F80(zone, health);
+        }
+    }
+}
+
+}
+
+// ============================================================================
 // [VERIFIED] sub_006354B0 (0x006354B0, 16 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -167963,6 +176861,200 @@ template <> CScript::Method5<ScriptObject*, math::Vector, const char*, const cha
     m_Field0C = function;
     function = (void*)sub_00447790;          // the return type; the game keeps it in the argument's own slot
     m_Field09 = sub_00488230((Class_00635B40_Type*)&function, 4);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00635C50 (0x00635C50, 1186 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Registers its fields, then builds a class record and registers it with the script class table.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00635C50.cpp --va 0x00635C50 --bin pc --match 'sub_00635C50'
+// bin: pc
+// va: 0x00635C50
+// what: Registers its fields, then builds a class record and registers it with the script class table.
+// unit: same class as its Xbox twin xb 0x00216CF0; the same text under both PC rows
+// how: written from the PC bytes after the Xbox twin's verified source: on PC the class record is allocated and constructed here and passed to the register call
+// tool: claude-opus-5-5
+
+extern "C" char DAT_00635260[];
+extern "C" char DAT_0072FC64[];
+extern "C" char DAT_007EA3F0[];
+extern "C" char DAT_007EA400[];
+extern "C" char DAT_007EA40C[];
+extern "C" char DAT_007EA41C[];
+extern "C" char DAT_007EA430[];
+extern "C" char DAT_007EA440[];
+extern "C" char DAT_007EA454[];
+extern "C" char DAT_007EA464[];
+extern "C" char DAT_007EA470[];
+extern "C" char DAT_007EA480[];
+extern "C" char DAT_007EA48C[];
+extern "C" char DAT_007EA49C[];
+extern "C" char DAT_007EA4A8[];
+extern "C" char DAT_007EA4B8[];
+extern "C" char DAT_007EA4CC[];
+extern "C" char DAT_007EA4DC[];
+extern "C" char DAT_007EA4F0[];
+extern "C" char DAT_007EA500[];
+extern "C" char DAT_007EA510[];
+extern "C" char DAT_007EA520[];
+extern "C" char DAT_007EA52C[];
+extern "C" char DAT_007EA53C[];
+extern "C" char DAT_007EA554[];
+extern "C" char DAT_007EA564[];
+extern "C" char DAT_007EA578[];
+extern "C" char DAT_007EA588[];
+extern "C" char DAT_007EA598[];
+extern "C" char DAT_007EA5A8[];
+extern "C" char DAT_007EA5B4[];
+extern "C" char DAT_007EA5C4[];
+extern "C" char DAT_007EA5D0[];
+extern "C" char DAT_007EA5E0[];
+extern "C" char DAT_007EA5F8[];
+extern "C" char DAT_007EA608[];
+extern "C" char DAT_007EA610[];
+extern "C" char DAT_007EA618[];
+extern "C" char DAT_007EA628[];
+extern "C" char DAT_007EA634[];
+extern "C" char sub_004477A0[];
+extern "C" char sub_004477B0[];
+extern "C" char sub_00587C30[];
+extern "C" char sub_00587C40[];
+extern "C" char sub_005E1BB0[];
+extern "C" char sub_006024A0[];
+extern "C" char sub_00634E10[];
+extern "C" char sub_006351D0[];
+extern "C" char sub_00636970[];
+extern "C" char sub_006369B0[];
+extern "C" char sub_006369D0[];
+extern "C" char sub_00636A00[];
+extern "C" char sub_00637F90[];
+extern "C" char sub_00638240[];
+extern "C" char sub_006382C0[];
+extern "C" char sub_006385C0[];
+extern "C" char sub_00638630[];
+extern "C" char sub_00638790[];
+extern "C" void __cdecl sub_00495A00(int, int, int, int, int, int, int, int, int);
+extern "C" void* __cdecl sub_0043CE20(int size, int align);
+extern "C" void __cdecl sub_00492270(int, int, int, int, int, int, int);
+
+class Class_00588760
+{
+public:
+    Class_00588760* sub_00588760(int arg);
+};
+
+class Class_00526A60
+{
+public:
+    Class_00526A60* sub_00526A60(int arg);
+};
+
+class Class_00446280
+{
+public:
+    Class_00446280* sub_00446280(int arg);
+};
+
+class Class_00545230
+{
+public:
+    Class_00545230* sub_00545230(int arg);
+};
+
+class Class_00526940
+{
+public:
+    Class_00526940* sub_00526940(int arg);
+};
+
+class Class_00635A70
+{
+public:
+    Class_00635A70* sub_00635A70(int arg);
+};
+
+class Class_00635B40
+{
+public:
+    Class_00635B40* sub_00635B40(int arg);
+};
+
+class Class_004467F0
+{
+public:
+    Class_004467F0* sub_004467F0(int arg);
+};
+
+class Class_005885F0
+{
+public:
+    Class_005885F0* sub_005885F0(int arg);
+};
+
+class Class_00446B20
+{
+public:
+    Class_00446B20* sub_00446B20(int arg);
+};
+
+void __cdecl sub_00635C50(void)
+{
+    sub_00495A00((int)DAT_007EA634, 2, 0, 0, 208, 0, (int)DAT_00635260, 0, 0);
+    sub_00495A00((int)DAT_007EA628, 2, 0, 0, 212, 0, 0, 0, 0);
+    sub_00495A00((int)DAT_007EA618, 2, 0, 0, 216, 0, (int)sub_005E1BB0, 0, 0);
+    sub_00495A00((int)DAT_007EA610, 2, 0, 0, 220, 0, 0, 0, 0);
+    void* memory = sub_0043CE20(0x10, 4);
+    Class_00588760* rep = memory ? ((Class_00588760*)memory)->sub_00588760((int)sub_006382C0) : 0;
+    sub_00492270((int)DAT_007EA5F8, (int)DAT_007EA608, (int)DAT_0072FC64, (int)rep, (int)DAT_0072FC64, 3, 3);
+    void* memory2 = sub_0043CE20(0x10, 4);
+    Class_00526A60* rep2 = memory2 ? ((Class_00526A60*)memory2)->sub_00526A60((int)sub_00638240) : 0;
+    sub_00492270((int)DAT_007EA5D0, (int)DAT_007EA5E0, (int)DAT_0072FC64, (int)rep2, (int)DAT_0072FC64, 3, 3);
+    void* memory3 = sub_0043CE20(0x10, 4);
+    Class_00446280* rep3 = memory3 ? ((Class_00446280*)memory3)->sub_00446280((int)sub_004477A0) : 0;
+    sub_00492270((int)DAT_007EA5B4, (int)DAT_007EA5C4, (int)DAT_0072FC64, (int)rep3, (int)DAT_0072FC64, 2, 2);
+    void* memory4 = sub_0043CE20(0x10, 4);
+    Class_00446280* rep4 = memory4 ? ((Class_00446280*)memory4)->sub_00446280((int)sub_004477B0) : 0;
+    sub_00492270((int)DAT_007EA598, (int)DAT_007EA5A8, (int)DAT_0072FC64, (int)rep4, (int)DAT_0072FC64, 2, 2);
+    void* memory5 = sub_0043CE20(0x10, 4);
+    Class_00446280* rep5 = memory5 ? ((Class_00446280*)memory5)->sub_00446280((int)sub_00634E10) : 0;
+    sub_00492270((int)DAT_007EA578, (int)DAT_007EA588, (int)DAT_0072FC64, (int)rep5, (int)DAT_0072FC64, 2, 2);
+    void* memory6 = sub_0043CE20(0x10, 4);
+    Class_00446280* rep6 = memory6 ? ((Class_00446280*)memory6)->sub_00446280((int)sub_00587C30) : 0;
+    sub_00492270((int)DAT_007EA554, (int)DAT_007EA564, (int)DAT_0072FC64, (int)rep6, (int)DAT_0072FC64, 2, 2);
+    void* memory7 = sub_0043CE20(0x10, 4);
+    Class_00545230* rep7 = memory7 ? ((Class_00545230*)memory7)->sub_00545230((int)sub_00587C40) : 0;
+    sub_00492270((int)DAT_007EA52C, (int)DAT_007EA53C, (int)DAT_0072FC64, (int)rep7, (int)DAT_0072FC64, 3, 3);
+    void* memory8 = sub_0043CE20(0x10, 4);
+    Class_00526940* rep8 = memory8 ? ((Class_00526940*)memory8)->sub_00526940((int)sub_006385C0) : 0;
+    sub_00492270((int)DAT_007EA510, (int)DAT_007EA520, (int)DAT_0072FC64, (int)rep8, (int)DAT_0072FC64, 3, 3);
+    void* memory9 = sub_0043CE20(0x10, 4);
+    Class_00526940* rep9 = memory9 ? ((Class_00526940*)memory9)->sub_00526940((int)sub_00636970) : 0;
+    sub_00492270((int)DAT_007EA4F0, (int)DAT_007EA500, (int)DAT_0072FC64, (int)rep9, (int)DAT_0072FC64, 3, 3);
+    void* memory10 = sub_0043CE20(0x10, 4);
+    Class_00635A70* rep10 = memory10 ? ((Class_00635A70*)memory10)->sub_00635A70((int)sub_00638630) : 0;
+    sub_00492270((int)DAT_007EA4CC, (int)DAT_007EA4DC, (int)DAT_0072FC64, (int)rep10, (int)DAT_0072FC64, 6, 6);
+    void* memory11 = sub_0043CE20(0x10, 4);
+    Class_00635B40* rep11 = memory11 ? ((Class_00635B40*)memory11)->sub_00635B40((int)sub_00638790) : 0;
+    sub_00492270((int)DAT_007EA4A8, (int)DAT_007EA4B8, (int)DAT_0072FC64, (int)rep11, (int)DAT_0072FC64, 7, 7);
+    void* memory12 = sub_0043CE20(0x10, 4);
+    Class_004467F0* rep12 = memory12 ? ((Class_004467F0*)memory12)->sub_004467F0((int)sub_006024A0) : 0;
+    sub_00492270((int)DAT_007EA48C, (int)DAT_007EA49C, (int)DAT_0072FC64, (int)rep12, (int)DAT_0072FC64, 2, 2);
+    void* memory13 = sub_0043CE20(0x10, 4);
+    Class_005885F0* rep13 = memory13 ? ((Class_005885F0*)memory13)->sub_005885F0((int)sub_006351D0) : 0;
+    sub_00492270((int)DAT_007EA470, (int)DAT_007EA480, (int)DAT_0072FC64, (int)rep13, (int)DAT_0072FC64, 2, 2);
+    void* memory14 = sub_0043CE20(0x10, 4);
+    Class_00526940* rep14 = memory14 ? ((Class_00526940*)memory14)->sub_00526940((int)sub_006369B0) : 0;
+    sub_00492270((int)DAT_007EA454, (int)DAT_007EA464, (int)DAT_0072FC64, (int)rep14, (int)DAT_0072FC64, 3, 3);
+    void* memory15 = sub_0043CE20(0x10, 4);
+    Class_00446B20* rep15 = memory15 ? ((Class_00446B20*)memory15)->sub_00446B20((int)sub_006369D0) : 0;
+    sub_00492270((int)DAT_007EA430, (int)DAT_007EA440, (int)DAT_0072FC64, (int)rep15, (int)DAT_0072FC64, 3, 3);
+    void* memory16 = sub_0043CE20(0x10, 4);
+    Class_00446B20* rep16 = memory16 ? ((Class_00446B20*)memory16)->sub_00446B20((int)sub_00636A00) : 0;
+    sub_00492270((int)DAT_007EA40C, (int)DAT_007EA41C, (int)DAT_0072FC64, (int)rep16, (int)DAT_0072FC64, 3, 3);
+    void* memory17 = sub_0043CE20(0x10, 4);
+    Class_00446280* rep17 = memory17 ? ((Class_00446280*)memory17)->sub_00446280((int)sub_00637F90) : 0;
+    sub_00492270((int)DAT_007EA3F0, (int)DAT_007EA400, (int)DAT_0072FC64, (int)rep17, (int)DAT_0072FC64, 2, 2);
 }
 
 // ============================================================================
@@ -172416,6 +181508,67 @@ void Class_00642340::sub_00642340()
 }
 
 // ============================================================================
+// [VERIFIED] sub_00642350 (0x00642350, 102 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Script command MGM_VisibilityAddSphere: returns 0x220060 of argument 1 as a number, 2 as a vector (by value) and 3, 4 as floats.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00642350.cpp --va 0x00642350 --bin pc --match 'MGM_VisibilityAddSphere'
+// bin: pc
+// va: 0x00642350
+// what: Script command MGM_VisibilityAddSphere: returns 0x220060 of argument 1 as a number, 2 as a vector (by value) and 3, 4 as floats.
+// unit: same class as its Xbox twin xb 0x00222C10; the same text under both PC rows
+// how: the verified source of its Xbox twin with the addresses renamed to the PC ones; the C runtime calls go through the PC import table (__declspec(dllimport))
+// tool: claude-opus-5-5
+
+extern "C" __declspec(dllimport) int __cdecl atoi(const char* text);   // atoi
+extern "C" double __cdecl sub_004C0880(const char* text);   // text to number
+// Three floats, no constructors.
+struct Vector
+{
+    float x, y, z;
+};
+
+// Reads "x y z" into the vector it is given and hands the same vector back.
+extern "C" Vector& __cdecl sub_004C11A0(Vector& out, const char* text);
+extern "C" bool __cdecl sub_0063F810(int id, Vector centre, float a3, float a4);
+
+namespace Script {
+
+bool __cdecl MGM_VisibilityAddSphere(void* object, int argc, const char** argv)
+{
+    Vector centre;
+    return sub_0063F810(atoi(argv[1]), sub_004C11A0(centre, argv[2]), (float)sub_004C0880(argv[3]), (float)sub_004C0880(argv[4]));
+}
+
+}
+
+// ============================================================================
+// [VERIFIED] sub_006423C0 (0x006423C0, 41 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Script command MGM_VisibilityChangeSphereValue: returns what 0x21FA40 answers for argument 1 as a number and argument 2 as a float.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_006423C0.cpp --va 0x006423C0 --bin pc --match 'MGM_VisibilityChangeSphereValue'
+// bin: pc
+// va: 0x006423C0
+// what: Script command MGM_VisibilityChangeSphereValue: returns what 0x21FA40 answers for argument 1 as a number and argument 2 as a float.
+// unit: same class as its Xbox twin xb 0x00222C80; the same text under both PC rows
+// how: the verified source of its Xbox twin with the addresses renamed to the PC ones; the C runtime calls go through the PC import table (__declspec(dllimport))
+// tool: claude-opus-5-5
+
+extern "C" __declspec(dllimport) int __cdecl atoi(const char* text);   // atoi
+extern "C" double __cdecl sub_004C0880(const char* text);   // text to number
+extern "C" bool __cdecl sub_0063F100(int index, float value);
+
+namespace Script {
+
+bool __cdecl MGM_VisibilityChangeSphereValue(void* object, int argc, const char** argv)
+{
+    return sub_0063F100(atoi(argv[1]), (float)sub_004C0880(argv[2]));
+}
+
+}
+
+// ============================================================================
 // [VERIFIED] sub_006423F0 (0x006423F0, 23 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Script command MGM_VisibilityScaleModifierSetDistance: turns its text argument into a number (0x99E50) and hands it to 0x21FAD0.
@@ -172576,6 +181729,37 @@ extern "C" int __cdecl sub_004C05C0(int);
 void __cdecl sub_00642500(int a1, int a2, int* a3)
 {
     sub_0063F3F0(sub_004C05C0(a3[1]));
+}
+
+// ============================================================================
+// [VERIFIED] sub_00642520 (0x00642520, 42 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Script command: passes argument 1 as a number and argument 2 as a flag to the setter.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00642520.cpp --va 0x00642520 --bin pc --match 'sub_00642520'
+// bin: pc
+// va: 0x00642520
+// what: Script command: passes argument 1 as a number and argument 2 as a flag to the setter.
+// unit: same class as its Xbox twin xb 0x00222DE0; the same text under both PC rows
+// how: the verified source of its Xbox twin with the addresses renamed to the PC ones; the C runtime calls go through the PC import table (__declspec(dllimport))
+// tool: claude-opus-5-5
+
+// Same machine code as sub_000771E0 (0x000771E0), which was matched first;
+// its addresses and names were swapped for this function's.
+// sub_00642520 (0x00222DE0, 41 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+extern "C" void __cdecl sub_0063F3C0(int, int);
+extern "C" int __cdecl sub_004C05C0(int);
+extern "C" __declspec(dllimport) int __cdecl atoi(int);
+
+void __cdecl sub_00642520(int a1, int a2, int a3)
+{
+    int t2;
+
+    t2 = sub_004C05C0(*(int*)(a3 + 8));
+    sub_0063F3C0(atoi(*(int*)(a3 + 4)), t2);
 }
 
 // ============================================================================
@@ -172818,6 +182002,44 @@ template <> ConcreteClassRep<VisibilityTriggerObject>::ConcreteClassRep(const ch
     m_Field18 = 0;
     m_Field28 = 9;
     sub_00495680(this);
+}
+
+// ============================================================================
+// [VERIFIED] sub_006427F0 (0x006427F0, 121 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Registers its fields, then builds a class record and registers it with the script class table.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_006427F0.cpp --va 0x006427F0 --bin pc --match 'sub_006427F0'
+// bin: pc
+// va: 0x006427F0
+// what: Registers its fields, then builds a class record and registers it with the script class table.
+// unit: same class as its Xbox twin xb 0x00222FC0; the same text under both PC rows
+// how: written from the PC bytes after the Xbox twin's verified source: on PC the class record is allocated and constructed here and passed to the register call
+// tool: claude-opus-5-5
+
+extern "C" char DAT_0072FC64[];
+extern "C" char DAT_007EB6F4[];
+extern "C" char DAT_007EB70C[];
+extern "C" char DAT_007EB720[];
+extern "C" char DAT_007EB738[];
+extern "C" char sub_006312E0[];
+extern "C" void __cdecl sub_00495A00(int, int, int, int, int, int, int, int, int);
+extern "C" void* __cdecl sub_0043CE20(int size, int align);
+extern "C" void __cdecl sub_00492270(int, int, int, int, int, int, int);
+
+class Class_00446B20
+{
+public:
+    Class_00446B20* sub_00446B20(int arg);
+};
+
+void __cdecl sub_006427F0(void)
+{
+    sub_00495A00((int)DAT_007EB738, 6, 0, 0, 40, 0, 0, 0, 0);
+    sub_00495A00((int)DAT_007EB720, 2, 0, 0, 36, 0, 0, 0, 0);
+    void* memory = sub_0043CE20(0x10, 4);
+    Class_00446B20* rep = memory ? ((Class_00446B20*)memory)->sub_00446B20((int)sub_006312E0) : 0;
+    sub_00492270((int)DAT_007EB6F4, (int)DAT_007EB70C, (int)DAT_0072FC64, (int)rep, (int)DAT_0072FC64, 3, 3);
 }
 
 // ============================================================================
@@ -174209,6 +183431,43 @@ void Class_00645420::sub_00645420()
 }
 
 // ============================================================================
+// [VERIFIED] sub_00645490 (0x00645490, 32 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Sets up one settable value of a fight::EnterExitScriptTrack for the fight system's data: the common part from the first value given, then its own.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00645490.cpp --va 0x00645490 --bin pc --match '??0?$Param'
+// bin: pc
+// va: 0x00645490
+// what: Sets up one settable value of a fight::EnterExitScriptTrack for the fight system's data: the common part from the first value given, then its own.
+// unit: the constructor of fight::ParamString<fight::EnterExitScriptTrack>; class names are the game's own type information (vtable 0x00766730)
+// tool: claude-fable-5-2
+
+namespace fight
+{
+class ParamValueString
+{
+public:
+    ParamValueString(int a1);       // 0x00643850
+    virtual void vfunc_00();
+    int m_Field04;      // +0x04
+};
+
+template <class T0> class ParamString : public ParamValueString
+{
+public:
+    ParamString(int a1, int a2, int a3);
+    int m_Field08;      // +0x08
+};
+}
+
+namespace fight { class EnterExitScriptTrack; }
+
+template <> fight::ParamString<fight::EnterExitScriptTrack >::ParamString(int a1, int a2, int a3) : fight::ParamValueString(a1)
+{
+    m_Field08 = a3;
+}
+
+// ============================================================================
 // [VERIFIED] sub_006454D0 (0x006454D0, 18 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -175341,6 +184600,57 @@ int Class_00652B40::sub_00652B40()
     }
 L_16:
     return 0;
+}
+
+// ============================================================================
+// [VERIFIED] sub_00652BC0 (0x00652BC0, 36 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Clears the current shader: forgets it, marks the cached pass as none (-1), then tells the old one, if any, through its virtual at +0x38.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00652BC0.cpp --va 0x00652BC0 --bin pc --match 'sub_00652BC0'
+// bin: pc
+// va: 0x00652BC0
+// what: Clears the current shader: forgets it, marks the cached pass as none (-1), then tells the old one, if any, through its virtual at +0x38.
+// unit: same class as its Xbox twin xb 0x0029A8E0; the same text under both PC rows
+// how: the verified source of its Xbox twin with the addresses renamed to the PC ones and the member offsets / virtual slots moved to the PC layout
+// tool: claude-opus-5-5
+
+namespace pure3d {
+
+class d3dShader
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14(); // +0x38: no longer the current shader
+};
+
+}
+
+extern "C" pure3d::d3dShader* DAT_00830A5C; // the current shader
+extern "C" int DAT_007EC540;                // its current pass
+
+extern "C" void __cdecl sub_00652BC0()
+{
+    pure3d::d3dShader* old = DAT_00830A5C;
+    DAT_007EC540 = -1;
+    DAT_00830A5C = 0;
+    if (old)
+    {
+        old->vfunc_14();
+    }
 }
 
 // ============================================================================
@@ -178779,6 +188089,81 @@ public:
 int Class_0066DF70::sub_0066DF70(int a1)
 {
     return *(int*)(m_Field28 + (a1 * 4));
+}
+
+// ============================================================================
+// [VERIFIED] sub_0066EF90 (0x0066EF90, 95 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: Sets up an animation loader: registered for chunk 0x121000, with a new channel loader of its own (kept with a reference) and +0x1C = -1.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0066EF90.cpp --va 0x0066EF90 --bin pc --match '??0AnimationLoader' --flags '/O2 /Ot /Oy /G6 /Gd /GR /Zp4'
+// bin: pc
+// va: 0x0066EF90
+// what: Sets up an animation loader: registered for chunk 0x121000, with a new channel loader of its own (kept with a reference) and +0x1C = -1.
+// unit: same class as its Xbox twin xb 0x002761F0; matched on the row without /EHsc (/O2 /Ot /Oy /G6 /Gd /GR /Zp4; /G7 gives the same text)
+// how: the verified source of its Xbox twin with the addresses renamed to the PC ones, built WITHOUT /EHsc: this Pure3D unit has no exception frames on PC (the /EHsc rows give a frame the game lacks; /G6 and /G7 give the same text)
+// tool: claude-opus-5-5
+
+extern "C" void* __cdecl OperatorNew(unsigned int size);   // 0x27590
+
+namespace core {
+struct IRefCount
+{
+    virtual void vfunc_00();   // keeps a reference
+    virtual void vfunc_01();
+};
+}
+
+namespace content {
+class LoadObject : public core::IRefCount
+{
+public:
+    LoadObject() : m_Count(0) {}
+    int m_Count;   // +0x04
+};
+class ObjectLoader : public LoadObject
+{
+};
+}
+
+namespace pure3d {
+
+// A loader for one chunk id.
+class SimpleChunkHandler : public content::ObjectLoader
+{
+public:
+    SimpleChunkHandler(unsigned int chunk) : m_Chunk(chunk), m_Field0C(0), m_Field10(0) {}
+    unsigned int m_Chunk;     // +0x08
+    int m_Field0C;            // +0x0C
+    int m_Field10;            // +0x10
+};
+
+class ChannelLoader : public core::IRefCount
+{
+public:
+    ChannelLoader();   // 0x28AED0
+    static void* operator new(unsigned int size) { return OperatorNew(size); }
+    char m_pad04[0x48];
+};
+
+class AnimationLoader : public SimpleChunkHandler
+{
+public:
+    AnimationLoader();
+    virtual void vfunc_02();
+    ChannelLoader* m_Channels;   // +0x14
+    int m_Field18;               // +0x18
+    int m_Field1C;               // +0x1C
+    int m_Field20;               // +0x20
+};
+
+AnimationLoader::AnimationLoader()
+    : SimpleChunkHandler(0x121000), m_Channels(0), m_Field18(0), m_Field1C(-1), m_Field20(0)
+{
+    m_Channels = new ChannelLoader;
+    m_Channels->vfunc_00();
+}
+
 }
 
 // ============================================================================
@@ -182509,6 +191894,69 @@ int Class_0068AED0::sub_0068AED0(int a1, int a2, int a3, int a4)
 }
 
 // ============================================================================
+// [VERIFIED] sub_0068B580 (0x0068B580, 52 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Sets up the object: clears its members, stores the default and reads two values from the global device.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0068B580.cpp --va 0x0068B580 --bin pc --match 'sub_0068B580'
+// bin: pc
+// va: 0x0068B580
+// what: Sets up the object: clears its members, stores the default and reads two values from the global device.
+// unit: same class as its Xbox twin xb 0x00262930; the same text under both PC rows
+// how: the verified source of its Xbox twin with the addresses renamed to the PC ones and the member offsets / virtual slots moved to the PC layout
+// tool: claude-opus-5-5
+
+// sub_0068B580 (0x00262930, 52 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual int vfunc_13();
+    virtual int vfunc_14();
+};
+
+extern "C" char DAT_0076A4E4[];
+extern "C" int DAT_00831680;
+
+class Class_0068B580
+{
+public:
+    Class_0068B580* sub_0068B580();
+    int m_Field00; // +0x00
+    int m_Field04; // +0x04
+    int m_Field08; // +0x08
+    bool m_Field0C; // +0x0C
+    char m_pad0D[0x3];
+    int m_Field10; // +0x10
+    int m_Field14; // +0x14
+};
+
+Class_0068B580* Class_0068B580::sub_0068B580()
+{
+    m_Field04 = 0;
+    m_Field00 = (int)DAT_0076A4E4;
+    m_Field08 = 0;
+    m_Field0C = false;
+    m_Field10 = ((Object*)DAT_00831680)->vfunc_14();
+    m_Field14 = ((Object*)DAT_00831680)->vfunc_13();
+    return this;
+}
+
+// ============================================================================
 // [VERIFIED] sub_0068B850 (0x0068B850, 84 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 1 external relocation(s) unchecked
 // What it does: Makes a point camera: a camera at the origin looking at the origin, with up along y.
@@ -182745,6 +192193,103 @@ Class_0068DA00* Class_0068DA00::sub_0068DA00()
 }
 
 // ============================================================================
+// [VERIFIED] sub_0068E6F0 (0x0068E6F0, 138 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: Sets up a sprite loader for chunk 0x19005: two flags cleared, a new image converter, its own image loader (kept with a reference) and a new helper.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0068E6F0.cpp --va 0x0068E6F0 --bin pc --match '??0SpriteLoader' --flags '/O2 /Ot /Oy /G6 /Gd /GR /Zp4'
+// bin: pc
+// va: 0x0068E6F0
+// what: Sets up a sprite loader for chunk 0x19005: two flags cleared, a new image converter, its own image loader (kept with a reference) and a new helper.
+// unit: same class as its Xbox twin xb 0x0026E0F0; matched on the row without /EHsc (/O2 /Ot /Oy /G6 /Gd /GR /Zp4; /G7 gives the same text)
+// how: the verified source of its Xbox twin with the addresses renamed to the PC ones, built WITHOUT /EHsc: this Pure3D unit has no exception frames on PC (the /EHsc rows give a frame the game lacks; /G6 and /G7 give the same text)
+// tool: claude-opus-5-5
+
+extern "C" void* __cdecl OperatorNew(unsigned int size);   // 0x27590
+extern "C" void* __cdecl OperatorNew_Lib(unsigned int size);   // 0x23F760
+
+namespace core {
+struct IRefCount
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+};
+}
+
+namespace content {
+class LoadObject : public core::IRefCount
+{
+public:
+    LoadObject() : m_Count(0) {}
+    int m_Count;   // +0x04
+};
+class ObjectLoader : public LoadObject
+{
+};
+}
+
+namespace pure3d {
+
+// A loader for one chunk id.
+class SimpleChunkHandler : public content::ObjectLoader
+{
+public:
+    SimpleChunkHandler(unsigned int chunk) : m_Chunk(chunk), m_Field0C(0), m_Field10(0) {}
+    unsigned int m_Chunk;     // +0x08
+    int m_Field0C;            // +0x0C
+    int m_Field10;            // +0x10
+};
+
+// The 0xA4-byte object 0x2629A0 sets up. It stores no vtable of its own (it builds the image
+// handlers), so with no type information to name it by it is made and called by address (I104).
+class Class_0068B5F0
+{
+public:
+    Class_0068B5F0* sub_0068B5F0();
+    char m_pad00[0xA4];
+};
+
+class ImageConverter
+{
+public:
+    ImageConverter();   // 0x298410
+    static void* operator new(unsigned int size) { return OperatorNew(size); }
+    virtual void vfunc_00();
+};
+
+class ImageLoader : public SimpleChunkHandler
+{
+public:
+    ImageLoader();   // 0x263C90
+    static void* operator new(unsigned int size) { return OperatorNew_Lib(size); }
+    char m_pad14[0x08];
+};
+
+class SpriteLoader : public SimpleChunkHandler
+{
+public:
+    SpriteLoader();
+    virtual void vfunc_02();
+    ImageConverter* m_Field14;   // +0x14
+    ImageLoader* m_Images;       // +0x18
+    Class_0068B5F0* m_Field1C;   // +0x1C
+    bool m_Field20;              // +0x20
+    bool m_Field21;              // +0x21
+};
+
+SpriteLoader::SpriteLoader()
+    : SimpleChunkHandler(0x19005), m_Field20(false), m_Field21(false)
+{
+    m_Field14 = new ImageConverter;
+    m_Images = new ImageLoader;
+    m_Images->vfunc_00();
+    Class_0068B5F0* p = (Class_0068B5F0*)OperatorNew(sizeof(Class_0068B5F0));
+    m_Field1C = p ? p->sub_0068B5F0() : 0;
+}
+
+}
+
+// ============================================================================
 // [VERIFIED] sub_0068EE50 (0x0068EE50, 24 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -182937,6 +192482,114 @@ void __cdecl sub_00690AE0(int a1, int a2)
 }
 
 // ============================================================================
+// [VERIFIED] sub_00690B10 (0x00690B10, 97 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: Takes a vertex-offset expression mixer apart: frees its offset tables and weights, drops its expression group, then runs the reference-count teardown.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00690B10.cpp --va 0x00690B10 --bin pc --match '??1VertexOffsetExpressionMixer' --flags '/O2 /Ot /Oy /G6 /Gd /GR /Zp4'
+// bin: pc
+// va: 0x00690B10
+// what: Takes a vertex-offset expression mixer apart: frees its offset tables and weights, drops its expression group, then runs the reference-count teardown.
+// unit: same class as its Xbox twin xb 0x00270470; matched on the row without /EHsc (/O2 /Ot /Oy /G6 /Gd /GR /Zp4; /G7 gives the same text)
+// how: the verified source of its Xbox twin with the addresses renamed to the PC ones, built WITHOUT /EHsc: this Pure3D unit has no exception frames on PC (the /EHsc rows give a frame the game lacks; /G6 and /G7 give the same text)
+// tool: claude-opus-5-5
+
+extern "C" void __cdecl OperatorDelete(void* p);   // 0x27600
+
+namespace core {
+struct IRefCount
+{
+    virtual void vfunc_00();   // keeps a reference
+    virtual void vfunc_01();   // drops one
+    virtual void vfunc_02();
+    virtual ~IRefCount();      // 0x2A6940
+};
+}
+
+namespace content {
+class LoadObject : public core::IRefCount
+{
+public:
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06(const char* name);   // +0x18: sets its name
+};
+}
+
+namespace pure3d {
+
+class Entity : public content::LoadObject
+{
+public:
+    int m_Field04;   // +0x04
+    int m_Field08;   // +0x08
+};
+
+class ExpressionGroup;
+
+class VertexOffsetExpressionMixer : public Entity
+{
+public:
+    // The kept expression group: dropped and cleared when the mixer goes (no type information).
+    struct Struct_00690B10
+    {
+        ~Struct_00690B10()
+        {
+            if (m_Group)
+                ((core::IRefCount*)m_Group)->vfunc_01();
+            m_Group = 0;
+        }
+        ExpressionGroup* m_Group;
+    };
+    // A list of 4-byte entries (no type information).
+    struct Struct_00270620
+    {
+        ~Struct_00270620()
+        {
+            if (m_Begin)
+                OperatorDelete(m_Begin);
+        }
+        float* m_Begin;
+        float* m_End;
+        float* m_Field08;
+    };
+    // A list of 16-byte entries, each owning a block (no type information); 0x270440 frees a range of them.
+    struct Struct_002704E0
+    {
+        struct Entry
+        {
+            void* m_Block;
+            int m_Field04;
+            int m_Field08;
+            int m_Field0C;
+        };
+        ~Struct_002704E0()
+        {
+            if (m_Begin)
+            {
+                sub_00690AE0(m_Begin, m_End);
+                OperatorDelete(m_Begin);
+            }
+        }
+        static void __cdecl sub_00690AE0(Entry* begin, Entry* end);
+        Entry* m_Begin;
+        Entry* m_End;
+        Entry* m_Field08;
+    };
+    virtual ~VertexOffsetExpressionMixer();
+    Struct_00690B10 m_Group;         // +0x0C
+    Struct_00270620 m_Weights;       // +0x10
+    Struct_00270620 m_Field1C;       // +0x1C
+    Struct_002704E0 m_Field28;       // +0x28
+};
+
+VertexOffsetExpressionMixer::~VertexOffsetExpressionMixer()
+{
+}
+
+}
+
+// ============================================================================
 // [VERIFIED] sub_00691210 (0x00691210, 10 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -182990,6 +192643,93 @@ void __cdecl sub_00693270(Target* target, int a2)
     Visitor visitor;
     visitor.vtable = DAT_0076AC38;
     target->vfunc_04(&visitor, key);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00694040 (0x00694040, 101 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: Takes a composite drawable apart: lets go of its elements' state (slot 16), drops its pose, element list and controllers, then runs the drawable's teardown.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00694040.cpp --va 0x00694040 --bin pc --match '??1CompositeDrawable' --flags '/O2 /Ot /Oy /G6 /Gd /GR /Zp4'
+// bin: pc
+// va: 0x00694040
+// what: Takes a composite drawable apart: lets go of its elements' state (slot 16), drops its pose, element list and controllers, then runs the drawable's teardown.
+// unit: same class as its Xbox twin xb 0x00276CA0; matched on the row without /EHsc (/O2 /Ot /Oy /G6 /Gd /GR /Zp4; /G7 gives the same text)
+// how: the verified source of its Xbox twin with the addresses renamed to the PC ones, built WITHOUT /EHsc: this Pure3D unit has no exception frames on PC (the /EHsc rows give a frame the game lacks; /G6 and /G7 give the same text)
+// tool: claude-opus-5-5
+
+namespace core {
+struct IRefCount
+{
+    virtual void vfunc_00();   // keeps a reference
+    virtual void vfunc_01();   // drops one
+    virtual void vfunc_02();
+    virtual ~IRefCount();      // 0x2A6940
+};
+}
+
+// Drops the reference p holds and clears it.
+template <class T> inline void Release(T*& p)
+{
+    if (p)
+    {
+        p->vfunc_01();
+        p = 0;
+    }
+}
+
+namespace content {
+class LoadObject : public core::IRefCount
+{
+public:
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06(const char* name);   // +0x18: sets its name
+};
+}
+
+namespace pure3d {
+
+class Entity : public content::LoadObject
+{
+public:
+    int m_Field04;   // +0x04
+    int m_Field08;   // +0x08
+};
+
+class DrawableHierarchy : public Entity
+{
+public:
+    virtual ~DrawableHierarchy();   // 0x280750
+    core::IRefCount* m_Field0C;     // +0x0C
+    char m_pad10[0x30];
+};
+
+class CompositeDrawable : public DrawableHierarchy
+{
+public:
+    virtual ~CompositeDrawable();
+    virtual void vfunc_07(); virtual void vfunc_08(); virtual void vfunc_09(); virtual void vfunc_10();
+    virtual void vfunc_11(); virtual void vfunc_12(); virtual void vfunc_13(); virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();        // 0x2769E0: lets go of the elements' state
+    core::IRefCount* m_Pose;                   // +0x40
+    core::IRefCount* m_Elements;               // +0x44
+    core::IRefCount* m_Field48;                // +0x48
+    core::IRefCount* m_PoseController;         // +0x4C
+    core::IRefCount* m_VisibilityController;   // +0x50
+};
+
+CompositeDrawable::~CompositeDrawable()
+{
+    vfunc_16();
+    Release(m_Pose);
+    Release(m_Elements);
+    Release(m_Field48);
+    Release(m_PoseController);
+    Release(m_VisibilityController);
+}
+
 }
 
 // ============================================================================
@@ -183214,6 +192954,93 @@ void __cdecl sub_006946E0(Target* target, int a2)
     Visitor visitor;
     visitor.vtable = DAT_0076ADA4;
     target->vfunc_04(&visitor, key);
+}
+
+// ============================================================================
+// [VERIFIED] sub_006948C0 (0x006948C0, 78 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: Takes a composite's element list apart: destroys and frees its elements, frees its active and index lists, and leaves it a bare reference count.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_006948C0.cpp --va 0x006948C0 --bin pc --match '??1ActivePrimitiveList' --flags '/O2 /Ot /Oy /G6 /Gd /GR /Zp4'
+// bin: pc
+// va: 0x006948C0
+// what: Takes a composite's element list apart: destroys and frees its elements, frees its active and index lists, and leaves it a bare reference count.
+// unit: same class as its Xbox twin xb 0x00277540; matched on the row without /EHsc (/O2 /Ot /Oy /G6 /Gd /GR /Zp4; /G7 gives the same text)
+// how: the verified source of its Xbox twin with the addresses renamed to the PC ones, built WITHOUT /EHsc: this Pure3D unit has no exception frames on PC (the /EHsc rows give a frame the game lacks; /G6 and /G7 give the same text)
+// tool: claude-opus-5-5
+
+extern "C" void __cdecl OperatorDelete(void* p);   // 0x27600
+
+namespace core {
+struct IRefCount
+{
+    virtual void vfunc_00();   // keeps a reference
+    virtual void vfunc_01();   // drops one
+    virtual void vfunc_02();
+    virtual ~IRefCount() {}    // inline here (0x2A6940 is its out-of-line copy)
+};
+}
+
+namespace pure3d {
+
+class NonCopyable : public core::IRefCount
+{
+public:
+    int m_Count;   // +0x04
+};
+
+class CompositeDrawable
+{
+public:
+    struct Struct_002776F0
+    {
+        void* m_Drawable;
+        unsigned short m_Field04;
+        unsigned char m_Field06;
+    };
+    // A list with room fixed when it is made (no type information).
+    template <class T> struct FixedList
+    {
+        ~FixedList()
+        {
+            if (m_Begin)
+                OperatorDelete(m_Begin);
+        }
+        T* m_Begin;
+        T* m_End;
+        T* m_Field08;
+    };
+    // The elements' list: its entries are destroyed before it is freed (0x2771E0).
+    struct Struct_006948C0
+    {
+        ~Struct_006948C0()
+        {
+            if (m_Begin)
+            {
+                sub_006945D0(m_Begin, m_End);
+                OperatorDelete(m_Begin);
+            }
+        }
+        static void __cdecl sub_006945D0(Struct_002776F0* begin, Struct_002776F0* end);
+        Struct_002776F0* m_Begin;
+        Struct_002776F0* m_End;
+        Struct_002776F0* m_Field08;
+    };
+    class ActivePrimitiveList : public NonCopyable
+    {
+    public:
+        virtual ~ActivePrimitiveList();
+        unsigned char m_ActiveCount;            // +0x08
+        FixedList<unsigned char> m_Field0C;     // +0x0C
+        FixedList<unsigned char> m_Active;      // +0x18
+        Struct_006948C0 m_Array;                // +0x24
+    };
+};
+
+CompositeDrawable::ActivePrimitiveList::~ActivePrimitiveList()
+{
+}
+
 }
 
 // ============================================================================
@@ -183456,6 +193283,93 @@ Class_00696F00* Class_00696F00::sub_00696F00()
 }
 
 // ============================================================================
+// [VERIFIED] sub_00698790 (0x00698790, 96 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: Sets up a billboard-object loader: registered for chunk 0x17006, with a new billboard quad-group loader of its own (kept with a reference).
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00698790.cpp --va 0x00698790 --bin pc --match '??0BillboardObjectLoader' --flags '/O2 /Ot /Oy /G6 /Gd /GR /Zp4'
+// bin: pc
+// va: 0x00698790
+// what: Sets up a billboard-object loader: registered for chunk 0x17006, with a new billboard quad-group loader of its own (kept with a reference).
+// unit: same class as its Xbox twin xb 0x0027C110; matched on the row without /EHsc (/O2 /Ot /Oy /G6 /Gd /GR /Zp4; /G7 gives the same text)
+// how: the verified source of its Xbox twin with the addresses renamed to the PC ones, built WITHOUT /EHsc: this Pure3D unit has no exception frames on PC (the /EHsc rows give a frame the game lacks; /G6 and /G7 give the same text)
+// tool: claude-opus-5-5
+
+extern "C" void* __cdecl OperatorNew(unsigned int size);   // 0x27590
+
+namespace core {
+struct IRefCount
+{
+    virtual void vfunc_00();   // keeps a reference
+    virtual void vfunc_01();
+};
+}
+
+namespace content {
+class LoadObject : public core::IRefCount
+{
+public:
+    LoadObject() : m_Count(0) {}
+    int m_Count;   // +0x04
+};
+class ObjectLoader : public LoadObject
+{
+};
+}
+
+namespace pure3d {
+
+// A loader for one chunk id.
+class SimpleChunkHandler : public content::ObjectLoader
+{
+public:
+    SimpleChunkHandler(unsigned int chunk) : m_Chunk(chunk), m_Field0C(0), m_Field10(0) {}
+    unsigned int m_Chunk;     // +0x08
+    int m_Field0C;            // +0x0C
+    int m_Field10;            // +0x10
+};
+
+// Keeps a reference to p in slot, dropping the one slot held.
+template <class T> inline void Assign(T*& slot, T* p)
+{
+    if (p)
+        p->vfunc_00();
+    if (slot)
+        slot->vfunc_01();
+    slot = p;
+}
+
+class RenderObjectLoader : public core::IRefCount
+{
+public:
+    RenderObjectLoader();   // 0x25A4B0
+    int m_Field04;          // +0x04
+};
+
+class BillboardQuadGroupLoader : public RenderObjectLoader
+{
+public:
+    static void* operator new(unsigned int size) { return OperatorNew(size); }
+    virtual void vfunc_02();
+};
+
+class BillboardObjectLoader : public SimpleChunkHandler
+{
+public:
+    BillboardObjectLoader();
+    virtual void vfunc_02();
+    BillboardQuadGroupLoader* m_QuadGroups;   // +0x14
+};
+
+BillboardObjectLoader::BillboardObjectLoader()
+    : SimpleChunkHandler(0x17006), m_QuadGroups(0)
+{
+    Assign(m_QuadGroups, new BillboardQuadGroupLoader);
+}
+
+}
+
+// ============================================================================
 // [VERIFIED] sub_0069B710 (0x0069B710, 27 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -183564,6 +193478,89 @@ Class_0069BC50* Class_0069BC50::sub_0069BC50()
 }
 
 // ============================================================================
+// [VERIFIED] sub_0069C4E0 (0x0069C4E0, 105 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: Sets up a texture loader: registered for chunk 0x19000, with a new 0xA4-byte helper object and a new 4-byte one of its own.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0069C4E0.cpp --va 0x0069C4E0 --bin pc --match '??0TextureLoader' --flags '/O2 /Ot /Oy /G6 /Gd /GR /Zp4'
+// bin: pc
+// va: 0x0069C4E0
+// what: Sets up a texture loader: registered for chunk 0x19000, with a new 0xA4-byte helper object and a new 4-byte one of its own.
+// unit: same class as its Xbox twin xb 0x0027FD40; matched on the row without /EHsc (/O2 /Ot /Oy /G6 /Gd /GR /Zp4; /G7 gives the same text)
+// how: the verified source of its Xbox twin with the addresses renamed to the PC ones, built WITHOUT /EHsc: this Pure3D unit has no exception frames on PC (the /EHsc rows give a frame the game lacks; /G6 and /G7 give the same text)
+// tool: claude-opus-5-5
+
+extern "C" void* __cdecl OperatorNew(unsigned int size);   // 0x27590
+
+namespace core {
+struct IRefCount
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+};
+}
+
+namespace content {
+class LoadObject : public core::IRefCount
+{
+public:
+    LoadObject() : m_Count(0) {}
+    int m_Count;   // +0x04
+};
+class ObjectLoader : public LoadObject
+{
+};
+}
+
+namespace pure3d {
+
+// A loader for one chunk id.
+class SimpleChunkHandler : public content::ObjectLoader
+{
+public:
+    SimpleChunkHandler(unsigned int chunk) : m_Chunk(chunk), m_Field0C(0), m_Field10(0) {}
+    unsigned int m_Chunk;     // +0x08
+    int m_Field0C;            // +0x0C
+    int m_Field10;            // +0x10
+};
+
+// The 0xA4-byte object 0x2629A0 sets up. It stores no vtable of its own (it builds the image
+// handlers), so with no type information to name it by it is made and called by address (I104).
+class Class_0068B5F0
+{
+public:
+    Class_0068B5F0* sub_0068B5F0();
+    char m_pad00[0xA4];
+};
+
+class ImageConverter
+{
+public:
+    ImageConverter();   // 0x298410
+    static void* operator new(unsigned int size) { return OperatorNew(size); }
+    virtual void vfunc_00();
+};
+
+class TextureLoader : public SimpleChunkHandler
+{
+public:
+    TextureLoader();
+    virtual void vfunc_02();
+    Class_0068B5F0* m_Field14;   // +0x14
+    ImageConverter* m_Field18;   // +0x18
+};
+
+TextureLoader::TextureLoader()
+    : SimpleChunkHandler(0x19000)
+{
+    Class_0068B5F0* p = (Class_0068B5F0*)OperatorNew(sizeof(Class_0068B5F0));
+    m_Field14 = p ? p->sub_0068B5F0() : 0;
+    m_Field18 = new ImageConverter;
+}
+
+}
+
+// ============================================================================
 // [VERIFIED] sub_0069CE30 (0x0069CE30, 9 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Reads flag bit 2 of the byte at +0x38.
@@ -183589,6 +193586,107 @@ public:
 bool Class_0069CE30::sub_0069CE30()
 {
     return m_Flag2;
+}
+
+// ============================================================================
+// [VERIFIED] sub_0069CEE0 (0x0069CEE0, 36 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: Takes a drawable hierarchy apart: drops what it keeps at +0x0C, then runs the reference-count teardown.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0069CEE0.cpp --va 0x0069CEE0 --bin pc --match '??1DrawableHierarchy' --flags '/O2 /Ot /Oy /G6 /Gd /GR /Zp4'
+// bin: pc
+// va: 0x0069CEE0
+// what: Takes a drawable hierarchy apart: drops what it keeps at +0x0C, then runs the reference-count teardown.
+// unit: same class as its Xbox twin xb 0x00280750; matched on the row without /EHsc (/O2 /Ot /Oy /G6 /Gd /GR /Zp4; /G7 gives the same text)
+// how: the verified source of its Xbox twin with the addresses renamed to the PC ones, built WITHOUT /EHsc: this Pure3D unit has no exception frames on PC (the /EHsc rows give a frame the game lacks; /G6 and /G7 give the same text)
+// tool: claude-opus-5-5
+
+extern "C" void* __cdecl OperatorNew_Lib(unsigned int size);   // 0x23F760
+extern "C" void __cdecl OperatorDelete_Lib(void* p);           // 0x23F7A0
+extern "C" char DAT_003D7DA4[];   // pure3d::DrawableHierarchy's vtable
+
+namespace core {
+struct IRefCount
+{
+    virtual void vfunc_00();   // keeps a reference
+    virtual void vfunc_01();   // drops one
+    virtual void vfunc_02();
+    virtual ~IRefCount();      // 0x2A6940
+};
+}
+
+// Drops the reference p holds and clears it.
+template <class T> inline void Release(T*& p)
+{
+    if (p)
+    {
+        p->vfunc_01();
+        p = 0;
+    }
+}
+
+namespace content {
+class LoadObject : public core::IRefCount
+{
+public:
+    static void* operator new(unsigned int size) { return OperatorNew_Lib(size); }
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06(const char* name);   // +0x18: sets its name
+};
+}
+
+namespace pure3d {
+
+// An entity's name, kept as an id (no type information here); 0x242D20 copies one.
+struct Struct_00242D20
+{
+    void sub_00242D20(const Struct_00242D20* other);
+    unsigned int m_Uid;
+};
+
+class Entity : public content::LoadObject
+{
+public:
+    Entity();   // 0x242DA0
+    int m_Field04;              // +0x04
+    Struct_00242D20 m_Name;     // +0x08
+};
+
+struct Box
+{
+    float m_Min[3];
+    float m_Max[3];
+};
+
+struct Sphere
+{
+    float m_Centre[3];
+    float m_Radius;
+};
+
+class DrawableHierarchy : public Entity
+{
+public:
+    DrawableHierarchy();
+    DrawableHierarchy(const DrawableHierarchy& other);
+    virtual ~DrawableHierarchy();
+    core::IRefCount* Base() { return (core::IRefCount*)this; }
+    DrawableHierarchy* vfunc_03(int flags);
+    core::IRefCount* m_Field0C;   // +0x0C
+    Box m_Box;                    // +0x10
+    Sphere m_Sphere;              // +0x28
+    unsigned char m_Flag0 : 1;    // +0x38
+    unsigned char m_Flag1 : 1;
+    unsigned char m_Flag2 : 1;
+    unsigned char m_Flag3 : 1;
+};
+
+DrawableHierarchy::~DrawableHierarchy()
+{
+    Release(m_Field0C);
+}
+
 }
 
 // ============================================================================
@@ -183998,6 +194096,149 @@ void Class_006A0D10::sub_006A0D10()
     sub_0069F8D0(13, 0x3EA8F5C3, 7, 1, 1);
     sub_0069F8D0(14, 0x3E75C28F, 11, 5, 2);
     sub_0069F8D0(15, 0x3E2E147B, 4, 2, 1);
+}
+
+// ============================================================================
+// [VERIFIED] sub_006A1380 (0x006A1380, 54 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: Makes a particle controller: a simple frame controller with its own flag, a 100-frame length and 30 a second, no systems yet, then reset.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_006A1380.cpp --va 0x006A1380 --bin pc --match '??0ParticleController@pure3d@@QAE@XZ' --flags '/O2 /Ot /Oy /G6 /Gd /GR /Zp4'
+// bin: pc
+// va: 0x006A1380
+// what: Makes a particle controller: a simple frame controller with its own flag, a 100-frame length and 30 a second, no systems yet, then reset.
+// unit: same class as its Xbox twin xb 0x00291E80; matched on the row without /EHsc (/O2 /Ot /Oy /G6 /Gd /GR /Zp4; /G7 gives the same text)
+// how: the verified source of its Xbox twin with the addresses renamed to the PC ones, built WITHOUT /EHsc: this Pure3D unit has no exception frames on PC (the /EHsc rows give a frame the game lacks; /G6 and /G7 give the same text)
+// tool: claude-opus-5-5
+
+extern "C" void __cdecl OperatorDelete(void* p);   // 0x27600
+extern "C" void* __cdecl OperatorNew(unsigned int size);   // 0x27590
+extern "C" void* __cdecl OperatorNew_Lib(unsigned int size);   // 0x23F760
+extern "C" void __cdecl OperatorDelete_Lib(void* p);           // 0x23F7A0
+
+namespace core {
+struct IRefCount
+{
+    virtual void vfunc_00();   // keeps a reference
+    virtual void vfunc_01();   // drops one
+    virtual void vfunc_02();
+    virtual ~IRefCount();      // 0x2A6940
+};
+}
+
+namespace content {
+class LoadObject : public core::IRefCount
+{
+public:
+    static void* operator new(unsigned int size) { return OperatorNew_Lib(size); }
+    virtual void vfunc_04();
+    virtual LoadObject* vfunc_05();            // +0x14: a copy
+    virtual void vfunc_06(const char* name);   // +0x18: sets its name
+};
+}
+
+namespace pure3d {
+
+class Entity : public content::LoadObject
+{
+public:
+    Entity();   // 0x242DA0
+    int m_Field04;   // +0x04
+    int m_Field08;   // +0x08
+};
+
+class FrameController : public Entity
+{
+public:
+    FrameController() : m_Field0C(false), m_Field0D(true) {}   // also out of line at 0x2731A0
+    virtual ~FrameController();   // 0x2731F0
+    virtual void vfunc_07();
+    virtual void vfunc_08(float delta, bool a);   // +0x20
+    virtual void vfunc_09();                      // +0x24: advances
+    virtual void vfunc_10(); virtual void vfunc_11();
+    virtual float vfunc_12();                     // +0x30: its length
+    virtual void vfunc_13();
+    virtual void vfunc_14(float frame);           // +0x38: sets the frame
+    virtual void vfunc_15();
+    virtual void vfunc_16(float start, float end);   // +0x40
+    virtual void vfunc_17();
+    virtual void vfunc_18(unsigned int cycle);   // +0x48
+    virtual void vfunc_19();
+    virtual void vfunc_20(unsigned int frames);  // +0x50
+    virtual int vfunc_21();                      // +0x54
+    virtual float vfunc_22();                    // +0x58
+    virtual void vfunc_23();
+    virtual bool vfunc_24();                     // +0x60
+    virtual void vfunc_25();                     // +0x64: resets
+    bool m_Field0C;       // +0x0C
+    bool m_Field0D;       // +0x0D
+};
+
+class AnimationFrameController : public FrameController
+{
+public:
+    AnimationFrameController() : m_Field10(1.0f) {}
+    virtual float vfunc_22();   // 0x273210
+    float m_Field10;      // +0x10
+};
+
+class SimpleFrameController : public AnimationFrameController
+{
+public:
+    SimpleFrameController();
+    virtual bool vfunc_24();    // 0x273540
+    int m_Mode;           // +0x14
+    int m_Field18;        // +0x18
+    float m_Frame;        // +0x1C
+    float m_Start;        // +0x20
+    float m_End;          // +0x24
+    float m_Field28;      // +0x28
+    bool m_Field2C;       // +0x2C
+    int m_Field30;        // +0x30
+};
+
+// What a particle controller drives (no type information here).
+class Class_00291DC0
+{
+public:
+    virtual void vfunc_00(); virtual void vfunc_01(); virtual void vfunc_02(); virtual void vfunc_03();
+    virtual void vfunc_04(); virtual void vfunc_05(); virtual void vfunc_06(); virtual void vfunc_07();
+    virtual void vfunc_08(); virtual void vfunc_09(); virtual void vfunc_10(); virtual void vfunc_11();
+    virtual void vfunc_12(); virtual void vfunc_13(); virtual void vfunc_14(); virtual void vfunc_15();
+    virtual void vfunc_16(); virtual void vfunc_17(); virtual void vfunc_18();
+    virtual unsigned int vfunc_19();   // +0x4C: how many are still alive
+    virtual void vfunc_20();
+    virtual void vfunc_21();           // +0x54: resets
+};
+
+class ParticleController : public SimpleFrameController
+{
+public:
+    ParticleController();
+    virtual float vfunc_22();
+    virtual bool vfunc_24();
+    virtual void vfunc_25();
+    // The systems it drives: a list of pointers (no type information).
+    struct Struct_006A1380
+    {
+        Struct_006A1380() : m_Begin(0), m_End(0) {}
+        Class_00291DC0** m_Begin;
+        Class_00291DC0** m_End;
+    };
+
+    bool m_Field34;              // +0x34
+    float m_Field38;             // +0x38
+    float m_Field3C;             // +0x3C
+    int m_Field40;               // +0x40
+    Struct_006A1380 m_Systems;   // +0x44
+};
+
+ParticleController::ParticleController()
+    : m_Field34(true), m_Field38(100.0f), m_Field3C(30.0f), m_Field40(0)
+{
+    vfunc_25();
+}
+
 }
 
 // ============================================================================
@@ -185938,6 +196179,23 @@ int __cdecl sub_006B7C10(int a1)
 #include "libpng-1.2.8/png.c"
 
 // ============================================================================
+// [VERIFIED] sub_006B7CB0 (0x006B7CB0, 536 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Creates the structure for reading a PNG: sets handlers, checks the library version, sets up zlib (libpng png_create_read_struct_2).
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_006B7CB0.cpp --va 0x006B7CB0 --bin pc --match '_png_create_read_struct_2'
+// bin: pc
+// va: 0x006B7CB0
+// what: Creates the structure for reading a PNG: sets handlers, checks the library version, sets up zlib (libpng png_create_read_struct_2).
+// unit: same class as its Xbox twin xb 0x002B8BF0; matched on the /G6 row (the other row gives other bytes)
+// how: the verified source of its Xbox twin with the addresses renamed to the PC ones; the C runtime calls go through the PC import table (__declspec(dllimport))
+// tool: claude-opus-5-5
+
+#define _DLL
+// libpng 1.2.8, Copyright (c) 1998-2004 Glenn Randers-Pehrson and others. The file is the published one.
+#include "libpng-1.2.8/pngread.c"
+
+// ============================================================================
 // [VERIFIED] sub_006B7ED0 (0x006B7ED0, 868 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 56 external relocation(s) unchecked
 // What it does: Reads the signature and every chunk before the image data, handing each to its reader (libpng png_read_info).
@@ -186291,6 +196549,22 @@ int __cdecl sub_006B8C40(int a1)
 }
 
 // ============================================================================
+// [VERIFIED] sub_006B8C50 (0x006B8C50, 399 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Updates the info structure's colour type, bit depth and row size for the transformations asked for (libpng png_read_transform_info).
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_006B8C50.cpp --va 0x006B8C50 --bin pc --match '_png_read_transform_info'
+// bin: pc
+// va: 0x006B8C50
+// what: Updates the info structure's colour type, bit depth and row size for the transformations asked for (libpng png_read_transform_info).
+// unit: same class as its Xbox twin xb 0x002B9B90; matched on the /G6 row (the other row gives other bytes)
+// how: the verified source of its Xbox twin with the addresses renamed to the PC ones; its flag masks are listed in reports/numbers_not_addresses.json
+// tool: claude-opus-5-5
+
+// libpng 1.2.8, Copyright (c) 1998-2004 Glenn Randers-Pehrson and others. The file is the published one.
+#include "libpng-1.2.8/pngrtran.c"
+
+// ============================================================================
 // [VERIFIED] sub_006B8DE0 (0x006B8DE0, 290 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Row transformation: expands 1-, 2- and 4-bit pixels to one byte each (libpng png_do_unpack).
@@ -186499,6 +196773,22 @@ int __cdecl sub_006B8C40(int a1)
 #include "libpng-1.2.8/pngrtran.c"
 
 // ============================================================================
+// [VERIFIED] sub_006BB800 (0x006BB800, 1615 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Builds the lookup tables for gamma correction, for 8-bit and for 16-bit samples (libpng png_build_gamma_table).
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_006BB800.cpp --va 0x006BB800 --bin pc --match '_png_build_gamma_table'
+// bin: pc
+// va: 0x006BB800
+// what: Builds the lookup tables for gamma correction, for 8-bit and for 16-bit samples (libpng png_build_gamma_table).
+// unit: same class as its Xbox twin xb 0x002BC740; matched on the /G6 row (the other row gives other bytes)
+// how: the verified source of its Xbox twin with the addresses renamed to the PC ones; its flag masks are listed in reports/numbers_not_addresses.json
+// tool: claude-opus-5-5
+
+// libpng 1.2.8, Copyright (c) 1998-2004 Glenn Randers-Pehrson and others. The file is the published one.
+#include "libpng-1.2.8/pngrtran.c"
+
+// ============================================================================
 // [VERIFIED] sub_006BBE50 (0x006BBE50, 199 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Row transformation: undoes MNG's intrapixel differencing (adds green back to red and blue) (libpng png_do_read_intrapixel).
@@ -186512,6 +196802,40 @@ int __cdecl sub_006B8C40(int a1)
 // tool: Claude Fable 5.2 (the public libpng 1.2.8 source, unchanged; SPEC-014 section 5) (the xb match), carried over by port_twins.py
 
 // libpng 1.2.8, Copyright (c) 1998-2004 Glenn Randers-Pehrson and others. The file is the published one.
+#include "libpng-1.2.8/pngrtran.c"
+
+// ============================================================================
+// [VERIFIED] sub_006BBF20 (0x006BBF20, 2624 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Prepares libpng's read transformations before the first row: background colour, gamma tables, palette changes (png_init_read_transformations).
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_006BBF20.cpp --va 0x006BBF20 --bin pc --match '_png_init_read_transformations'
+// bin: pc
+// va: 0x006BBF20
+// what: Prepares libpng's read transformations before the first row: background colour, gamma tables, palette changes (png_init_read_transformations).
+// unit: libpng 1.2.8, pngrtran.c (the public source, unchanged)
+// how: the published file, compiled with the C run-time library imported as the PC build has it (_DLL is what the compiler's /MD option defines): a run-time call is `call [import slot]`
+// tool: claude-fable-5-2
+
+// libpng 1.2.8, Copyright (c) 1998-2004 Glenn Randers-Pehrson and others. The file is the published one.
+#define _DLL
+#include "libpng-1.2.8/pngrtran.c"
+
+// ============================================================================
+// [VERIFIED] sub_006BC960 (0x006BC960, 1117 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Applies every enabled libpng transformation to one decoded row of pixels (png_do_read_transformations).
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_006BC960.cpp --va 0x006BC960 --bin pc --match '_png_do_read_transformations'
+// bin: pc
+// va: 0x006BC960
+// what: Applies every enabled libpng transformation to one decoded row of pixels (png_do_read_transformations).
+// unit: libpng 1.2.8, pngrtran.c (the public source, unchanged)
+// how: the published file, compiled with the C run-time library imported as the PC build has it (_DLL is what the compiler's /MD option defines): a run-time call is `call [import slot]`
+// tool: claude-fable-5-2
+
+// libpng 1.2.8, Copyright (c) 1998-2004 Glenn Randers-Pehrson and others. The file is the published one.
+#define _DLL
 #include "libpng-1.2.8/pngrtran.c"
 
 // ============================================================================
@@ -186643,6 +196967,23 @@ int __cdecl sub_006BCDC0(int a1)
 #include "libpng-1.2.8/pngrio.c"
 
 // ============================================================================
+// [VERIFIED] sub_006BD260 (0x006BD260, 52 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Reads image bytes from the file with fread and reports a read error if too few arrive (libpng png_default_read_data).
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_006BD260.cpp --va 0x006BD260 --bin pc --match '_png_default_read_data'
+// bin: pc
+// va: 0x006BD260
+// what: Reads image bytes from the file with fread and reports a read error if too few arrive (libpng png_default_read_data).
+// unit: libpng 1.2.8, pngrio.c (the public source, unchanged)
+// how: the published file, compiled with the C run-time library imported as the PC build has it (_DLL is what the compiler's /MD option defines): a run-time call is `call [import slot]`
+// tool: claude-fable-5-2
+
+// libpng 1.2.8, Copyright (c) 1998-2004 Glenn Randers-Pehrson and others. The file is the published one.
+#define _DLL
+#include "libpng-1.2.8/pngrio.c"
+
+// ============================================================================
 // [VERIFIED] sub_006BD2A0 (0x006BD2A0, 83 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 3 external relocation(s) unchecked
 // What it does: Sets the function and the pointer libpng reads the file with (libpng png_set_read_fn).
@@ -186657,6 +196998,57 @@ int __cdecl sub_006BCDC0(int a1)
 
 // libpng 1.2.8, Copyright (c) 1998-2004 Glenn Randers-Pehrson and others. The file is the published one.
 #include "libpng-1.2.8/pngrio.c"
+
+// ============================================================================
+// [VERIFIED] sub_006BD300 (0x006BD300, 143 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Builds a libpng message: the four-letter chunk name, then the error text (png_format_buffer).
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_006BD300.cpp --va 0x006BD300 --bin pc --match '?png_format_buffer@'
+// bin: pc
+// va: 0x006BD300
+// what: Builds a libpng message: the four-letter chunk name, then the error text (png_format_buffer).
+// unit: libpng 1.2.8, pngerror.c (the public source, unchanged)
+// how: the published file, compiled with the C run-time library imported as the PC build has it (_DLL is what the compiler's /MD option defines): a run-time call is `call [import slot]`
+// tool: claude-fable-5-2
+
+// libpng 1.2.8, Copyright (c) 1998-2004 Glenn Randers-Pehrson and others. The file is the published one.
+#define _DLL
+#include "libpng-1.2.8/pngerror.c"
+
+// ============================================================================
+// [VERIFIED] sub_006BD390 (0x006BD390, 296 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: libpng's default error handler: prints the error text and jumps back to the caller's saved point (png_default_error).
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_006BD390.cpp --va 0x006BD390 --bin pc --match '?png_default_error@'
+// bin: pc
+// va: 0x006BD390
+// what: libpng's default error handler: prints the error text and jumps back to the caller's saved point (png_default_error).
+// unit: libpng 1.2.8, pngerror.c (the public source, unchanged)
+// how: the published file, compiled with the C run-time library imported as the PC build has it (_DLL is what the compiler's /MD option defines): a run-time call is `call [import slot]`
+// tool: claude-fable-5-2
+
+// libpng 1.2.8, Copyright (c) 1998-2004 Glenn Randers-Pehrson and others. The file is the published one.
+#define _DLL
+#include "libpng-1.2.8/pngerror.c"
+
+// ============================================================================
+// [VERIFIED] sub_006BD4C0 (0x006BD4C0, 293 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: libpng's default warning handler: prints the warning text (png_default_warning).
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_006BD4C0.cpp --va 0x006BD4C0 --bin pc --match '?png_default_warning@'
+// bin: pc
+// va: 0x006BD4C0
+// what: libpng's default warning handler: prints the warning text (png_default_warning).
+// unit: libpng 1.2.8, pngerror.c (the public source, unchanged)
+// how: the published file, compiled with the C run-time library imported as the PC build has it (_DLL is what the compiler's /MD option defines): a run-time call is `call [import slot]`
+// tool: claude-fable-5-2
+
+// libpng 1.2.8, Copyright (c) 1998-2004 Glenn Randers-Pehrson and others. The file is the published one.
+#define _DLL
+#include "libpng-1.2.8/pngerror.c"
 
 // ============================================================================
 // [VERIFIED] sub_006BD5F0 (0x006BD5F0, 26 B)
@@ -186677,6 +197069,22 @@ int __cdecl sub_006BD5F0(int a1, int a2, int a3, int a4)
 }
 
 // ============================================================================
+// [VERIFIED] sub_006BD610 (0x006BD610, 156 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Reports a fatal error through the user's handler; if that returns, the default handler takes over (libpng png_error).
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_006BD610.cpp --va 0x006BD610 --bin pc --match '_png_error'
+// bin: pc
+// va: 0x006BD610
+// what: Reports a fatal error through the user's handler; if that returns, the default handler takes over (libpng png_error).
+// unit: same class as its Xbox twin xb 0x002C6800; matched on the /G6 row (the other row gives other bytes)
+// how: the verified source of its Xbox twin with the addresses renamed to the PC ones and the member offsets / virtual slots moved to the PC layout
+// tool: claude-opus-5-5
+
+// libpng 1.2.8, Copyright (c) 1998-2004 Glenn Randers-Pehrson and others. The file is the published one.
+#include "libpng-1.2.8/pngerror.c"
+
+// ============================================================================
 // [VERIFIED] sub_006BD6B0 (0x006BD6B0, 80 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 1 external relocation(s) unchecked
 // What it does: Reports a warning through the user's handler, or the default one (libpng png_warning).
@@ -186688,6 +197096,22 @@ int __cdecl sub_006BD5F0(int a1, int a2, int a3, int a4)
 // how: twin
 // unit: byte twin of xb 0x002C68A0 (sub_002C68A0): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
 // tool: Claude Fable 5.2 (the public libpng 1.2.8 source, unchanged; SPEC-014 section 5) (the xb match), carried over by port_twins.py
+
+// libpng 1.2.8, Copyright (c) 1998-2004 Glenn Randers-Pehrson and others. The file is the published one.
+#include "libpng-1.2.8/pngerror.c"
+
+// ============================================================================
+// [VERIFIED] sub_006BD700 (0x006BD700, 38 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Reports a fatal error with the current chunk's name put in front of the message (libpng png_chunk_error).
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_006BD700.cpp --va 0x006BD700 --bin pc --match '_png_chunk_error'
+// bin: pc
+// va: 0x006BD700
+// what: Reports a fatal error with the current chunk's name put in front of the message (libpng png_chunk_error).
+// unit: same class as its Xbox twin xb 0x002C68F0; the same text under both PC rows
+// how: the verified source of its Xbox twin with the addresses renamed to the PC ones and the member offsets / virtual slots moved to the PC layout
+// tool: claude-opus-5-5
 
 // libpng 1.2.8, Copyright (c) 1998-2004 Glenn Randers-Pehrson and others. The file is the published one.
 #include "libpng-1.2.8/pngerror.c"
@@ -186707,6 +197131,40 @@ int __cdecl sub_006BD5F0(int a1, int a2, int a3, int a4)
 
 // libpng 1.2.8, Copyright (c) 1998-2004 Glenn Randers-Pehrson and others. The file is the published one.
 #include "libpng-1.2.8/pngerror.c"
+
+// ============================================================================
+// [VERIFIED] sub_006BD760 (0x006BD760, 126 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Allocates and clears a png or info structure by type, through the user's allocator if one is given (libpng png_create_struct_2).
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_006BD760.cpp --va 0x006BD760 --bin pc --match '_png_create_struct_2'
+// bin: pc
+// va: 0x006BD760
+// what: Allocates and clears a png or info structure by type, through the user's allocator if one is given (libpng png_create_struct_2).
+// unit: same class as its Xbox twin xb 0x002C6950; the same text under both PC rows
+// how: the verified source of its Xbox twin with the addresses renamed to the PC ones; the C runtime calls go through the PC import table (__declspec(dllimport))
+// tool: claude-opus-5-5
+
+#define _DLL
+// libpng 1.2.8, Copyright (c) 1998-2004 Glenn Randers-Pehrson and others. The file is the published one.
+#include "libpng-1.2.8/pngmem.c"
+
+// ============================================================================
+// [VERIFIED] sub_006BD7E0 (0x006BD7E0, 73 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Frees a png or info structure, through the user's free function if one is given (libpng png_destroy_struct_2).
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_006BD7E0.cpp --va 0x006BD7E0 --bin pc --match '_png_destroy_struct_2'
+// bin: pc
+// va: 0x006BD7E0
+// what: Frees a png or info structure, through the user's free function if one is given (libpng png_destroy_struct_2).
+// unit: same class as its Xbox twin xb 0x002C69D0; the same text under both PC rows
+// how: the verified source of its Xbox twin with the addresses renamed to the PC ones; the C runtime calls go through the PC import table (__declspec(dllimport))
+// tool: claude-opus-5-5
+
+#define _DLL
+// libpng 1.2.8, Copyright (c) 1998-2004 Glenn Randers-Pehrson and others. The file is the published one.
+#include "libpng-1.2.8/pngmem.c"
 
 // ============================================================================
 // [VERIFIED] sub_006BD830 (0x006BD830, 35 B)
@@ -186799,6 +197257,40 @@ int __cdecl sub_006BD8A0(int a1, int a2, int a3, int a4)
     *(int*)(a1 + 588) = a4;
     return a1;
 }
+
+// ============================================================================
+// [VERIFIED] sub_006BD8D0 (0x006BD8D0, 84 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Allocates memory through the user's allocator or the default one; running out is a fatal error (libpng png_malloc).
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_006BD8D0.cpp --va 0x006BD8D0 --bin pc --match '_png_malloc'
+// bin: pc
+// va: 0x006BD8D0
+// what: Allocates memory through the user's allocator or the default one; running out is a fatal error (libpng png_malloc).
+// unit: same class as its Xbox twin xb 0x002C6AC0; matched on the /G6 row (the other row gives other bytes)
+// how: the verified source of its Xbox twin with the addresses renamed to the PC ones; the C runtime calls go through the PC import table (__declspec(dllimport))
+// tool: claude-opus-5-5
+
+#define _DLL
+// libpng 1.2.8, Copyright (c) 1998-2004 Glenn Randers-Pehrson and others. The file is the published one.
+#include "libpng-1.2.8/pngmem.c"
+
+// ============================================================================
+// [VERIFIED] sub_006BD930 (0x006BD930, 45 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Frees memory through the user's free function or the default one; null is ignored (libpng png_free).
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_006BD930.cpp --va 0x006BD930 --bin pc --match '_png_free'
+// bin: pc
+// va: 0x006BD930
+// what: Frees memory through the user's free function or the default one; null is ignored (libpng png_free).
+// unit: same class as its Xbox twin xb 0x002C6B20; the same text under both PC rows
+// how: the verified source of its Xbox twin with the addresses renamed to the PC ones; the C runtime calls go through the PC import table (__declspec(dllimport))
+// tool: claude-opus-5-5
+
+#define _DLL
+// libpng 1.2.8, Copyright (c) 1998-2004 Glenn Randers-Pehrson and others. The file is the published one.
+#include "libpng-1.2.8/pngmem.c"
 
 // ============================================================================
 // [VERIFIED] sub_006BD960 (0x006BD960, 39 B)
@@ -187042,6 +197534,23 @@ int __cdecl sub_006BF3A0(int a1)
 #include "libpng-1.2.8/pngrutil.c"
 
 // ============================================================================
+// [VERIFIED] sub_006BF480 (0x006BF480, 970 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Inflates the compressed part of a chunk into newly allocated memory (libpng png_decompress_chunk).
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_006BF480.cpp --va 0x006BF480 --bin pc --match '_png_decompress_chunk'
+// bin: pc
+// va: 0x006BF480
+// what: Inflates the compressed part of a chunk into newly allocated memory (libpng png_decompress_chunk).
+// unit: same class as its Xbox twin xb 0x002C8670; matched on the /G6 row (the other row gives other bytes)
+// how: the verified source of its Xbox twin with the addresses renamed to the PC ones; the C runtime calls go through the PC import table (__declspec(dllimport))
+// tool: claude-opus-5-5
+
+#define _DLL
+// libpng 1.2.8, Copyright (c) 1998-2004 Glenn Randers-Pehrson and others. The file is the published one.
+#include "libpng-1.2.8/pngrutil.c"
+
+// ============================================================================
 // [VERIFIED] sub_006BF850 (0x006BF850, 93 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 1 external relocation(s) unchecked
 // What it does: Checks that a chunk's four name bytes are letters; anything else is a fatal error (libpng png_check_chunk_name).
@@ -187220,6 +197729,23 @@ int __cdecl sub_006C04D0(int a1, int a2)
 #include "libpng-1.2.8/pngrutil.c"
 
 // ============================================================================
+// [VERIFIED] sub_006C09B0 (0x006C09B0, 378 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Reads a PNG file's gAMA chunk, the gamma value, checks it and stores it (libpng png_handle_gAMA).
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_006C09B0.cpp --va 0x006C09B0 --bin pc --match '_png_handle_gAMA'
+// bin: pc
+// va: 0x006C09B0
+// what: Reads a PNG file's gAMA chunk, the gamma value, checks it and stores it (libpng png_handle_gAMA).
+// unit: same class as its Xbox twin xb 0x002C9BA0; matched on the /G6 row (the other row gives other bytes)
+// how: the verified source of its Xbox twin with the addresses renamed to the PC ones; the C runtime calls go through the PC import table (__declspec(dllimport))
+// tool: claude-opus-5-5
+
+#define _DLL
+// libpng 1.2.8, Copyright (c) 1998-2004 Glenn Randers-Pehrson and others. The file is the published one.
+#include "libpng-1.2.8/pngrutil.c"
+
+// ============================================================================
 // [VERIFIED] sub_006C0B30 (0x006C0B30, 374 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 9 external relocation(s) unchecked
 // What it does: Reads a PNG file's sBIT chunk, the significant bits per channel, checks it and stores it (libpng png_handle_sBIT).
@@ -187232,6 +197758,40 @@ int __cdecl sub_006C04D0(int a1, int a2)
 // unit: byte twin of xb 0x002C9D20 (sub_002C9D20): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
 // tool: Claude Fable 5.2 (the public libpng 1.2.8 source, unchanged; SPEC-014 section 5) (the xb match), carried over by port_twins.py
 
+// libpng 1.2.8, Copyright (c) 1998-2004 Glenn Randers-Pehrson and others. The file is the published one.
+#include "libpng-1.2.8/pngrutil.c"
+
+// ============================================================================
+// [VERIFIED] sub_006C0CB0 (0x006C0CB0, 1311 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Reads a PNG file's cHRM chunk: the white point and the primary colours, checked and stored (png_handle_cHRM).
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_006C0CB0.cpp --va 0x006C0CB0 --bin pc --match '_png_handle_cHRM'
+// bin: pc
+// va: 0x006C0CB0
+// what: Reads a PNG file's cHRM chunk: the white point and the primary colours, checked and stored (png_handle_cHRM).
+// unit: libpng 1.2.8, pngrutil.c (the public source, unchanged)
+// how: the published file, compiled with the C run-time library imported as the PC build has it (_DLL is what the compiler's /MD option defines): a run-time call is `call [import slot]`
+// tool: claude-fable-5-2
+
+// libpng 1.2.8, Copyright (c) 1998-2004 Glenn Randers-Pehrson and others. The file is the published one.
+#define _DLL
+#include "libpng-1.2.8/pngrutil.c"
+
+// ============================================================================
+// [VERIFIED] sub_006C11D0 (0x006C11D0, 502 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Reads a PNG file's sRGB chunk, the sRGB rendering intent, checks it and stores it (libpng png_handle_sRGB).
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_006C11D0.cpp --va 0x006C11D0 --bin pc --match '_png_handle_sRGB'
+// bin: pc
+// va: 0x006C11D0
+// what: Reads a PNG file's sRGB chunk, the sRGB rendering intent, checks it and stores it (libpng png_handle_sRGB).
+// unit: same class as its Xbox twin xb 0x002CA3C0; matched on the /G6 row (the other row gives other bytes)
+// how: the verified source of its Xbox twin with the addresses renamed to the PC ones; the C runtime calls go through the PC import table (__declspec(dllimport))
+// tool: claude-opus-5-5
+
+#define _DLL
 // libpng 1.2.8, Copyright (c) 1998-2004 Glenn Randers-Pehrson and others. The file is the published one.
 #include "libpng-1.2.8/pngrutil.c"
 
@@ -187512,6 +198072,23 @@ png_handle_sPLT(png_structp png_ptr, png_infop info_ptr, png_uint_32 length)
 #include "libpng-1.2.8/pngrutil.c"
 
 // ============================================================================
+// [VERIFIED] sub_006C22D0 (0x006C22D0, 442 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Reads a PNG file's sCAL chunk, the physical scale, checks it and stores it (libpng png_handle_sCAL).
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_006C22D0.cpp --va 0x006C22D0 --bin pc --match '_png_handle_sCAL'
+// bin: pc
+// va: 0x006C22D0
+// what: Reads a PNG file's sCAL chunk, the physical scale, checks it and stores it (libpng png_handle_sCAL).
+// unit: same class as its Xbox twin xb 0x002CB4B0; matched on the /G6 row (the other row gives other bytes)
+// how: the verified source of its Xbox twin with the addresses renamed to the PC ones; the C runtime calls go through the PC import table (__declspec(dllimport))
+// tool: claude-opus-5-5
+
+#define _DLL
+// libpng 1.2.8, Copyright (c) 1998-2004 Glenn Randers-Pehrson and others. The file is the published one.
+#include "libpng-1.2.8/pngrutil.c"
+
+// ============================================================================
 // [VERIFIED] sub_006C2490 (0x006C2490, 252 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 6 external relocation(s) unchecked
 // What it does: Reads a PNG file's tIME chunk, the last-modified time, checks it and stores it (libpng png_handle_tIME).
@@ -187590,6 +198167,47 @@ png_handle_sPLT(png_structp png_ptr, png_infop info_ptr, png_uint_32 length)
 
 // libpng 1.2.8, Copyright (c) 1998-2004 Glenn Randers-Pehrson and others. The file is the published one.
 #include "libpng-1.2.8/pngrutil.c"
+
+// ============================================================================
+// [VERIFIED] sub_006C2C80 (0x006C2C80, 20 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Allocates count times size bytes with malloc (libpng zlib allocator callback).
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_006C2C80.cpp --va 0x006C2C80 --bin pc --match 'sub_006C2C80'
+// bin: pc
+// va: 0x006C2C80
+// what: Allocates count times size bytes with malloc (libpng zlib allocator callback).
+// unit: same class as its Xbox twin xb 0x002CC350; the same text under both PC rows
+// how: the verified source of its Xbox twin with the addresses renamed to the PC ones; the C runtime calls go through the PC import table (__declspec(dllimport))
+// tool: claude-opus-5-5
+
+// sub_006C2C80 (0x002CC350, 19 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+extern "C" __declspec(dllimport) int __cdecl malloc(int);
+
+int __cdecl sub_006C2C80(int a1, int a2, int a3)
+{
+    return malloc(a2 * a3);
+}
+
+// ============================================================================
+// [VERIFIED] sub_006C2CA0 (0x006C2CA0, 13 B)
+// By: RRutherrfordd (Founder) | Flags: /TC /O2 /Ot /Oy /G6 /Gd /Zp4
+// What it does: zlib's default free function: releases a block with free (zcfree).
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_006C2CA0.cpp --va 0x006C2CA0 --bin pc --match '_zcfree' --flags "/TC /O2 /Ot /Oy /G6 /Gd /Zp4"
+// bin: pc
+// va: 0x006C2CA0
+// what: zlib's default free function: releases a block with free (zcfree).
+// unit: zlib 1.2.1, zutil.c (the public source, unchanged)
+// how: the published file, compiled with the C run-time library imported as the PC build has it (_DLL is what the compiler's /MD option defines): a run-time call is `call [import slot]`
+// tool: claude-fable-5-2
+
+// zlib 1.2.1, Copyright (C) 1995-2003 Jean-loup Gailly and Mark Adler. The file is the published one.
+#define _DLL
+#include "zlib-1.2.1/zutil.c"
 
 // ============================================================================
 // [VERIFIED] sub_006C2CB0 (0x006C2CB0, 1131 B)
@@ -187995,6 +198613,23 @@ L_30:
 // unit: byte twin of xb 0x002CDFA0 (sub_002CDFA0): its verified C++ with the addresses renamed (portal/scripts/port_twins.py)
 // tool: Claude Fable 5.2 (the public libpng 1.2.8 source, unchanged; SPEC-014 section 5) (the xb match), carried over by port_twins.py
 
+// libpng 1.2.8, Copyright (c) 1998-2004 Glenn Randers-Pehrson and others. The file is the published one.
+#include "libpng-1.2.8/pngset.c"
+
+// ============================================================================
+// [VERIFIED] sub_006C4A50 (0x006C4A50, 382 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Stores chunks libpng does not know in the image's info structure (libpng png_set_unknown_chunks).
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_006C4A50.cpp --va 0x006C4A50 --bin pc --match '_png_set_unknown_chunks'
+// bin: pc
+// va: 0x006C4A50
+// what: Stores chunks libpng does not know in the image's info structure (libpng png_set_unknown_chunks).
+// unit: same class as its Xbox twin xb 0x002CE120; matched on the /G6 row (the other row gives other bytes)
+// how: the verified source of its Xbox twin with the addresses renamed to the PC ones; the C runtime calls go through the PC import table (__declspec(dllimport))
+// tool: claude-opus-5-5
+
+#define _DLL
 // libpng 1.2.8, Copyright (c) 1998-2004 Glenn Randers-Pehrson and others. The file is the published one.
 #include "libpng-1.2.8/pngset.c"
 
@@ -193327,6 +203962,113 @@ Class_006E4B00* Class_006E4B00::sub_006E4B00(int a1, int a2)
 }
 
 // ============================================================================
+// [VERIFIED] sub_006E4B40 (0x006E4B40, 70 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Constructs a find-first request: the drive-request base, the search's argument and a copy of the name, cut to 256 characters.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_006E4B40.cpp --va 0x006E4B40 --bin pc --match 'sub_006E4B40'
+// bin: pc
+// va: 0x006E4B40
+// what: Constructs a find-first request: the drive-request base, the search's argument and a copy of the name, cut to 256 characters.
+// unit: same class as its Xbox twin xb 0x002AACB0; the same text under both PC rows
+// how: the verified source of its Xbox twin with the addresses renamed to the PC ones; the C runtime calls go through the PC import table (__declspec(dllimport))
+// tool: claude-opus-5-5
+
+extern "C" char DAT_003DA6C8[];     // core::Request's table
+extern "C" char DAT_003DA750[];     // core::FileRequest's
+extern "C" char DAT_003DA790[];     // core::DriveRequest's
+extern "C" char DAT_003DA7B0[];     // core::CompletionCallbackRequest's
+extern "C" char DAT_003DA708[];     // core::FileCompletionRequest's
+extern "C" char DAT_003DA72C[];     // core::DriveCompletionRequest's
+extern "C" char DAT_003DA770[];     // core::FileOpenByKeyRequest's
+extern "C" char DAT_00771F84[];     // core::DriveFindFirstRequest's
+extern "C" char DAT_004BDD44[];     // the lock around the request allocator
+
+const char* __cdecl sub_006DEC00();             // the library's name ("core"); every constructor level calls it
+void __cdecl sub_00283B80(void* lock);          // take a lock
+void __cdecl sub_00283B70(void* lock);          // let it go
+extern "C" __declspec(dllimport) char* __cdecl strncpy(char* to, const char* from, unsigned int count);
+
+// The allocator requests come from.
+class Allocator
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05(void* memory);    // give memory back
+};
+extern "C" Allocator* DAT_004BDD60;
+
+namespace core
+{
+    class IRefCount
+    {
+    public:
+        virtual void AddRef();
+        virtual void Release();
+    };
+
+    class IMutable
+    {
+    public:
+        virtual void Lock();
+        virtual void Unlock();
+    };
+
+    // The two owners a request counts itself on (SPEC-019): only what the requests use.
+    class File : public IRefCount, public IMutable
+    {
+    public:
+        int m_RefCount;         // +0x08
+        void* m_Drive;          // +0x0C
+        int m_Priority;         // +0x10
+        int m_LastError;        // +0x14
+        int m_Outstanding;      // +0x18
+    };
+
+    class InstanceDrive : public IRefCount, public IMutable
+    {
+    public:
+        int m_RefCount;         // +0x08
+        void* m_Drive;          // +0x0C
+        int m_Priority;         // +0x10
+        int m_Outstanding;      // +0x14
+    };
+
+    // What a completion request calls back; counted like the owners.
+    class Callback : public IRefCount
+    {
+    };
+
+    // A request with its table written as a member: these are its constructors and destructors.
+    class DriveFindFirstRequest
+    {
+    public:
+        DriveFindFirstRequest* sub_006E4B40(InstanceDrive* drive, const char* name, int what);
+        void sub_006E4980(InstanceDrive* drive);
+        void* m_Table;          // +0x00
+        void* m_Next;           // +0x04
+        InstanceDrive* m_Owner; // +0x08
+        char m_Name[0x101];     // +0x0C
+        int m_What;             // +0x110
+    };
+}
+
+core::DriveFindFirstRequest* core::DriveFindFirstRequest::sub_006E4B40(InstanceDrive* drive, const char* name, int what)
+{
+    sub_006E4980(drive);
+    m_Table = DAT_00771F84;
+    m_What = what;
+    sub_006DEC00();
+    strncpy(m_Name, name, 0x100);
+    m_Name[0x100] = 0;
+    return this;
+}
+
+// ============================================================================
 // [VERIFIED] sub_006E4B90 (0x006E4B90, 37 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -193829,6 +204571,263 @@ void core::SafeRefCount::sub_006E6090()
 }
 
 // ============================================================================
+// [VERIFIED] sub_006E60C0 (0x006E60C0, 32 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Returns the drive's last error, read under its lock.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_006E60C0.cpp --va 0x006E60C0 --bin pc --match 'sub_006E60C0'
+// bin: pc
+// va: 0x006E60C0
+// what: Returns the drive's last error, read under its lock.
+// unit: same class as its Xbox twin xb 0x002AC3E0; the same text under both PC rows
+// how: the verified source of its Xbox twin with the addresses renamed to the PC ones; the library list is 4 bytes shorter on PC, which moves every later member by -4
+// tool: claude-opus-5-5
+
+// A system semaphore's handle.
+struct Semaphore
+{
+    void* m_Handle; // +0x0
+};
+
+struct Thread;
+
+Thread* __cdecl sub_00283EB0();                     // the calling thread's record
+void __cdecl sub_00283BD0(Semaphore* semaphore);    // signal it once
+
+namespace core
+{
+    class Drive;
+    class DriveThread;
+
+    // A piece of work queued for a drive.
+    class Request
+    {
+    public:
+        virtual ~Request();
+        virtual int Do();
+        virtual bool ShouldCancel(int key);
+        virtual Drive* GetDrive();
+        virtual int Prepare();
+        virtual int vfunc_05();
+        virtual int vfunc_06();
+
+        Request* m_Next;    // +0x04
+    };
+
+    // A finished request whose owner is still to be told, kept in a list until its thread asks.
+    class CompletionCallbackRequest
+    {
+    public:
+        virtual ~CompletionCallbackRequest();
+        virtual void vfunc_01();
+        virtual void vfunc_02();
+        virtual void vfunc_03();
+        virtual void vfunc_04();
+        virtual void vfunc_05();
+        virtual void vfunc_06();
+        virtual void Finish();
+        bool sub_00239EC0(Thread* thread);      // whether this request belongs to that thread
+
+        CompletionCallbackRequest* m_Next;      // +0x04
+    };
+
+    // What the game registers to be asked about a drive's errors.
+    class ErrorHandler
+    {
+    public:
+        virtual bool OnError(int error, const char* driveName, int a, int b, void* userData);
+    };
+
+    // The three base parts (SPEC-017 section 1).
+    class IRefCount
+    {
+    public:
+        virtual void AddRef();
+        virtual void Release();
+        virtual void vfunc_02();
+        virtual void vfunc_03();
+    };
+
+    class Object
+    {
+    public:
+        virtual void Object00();
+        void* m_Allocator;  // +0x08
+    };
+
+    class SafeRefCount
+    {
+    public:
+        virtual void Lock();
+        virtual void Unlock();
+        virtual ~SafeRefCount();
+        void sub_002AC3B0();
+
+        int m_RefCount;     // +0x10
+    };
+
+    class Drive : public IRefCount, public Object, public SafeRefCount
+    {
+    public:
+        virtual void Service();
+        virtual const char* GetName();
+        int sub_006E60C0();
+
+        char m_Libraries[0x3C];             // +0x14  the list of file libraries
+        CompletionCallbackRequest* m_Head;  // +0x50  finished requests waiting for their thread
+        CompletionCallbackRequest* m_Tail;  // +0x54
+        int m_ErrorBehaviour;               // +0x58  0, or 2 once a handler or a semaphore is set
+        Semaphore* m_ErrorSemaphore;        // +0x5C
+        Thread* m_HandlerThread;            // +0x60
+        ErrorHandler* m_Handler;            // +0x64
+        void* m_UserData;                   // +0x68
+        bool m_InError;                     // +0x6C
+        Request* m_Failed;                  // +0x70  the request that failed
+        bool m_ReportClear;                 // +0x74
+        bool m_InHandler;                   // +0x75
+        char m_Media[0x54];                 // +0x78  media information
+        int m_LastError;                    // +0xCC
+        DriveThread* m_Thread;              // +0xD0
+    };
+}
+
+int core::Drive::sub_006E60C0()
+{
+    Lock();
+    int error = m_LastError;
+    Unlock();
+    return error;
+}
+
+// ============================================================================
+// [VERIFIED] sub_006E60E0 (0x006E60E0, 36 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Sets a drive's last error, inside its lock.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_006E60E0.cpp --va 0x006E60E0 --bin pc --match 'sub_006E60E0'
+// bin: pc
+// va: 0x006E60E0
+// what: Sets a drive's last error, inside its lock.
+// unit: same class as its Xbox twin xb 0x002AC400; the same text under both PC rows
+// how: the verified source of its Xbox twin with the addresses renamed to the PC ones; the library list is 4 bytes shorter on PC, which moves every later member by -4
+// tool: claude-opus-5-5
+
+// A system semaphore's handle.
+struct Semaphore
+{
+    void* m_Handle; // +0x0
+};
+
+struct Thread;
+
+Thread* __cdecl sub_00283EB0();                     // the calling thread's record
+void __cdecl sub_00283BD0(Semaphore* semaphore);    // signal it once
+
+namespace core
+{
+    class Drive;
+    class DriveThread;
+
+    // A piece of work queued for a drive.
+    class Request
+    {
+    public:
+        virtual ~Request();
+        virtual int Do();
+        virtual bool ShouldCancel(int key);
+        virtual Drive* GetDrive();
+        virtual int Prepare();
+        virtual int vfunc_05();
+        virtual int vfunc_06();
+
+        Request* m_Next;    // +0x04
+    };
+
+    // A finished request whose owner is still to be told, kept in a list until its thread asks.
+    class CompletionCallbackRequest
+    {
+    public:
+        virtual ~CompletionCallbackRequest();
+        virtual void vfunc_01();
+        virtual void vfunc_02();
+        virtual void vfunc_03();
+        virtual void vfunc_04();
+        virtual void vfunc_05();
+        virtual void vfunc_06();
+        virtual void Finish();
+        bool sub_00239EC0(Thread* thread);      // whether this request belongs to that thread
+
+        CompletionCallbackRequest* m_Next;      // +0x04
+    };
+
+    // What the game registers to be asked about a drive's errors.
+    class ErrorHandler
+    {
+    public:
+        virtual bool OnError(int error, const char* driveName, int a, int b, void* userData);
+    };
+
+    // The three base parts (SPEC-017 section 1).
+    class IRefCount
+    {
+    public:
+        virtual void AddRef();
+        virtual void Release();
+        virtual void vfunc_02();
+        virtual void vfunc_03();
+    };
+
+    class Object
+    {
+    public:
+        virtual void Object00();
+        void* m_Allocator;  // +0x08
+    };
+
+    class SafeRefCount
+    {
+    public:
+        virtual void Lock();
+        virtual void Unlock();
+        virtual ~SafeRefCount();
+        void sub_002AC3B0();
+
+        int m_RefCount;     // +0x10
+    };
+
+    class Drive : public IRefCount, public Object, public SafeRefCount
+    {
+    public:
+        virtual void Service();
+        virtual const char* GetName();
+        void sub_006E60E0(int error);
+
+        char m_Libraries[0x3C];             // +0x14  the list of file libraries
+        CompletionCallbackRequest* m_Head;  // +0x50  finished requests waiting for their thread
+        CompletionCallbackRequest* m_Tail;  // +0x54
+        int m_ErrorBehaviour;               // +0x58  0, or 2 once a handler or a semaphore is set
+        Semaphore* m_ErrorSemaphore;        // +0x5C
+        Thread* m_HandlerThread;            // +0x60
+        ErrorHandler* m_Handler;            // +0x64
+        void* m_UserData;                   // +0x68
+        bool m_InError;                     // +0x6C
+        Request* m_Failed;                  // +0x70  the request that failed
+        bool m_ReportClear;                 // +0x74
+        bool m_InHandler;                   // +0x75
+        char m_Media[0x54];                 // +0x78  media information
+        int m_LastError;                    // +0xCC
+        DriveThread* m_Thread;              // +0xD0
+    };
+}
+
+void core::Drive::sub_006E60E0(int error)
+{
+    Lock();
+    m_LastError = error;
+    Unlock();
+}
+
+// ============================================================================
 // [VERIFIED] sub_006E6110 (0x006E6110, 4 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -193847,6 +204846,792 @@ public:
 void* Class_006E6110::sub_006E6110()
 {
     return &m_Field78;
+}
+
+// ============================================================================
+// [VERIFIED] sub_006E6160 (0x006E6160, 55 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Installs an error handler and its data for the drive, notes the calling thread and switches error behaviour to 2, under the lock.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_006E6160.cpp --va 0x006E6160 --bin pc --match 'sub_006E6160'
+// bin: pc
+// va: 0x006E6160
+// what: Installs an error handler and its data for the drive, notes the calling thread and switches error behaviour to 2, under the lock.
+// unit: same class as its Xbox twin xb 0x002AC480; the same text under both PC rows
+// how: the verified source of its Xbox twin with the addresses renamed to the PC ones; the library list is 4 bytes shorter on PC, which moves every later member by -4
+// tool: claude-opus-5-5
+
+// A system semaphore's handle.
+struct Semaphore
+{
+    void* m_Handle; // +0x0
+};
+
+struct Thread;
+
+Thread* __cdecl sub_006DF3A0();                     // the calling thread's record
+void __cdecl sub_00283BD0(Semaphore* semaphore);    // signal it once
+
+namespace core
+{
+    class Drive;
+    class DriveThread;
+
+    // A piece of work queued for a drive.
+    class Request
+    {
+    public:
+        virtual ~Request();
+        virtual int Do();
+        virtual bool ShouldCancel(int key);
+        virtual Drive* GetDrive();
+        virtual int Prepare();
+        virtual int vfunc_05();
+        virtual int vfunc_06();
+
+        Request* m_Next;    // +0x04
+    };
+
+    // A finished request whose owner is still to be told, kept in a list until its thread asks.
+    class CompletionCallbackRequest
+    {
+    public:
+        virtual ~CompletionCallbackRequest();
+        virtual void vfunc_01();
+        virtual void vfunc_02();
+        virtual void vfunc_03();
+        virtual void vfunc_04();
+        virtual void vfunc_05();
+        virtual void vfunc_06();
+        virtual void Finish();
+        bool sub_00239EC0(Thread* thread);      // whether this request belongs to that thread
+
+        CompletionCallbackRequest* m_Next;      // +0x04
+    };
+
+    // What the game registers to be asked about a drive's errors.
+    class ErrorHandler
+    {
+    public:
+        virtual bool OnError(int error, const char* driveName, int a, int b, void* userData);
+    };
+
+    // The three base parts (SPEC-017 section 1).
+    class IRefCount
+    {
+    public:
+        virtual void AddRef();
+        virtual void Release();
+        virtual void vfunc_02();
+        virtual void vfunc_03();
+    };
+
+    class Object
+    {
+    public:
+        virtual void Object00();
+        void* m_Allocator;  // +0x08
+    };
+
+    class SafeRefCount
+    {
+    public:
+        virtual void Lock();
+        virtual void Unlock();
+        virtual ~SafeRefCount();
+        void sub_002AC3B0();
+        void LockedIncrement();
+
+        int m_RefCount;     // +0x10
+    };
+
+    class Drive : public IRefCount, public Object, public SafeRefCount
+    {
+    public:
+        virtual void Service();
+        virtual const char* GetName();
+        void sub_006E6160(ErrorHandler* handler, void* userData);
+
+        char m_Libraries[0x3C];             // +0x14  the list of file libraries
+        CompletionCallbackRequest* m_Head;  // +0x50  finished requests waiting for their thread
+        CompletionCallbackRequest* m_Tail;  // +0x54
+        int m_ErrorBehaviour;               // +0x58  0, or 2 once a handler or a semaphore is set
+        Semaphore* m_ErrorSemaphore;        // +0x5C
+        Thread* m_HandlerThread;            // +0x60
+        ErrorHandler* m_Handler;            // +0x64
+        void* m_UserData;                   // +0x68
+        bool m_InError;                     // +0x6C
+        Request* m_Failed;                  // +0x70  the request that failed
+        bool m_ReportClear;                 // +0x74
+        bool m_InHandler;                   // +0x75
+        char m_Media[0x54];                 // +0x78  media information
+        int m_LastError;                    // +0xCC
+        DriveThread* m_Thread;              // +0xD0
+    };
+}
+
+void core::Drive::sub_006E6160(ErrorHandler* handler, void* userData)
+{
+    Lock();
+    m_HandlerThread = sub_006DF3A0();
+    m_Handler = handler;
+    m_UserData = userData;
+    m_ErrorBehaviour = 2;
+    Unlock();
+}
+
+// ============================================================================
+// [VERIFIED] sub_006E61D0 (0x006E61D0, 40 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Sets the semaphore to signal on a drive error and switches error behaviour to 2, under the lock.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_006E61D0.cpp --va 0x006E61D0 --bin pc --match 'sub_006E61D0'
+// bin: pc
+// va: 0x006E61D0
+// what: Sets the semaphore to signal on a drive error and switches error behaviour to 2, under the lock.
+// unit: same class as its Xbox twin xb 0x002AC4F0; the same text under both PC rows
+// how: the verified source of its Xbox twin with the addresses renamed to the PC ones; the library list is 4 bytes shorter on PC, which moves every later member by -4
+// tool: claude-opus-5-5
+
+// A system semaphore's handle.
+struct Semaphore
+{
+    void* m_Handle; // +0x0
+};
+
+struct Thread;
+
+Thread* __cdecl sub_00283EB0();                     // the calling thread's record
+void __cdecl sub_00283BD0(Semaphore* semaphore);    // signal it once
+
+namespace core
+{
+    class Drive;
+    class DriveThread;
+
+    // A piece of work queued for a drive.
+    class Request
+    {
+    public:
+        virtual ~Request();
+        virtual int Do();
+        virtual bool ShouldCancel(int key);
+        virtual Drive* GetDrive();
+        virtual int Prepare();
+        virtual int vfunc_05();
+        virtual int vfunc_06();
+
+        Request* m_Next;    // +0x04
+    };
+
+    // A finished request whose owner is still to be told, kept in a list until its thread asks.
+    class CompletionCallbackRequest
+    {
+    public:
+        virtual ~CompletionCallbackRequest();
+        virtual void vfunc_01();
+        virtual void vfunc_02();
+        virtual void vfunc_03();
+        virtual void vfunc_04();
+        virtual void vfunc_05();
+        virtual void vfunc_06();
+        virtual void Finish();
+        bool sub_00239EC0(Thread* thread);      // whether this request belongs to that thread
+
+        CompletionCallbackRequest* m_Next;      // +0x04
+    };
+
+    // What the game registers to be asked about a drive's errors.
+    class ErrorHandler
+    {
+    public:
+        virtual bool OnError(int error, const char* driveName, int a, int b, void* userData);
+    };
+
+    // The three base parts (SPEC-017 section 1).
+    class IRefCount
+    {
+    public:
+        virtual void AddRef();
+        virtual void Release();
+        virtual void vfunc_02();
+        virtual void vfunc_03();
+    };
+
+    class Object
+    {
+    public:
+        virtual void Object00();
+        void* m_Allocator;  // +0x08
+    };
+
+    class SafeRefCount
+    {
+    public:
+        virtual void Lock();
+        virtual void Unlock();
+        virtual ~SafeRefCount();
+        void sub_002AC3B0();
+
+        int m_RefCount;     // +0x10
+    };
+
+    class Drive : public IRefCount, public Object, public SafeRefCount
+    {
+    public:
+        virtual void Service();
+        virtual const char* GetName();
+        void sub_006E61D0(Semaphore* semaphore);
+
+        char m_Libraries[0x3C];             // +0x14  the list of file libraries
+        CompletionCallbackRequest* m_Head;  // +0x50  finished requests waiting for their thread
+        CompletionCallbackRequest* m_Tail;  // +0x54
+        int m_ErrorBehaviour;               // +0x58  0, or 2 once a handler or a semaphore is set
+        Semaphore* m_ErrorSemaphore;        // +0x5C
+        Thread* m_HandlerThread;            // +0x60
+        ErrorHandler* m_Handler;            // +0x64
+        void* m_UserData;                   // +0x68
+        bool m_InError;                     // +0x6C
+        Request* m_Failed;                  // +0x70  the request that failed
+        bool m_ReportClear;                 // +0x74
+        bool m_InHandler;                   // +0x75
+        char m_Media[0x54];                 // +0x78  media information
+        int m_LastError;                    // +0xCC
+        DriveThread* m_Thread;              // +0xD0
+    };
+}
+
+void core::Drive::sub_006E61D0(Semaphore* semaphore)
+{
+    Lock();
+    m_ErrorSemaphore = semaphore;
+    m_ErrorBehaviour = 2;
+    Unlock();
+}
+
+// ============================================================================
+// [VERIFIED] sub_006E6200 (0x006E6200, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Sets what the drive does about errors, inside its lock.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_006E6200.cpp --va 0x006E6200 --bin pc --match 'sub_006E6200'
+// bin: pc
+// va: 0x006E6200
+// what: Sets what the drive does about errors, inside its lock.
+// unit: same class as its Xbox twin xb 0x002AC520; the same text under both PC rows
+// how: the verified source of its Xbox twin with the addresses renamed to the PC ones; the library list is 4 bytes shorter on PC, which moves every later member by -4
+// tool: claude-opus-5-5
+
+// A system semaphore's handle.
+struct Semaphore
+{
+    void* m_Handle; // +0x0
+};
+
+struct Thread;
+
+Thread* __cdecl sub_00283EB0();                     // the calling thread's record
+void __cdecl sub_00283BD0(Semaphore* semaphore);    // signal it once
+
+namespace core
+{
+    class Drive;
+    class DriveThread;
+
+    // A piece of work queued for a drive.
+    class Request
+    {
+    public:
+        virtual ~Request();
+        virtual int Do();
+        virtual bool ShouldCancel(int key);
+        virtual Drive* GetDrive();
+        virtual int Prepare();
+        virtual int vfunc_05();
+        virtual int vfunc_06();
+
+        Request* m_Next;    // +0x04
+    };
+
+    // A finished request whose owner is still to be told, kept in a list until its thread asks.
+    class CompletionCallbackRequest
+    {
+    public:
+        virtual ~CompletionCallbackRequest();
+        virtual void vfunc_01();
+        virtual void vfunc_02();
+        virtual void vfunc_03();
+        virtual void vfunc_04();
+        virtual void vfunc_05();
+        virtual void vfunc_06();
+        virtual void Finish();
+        bool sub_00239EC0(Thread* thread);      // whether this request belongs to that thread
+
+        CompletionCallbackRequest* m_Next;      // +0x04
+    };
+
+    // What the game registers to be asked about a drive's errors.
+    class ErrorHandler
+    {
+    public:
+        virtual bool OnError(int error, const char* driveName, int a, int b, void* userData);
+    };
+
+    // The three base parts (SPEC-017 section 1).
+    class IRefCount
+    {
+    public:
+        virtual void AddRef();
+        virtual void Release();
+        virtual void vfunc_02();
+        virtual void vfunc_03();
+    };
+
+    class Object
+    {
+    public:
+        virtual void Object00();
+        void* m_Allocator;  // +0x08
+    };
+
+    class SafeRefCount
+    {
+    public:
+        virtual void Lock();
+        virtual void Unlock();
+        virtual ~SafeRefCount();
+        void sub_002AC3B0();
+
+        int m_RefCount;     // +0x10
+    };
+
+    class Drive : public IRefCount, public Object, public SafeRefCount
+    {
+    public:
+        virtual void Service();
+        virtual const char* GetName();
+        void sub_006E6200(int behaviour);
+
+        char m_Libraries[0x3C];             // +0x14  the list of file libraries
+        CompletionCallbackRequest* m_Head;  // +0x50  finished requests waiting for their thread
+        CompletionCallbackRequest* m_Tail;  // +0x54
+        int m_ErrorBehaviour;               // +0x58  0, or 2 once a handler or a semaphore is set
+        Semaphore* m_ErrorSemaphore;        // +0x5C
+        Thread* m_HandlerThread;            // +0x60
+        ErrorHandler* m_Handler;            // +0x64
+        void* m_UserData;                   // +0x68
+        bool m_InError;                     // +0x6C
+        Request* m_Failed;                  // +0x70  the request that failed
+        bool m_ReportClear;                 // +0x74
+        bool m_InHandler;                   // +0x75
+        char m_Media[0x54];                 // +0x78  media information
+        int m_LastError;                    // +0xCC
+        DriveThread* m_Thread;              // +0xD0
+    };
+}
+
+void core::Drive::sub_006E6200(int behaviour)
+{
+    Lock();
+    m_ErrorBehaviour = behaviour;
+    Unlock();
+}
+
+// ============================================================================
+// [VERIFIED] sub_006E6230 (0x006E6230, 29 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Returns what the drive does about errors, read inside its lock.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_006E6230.cpp --va 0x006E6230 --bin pc --match 'sub_006E6230'
+// bin: pc
+// va: 0x006E6230
+// what: Returns what the drive does about errors, read inside its lock.
+// unit: same class as its Xbox twin xb 0x002AC550; the same text under both PC rows
+// how: the verified source of its Xbox twin with the addresses renamed to the PC ones; the library list is 4 bytes shorter on PC, which moves every later member by -4
+// tool: claude-opus-5-5
+
+// A system semaphore's handle.
+struct Semaphore
+{
+    void* m_Handle; // +0x0
+};
+
+struct Thread;
+
+Thread* __cdecl sub_00283EB0();                     // the calling thread's record
+void __cdecl sub_00283BD0(Semaphore* semaphore);    // signal it once
+
+namespace core
+{
+    class Drive;
+    class DriveThread;
+
+    // A piece of work queued for a drive.
+    class Request
+    {
+    public:
+        virtual ~Request();
+        virtual int Do();
+        virtual bool ShouldCancel(int key);
+        virtual Drive* GetDrive();
+        virtual int Prepare();
+        virtual int vfunc_05();
+        virtual int vfunc_06();
+
+        Request* m_Next;    // +0x04
+    };
+
+    // A finished request whose owner is still to be told, kept in a list until its thread asks.
+    class CompletionCallbackRequest
+    {
+    public:
+        virtual ~CompletionCallbackRequest();
+        virtual void vfunc_01();
+        virtual void vfunc_02();
+        virtual void vfunc_03();
+        virtual void vfunc_04();
+        virtual void vfunc_05();
+        virtual void vfunc_06();
+        virtual void Finish();
+        bool sub_00239EC0(Thread* thread);      // whether this request belongs to that thread
+
+        CompletionCallbackRequest* m_Next;      // +0x04
+    };
+
+    // What the game registers to be asked about a drive's errors.
+    class ErrorHandler
+    {
+    public:
+        virtual bool OnError(int error, const char* driveName, int a, int b, void* userData);
+    };
+
+    // The three base parts (SPEC-017 section 1).
+    class IRefCount
+    {
+    public:
+        virtual void AddRef();
+        virtual void Release();
+        virtual void vfunc_02();
+        virtual void vfunc_03();
+    };
+
+    class Object
+    {
+    public:
+        virtual void Object00();
+        void* m_Allocator;  // +0x08
+    };
+
+    class SafeRefCount
+    {
+    public:
+        virtual void Lock();
+        virtual void Unlock();
+        virtual ~SafeRefCount();
+        void sub_002AC3B0();
+
+        int m_RefCount;     // +0x10
+    };
+
+    class Drive : public IRefCount, public Object, public SafeRefCount
+    {
+    public:
+        virtual void Service();
+        virtual const char* GetName();
+        int sub_006E6230();
+
+        char m_Libraries[0x3C];             // +0x14  the list of file libraries
+        CompletionCallbackRequest* m_Head;  // +0x50  finished requests waiting for their thread
+        CompletionCallbackRequest* m_Tail;  // +0x54
+        int m_ErrorBehaviour;               // +0x58  0, or 2 once a handler or a semaphore is set
+        Semaphore* m_ErrorSemaphore;        // +0x5C
+        Thread* m_HandlerThread;            // +0x60
+        ErrorHandler* m_Handler;            // +0x64
+        void* m_UserData;                   // +0x68
+        bool m_InError;                     // +0x6C
+        Request* m_Failed;                  // +0x70  the request that failed
+        bool m_ReportClear;                 // +0x74
+        bool m_InHandler;                   // +0x75
+        char m_Media[0x54];                 // +0x78  media information
+        int m_LastError;                    // +0xCC
+        DriveThread* m_Thread;              // +0xD0
+    };
+}
+
+int core::Drive::sub_006E6230()
+{
+    Lock();
+    int behaviour = m_ErrorBehaviour;
+    Unlock();
+    return behaviour;
+}
+
+// ============================================================================
+// [VERIFIED] sub_006E6250 (0x006E6250, 50 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Clears the drive's error state under its lock, then passes the retry answer to the drive's worker thread.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_006E6250.cpp --va 0x006E6250 --bin pc --match 'sub_006E6250'
+// bin: pc
+// va: 0x006E6250
+// what: Clears the drive's error state under its lock, then passes the retry answer to the drive's worker thread.
+// unit: same class as its Xbox twin xb 0x002AC570; the same text under both PC rows
+// how: the verified source of its Xbox twin with the addresses renamed to the PC ones; the library list is 4 bytes shorter on PC, which moves every later member by -4
+// tool: claude-opus-5-5
+
+// A system semaphore's handle.
+struct Semaphore
+{
+    void* m_Handle; // +0x0
+};
+
+struct Thread;
+
+Thread* __cdecl sub_00283EB0();                     // the calling thread's record
+void __cdecl sub_00283BD0(Semaphore* semaphore);    // signal it once
+
+namespace core
+{
+    class Drive;
+    class DriveThread;
+
+    // A piece of work queued for a drive.
+    class Request
+    {
+    public:
+        virtual ~Request();
+        virtual int Do();
+        virtual bool ShouldCancel(int key);
+        virtual Drive* GetDrive();
+        virtual int Prepare();
+        virtual int vfunc_05();
+        virtual int vfunc_06();
+
+        Request* m_Next;    // +0x04
+    };
+
+    // A finished request whose owner is still to be told, kept in a list until its thread asks.
+    class CompletionCallbackRequest
+    {
+    public:
+        virtual ~CompletionCallbackRequest();
+        virtual void vfunc_01();
+        virtual void vfunc_02();
+        virtual void vfunc_03();
+        virtual void vfunc_04();
+        virtual void vfunc_05();
+        virtual void vfunc_06();
+        virtual void Finish();
+        bool sub_00239EC0(Thread* thread);      // whether this request belongs to that thread
+
+        CompletionCallbackRequest* m_Next;      // +0x04
+    };
+
+    // What the game registers to be asked about a drive's errors.
+    class ErrorHandler
+    {
+    public:
+        virtual bool OnError(int error, const char* driveName, int a, int b, void* userData);
+    };
+
+    // The three base parts (SPEC-017 section 1).
+    class IRefCount
+    {
+    public:
+        virtual void AddRef();
+        virtual void Release();
+        virtual void vfunc_02();
+        virtual void vfunc_03();
+    };
+
+    class Object
+    {
+    public:
+        virtual void Object00();
+        void* m_Allocator;  // +0x08
+    };
+
+    class SafeRefCount
+    {
+    public:
+        virtual void Lock();
+        virtual void Unlock();
+        virtual ~SafeRefCount();
+        void sub_002AC3B0();
+
+        int m_RefCount;     // +0x10
+    };
+
+    class Drive : public IRefCount, public Object, public SafeRefCount
+    {
+    public:
+        virtual void Service();
+        virtual const char* GetName();
+        void sub_006E6250(bool retry);
+
+        char m_Libraries[0x3C];             // +0x14  the list of file libraries
+        CompletionCallbackRequest* m_Head;  // +0x50  finished requests waiting for their thread
+        CompletionCallbackRequest* m_Tail;  // +0x54
+        int m_ErrorBehaviour;               // +0x58  0, or 2 once a handler or a semaphore is set
+        Semaphore* m_ErrorSemaphore;        // +0x5C
+        Thread* m_HandlerThread;            // +0x60
+        ErrorHandler* m_Handler;            // +0x64
+        void* m_UserData;                   // +0x68
+        bool m_InError;                     // +0x6C
+        Request* m_Failed;                  // +0x70  the request that failed
+        bool m_ReportClear;                 // +0x74
+        bool m_InHandler;                   // +0x75
+        char m_Media[0x54];                 // +0x78  media information
+        int m_LastError;                    // +0xCC
+        DriveThread* m_Thread;              // +0xD0
+    };
+}
+
+namespace core
+{
+    class DriveThread
+    {
+    public:
+        void sub_006E81C0(bool retry);
+    };
+}
+
+void core::Drive::sub_006E6250(bool retry)
+{
+    Lock();
+    m_InError = false;
+    m_Failed = 0;
+    Unlock();
+    m_Thread->sub_006E81C0(retry);
+}
+
+// ============================================================================
+// [VERIFIED] sub_006E6290 (0x006E6290, 31 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Returns whether the drive is in an error state, read under its lock.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_006E6290.cpp --va 0x006E6290 --bin pc --match 'sub_006E6290'
+// bin: pc
+// va: 0x006E6290
+// what: Returns whether the drive is in an error state, read under its lock.
+// unit: same class as its Xbox twin xb 0x002AC5B0; the same text under both PC rows
+// how: the verified source of its Xbox twin with the addresses renamed to the PC ones; the library list is 4 bytes shorter on PC, which moves every later member by -4
+// tool: claude-opus-5-5
+
+// A system semaphore's handle.
+struct Semaphore
+{
+    void* m_Handle; // +0x0
+};
+
+struct Thread;
+
+Thread* __cdecl sub_00283EB0();                     // the calling thread's record
+void __cdecl sub_00283BD0(Semaphore* semaphore);    // signal it once
+
+namespace core
+{
+    class Drive;
+    class DriveThread;
+
+    // A piece of work queued for a drive.
+    class Request
+    {
+    public:
+        virtual ~Request();
+        virtual int Do();
+        virtual bool ShouldCancel(int key);
+        virtual Drive* GetDrive();
+        virtual int Prepare();
+        virtual int vfunc_05();
+        virtual int vfunc_06();
+
+        Request* m_Next;    // +0x04
+    };
+
+    // A finished request whose owner is still to be told, kept in a list until its thread asks.
+    class CompletionCallbackRequest
+    {
+    public:
+        virtual ~CompletionCallbackRequest();
+        virtual void vfunc_01();
+        virtual void vfunc_02();
+        virtual void vfunc_03();
+        virtual void vfunc_04();
+        virtual void vfunc_05();
+        virtual void vfunc_06();
+        virtual void Finish();
+        bool sub_00239EC0(Thread* thread);      // whether this request belongs to that thread
+
+        CompletionCallbackRequest* m_Next;      // +0x04
+    };
+
+    // What the game registers to be asked about a drive's errors.
+    class ErrorHandler
+    {
+    public:
+        virtual bool OnError(int error, const char* driveName, int a, int b, void* userData);
+    };
+
+    // The three base parts (SPEC-017 section 1).
+    class IRefCount
+    {
+    public:
+        virtual void AddRef();
+        virtual void Release();
+        virtual void vfunc_02();
+        virtual void vfunc_03();
+    };
+
+    class Object
+    {
+    public:
+        virtual void Object00();
+        void* m_Allocator;  // +0x08
+    };
+
+    class SafeRefCount
+    {
+    public:
+        virtual void Lock();
+        virtual void Unlock();
+        virtual ~SafeRefCount();
+        void sub_002AC3B0();
+
+        int m_RefCount;     // +0x10
+    };
+
+    class Drive : public IRefCount, public Object, public SafeRefCount
+    {
+    public:
+        virtual void Service();
+        virtual const char* GetName();
+        bool sub_006E6290();
+
+        char m_Libraries[0x3C];             // +0x14  the list of file libraries
+        CompletionCallbackRequest* m_Head;  // +0x50  finished requests waiting for their thread
+        CompletionCallbackRequest* m_Tail;  // +0x54
+        int m_ErrorBehaviour;               // +0x58  0, or 2 once a handler or a semaphore is set
+        Semaphore* m_ErrorSemaphore;        // +0x5C
+        Thread* m_HandlerThread;            // +0x60
+        ErrorHandler* m_Handler;            // +0x64
+        void* m_UserData;                   // +0x68
+        bool m_InError;                     // +0x6C
+        Request* m_Failed;                  // +0x70  the request that failed
+        bool m_ReportClear;                 // +0x74
+        bool m_InHandler;                   // +0x75
+        char m_Media[0x54];                 // +0x78  media information
+        int m_LastError;                    // +0xCC
+        DriveThread* m_Thread;              // +0xD0
+    };
+}
+
+bool core::Drive::sub_006E6290()
+{
+    Lock();
+    bool inError = m_InError;
+    Unlock();
+    return inError;
 }
 
 // ============================================================================
@@ -194681,6 +206466,107 @@ void Class_006E7430::sub_006E7430()
 }
 
 // ============================================================================
+// [VERIFIED] sub_006E7E20 (0x006E7E20, 107 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: core::DriveThread's destructor: sets the quit flag, wakes the thread, waits for it and destroys it, closes two semaphores, then restores the base tables.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_006E7E20.cpp --va 0x006E7E20 --bin pc --match 'sub_006E7E20'
+// bin: pc
+// va: 0x006E7E20
+// what: core::DriveThread's destructor: sets the quit flag, wakes the thread, waits for it and destroys it, closes two semaphores, then restores the base tables.
+// unit: same class as its Xbox twin xb 0x002C13E0; the same text under both PC rows
+// how: the verified source of its Xbox twin with the addresses renamed to the PC ones; the thread object is 0x40 bytes on PC (0x4C on Xbox), which moves every later member by -0xC
+// tool: claude-opus-5-5
+
+extern "C" char DAT_0073523C[];     // a base class's table
+extern "C" char DAT_00736074[];     // a base class's table
+extern "C" char DAT_007721D8[];     // core::SafeRefCount's table
+extern "C" char DAT_007723A4[];     // core::DriveThread's table for the part at +0xC
+extern "C" char DAT_007723B4[];     // core::DriveThread's table for the part at +0x4
+extern "C" char DAT_007723BC[];     // core::DriveThread's main table
+extern "C" void* DAT_007F5A70;      // the allocator in use
+
+// The two base parts whose destructors the compiler expanded at the end (SPEC-016 section 12.4).
+struct RefCountPart
+{
+    void* m_Table;      // +0x0
+};
+
+struct AllocatedPart
+{
+    void* m_Table;      // +0x0
+    void* m_Allocator;  // +0x4
+};
+
+inline void DestroyRefCount(RefCountPart* part)
+{
+    part->m_Table = DAT_007721D8;
+}
+
+inline void DestroyAllocated(AllocatedPart* part)
+{
+    DAT_007F5A70 = part->m_Allocator;
+    part->m_Table = DAT_00736074;
+}
+
+// A system semaphore's handle.
+struct Semaphore
+{
+    void* m_Handle; // +0x0
+};
+
+// The system thread and what goes with it (0x4C bytes are used here; its functions know the rest).
+struct Thread
+{
+    char m_pad00[0x40];
+};
+
+void __cdecl sub_006DF0D0(Semaphore* semaphore);    // signal it once
+void __cdecl sub_006DF0B0(Semaphore* semaphore);    // close its handle
+void __cdecl sub_006DEFE0(Thread* thread);
+void __cdecl sub_006DF310(Thread* thread);          // wait for the thread to end and destroy it
+
+namespace core
+{
+    class DriveThread
+    {
+    public:
+        void sub_006E7E20();
+
+        void* m_Table00;        // +0x00
+        void* m_Table04;        // +0x04
+        void* m_Allocator;      // +0x08
+        void* m_Table0C;        // +0x0C
+        char m_pad10[0x8];
+        Thread m_Thread;        // +0x18
+        bool m_Quit;            // +0x58
+        char m_pad59[0x3];
+        Semaphore m_Wake;       // +0x5C
+        char m_pad60[0x4C];
+        Semaphore m_FieldAC;    // +0xAC
+    };
+}
+
+void core::DriveThread::sub_006E7E20()
+{
+    m_Table00 = DAT_007723BC;
+    m_Table04 = DAT_007723B4;
+    m_Table0C = DAT_007723A4;
+
+    m_Quit = true;
+    sub_006DF0D0(&m_Wake);
+    sub_006DEFE0(&m_Thread);
+    sub_006DF310(&m_Thread);
+    sub_006DF0B0(&m_Wake);
+    sub_006DF0B0(&m_FieldAC);
+
+    // the base classes' destructors
+    DestroyRefCount((RefCountPart*)&m_Table0C);
+    DestroyAllocated((AllocatedPart*)&m_Table04);
+    m_Table00 = DAT_0073523C;
+}
+
+// ============================================================================
 // [VERIFIED] sub_006E80B0 (0x006E80B0, 103 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -194895,6 +206781,120 @@ void Class_006E81C0::sub_006E81C0(bool a1)
 {
     m_FieldB0 = a1;
     sub_006DF0D0((int)this + 172);
+}
+
+// ============================================================================
+// [VERIFIED] sub_006E8280 (0x006E8280, 62 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Forgets the request the drive thread was working on and deletes it.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_006E8280.cpp --va 0x006E8280 --bin pc --match 'sub_006E8280'
+// bin: pc
+// va: 0x006E8280
+// what: Forgets the request the drive thread was working on and deletes it.
+// unit: same class as its Xbox twin xb 0x002C1850; the same text under both PC rows
+// how: the verified source of its Xbox twin with the addresses renamed to the PC ones; the thread object is 0x40 bytes on PC (0x4C on Xbox), which moves every later member by -0xC
+// tool: claude-opus-5-5
+
+// A system semaphore's handle.
+struct Semaphore
+{
+    void* m_Handle; // +0x0
+};
+
+// A thread's record (0x4C bytes); SPEC-018 part A has its fields.
+struct Thread
+{
+    char m_pad00[0x40];
+};
+
+void __cdecl sub_00283BC0(Semaphore* semaphore);    // wait for it
+void __cdecl sub_00283BD0(Semaphore* semaphore);    // signal it once
+
+namespace core
+{
+    class Drive;
+
+    // A piece of work queued for a drive.
+    class Request
+    {
+    public:
+        virtual ~Request();
+        virtual int Do();                       // does the work: 0 error, 1 done, 2 more to do
+        virtual bool ShouldCancel(int key);
+        virtual Drive* GetDrive();
+        virtual int Prepare();                  // gets ready again after an error; same results as Do
+        virtual void vfunc_05();
+        virtual void vfunc_06();
+
+        Request* m_Next;    // +0x04
+    };
+
+    // The three base parts (SPEC-017 section 1).
+    class RefCountPart
+    {
+    public:
+        virtual void vfunc_00();
+        virtual void vfunc_01();
+        virtual void vfunc_02();
+        virtual void vfunc_03();
+    };
+
+    class ObjectPart
+    {
+    public:
+        virtual void Object00();
+        void* m_Allocator;  // +0x08
+    };
+
+    class SafeRefCount
+    {
+    public:
+        virtual void Lock();
+        virtual void Unlock();
+        virtual void Safe02();
+        int m_RefCount;     // +0x10
+    };
+
+    // What is known about one priority while it is held back.
+    struct HoldRecord
+    {
+        unsigned int m_Field0;      // +0x0
+        unsigned int m_Field4;      // +0x4
+        int m_Field8;               // +0x8
+        unsigned short m_Count;     // +0xC  how many holds are on this priority
+        bool m_Woken;               // +0xE  the worker was woken for it while it was held
+    };
+
+    class DriveThread : public RefCountPart, public ObjectPart, public SafeRefCount
+    {
+    public:
+        void sub_006E8280();
+
+        void* m_Mutex;              // +0x14
+        Thread m_Thread;            // +0x18
+        bool m_Stop;                // +0x58
+        Semaphore m_Wake;           // +0x5C  one count for every queued request
+        Request* m_Head[3];         // +0x60  the queues, one for each priority
+        Request* m_Tail[3];         // +0x6C
+        HoldRecord m_Hold[3];       // +0x78
+        unsigned int m_Swallow;     // +0xA8  wake-ups the worker must ignore
+        Semaphore m_Answered;       // +0xAC  signalled when an error has been answered
+        bool m_Retry;               // +0xB0  the answer: try again
+        unsigned int m_Outstanding; // +0xB4  requests not finished yet
+        Request* m_Current;         // +0xB8  the request being worked on
+        bool m_CurrentCancelled;    // +0xBC
+    };
+}
+
+void core::DriveThread::sub_006E8280()
+{
+    Lock();
+    Request* request = m_Current;
+    m_CurrentCancelled = false;
+    m_Current = 0;
+    Unlock();
+    delete request;
 }
 
 // ============================================================================

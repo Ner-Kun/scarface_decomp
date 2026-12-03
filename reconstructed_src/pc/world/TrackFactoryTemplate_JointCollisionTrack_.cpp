@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, world/TrackFactoryTemplate_JointCollisionTrack_.cpp (1 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, world/TrackFactoryTemplate_JointCollisionTrack_.cpp (2 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 1 of 2 functions matched (50.00%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 2 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -39,5 +37,71 @@ template <> fight::TrackFactoryTemplate<JointCollisionTrack>* fight::TrackFactor
         sub_006E9810((int)this);
     }
     return this;
+}
+
+// ============================================================================
+// [VERIFIED] fight::TrackFactoryTemplate<JointCollisionTrack>::vfunc_07 (0x00412BA0, 108 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Makes a new JointCollisionTrack for the fight system and gives it the name this factory is registered under.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00412BA0.cpp --va 0x00412BA0 --bin pc --match 'vfunc_07@?$TrackFactoryTemplate@VJointCollisionTrack@@@fight@@'
+// bin: pc
+// va: 0x00412BA0
+// what: Makes a new JointCollisionTrack for the fight system and gives it the name this factory is registered under.
+// unit: fight::TrackFactoryTemplate<JointCollisionTrack>, the create slot (7); the class names are the game's own type information
+// tool: claude-fable-5-2
+
+extern "C" void* __cdecl OperatorNew_Lib(unsigned int size);
+extern "C" void __cdecl OperatorDelete(void* object);
+
+class Class_00668370
+{
+public:
+    Class_00668370* sub_00668370(int a1);
+    int m_Field00; // +0x00
+};
+
+class JointCollisionTrack;
+
+class JointCollisionTrack
+{
+public:
+    // Its memory comes from the engine library's allocator (0x006E97D0, which hands on to the game's heap).
+    static void* operator new(unsigned int size) { return OperatorNew_Lib(size); }
+    // The copy of this function the compiler keeps out of line is the five bytes at 0x006E9810; the
+    // clean-up code for a constructor that fails calls it.
+    static void operator delete(void* object) { OperatorDelete(object); }
+    JointCollisionTrack();
+    virtual void vfunc_00();
+    int m_Field04;              // +0x04
+    Class_00668370 m_Field08;   // +0x08: the name it goes by
+    char m_Pad0C[0x18];          // +0x0C: 0x24 bytes in all
+};
+
+namespace fight
+{
+template <class T0> class TrackFactoryTemplate
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual T0* vfunc_07();
+    int m_Field04;              // +0x04
+    Class_00668370 m_Field08;   // +0x08: the name the factory is registered under
+};
+}
+
+template <> JointCollisionTrack* fight::TrackFactoryTemplate<JointCollisionTrack >::vfunc_07()
+{
+    JointCollisionTrack* made = new JointCollisionTrack;
+    if (this) {
+        made->m_Field08.sub_00668370((int)&m_Field08);
+    }
+    return made;
 }
 
