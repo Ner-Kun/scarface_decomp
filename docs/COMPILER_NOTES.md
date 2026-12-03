@@ -215,6 +215,28 @@ Measured by the implementer on 165 PC functions written from the verified source
 | a class registration (`ConcreteClassRep<T>`'s slot 2 and the field-registration bodies): global stores, `push 0x10`, a call of 0x0043CE20, a constructor call on the result when it is not null, then a seven-argument call of 0x00492270 | `stores; void* m = sub_0043CE20(0x10, 4); C* r = m ? ((C*)m)->ctor((int)arg) : 0; sub_00492270(nameA, nameB, f, (int)rep, f, k, k);` with the stores written **before** the allocation: the compiler puts them between `push 0x10` and the call, as the game has. The Xbox form passes the argument straight, without the record. 28 of 28. |
 | a member or virtual slot a few bytes or one slot off the Xbox twin's | A layout difference of the whole class, not of the function: `core::Drive` has its library list at +0x3C (Xbox +0x40), so every later member is 4 lower; `core::DriveThread`'s thread object is 0x40 bytes (Xbox 0x4C), so later members are 0xC lower; the global device's get-by-id is slot 100 (Xbox 101). Fix the class once and its other functions follow. |
 
+## PC build: what rounds 1248 and 1249 found (libraries and look-alike families)
+
+Measured on 159 PC functions, each `MATCH` with every address checked.
+
+| The game has | The source is |
+| :--- | :--- |
+| a call of the C run-time library as `call dword ptr [slot]` (6 bytes) in code whose source includes the real header | `#define _DLL` before the include. It is what the compiler's `/MD` option defines; with it the toolkit's headers declare the run-time library `__declspec(dllimport)`, and the import is checked by its name. It replaces hand-written `extern "C" __declspec(dllimport)` prototypes. The public libpng 1.2.8 and zlib 1.2.1 files match unchanged this way (`#define _DLL` + `#include "libpng-1.2.8/pngrtran.c"`, `--match '_png_do_read_transformations'`): 8 of 8. Without it the same text is one byte short per run-time call and reads as other code. |
+| an exception frame (`push -1; push handler; mov eax,fs:[0]`) around a plain call, where your code has none | The callee is declared `extern "C"`. Under `/EHsc` that means "cannot throw", so no frame is needed. Declare it with C++ linkage (`void __cdecl sub_00480C30(int a1, int a2);`): 5 of 103 bytes became 103 of 103 on ten `om::EntityType<T>` constructors. Check every `extern "C"` prototype before anything else when the PC function has a frame and yours does not. |
+| `push size; call 0x006E97D0`, a constructor call, and clean-up code that is `mov eax,[ebp-10h]; push eax; call 0x006E9810; pop ecx; ret` | `T* made = new T;` where T declares `static void* operator new(unsigned int size) { return OperatorNew_Lib(size); }` (inlined at the call) and `static void operator delete(void* object) { OperatorDelete(object); }` (the clean-up code calls the copy the compiler keeps out of line, and that copy is the five bytes at 0x006E9810). A global `operator new` defined in the file is inlined to the wrong target, wherever it is defined; one that is only declared has nothing to check its address against. 68 of 68 factory create functions. |
+| `test edi,edi; je` around a call that uses `this` | `if (this) { ... }`, written out. The compiler keeps the test. |
+| `mov eax,[global]; test eax,eax; je L; add eax,4; push ..; push eax; call F; ...; L: xor eax,eax; push ..; push eax; call F` (both ways out call F) | A pointer passed where F takes a pointer to its **second base**: `F(DAT_00811D80, block)` with `struct Class_00811D80 : First, Second {}` and F taking `Second*`. The null check and the `+4` are the conversion. 10 of 10. |
+| a constructor's stores in the order `+0x10`, vtable, `+0x08`, `+0x0C` | Assignments in the body in rising member order (`m_Field08 = a2; m_Field0C = a3; m_Field10 = a5;`). The six orders were tried; only that one gives the bytes. |
+| a class's operator new and delete as real functions that many classes share (`om::MetaTypeBase`: 0x006EC7A0, 0x006EC7B0) | Declared in the class, not defined; `reports/names.json` gives each its compiled name (`decorated`), and `DAT = new om::MetaType<T>(a1, a2);` matches with the frame and its clean-up. 10 of 10. |
+| a call to the constructor of a member whose class has no type information | Name the class for its constructor's address (`struct Class_0040E880 { Class_0040E880(); ... };`); the call is then checked against that address. |
+| slot 3 of a vtable: destructor call, then `test byte [esp+8],1` and a free | The function the compiler writes for `delete` (`--match '??_GClassName@'`). Define a constructor in the file so the compiler writes the vtable and that function with it; give the class its inline `operator delete`. 5 matched; where the class has no destructor of its own the compiler's choice between calling the base's destructor and a copy of the derived one is still open (7 functions). |
+
+**Families.** 274 groups of open PC functions have the same instructions and differ only in addresses, a size
+or a class name (`lookalike_group` in the queue). Match one member by hand, then carry the text to the others:
+compile it, read each relocation's target out of the look-alike's bytes, replace the addresses, replace the
+class name from the look-alike's type information, check again. 151 functions came from 7 hand-written members
+this way; about 760 functions in 268 groups are still open.
+
 ## PC build: idioms from the Direct3D context class (rounds 1235, 1236)
 
 All "pc:" (measured on PC functions that VERIFIED; not re-measured on Xbox).
