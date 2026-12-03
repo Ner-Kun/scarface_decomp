@@ -5,356 +5,356 @@
   <link href="https://scarface-decomp.pages.dev/feed.xml" rel="self"/>
   <link href="https://scarface-decomp.pages.dev/"/>
   <id>tag:scarface-decomp.pages.dev,2026:matches</id>
-  <updated>2026-12-02T18:17:01Z</updated>
+  <updated>2026-12-02T20:08:20Z</updated>
   <author><name>Scarface decomp contributors</name></author>
   <entry>
-    <title>sub_00649110 (PC, 95 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00649110"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00649110</id>
-    <updated>2026-12-02T18:17:01Z</updated>
-    <summary>Destructor of fight::SequenceTrack: runs the destructors of the members at +0x20 (0x006457E0), +0x14 (0x00644980), then that of its base fight::Track. 0x00649110 in the PC version, matched byte for byte with its original.</summary>
+    <title>sub_00641D70 (PC, 103 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00641D70"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00641D70</id>
+    <updated>2026-12-02T20:08:20Z</updated>
+    <summary>Constructor of CScript::Method1&lt;int, const char* &gt;: 1 argument, function at +0x0C, return-type code at +0x09. 0x00641D70 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_00648660 (PC, 86 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00648660"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00648660</id>
-    <updated>2026-12-02T18:16:59Z</updated>
-    <summary>Constructor of fight::ConditionFactoryTemplate&lt;fight::MaybeCondition &gt;: builds the base entity, sets its name (0x006683C0) and calls the function 0x006485C0. 0x00648660 in the PC version, matched byte for byte with its original.</summary>
+    <title>sub_00635B40 (PC, 103 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00635B40"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00635B40</id>
+    <updated>2026-12-02T20:08:17Z</updated>
+    <summary>Constructor of a script function record (Method5): 5 arguments, function at +0x0C, return-type code at +0x09. 0x00635B40 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_00642740 (PC, 115 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00642740"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00642740</id>
-    <updated>2026-12-02T18:16:57Z</updated>
-    <summary>Builds the script class record for VisibilityTriggerObject: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680). 0x00642740 in the PC version, matched byte for byte with its original.</summary>
+    <title>sub_00635A70 (PC, 103 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00635A70"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00635A70</id>
+    <updated>2026-12-02T20:08:14Z</updated>
+    <summary>Constructor of CScript::Method4&lt;ScriptObject*, int, const char*, const char*, float &gt;: 4 arguments, function at +0x0C, return-type code at +0x09. 0x00635A70 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_00642650 (PC, 115 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00642650"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00642650</id>
-    <updated>2026-12-02T18:16:54Z</updated>
-    <summary>Builds the script class record for TurfTriggerObject: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680). 0x00642650 in the PC version, matched byte for byte with its original.</summary>
+    <title>sub_006082E0 (PC, 103 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x006082E0"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x006082E0</id>
+    <updated>2026-12-02T20:08:12Z</updated>
+    <summary>Constructor of CScript::Method3&lt;void, const char*, bool, bool &gt;: 3 arguments, function at +0x0C, return-type code at +0x09. 0x006082E0 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_00641F90 (PC, 115 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00641F90"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00641F90</id>
-    <updated>2026-12-02T18:16:51Z</updated>
-    <summary>Builds the script class record for AddressObject: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680). 0x00641F90 in the PC version, matched byte for byte with its original.</summary>
+    <title>sub_00601BD0 (PC, 103 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00601BD0"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00601BD0</id>
+    <updated>2026-12-02T20:08:11Z</updated>
+    <summary>Constructor of CScript::Method5&lt;void, int, int, int, int, int &gt;: 5 arguments, function at +0x0C, return-type code at +0x09. 0x00601BD0 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_00641CC0 (PC, 115 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00641CC0"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00641CC0</id>
-    <updated>2026-12-02T18:16:49Z</updated>
-    <summary>Builds the script class record for AddressManager: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680). 0x00641CC0 in the PC version, matched byte for byte with its original.</summary>
+    <title>sub_005F0140 (PC, 103 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x005F0140"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x005F0140</id>
+    <updated>2026-12-02T20:08:09Z</updated>
+    <summary>Constructor of CScript::Function1&lt;int, bool &gt;: base set up for 1 argument, keeps the function at +0x0C and the return type's code (from 0x00488230) at +0x09. 0x005F0140 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_0063EB90 (PC, 79 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x0063EB90"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x0063EB90</id>
-    <updated>2026-12-02T18:16:46Z</updated>
-    <summary>Destructor of MetaGameManager::MetaGameManagerFlowClient: calls the shared empty function 0x005E1BB0, then the destructor of its base FlowClient. 0x0063EB90 in the PC version, matched byte for byte with its original.</summary>
+    <title>sub_005DFBF0 (PC, 103 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x005DFBF0"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x005DFBF0</id>
+    <updated>2026-12-02T20:08:07Z</updated>
+    <summary>Constructor of CScript::Method0&lt;char* &gt;: base set up for 0 arguments, keeps the function at +0x0C and the return type's code (from 0x00488230) at +0x09. 0x005DFBF0 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_0063CC20 (PC, 115 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x0063CC20"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x0063CC20</id>
-    <updated>2026-12-02T18:16:44Z</updated>
-    <summary>Builds the script class record for WakeObject: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680). 0x0063CC20 in the PC version, matched byte for byte with its original.</summary>
+    <title>sub_0058FA30 (PC, 84 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x0058FA30"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x0058FA30</id>
+    <updated>2026-12-02T20:08:05Z</updated>
+    <summary>Constructor of NISObjectPositionAction: base fight action, then keeps and takes hold of the object given at +0x08. 0x0058FA30 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_0063CB50 (PC, 115 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x0063CB50"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x0063CB50</id>
-    <updated>2026-12-02T18:16:42Z</updated>
-    <summary>Builds the script class record for LightsVolumeObject: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680). 0x0063CB50 in the PC version, matched byte for byte with its original.</summary>
+    <title>sub_0058F930 (PC, 84 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x0058F930"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x0058F930</id>
+    <updated>2026-12-02T20:08:03Z</updated>
+    <summary>Constructor of NISActivateVehicleAction: base fight action, then keeps and takes hold of the object given at +0x08. 0x0058F930 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_0063C770 (PC, 115 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x0063C770"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x0063C770</id>
-    <updated>2026-12-02T18:16:40Z</updated>
-    <summary>Builds the script class record for CarDrivingRewardsObject: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680). 0x0063C770 in the PC version, matched byte for byte with its original.</summary>
+    <title>sub_0058F740 (PC, 84 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x0058F740"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x0058F740</id>
+    <updated>2026-12-02T20:08:01Z</updated>
+    <summary>Constructor of NISRenderableAction: base fight action, then keeps and takes hold of the object given at +0x08. 0x0058F740 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_0063C690 (PC, 115 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x0063C690"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x0063C690</id>
-    <updated>2026-12-02T18:16:37Z</updated>
-    <summary>Builds the script class record for BoatDrivingRewardsObject: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680). 0x0063C690 in the PC version, matched byte for byte with its original.</summary>
+    <title>sub_0058F370 (PC, 84 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x0058F370"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x0058F370</id>
+    <updated>2026-12-02T20:07:59Z</updated>
+    <summary>Constructor of NISWeaponAttachAction: base fight action, then keeps and takes hold of the object given at +0x08. 0x0058F370 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_0063C5B0 (PC, 115 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x0063C5B0"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x0063C5B0</id>
-    <updated>2026-12-02T18:16:34Z</updated>
-    <summary>Builds the script class record for DrivingRewardsObject: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680). 0x0063C5B0 in the PC version, matched byte for byte with its original.</summary>
+    <title>sub_0058F220 (PC, 84 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x0058F220"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x0058F220</id>
+    <updated>2026-12-02T20:07:58Z</updated>
+    <summary>Constructor of NISCharacterVisibilityAction: base fight action, then keeps and takes hold of the object given at +0x08. 0x0058F220 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_0063BAF0 (PC, 85 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x0063BAF0"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x0063BAF0</id>
-    <updated>2026-12-02T18:16:32Z</updated>
-    <summary>Destructor of CarDrivingRewardsObject: runs the destructor of the member at +0x1CC (0x005E1BB0), then that of its base DrivingRewardsObject. 0x0063BAF0 in the PC version, matched byte for byte with its original.</summary>
+    <title>sub_0058F0E0 (PC, 84 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x0058F0E0"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x0058F0E0</id>
+    <updated>2026-12-02T20:07:56Z</updated>
+    <summary>Constructor of NISStatePropStateAction: base fight action, then keeps and takes hold of the object given at +0x08. 0x0058F0E0 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_0063B9D0 (PC, 85 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x0063B9D0"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x0063B9D0</id>
-    <updated>2026-12-02T18:16:30Z</updated>
-    <summary>Destructor of BoatDrivingRewardsObject: runs the destructor of the member at +0x18C (0x005E1BB0), then that of its base DrivingRewardsObject. 0x0063B9D0 in the PC version, matched byte for byte with its original.</summary>
+    <title>sub_0058EEB0 (PC, 84 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x0058EEB0"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x0058EEB0</id>
+    <updated>2026-12-02T20:07:54Z</updated>
+    <summary>Constructor of NISStatePropSpawnAction: base fight action, then keeps and takes hold of the object given at +0x08. 0x0058EEB0 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_006362C0 (PC, 115 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x006362C0"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x006362C0</id>
-    <updated>2026-12-02T18:16:27Z</updated>
-    <summary>Builds the script class record for ScriptCar: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680). 0x006362C0 in the PC version, matched byte for byte with its original.</summary>
+    <title>sub_0058EDF0 (PC, 84 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x0058EDF0"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x0058EDF0</id>
+    <updated>2026-12-02T20:07:52Z</updated>
+    <summary>Constructor of NISCharacterAttachAction: base fight action, then keeps and takes hold of the object given at +0x08. 0x0058EDF0 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_006361E0 (PC, 115 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x006361E0"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x006361E0</id>
-    <updated>2026-12-02T18:16:24Z</updated>
-    <summary>Builds the script class record for CubeVan: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680). 0x006361E0 in the PC version, matched byte for byte with its original.</summary>
+    <title>sub_0058ED30 (PC, 84 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x0058ED30"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x0058ED30</id>
+    <updated>2026-12-02T20:07:51Z</updated>
+    <summary>Constructor of NISCharacterEffectAction: base fight action, then keeps and takes hold of the object given at +0x08. 0x0058ED30 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_00636130 (PC, 115 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00636130"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00636130</id>
-    <updated>2026-12-02T18:16:21Z</updated>
-    <summary>Builds the script class record for TrafficCar: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680). 0x00636130 in the PC version, matched byte for byte with its original.</summary>
+    <title>sub_0058E9C0 (PC, 84 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x0058E9C0"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x0058E9C0</id>
+    <updated>2026-12-02T20:07:49Z</updated>
+    <summary>Constructor of NISVehiclePropertyAction: base fight action, then keeps and takes hold of the object given at +0x08. 0x0058E9C0 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_006359C0 (PC, 115 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x006359C0"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x006359C0</id>
-    <updated>2026-12-02T18:16:19Z</updated>
-    <summary>Builds the script class record for VehicleObject: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680). 0x006359C0 in the PC version, matched byte for byte with its original.</summary>
+    <title>sub_0058E900 (PC, 84 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x0058E900"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x0058E900</id>
+    <updated>2026-12-02T20:07:47Z</updated>
+    <summary>Constructor of NISCharacterDamageAction: base fight action, then keeps and takes hold of the object given at +0x08. 0x0058E900 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_00635100 (PC, 115 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00635100"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00635100</id>
-    <updated>2026-12-02T18:16:17Z</updated>
-    <summary>Builds the script class record for HelicopterObject: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680). 0x00635100 in the PC version, matched byte for byte with its original.</summary>
+    <title>sub_00589C60 (PC, 103 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00589C60"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00589C60</id>
+    <updated>2026-12-02T20:07:45Z</updated>
+    <summary>Constructor of CScript::Function3&lt;void, ScriptObject*, unsigned int, bool &gt;: 3 arguments, function at +0x0C, return-type code at +0x09. 0x00589C60 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_00635030 (PC, 115 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00635030"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00635030</id>
-    <updated>2026-12-02T18:16:14Z</updated>
-    <summary>Builds the script class record for BoatObject: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680). 0x00635030 in the PC version, matched byte for byte with its original.</summary>
+    <title>sub_00589BD0 (PC, 103 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00589BD0"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00589BD0</id>
+    <updated>2026-12-02T20:07:44Z</updated>
+    <summary>Constructor of CScript::Function2&lt;void, ScriptObject*, unsigned int &gt;: 2 arguments, function at +0x0C, return-type code at +0x09. 0x00589BD0 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_00634ED0 (PC, 115 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00634ED0"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00634ED0</id>
-    <updated>2026-12-02T18:16:12Z</updated>
-    <summary>Builds the script class record for WheeledVehicleObject: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680). 0x00634ED0 in the PC version, matched byte for byte with its original.</summary>
+    <title>sub_00588A40 (PC, 103 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00588A40"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00588A40</id>
+    <updated>2026-12-02T20:07:42Z</updated>
+    <summary>Constructor of CScript::Method3&lt;void, const char*, int, bool &gt;: 3 arguments, function at +0x0C, return-type code at +0x09. 0x00588A40 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_00634D40 (PC, 115 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00634D40"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00634D40</id>
-    <updated>2026-12-02T18:16:09Z</updated>
-    <summary>Builds the script class record for AirplaneObject: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680). 0x00634D40 in the PC version, matched byte for byte with its original.</summary>
+    <title>sub_005889B0 (PC, 103 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x005889B0"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x005889B0</id>
+    <updated>2026-12-02T20:07:39Z</updated>
+    <summary>Constructor of CScript::Method0&lt;ScriptObject* &gt;: base set up for 0 arguments, keeps the function at +0x0C and the return type's code (from 0x00488230) at +0x09. 0x005889B0 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_00634660 (PC, 101 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00634660"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00634660</id>
-    <updated>2026-12-02T18:16:07Z</updated>
-    <summary>Destructor of ActiveHelicopterObject: member destructors at +0x6D8 (0x004CB200), +0x660 (0x004CA620), then that of its base ActiveVehicleObject. 0x00634660 in the PC version, matched byte for byte with its original.</summary>
+    <title>sub_00588900 (PC, 103 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00588900"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00588900</id>
+    <updated>2026-12-02T20:07:37Z</updated>
+    <summary>Constructor of CScript::Method3&lt;void, const char*, const char*, float &gt;: 3 arguments, function at +0x0C, return-type code at +0x09. 0x00588900 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_00633A80 (PC, 101 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00633A80"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00633A80</id>
-    <updated>2026-12-02T18:16:05Z</updated>
-    <summary>Destructor of ActiveBoatObject: runs the destructors of the members at +0x788 (0x004CB200), +0x660 (0x004C6AC0), then that of its base ActiveVehicleObject. 0x00633A80 in the PC version, matched byte for byte with its original.</summary>
+    <title>sub_00588860 (PC, 103 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00588860"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00588860</id>
+    <updated>2026-12-02T20:07:36Z</updated>
+    <summary>Constructor of CScript::Method2&lt;void, ScriptObject*, float &gt;: 2 arguments, function at +0x0C, return-type code at +0x09. 0x00588860 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_00632210 (PC, 101 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00632210"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00632210</id>
-    <updated>2026-12-02T18:16:02Z</updated>
-    <summary>Destructor of ActiveAirplaneObject: runs the destructors of the members at +0x6E0 (0x004CB200), +0x660 (0x004C1A50), then that of its base ActiveVehicleObject. 0x00632210 in the PC version, matched byte for byte with its original.</summary>
+    <title>sub_00588760 (PC, 103 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00588760"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00588760</id>
+    <updated>2026-12-02T20:07:34Z</updated>
+    <summary>Constructor of CScript::Method1&lt;void, ScriptObject* &gt;: 1 argument, function at +0x0C, return-type code at +0x09. 0x00588760 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_00631880 (PC, 115 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00631880"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00631880</id>
-    <updated>2026-12-02T18:16:00Z</updated>
-    <summary>Builds the script class record for MissionTriggerObject: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680). 0x00631880 in the PC version, matched byte for byte with its original.</summary>
+    <title>sub_005885F0 (PC, 103 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x005885F0"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x005885F0</id>
+    <updated>2026-12-02T20:07:31Z</updated>
+    <summary>Constructor of CScript::Method0&lt;bool &gt;: base set up for 0 arguments, keeps the function at +0x0C and the return type's code (from 0x00488230) at +0x09. 0x005885F0 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_006317A0 (PC, 115 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x006317A0"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x006317A0</id>
-    <updated>2026-12-02T18:15:58Z</updated>
-    <summary>Builds the script class record for LOSTriggerVolumeObject: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680). 0x006317A0 in the PC version, matched byte for byte with its original.</summary>
+    <title>sub_00545A80 (PC, 103 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00545A80"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00545A80</id>
+    <updated>2026-12-02T20:07:29Z</updated>
+    <summary>Constructor of CScript::Method2&lt;void, unsigned int, float &gt;: 2 arguments, function at +0x0C, return-type code at +0x09. 0x00545A80 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_006316F0 (PC, 115 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x006316F0"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x006316F0</id>
-    <updated>2026-12-02T18:15:56Z</updated>
-    <summary>Builds the script class record for TriggerVolumeObject: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680). 0x006316F0 in the PC version, matched byte for byte with its original.</summary>
+    <title>sub_005459E0 (PC, 103 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x005459E0"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x005459E0</id>
+    <updated>2026-12-02T20:07:27Z</updated>
+    <summary>Constructor of CScript::Method3&lt;void, unsigned int, const char*, const char* &gt;: 3 arguments, function at +0x0C, return-type code at +0x09. 0x005459E0 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_006314D0 (PC, 115 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x006314D0"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x006314D0</id>
-    <updated>2026-12-02T18:15:53Z</updated>
-    <summary>Builds the script class record for RoomTriggerObject: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680). 0x006314D0 in the PC version, matched byte for byte with its original.</summary>
+    <title>sub_00545910 (PC, 103 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00545910"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00545910</id>
+    <updated>2026-12-02T20:07:25Z</updated>
+    <summary>Constructor of CScript::Method4&lt;void, unsigned int, const char*, int, bool &gt;: 4 arguments, function at +0x0C, return-type code at +0x09. 0x00545910 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_00631050 (PC, 115 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00631050"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00631050</id>
-    <updated>2026-12-02T18:15:50Z</updated>
-    <summary>Builds the script class record for TimerObject: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680). 0x00631050 in the PC version, matched byte for byte with its original.</summary>
+    <title>sub_00545870 (PC, 103 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00545870"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00545870</id>
+    <updated>2026-12-02T20:07:23Z</updated>
+    <summary>Constructor of CScript::Method3&lt;void, unsigned int, unsigned int, const char* &gt;: 3 arguments, function at +0x0C, return-type code at +0x09. 0x00545870 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_00630A70 (PC, 88 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00630A70"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00630A70</id>
-    <updated>2026-12-02T18:15:48Z</updated>
-    <summary>Destructor of StatePropTemplate: runs the destructor of the member at +0x24 (0x004AC800), then that of its base Template. 0x00630A70 in the PC version, matched byte for byte with its original.</summary>
+    <title>sub_005457C0 (PC, 103 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x005457C0"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x005457C0</id>
+    <updated>2026-12-02T20:07:21Z</updated>
+    <summary>Constructor of CScript::Method3&lt;void, unsigned int, const char*, float &gt;: 3 arguments, function at +0x0C, return-type code at +0x09. 0x005457C0 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_006309C0 (PC, 88 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x006309C0"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x006309C0</id>
-    <updated>2026-12-02T18:15:46Z</updated>
-    <summary>Destructor of StatePropPhysicsTemplate: runs the destructor of the member at +0x24 (0x005E1BB0), then that of its base Template. 0x006309C0 in the PC version, matched byte for byte with its original.</summary>
+    <title>sub_005456C0 (PC, 103 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x005456C0"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x005456C0</id>
+    <updated>2026-12-02T20:07:19Z</updated>
+    <summary>Constructor of CScript::Method4&lt;void, unsigned int, math::Vector, float, bool &gt;: 4 arguments, function at +0x0C, return-type code at +0x09. 0x005456C0 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_00630840 (PC, 115 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00630840"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00630840</id>
-    <updated>2026-12-02T18:15:44Z</updated>
-    <summary>Builds the script class record for EffectCollectionTemplate: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680). 0x00630840 in the PC version, matched byte for byte with its original.</summary>
+    <title>sub_005455F0 (PC, 103 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x005455F0"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x005455F0</id>
+    <updated>2026-12-02T20:07:17Z</updated>
+    <summary>Constructor of CScript::Method4&lt;void, unsigned int, const char*, float, bool &gt;: 4 arguments, function at +0x0C, return-type code at +0x09. 0x005455F0 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_00630760 (PC, 115 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00630760"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00630760</id>
-    <updated>2026-12-02T18:15:41Z</updated>
-    <summary>Builds the script class record for StatePropTemplate: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680). 0x00630760 in the PC version, matched byte for byte with its original.</summary>
+    <title>sub_00545560 (PC, 103 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00545560"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00545560</id>
+    <updated>2026-12-02T20:07:15Z</updated>
+    <summary>Constructor of CScript::Method2&lt;void, unsigned int, unsigned int &gt;: 2 arguments, function at +0x0C, return-type code at +0x09. 0x00545560 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_006303F0 (PC, 115 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x006303F0"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x006303F0</id>
-    <updated>2026-12-02T18:15:39Z</updated>
-    <summary>Builds the script class record for StatePropPhysicsTemplate: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680). 0x006303F0 in the PC version, matched byte for byte with its original.</summary>
+    <title>sub_005454D0 (PC, 103 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x005454D0"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x005454D0</id>
+    <updated>2026-12-02T20:07:13Z</updated>
+    <summary>Constructor of CScript::Method2&lt;void, unsigned int, const char* &gt;: 2 arguments, function at +0x0C, return-type code at +0x09. 0x005454D0 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_0062F660 (PC, 117 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x0062F660"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x0062F660</id>
-    <updated>2026-12-02T18:15:36Z</updated>
-    <summary>Destructor of WheeledVehicleArtTemplate: member destructors at +0x194 (0x004AC3E0), +0x170 (0x004AC3E0), +0x148 (0x004E4D30), then its base's destructor. 0x0062F660 in the PC version, matched byte for byte with its original.</summary>
+    <title>sub_00545430 (PC, 103 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00545430"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00545430</id>
+    <updated>2026-12-02T20:07:12Z</updated>
+    <summary>Constructor of CScript::Method2&lt;void, float, float &gt;: 2 arguments, function at +0x0C, return-type code at +0x09. 0x00545430 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_0062D350 (PC, 82 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x0062D350"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x0062D350</id>
-    <updated>2026-12-02T18:15:34Z</updated>
-    <summary>Destructor of VehicleDamageEffectProperties: runs the destructor of the member at +0x58 (0x005E1BB0), then that of its base ScriptObject. 0x0062D350 in the PC version, matched byte for byte with its original.</summary>
+    <title>sub_00545350 (PC, 103 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00545350"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00545350</id>
+    <updated>2026-12-02T20:07:10Z</updated>
+    <summary>Constructor of CScript::Method4&lt;void, float, float, float, float &gt;: 4 arguments, function at +0x0C, return-type code at +0x09. 0x00545350 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_0062D240 (PC, 82 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x0062D240"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x0062D240</id>
-    <updated>2026-12-02T18:15:32Z</updated>
-    <summary>Destructor of VehicleDamageProperties: runs the destructor of the member at +0x20 (0x005E1BB0), then that of its base ScriptObject. 0x0062D240 in the PC version, matched byte for byte with its original.</summary>
+    <title>sub_005452A0 (PC, 103 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x005452A0"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x005452A0</id>
+    <updated>2026-12-02T20:07:08Z</updated>
+    <summary>Constructor of CScript::Method3&lt;void, unsigned int, float, bool &gt;: 3 arguments, function at +0x0C, return-type code at +0x09. 0x005452A0 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_0062D1B0 (PC, 82 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x0062D1B0"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x0062D1B0</id>
-    <updated>2026-12-02T18:15:30Z</updated>
-    <summary>Destructor of VehicleTemplate: runs the destructor of the member at +0x40 (0x005E1BB0), then that of its base StreamedTemplate. 0x0062D1B0 in the PC version, matched byte for byte with its original.</summary>
+    <title>sub_00545230 (PC, 103 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00545230"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00545230</id>
+    <updated>2026-12-02T20:07:05Z</updated>
+    <summary>Constructor of CScript::Method1&lt;void, unsigned int &gt;: 1 argument, function at +0x0C, return-type code at +0x09. 0x00545230 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_0062B7B0 (PC, 82 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x0062B7B0"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x0062B7B0</id>
-    <updated>2026-12-02T18:15:28Z</updated>
-    <summary>Destructor of VehicleZoneMeshProperties: runs the destructor of the member at +0x20 (0x004CF490), then that of its base ScriptObject. 0x0062B7B0 in the PC version, matched byte for byte with its original.</summary>
+    <title>sub_00545140 (PC, 103 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00545140"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00545140</id>
+    <updated>2026-12-02T20:07:04Z</updated>
+    <summary>Constructor of CScript::Method5&lt;void, float, float, float, float, float &gt;: 5 arguments, function at +0x0C, return-type code at +0x09. 0x00545140 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_0062B6F0 (PC, 82 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x0062B6F0"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x0062B6F0</id>
-    <updated>2026-12-02T18:15:26Z</updated>
-    <summary>Destructor of VehicleZoneProperties: runs the destructor of the member at +0x20 (0x004CC8D0), then that of its base ScriptObject. 0x0062B6F0 in the PC version, matched byte for byte with its original.</summary>
+    <title>sub_00545090 (PC, 103 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00545090"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00545090</id>
+    <updated>2026-12-02T20:07:02Z</updated>
+    <summary>Constructor of CScript::Method3&lt;void, const char*, float, bool &gt;: 3 arguments, function at +0x0C, return-type code at +0x09. 0x00545090 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_0062B330 (PC, 82 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x0062B330"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x0062B330</id>
-    <updated>2026-12-02T18:15:24Z</updated>
-    <summary>Destructor of VehicleSirenTemplate: member destructors at +0x24 (0x004AC540) (declared in its base VehicleBehaviourTemplate), then that of its base Template. 0x0062B330 in the PC version, matched byte for byte with its original.</summary>
+    <title>sub_00544FA0 (PC, 103 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00544FA0"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00544FA0</id>
+    <updated>2026-12-02T20:07:00Z</updated>
+    <summary>Constructor of CScript::Method2&lt;void, math::Vector, float &gt;: 2 arguments, function at +0x0C, return-type code at +0x09. 0x00544FA0 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_0062AF80 (PC, 82 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x0062AF80"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x0062AF80</id>
-    <updated>2026-12-02T18:15:21Z</updated>
-    <summary>Destructor of VehiclePropellerTemplate: member destructors at +0x24 (0x004AC540) (declared in its base VehicleBehaviourTemplate), then its base's destructor. 0x0062AF80 in the PC version, matched byte for byte with its original.</summary>
+    <title>sub_00544F00 (PC, 103 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00544F00"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00544F00</id>
+    <updated>2026-12-02T20:06:58Z</updated>
+    <summary>Constructor of CScript::Method3&lt;void, const char*, unsigned int, int &gt;: 3 arguments, function at +0x0C, return-type code at +0x09. 0x00544F00 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_0062A5F0 (PC, 82 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x0062A5F0"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x0062A5F0</id>
-    <updated>2026-12-02T18:15:19Z</updated>
-    <summary>Destructor of VehicleDamagePropagationProperties: runs the destructor of the member at +0x20 (0x005E1BB0), then that of its base ScriptObject. 0x0062A5F0 in the PC version, matched byte for byte with its original.</summary>
+    <title>sub_00544E20 (PC, 103 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00544E20"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00544E20</id>
+    <updated>2026-12-02T20:06:56Z</updated>
+    <summary>Constructor of CScript::Method4&lt;void, const char*, float, float, bool &gt;: 4 arguments, function at +0x0C, return-type code at +0x09. 0x00544E20 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_0062A520 (PC, 82 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x0062A520"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x0062A520</id>
-    <updated>2026-12-02T18:15:17Z</updated>
-    <summary>Destructor of VehicleDamageTransmitProperties: runs the destructor of the member at +0x20 (0x005E1BB0), then that of its base ScriptObject. 0x0062A520 in the PC version, matched byte for byte with its original.</summary>
+    <title>sub_00544D10 (PC, 103 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00544D10"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00544D10</id>
+    <updated>2026-12-02T20:06:54Z</updated>
+    <summary>Constructor of CScript::Method4&lt;void, math::Vector, float, float, bool &gt;: 4 arguments, function at +0x0C, return-type code at +0x09. 0x00544D10 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_00629F10 (PC, 101 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00629F10"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00629F10</id>
-    <updated>2026-12-02T18:15:16Z</updated>
-    <summary>Destructor of VehicleArtTemplate: runs the destructors of the members at +0x34 (0x004CEC90), +0x24 (0x005E1BB0), then that of its base Template. 0x00629F10 in the PC version, matched byte for byte with its original.</summary>
+    <title>sub_00544C10 (PC, 103 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00544C10"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00544C10</id>
+    <updated>2026-12-02T20:06:52Z</updated>
+    <summary>Constructor of CScript::Method7&lt;void, const char*, float, bool, bool, bool, bool, bool &gt;: 7 arguments, function at +0x0C, return-type code at +0x09. 0x00544C10 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_00629CC0 (PC, 115 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00629CC0"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00629CC0</id>
-    <updated>2026-12-02T18:15:13Z</updated>
-    <summary>Builds the script class record for WheeledVehicleTemplate: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680). 0x00629CC0 in the PC version, matched byte for byte with its original.</summary>
+    <title>sub_00544B60 (PC, 103 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00544B60"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00544B60</id>
+    <updated>2026-12-02T20:06:50Z</updated>
+    <summary>Constructor of CScript::Method3&lt;void, const char*, float, float &gt;: 3 arguments, function at +0x0C, return-type code at +0x09. 0x00544B60 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_00629BE0 (PC, 115 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00629BE0"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00629BE0</id>
-    <updated>2026-12-02T18:15:11Z</updated>
-    <summary>Builds the script class record for WheeledVehicleCoverProperties: stores its name, sets type byte +0x28 to 9 and adds it to the class list (0x00495680). 0x00629BE0 in the PC version, matched byte for byte with its original.</summary>
+    <title>sub_005449D0 (PC, 103 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x005449D0"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x005449D0</id>
+    <updated>2026-12-02T20:06:48Z</updated>
+    <summary>Constructor of CScript::Method2&lt;void, const char*, int &gt;: 2 arguments, function at +0x0C, return-type code at +0x09. 0x005449D0 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_00629B00 (PC, 115 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00629B00"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00629B00</id>
-    <updated>2026-12-02T18:15:08Z</updated>
-    <summary>Builds the script class record for WheeledVehicleDamageProperties: stores its name, sets type byte +0x28 to 9 and adds it to the class list (0x00495680). 0x00629B00 in the PC version, matched byte for byte with its original.</summary>
+    <title>sub_00544900 (PC, 103 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00544900"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00544900</id>
+    <updated>2026-12-02T20:06:46Z</updated>
+    <summary>Constructor of CScript::Method4&lt;void, const char*, int, int, float &gt;: 4 arguments, function at +0x0C, return-type code at +0x09. 0x00544900 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_00629A20 (PC, 115 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00629A20"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00629A20</id>
-    <updated>2026-12-02T18:15:06Z</updated>
-    <summary>Builds the script class record for WheeledVehicleLightsTemplate: stores its name, sets type byte +0x28 to 9 and adds it to the class list (0x00495680). 0x00629A20 in the PC version, matched byte for byte with its original.</summary>
+    <title>sub_00544890 (PC, 103 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00544890"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00544890</id>
+    <updated>2026-12-02T20:06:44Z</updated>
+    <summary>Constructor of CScript::Method1&lt;unsigned int, const char* &gt;: 1 argument, function at +0x0C, return-type code at +0x09. 0x00544890 in the PC version, matched byte for byte with its original.</summary>
   </entry>
 </feed>

@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/GlobalFunctions.cpp (7854 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/GlobalFunctions.cpp (7947 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 7,854 of 16,996 functions matched (46.21%). NOT COMPLETE YET.
-// The 9,142 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 7,947 of 16,996 functions matched (46.76%). NOT COMPLETE YET.
+// The 9,049 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -14045,6 +14045,143 @@ template <> ConcreteClassRep<CollisionSurfaceType>::ConcreteClassRep(const char*
 }
 
 // ============================================================================
+// [VERIFIED] sub_0041FAA0 (0x0041FAA0, 103 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Constructor of CScript::Function1<void, ScriptObject* >: 1 argument, function at +0x0C, return-type code at +0x09.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0041FAA0.cpp --va 0x0041FAA0 --bin pc --match '??0?$'
+// bin: pc
+// va: 0x0041FAA0
+// what: Constructor of CScript::Function1<void, ScriptObject* >: 1 argument, function at +0x0C, return-type code at +0x09.
+// unit: CScript::Function1<...>::Function1; the class names are the game's own type information (vtable 0x00732A50)
+// tool: claude-fable-5-2
+
+// A function that stands for a type: it returns its own address, and 0x00488230 turns it into a one-letter code.
+typedef void* (__cdecl* Class_0041FAA0_Type)();
+void* __cdecl sub_0041F6C0();
+unsigned char __cdecl sub_00488230(Class_0041FAA0_Type* type, int a2);
+
+namespace CScript
+{
+class RegisteredFunction
+{
+public:
+    RegisteredFunction(int count);      // 0x00488200
+    virtual ~RegisteredFunction();      // 0x00487F00: this constructor's unwind function goes there
+    int m_Field04;                      // +0x04
+    unsigned char m_Field08;            // +0x08  the number of arguments
+    unsigned char m_Field09;            // +0x09  the return type's code
+    unsigned char m_Field0A;            // +0x0A
+};
+
+template <class T0, class T1> class Function1 : public RegisteredFunction
+{
+public:
+    Function1(void* function);
+    void* m_Field0C;                    // +0x0C  the function this record calls
+};
+}
+
+class ScriptObject;
+
+template <> CScript::Function1<void, ScriptObject* >::Function1(void* function) : RegisteredFunction(1)
+{
+    m_Field0C = function;
+    function = (void*)sub_0041F6C0;          // the return type; the game keeps it in the argument's own slot
+    m_Field09 = sub_00488230((Class_0041FAA0_Type*)&function, 0);
+}
+
+// ============================================================================
+// [VERIFIED] sub_0041FB90 (0x0041FB90, 103 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Constructor of CScript::Function2<void, const char*, const char* >: 2 arguments, function at +0x0C, return-type code at +0x09.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0041FB90.cpp --va 0x0041FB90 --bin pc --match '??0?$'
+// bin: pc
+// va: 0x0041FB90
+// what: Constructor of CScript::Function2<void, const char*, const char* >: 2 arguments, function at +0x0C, return-type code at +0x09.
+// unit: CScript::Function2<...>::Function2; the class names are the game's own type information (vtable 0x00732A58)
+// tool: claude-fable-5-2
+
+// A function that stands for a type: it returns its own address, and 0x00488230 turns it into a one-letter code.
+typedef void* (__cdecl* Class_0041FB90_Type)();
+void* __cdecl sub_0041F6C0();
+unsigned char __cdecl sub_00488230(Class_0041FB90_Type* type, int a2);
+
+namespace CScript
+{
+class RegisteredFunction
+{
+public:
+    RegisteredFunction(int count);      // 0x00488200
+    virtual ~RegisteredFunction();      // 0x00487F00: this constructor's unwind function goes there
+    int m_Field04;                      // +0x04
+    unsigned char m_Field08;            // +0x08  the number of arguments
+    unsigned char m_Field09;            // +0x09  the return type's code
+    unsigned char m_Field0A;            // +0x0A
+};
+
+template <class T0, class T1, class T2> class Function2 : public RegisteredFunction
+{
+public:
+    Function2(void* function);
+    void* m_Field0C;                    // +0x0C  the function this record calls
+};
+}
+
+template <> CScript::Function2<void, const char*, const char* >::Function2(void* function) : RegisteredFunction(2)
+{
+    m_Field0C = function;
+    function = (void*)sub_0041F6C0;          // the return type; the game keeps it in the argument's own slot
+    m_Field09 = sub_00488230((Class_0041FB90_Type*)&function, 0);
+}
+
+// ============================================================================
+// [VERIFIED] sub_0041FC70 (0x0041FC70, 103 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Constructor of CScript::Function1<void, const char* >: 1 argument, function at +0x0C, return-type code at +0x09.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0041FC70.cpp --va 0x0041FC70 --bin pc --match '??0?$'
+// bin: pc
+// va: 0x0041FC70
+// what: Constructor of CScript::Function1<void, const char* >: 1 argument, function at +0x0C, return-type code at +0x09.
+// unit: CScript::Function1<...>::Function1; the class names are the game's own type information (vtable 0x00732A60)
+// tool: claude-fable-5-2
+
+// A function that stands for a type: it returns its own address, and 0x00488230 turns it into a one-letter code.
+typedef void* (__cdecl* Class_0041FC70_Type)();
+void* __cdecl sub_0041F6C0();
+unsigned char __cdecl sub_00488230(Class_0041FC70_Type* type, int a2);
+
+namespace CScript
+{
+class RegisteredFunction
+{
+public:
+    RegisteredFunction(int count);      // 0x00488200
+    virtual ~RegisteredFunction();      // 0x00487F00: this constructor's unwind function goes there
+    int m_Field04;                      // +0x04
+    unsigned char m_Field08;            // +0x08  the number of arguments
+    unsigned char m_Field09;            // +0x09  the return type's code
+    unsigned char m_Field0A;            // +0x0A
+};
+
+template <class T0, class T1> class Function1 : public RegisteredFunction
+{
+public:
+    Function1(void* function);
+    void* m_Field0C;                    // +0x0C  the function this record calls
+};
+}
+
+template <> CScript::Function1<void, const char* >::Function1(void* function) : RegisteredFunction(1)
+{
+    m_Field0C = function;
+    function = (void*)sub_0041F6C0;          // the return type; the game keeps it in the argument's own slot
+    m_Field09 = sub_00488230((Class_0041FC70_Type*)&function, 0);
+}
+
+// ============================================================================
 // [VERIFIED] sub_0041FDF0 (0x0041FDF0, 10 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -16567,6 +16704,37 @@ void Class_0042C1F0::sub_0042C1F0()
 }
 
 // ============================================================================
+// [VERIFIED] sub_0042C350 (0x0042C350, 73 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Destructor of a class without type information: calls its function 0x004C0290, then the destructor of its base (0x004C03D0).
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0042C350.cpp --va 0x0042C350 --bin pc --match '??1Class_0042C350@@'
+// bin: pc
+// va: 0x0042C350
+// what: Destructor of a class without type information: calls its function 0x004C0290, then the destructor of its base (0x004C03D0).
+// unit: the class has no type information; it and its base are named for their destructors
+// tool: claude-fable-5-2
+
+// The base class. It has no type information; it is named for its destructor, 0x004C03D0.
+struct Class_004C03D0
+{
+    ~Class_004C03D0();
+    void sub_004C0290();
+    int m_Field00;
+};
+
+// Named for this destructor: the class has no type information either.
+struct Class_0042C350 : public Class_004C03D0
+{
+    ~Class_0042C350();
+};
+
+Class_0042C350::~Class_0042C350()
+{
+    sub_004C0290();
+}
+
+// ============================================================================
 // [VERIFIED] sub_0042C830 (0x0042C830, 95 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -16847,6 +17015,37 @@ bool __cdecl sub_0042CCC0(bool a1)
 {
     DAT_007BC570 = a1;
     return a1;
+}
+
+// ============================================================================
+// [VERIFIED] sub_0042CCD0 (0x0042CCD0, 73 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Destructor of a class without type information: calls its function 0x004C0290, then the destructor of its base (0x004C03D0).
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0042CCD0.cpp --va 0x0042CCD0 --bin pc --match '??1Class_0042CCD0@@'
+// bin: pc
+// va: 0x0042CCD0
+// what: Destructor of a class without type information: calls its function 0x004C0290, then the destructor of its base (0x004C03D0).
+// unit: the class has no type information; it and its base are named for their destructors
+// tool: claude-fable-5-2
+
+// The base class. It has no type information; it is named for its destructor, 0x004C03D0.
+struct Class_004C03D0
+{
+    ~Class_004C03D0();
+    void sub_004C0290();
+    int m_Field00;
+};
+
+// Named for this destructor: the class has no type information either.
+struct Class_0042CCD0 : public Class_004C03D0
+{
+    ~Class_0042CCD0();
+};
+
+Class_0042CCD0::~Class_0042CCD0()
+{
+    sub_004C0290();
 }
 
 // ============================================================================
@@ -22267,6 +22466,37 @@ void __cdecl sub_00438F20(int a1)
 }
 
 // ============================================================================
+// [VERIFIED] sub_00439170 (0x00439170, 73 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Destructor of a class without type information: calls its function 0x004C0290, then the destructor of its base (0x004C03D0).
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00439170.cpp --va 0x00439170 --bin pc --match '??1Class_00439170@@'
+// bin: pc
+// va: 0x00439170
+// what: Destructor of a class without type information: calls its function 0x004C0290, then the destructor of its base (0x004C03D0).
+// unit: the class has no type information; it and its base are named for their destructors
+// tool: claude-fable-5-2
+
+// The base class. It has no type information; it is named for its destructor, 0x004C03D0.
+struct Class_004C03D0
+{
+    ~Class_004C03D0();
+    void sub_004C0290();
+    int m_Field00;
+};
+
+// Named for this destructor: the class has no type information either.
+struct Class_00439170 : public Class_004C03D0
+{
+    ~Class_00439170();
+};
+
+Class_00439170::~Class_00439170()
+{
+    sub_004C0290();
+}
+
+// ============================================================================
 // [VERIFIED] sub_004392A0 (0x004392A0, 99 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -23584,6 +23814,51 @@ template <> ConcreteClassRep<FEP3DObject>::ConcreteClassRep(const char* name, in
     m_Field18 = 0;
     m_Field28 = 9;
     sub_00495680(this);
+}
+
+// ============================================================================
+// [VERIFIED] sub_0043AAC0 (0x0043AAC0, 103 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Constructor of CScript::Function1<bool, char* >: base set up for 1 argument, keeps the function at +0x0C and the return type's code (from 0x00488230) at +0x09.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0043AAC0.cpp --va 0x0043AAC0 --bin pc --match '??0?$'
+// bin: pc
+// va: 0x0043AAC0
+// what: Constructor of CScript::Function1<bool, char* >: base set up for 1 argument, keeps the function at +0x0C and the return type's code (from 0x00488230) at +0x09.
+// unit: CScript::Function1<...>::Function1; the class names are the game's own type information (vtable 0x00735EF8)
+// tool: claude-fable-5-2
+
+// A function that stands for a type: it returns its own address, and 0x00488230 turns it into a one-letter code.
+typedef void* (__cdecl* Class_0043AAC0_Type)();
+void* __cdecl sub_00439F90();
+unsigned char __cdecl sub_00488230(Class_0043AAC0_Type* type, int a2);
+
+namespace CScript
+{
+class RegisteredFunction
+{
+public:
+    RegisteredFunction(int count);      // 0x00488200
+    virtual ~RegisteredFunction();      // 0x00487F00: this constructor's unwind function goes there
+    int m_Field04;                      // +0x04
+    unsigned char m_Field08;            // +0x08  the number of arguments
+    unsigned char m_Field09;            // +0x09  the return type's code
+    unsigned char m_Field0A;            // +0x0A
+};
+
+template <class T0, class T1> class Function1 : public RegisteredFunction
+{
+public:
+    Function1(void* function);
+    void* m_Field0C;                    // +0x0C  the function this record calls
+};
+}
+
+template <> CScript::Function1<bool, char* >::Function1(void* function) : RegisteredFunction(1)
+{
+    m_Field0C = function;
+    function = (void*)sub_00439F90;          // the return type; the game keeps it in the argument's own slot
+    m_Field09 = sub_00488230((Class_0043AAC0_Type*)&function, 1);
 }
 
 // ============================================================================
@@ -26151,6 +26426,37 @@ int __cdecl sub_004422C0(void)
 }
 
 // ============================================================================
+// [VERIFIED] sub_004422F0 (0x004422F0, 73 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Destructor of a class without type information: calls its function 0x004C0290, then the destructor of its base (0x004C03D0).
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_004422F0.cpp --va 0x004422F0 --bin pc --match '??1Class_004422F0@@'
+// bin: pc
+// va: 0x004422F0
+// what: Destructor of a class without type information: calls its function 0x004C0290, then the destructor of its base (0x004C03D0).
+// unit: the class has no type information; it and its base are named for their destructors
+// tool: claude-fable-5-2
+
+// The base class. It has no type information; it is named for its destructor, 0x004C03D0.
+struct Class_004C03D0
+{
+    ~Class_004C03D0();
+    void sub_004C0290();
+    int m_Field00;
+};
+
+// Named for this destructor: the class has no type information either.
+struct Class_004422F0 : public Class_004C03D0
+{
+    ~Class_004422F0();
+};
+
+Class_004422F0::~Class_004422F0()
+{
+    sub_004C0290();
+}
+
+// ============================================================================
 // [VERIFIED] sub_00442340 (0x00442340, 32 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -26662,6 +26968,37 @@ void Class_004437B0::sub_004437B0()
 }
 
 // ============================================================================
+// [VERIFIED] sub_004437D0 (0x004437D0, 73 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Destructor of a class without type information: calls its function 0x004C0290, then the destructor of its base (0x004C03D0).
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_004437D0.cpp --va 0x004437D0 --bin pc --match '??1Class_004437D0@@'
+// bin: pc
+// va: 0x004437D0
+// what: Destructor of a class without type information: calls its function 0x004C0290, then the destructor of its base (0x004C03D0).
+// unit: the class has no type information; it and its base are named for their destructors
+// tool: claude-fable-5-2
+
+// The base class. It has no type information; it is named for its destructor, 0x004C03D0.
+struct Class_004C03D0
+{
+    ~Class_004C03D0();
+    void sub_004C0290();
+    int m_Field00;
+};
+
+// Named for this destructor: the class has no type information either.
+struct Class_004437D0 : public Class_004C03D0
+{
+    ~Class_004437D0();
+};
+
+Class_004437D0::~Class_004437D0()
+{
+    sub_004C0290();
+}
+
+// ============================================================================
 // [VERIFIED] sub_00443920 (0x00443920, 45 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -26781,6 +27118,37 @@ void* __cdecl sub_00443A00(unsigned int handle)
     Entry_00443A00* table = DAT_0080EFAC;
     if (table[index].m_Handle == handle) return table[index].m_Object;
     return 0;
+}
+
+// ============================================================================
+// [VERIFIED] sub_00443AE0 (0x00443AE0, 73 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Destructor of a class without type information: calls its function 0x004C0290, then the destructor of its base (0x004C03D0).
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00443AE0.cpp --va 0x00443AE0 --bin pc --match '??1Class_00443AE0@@'
+// bin: pc
+// va: 0x00443AE0
+// what: Destructor of a class without type information: calls its function 0x004C0290, then the destructor of its base (0x004C03D0).
+// unit: the class has no type information; it and its base are named for their destructors
+// tool: claude-fable-5-2
+
+// The base class. It has no type information; it is named for its destructor, 0x004C03D0.
+struct Class_004C03D0
+{
+    ~Class_004C03D0();
+    void sub_004C0290();
+    int m_Field00;
+};
+
+// Named for this destructor: the class has no type information either.
+struct Class_00443AE0 : public Class_004C03D0
+{
+    ~Class_00443AE0();
+};
+
+Class_00443AE0::~Class_00443AE0()
+{
+    sub_004C0290();
 }
 
 // ============================================================================
@@ -27368,6 +27736,51 @@ template <> ConcreteClassRep<GameGroup>::ConcreteClassRep(const char* name, int 
 }
 
 // ============================================================================
+// [VERIFIED] sub_00446280 (0x00446280, 103 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Constructor of CScript::Method0<void >: base set up for 0 arguments, keeps the function at +0x0C and the return type's code (from 0x00488230) at +0x09.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00446280.cpp --va 0x00446280 --bin pc --match '??0?$'
+// bin: pc
+// va: 0x00446280
+// what: Constructor of CScript::Method0<void >: base set up for 0 arguments, keeps the function at +0x0C and the return type's code (from 0x00488230) at +0x09.
+// unit: CScript::Method0<...>::Method0; the class names are the game's own type information (vtable 0x00736F94)
+// tool: claude-fable-5-2
+
+// A function that stands for a type: it returns its own address, and 0x00488230 turns it into a one-letter code.
+typedef void* (__cdecl* Class_00446280_Type)();
+void* __cdecl sub_0041F6C0();
+unsigned char __cdecl sub_00488230(Class_00446280_Type* type, int a2);
+
+namespace CScript
+{
+class RegisteredFunction
+{
+public:
+    RegisteredFunction(int count);      // 0x00488200
+    virtual ~RegisteredFunction();      // 0x00487F00: this constructor's unwind function goes there
+    int m_Field04;                      // +0x04
+    unsigned char m_Field08;            // +0x08  the number of arguments
+    unsigned char m_Field09;            // +0x09  the return type's code
+    unsigned char m_Field0A;            // +0x0A
+};
+
+template <class T0> class Method0 : public RegisteredFunction
+{
+public:
+    Method0(void* function);
+    void* m_Field0C;                    // +0x0C  the function this record calls
+};
+}
+
+template <> CScript::Method0<void >::Method0(void* function) : RegisteredFunction(0)
+{
+    m_Field0C = function;
+    function = (void*)sub_0041F6C0;          // the return type; the game keeps it in the argument's own slot
+    m_Field09 = sub_00488230((Class_00446280_Type*)&function, 0);
+}
+
+// ============================================================================
 // [VERIFIED] sub_00446370 (0x00446370, 48 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Script command GameObject_SetDirection: with an object, turns argument 1 into a vector and hands it to its slot 30.
@@ -27909,6 +28322,51 @@ template <> ConcreteClassRep<GameSet>::ConcreteClassRep(const char* name, int a2
 }
 
 // ============================================================================
+// [VERIFIED] sub_004467F0 (0x004467F0, 103 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Constructor of CScript::Method0<int >: base set up for 0 arguments, keeps the function at +0x0C and the return type's code (from 0x00488230) at +0x09.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_004467F0.cpp --va 0x004467F0 --bin pc --match '??0?$'
+// bin: pc
+// va: 0x004467F0
+// what: Constructor of CScript::Method0<int >: base set up for 0 arguments, keeps the function at +0x0C and the return type's code (from 0x00488230) at +0x09.
+// unit: CScript::Method0<...>::Method0; the class names are the game's own type information (vtable 0x00736FE0)
+// tool: claude-fable-5-2
+
+// A function that stands for a type: it returns its own address, and 0x00488230 turns it into a one-letter code.
+typedef void* (__cdecl* Class_004467F0_Type)();
+void* __cdecl sub_00446640();
+unsigned char __cdecl sub_00488230(Class_004467F0_Type* type, int a2);
+
+namespace CScript
+{
+class RegisteredFunction
+{
+public:
+    RegisteredFunction(int count);      // 0x00488200
+    virtual ~RegisteredFunction();      // 0x00487F00: this constructor's unwind function goes there
+    int m_Field04;                      // +0x04
+    unsigned char m_Field08;            // +0x08  the number of arguments
+    unsigned char m_Field09;            // +0x09  the return type's code
+    unsigned char m_Field0A;            // +0x0A
+};
+
+template <class T0> class Method0 : public RegisteredFunction
+{
+public:
+    Method0(void* function);
+    void* m_Field0C;                    // +0x0C  the function this record calls
+};
+}
+
+template <> CScript::Method0<int >::Method0(void* function) : RegisteredFunction(0)
+{
+    m_Field0C = function;
+    function = (void*)sub_00446640;          // the return type; the game keeps it in the argument's own slot
+    m_Field09 = sub_00488230((Class_004467F0_Type*)&function, 4);
+}
+
+// ============================================================================
 // [VERIFIED] sub_004468D0 (0x004468D0, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for GameSetObject: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
@@ -28049,6 +28507,96 @@ template <> ConcreteClassRep<GameSimObject>::ConcreteClassRep(const char* name, 
 }
 
 // ============================================================================
+// [VERIFIED] sub_00446AB0 (0x00446AB0, 103 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Constructor of CScript::Method0<unsigned int >: base set up for 0 arguments, keeps the function at +0x0C and the return type's code (from 0x00488230) at +0x09.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00446AB0.cpp --va 0x00446AB0 --bin pc --match '??0?$'
+// bin: pc
+// va: 0x00446AB0
+// what: Constructor of CScript::Method0<unsigned int >: base set up for 0 arguments, keeps the function at +0x0C and the return type's code (from 0x00488230) at +0x09.
+// unit: CScript::Method0<...>::Method0; the class names are the game's own type information (vtable 0x00737020)
+// tool: claude-fable-5-2
+
+// A function that stands for a type: it returns its own address, and 0x00488230 turns it into a one-letter code.
+typedef void* (__cdecl* Class_00446AB0_Type)();
+void* __cdecl sub_004469F0();
+unsigned char __cdecl sub_00488230(Class_00446AB0_Type* type, int a2);
+
+namespace CScript
+{
+class RegisteredFunction
+{
+public:
+    RegisteredFunction(int count);      // 0x00488200
+    virtual ~RegisteredFunction();      // 0x00487F00: this constructor's unwind function goes there
+    int m_Field04;                      // +0x04
+    unsigned char m_Field08;            // +0x08  the number of arguments
+    unsigned char m_Field09;            // +0x09  the return type's code
+    unsigned char m_Field0A;            // +0x0A
+};
+
+template <class T0> class Method0 : public RegisteredFunction
+{
+public:
+    Method0(void* function);
+    void* m_Field0C;                    // +0x0C  the function this record calls
+};
+}
+
+template <> CScript::Method0<unsigned int >::Method0(void* function) : RegisteredFunction(0)
+{
+    m_Field0C = function;
+    function = (void*)sub_004469F0;          // the return type; the game keeps it in the argument's own slot
+    m_Field09 = sub_00488230((Class_00446AB0_Type*)&function, 4);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00446B20 (0x00446B20, 103 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Constructor of CScript::Method1<void, bool >: base set up for 1 argument, keeps the function at +0x0C and the return type's code (from 0x00488230) at +0x09.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00446B20.cpp --va 0x00446B20 --bin pc --match '??0?$'
+// bin: pc
+// va: 0x00446B20
+// what: Constructor of CScript::Method1<void, bool >: base set up for 1 argument, keeps the function at +0x0C and the return type's code (from 0x00488230) at +0x09.
+// unit: CScript::Method1<...>::Method1; the class names are the game's own type information (vtable 0x00737028)
+// tool: claude-fable-5-2
+
+// A function that stands for a type: it returns its own address, and 0x00488230 turns it into a one-letter code.
+typedef void* (__cdecl* Class_00446B20_Type)();
+void* __cdecl sub_0041F6C0();
+unsigned char __cdecl sub_00488230(Class_00446B20_Type* type, int a2);
+
+namespace CScript
+{
+class RegisteredFunction
+{
+public:
+    RegisteredFunction(int count);      // 0x00488200
+    virtual ~RegisteredFunction();      // 0x00487F00: this constructor's unwind function goes there
+    int m_Field04;                      // +0x04
+    unsigned char m_Field08;            // +0x08  the number of arguments
+    unsigned char m_Field09;            // +0x09  the return type's code
+    unsigned char m_Field0A;            // +0x0A
+};
+
+template <class T0, class T1> class Method1 : public RegisteredFunction
+{
+public:
+    Method1(void* function);
+    void* m_Field0C;                    // +0x0C  the function this record calls
+};
+}
+
+template <> CScript::Method1<void, bool >::Method1(void* function) : RegisteredFunction(1)
+{
+    m_Field0C = function;
+    function = (void*)sub_0041F6C0;          // the return type; the game keeps it in the argument's own slot
+    m_Field09 = sub_00488230((Class_00446B20_Type*)&function, 0);
+}
+
+// ============================================================================
 // [VERIFIED] sub_00446BB0 (0x00446BB0, 99 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -28095,6 +28643,51 @@ bool __cdecl sub_00446BB0(void)
     }
 L_5B:
     return false;
+}
+
+// ============================================================================
+// [VERIFIED] sub_00446C20 (0x00446C20, 103 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Constructor of CScript::Method1<void, float >: base set up for 1 argument, keeps the function at +0x0C and the return type's code (from 0x00488230) at +0x09.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00446C20.cpp --va 0x00446C20 --bin pc --match '??0?$'
+// bin: pc
+// va: 0x00446C20
+// what: Constructor of CScript::Method1<void, float >: base set up for 1 argument, keeps the function at +0x0C and the return type's code (from 0x00488230) at +0x09.
+// unit: CScript::Method1<...>::Method1; the class names are the game's own type information (vtable 0x00737030)
+// tool: claude-fable-5-2
+
+// A function that stands for a type: it returns its own address, and 0x00488230 turns it into a one-letter code.
+typedef void* (__cdecl* Class_00446C20_Type)();
+void* __cdecl sub_0041F6C0();
+unsigned char __cdecl sub_00488230(Class_00446C20_Type* type, int a2);
+
+namespace CScript
+{
+class RegisteredFunction
+{
+public:
+    RegisteredFunction(int count);      // 0x00488200
+    virtual ~RegisteredFunction();      // 0x00487F00: this constructor's unwind function goes there
+    int m_Field04;                      // +0x04
+    unsigned char m_Field08;            // +0x08  the number of arguments
+    unsigned char m_Field09;            // +0x09  the return type's code
+    unsigned char m_Field0A;            // +0x0A
+};
+
+template <class T0, class T1> class Method1 : public RegisteredFunction
+{
+public:
+    Method1(void* function);
+    void* m_Field0C;                    // +0x0C  the function this record calls
+};
+}
+
+template <> CScript::Method1<void, float >::Method1(void* function) : RegisteredFunction(1)
+{
+    m_Field0C = function;
+    function = (void*)sub_0041F6C0;          // the return type; the game keeps it in the argument's own slot
+    m_Field09 = sub_00488230((Class_00446C20_Type*)&function, 0);
 }
 
 // ============================================================================
@@ -29014,6 +29607,98 @@ template <> ConcreteClassRep<ScriptObject>::ConcreteClassRep(const char* name, i
     m_Field18 = 0;
     m_Field28 = 9;
     sub_00495680(this);
+}
+
+// ============================================================================
+// [VERIFIED] sub_004478B0 (0x004478B0, 103 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Constructor of CScript::Function2<ScriptObject*, const char*, unsigned int >: 2 arguments, function at +0x0C, return-type code at +0x09.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_004478B0.cpp --va 0x004478B0 --bin pc --match '??0?$'
+// bin: pc
+// va: 0x004478B0
+// what: Constructor of CScript::Function2<ScriptObject*, const char*, unsigned int >: 2 arguments, function at +0x0C, return-type code at +0x09.
+// unit: CScript::Function2<...>::Function2; the class names are the game's own type information (vtable 0x00737124)
+// tool: claude-fable-5-2
+
+// A function that stands for a type: it returns its own address, and 0x00488230 turns it into a one-letter code.
+typedef void* (__cdecl* Class_004478B0_Type)();
+void* __cdecl sub_00447790();
+unsigned char __cdecl sub_00488230(Class_004478B0_Type* type, int a2);
+
+namespace CScript
+{
+class RegisteredFunction
+{
+public:
+    RegisteredFunction(int count);      // 0x00488200
+    virtual ~RegisteredFunction();      // 0x00487F00: this constructor's unwind function goes there
+    int m_Field04;                      // +0x04
+    unsigned char m_Field08;            // +0x08  the number of arguments
+    unsigned char m_Field09;            // +0x09  the return type's code
+    unsigned char m_Field0A;            // +0x0A
+};
+
+template <class T0, class T1, class T2> class Function2 : public RegisteredFunction
+{
+public:
+    Function2(void* function);
+    void* m_Field0C;                    // +0x0C  the function this record calls
+};
+}
+
+class ScriptObject;
+
+template <> CScript::Function2<ScriptObject*, const char*, unsigned int >::Function2(void* function) : RegisteredFunction(2)
+{
+    m_Field0C = function;
+    function = (void*)sub_00447790;          // the return type; the game keeps it in the argument's own slot
+    m_Field09 = sub_00488230((Class_004478B0_Type*)&function, 4);
+}
+
+// ============================================================================
+// [VERIFIED] sub_004479B0 (0x004479B0, 103 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Constructor of a script function record (Method8): 8 arguments, function at +0x0C, return-type code at +0x09.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_004479B0.cpp --va 0x004479B0 --bin pc --match '??0?$'
+// bin: pc
+// va: 0x004479B0
+// what: Constructor of a script function record (Method8): 8 arguments, function at +0x0C, return-type code at +0x09.
+// unit: CScript::Method8<...>::Method8; the class names are the game's own type information (vtable 0x0073712C)
+// tool: claude-fable-5-2
+
+// A function that stands for a type: it returns its own address, and 0x00488230 turns it into a one-letter code.
+typedef void* (__cdecl* Class_004479B0_Type)();
+void* __cdecl sub_00446640();
+unsigned char __cdecl sub_00488230(Class_004479B0_Type* type, int a2);
+
+namespace CScript
+{
+class RegisteredFunction
+{
+public:
+    RegisteredFunction(int count);      // 0x00488200
+    virtual ~RegisteredFunction();      // 0x00487F00: this constructor's unwind function goes there
+    int m_Field04;                      // +0x04
+    unsigned char m_Field08;            // +0x08  the number of arguments
+    unsigned char m_Field09;            // +0x09  the return type's code
+    unsigned char m_Field0A;            // +0x0A
+};
+
+template <class T0, class T1, class T2, class T3, class T4, class T5, class T6, class T7, class T8> class Method8 : public RegisteredFunction
+{
+public:
+    Method8(void* function);
+    void* m_Field0C;                    // +0x0C  the function this record calls
+};
+}
+
+template <> CScript::Method8<int, int, const char*, const char*, const char*, const char*, const char*, const char*, const char* >::Method8(void* function) : RegisteredFunction(8)
+{
+    m_Field0C = function;
+    function = (void*)sub_00446640;          // the return type; the game keeps it in the argument's own slot
+    m_Field09 = sub_00488230((Class_004479B0_Type*)&function, 4);
 }
 
 // ============================================================================
@@ -39271,6 +39956,37 @@ Class_0047EF20* Class_0047EF20::sub_0047EF20(int a1)
 }
 
 // ============================================================================
+// [VERIFIED] sub_0047EF40 (0x0047EF40, 73 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Destructor of a class without type information: calls its function 0x004C0290, then the destructor of its base (0x004C03D0).
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0047EF40.cpp --va 0x0047EF40 --bin pc --match '??1Class_0047EF40@@'
+// bin: pc
+// va: 0x0047EF40
+// what: Destructor of a class without type information: calls its function 0x004C0290, then the destructor of its base (0x004C03D0).
+// unit: the class has no type information; it and its base are named for their destructors
+// tool: claude-fable-5-2
+
+// The base class. It has no type information; it is named for its destructor, 0x004C03D0.
+struct Class_004C03D0
+{
+    ~Class_004C03D0();
+    void sub_004C0290();
+    int m_Field00;
+};
+
+// Named for this destructor: the class has no type information either.
+struct Class_0047EF40 : public Class_004C03D0
+{
+    ~Class_0047EF40();
+};
+
+Class_0047EF40::~Class_0047EF40()
+{
+    sub_004C0290();
+}
+
+// ============================================================================
 // [VERIFIED] sub_0047F070 (0x0047F070, 36 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -45788,6 +46504,141 @@ extern "C" Object DAT_00816698;
 void __cdecl sub_004925F0(int a1)
 {
     DAT_00816698.sub_004BF5B0(a1);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00492850 (0x00492850, 103 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Constructor of CScript::Function0<void >: base set up for 0 arguments, keeps the function at +0x0C and the return type's code (from 0x00488230) at +0x09.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00492850.cpp --va 0x00492850 --bin pc --match '??0?$'
+// bin: pc
+// va: 0x00492850
+// what: Constructor of CScript::Function0<void >: base set up for 0 arguments, keeps the function at +0x0C and the return type's code (from 0x00488230) at +0x09.
+// unit: CScript::Function0<...>::Function0; the class names are the game's own type information (vtable 0x0073A1C0)
+// tool: claude-fable-5-2
+
+// A function that stands for a type: it returns its own address, and 0x00488230 turns it into a one-letter code.
+typedef void* (__cdecl* Class_00492850_Type)();
+void* __cdecl sub_0041F6C0();
+unsigned char __cdecl sub_00488230(Class_00492850_Type* type, int a2);
+
+namespace CScript
+{
+class RegisteredFunction
+{
+public:
+    RegisteredFunction(int count);      // 0x00488200
+    virtual ~RegisteredFunction();      // 0x00487F00: this constructor's unwind function goes there
+    int m_Field04;                      // +0x04
+    unsigned char m_Field08;            // +0x08  the number of arguments
+    unsigned char m_Field09;            // +0x09  the return type's code
+    unsigned char m_Field0A;            // +0x0A
+};
+
+template <class T0> class Function0 : public RegisteredFunction
+{
+public:
+    Function0(void* function);
+    void* m_Field0C;                    // +0x0C  the function this record calls
+};
+}
+
+template <> CScript::Function0<void >::Function0(void* function) : RegisteredFunction(0)
+{
+    m_Field0C = function;
+    function = (void*)sub_0041F6C0;          // the return type; the game keeps it in the argument's own slot
+    m_Field09 = sub_00488230((Class_00492850_Type*)&function, 0);
+}
+
+// ============================================================================
+// [VERIFIED] sub_004928D0 (0x004928D0, 103 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Constructor of CScript::Function0<int >: base set up for 0 arguments, keeps the function at +0x0C and the return type's code (from 0x00488230) at +0x09.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_004928D0.cpp --va 0x004928D0 --bin pc --match '??0?$'
+// bin: pc
+// va: 0x004928D0
+// what: Constructor of CScript::Function0<int >: base set up for 0 arguments, keeps the function at +0x0C and the return type's code (from 0x00488230) at +0x09.
+// unit: CScript::Function0<...>::Function0; the class names are the game's own type information (vtable 0x0073A1C8)
+// tool: claude-fable-5-2
+
+// A function that stands for a type: it returns its own address, and 0x00488230 turns it into a one-letter code.
+typedef void* (__cdecl* Class_004928D0_Type)();
+void* __cdecl sub_00446640();
+unsigned char __cdecl sub_00488230(Class_004928D0_Type* type, int a2);
+
+namespace CScript
+{
+class RegisteredFunction
+{
+public:
+    RegisteredFunction(int count);      // 0x00488200
+    virtual ~RegisteredFunction();      // 0x00487F00: this constructor's unwind function goes there
+    int m_Field04;                      // +0x04
+    unsigned char m_Field08;            // +0x08  the number of arguments
+    unsigned char m_Field09;            // +0x09  the return type's code
+    unsigned char m_Field0A;            // +0x0A
+};
+
+template <class T0> class Function0 : public RegisteredFunction
+{
+public:
+    Function0(void* function);
+    void* m_Field0C;                    // +0x0C  the function this record calls
+};
+}
+
+template <> CScript::Function0<int >::Function0(void* function) : RegisteredFunction(0)
+{
+    m_Field0C = function;
+    function = (void*)sub_00446640;          // the return type; the game keeps it in the argument's own slot
+    m_Field09 = sub_00488230((Class_004928D0_Type*)&function, 4);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00492950 (0x00492950, 103 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Constructor of CScript::Function1<int, int >: base set up for 1 argument, keeps the function at +0x0C and the return type's code (from 0x00488230) at +0x09.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00492950.cpp --va 0x00492950 --bin pc --match '??0?$'
+// bin: pc
+// va: 0x00492950
+// what: Constructor of CScript::Function1<int, int >: base set up for 1 argument, keeps the function at +0x0C and the return type's code (from 0x00488230) at +0x09.
+// unit: CScript::Function1<...>::Function1; the class names are the game's own type information (vtable 0x0073A1D0)
+// tool: claude-fable-5-2
+
+// A function that stands for a type: it returns its own address, and 0x00488230 turns it into a one-letter code.
+typedef void* (__cdecl* Class_00492950_Type)();
+void* __cdecl sub_00446640();
+unsigned char __cdecl sub_00488230(Class_00492950_Type* type, int a2);
+
+namespace CScript
+{
+class RegisteredFunction
+{
+public:
+    RegisteredFunction(int count);      // 0x00488200
+    virtual ~RegisteredFunction();      // 0x00487F00: this constructor's unwind function goes there
+    int m_Field04;                      // +0x04
+    unsigned char m_Field08;            // +0x08  the number of arguments
+    unsigned char m_Field09;            // +0x09  the return type's code
+    unsigned char m_Field0A;            // +0x0A
+};
+
+template <class T0, class T1> class Function1 : public RegisteredFunction
+{
+public:
+    Function1(void* function);
+    void* m_Field0C;                    // +0x0C  the function this record calls
+};
+}
+
+template <> CScript::Function1<int, int >::Function1(void* function) : RegisteredFunction(1)
+{
+    m_Field0C = function;
+    function = (void*)sub_00446640;          // the return type; the game keeps it in the argument's own slot
+    m_Field09 = sub_00488230((Class_00492950_Type*)&function, 4);
 }
 
 // ============================================================================
@@ -55974,6 +56825,37 @@ int __cdecl sub_004BDA60(void)
 }
 
 // ============================================================================
+// [VERIFIED] sub_004BDA70 (0x004BDA70, 73 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Destructor of a class without type information: calls its function 0x004C0290, then the destructor of its base (0x004C03D0).
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_004BDA70.cpp --va 0x004BDA70 --bin pc --match '??1Class_004BDA70@@'
+// bin: pc
+// va: 0x004BDA70
+// what: Destructor of a class without type information: calls its function 0x004C0290, then the destructor of its base (0x004C03D0).
+// unit: the class has no type information; it and its base are named for their destructors
+// tool: claude-fable-5-2
+
+// The base class. It has no type information; it is named for its destructor, 0x004C03D0.
+struct Class_004C03D0
+{
+    ~Class_004C03D0();
+    void sub_004C0290();
+    int m_Field00;
+};
+
+// Named for this destructor: the class has no type information either.
+struct Class_004BDA70 : public Class_004C03D0
+{
+    ~Class_004BDA70();
+};
+
+Class_004BDA70::~Class_004BDA70()
+{
+    sub_004C0290();
+}
+
+// ============================================================================
 // [VERIFIED] sub_004BDAC0 (0x004BDAC0, 35 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -57170,6 +58052,53 @@ struct Vector_004BF9E0
 float __cdecl VectorMagnitude(Vector_004BF9E0 a)
 {
     return (float)sqrt(a.y * a.y + a.x * a.x + a.z * a.z);
+}
+
+// ============================================================================
+// [VERIFIED] sub_004BFD50 (0x004BFD50, 103 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Constructor of CScript::Function1<float, math::Vector >: 1 argument, function at +0x0C, return-type code at +0x09.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_004BFD50.cpp --va 0x004BFD50 --bin pc --match '??0?$'
+// bin: pc
+// va: 0x004BFD50
+// what: Constructor of CScript::Function1<float, math::Vector >: 1 argument, function at +0x0C, return-type code at +0x09.
+// unit: CScript::Function1<...>::Function1; the class names are the game's own type information (vtable 0x0073C3A8)
+// tool: claude-fable-5-2
+
+// A function that stands for a type: it returns its own address, and 0x00488230 turns it into a one-letter code.
+typedef void* (__cdecl* Class_004BFD50_Type)();
+void* __cdecl sub_00488160();
+unsigned char __cdecl sub_00488230(Class_004BFD50_Type* type, int a2);
+
+namespace CScript
+{
+class RegisteredFunction
+{
+public:
+    RegisteredFunction(int count);      // 0x00488200
+    virtual ~RegisteredFunction();      // 0x00487F00: this constructor's unwind function goes there
+    int m_Field04;                      // +0x04
+    unsigned char m_Field08;            // +0x08  the number of arguments
+    unsigned char m_Field09;            // +0x09  the return type's code
+    unsigned char m_Field0A;            // +0x0A
+};
+
+template <class T0, class T1> class Function1 : public RegisteredFunction
+{
+public:
+    Function1(void* function);
+    void* m_Field0C;                    // +0x0C  the function this record calls
+};
+}
+
+namespace math { class Vector; }
+
+template <> CScript::Function1<float, math::Vector >::Function1(void* function) : RegisteredFunction(1)
+{
+    m_Field0C = function;
+    function = (void*)sub_00488160;          // the return type; the game keeps it in the argument's own slot
+    m_Field09 = sub_00488230((Class_004BFD50_Type*)&function, 4);
 }
 
 // ============================================================================
@@ -68503,6 +69432,37 @@ int Class_004E8BE0::sub_004E8BE0()
 }
 
 // ============================================================================
+// [VERIFIED] sub_004E8BF0 (0x004E8BF0, 73 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Destructor of a class without type information: calls its function 0x004C0290, then the destructor of its base (0x004C03D0).
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_004E8BF0.cpp --va 0x004E8BF0 --bin pc --match '??1Class_004E8BF0@@'
+// bin: pc
+// va: 0x004E8BF0
+// what: Destructor of a class without type information: calls its function 0x004C0290, then the destructor of its base (0x004C03D0).
+// unit: the class has no type information; it and its base are named for their destructors
+// tool: claude-fable-5-2
+
+// The base class. It has no type information; it is named for its destructor, 0x004C03D0.
+struct Class_004C03D0
+{
+    ~Class_004C03D0();
+    void sub_004C0290();
+    int m_Field00;
+};
+
+// Named for this destructor: the class has no type information either.
+struct Class_004E8BF0 : public Class_004C03D0
+{
+    ~Class_004E8BF0();
+};
+
+Class_004E8BF0::~Class_004E8BF0()
+{
+    sub_004C0290();
+}
+
+// ============================================================================
 // [VERIFIED] sub_004E8C40 (0x004E8C40, 61 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -70876,6 +71836,231 @@ void __cdecl sub_004F4E70(void)
 }
 
 // ============================================================================
+// [VERIFIED] sub_004F4FD0 (0x004F4FD0, 103 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Constructor of CScript::Function1<bool, const char* >: 1 argument, function at +0x0C, return-type code at +0x09.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_004F4FD0.cpp --va 0x004F4FD0 --bin pc --match '??0?$'
+// bin: pc
+// va: 0x004F4FD0
+// what: Constructor of CScript::Function1<bool, const char* >: 1 argument, function at +0x0C, return-type code at +0x09.
+// unit: CScript::Function1<...>::Function1; the class names are the game's own type information (vtable 0x0073E290)
+// tool: claude-fable-5-2
+
+// A function that stands for a type: it returns its own address, and 0x00488230 turns it into a one-letter code.
+typedef void* (__cdecl* Class_004F4FD0_Type)();
+void* __cdecl sub_00439F90();
+unsigned char __cdecl sub_00488230(Class_004F4FD0_Type* type, int a2);
+
+namespace CScript
+{
+class RegisteredFunction
+{
+public:
+    RegisteredFunction(int count);      // 0x00488200
+    virtual ~RegisteredFunction();      // 0x00487F00: this constructor's unwind function goes there
+    int m_Field04;                      // +0x04
+    unsigned char m_Field08;            // +0x08  the number of arguments
+    unsigned char m_Field09;            // +0x09  the return type's code
+    unsigned char m_Field0A;            // +0x0A
+};
+
+template <class T0, class T1> class Function1 : public RegisteredFunction
+{
+public:
+    Function1(void* function);
+    void* m_Field0C;                    // +0x0C  the function this record calls
+};
+}
+
+template <> CScript::Function1<bool, const char* >::Function1(void* function) : RegisteredFunction(1)
+{
+    m_Field0C = function;
+    function = (void*)sub_00439F90;          // the return type; the game keeps it in the argument's own slot
+    m_Field09 = sub_00488230((Class_004F4FD0_Type*)&function, 1);
+}
+
+// ============================================================================
+// [VERIFIED] sub_004F5040 (0x004F5040, 103 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Constructor of CScript::Function1<void, bool >: base set up for 1 argument, keeps the function at +0x0C and the return type's code (from 0x00488230) at +0x09.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_004F5040.cpp --va 0x004F5040 --bin pc --match '??0?$'
+// bin: pc
+// va: 0x004F5040
+// what: Constructor of CScript::Function1<void, bool >: base set up for 1 argument, keeps the function at +0x0C and the return type's code (from 0x00488230) at +0x09.
+// unit: CScript::Function1<...>::Function1; the class names are the game's own type information (vtable 0x0073E298)
+// tool: claude-fable-5-2
+
+// A function that stands for a type: it returns its own address, and 0x00488230 turns it into a one-letter code.
+typedef void* (__cdecl* Class_004F5040_Type)();
+void* __cdecl sub_0041F6C0();
+unsigned char __cdecl sub_00488230(Class_004F5040_Type* type, int a2);
+
+namespace CScript
+{
+class RegisteredFunction
+{
+public:
+    RegisteredFunction(int count);      // 0x00488200
+    virtual ~RegisteredFunction();      // 0x00487F00: this constructor's unwind function goes there
+    int m_Field04;                      // +0x04
+    unsigned char m_Field08;            // +0x08  the number of arguments
+    unsigned char m_Field09;            // +0x09  the return type's code
+    unsigned char m_Field0A;            // +0x0A
+};
+
+template <class T0, class T1> class Function1 : public RegisteredFunction
+{
+public:
+    Function1(void* function);
+    void* m_Field0C;                    // +0x0C  the function this record calls
+};
+}
+
+template <> CScript::Function1<void, bool >::Function1(void* function) : RegisteredFunction(1)
+{
+    m_Field0C = function;
+    function = (void*)sub_0041F6C0;          // the return type; the game keeps it in the argument's own slot
+    m_Field09 = sub_00488230((Class_004F5040_Type*)&function, 0);
+}
+
+// ============================================================================
+// [VERIFIED] sub_004F5130 (0x004F5130, 103 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Constructor of CScript::Function2<void, const char*, bool >: 2 arguments, function at +0x0C, return-type code at +0x09.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_004F5130.cpp --va 0x004F5130 --bin pc --match '??0?$'
+// bin: pc
+// va: 0x004F5130
+// what: Constructor of CScript::Function2<void, const char*, bool >: 2 arguments, function at +0x0C, return-type code at +0x09.
+// unit: CScript::Function2<...>::Function2; the class names are the game's own type information (vtable 0x0073E2A0)
+// tool: claude-fable-5-2
+
+// A function that stands for a type: it returns its own address, and 0x00488230 turns it into a one-letter code.
+typedef void* (__cdecl* Class_004F5130_Type)();
+void* __cdecl sub_0041F6C0();
+unsigned char __cdecl sub_00488230(Class_004F5130_Type* type, int a2);
+
+namespace CScript
+{
+class RegisteredFunction
+{
+public:
+    RegisteredFunction(int count);      // 0x00488200
+    virtual ~RegisteredFunction();      // 0x00487F00: this constructor's unwind function goes there
+    int m_Field04;                      // +0x04
+    unsigned char m_Field08;            // +0x08  the number of arguments
+    unsigned char m_Field09;            // +0x09  the return type's code
+    unsigned char m_Field0A;            // +0x0A
+};
+
+template <class T0, class T1, class T2> class Function2 : public RegisteredFunction
+{
+public:
+    Function2(void* function);
+    void* m_Field0C;                    // +0x0C  the function this record calls
+};
+}
+
+template <> CScript::Function2<void, const char*, bool >::Function2(void* function) : RegisteredFunction(2)
+{
+    m_Field0C = function;
+    function = (void*)sub_0041F6C0;          // the return type; the game keeps it in the argument's own slot
+    m_Field09 = sub_00488230((Class_004F5130_Type*)&function, 0);
+}
+
+// ============================================================================
+// [VERIFIED] sub_004F51D0 (0x004F51D0, 103 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Constructor of CScript::Function0<bool >: base set up for 0 arguments, keeps the function at +0x0C and the return type's code (from 0x00488230) at +0x09.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_004F51D0.cpp --va 0x004F51D0 --bin pc --match '??0?$'
+// bin: pc
+// va: 0x004F51D0
+// what: Constructor of CScript::Function0<bool >: base set up for 0 arguments, keeps the function at +0x0C and the return type's code (from 0x00488230) at +0x09.
+// unit: CScript::Function0<...>::Function0; the class names are the game's own type information (vtable 0x0073E2A8)
+// tool: claude-fable-5-2
+
+// A function that stands for a type: it returns its own address, and 0x00488230 turns it into a one-letter code.
+typedef void* (__cdecl* Class_004F51D0_Type)();
+void* __cdecl sub_00439F90();
+unsigned char __cdecl sub_00488230(Class_004F51D0_Type* type, int a2);
+
+namespace CScript
+{
+class RegisteredFunction
+{
+public:
+    RegisteredFunction(int count);      // 0x00488200
+    virtual ~RegisteredFunction();      // 0x00487F00: this constructor's unwind function goes there
+    int m_Field04;                      // +0x04
+    unsigned char m_Field08;            // +0x08  the number of arguments
+    unsigned char m_Field09;            // +0x09  the return type's code
+    unsigned char m_Field0A;            // +0x0A
+};
+
+template <class T0> class Function0 : public RegisteredFunction
+{
+public:
+    Function0(void* function);
+    void* m_Field0C;                    // +0x0C  the function this record calls
+};
+}
+
+template <> CScript::Function0<bool >::Function0(void* function) : RegisteredFunction(0)
+{
+    m_Field0C = function;
+    function = (void*)sub_00439F90;          // the return type; the game keeps it in the argument's own slot
+    m_Field09 = sub_00488230((Class_004F51D0_Type*)&function, 1);
+}
+
+// ============================================================================
+// [VERIFIED] sub_004F5250 (0x004F5250, 103 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Constructor of CScript::Function0<const char* >: base set up for 0 arguments, keeps the function at +0x0C and the return type's code (from 0x00488230) at +0x09.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_004F5250.cpp --va 0x004F5250 --bin pc --match '??0?$'
+// bin: pc
+// va: 0x004F5250
+// what: Constructor of CScript::Function0<const char* >: base set up for 0 arguments, keeps the function at +0x0C and the return type's code (from 0x00488230) at +0x09.
+// unit: CScript::Function0<...>::Function0; the class names are the game's own type information (vtable 0x0073E2B0)
+// tool: claude-fable-5-2
+
+// A function that stands for a type: it returns its own address, and 0x00488230 turns it into a one-letter code.
+typedef void* (__cdecl* Class_004F5250_Type)();
+void* __cdecl sub_00488010();
+unsigned char __cdecl sub_00488230(Class_004F5250_Type* type, int a2);
+
+namespace CScript
+{
+class RegisteredFunction
+{
+public:
+    RegisteredFunction(int count);      // 0x00488200
+    virtual ~RegisteredFunction();      // 0x00487F00: this constructor's unwind function goes there
+    int m_Field04;                      // +0x04
+    unsigned char m_Field08;            // +0x08  the number of arguments
+    unsigned char m_Field09;            // +0x09  the return type's code
+    unsigned char m_Field0A;            // +0x0A
+};
+
+template <class T0> class Function0 : public RegisteredFunction
+{
+public:
+    Function0(void* function);
+    void* m_Field0C;                    // +0x0C  the function this record calls
+};
+}
+
+template <> CScript::Function0<const char* >::Function0(void* function) : RegisteredFunction(0)
+{
+    m_Field0C = function;
+    function = (void*)sub_00488010;          // the return type; the game keeps it in the argument's own slot
+    m_Field09 = sub_00488230((Class_004F5250_Type*)&function, 4);
+}
+
+// ============================================================================
 // [VERIFIED] sub_004F5560 (0x004F5560, 12 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -73009,6 +74194,37 @@ void Class_004FA570::sub_004FA570()
 }
 
 // ============================================================================
+// [VERIFIED] sub_004FA5D0 (0x004FA5D0, 73 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Destructor of a class without type information: calls its function 0x004C0290, then the destructor of its base (0x004C03D0).
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_004FA5D0.cpp --va 0x004FA5D0 --bin pc --match '??1Class_004FA5D0@@'
+// bin: pc
+// va: 0x004FA5D0
+// what: Destructor of a class without type information: calls its function 0x004C0290, then the destructor of its base (0x004C03D0).
+// unit: the class has no type information; it and its base are named for their destructors
+// tool: claude-fable-5-2
+
+// The base class. It has no type information; it is named for its destructor, 0x004C03D0.
+struct Class_004C03D0
+{
+    ~Class_004C03D0();
+    void sub_004C0290();
+    int m_Field00;
+};
+
+// Named for this destructor: the class has no type information either.
+struct Class_004FA5D0 : public Class_004C03D0
+{
+    ~Class_004FA5D0();
+};
+
+Class_004FA5D0::~Class_004FA5D0()
+{
+    sub_004C0290();
+}
+
+// ============================================================================
 // [VERIFIED] sub_004FA620 (0x004FA620, 39 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -75079,6 +76295,37 @@ int __cdecl sub_0050C530(int a1, int a2)
 {
     ((Object*)a1)->sub_0050C3B0(*(int*)a2, a2 + 4, a2 + 16, a2 + 36, *(int*)(a2 + 72), *(int*)(DAT_0080AC04 + 44));
     return a1;
+}
+
+// ============================================================================
+// [VERIFIED] sub_0050C750 (0x0050C750, 73 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Destructor of a class without type information: calls its function 0x004C0290, then the destructor of its base (0x004C03D0).
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0050C750.cpp --va 0x0050C750 --bin pc --match '??1Class_0050C750@@'
+// bin: pc
+// va: 0x0050C750
+// what: Destructor of a class without type information: calls its function 0x004C0290, then the destructor of its base (0x004C03D0).
+// unit: the class has no type information; it and its base are named for their destructors
+// tool: claude-fable-5-2
+
+// The base class. It has no type information; it is named for its destructor, 0x004C03D0.
+struct Class_004C03D0
+{
+    ~Class_004C03D0();
+    void sub_004C0290();
+    int m_Field00;
+};
+
+// Named for this destructor: the class has no type information either.
+struct Class_0050C750 : public Class_004C03D0
+{
+    ~Class_0050C750();
+};
+
+Class_0050C750::~Class_0050C750()
+{
+    sub_004C0290();
 }
 
 // ============================================================================
@@ -80222,6 +81469,278 @@ template <> ConcreteClassRep<AIBehavior>::ConcreteClassRep(const char* name, int
 }
 
 // ============================================================================
+// [VERIFIED] sub_00522E50 (0x00522E50, 103 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Constructor of CScript::Method2<void, unsigned int, bool >: 2 arguments, function at +0x0C, return-type code at +0x09.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00522E50.cpp --va 0x00522E50 --bin pc --match '??0?$'
+// bin: pc
+// va: 0x00522E50
+// what: Constructor of CScript::Method2<void, unsigned int, bool >: 2 arguments, function at +0x0C, return-type code at +0x09.
+// unit: CScript::Method2<...>::Method2; the class names are the game's own type information (vtable 0x00741308)
+// tool: claude-fable-5-2
+
+// A function that stands for a type: it returns its own address, and 0x00488230 turns it into a one-letter code.
+typedef void* (__cdecl* Class_00522E50_Type)();
+void* __cdecl sub_0041F6C0();
+unsigned char __cdecl sub_00488230(Class_00522E50_Type* type, int a2);
+
+namespace CScript
+{
+class RegisteredFunction
+{
+public:
+    RegisteredFunction(int count);      // 0x00488200
+    virtual ~RegisteredFunction();      // 0x00487F00: this constructor's unwind function goes there
+    int m_Field04;                      // +0x04
+    unsigned char m_Field08;            // +0x08  the number of arguments
+    unsigned char m_Field09;            // +0x09  the return type's code
+    unsigned char m_Field0A;            // +0x0A
+};
+
+template <class T0, class T1, class T2> class Method2 : public RegisteredFunction
+{
+public:
+    Method2(void* function);
+    void* m_Field0C;                    // +0x0C  the function this record calls
+};
+}
+
+template <> CScript::Method2<void, unsigned int, bool >::Method2(void* function) : RegisteredFunction(2)
+{
+    m_Field0C = function;
+    function = (void*)sub_0041F6C0;          // the return type; the game keeps it in the argument's own slot
+    m_Field09 = sub_00488230((Class_00522E50_Type*)&function, 0);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00522EF0 (0x00522EF0, 103 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Constructor of CScript::Method1<bool, unsigned int >: 1 argument, function at +0x0C, return-type code at +0x09.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00522EF0.cpp --va 0x00522EF0 --bin pc --match '??0?$'
+// bin: pc
+// va: 0x00522EF0
+// what: Constructor of CScript::Method1<bool, unsigned int >: 1 argument, function at +0x0C, return-type code at +0x09.
+// unit: CScript::Method1<...>::Method1; the class names are the game's own type information (vtable 0x00741310)
+// tool: claude-fable-5-2
+
+// A function that stands for a type: it returns its own address, and 0x00488230 turns it into a one-letter code.
+typedef void* (__cdecl* Class_00522EF0_Type)();
+void* __cdecl sub_00439F90();
+unsigned char __cdecl sub_00488230(Class_00522EF0_Type* type, int a2);
+
+namespace CScript
+{
+class RegisteredFunction
+{
+public:
+    RegisteredFunction(int count);      // 0x00488200
+    virtual ~RegisteredFunction();      // 0x00487F00: this constructor's unwind function goes there
+    int m_Field04;                      // +0x04
+    unsigned char m_Field08;            // +0x08  the number of arguments
+    unsigned char m_Field09;            // +0x09  the return type's code
+    unsigned char m_Field0A;            // +0x0A
+};
+
+template <class T0, class T1> class Method1 : public RegisteredFunction
+{
+public:
+    Method1(void* function);
+    void* m_Field0C;                    // +0x0C  the function this record calls
+};
+}
+
+template <> CScript::Method1<bool, unsigned int >::Method1(void* function) : RegisteredFunction(1)
+{
+    m_Field0C = function;
+    function = (void*)sub_00439F90;          // the return type; the game keeps it in the argument's own slot
+    m_Field09 = sub_00488230((Class_00522EF0_Type*)&function, 1);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00522F80 (0x00522F80, 103 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Constructor of CScript::Method2<void, bool, bool >: 2 arguments, function at +0x0C, return-type code at +0x09.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00522F80.cpp --va 0x00522F80 --bin pc --match '??0?$'
+// bin: pc
+// va: 0x00522F80
+// what: Constructor of CScript::Method2<void, bool, bool >: 2 arguments, function at +0x0C, return-type code at +0x09.
+// unit: CScript::Method2<...>::Method2; the class names are the game's own type information (vtable 0x00741318)
+// tool: claude-fable-5-2
+
+// A function that stands for a type: it returns its own address, and 0x00488230 turns it into a one-letter code.
+typedef void* (__cdecl* Class_00522F80_Type)();
+void* __cdecl sub_0041F6C0();
+unsigned char __cdecl sub_00488230(Class_00522F80_Type* type, int a2);
+
+namespace CScript
+{
+class RegisteredFunction
+{
+public:
+    RegisteredFunction(int count);      // 0x00488200
+    virtual ~RegisteredFunction();      // 0x00487F00: this constructor's unwind function goes there
+    int m_Field04;                      // +0x04
+    unsigned char m_Field08;            // +0x08  the number of arguments
+    unsigned char m_Field09;            // +0x09  the return type's code
+    unsigned char m_Field0A;            // +0x0A
+};
+
+template <class T0, class T1, class T2> class Method2 : public RegisteredFunction
+{
+public:
+    Method2(void* function);
+    void* m_Field0C;                    // +0x0C  the function this record calls
+};
+}
+
+template <> CScript::Method2<void, bool, bool >::Method2(void* function) : RegisteredFunction(2)
+{
+    m_Field0C = function;
+    function = (void*)sub_0041F6C0;          // the return type; the game keeps it in the argument's own slot
+    m_Field09 = sub_00488230((Class_00522F80_Type*)&function, 0);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00523020 (0x00523020, 103 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Constructor of CScript::Method1<void, math::Vector >: 1 argument, function at +0x0C, return-type code at +0x09.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00523020.cpp --va 0x00523020 --bin pc --match '??0?$'
+// bin: pc
+// va: 0x00523020
+// what: Constructor of CScript::Method1<void, math::Vector >: 1 argument, function at +0x0C, return-type code at +0x09.
+// unit: CScript::Method1<...>::Method1; the class names are the game's own type information (vtable 0x00741320)
+// tool: claude-fable-5-2
+
+// A function that stands for a type: it returns its own address, and 0x00488230 turns it into a one-letter code.
+typedef void* (__cdecl* Class_00523020_Type)();
+void* __cdecl sub_0041F6C0();
+unsigned char __cdecl sub_00488230(Class_00523020_Type* type, int a2);
+
+namespace CScript
+{
+class RegisteredFunction
+{
+public:
+    RegisteredFunction(int count);      // 0x00488200
+    virtual ~RegisteredFunction();      // 0x00487F00: this constructor's unwind function goes there
+    int m_Field04;                      // +0x04
+    unsigned char m_Field08;            // +0x08  the number of arguments
+    unsigned char m_Field09;            // +0x09  the return type's code
+    unsigned char m_Field0A;            // +0x0A
+};
+
+template <class T0, class T1> class Method1 : public RegisteredFunction
+{
+public:
+    Method1(void* function);
+    void* m_Field0C;                    // +0x0C  the function this record calls
+};
+}
+
+namespace math { class Vector; }
+
+template <> CScript::Method1<void, math::Vector >::Method1(void* function) : RegisteredFunction(1)
+{
+    m_Field0C = function;
+    function = (void*)sub_0041F6C0;          // the return type; the game keeps it in the argument's own slot
+    m_Field09 = sub_00488230((Class_00523020_Type*)&function, 0);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00523170 (0x00523170, 103 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Constructor of CScript::Method1<unsigned int, int >: 1 argument, function at +0x0C, return-type code at +0x09.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00523170.cpp --va 0x00523170 --bin pc --match '??0?$'
+// bin: pc
+// va: 0x00523170
+// what: Constructor of CScript::Method1<unsigned int, int >: 1 argument, function at +0x0C, return-type code at +0x09.
+// unit: CScript::Method1<...>::Method1; the class names are the game's own type information (vtable 0x00741328)
+// tool: claude-fable-5-2
+
+// A function that stands for a type: it returns its own address, and 0x00488230 turns it into a one-letter code.
+typedef void* (__cdecl* Class_00523170_Type)();
+void* __cdecl sub_004469F0();
+unsigned char __cdecl sub_00488230(Class_00523170_Type* type, int a2);
+
+namespace CScript
+{
+class RegisteredFunction
+{
+public:
+    RegisteredFunction(int count);      // 0x00488200
+    virtual ~RegisteredFunction();      // 0x00487F00: this constructor's unwind function goes there
+    int m_Field04;                      // +0x04
+    unsigned char m_Field08;            // +0x08  the number of arguments
+    unsigned char m_Field09;            // +0x09  the return type's code
+    unsigned char m_Field0A;            // +0x0A
+};
+
+template <class T0, class T1> class Method1 : public RegisteredFunction
+{
+public:
+    Method1(void* function);
+    void* m_Field0C;                    // +0x0C  the function this record calls
+};
+}
+
+template <> CScript::Method1<unsigned int, int >::Method1(void* function) : RegisteredFunction(1)
+{
+    m_Field0C = function;
+    function = (void*)sub_004469F0;          // the return type; the game keeps it in the argument's own slot
+    m_Field09 = sub_00488230((Class_00523170_Type*)&function, 4);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00523200 (0x00523200, 103 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Constructor of CScript::Method2<void, int, unsigned int >: 2 arguments, function at +0x0C, return-type code at +0x09.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00523200.cpp --va 0x00523200 --bin pc --match '??0?$'
+// bin: pc
+// va: 0x00523200
+// what: Constructor of CScript::Method2<void, int, unsigned int >: 2 arguments, function at +0x0C, return-type code at +0x09.
+// unit: CScript::Method2<...>::Method2; the class names are the game's own type information (vtable 0x00741330)
+// tool: claude-fable-5-2
+
+// A function that stands for a type: it returns its own address, and 0x00488230 turns it into a one-letter code.
+typedef void* (__cdecl* Class_00523200_Type)();
+void* __cdecl sub_0041F6C0();
+unsigned char __cdecl sub_00488230(Class_00523200_Type* type, int a2);
+
+namespace CScript
+{
+class RegisteredFunction
+{
+public:
+    RegisteredFunction(int count);      // 0x00488200
+    virtual ~RegisteredFunction();      // 0x00487F00: this constructor's unwind function goes there
+    int m_Field04;                      // +0x04
+    unsigned char m_Field08;            // +0x08  the number of arguments
+    unsigned char m_Field09;            // +0x09  the return type's code
+    unsigned char m_Field0A;            // +0x0A
+};
+
+template <class T0, class T1, class T2> class Method2 : public RegisteredFunction
+{
+public:
+    Method2(void* function);
+    void* m_Field0C;                    // +0x0C  the function this record calls
+};
+}
+
+template <> CScript::Method2<void, int, unsigned int >::Method2(void* function) : RegisteredFunction(2)
+{
+    m_Field0C = function;
+    function = (void*)sub_0041F6C0;          // the return type; the game keeps it in the argument's own slot
+    m_Field09 = sub_00488230((Class_00523200_Type*)&function, 0);
+}
+
+// ============================================================================
 // [VERIFIED] sub_00523AB0 (0x00523AB0, 140 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Registers 5 script fields (0x73780): speed, backwards, pingpong, repeat, path.
@@ -84148,6 +85667,278 @@ template <> ConcreteClassRep<AITask_TauntTony>::ConcreteClassRep(const char* nam
     m_Field18 = 0;
     m_Field28 = 9;
     sub_00495680(this);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00526940 (0x00526940, 103 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Constructor of CScript::Method1<void, int >: base set up for 1 argument, keeps the function at +0x0C and the return type's code (from 0x00488230) at +0x09.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00526940.cpp --va 0x00526940 --bin pc --match '??0?$'
+// bin: pc
+// va: 0x00526940
+// what: Constructor of CScript::Method1<void, int >: base set up for 1 argument, keeps the function at +0x0C and the return type's code (from 0x00488230) at +0x09.
+// unit: CScript::Method1<...>::Method1; the class names are the game's own type information (vtable 0x00741A64)
+// tool: claude-fable-5-2
+
+// A function that stands for a type: it returns its own address, and 0x00488230 turns it into a one-letter code.
+typedef void* (__cdecl* Class_00526940_Type)();
+void* __cdecl sub_0041F6C0();
+unsigned char __cdecl sub_00488230(Class_00526940_Type* type, int a2);
+
+namespace CScript
+{
+class RegisteredFunction
+{
+public:
+    RegisteredFunction(int count);      // 0x00488200
+    virtual ~RegisteredFunction();      // 0x00487F00: this constructor's unwind function goes there
+    int m_Field04;                      // +0x04
+    unsigned char m_Field08;            // +0x08  the number of arguments
+    unsigned char m_Field09;            // +0x09  the return type's code
+    unsigned char m_Field0A;            // +0x0A
+};
+
+template <class T0, class T1> class Method1 : public RegisteredFunction
+{
+public:
+    Method1(void* function);
+    void* m_Field0C;                    // +0x0C  the function this record calls
+};
+}
+
+template <> CScript::Method1<void, int >::Method1(void* function) : RegisteredFunction(1)
+{
+    m_Field0C = function;
+    function = (void*)sub_0041F6C0;          // the return type; the game keeps it in the argument's own slot
+    m_Field09 = sub_00488230((Class_00526940_Type*)&function, 0);
+}
+
+// ============================================================================
+// [VERIFIED] sub_005269B0 (0x005269B0, 103 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Constructor of CScript::Function4<void, ScriptObject*, const char*, const char*, bool >: 4 arguments, function at +0x0C, return-type code at +0x09.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_005269B0.cpp --va 0x005269B0 --bin pc --match '??0?$'
+// bin: pc
+// va: 0x005269B0
+// what: Constructor of CScript::Function4<void, ScriptObject*, const char*, const char*, bool >: 4 arguments, function at +0x0C, return-type code at +0x09.
+// unit: CScript::Function4<...>::Function4; the class names are the game's own type information (vtable 0x00741A6C)
+// tool: claude-fable-5-2
+
+// A function that stands for a type: it returns its own address, and 0x00488230 turns it into a one-letter code.
+typedef void* (__cdecl* Class_005269B0_Type)();
+void* __cdecl sub_0041F6C0();
+unsigned char __cdecl sub_00488230(Class_005269B0_Type* type, int a2);
+
+namespace CScript
+{
+class RegisteredFunction
+{
+public:
+    RegisteredFunction(int count);      // 0x00488200
+    virtual ~RegisteredFunction();      // 0x00487F00: this constructor's unwind function goes there
+    int m_Field04;                      // +0x04
+    unsigned char m_Field08;            // +0x08  the number of arguments
+    unsigned char m_Field09;            // +0x09  the return type's code
+    unsigned char m_Field0A;            // +0x0A
+};
+
+template <class T0, class T1, class T2, class T3, class T4> class Function4 : public RegisteredFunction
+{
+public:
+    Function4(void* function);
+    void* m_Field0C;                    // +0x0C  the function this record calls
+};
+}
+
+class ScriptObject;
+
+template <> CScript::Function4<void, ScriptObject*, const char*, const char*, bool >::Function4(void* function) : RegisteredFunction(4)
+{
+    m_Field0C = function;
+    function = (void*)sub_0041F6C0;          // the return type; the game keeps it in the argument's own slot
+    m_Field09 = sub_00488230((Class_005269B0_Type*)&function, 0);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00526A60 (0x00526A60, 103 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Constructor of CScript::Method1<void, const char* >: 1 argument, function at +0x0C, return-type code at +0x09.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00526A60.cpp --va 0x00526A60 --bin pc --match '??0?$'
+// bin: pc
+// va: 0x00526A60
+// what: Constructor of CScript::Method1<void, const char* >: 1 argument, function at +0x0C, return-type code at +0x09.
+// unit: CScript::Method1<...>::Method1; the class names are the game's own type information (vtable 0x00741A74)
+// tool: claude-fable-5-2
+
+// A function that stands for a type: it returns its own address, and 0x00488230 turns it into a one-letter code.
+typedef void* (__cdecl* Class_00526A60_Type)();
+void* __cdecl sub_0041F6C0();
+unsigned char __cdecl sub_00488230(Class_00526A60_Type* type, int a2);
+
+namespace CScript
+{
+class RegisteredFunction
+{
+public:
+    RegisteredFunction(int count);      // 0x00488200
+    virtual ~RegisteredFunction();      // 0x00487F00: this constructor's unwind function goes there
+    int m_Field04;                      // +0x04
+    unsigned char m_Field08;            // +0x08  the number of arguments
+    unsigned char m_Field09;            // +0x09  the return type's code
+    unsigned char m_Field0A;            // +0x0A
+};
+
+template <class T0, class T1> class Method1 : public RegisteredFunction
+{
+public:
+    Method1(void* function);
+    void* m_Field0C;                    // +0x0C  the function this record calls
+};
+}
+
+template <> CScript::Method1<void, const char* >::Method1(void* function) : RegisteredFunction(1)
+{
+    m_Field0C = function;
+    function = (void*)sub_0041F6C0;          // the return type; the game keeps it in the argument's own slot
+    m_Field09 = sub_00488230((Class_00526A60_Type*)&function, 0);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00526AF0 (0x00526AF0, 103 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Constructor of CScript::Method2<void, const char*, const char* >: 2 arguments, function at +0x0C, return-type code at +0x09.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00526AF0.cpp --va 0x00526AF0 --bin pc --match '??0?$'
+// bin: pc
+// va: 0x00526AF0
+// what: Constructor of CScript::Method2<void, const char*, const char* >: 2 arguments, function at +0x0C, return-type code at +0x09.
+// unit: CScript::Method2<...>::Method2; the class names are the game's own type information (vtable 0x00741A7C)
+// tool: claude-fable-5-2
+
+// A function that stands for a type: it returns its own address, and 0x00488230 turns it into a one-letter code.
+typedef void* (__cdecl* Class_00526AF0_Type)();
+void* __cdecl sub_0041F6C0();
+unsigned char __cdecl sub_00488230(Class_00526AF0_Type* type, int a2);
+
+namespace CScript
+{
+class RegisteredFunction
+{
+public:
+    RegisteredFunction(int count);      // 0x00488200
+    virtual ~RegisteredFunction();      // 0x00487F00: this constructor's unwind function goes there
+    int m_Field04;                      // +0x04
+    unsigned char m_Field08;            // +0x08  the number of arguments
+    unsigned char m_Field09;            // +0x09  the return type's code
+    unsigned char m_Field0A;            // +0x0A
+};
+
+template <class T0, class T1, class T2> class Method2 : public RegisteredFunction
+{
+public:
+    Method2(void* function);
+    void* m_Field0C;                    // +0x0C  the function this record calls
+};
+}
+
+template <> CScript::Method2<void, const char*, const char* >::Method2(void* function) : RegisteredFunction(2)
+{
+    m_Field0C = function;
+    function = (void*)sub_0041F6C0;          // the return type; the game keeps it in the argument's own slot
+    m_Field09 = sub_00488230((Class_00526AF0_Type*)&function, 0);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00526B80 (0x00526B80, 103 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Constructor of CScript::Method2<void, int, int >: 2 arguments, function at +0x0C, return-type code at +0x09.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00526B80.cpp --va 0x00526B80 --bin pc --match '??0?$'
+// bin: pc
+// va: 0x00526B80
+// what: Constructor of CScript::Method2<void, int, int >: 2 arguments, function at +0x0C, return-type code at +0x09.
+// unit: CScript::Method2<...>::Method2; the class names are the game's own type information (vtable 0x00741A84)
+// tool: claude-fable-5-2
+
+// A function that stands for a type: it returns its own address, and 0x00488230 turns it into a one-letter code.
+typedef void* (__cdecl* Class_00526B80_Type)();
+void* __cdecl sub_0041F6C0();
+unsigned char __cdecl sub_00488230(Class_00526B80_Type* type, int a2);
+
+namespace CScript
+{
+class RegisteredFunction
+{
+public:
+    RegisteredFunction(int count);      // 0x00488200
+    virtual ~RegisteredFunction();      // 0x00487F00: this constructor's unwind function goes there
+    int m_Field04;                      // +0x04
+    unsigned char m_Field08;            // +0x08  the number of arguments
+    unsigned char m_Field09;            // +0x09  the return type's code
+    unsigned char m_Field0A;            // +0x0A
+};
+
+template <class T0, class T1, class T2> class Method2 : public RegisteredFunction
+{
+public:
+    Method2(void* function);
+    void* m_Field0C;                    // +0x0C  the function this record calls
+};
+}
+
+template <> CScript::Method2<void, int, int >::Method2(void* function) : RegisteredFunction(2)
+{
+    m_Field0C = function;
+    function = (void*)sub_0041F6C0;          // the return type; the game keeps it in the argument's own slot
+    m_Field09 = sub_00488230((Class_00526B80_Type*)&function, 0);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00526BF0 (0x00526BF0, 103 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Constructor of CScript::Method3<void, int, int, int >: 3 arguments, function at +0x0C, return-type code at +0x09.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00526BF0.cpp --va 0x00526BF0 --bin pc --match '??0?$'
+// bin: pc
+// va: 0x00526BF0
+// what: Constructor of CScript::Method3<void, int, int, int >: 3 arguments, function at +0x0C, return-type code at +0x09.
+// unit: CScript::Method3<...>::Method3; the class names are the game's own type information (vtable 0x00741A8C)
+// tool: claude-fable-5-2
+
+// A function that stands for a type: it returns its own address, and 0x00488230 turns it into a one-letter code.
+typedef void* (__cdecl* Class_00526BF0_Type)();
+void* __cdecl sub_0041F6C0();
+unsigned char __cdecl sub_00488230(Class_00526BF0_Type* type, int a2);
+
+namespace CScript
+{
+class RegisteredFunction
+{
+public:
+    RegisteredFunction(int count);      // 0x00488200
+    virtual ~RegisteredFunction();      // 0x00487F00: this constructor's unwind function goes there
+    int m_Field04;                      // +0x04
+    unsigned char m_Field08;            // +0x08  the number of arguments
+    unsigned char m_Field09;            // +0x09  the return type's code
+    unsigned char m_Field0A;            // +0x0A
+};
+
+template <class T0, class T1, class T2, class T3> class Method3 : public RegisteredFunction
+{
+public:
+    Method3(void* function);
+    void* m_Field0C;                    // +0x0C  the function this record calls
+};
+}
+
+template <> CScript::Method3<void, int, int, int >::Method3(void* function) : RegisteredFunction(3)
+{
+    m_Field0C = function;
+    function = (void*)sub_0041F6C0;          // the return type; the game keeps it in the argument's own slot
+    m_Field09 = sub_00488230((Class_00526BF0_Type*)&function, 0);
 }
 
 // ============================================================================
@@ -88923,6 +90714,1092 @@ template <> ConcreteClassRep<AICommandSequencer>::ConcreteClassRep(const char* n
     m_Field18 = 0;
     m_Field28 = 9;
     sub_00495680(this);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00544890 (0x00544890, 103 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Constructor of CScript::Method1<unsigned int, const char* >: 1 argument, function at +0x0C, return-type code at +0x09.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00544890.cpp --va 0x00544890 --bin pc --match '??0?$'
+// bin: pc
+// va: 0x00544890
+// what: Constructor of CScript::Method1<unsigned int, const char* >: 1 argument, function at +0x0C, return-type code at +0x09.
+// unit: CScript::Method1<...>::Method1; the class names are the game's own type information (vtable 0x007459FC)
+// tool: claude-fable-5-2
+
+// A function that stands for a type: it returns its own address, and 0x00488230 turns it into a one-letter code.
+typedef void* (__cdecl* Class_00544890_Type)();
+void* __cdecl sub_004469F0();
+unsigned char __cdecl sub_00488230(Class_00544890_Type* type, int a2);
+
+namespace CScript
+{
+class RegisteredFunction
+{
+public:
+    RegisteredFunction(int count);      // 0x00488200
+    virtual ~RegisteredFunction();      // 0x00487F00: this constructor's unwind function goes there
+    int m_Field04;                      // +0x04
+    unsigned char m_Field08;            // +0x08  the number of arguments
+    unsigned char m_Field09;            // +0x09  the return type's code
+    unsigned char m_Field0A;            // +0x0A
+};
+
+template <class T0, class T1> class Method1 : public RegisteredFunction
+{
+public:
+    Method1(void* function);
+    void* m_Field0C;                    // +0x0C  the function this record calls
+};
+}
+
+template <> CScript::Method1<unsigned int, const char* >::Method1(void* function) : RegisteredFunction(1)
+{
+    m_Field0C = function;
+    function = (void*)sub_004469F0;          // the return type; the game keeps it in the argument's own slot
+    m_Field09 = sub_00488230((Class_00544890_Type*)&function, 4);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00544900 (0x00544900, 103 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Constructor of CScript::Method4<void, const char*, int, int, float >: 4 arguments, function at +0x0C, return-type code at +0x09.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00544900.cpp --va 0x00544900 --bin pc --match '??0?$'
+// bin: pc
+// va: 0x00544900
+// what: Constructor of CScript::Method4<void, const char*, int, int, float >: 4 arguments, function at +0x0C, return-type code at +0x09.
+// unit: CScript::Method4<...>::Method4; the class names are the game's own type information (vtable 0x00745A04)
+// tool: claude-fable-5-2
+
+// A function that stands for a type: it returns its own address, and 0x00488230 turns it into a one-letter code.
+typedef void* (__cdecl* Class_00544900_Type)();
+void* __cdecl sub_0041F6C0();
+unsigned char __cdecl sub_00488230(Class_00544900_Type* type, int a2);
+
+namespace CScript
+{
+class RegisteredFunction
+{
+public:
+    RegisteredFunction(int count);      // 0x00488200
+    virtual ~RegisteredFunction();      // 0x00487F00: this constructor's unwind function goes there
+    int m_Field04;                      // +0x04
+    unsigned char m_Field08;            // +0x08  the number of arguments
+    unsigned char m_Field09;            // +0x09  the return type's code
+    unsigned char m_Field0A;            // +0x0A
+};
+
+template <class T0, class T1, class T2, class T3, class T4> class Method4 : public RegisteredFunction
+{
+public:
+    Method4(void* function);
+    void* m_Field0C;                    // +0x0C  the function this record calls
+};
+}
+
+template <> CScript::Method4<void, const char*, int, int, float >::Method4(void* function) : RegisteredFunction(4)
+{
+    m_Field0C = function;
+    function = (void*)sub_0041F6C0;          // the return type; the game keeps it in the argument's own slot
+    m_Field09 = sub_00488230((Class_00544900_Type*)&function, 0);
+}
+
+// ============================================================================
+// [VERIFIED] sub_005449D0 (0x005449D0, 103 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Constructor of CScript::Method2<void, const char*, int >: 2 arguments, function at +0x0C, return-type code at +0x09.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_005449D0.cpp --va 0x005449D0 --bin pc --match '??0?$'
+// bin: pc
+// va: 0x005449D0
+// what: Constructor of CScript::Method2<void, const char*, int >: 2 arguments, function at +0x0C, return-type code at +0x09.
+// unit: CScript::Method2<...>::Method2; the class names are the game's own type information (vtable 0x00745A0C)
+// tool: claude-fable-5-2
+
+// A function that stands for a type: it returns its own address, and 0x00488230 turns it into a one-letter code.
+typedef void* (__cdecl* Class_005449D0_Type)();
+void* __cdecl sub_0041F6C0();
+unsigned char __cdecl sub_00488230(Class_005449D0_Type* type, int a2);
+
+namespace CScript
+{
+class RegisteredFunction
+{
+public:
+    RegisteredFunction(int count);      // 0x00488200
+    virtual ~RegisteredFunction();      // 0x00487F00: this constructor's unwind function goes there
+    int m_Field04;                      // +0x04
+    unsigned char m_Field08;            // +0x08  the number of arguments
+    unsigned char m_Field09;            // +0x09  the return type's code
+    unsigned char m_Field0A;            // +0x0A
+};
+
+template <class T0, class T1, class T2> class Method2 : public RegisteredFunction
+{
+public:
+    Method2(void* function);
+    void* m_Field0C;                    // +0x0C  the function this record calls
+};
+}
+
+template <> CScript::Method2<void, const char*, int >::Method2(void* function) : RegisteredFunction(2)
+{
+    m_Field0C = function;
+    function = (void*)sub_0041F6C0;          // the return type; the game keeps it in the argument's own slot
+    m_Field09 = sub_00488230((Class_005449D0_Type*)&function, 0);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00544B60 (0x00544B60, 103 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Constructor of CScript::Method3<void, const char*, float, float >: 3 arguments, function at +0x0C, return-type code at +0x09.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00544B60.cpp --va 0x00544B60 --bin pc --match '??0?$'
+// bin: pc
+// va: 0x00544B60
+// what: Constructor of CScript::Method3<void, const char*, float, float >: 3 arguments, function at +0x0C, return-type code at +0x09.
+// unit: CScript::Method3<...>::Method3; the class names are the game's own type information (vtable 0x00745A1C)
+// tool: claude-fable-5-2
+
+// A function that stands for a type: it returns its own address, and 0x00488230 turns it into a one-letter code.
+typedef void* (__cdecl* Class_00544B60_Type)();
+void* __cdecl sub_0041F6C0();
+unsigned char __cdecl sub_00488230(Class_00544B60_Type* type, int a2);
+
+namespace CScript
+{
+class RegisteredFunction
+{
+public:
+    RegisteredFunction(int count);      // 0x00488200
+    virtual ~RegisteredFunction();      // 0x00487F00: this constructor's unwind function goes there
+    int m_Field04;                      // +0x04
+    unsigned char m_Field08;            // +0x08  the number of arguments
+    unsigned char m_Field09;            // +0x09  the return type's code
+    unsigned char m_Field0A;            // +0x0A
+};
+
+template <class T0, class T1, class T2, class T3> class Method3 : public RegisteredFunction
+{
+public:
+    Method3(void* function);
+    void* m_Field0C;                    // +0x0C  the function this record calls
+};
+}
+
+template <> CScript::Method3<void, const char*, float, float >::Method3(void* function) : RegisteredFunction(3)
+{
+    m_Field0C = function;
+    function = (void*)sub_0041F6C0;          // the return type; the game keeps it in the argument's own slot
+    m_Field09 = sub_00488230((Class_00544B60_Type*)&function, 0);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00544C10 (0x00544C10, 103 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Constructor of CScript::Method7<void, const char*, float, bool, bool, bool, bool, bool >: 7 arguments, function at +0x0C, return-type code at +0x09.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00544C10.cpp --va 0x00544C10 --bin pc --match '??0?$'
+// bin: pc
+// va: 0x00544C10
+// what: Constructor of CScript::Method7<void, const char*, float, bool, bool, bool, bool, bool >: 7 arguments, function at +0x0C, return-type code at +0x09.
+// unit: CScript::Method7<...>::Method7; the class names are the game's own type information (vtable 0x00745A24)
+// tool: claude-fable-5-2
+
+// A function that stands for a type: it returns its own address, and 0x00488230 turns it into a one-letter code.
+typedef void* (__cdecl* Class_00544C10_Type)();
+void* __cdecl sub_0041F6C0();
+unsigned char __cdecl sub_00488230(Class_00544C10_Type* type, int a2);
+
+namespace CScript
+{
+class RegisteredFunction
+{
+public:
+    RegisteredFunction(int count);      // 0x00488200
+    virtual ~RegisteredFunction();      // 0x00487F00: this constructor's unwind function goes there
+    int m_Field04;                      // +0x04
+    unsigned char m_Field08;            // +0x08  the number of arguments
+    unsigned char m_Field09;            // +0x09  the return type's code
+    unsigned char m_Field0A;            // +0x0A
+};
+
+template <class T0, class T1, class T2, class T3, class T4, class T5, class T6, class T7> class Method7 : public RegisteredFunction
+{
+public:
+    Method7(void* function);
+    void* m_Field0C;                    // +0x0C  the function this record calls
+};
+}
+
+template <> CScript::Method7<void, const char*, float, bool, bool, bool, bool, bool >::Method7(void* function) : RegisteredFunction(7)
+{
+    m_Field0C = function;
+    function = (void*)sub_0041F6C0;          // the return type; the game keeps it in the argument's own slot
+    m_Field09 = sub_00488230((Class_00544C10_Type*)&function, 0);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00544D10 (0x00544D10, 103 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Constructor of CScript::Method4<void, math::Vector, float, float, bool >: 4 arguments, function at +0x0C, return-type code at +0x09.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00544D10.cpp --va 0x00544D10 --bin pc --match '??0?$'
+// bin: pc
+// va: 0x00544D10
+// what: Constructor of CScript::Method4<void, math::Vector, float, float, bool >: 4 arguments, function at +0x0C, return-type code at +0x09.
+// unit: CScript::Method4<...>::Method4; the class names are the game's own type information (vtable 0x00745A2C)
+// tool: claude-fable-5-2
+
+// A function that stands for a type: it returns its own address, and 0x00488230 turns it into a one-letter code.
+typedef void* (__cdecl* Class_00544D10_Type)();
+void* __cdecl sub_0041F6C0();
+unsigned char __cdecl sub_00488230(Class_00544D10_Type* type, int a2);
+
+namespace CScript
+{
+class RegisteredFunction
+{
+public:
+    RegisteredFunction(int count);      // 0x00488200
+    virtual ~RegisteredFunction();      // 0x00487F00: this constructor's unwind function goes there
+    int m_Field04;                      // +0x04
+    unsigned char m_Field08;            // +0x08  the number of arguments
+    unsigned char m_Field09;            // +0x09  the return type's code
+    unsigned char m_Field0A;            // +0x0A
+};
+
+template <class T0, class T1, class T2, class T3, class T4> class Method4 : public RegisteredFunction
+{
+public:
+    Method4(void* function);
+    void* m_Field0C;                    // +0x0C  the function this record calls
+};
+}
+
+namespace math { class Vector; }
+
+template <> CScript::Method4<void, math::Vector, float, float, bool >::Method4(void* function) : RegisteredFunction(4)
+{
+    m_Field0C = function;
+    function = (void*)sub_0041F6C0;          // the return type; the game keeps it in the argument's own slot
+    m_Field09 = sub_00488230((Class_00544D10_Type*)&function, 0);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00544E20 (0x00544E20, 103 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Constructor of CScript::Method4<void, const char*, float, float, bool >: 4 arguments, function at +0x0C, return-type code at +0x09.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00544E20.cpp --va 0x00544E20 --bin pc --match '??0?$'
+// bin: pc
+// va: 0x00544E20
+// what: Constructor of CScript::Method4<void, const char*, float, float, bool >: 4 arguments, function at +0x0C, return-type code at +0x09.
+// unit: CScript::Method4<...>::Method4; the class names are the game's own type information (vtable 0x00745A34)
+// tool: claude-fable-5-2
+
+// A function that stands for a type: it returns its own address, and 0x00488230 turns it into a one-letter code.
+typedef void* (__cdecl* Class_00544E20_Type)();
+void* __cdecl sub_0041F6C0();
+unsigned char __cdecl sub_00488230(Class_00544E20_Type* type, int a2);
+
+namespace CScript
+{
+class RegisteredFunction
+{
+public:
+    RegisteredFunction(int count);      // 0x00488200
+    virtual ~RegisteredFunction();      // 0x00487F00: this constructor's unwind function goes there
+    int m_Field04;                      // +0x04
+    unsigned char m_Field08;            // +0x08  the number of arguments
+    unsigned char m_Field09;            // +0x09  the return type's code
+    unsigned char m_Field0A;            // +0x0A
+};
+
+template <class T0, class T1, class T2, class T3, class T4> class Method4 : public RegisteredFunction
+{
+public:
+    Method4(void* function);
+    void* m_Field0C;                    // +0x0C  the function this record calls
+};
+}
+
+template <> CScript::Method4<void, const char*, float, float, bool >::Method4(void* function) : RegisteredFunction(4)
+{
+    m_Field0C = function;
+    function = (void*)sub_0041F6C0;          // the return type; the game keeps it in the argument's own slot
+    m_Field09 = sub_00488230((Class_00544E20_Type*)&function, 0);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00544F00 (0x00544F00, 103 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Constructor of CScript::Method3<void, const char*, unsigned int, int >: 3 arguments, function at +0x0C, return-type code at +0x09.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00544F00.cpp --va 0x00544F00 --bin pc --match '??0?$'
+// bin: pc
+// va: 0x00544F00
+// what: Constructor of CScript::Method3<void, const char*, unsigned int, int >: 3 arguments, function at +0x0C, return-type code at +0x09.
+// unit: CScript::Method3<...>::Method3; the class names are the game's own type information (vtable 0x00745A3C)
+// tool: claude-fable-5-2
+
+// A function that stands for a type: it returns its own address, and 0x00488230 turns it into a one-letter code.
+typedef void* (__cdecl* Class_00544F00_Type)();
+void* __cdecl sub_0041F6C0();
+unsigned char __cdecl sub_00488230(Class_00544F00_Type* type, int a2);
+
+namespace CScript
+{
+class RegisteredFunction
+{
+public:
+    RegisteredFunction(int count);      // 0x00488200
+    virtual ~RegisteredFunction();      // 0x00487F00: this constructor's unwind function goes there
+    int m_Field04;                      // +0x04
+    unsigned char m_Field08;            // +0x08  the number of arguments
+    unsigned char m_Field09;            // +0x09  the return type's code
+    unsigned char m_Field0A;            // +0x0A
+};
+
+template <class T0, class T1, class T2, class T3> class Method3 : public RegisteredFunction
+{
+public:
+    Method3(void* function);
+    void* m_Field0C;                    // +0x0C  the function this record calls
+};
+}
+
+template <> CScript::Method3<void, const char*, unsigned int, int >::Method3(void* function) : RegisteredFunction(3)
+{
+    m_Field0C = function;
+    function = (void*)sub_0041F6C0;          // the return type; the game keeps it in the argument's own slot
+    m_Field09 = sub_00488230((Class_00544F00_Type*)&function, 0);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00544FA0 (0x00544FA0, 103 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Constructor of CScript::Method2<void, math::Vector, float >: 2 arguments, function at +0x0C, return-type code at +0x09.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00544FA0.cpp --va 0x00544FA0 --bin pc --match '??0?$'
+// bin: pc
+// va: 0x00544FA0
+// what: Constructor of CScript::Method2<void, math::Vector, float >: 2 arguments, function at +0x0C, return-type code at +0x09.
+// unit: CScript::Method2<...>::Method2; the class names are the game's own type information (vtable 0x00745A44)
+// tool: claude-fable-5-2
+
+// A function that stands for a type: it returns its own address, and 0x00488230 turns it into a one-letter code.
+typedef void* (__cdecl* Class_00544FA0_Type)();
+void* __cdecl sub_0041F6C0();
+unsigned char __cdecl sub_00488230(Class_00544FA0_Type* type, int a2);
+
+namespace CScript
+{
+class RegisteredFunction
+{
+public:
+    RegisteredFunction(int count);      // 0x00488200
+    virtual ~RegisteredFunction();      // 0x00487F00: this constructor's unwind function goes there
+    int m_Field04;                      // +0x04
+    unsigned char m_Field08;            // +0x08  the number of arguments
+    unsigned char m_Field09;            // +0x09  the return type's code
+    unsigned char m_Field0A;            // +0x0A
+};
+
+template <class T0, class T1, class T2> class Method2 : public RegisteredFunction
+{
+public:
+    Method2(void* function);
+    void* m_Field0C;                    // +0x0C  the function this record calls
+};
+}
+
+namespace math { class Vector; }
+
+template <> CScript::Method2<void, math::Vector, float >::Method2(void* function) : RegisteredFunction(2)
+{
+    m_Field0C = function;
+    function = (void*)sub_0041F6C0;          // the return type; the game keeps it in the argument's own slot
+    m_Field09 = sub_00488230((Class_00544FA0_Type*)&function, 0);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00545090 (0x00545090, 103 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Constructor of CScript::Method3<void, const char*, float, bool >: 3 arguments, function at +0x0C, return-type code at +0x09.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00545090.cpp --va 0x00545090 --bin pc --match '??0?$'
+// bin: pc
+// va: 0x00545090
+// what: Constructor of CScript::Method3<void, const char*, float, bool >: 3 arguments, function at +0x0C, return-type code at +0x09.
+// unit: CScript::Method3<...>::Method3; the class names are the game's own type information (vtable 0x00745A4C)
+// tool: claude-fable-5-2
+
+// A function that stands for a type: it returns its own address, and 0x00488230 turns it into a one-letter code.
+typedef void* (__cdecl* Class_00545090_Type)();
+void* __cdecl sub_0041F6C0();
+unsigned char __cdecl sub_00488230(Class_00545090_Type* type, int a2);
+
+namespace CScript
+{
+class RegisteredFunction
+{
+public:
+    RegisteredFunction(int count);      // 0x00488200
+    virtual ~RegisteredFunction();      // 0x00487F00: this constructor's unwind function goes there
+    int m_Field04;                      // +0x04
+    unsigned char m_Field08;            // +0x08  the number of arguments
+    unsigned char m_Field09;            // +0x09  the return type's code
+    unsigned char m_Field0A;            // +0x0A
+};
+
+template <class T0, class T1, class T2, class T3> class Method3 : public RegisteredFunction
+{
+public:
+    Method3(void* function);
+    void* m_Field0C;                    // +0x0C  the function this record calls
+};
+}
+
+template <> CScript::Method3<void, const char*, float, bool >::Method3(void* function) : RegisteredFunction(3)
+{
+    m_Field0C = function;
+    function = (void*)sub_0041F6C0;          // the return type; the game keeps it in the argument's own slot
+    m_Field09 = sub_00488230((Class_00545090_Type*)&function, 0);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00545140 (0x00545140, 103 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Constructor of CScript::Method5<void, float, float, float, float, float >: 5 arguments, function at +0x0C, return-type code at +0x09.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00545140.cpp --va 0x00545140 --bin pc --match '??0?$'
+// bin: pc
+// va: 0x00545140
+// what: Constructor of CScript::Method5<void, float, float, float, float, float >: 5 arguments, function at +0x0C, return-type code at +0x09.
+// unit: CScript::Method5<...>::Method5; the class names are the game's own type information (vtable 0x00745A54)
+// tool: claude-fable-5-2
+
+// A function that stands for a type: it returns its own address, and 0x00488230 turns it into a one-letter code.
+typedef void* (__cdecl* Class_00545140_Type)();
+void* __cdecl sub_0041F6C0();
+unsigned char __cdecl sub_00488230(Class_00545140_Type* type, int a2);
+
+namespace CScript
+{
+class RegisteredFunction
+{
+public:
+    RegisteredFunction(int count);      // 0x00488200
+    virtual ~RegisteredFunction();      // 0x00487F00: this constructor's unwind function goes there
+    int m_Field04;                      // +0x04
+    unsigned char m_Field08;            // +0x08  the number of arguments
+    unsigned char m_Field09;            // +0x09  the return type's code
+    unsigned char m_Field0A;            // +0x0A
+};
+
+template <class T0, class T1, class T2, class T3, class T4, class T5> class Method5 : public RegisteredFunction
+{
+public:
+    Method5(void* function);
+    void* m_Field0C;                    // +0x0C  the function this record calls
+};
+}
+
+template <> CScript::Method5<void, float, float, float, float, float >::Method5(void* function) : RegisteredFunction(5)
+{
+    m_Field0C = function;
+    function = (void*)sub_0041F6C0;          // the return type; the game keeps it in the argument's own slot
+    m_Field09 = sub_00488230((Class_00545140_Type*)&function, 0);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00545230 (0x00545230, 103 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Constructor of CScript::Method1<void, unsigned int >: 1 argument, function at +0x0C, return-type code at +0x09.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00545230.cpp --va 0x00545230 --bin pc --match '??0?$'
+// bin: pc
+// va: 0x00545230
+// what: Constructor of CScript::Method1<void, unsigned int >: 1 argument, function at +0x0C, return-type code at +0x09.
+// unit: CScript::Method1<...>::Method1; the class names are the game's own type information (vtable 0x00745A5C)
+// tool: claude-fable-5-2
+
+// A function that stands for a type: it returns its own address, and 0x00488230 turns it into a one-letter code.
+typedef void* (__cdecl* Class_00545230_Type)();
+void* __cdecl sub_0041F6C0();
+unsigned char __cdecl sub_00488230(Class_00545230_Type* type, int a2);
+
+namespace CScript
+{
+class RegisteredFunction
+{
+public:
+    RegisteredFunction(int count);      // 0x00488200
+    virtual ~RegisteredFunction();      // 0x00487F00: this constructor's unwind function goes there
+    int m_Field04;                      // +0x04
+    unsigned char m_Field08;            // +0x08  the number of arguments
+    unsigned char m_Field09;            // +0x09  the return type's code
+    unsigned char m_Field0A;            // +0x0A
+};
+
+template <class T0, class T1> class Method1 : public RegisteredFunction
+{
+public:
+    Method1(void* function);
+    void* m_Field0C;                    // +0x0C  the function this record calls
+};
+}
+
+template <> CScript::Method1<void, unsigned int >::Method1(void* function) : RegisteredFunction(1)
+{
+    m_Field0C = function;
+    function = (void*)sub_0041F6C0;          // the return type; the game keeps it in the argument's own slot
+    m_Field09 = sub_00488230((Class_00545230_Type*)&function, 0);
+}
+
+// ============================================================================
+// [VERIFIED] sub_005452A0 (0x005452A0, 103 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Constructor of CScript::Method3<void, unsigned int, float, bool >: 3 arguments, function at +0x0C, return-type code at +0x09.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_005452A0.cpp --va 0x005452A0 --bin pc --match '??0?$'
+// bin: pc
+// va: 0x005452A0
+// what: Constructor of CScript::Method3<void, unsigned int, float, bool >: 3 arguments, function at +0x0C, return-type code at +0x09.
+// unit: CScript::Method3<...>::Method3; the class names are the game's own type information (vtable 0x00745A64)
+// tool: claude-fable-5-2
+
+// A function that stands for a type: it returns its own address, and 0x00488230 turns it into a one-letter code.
+typedef void* (__cdecl* Class_005452A0_Type)();
+void* __cdecl sub_0041F6C0();
+unsigned char __cdecl sub_00488230(Class_005452A0_Type* type, int a2);
+
+namespace CScript
+{
+class RegisteredFunction
+{
+public:
+    RegisteredFunction(int count);      // 0x00488200
+    virtual ~RegisteredFunction();      // 0x00487F00: this constructor's unwind function goes there
+    int m_Field04;                      // +0x04
+    unsigned char m_Field08;            // +0x08  the number of arguments
+    unsigned char m_Field09;            // +0x09  the return type's code
+    unsigned char m_Field0A;            // +0x0A
+};
+
+template <class T0, class T1, class T2, class T3> class Method3 : public RegisteredFunction
+{
+public:
+    Method3(void* function);
+    void* m_Field0C;                    // +0x0C  the function this record calls
+};
+}
+
+template <> CScript::Method3<void, unsigned int, float, bool >::Method3(void* function) : RegisteredFunction(3)
+{
+    m_Field0C = function;
+    function = (void*)sub_0041F6C0;          // the return type; the game keeps it in the argument's own slot
+    m_Field09 = sub_00488230((Class_005452A0_Type*)&function, 0);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00545350 (0x00545350, 103 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Constructor of CScript::Method4<void, float, float, float, float >: 4 arguments, function at +0x0C, return-type code at +0x09.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00545350.cpp --va 0x00545350 --bin pc --match '??0?$'
+// bin: pc
+// va: 0x00545350
+// what: Constructor of CScript::Method4<void, float, float, float, float >: 4 arguments, function at +0x0C, return-type code at +0x09.
+// unit: CScript::Method4<...>::Method4; the class names are the game's own type information (vtable 0x00745A6C)
+// tool: claude-fable-5-2
+
+// A function that stands for a type: it returns its own address, and 0x00488230 turns it into a one-letter code.
+typedef void* (__cdecl* Class_00545350_Type)();
+void* __cdecl sub_0041F6C0();
+unsigned char __cdecl sub_00488230(Class_00545350_Type* type, int a2);
+
+namespace CScript
+{
+class RegisteredFunction
+{
+public:
+    RegisteredFunction(int count);      // 0x00488200
+    virtual ~RegisteredFunction();      // 0x00487F00: this constructor's unwind function goes there
+    int m_Field04;                      // +0x04
+    unsigned char m_Field08;            // +0x08  the number of arguments
+    unsigned char m_Field09;            // +0x09  the return type's code
+    unsigned char m_Field0A;            // +0x0A
+};
+
+template <class T0, class T1, class T2, class T3, class T4> class Method4 : public RegisteredFunction
+{
+public:
+    Method4(void* function);
+    void* m_Field0C;                    // +0x0C  the function this record calls
+};
+}
+
+template <> CScript::Method4<void, float, float, float, float >::Method4(void* function) : RegisteredFunction(4)
+{
+    m_Field0C = function;
+    function = (void*)sub_0041F6C0;          // the return type; the game keeps it in the argument's own slot
+    m_Field09 = sub_00488230((Class_00545350_Type*)&function, 0);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00545430 (0x00545430, 103 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Constructor of CScript::Method2<void, float, float >: 2 arguments, function at +0x0C, return-type code at +0x09.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00545430.cpp --va 0x00545430 --bin pc --match '??0?$'
+// bin: pc
+// va: 0x00545430
+// what: Constructor of CScript::Method2<void, float, float >: 2 arguments, function at +0x0C, return-type code at +0x09.
+// unit: CScript::Method2<...>::Method2; the class names are the game's own type information (vtable 0x00745A74)
+// tool: claude-fable-5-2
+
+// A function that stands for a type: it returns its own address, and 0x00488230 turns it into a one-letter code.
+typedef void* (__cdecl* Class_00545430_Type)();
+void* __cdecl sub_0041F6C0();
+unsigned char __cdecl sub_00488230(Class_00545430_Type* type, int a2);
+
+namespace CScript
+{
+class RegisteredFunction
+{
+public:
+    RegisteredFunction(int count);      // 0x00488200
+    virtual ~RegisteredFunction();      // 0x00487F00: this constructor's unwind function goes there
+    int m_Field04;                      // +0x04
+    unsigned char m_Field08;            // +0x08  the number of arguments
+    unsigned char m_Field09;            // +0x09  the return type's code
+    unsigned char m_Field0A;            // +0x0A
+};
+
+template <class T0, class T1, class T2> class Method2 : public RegisteredFunction
+{
+public:
+    Method2(void* function);
+    void* m_Field0C;                    // +0x0C  the function this record calls
+};
+}
+
+template <> CScript::Method2<void, float, float >::Method2(void* function) : RegisteredFunction(2)
+{
+    m_Field0C = function;
+    function = (void*)sub_0041F6C0;          // the return type; the game keeps it in the argument's own slot
+    m_Field09 = sub_00488230((Class_00545430_Type*)&function, 0);
+}
+
+// ============================================================================
+// [VERIFIED] sub_005454D0 (0x005454D0, 103 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Constructor of CScript::Method2<void, unsigned int, const char* >: 2 arguments, function at +0x0C, return-type code at +0x09.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_005454D0.cpp --va 0x005454D0 --bin pc --match '??0?$'
+// bin: pc
+// va: 0x005454D0
+// what: Constructor of CScript::Method2<void, unsigned int, const char* >: 2 arguments, function at +0x0C, return-type code at +0x09.
+// unit: CScript::Method2<...>::Method2; the class names are the game's own type information (vtable 0x00745A7C)
+// tool: claude-fable-5-2
+
+// A function that stands for a type: it returns its own address, and 0x00488230 turns it into a one-letter code.
+typedef void* (__cdecl* Class_005454D0_Type)();
+void* __cdecl sub_0041F6C0();
+unsigned char __cdecl sub_00488230(Class_005454D0_Type* type, int a2);
+
+namespace CScript
+{
+class RegisteredFunction
+{
+public:
+    RegisteredFunction(int count);      // 0x00488200
+    virtual ~RegisteredFunction();      // 0x00487F00: this constructor's unwind function goes there
+    int m_Field04;                      // +0x04
+    unsigned char m_Field08;            // +0x08  the number of arguments
+    unsigned char m_Field09;            // +0x09  the return type's code
+    unsigned char m_Field0A;            // +0x0A
+};
+
+template <class T0, class T1, class T2> class Method2 : public RegisteredFunction
+{
+public:
+    Method2(void* function);
+    void* m_Field0C;                    // +0x0C  the function this record calls
+};
+}
+
+template <> CScript::Method2<void, unsigned int, const char* >::Method2(void* function) : RegisteredFunction(2)
+{
+    m_Field0C = function;
+    function = (void*)sub_0041F6C0;          // the return type; the game keeps it in the argument's own slot
+    m_Field09 = sub_00488230((Class_005454D0_Type*)&function, 0);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00545560 (0x00545560, 103 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Constructor of CScript::Method2<void, unsigned int, unsigned int >: 2 arguments, function at +0x0C, return-type code at +0x09.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00545560.cpp --va 0x00545560 --bin pc --match '??0?$'
+// bin: pc
+// va: 0x00545560
+// what: Constructor of CScript::Method2<void, unsigned int, unsigned int >: 2 arguments, function at +0x0C, return-type code at +0x09.
+// unit: CScript::Method2<...>::Method2; the class names are the game's own type information (vtable 0x00745A84)
+// tool: claude-fable-5-2
+
+// A function that stands for a type: it returns its own address, and 0x00488230 turns it into a one-letter code.
+typedef void* (__cdecl* Class_00545560_Type)();
+void* __cdecl sub_0041F6C0();
+unsigned char __cdecl sub_00488230(Class_00545560_Type* type, int a2);
+
+namespace CScript
+{
+class RegisteredFunction
+{
+public:
+    RegisteredFunction(int count);      // 0x00488200
+    virtual ~RegisteredFunction();      // 0x00487F00: this constructor's unwind function goes there
+    int m_Field04;                      // +0x04
+    unsigned char m_Field08;            // +0x08  the number of arguments
+    unsigned char m_Field09;            // +0x09  the return type's code
+    unsigned char m_Field0A;            // +0x0A
+};
+
+template <class T0, class T1, class T2> class Method2 : public RegisteredFunction
+{
+public:
+    Method2(void* function);
+    void* m_Field0C;                    // +0x0C  the function this record calls
+};
+}
+
+template <> CScript::Method2<void, unsigned int, unsigned int >::Method2(void* function) : RegisteredFunction(2)
+{
+    m_Field0C = function;
+    function = (void*)sub_0041F6C0;          // the return type; the game keeps it in the argument's own slot
+    m_Field09 = sub_00488230((Class_00545560_Type*)&function, 0);
+}
+
+// ============================================================================
+// [VERIFIED] sub_005455F0 (0x005455F0, 103 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Constructor of CScript::Method4<void, unsigned int, const char*, float, bool >: 4 arguments, function at +0x0C, return-type code at +0x09.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_005455F0.cpp --va 0x005455F0 --bin pc --match '??0?$'
+// bin: pc
+// va: 0x005455F0
+// what: Constructor of CScript::Method4<void, unsigned int, const char*, float, bool >: 4 arguments, function at +0x0C, return-type code at +0x09.
+// unit: CScript::Method4<...>::Method4; the class names are the game's own type information (vtable 0x00745A8C)
+// tool: claude-fable-5-2
+
+// A function that stands for a type: it returns its own address, and 0x00488230 turns it into a one-letter code.
+typedef void* (__cdecl* Class_005455F0_Type)();
+void* __cdecl sub_0041F6C0();
+unsigned char __cdecl sub_00488230(Class_005455F0_Type* type, int a2);
+
+namespace CScript
+{
+class RegisteredFunction
+{
+public:
+    RegisteredFunction(int count);      // 0x00488200
+    virtual ~RegisteredFunction();      // 0x00487F00: this constructor's unwind function goes there
+    int m_Field04;                      // +0x04
+    unsigned char m_Field08;            // +0x08  the number of arguments
+    unsigned char m_Field09;            // +0x09  the return type's code
+    unsigned char m_Field0A;            // +0x0A
+};
+
+template <class T0, class T1, class T2, class T3, class T4> class Method4 : public RegisteredFunction
+{
+public:
+    Method4(void* function);
+    void* m_Field0C;                    // +0x0C  the function this record calls
+};
+}
+
+template <> CScript::Method4<void, unsigned int, const char*, float, bool >::Method4(void* function) : RegisteredFunction(4)
+{
+    m_Field0C = function;
+    function = (void*)sub_0041F6C0;          // the return type; the game keeps it in the argument's own slot
+    m_Field09 = sub_00488230((Class_005455F0_Type*)&function, 0);
+}
+
+// ============================================================================
+// [VERIFIED] sub_005456C0 (0x005456C0, 103 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Constructor of CScript::Method4<void, unsigned int, math::Vector, float, bool >: 4 arguments, function at +0x0C, return-type code at +0x09.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_005456C0.cpp --va 0x005456C0 --bin pc --match '??0?$'
+// bin: pc
+// va: 0x005456C0
+// what: Constructor of CScript::Method4<void, unsigned int, math::Vector, float, bool >: 4 arguments, function at +0x0C, return-type code at +0x09.
+// unit: CScript::Method4<...>::Method4; the class names are the game's own type information (vtable 0x00745A94)
+// tool: claude-fable-5-2
+
+// A function that stands for a type: it returns its own address, and 0x00488230 turns it into a one-letter code.
+typedef void* (__cdecl* Class_005456C0_Type)();
+void* __cdecl sub_0041F6C0();
+unsigned char __cdecl sub_00488230(Class_005456C0_Type* type, int a2);
+
+namespace CScript
+{
+class RegisteredFunction
+{
+public:
+    RegisteredFunction(int count);      // 0x00488200
+    virtual ~RegisteredFunction();      // 0x00487F00: this constructor's unwind function goes there
+    int m_Field04;                      // +0x04
+    unsigned char m_Field08;            // +0x08  the number of arguments
+    unsigned char m_Field09;            // +0x09  the return type's code
+    unsigned char m_Field0A;            // +0x0A
+};
+
+template <class T0, class T1, class T2, class T3, class T4> class Method4 : public RegisteredFunction
+{
+public:
+    Method4(void* function);
+    void* m_Field0C;                    // +0x0C  the function this record calls
+};
+}
+
+namespace math { class Vector; }
+
+template <> CScript::Method4<void, unsigned int, math::Vector, float, bool >::Method4(void* function) : RegisteredFunction(4)
+{
+    m_Field0C = function;
+    function = (void*)sub_0041F6C0;          // the return type; the game keeps it in the argument's own slot
+    m_Field09 = sub_00488230((Class_005456C0_Type*)&function, 0);
+}
+
+// ============================================================================
+// [VERIFIED] sub_005457C0 (0x005457C0, 103 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Constructor of CScript::Method3<void, unsigned int, const char*, float >: 3 arguments, function at +0x0C, return-type code at +0x09.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_005457C0.cpp --va 0x005457C0 --bin pc --match '??0?$'
+// bin: pc
+// va: 0x005457C0
+// what: Constructor of CScript::Method3<void, unsigned int, const char*, float >: 3 arguments, function at +0x0C, return-type code at +0x09.
+// unit: CScript::Method3<...>::Method3; the class names are the game's own type information (vtable 0x00745A9C)
+// tool: claude-fable-5-2
+
+// A function that stands for a type: it returns its own address, and 0x00488230 turns it into a one-letter code.
+typedef void* (__cdecl* Class_005457C0_Type)();
+void* __cdecl sub_0041F6C0();
+unsigned char __cdecl sub_00488230(Class_005457C0_Type* type, int a2);
+
+namespace CScript
+{
+class RegisteredFunction
+{
+public:
+    RegisteredFunction(int count);      // 0x00488200
+    virtual ~RegisteredFunction();      // 0x00487F00: this constructor's unwind function goes there
+    int m_Field04;                      // +0x04
+    unsigned char m_Field08;            // +0x08  the number of arguments
+    unsigned char m_Field09;            // +0x09  the return type's code
+    unsigned char m_Field0A;            // +0x0A
+};
+
+template <class T0, class T1, class T2, class T3> class Method3 : public RegisteredFunction
+{
+public:
+    Method3(void* function);
+    void* m_Field0C;                    // +0x0C  the function this record calls
+};
+}
+
+template <> CScript::Method3<void, unsigned int, const char*, float >::Method3(void* function) : RegisteredFunction(3)
+{
+    m_Field0C = function;
+    function = (void*)sub_0041F6C0;          // the return type; the game keeps it in the argument's own slot
+    m_Field09 = sub_00488230((Class_005457C0_Type*)&function, 0);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00545870 (0x00545870, 103 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Constructor of CScript::Method3<void, unsigned int, unsigned int, const char* >: 3 arguments, function at +0x0C, return-type code at +0x09.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00545870.cpp --va 0x00545870 --bin pc --match '??0?$'
+// bin: pc
+// va: 0x00545870
+// what: Constructor of CScript::Method3<void, unsigned int, unsigned int, const char* >: 3 arguments, function at +0x0C, return-type code at +0x09.
+// unit: CScript::Method3<...>::Method3; the class names are the game's own type information (vtable 0x00745AA4)
+// tool: claude-fable-5-2
+
+// A function that stands for a type: it returns its own address, and 0x00488230 turns it into a one-letter code.
+typedef void* (__cdecl* Class_00545870_Type)();
+void* __cdecl sub_0041F6C0();
+unsigned char __cdecl sub_00488230(Class_00545870_Type* type, int a2);
+
+namespace CScript
+{
+class RegisteredFunction
+{
+public:
+    RegisteredFunction(int count);      // 0x00488200
+    virtual ~RegisteredFunction();      // 0x00487F00: this constructor's unwind function goes there
+    int m_Field04;                      // +0x04
+    unsigned char m_Field08;            // +0x08  the number of arguments
+    unsigned char m_Field09;            // +0x09  the return type's code
+    unsigned char m_Field0A;            // +0x0A
+};
+
+template <class T0, class T1, class T2, class T3> class Method3 : public RegisteredFunction
+{
+public:
+    Method3(void* function);
+    void* m_Field0C;                    // +0x0C  the function this record calls
+};
+}
+
+template <> CScript::Method3<void, unsigned int, unsigned int, const char* >::Method3(void* function) : RegisteredFunction(3)
+{
+    m_Field0C = function;
+    function = (void*)sub_0041F6C0;          // the return type; the game keeps it in the argument's own slot
+    m_Field09 = sub_00488230((Class_00545870_Type*)&function, 0);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00545910 (0x00545910, 103 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Constructor of CScript::Method4<void, unsigned int, const char*, int, bool >: 4 arguments, function at +0x0C, return-type code at +0x09.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00545910.cpp --va 0x00545910 --bin pc --match '??0?$'
+// bin: pc
+// va: 0x00545910
+// what: Constructor of CScript::Method4<void, unsigned int, const char*, int, bool >: 4 arguments, function at +0x0C, return-type code at +0x09.
+// unit: CScript::Method4<...>::Method4; the class names are the game's own type information (vtable 0x00745AAC)
+// tool: claude-fable-5-2
+
+// A function that stands for a type: it returns its own address, and 0x00488230 turns it into a one-letter code.
+typedef void* (__cdecl* Class_00545910_Type)();
+void* __cdecl sub_0041F6C0();
+unsigned char __cdecl sub_00488230(Class_00545910_Type* type, int a2);
+
+namespace CScript
+{
+class RegisteredFunction
+{
+public:
+    RegisteredFunction(int count);      // 0x00488200
+    virtual ~RegisteredFunction();      // 0x00487F00: this constructor's unwind function goes there
+    int m_Field04;                      // +0x04
+    unsigned char m_Field08;            // +0x08  the number of arguments
+    unsigned char m_Field09;            // +0x09  the return type's code
+    unsigned char m_Field0A;            // +0x0A
+};
+
+template <class T0, class T1, class T2, class T3, class T4> class Method4 : public RegisteredFunction
+{
+public:
+    Method4(void* function);
+    void* m_Field0C;                    // +0x0C  the function this record calls
+};
+}
+
+template <> CScript::Method4<void, unsigned int, const char*, int, bool >::Method4(void* function) : RegisteredFunction(4)
+{
+    m_Field0C = function;
+    function = (void*)sub_0041F6C0;          // the return type; the game keeps it in the argument's own slot
+    m_Field09 = sub_00488230((Class_00545910_Type*)&function, 0);
+}
+
+// ============================================================================
+// [VERIFIED] sub_005459E0 (0x005459E0, 103 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Constructor of CScript::Method3<void, unsigned int, const char*, const char* >: 3 arguments, function at +0x0C, return-type code at +0x09.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_005459E0.cpp --va 0x005459E0 --bin pc --match '??0?$'
+// bin: pc
+// va: 0x005459E0
+// what: Constructor of CScript::Method3<void, unsigned int, const char*, const char* >: 3 arguments, function at +0x0C, return-type code at +0x09.
+// unit: CScript::Method3<...>::Method3; the class names are the game's own type information (vtable 0x00745AB4)
+// tool: claude-fable-5-2
+
+// A function that stands for a type: it returns its own address, and 0x00488230 turns it into a one-letter code.
+typedef void* (__cdecl* Class_005459E0_Type)();
+void* __cdecl sub_0041F6C0();
+unsigned char __cdecl sub_00488230(Class_005459E0_Type* type, int a2);
+
+namespace CScript
+{
+class RegisteredFunction
+{
+public:
+    RegisteredFunction(int count);      // 0x00488200
+    virtual ~RegisteredFunction();      // 0x00487F00: this constructor's unwind function goes there
+    int m_Field04;                      // +0x04
+    unsigned char m_Field08;            // +0x08  the number of arguments
+    unsigned char m_Field09;            // +0x09  the return type's code
+    unsigned char m_Field0A;            // +0x0A
+};
+
+template <class T0, class T1, class T2, class T3> class Method3 : public RegisteredFunction
+{
+public:
+    Method3(void* function);
+    void* m_Field0C;                    // +0x0C  the function this record calls
+};
+}
+
+template <> CScript::Method3<void, unsigned int, const char*, const char* >::Method3(void* function) : RegisteredFunction(3)
+{
+    m_Field0C = function;
+    function = (void*)sub_0041F6C0;          // the return type; the game keeps it in the argument's own slot
+    m_Field09 = sub_00488230((Class_005459E0_Type*)&function, 0);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00545A80 (0x00545A80, 103 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Constructor of CScript::Method2<void, unsigned int, float >: 2 arguments, function at +0x0C, return-type code at +0x09.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00545A80.cpp --va 0x00545A80 --bin pc --match '??0?$'
+// bin: pc
+// va: 0x00545A80
+// what: Constructor of CScript::Method2<void, unsigned int, float >: 2 arguments, function at +0x0C, return-type code at +0x09.
+// unit: CScript::Method2<...>::Method2; the class names are the game's own type information (vtable 0x00745ABC)
+// tool: claude-fable-5-2
+
+// A function that stands for a type: it returns its own address, and 0x00488230 turns it into a one-letter code.
+typedef void* (__cdecl* Class_00545A80_Type)();
+void* __cdecl sub_0041F6C0();
+unsigned char __cdecl sub_00488230(Class_00545A80_Type* type, int a2);
+
+namespace CScript
+{
+class RegisteredFunction
+{
+public:
+    RegisteredFunction(int count);      // 0x00488200
+    virtual ~RegisteredFunction();      // 0x00487F00: this constructor's unwind function goes there
+    int m_Field04;                      // +0x04
+    unsigned char m_Field08;            // +0x08  the number of arguments
+    unsigned char m_Field09;            // +0x09  the return type's code
+    unsigned char m_Field0A;            // +0x0A
+};
+
+template <class T0, class T1, class T2> class Method2 : public RegisteredFunction
+{
+public:
+    Method2(void* function);
+    void* m_Field0C;                    // +0x0C  the function this record calls
+};
+}
+
+template <> CScript::Method2<void, unsigned int, float >::Method2(void* function) : RegisteredFunction(2)
+{
+    m_Field0C = function;
+    function = (void*)sub_0041F6C0;          // the return type; the game keeps it in the argument's own slot
+    m_Field09 = sub_00488230((Class_00545A80_Type*)&function, 0);
 }
 
 // ============================================================================
@@ -106516,6 +109393,98 @@ template <> ConcreteClassRep<CharacterObject>::ConcreteClassRep(const char* name
 }
 
 // ============================================================================
+// [VERIFIED] sub_005885F0 (0x005885F0, 103 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Constructor of CScript::Method0<bool >: base set up for 0 arguments, keeps the function at +0x0C and the return type's code (from 0x00488230) at +0x09.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_005885F0.cpp --va 0x005885F0 --bin pc --match '??0?$'
+// bin: pc
+// va: 0x005885F0
+// what: Constructor of CScript::Method0<bool >: base set up for 0 arguments, keeps the function at +0x0C and the return type's code (from 0x00488230) at +0x09.
+// unit: CScript::Method0<...>::Method0; the class names are the game's own type information (vtable 0x007497C0)
+// tool: claude-fable-5-2
+
+// A function that stands for a type: it returns its own address, and 0x00488230 turns it into a one-letter code.
+typedef void* (__cdecl* Class_005885F0_Type)();
+void* __cdecl sub_00439F90();
+unsigned char __cdecl sub_00488230(Class_005885F0_Type* type, int a2);
+
+namespace CScript
+{
+class RegisteredFunction
+{
+public:
+    RegisteredFunction(int count);      // 0x00488200
+    virtual ~RegisteredFunction();      // 0x00487F00: this constructor's unwind function goes there
+    int m_Field04;                      // +0x04
+    unsigned char m_Field08;            // +0x08  the number of arguments
+    unsigned char m_Field09;            // +0x09  the return type's code
+    unsigned char m_Field0A;            // +0x0A
+};
+
+template <class T0> class Method0 : public RegisteredFunction
+{
+public:
+    Method0(void* function);
+    void* m_Field0C;                    // +0x0C  the function this record calls
+};
+}
+
+template <> CScript::Method0<bool >::Method0(void* function) : RegisteredFunction(0)
+{
+    m_Field0C = function;
+    function = (void*)sub_00439F90;          // the return type; the game keeps it in the argument's own slot
+    m_Field09 = sub_00488230((Class_005885F0_Type*)&function, 1);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00588760 (0x00588760, 103 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Constructor of CScript::Method1<void, ScriptObject* >: 1 argument, function at +0x0C, return-type code at +0x09.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00588760.cpp --va 0x00588760 --bin pc --match '??0?$'
+// bin: pc
+// va: 0x00588760
+// what: Constructor of CScript::Method1<void, ScriptObject* >: 1 argument, function at +0x0C, return-type code at +0x09.
+// unit: CScript::Method1<...>::Method1; the class names are the game's own type information (vtable 0x007497D0)
+// tool: claude-fable-5-2
+
+// A function that stands for a type: it returns its own address, and 0x00488230 turns it into a one-letter code.
+typedef void* (__cdecl* Class_00588760_Type)();
+void* __cdecl sub_0041F6C0();
+unsigned char __cdecl sub_00488230(Class_00588760_Type* type, int a2);
+
+namespace CScript
+{
+class RegisteredFunction
+{
+public:
+    RegisteredFunction(int count);      // 0x00488200
+    virtual ~RegisteredFunction();      // 0x00487F00: this constructor's unwind function goes there
+    int m_Field04;                      // +0x04
+    unsigned char m_Field08;            // +0x08  the number of arguments
+    unsigned char m_Field09;            // +0x09  the return type's code
+    unsigned char m_Field0A;            // +0x0A
+};
+
+template <class T0, class T1> class Method1 : public RegisteredFunction
+{
+public:
+    Method1(void* function);
+    void* m_Field0C;                    // +0x0C  the function this record calls
+};
+}
+
+class ScriptObject;
+
+template <> CScript::Method1<void, ScriptObject* >::Method1(void* function) : RegisteredFunction(1)
+{
+    m_Field0C = function;
+    function = (void*)sub_0041F6C0;          // the return type; the game keeps it in the argument's own slot
+    m_Field09 = sub_00488230((Class_00588760_Type*)&function, 0);
+}
+
+// ============================================================================
 // [VERIFIED] sub_005887F0 (0x005887F0, 101 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -106561,6 +109530,190 @@ int __cdecl sub_005887F0(void)
     }
 L_5D:
     return 0;
+}
+
+// ============================================================================
+// [VERIFIED] sub_00588860 (0x00588860, 103 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Constructor of CScript::Method2<void, ScriptObject*, float >: 2 arguments, function at +0x0C, return-type code at +0x09.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00588860.cpp --va 0x00588860 --bin pc --match '??0?$'
+// bin: pc
+// va: 0x00588860
+// what: Constructor of CScript::Method2<void, ScriptObject*, float >: 2 arguments, function at +0x0C, return-type code at +0x09.
+// unit: CScript::Method2<...>::Method2; the class names are the game's own type information (vtable 0x007497D8)
+// tool: claude-fable-5-2
+
+// A function that stands for a type: it returns its own address, and 0x00488230 turns it into a one-letter code.
+typedef void* (__cdecl* Class_00588860_Type)();
+void* __cdecl sub_0041F6C0();
+unsigned char __cdecl sub_00488230(Class_00588860_Type* type, int a2);
+
+namespace CScript
+{
+class RegisteredFunction
+{
+public:
+    RegisteredFunction(int count);      // 0x00488200
+    virtual ~RegisteredFunction();      // 0x00487F00: this constructor's unwind function goes there
+    int m_Field04;                      // +0x04
+    unsigned char m_Field08;            // +0x08  the number of arguments
+    unsigned char m_Field09;            // +0x09  the return type's code
+    unsigned char m_Field0A;            // +0x0A
+};
+
+template <class T0, class T1, class T2> class Method2 : public RegisteredFunction
+{
+public:
+    Method2(void* function);
+    void* m_Field0C;                    // +0x0C  the function this record calls
+};
+}
+
+class ScriptObject;
+
+template <> CScript::Method2<void, ScriptObject*, float >::Method2(void* function) : RegisteredFunction(2)
+{
+    m_Field0C = function;
+    function = (void*)sub_0041F6C0;          // the return type; the game keeps it in the argument's own slot
+    m_Field09 = sub_00488230((Class_00588860_Type*)&function, 0);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00588900 (0x00588900, 103 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Constructor of CScript::Method3<void, const char*, const char*, float >: 3 arguments, function at +0x0C, return-type code at +0x09.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00588900.cpp --va 0x00588900 --bin pc --match '??0?$'
+// bin: pc
+// va: 0x00588900
+// what: Constructor of CScript::Method3<void, const char*, const char*, float >: 3 arguments, function at +0x0C, return-type code at +0x09.
+// unit: CScript::Method3<...>::Method3; the class names are the game's own type information (vtable 0x007497E0)
+// tool: claude-fable-5-2
+
+// A function that stands for a type: it returns its own address, and 0x00488230 turns it into a one-letter code.
+typedef void* (__cdecl* Class_00588900_Type)();
+void* __cdecl sub_0041F6C0();
+unsigned char __cdecl sub_00488230(Class_00588900_Type* type, int a2);
+
+namespace CScript
+{
+class RegisteredFunction
+{
+public:
+    RegisteredFunction(int count);      // 0x00488200
+    virtual ~RegisteredFunction();      // 0x00487F00: this constructor's unwind function goes there
+    int m_Field04;                      // +0x04
+    unsigned char m_Field08;            // +0x08  the number of arguments
+    unsigned char m_Field09;            // +0x09  the return type's code
+    unsigned char m_Field0A;            // +0x0A
+};
+
+template <class T0, class T1, class T2, class T3> class Method3 : public RegisteredFunction
+{
+public:
+    Method3(void* function);
+    void* m_Field0C;                    // +0x0C  the function this record calls
+};
+}
+
+template <> CScript::Method3<void, const char*, const char*, float >::Method3(void* function) : RegisteredFunction(3)
+{
+    m_Field0C = function;
+    function = (void*)sub_0041F6C0;          // the return type; the game keeps it in the argument's own slot
+    m_Field09 = sub_00488230((Class_00588900_Type*)&function, 0);
+}
+
+// ============================================================================
+// [VERIFIED] sub_005889B0 (0x005889B0, 103 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Constructor of CScript::Method0<ScriptObject* >: base set up for 0 arguments, keeps the function at +0x0C and the return type's code (from 0x00488230) at +0x09.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_005889B0.cpp --va 0x005889B0 --bin pc --match '??0?$'
+// bin: pc
+// va: 0x005889B0
+// what: Constructor of CScript::Method0<ScriptObject* >: base set up for 0 arguments, keeps the function at +0x0C and the return type's code (from 0x00488230) at +0x09.
+// unit: CScript::Method0<...>::Method0; the class names are the game's own type information (vtable 0x007497E8)
+// tool: claude-fable-5-2
+
+// A function that stands for a type: it returns its own address, and 0x00488230 turns it into a one-letter code.
+typedef void* (__cdecl* Class_005889B0_Type)();
+void* __cdecl sub_00447790();
+unsigned char __cdecl sub_00488230(Class_005889B0_Type* type, int a2);
+
+namespace CScript
+{
+class RegisteredFunction
+{
+public:
+    RegisteredFunction(int count);      // 0x00488200
+    virtual ~RegisteredFunction();      // 0x00487F00: this constructor's unwind function goes there
+    int m_Field04;                      // +0x04
+    unsigned char m_Field08;            // +0x08  the number of arguments
+    unsigned char m_Field09;            // +0x09  the return type's code
+    unsigned char m_Field0A;            // +0x0A
+};
+
+template <class T0> class Method0 : public RegisteredFunction
+{
+public:
+    Method0(void* function);
+    void* m_Field0C;                    // +0x0C  the function this record calls
+};
+}
+
+class ScriptObject;
+
+template <> CScript::Method0<ScriptObject* >::Method0(void* function) : RegisteredFunction(0)
+{
+    m_Field0C = function;
+    function = (void*)sub_00447790;          // the return type; the game keeps it in the argument's own slot
+    m_Field09 = sub_00488230((Class_005889B0_Type*)&function, 4);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00588A40 (0x00588A40, 103 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Constructor of CScript::Method3<void, const char*, int, bool >: 3 arguments, function at +0x0C, return-type code at +0x09.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00588A40.cpp --va 0x00588A40 --bin pc --match '??0?$'
+// bin: pc
+// va: 0x00588A40
+// what: Constructor of CScript::Method3<void, const char*, int, bool >: 3 arguments, function at +0x0C, return-type code at +0x09.
+// unit: CScript::Method3<...>::Method3; the class names are the game's own type information (vtable 0x007497F0)
+// tool: claude-fable-5-2
+
+// A function that stands for a type: it returns its own address, and 0x00488230 turns it into a one-letter code.
+typedef void* (__cdecl* Class_00588A40_Type)();
+void* __cdecl sub_0041F6C0();
+unsigned char __cdecl sub_00488230(Class_00588A40_Type* type, int a2);
+
+namespace CScript
+{
+class RegisteredFunction
+{
+public:
+    RegisteredFunction(int count);      // 0x00488200
+    virtual ~RegisteredFunction();      // 0x00487F00: this constructor's unwind function goes there
+    int m_Field04;                      // +0x04
+    unsigned char m_Field08;            // +0x08  the number of arguments
+    unsigned char m_Field09;            // +0x09  the return type's code
+    unsigned char m_Field0A;            // +0x0A
+};
+
+template <class T0, class T1, class T2, class T3> class Method3 : public RegisteredFunction
+{
+public:
+    Method3(void* function);
+    void* m_Field0C;                    // +0x0C  the function this record calls
+};
+}
+
+template <> CScript::Method3<void, const char*, int, bool >::Method3(void* function) : RegisteredFunction(3)
+{
+    m_Field0C = function;
+    function = (void*)sub_0041F6C0;          // the return type; the game keeps it in the argument's own slot
+    m_Field09 = sub_00488230((Class_00588A40_Type*)&function, 0);
 }
 
 // ============================================================================
@@ -107131,6 +110284,100 @@ template <> ConcreteClassRep<DWStreetDealer>::ConcreteClassRep(const char* name,
     m_Field18 = 0;
     m_Field28 = 9;
     sub_00495680(this);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00589BD0 (0x00589BD0, 103 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Constructor of CScript::Function2<void, ScriptObject*, unsigned int >: 2 arguments, function at +0x0C, return-type code at +0x09.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00589BD0.cpp --va 0x00589BD0 --bin pc --match '??0?$'
+// bin: pc
+// va: 0x00589BD0
+// what: Constructor of CScript::Function2<void, ScriptObject*, unsigned int >: 2 arguments, function at +0x0C, return-type code at +0x09.
+// unit: CScript::Function2<...>::Function2; the class names are the game's own type information (vtable 0x00749988)
+// tool: claude-fable-5-2
+
+// A function that stands for a type: it returns its own address, and 0x00488230 turns it into a one-letter code.
+typedef void* (__cdecl* Class_00589BD0_Type)();
+void* __cdecl sub_0041F6C0();
+unsigned char __cdecl sub_00488230(Class_00589BD0_Type* type, int a2);
+
+namespace CScript
+{
+class RegisteredFunction
+{
+public:
+    RegisteredFunction(int count);      // 0x00488200
+    virtual ~RegisteredFunction();      // 0x00487F00: this constructor's unwind function goes there
+    int m_Field04;                      // +0x04
+    unsigned char m_Field08;            // +0x08  the number of arguments
+    unsigned char m_Field09;            // +0x09  the return type's code
+    unsigned char m_Field0A;            // +0x0A
+};
+
+template <class T0, class T1, class T2> class Function2 : public RegisteredFunction
+{
+public:
+    Function2(void* function);
+    void* m_Field0C;                    // +0x0C  the function this record calls
+};
+}
+
+class ScriptObject;
+
+template <> CScript::Function2<void, ScriptObject*, unsigned int >::Function2(void* function) : RegisteredFunction(2)
+{
+    m_Field0C = function;
+    function = (void*)sub_0041F6C0;          // the return type; the game keeps it in the argument's own slot
+    m_Field09 = sub_00488230((Class_00589BD0_Type*)&function, 0);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00589C60 (0x00589C60, 103 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Constructor of CScript::Function3<void, ScriptObject*, unsigned int, bool >: 3 arguments, function at +0x0C, return-type code at +0x09.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00589C60.cpp --va 0x00589C60 --bin pc --match '??0?$'
+// bin: pc
+// va: 0x00589C60
+// what: Constructor of CScript::Function3<void, ScriptObject*, unsigned int, bool >: 3 arguments, function at +0x0C, return-type code at +0x09.
+// unit: CScript::Function3<...>::Function3; the class names are the game's own type information (vtable 0x00749990)
+// tool: claude-fable-5-2
+
+// A function that stands for a type: it returns its own address, and 0x00488230 turns it into a one-letter code.
+typedef void* (__cdecl* Class_00589C60_Type)();
+void* __cdecl sub_0041F6C0();
+unsigned char __cdecl sub_00488230(Class_00589C60_Type* type, int a2);
+
+namespace CScript
+{
+class RegisteredFunction
+{
+public:
+    RegisteredFunction(int count);      // 0x00488200
+    virtual ~RegisteredFunction();      // 0x00487F00: this constructor's unwind function goes there
+    int m_Field04;                      // +0x04
+    unsigned char m_Field08;            // +0x08  the number of arguments
+    unsigned char m_Field09;            // +0x09  the return type's code
+    unsigned char m_Field0A;            // +0x0A
+};
+
+template <class T0, class T1, class T2, class T3> class Function3 : public RegisteredFunction
+{
+public:
+    Function3(void* function);
+    void* m_Field0C;                    // +0x0C  the function this record calls
+};
+}
+
+class ScriptObject;
+
+template <> CScript::Function3<void, ScriptObject*, unsigned int, bool >::Function3(void* function) : RegisteredFunction(3)
+{
+    m_Field0C = function;
+    function = (void*)sub_0041F6C0;          // the return type; the game keeps it in the argument's own slot
+    m_Field09 = sub_00488230((Class_00589C60_Type*)&function, 0);
 }
 
 // ============================================================================
@@ -108741,6 +111988,50 @@ void* Class_0058E820::sub_0058E820()
 }
 
 // ============================================================================
+// [VERIFIED] sub_0058E900 (0x0058E900, 84 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Constructor of NISCharacterDamageAction: base fight action, then keeps and takes hold of the object given at +0x08.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0058E900.cpp --va 0x0058E900 --bin pc --match '??0NISCharacterDamageAction@'
+// bin: pc
+// va: 0x0058E900
+// what: Constructor of NISCharacterDamageAction: base fight action, then keeps and takes hold of the object given at +0x08.
+// unit: NISCharacterDamageAction::NISCharacterDamageAction; the class names are the game's own type information (vtable 0x00749CF4)
+// tool: claude-fable-5-2
+
+// What +0x08 points at: its first virtual function takes hold of it.
+class Class_0058E900_Held
+{
+public:
+    virtual void vfunc_00();
+};
+
+class FightAction
+{
+public:
+    FightAction();                  // 0x00434950
+    virtual ~FightAction();         // 0x00434970: this constructor's unwind function goes there
+    int m_Field04;                  // +0x04
+};
+
+class NISCharacterDamageAction : public ::FightAction
+{
+public:
+    NISCharacterDamageAction(::Class_0058E900_Held* object, int a2);
+    ::Class_0058E900_Held* m_Field08;      // +0x08
+};
+
+NISCharacterDamageAction::NISCharacterDamageAction(::Class_0058E900_Held* object, int a2)
+{
+    m_Field08 = 0;
+    if (object)
+    {
+        m_Field08 = object;
+        object->vfunc_00();
+    }
+}
+
+// ============================================================================
 // [VERIFIED] sub_0058E960 (0x0058E960, 93 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Destructor of NISCharacterDamageAction: releases the object at +0x08 (virtual function 1), clears the pointer, then the destructor of its base FightAction.
@@ -108780,6 +112071,50 @@ NISCharacterDamageAction::~NISCharacterDamageAction()
     {
         m_Field08->vfunc_01();
         m_Field08 = 0;
+    }
+}
+
+// ============================================================================
+// [VERIFIED] sub_0058E9C0 (0x0058E9C0, 84 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Constructor of NISVehiclePropertyAction: base fight action, then keeps and takes hold of the object given at +0x08.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0058E9C0.cpp --va 0x0058E9C0 --bin pc --match '??0NISVehiclePropertyAction@'
+// bin: pc
+// va: 0x0058E9C0
+// what: Constructor of NISVehiclePropertyAction: base fight action, then keeps and takes hold of the object given at +0x08.
+// unit: NISVehiclePropertyAction::NISVehiclePropertyAction; the class names are the game's own type information (vtable 0x00749D34)
+// tool: claude-fable-5-2
+
+// What +0x08 points at: its first virtual function takes hold of it.
+class Class_0058E9C0_Held
+{
+public:
+    virtual void vfunc_00();
+};
+
+class FightAction
+{
+public:
+    FightAction();                  // 0x00434950
+    virtual ~FightAction();         // 0x00434970: this constructor's unwind function goes there
+    int m_Field04;                  // +0x04
+};
+
+class NISVehiclePropertyAction : public ::FightAction
+{
+public:
+    NISVehiclePropertyAction(::Class_0058E9C0_Held* object, int a2);
+    ::Class_0058E9C0_Held* m_Field08;      // +0x08
+};
+
+NISVehiclePropertyAction::NISVehiclePropertyAction(::Class_0058E9C0_Held* object, int a2)
+{
+    m_Field08 = 0;
+    if (object)
+    {
+        m_Field08 = object;
+        object->vfunc_00();
     }
 }
 
@@ -108870,6 +112205,50 @@ NISFadeAction::~NISFadeAction()
 }
 
 // ============================================================================
+// [VERIFIED] sub_0058ED30 (0x0058ED30, 84 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Constructor of NISCharacterEffectAction: base fight action, then keeps and takes hold of the object given at +0x08.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0058ED30.cpp --va 0x0058ED30 --bin pc --match '??0NISCharacterEffectAction@'
+// bin: pc
+// va: 0x0058ED30
+// what: Constructor of NISCharacterEffectAction: base fight action, then keeps and takes hold of the object given at +0x08.
+// unit: NISCharacterEffectAction::NISCharacterEffectAction; the class names are the game's own type information (vtable 0x00749DB4)
+// tool: claude-fable-5-2
+
+// What +0x08 points at: its first virtual function takes hold of it.
+class Class_0058ED30_Held
+{
+public:
+    virtual void vfunc_00();
+};
+
+class FightAction
+{
+public:
+    FightAction();                  // 0x00434950
+    virtual ~FightAction();         // 0x00434970: this constructor's unwind function goes there
+    int m_Field04;                  // +0x04
+};
+
+class NISCharacterEffectAction : public ::FightAction
+{
+public:
+    NISCharacterEffectAction(::Class_0058ED30_Held* object, int a2);
+    ::Class_0058ED30_Held* m_Field08;      // +0x08
+};
+
+NISCharacterEffectAction::NISCharacterEffectAction(::Class_0058ED30_Held* object, int a2)
+{
+    m_Field08 = 0;
+    if (object)
+    {
+        m_Field08 = object;
+        object->vfunc_00();
+    }
+}
+
+// ============================================================================
 // [VERIFIED] sub_0058ED90 (0x0058ED90, 93 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Destructor of NISCharacterEffectAction: releases the object at +0x08 (virtual function 1), clears the pointer, then the destructor of its base FightAction.
@@ -108909,6 +112288,50 @@ NISCharacterEffectAction::~NISCharacterEffectAction()
     {
         m_Field08->vfunc_01();
         m_Field08 = 0;
+    }
+}
+
+// ============================================================================
+// [VERIFIED] sub_0058EDF0 (0x0058EDF0, 84 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Constructor of NISCharacterAttachAction: base fight action, then keeps and takes hold of the object given at +0x08.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0058EDF0.cpp --va 0x0058EDF0 --bin pc --match '??0NISCharacterAttachAction@'
+// bin: pc
+// va: 0x0058EDF0
+// what: Constructor of NISCharacterAttachAction: base fight action, then keeps and takes hold of the object given at +0x08.
+// unit: NISCharacterAttachAction::NISCharacterAttachAction; the class names are the game's own type information (vtable 0x00749DF4)
+// tool: claude-fable-5-2
+
+// What +0x08 points at: its first virtual function takes hold of it.
+class Class_0058EDF0_Held
+{
+public:
+    virtual void vfunc_00();
+};
+
+class FightAction
+{
+public:
+    FightAction();                  // 0x00434950
+    virtual ~FightAction();         // 0x00434970: this constructor's unwind function goes there
+    int m_Field04;                  // +0x04
+};
+
+class NISCharacterAttachAction : public ::FightAction
+{
+public:
+    NISCharacterAttachAction(::Class_0058EDF0_Held* object, int a2);
+    ::Class_0058EDF0_Held* m_Field08;      // +0x08
+};
+
+NISCharacterAttachAction::NISCharacterAttachAction(::Class_0058EDF0_Held* object, int a2)
+{
+    m_Field08 = 0;
+    if (object)
+    {
+        m_Field08 = object;
+        object->vfunc_00();
     }
 }
 
@@ -108956,6 +112379,50 @@ NISCharacterAttachAction::~NISCharacterAttachAction()
 }
 
 // ============================================================================
+// [VERIFIED] sub_0058EEB0 (0x0058EEB0, 84 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Constructor of NISStatePropSpawnAction: base fight action, then keeps and takes hold of the object given at +0x08.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0058EEB0.cpp --va 0x0058EEB0 --bin pc --match '??0NISStatePropSpawnAction@'
+// bin: pc
+// va: 0x0058EEB0
+// what: Constructor of NISStatePropSpawnAction: base fight action, then keeps and takes hold of the object given at +0x08.
+// unit: NISStatePropSpawnAction::NISStatePropSpawnAction; the class names are the game's own type information (vtable 0x00749E34)
+// tool: claude-fable-5-2
+
+// What +0x08 points at: its first virtual function takes hold of it.
+class Class_0058EEB0_Held
+{
+public:
+    virtual void vfunc_00();
+};
+
+class FightAction
+{
+public:
+    FightAction();                  // 0x00434950
+    virtual ~FightAction();         // 0x00434970: this constructor's unwind function goes there
+    int m_Field04;                  // +0x04
+};
+
+class NISStatePropSpawnAction : public ::FightAction
+{
+public:
+    NISStatePropSpawnAction(::Class_0058EEB0_Held* object, int a2);
+    ::Class_0058EEB0_Held* m_Field08;      // +0x08
+};
+
+NISStatePropSpawnAction::NISStatePropSpawnAction(::Class_0058EEB0_Held* object, int a2)
+{
+    m_Field08 = 0;
+    if (object)
+    {
+        m_Field08 = object;
+        object->vfunc_00();
+    }
+}
+
+// ============================================================================
 // [VERIFIED] sub_0058EF10 (0x0058EF10, 93 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Destructor of NISStatePropSpawnAction: releases the object at +0x08 (virtual function 1), clears the pointer, then the destructor of its base FightAction.
@@ -108995,6 +112462,50 @@ NISStatePropSpawnAction::~NISStatePropSpawnAction()
     {
         m_Field08->vfunc_01();
         m_Field08 = 0;
+    }
+}
+
+// ============================================================================
+// [VERIFIED] sub_0058F0E0 (0x0058F0E0, 84 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Constructor of NISStatePropStateAction: base fight action, then keeps and takes hold of the object given at +0x08.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0058F0E0.cpp --va 0x0058F0E0 --bin pc --match '??0NISStatePropStateAction@'
+// bin: pc
+// va: 0x0058F0E0
+// what: Constructor of NISStatePropStateAction: base fight action, then keeps and takes hold of the object given at +0x08.
+// unit: NISStatePropStateAction::NISStatePropStateAction; the class names are the game's own type information (vtable 0x00749E7C)
+// tool: claude-fable-5-2
+
+// What +0x08 points at: its first virtual function takes hold of it.
+class Class_0058F0E0_Held
+{
+public:
+    virtual void vfunc_00();
+};
+
+class FightAction
+{
+public:
+    FightAction();                  // 0x00434950
+    virtual ~FightAction();         // 0x00434970: this constructor's unwind function goes there
+    int m_Field04;                  // +0x04
+};
+
+class NISStatePropStateAction : public ::FightAction
+{
+public:
+    NISStatePropStateAction(::Class_0058F0E0_Held* object, int a2);
+    ::Class_0058F0E0_Held* m_Field08;      // +0x08
+};
+
+NISStatePropStateAction::NISStatePropStateAction(::Class_0058F0E0_Held* object, int a2)
+{
+    m_Field08 = 0;
+    if (object)
+    {
+        m_Field08 = object;
+        object->vfunc_00();
     }
 }
 
@@ -109042,6 +112553,50 @@ NISStatePropStateAction::~NISStatePropStateAction()
 }
 
 // ============================================================================
+// [VERIFIED] sub_0058F220 (0x0058F220, 84 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Constructor of NISCharacterVisibilityAction: base fight action, then keeps and takes hold of the object given at +0x08.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0058F220.cpp --va 0x0058F220 --bin pc --match '??0NISCharacterVisibilityAction@'
+// bin: pc
+// va: 0x0058F220
+// what: Constructor of NISCharacterVisibilityAction: base fight action, then keeps and takes hold of the object given at +0x08.
+// unit: NISCharacterVisibilityAction::NISCharacterVisibilityAction; the class names are the game's own type information (vtable 0x00749EBC)
+// tool: claude-fable-5-2
+
+// What +0x08 points at: its first virtual function takes hold of it.
+class Class_0058F220_Held
+{
+public:
+    virtual void vfunc_00();
+};
+
+class FightAction
+{
+public:
+    FightAction();                  // 0x00434950
+    virtual ~FightAction();         // 0x00434970: this constructor's unwind function goes there
+    int m_Field04;                  // +0x04
+};
+
+class NISCharacterVisibilityAction : public ::FightAction
+{
+public:
+    NISCharacterVisibilityAction(::Class_0058F220_Held* object, int a2);
+    ::Class_0058F220_Held* m_Field08;      // +0x08
+};
+
+NISCharacterVisibilityAction::NISCharacterVisibilityAction(::Class_0058F220_Held* object, int a2)
+{
+    m_Field08 = 0;
+    if (object)
+    {
+        m_Field08 = object;
+        object->vfunc_00();
+    }
+}
+
+// ============================================================================
 // [VERIFIED] sub_0058F280 (0x0058F280, 93 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Destructor of NISCharacterVisibilityAction: releases the object at +0x08 (virtual function 1), clears the pointer, then the destructor of its base FightAction.
@@ -109081,6 +112636,50 @@ NISCharacterVisibilityAction::~NISCharacterVisibilityAction()
     {
         m_Field08->vfunc_01();
         m_Field08 = 0;
+    }
+}
+
+// ============================================================================
+// [VERIFIED] sub_0058F370 (0x0058F370, 84 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Constructor of NISWeaponAttachAction: base fight action, then keeps and takes hold of the object given at +0x08.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0058F370.cpp --va 0x0058F370 --bin pc --match '??0NISWeaponAttachAction@'
+// bin: pc
+// va: 0x0058F370
+// what: Constructor of NISWeaponAttachAction: base fight action, then keeps and takes hold of the object given at +0x08.
+// unit: NISWeaponAttachAction::NISWeaponAttachAction; the class names are the game's own type information (vtable 0x00749EFC)
+// tool: claude-fable-5-2
+
+// What +0x08 points at: its first virtual function takes hold of it.
+class Class_0058F370_Held
+{
+public:
+    virtual void vfunc_00();
+};
+
+class FightAction
+{
+public:
+    FightAction();                  // 0x00434950
+    virtual ~FightAction();         // 0x00434970: this constructor's unwind function goes there
+    int m_Field04;                  // +0x04
+};
+
+class NISWeaponAttachAction : public ::FightAction
+{
+public:
+    NISWeaponAttachAction(::Class_0058F370_Held* object, int a2);
+    ::Class_0058F370_Held* m_Field08;      // +0x08
+};
+
+NISWeaponAttachAction::NISWeaponAttachAction(::Class_0058F370_Held* object, int a2)
+{
+    m_Field08 = 0;
+    if (object)
+    {
+        m_Field08 = object;
+        object->vfunc_00();
     }
 }
 
@@ -109128,6 +112727,50 @@ NISWeaponFireAction::~NISWeaponFireAction()
 }
 
 // ============================================================================
+// [VERIFIED] sub_0058F740 (0x0058F740, 84 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Constructor of NISRenderableAction: base fight action, then keeps and takes hold of the object given at +0x08.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0058F740.cpp --va 0x0058F740 --bin pc --match '??0NISRenderableAction@'
+// bin: pc
+// va: 0x0058F740
+// what: Constructor of NISRenderableAction: base fight action, then keeps and takes hold of the object given at +0x08.
+// unit: NISRenderableAction::NISRenderableAction; the class names are the game's own type information (vtable 0x00749F7C)
+// tool: claude-fable-5-2
+
+// What +0x08 points at: its first virtual function takes hold of it.
+class Class_0058F740_Held
+{
+public:
+    virtual void vfunc_00();
+};
+
+class FightAction
+{
+public:
+    FightAction();                  // 0x00434950
+    virtual ~FightAction();         // 0x00434970: this constructor's unwind function goes there
+    int m_Field04;                  // +0x04
+};
+
+class NISRenderableAction : public ::FightAction
+{
+public:
+    NISRenderableAction(::Class_0058F740_Held* object, int a2);
+    ::Class_0058F740_Held* m_Field08;      // +0x08
+};
+
+NISRenderableAction::NISRenderableAction(::Class_0058F740_Held* object, int a2)
+{
+    m_Field08 = 0;
+    if (object)
+    {
+        m_Field08 = object;
+        object->vfunc_00();
+    }
+}
+
+// ============================================================================
 // [VERIFIED] sub_0058F7A0 (0x0058F7A0, 93 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Destructor of NISRenderableAction: releases the object at +0x08 (virtual function 1), clears the pointer, then the destructor of its base FightAction.
@@ -109171,6 +112814,50 @@ NISRenderableAction::~NISRenderableAction()
 }
 
 // ============================================================================
+// [VERIFIED] sub_0058F930 (0x0058F930, 84 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Constructor of NISActivateVehicleAction: base fight action, then keeps and takes hold of the object given at +0x08.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0058F930.cpp --va 0x0058F930 --bin pc --match '??0NISActivateVehicleAction@'
+// bin: pc
+// va: 0x0058F930
+// what: Constructor of NISActivateVehicleAction: base fight action, then keeps and takes hold of the object given at +0x08.
+// unit: NISActivateVehicleAction::NISActivateVehicleAction; the class names are the game's own type information (vtable 0x0074A00C)
+// tool: claude-fable-5-2
+
+// What +0x08 points at: its first virtual function takes hold of it.
+class Class_0058F930_Held
+{
+public:
+    virtual void vfunc_00();
+};
+
+class FightAction
+{
+public:
+    FightAction();                  // 0x00434950
+    virtual ~FightAction();         // 0x00434970: this constructor's unwind function goes there
+    int m_Field04;                  // +0x04
+};
+
+class NISActivateVehicleAction : public ::FightAction
+{
+public:
+    NISActivateVehicleAction(::Class_0058F930_Held* object, int a2);
+    ::Class_0058F930_Held* m_Field08;      // +0x08
+};
+
+NISActivateVehicleAction::NISActivateVehicleAction(::Class_0058F930_Held* object, int a2)
+{
+    m_Field08 = 0;
+    if (object)
+    {
+        m_Field08 = object;
+        object->vfunc_00();
+    }
+}
+
+// ============================================================================
 // [VERIFIED] sub_0058F990 (0x0058F990, 93 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Destructor of NISActivateVehicleAction: releases the object at +0x08 (virtual function 1), clears the pointer, then the destructor of its base FightAction.
@@ -109210,6 +112897,50 @@ NISActivateVehicleAction::~NISActivateVehicleAction()
     {
         m_Field08->vfunc_01();
         m_Field08 = 0;
+    }
+}
+
+// ============================================================================
+// [VERIFIED] sub_0058FA30 (0x0058FA30, 84 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Constructor of NISObjectPositionAction: base fight action, then keeps and takes hold of the object given at +0x08.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0058FA30.cpp --va 0x0058FA30 --bin pc --match '??0NISObjectPositionAction@'
+// bin: pc
+// va: 0x0058FA30
+// what: Constructor of NISObjectPositionAction: base fight action, then keeps and takes hold of the object given at +0x08.
+// unit: NISObjectPositionAction::NISObjectPositionAction; the class names are the game's own type information (vtable 0x0074A04C)
+// tool: claude-fable-5-2
+
+// What +0x08 points at: its first virtual function takes hold of it.
+class Class_0058FA30_Held
+{
+public:
+    virtual void vfunc_00();
+};
+
+class FightAction
+{
+public:
+    FightAction();                  // 0x00434950
+    virtual ~FightAction();         // 0x00434970: this constructor's unwind function goes there
+    int m_Field04;                  // +0x04
+};
+
+class NISObjectPositionAction : public ::FightAction
+{
+public:
+    NISObjectPositionAction(::Class_0058FA30_Held* object, int a2);
+    ::Class_0058FA30_Held* m_Field08;      // +0x08
+};
+
+NISObjectPositionAction::NISObjectPositionAction(::Class_0058FA30_Held* object, int a2)
+{
+    m_Field08 = 0;
+    if (object)
+    {
+        m_Field08 = object;
+        object->vfunc_00();
     }
 }
 
@@ -129780,6 +133511,51 @@ template <> ConcreteClassRep<MissionStage>::ConcreteClassRep(const char* name, i
 }
 
 // ============================================================================
+// [VERIFIED] sub_005DFBF0 (0x005DFBF0, 103 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Constructor of CScript::Method0<char* >: base set up for 0 arguments, keeps the function at +0x0C and the return type's code (from 0x00488230) at +0x09.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_005DFBF0.cpp --va 0x005DFBF0 --bin pc --match '??0?$'
+// bin: pc
+// va: 0x005DFBF0
+// what: Constructor of CScript::Method0<char* >: base set up for 0 arguments, keeps the function at +0x0C and the return type's code (from 0x00488230) at +0x09.
+// unit: CScript::Method0<...>::Method0; the class names are the game's own type information (vtable 0x00757460)
+// tool: claude-fable-5-2
+
+// A function that stands for a type: it returns its own address, and 0x00488230 turns it into a one-letter code.
+typedef void* (__cdecl* Class_005DFBF0_Type)();
+void* __cdecl sub_00488000();
+unsigned char __cdecl sub_00488230(Class_005DFBF0_Type* type, int a2);
+
+namespace CScript
+{
+class RegisteredFunction
+{
+public:
+    RegisteredFunction(int count);      // 0x00488200
+    virtual ~RegisteredFunction();      // 0x00487F00: this constructor's unwind function goes there
+    int m_Field04;                      // +0x04
+    unsigned char m_Field08;            // +0x08  the number of arguments
+    unsigned char m_Field09;            // +0x09  the return type's code
+    unsigned char m_Field0A;            // +0x0A
+};
+
+template <class T0> class Method0 : public RegisteredFunction
+{
+public:
+    Method0(void* function);
+    void* m_Field0C;                    // +0x0C  the function this record calls
+};
+}
+
+template <> CScript::Method0<char* >::Method0(void* function) : RegisteredFunction(0)
+{
+    m_Field0C = function;
+    function = (void*)sub_00488000;          // the return type; the game keeps it in the argument's own slot
+    m_Field09 = sub_00488230((Class_005DFBF0_Type*)&function, 4);
+}
+
+// ============================================================================
 // [VERIFIED] sub_005DFF30 (0x005DFF30, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -135001,6 +138777,51 @@ template <> ConcreteClassRep<SoundPoiObject>::ConcreteClassRep(const char* name,
     m_Field18 = 0;
     m_Field28 = 9;
     sub_00495680(this);
+}
+
+// ============================================================================
+// [VERIFIED] sub_005F0140 (0x005F0140, 103 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Constructor of CScript::Function1<int, bool >: base set up for 1 argument, keeps the function at +0x0C and the return type's code (from 0x00488230) at +0x09.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_005F0140.cpp --va 0x005F0140 --bin pc --match '??0?$'
+// bin: pc
+// va: 0x005F0140
+// what: Constructor of CScript::Function1<int, bool >: base set up for 1 argument, keeps the function at +0x0C and the return type's code (from 0x00488230) at +0x09.
+// unit: CScript::Function1<...>::Function1; the class names are the game's own type information (vtable 0x0075AF38)
+// tool: claude-fable-5-2
+
+// A function that stands for a type: it returns its own address, and 0x00488230 turns it into a one-letter code.
+typedef void* (__cdecl* Class_005F0140_Type)();
+void* __cdecl sub_00446640();
+unsigned char __cdecl sub_00488230(Class_005F0140_Type* type, int a2);
+
+namespace CScript
+{
+class RegisteredFunction
+{
+public:
+    RegisteredFunction(int count);      // 0x00488200
+    virtual ~RegisteredFunction();      // 0x00487F00: this constructor's unwind function goes there
+    int m_Field04;                      // +0x04
+    unsigned char m_Field08;            // +0x08  the number of arguments
+    unsigned char m_Field09;            // +0x09  the return type's code
+    unsigned char m_Field0A;            // +0x0A
+};
+
+template <class T0, class T1> class Function1 : public RegisteredFunction
+{
+public:
+    Function1(void* function);
+    void* m_Field0C;                    // +0x0C  the function this record calls
+};
+}
+
+template <> CScript::Function1<int, bool >::Function1(void* function) : RegisteredFunction(1)
+{
+    m_Field0C = function;
+    function = (void*)sub_00446640;          // the return type; the game keeps it in the argument's own slot
+    m_Field09 = sub_00488230((Class_005F0140_Type*)&function, 4);
 }
 
 // ============================================================================
@@ -140367,6 +144188,51 @@ template <> ConcreteClassRep<SpawnTriggerObject>::ConcreteClassRep(const char* n
 }
 
 // ============================================================================
+// [VERIFIED] sub_00601BD0 (0x00601BD0, 103 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Constructor of CScript::Method5<void, int, int, int, int, int >: 5 arguments, function at +0x0C, return-type code at +0x09.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00601BD0.cpp --va 0x00601BD0 --bin pc --match '??0?$'
+// bin: pc
+// va: 0x00601BD0
+// what: Constructor of CScript::Method5<void, int, int, int, int, int >: 5 arguments, function at +0x0C, return-type code at +0x09.
+// unit: CScript::Method5<...>::Method5; the class names are the game's own type information (vtable 0x0075CBA0)
+// tool: claude-fable-5-2
+
+// A function that stands for a type: it returns its own address, and 0x00488230 turns it into a one-letter code.
+typedef void* (__cdecl* Class_00601BD0_Type)();
+void* __cdecl sub_0041F6C0();
+unsigned char __cdecl sub_00488230(Class_00601BD0_Type* type, int a2);
+
+namespace CScript
+{
+class RegisteredFunction
+{
+public:
+    RegisteredFunction(int count);      // 0x00488200
+    virtual ~RegisteredFunction();      // 0x00487F00: this constructor's unwind function goes there
+    int m_Field04;                      // +0x04
+    unsigned char m_Field08;            // +0x08  the number of arguments
+    unsigned char m_Field09;            // +0x09  the return type's code
+    unsigned char m_Field0A;            // +0x0A
+};
+
+template <class T0, class T1, class T2, class T3, class T4, class T5> class Method5 : public RegisteredFunction
+{
+public:
+    Method5(void* function);
+    void* m_Field0C;                    // +0x0C  the function this record calls
+};
+}
+
+template <> CScript::Method5<void, int, int, int, int, int >::Method5(void* function) : RegisteredFunction(5)
+{
+    m_Field0C = function;
+    function = (void*)sub_0041F6C0;          // the return type; the game keeps it in the argument's own slot
+    m_Field09 = sub_00488230((Class_00601BD0_Type*)&function, 0);
+}
+
+// ============================================================================
 // [VERIFIED] sub_00602420 (0x00602420, 31 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Returns whether its second argument is non-zero and equals the entry with the given index in the array at +0x90.
@@ -141787,6 +145653,51 @@ template <> ConcreteClassRep<GameObjectMover>::ConcreteClassRep(const char* name
     m_Field18 = 0;
     m_Field28 = 9;
     sub_00495680(this);
+}
+
+// ============================================================================
+// [VERIFIED] sub_006082E0 (0x006082E0, 103 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Constructor of CScript::Method3<void, const char*, bool, bool >: 3 arguments, function at +0x0C, return-type code at +0x09.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_006082E0.cpp --va 0x006082E0 --bin pc --match '??0?$'
+// bin: pc
+// va: 0x006082E0
+// what: Constructor of CScript::Method3<void, const char*, bool, bool >: 3 arguments, function at +0x0C, return-type code at +0x09.
+// unit: CScript::Method3<...>::Method3; the class names are the game's own type information (vtable 0x0075DCE8)
+// tool: claude-fable-5-2
+
+// A function that stands for a type: it returns its own address, and 0x00488230 turns it into a one-letter code.
+typedef void* (__cdecl* Class_006082E0_Type)();
+void* __cdecl sub_0041F6C0();
+unsigned char __cdecl sub_00488230(Class_006082E0_Type* type, int a2);
+
+namespace CScript
+{
+class RegisteredFunction
+{
+public:
+    RegisteredFunction(int count);      // 0x00488200
+    virtual ~RegisteredFunction();      // 0x00487F00: this constructor's unwind function goes there
+    int m_Field04;                      // +0x04
+    unsigned char m_Field08;            // +0x08  the number of arguments
+    unsigned char m_Field09;            // +0x09  the return type's code
+    unsigned char m_Field0A;            // +0x0A
+};
+
+template <class T0, class T1, class T2, class T3> class Method3 : public RegisteredFunction
+{
+public:
+    Method3(void* function);
+    void* m_Field0C;                    // +0x0C  the function this record calls
+};
+}
+
+template <> CScript::Method3<void, const char*, bool, bool >::Method3(void* function) : RegisteredFunction(3)
+{
+    m_Field0C = function;
+    function = (void*)sub_0041F6C0;          // the return type; the game keeps it in the argument's own slot
+    m_Field09 = sub_00488230((Class_006082E0_Type*)&function, 0);
 }
 
 // ============================================================================
@@ -163960,6 +167871,101 @@ template <> ConcreteClassRep<VehicleObject>::ConcreteClassRep(const char* name, 
 }
 
 // ============================================================================
+// [VERIFIED] sub_00635A70 (0x00635A70, 103 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Constructor of CScript::Method4<ScriptObject*, int, const char*, const char*, float >: 4 arguments, function at +0x0C, return-type code at +0x09.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00635A70.cpp --va 0x00635A70 --bin pc --match '??0?$'
+// bin: pc
+// va: 0x00635A70
+// what: Constructor of CScript::Method4<ScriptObject*, int, const char*, const char*, float >: 4 arguments, function at +0x0C, return-type code at +0x09.
+// unit: CScript::Method4<...>::Method4; the class names are the game's own type information (vtable 0x00764308)
+// tool: claude-fable-5-2
+
+// A function that stands for a type: it returns its own address, and 0x00488230 turns it into a one-letter code.
+typedef void* (__cdecl* Class_00635A70_Type)();
+void* __cdecl sub_00447790();
+unsigned char __cdecl sub_00488230(Class_00635A70_Type* type, int a2);
+
+namespace CScript
+{
+class RegisteredFunction
+{
+public:
+    RegisteredFunction(int count);      // 0x00488200
+    virtual ~RegisteredFunction();      // 0x00487F00: this constructor's unwind function goes there
+    int m_Field04;                      // +0x04
+    unsigned char m_Field08;            // +0x08  the number of arguments
+    unsigned char m_Field09;            // +0x09  the return type's code
+    unsigned char m_Field0A;            // +0x0A
+};
+
+template <class T0, class T1, class T2, class T3, class T4> class Method4 : public RegisteredFunction
+{
+public:
+    Method4(void* function);
+    void* m_Field0C;                    // +0x0C  the function this record calls
+};
+}
+
+class ScriptObject;
+
+template <> CScript::Method4<ScriptObject*, int, const char*, const char*, float >::Method4(void* function) : RegisteredFunction(4)
+{
+    m_Field0C = function;
+    function = (void*)sub_00447790;          // the return type; the game keeps it in the argument's own slot
+    m_Field09 = sub_00488230((Class_00635A70_Type*)&function, 4);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00635B40 (0x00635B40, 103 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Constructor of a script function record (Method5): 5 arguments, function at +0x0C, return-type code at +0x09.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00635B40.cpp --va 0x00635B40 --bin pc --match '??0?$'
+// bin: pc
+// va: 0x00635B40
+// what: Constructor of a script function record (Method5): 5 arguments, function at +0x0C, return-type code at +0x09.
+// unit: CScript::Method5<...>::Method5; the class names are the game's own type information (vtable 0x00764310)
+// tool: claude-fable-5-2
+
+// A function that stands for a type: it returns its own address, and 0x00488230 turns it into a one-letter code.
+typedef void* (__cdecl* Class_00635B40_Type)();
+void* __cdecl sub_00447790();
+unsigned char __cdecl sub_00488230(Class_00635B40_Type* type, int a2);
+
+namespace CScript
+{
+class RegisteredFunction
+{
+public:
+    RegisteredFunction(int count);      // 0x00488200
+    virtual ~RegisteredFunction();      // 0x00487F00: this constructor's unwind function goes there
+    int m_Field04;                      // +0x04
+    unsigned char m_Field08;            // +0x08  the number of arguments
+    unsigned char m_Field09;            // +0x09  the return type's code
+    unsigned char m_Field0A;            // +0x0A
+};
+
+template <class T0, class T1, class T2, class T3, class T4, class T5> class Method5 : public RegisteredFunction
+{
+public:
+    Method5(void* function);
+    void* m_Field0C;                    // +0x0C  the function this record calls
+};
+}
+
+class ScriptObject;
+namespace math { class Vector; }
+
+template <> CScript::Method5<ScriptObject*, math::Vector, const char*, const char*, float, float >::Method5(void* function) : RegisteredFunction(5)
+{
+    m_Field0C = function;
+    function = (void*)sub_00447790;          // the return type; the game keeps it in the argument's own slot
+    m_Field09 = sub_00488230((Class_00635B40_Type*)&function, 4);
+}
+
+// ============================================================================
 // [VERIFIED] sub_00636130 (0x00636130, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for TrafficCar: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
@@ -167840,6 +171846,51 @@ template <> ConcreteClassRep<AddressManager>::ConcreteClassRep(const char* name,
     m_Field18 = 0;
     m_Field28 = 9;
     sub_00495680(this);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00641D70 (0x00641D70, 103 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Constructor of CScript::Method1<int, const char* >: 1 argument, function at +0x0C, return-type code at +0x09.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00641D70.cpp --va 0x00641D70 --bin pc --match '??0?$'
+// bin: pc
+// va: 0x00641D70
+// what: Constructor of CScript::Method1<int, const char* >: 1 argument, function at +0x0C, return-type code at +0x09.
+// unit: CScript::Method1<...>::Method1; the class names are the game's own type information (vtable 0x00765CC0)
+// tool: claude-fable-5-2
+
+// A function that stands for a type: it returns its own address, and 0x00488230 turns it into a one-letter code.
+typedef void* (__cdecl* Class_00641D70_Type)();
+void* __cdecl sub_00446640();
+unsigned char __cdecl sub_00488230(Class_00641D70_Type* type, int a2);
+
+namespace CScript
+{
+class RegisteredFunction
+{
+public:
+    RegisteredFunction(int count);      // 0x00488200
+    virtual ~RegisteredFunction();      // 0x00487F00: this constructor's unwind function goes there
+    int m_Field04;                      // +0x04
+    unsigned char m_Field08;            // +0x08  the number of arguments
+    unsigned char m_Field09;            // +0x09  the return type's code
+    unsigned char m_Field0A;            // +0x0A
+};
+
+template <class T0, class T1> class Method1 : public RegisteredFunction
+{
+public:
+    Method1(void* function);
+    void* m_Field0C;                    // +0x0C  the function this record calls
+};
+}
+
+template <> CScript::Method1<int, const char* >::Method1(void* function) : RegisteredFunction(1)
+{
+    m_Field0C = function;
+    function = (void*)sub_00446640;          // the return type; the game keeps it in the argument's own slot
+    m_Field09 = sub_00488230((Class_00641D70_Type*)&function, 4);
 }
 
 // ============================================================================
