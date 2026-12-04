@@ -1930,6 +1930,11 @@
       "by": "the compiler's own run-time library (libcmt.lib of Visual C++ .NET 2003, the project's compiler)",
       "why": "The same 117 bytes as __ftol2 in that library's ftol2 object, which has no addresses to fill in; the compiler calls it for a float-to-integer conversion."
     },
+    "pc:0x00702C40": {
+      "name": "_aulldiv",
+      "by": "the compiler's own run-time library (libcmt.lib of Visual C++ .NET 2003, the project's compiler)",
+      "why": "The same 104 bytes as __aulldiv in that library's ulldiv object, which has no addresses to fill in; the compiler calls it to divide one unsigned 64-bit number by another."
+    },
     "pc:0x00703540": {
       "name": "pure3d::d3dDevice::NewShader",
       "by": "hnr-src-2003: the 2003 Hit & Run reference pack (reader: Claude for RRutherrfordd), checked against the PC 1.00.2 code",
