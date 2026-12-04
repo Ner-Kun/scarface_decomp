@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/pddiBaseContext.cpp (15 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/pddiBaseContext.cpp (17 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 15 of 20 functions matched (75.00%). NOT COMPLETE YET.
-// The 5 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 17 of 20 functions matched (85.00%). NOT COMPLETE YET.
+// The 3 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -679,6 +679,75 @@ public:
 void Class_00659D30::sub_00659D30(bool value)
 {
     m_Field158->m_Field04 = value;
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::pddiBaseContext::vfunc_100 (0x00659EA0, 24 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Base context: returns the one extension object it has (the global at 0x007F04FC) for extension 0x100, else null.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00659EA0.cpp --va 0x00659EA0 --bin pc
+// bin: pc
+// va: 0x00659EA0
+// what: Base context: returns the one extension object it has (the global at 0x007F04FC) for extension 0x100, else null.
+// unit: the 2003 engine's pure3d library
+// how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
+// tool: claude-opus-5-5
+
+// hnr-src-2003: the 2003 engine declares this function as `virtual pddiExtension * __thiscall pddiBaseContext::GetExtension(unsigned int)`.
+
+extern "C" char DAT_007F04FC[];
+
+namespace pure3d {
+class pddiExtension;
+class pddiBaseContext
+{
+public:
+    virtual pddiExtension* GetExtension(unsigned int extension);
+};
+
+pddiExtension* pddiBaseContext::GetExtension(unsigned int extension)
+{
+    switch (extension)
+    {
+    case 0x100:
+        return (pddiExtension*)DAT_007F04FC;
+    }
+    return 0;
+}
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::pddiBaseContext::vfunc_101 (0x00659EC0, 14 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Base context: says whether an extension is supported; only extension 0x100 is.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00659EC0.cpp --va 0x00659EC0 --bin pc
+// bin: pc
+// va: 0x00659EC0
+// what: Base context: says whether an extension is supported; only extension 0x100 is.
+// unit: the 2003 engine's pure3d library; /G6 per the pack
+// how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
+// tool: claude-opus-5-5
+
+// hnr-src-2003: the 2003 engine declares this function as `virtual bool __thiscall pddiBaseContext::VerifyExtension(unsigned int)`.
+
+namespace pure3d {
+class pddiBaseContext
+{
+public:
+    virtual bool VerifyExtension(unsigned int extension);
+};
+
+bool pddiBaseContext::VerifyExtension(unsigned int extension)
+{
+    switch (extension)
+    {
+    case 0x100:
+        return true;
+    }
+    return false;
+}
 }
 
 // ============================================================================

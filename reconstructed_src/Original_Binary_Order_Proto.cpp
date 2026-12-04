@@ -1,8 +1,8 @@
 // ============================================================================
 // SCARFACE: THE WORLD IS YOURS — April 2006 prototype game.xbe, every function in address order
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 11,797 of 21,834 functions matched (54.03%). NOT COMPLETE YET.
-// The 10,037 still to do are listed in their place below as "// [TODO] address name (size)"
+// PROGRESS: 11,808 of 21,834 functions matched (54.08%). NOT COMPLETE YET.
+// The 10,026 still to do are listed in their place below as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -268177,7 +268177,42 @@ int __cdecl sub_001FCEA0(int a1, int a2, int a3)
     return a1;
 }
 
-// [TODO] 0x001FCED0 sub_001FCED0 (75 B)
+// ============================================================================
+// [VERIFIED] sub_001FCED0 (0x001FCED0, 75 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_00649520 (PC 0x00649520), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_001FCED0.cpp --va 0x001FCED0 --bin pc
+// bin: pc
+// va: 0x001FCED0
+// what: Appends a string to a buffer of the given size, stopping when it is full, and terminates it; returns the buffer.
+// unit: the 2003 engine's choreo library; /G6 (the /G7 row gives other bytes)
+// how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
+// tool: claude-opus-5-5
+
+// hnr-src-2003: the 2003 engine declares this function as `char * __cdecl choreo::StrCat(char *, int, char const *)`.
+
+#include <string.h>
+
+namespace choreo {
+char* StrCat(char* destination, int size, const char* source)
+{
+    int length = strlen(destination);
+    char* end = destination + length;
+    while (*source != 0 && length < size)
+    {
+        *end++ = *source++;
+        length++;
+    }
+    if (size > 0)
+    {
+        *end = 0;
+    }
+    return destination;
+}
+}
+
 // ============================================================================
 // [VERIFIED] sub_001FCF20 (0x001FCF20, 5 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -302482,7 +302517,34 @@ void ExpressionAnimationController::vfunc_07(int a1)
 }
 
 // [TODO] 0x00248E60 sub_00248E60 (33 B)
-// [TODO] 0x00248E90 sub_00248E90 (36 B)
+// ============================================================================
+// [VERIFIED] sub_00248E90 (0x00248E90, 36 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_006DF6E0 (PC 0x006DF6E0), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00248E90.cpp --va 0x00248E90 --bin pc
+// bin: pc
+// va: 0x00248E90
+// what: Copies memory at once on PC and returns the one shared, already finished copy request (0x0042C174).
+// unit: the 2003 engine's radcore library
+// how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
+// tool: claude-opus-5-5
+
+// hnr-src-2003: the 2003 engine declares this function as `IRadMemorySpaceCopyRequest * __cdecl radMemorySpaceCopyAsync(void *, radMemorySpace, void const *, radMemorySpace, unsigned int)`.
+
+#include <string.h>
+
+extern "C" char DAT_0042C174[];
+
+class IRadMemorySpaceCopyRequest;
+
+IRadMemorySpaceCopyRequest* radMemorySpaceCopyAsync(void* destination, int destinationSpace, const void* source, int sourceSpace, unsigned int size)
+{
+    memcpy(destination, source, size);
+    return (IRadMemorySpaceCopyRequest*)DAT_0042C174;
+}
+
 // ============================================================================
 // [VERIFIED] sub_00248EC0 (0x00248EC0, 14 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
@@ -304907,7 +304969,49 @@ L_AF:
 // [TODO] 0x0024E380 sub_0024E380 (290 B)
 // [TODO] 0x0024E4B0 sub_0024E4B0 (42 B)
 // [TODO] 0x0024E4E0 sub_0024E4E0 (298 B)
-// [TODO] 0x0024E610 sub_0024E610 (55 B)
+// ============================================================================
+// [VERIFIED] sub_0024E610 (0x0024E610, 55 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_00668090 (PC 0x00668090), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_0024E610.cpp --va 0x0024E610 --bin pc
+// bin: pc
+// va: 0x0024E610
+// what: Transforms a four-part vector in place by a matrix, through the matrix helper at 0x00200B40 and a temporary.
+// unit: the 2003 engine's radmath library; same text under both PC rows
+// how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
+// tool: claude-opus-5-5
+
+// hnr-src-2003: the 2003 engine declares this function as `void __thiscall RadicalMathLibrary::Vector4::Transform(RadicalMathLibrary::Matrix const &)`.
+
+namespace math {
+class Matrix;
+
+class Vector4
+{
+public:
+    float x;
+    float y;
+    float z;
+    float w;
+    void Transform(const Matrix& m);
+};
+
+class Matrix
+{
+public:
+    void sub_00200B40(const Vector4& in, Vector4* out) const;
+};
+
+void Vector4::Transform(const Matrix& m)
+{
+    Vector4 result;
+    m.sub_00200B40(*this, &result);
+    *this = result;
+}
+}
+
 // ============================================================================
 // [VERIFIED] GameSimObject::vfunc_44 (0x0024E650, 5 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -320949,7 +321053,40 @@ int pddiBaseContext::vfunc_101(int a1)
 
 }
 
-// [TODO] 0x00262570 pure3d::pddiBaseContext::vfunc_102 (14 B)
+// ============================================================================
+// [VERIFIED] pure3d::pddiBaseContext::vfunc_102 (0x00262570, 14 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as pure3d::pddiBaseContext::vfunc_101 (PC 0x00659EC0), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00262570.cpp --va 0x00262570 --bin pc
+// bin: pc
+// va: 0x00262570
+// what: Base context: says whether an extension is supported; only extension 0x100 is.
+// unit: the 2003 engine's pure3d library; /G6 per the pack
+// how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
+// tool: claude-opus-5-5
+
+// hnr-src-2003: the 2003 engine declares this function as `virtual bool __thiscall pddiBaseContext::VerifyExtension(unsigned int)`.
+
+namespace pure3d {
+class pddiBaseContext
+{
+public:
+    virtual bool VerifyExtension(unsigned int extension);
+};
+
+bool pddiBaseContext::VerifyExtension(unsigned int extension)
+{
+    switch (extension)
+    {
+    case 0x100:
+        return true;
+    }
+    return false;
+}
+}
+
 // ============================================================================
 // [VERIFIED] sub_00262580 (0x00262580, 17 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -341505,16 +341642,261 @@ d3dPrimBuffer* d3dPrimBuffer::vfunc_03(int a1)
 // [TODO] 0x00270410 sub_00270410 (107 B)
 // [TODO] 0x00270480 sub_00270480 (33 B)
 // [TODO] 0x002704B0 sub_002704B0 (33 B)
-// [TODO] 0x002704E0 sub_002704E0 (33 B)
+// ============================================================================
+// [VERIFIED] sub_002704E0 (0x002704E0, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_00704530 (PC 0x00704530), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_002704E0.cpp --va 0x002704E0 --bin pc --match 'sub_002704E0' --flags '/O2 /Ot /Oy /G6 /Gd /GR /Zp4'
+// bin: pc
+// va: 0x002704E0
+// what: Shader factory: allocates 0x98 bytes with operator new and builds the shader there with constructor 0x00285AD0 for the context; null if out of memory.
+// unit: the 2003 engine's pure3d library, built without /EHsc as the pack says (no frame around the new-expression)
+// how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
+// tool: claude-opus-5-5
+
+// hnr-src-2003: the 2003 engine declares this function as `pddiBaseShader * __cdecl Alloc...Shader(pddiRenderContext *, char const *, char const *) (shape of AllocPointSpriteShader; this one is not named in the pack)`.
+
+extern "C" void* __cdecl OperatorNew(unsigned int size);
+
+namespace pure3d {
+class pddiRenderContext;
+class pddiBaseShader;
+
+class Class_00285AD0
+{
+public:
+    Class_00285AD0(pddiRenderContext* context);
+    static void* operator new(unsigned int size) { return OperatorNew(size); }
+    char m_Data[0x98];
+};
+}
+
+pure3d::pddiBaseShader* sub_002704E0(pure3d::pddiRenderContext* context, const char* name, const char* parameter)
+{
+    return (pure3d::pddiBaseShader*)new pure3d::Class_00285AD0(context);
+}
+
 // [TODO] 0x00270510 sub_00270510 (33 B)
-// [TODO] 0x00270540 sub_00270540 (33 B)
-// [TODO] 0x00270570 sub_00270570 (33 B)
+// ============================================================================
+// [VERIFIED] sub_00270540 (0x00270540, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_00704500 (PC 0x00704500), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00270540.cpp --va 0x00270540 --bin pc --match 'sub_00270540' --flags '/O2 /Ot /Oy /G6 /Gd /GR /Zp4'
+// bin: pc
+// va: 0x00270540
+// what: Shader factory: allocates 0x9C bytes with operator new and builds the shader there with constructor 0x002868A0 for the context; null if out of memory.
+// unit: the 2003 engine's pure3d library, built without /EHsc as the pack says (no frame around the new-expression)
+// how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
+// tool: claude-opus-5-5
+
+// hnr-src-2003: the 2003 engine declares this function as `pddiBaseShader * __cdecl Alloc...Shader(pddiRenderContext *, char const *, char const *) (shape of AllocPointSpriteShader; this one is not named in the pack)`.
+
+extern "C" void* __cdecl OperatorNew(unsigned int size);
+
+namespace pure3d {
+class pddiRenderContext;
+class pddiBaseShader;
+
+class Class_002868A0
+{
+public:
+    Class_002868A0(pddiRenderContext* context);
+    static void* operator new(unsigned int size) { return OperatorNew(size); }
+    char m_Data[0x9C];
+};
+}
+
+pure3d::pddiBaseShader* sub_00270540(pure3d::pddiRenderContext* context, const char* name, const char* parameter)
+{
+    return (pure3d::pddiBaseShader*)new pure3d::Class_002868A0(context);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00270570 (0x00270570, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_00704530 (PC 0x00704530), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00270570.cpp --va 0x00270570 --bin pc --match 'sub_00270570' --flags '/O2 /Ot /Oy /G6 /Gd /GR /Zp4'
+// bin: pc
+// va: 0x00270570
+// what: Shader factory: allocates 0x98 bytes with operator new and builds the shader there with constructor 0x002634B0 for the context; null if out of memory.
+// unit: the 2003 engine's pure3d library, built without /EHsc as the pack says (no frame around the new-expression)
+// how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
+// tool: claude-opus-5-5
+
+// hnr-src-2003: the 2003 engine declares this function as `pddiBaseShader * __cdecl Alloc...Shader(pddiRenderContext *, char const *, char const *) (shape of AllocPointSpriteShader; this one is not named in the pack)`.
+
+extern "C" void* __cdecl OperatorNew(unsigned int size);
+
+namespace pure3d {
+class pddiRenderContext;
+class pddiBaseShader;
+
+class Class_002634B0
+{
+public:
+    Class_002634B0(pddiRenderContext* context);
+    static void* operator new(unsigned int size) { return OperatorNew(size); }
+    char m_Data[0x98];
+};
+}
+
+pure3d::pddiBaseShader* sub_00270570(pure3d::pddiRenderContext* context, const char* name, const char* parameter)
+{
+    return (pure3d::pddiBaseShader*)new pure3d::Class_002634B0(context);
+}
+
 // [TODO] 0x002705A0 sub_002705A0 (33 B)
 // [TODO] 0x002705D0 sub_002705D0 (33 B)
-// [TODO] 0x00270600 sub_00270600 (33 B)
-// [TODO] 0x00270630 sub_00270630 (33 B)
-// [TODO] 0x00270660 sub_00270660 (33 B)
-// [TODO] 0x00270690 sub_00270690 (33 B)
+// ============================================================================
+// [VERIFIED] sub_00270600 (0x00270600, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_007046B0 (PC 0x007046B0), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00270600.cpp --va 0x00270600 --bin pc --match 'sub_00270600' --flags '/O2 /Ot /Oy /G6 /Gd /GR /Zp4'
+// bin: pc
+// va: 0x00270600
+// what: Shader factory: allocates 0x84 bytes with operator new and builds the shader there with constructor 0x002875F0 for the context; null if out of memory.
+// unit: the 2003 engine's pure3d library, built without /EHsc as the pack says (no frame around the new-expression)
+// how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
+// tool: claude-opus-5-5
+
+// hnr-src-2003: the 2003 engine declares this function as `pddiBaseShader * __cdecl Alloc...Shader(pddiRenderContext *, char const *, char const *) (shape of AllocPointSpriteShader; this one is not named in the pack)`.
+
+extern "C" void* __cdecl OperatorNew(unsigned int size);
+
+namespace pure3d {
+class pddiRenderContext;
+class pddiBaseShader;
+
+class Class_002875F0
+{
+public:
+    Class_002875F0(pddiRenderContext* context);
+    static void* operator new(unsigned int size) { return OperatorNew(size); }
+    char m_Data[0x84];
+};
+}
+
+pure3d::pddiBaseShader* sub_00270600(pure3d::pddiRenderContext* context, const char* name, const char* parameter)
+{
+    return (pure3d::pddiBaseShader*)new pure3d::Class_002875F0(context);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00270630 (0x00270630, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_00704530 (PC 0x00704530), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00270630.cpp --va 0x00270630 --bin pc --match 'sub_00270630' --flags '/O2 /Ot /Oy /G6 /Gd /GR /Zp4'
+// bin: pc
+// va: 0x00270630
+// what: Shader factory: allocates 0x98 bytes with operator new and builds the shader there with constructor 0x002878E0 for the context; null if out of memory.
+// unit: the 2003 engine's pure3d library, built without /EHsc as the pack says (no frame around the new-expression)
+// how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
+// tool: claude-opus-5-5
+
+// hnr-src-2003: the 2003 engine declares this function as `pddiBaseShader * __cdecl Alloc...Shader(pddiRenderContext *, char const *, char const *) (shape of AllocPointSpriteShader; this one is not named in the pack)`.
+
+extern "C" void* __cdecl OperatorNew(unsigned int size);
+
+namespace pure3d {
+class pddiRenderContext;
+class pddiBaseShader;
+
+class Class_002878E0
+{
+public:
+    Class_002878E0(pddiRenderContext* context);
+    static void* operator new(unsigned int size) { return OperatorNew(size); }
+    char m_Data[0x98];
+};
+}
+
+pure3d::pddiBaseShader* sub_00270630(pure3d::pddiRenderContext* context, const char* name, const char* parameter)
+{
+    return (pure3d::pddiBaseShader*)new pure3d::Class_002878E0(context);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00270660 (0x00270660, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_00704620 (PC 0x00704620), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00270660.cpp --va 0x00270660 --bin pc --match 'sub_00270660' --flags '/O2 /Ot /Oy /G6 /Gd /GR /Zp4'
+// bin: pc
+// va: 0x00270660
+// what: Shader factory: allocates 0x88 bytes with operator new and builds the shader there with constructor 0x00288000 for the context; null if out of memory.
+// unit: the 2003 engine's pure3d library, built without /EHsc as the pack says (no frame around the new-expression)
+// how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
+// tool: claude-opus-5-5
+
+// hnr-src-2003: the 2003 engine declares this function as `pddiBaseShader * __cdecl Alloc...Shader(pddiRenderContext *, char const *, char const *) (shape of AllocPointSpriteShader; this one is not named in the pack)`.
+
+extern "C" void* __cdecl OperatorNew(unsigned int size);
+
+namespace pure3d {
+class pddiRenderContext;
+class pddiBaseShader;
+
+class Class_00288000
+{
+public:
+    Class_00288000(pddiRenderContext* context);
+    static void* operator new(unsigned int size) { return OperatorNew(size); }
+    char m_Data[0x88];
+};
+}
+
+pure3d::pddiBaseShader* sub_00270660(pure3d::pddiRenderContext* context, const char* name, const char* parameter)
+{
+    return (pure3d::pddiBaseShader*)new pure3d::Class_00288000(context);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00270690 (0x00270690, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_007046B0 (PC 0x007046B0), which was matched first;
+// its addresses and names were swapped for this function's.
+// verify: python portal/verify.py reports/to_submit/pc_00270690.cpp --va 0x00270690 --bin pc --match 'sub_00270690' --flags '/O2 /Ot /Oy /G6 /Gd /GR /Zp4'
+// bin: pc
+// va: 0x00270690
+// what: Shader factory: allocates 0x84 bytes with operator new and builds the shader there with constructor 0x00288540 for the context; null if out of memory.
+// unit: the 2003 engine's pure3d library, built without /EHsc as the pack says (no frame around the new-expression)
+// how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
+// tool: claude-opus-5-5
+
+// hnr-src-2003: the 2003 engine declares this function as `pddiBaseShader * __cdecl Alloc...Shader(pddiRenderContext *, char const *, char const *) (shape of AllocPointSpriteShader; this one is not named in the pack)`.
+
+extern "C" void* __cdecl OperatorNew(unsigned int size);
+
+namespace pure3d {
+class pddiRenderContext;
+class pddiBaseShader;
+
+class Class_00288540
+{
+public:
+    Class_00288540(pddiRenderContext* context);
+    static void* operator new(unsigned int size) { return OperatorNew(size); }
+    char m_Data[0x84];
+};
+}
+
+pure3d::pddiBaseShader* sub_00270690(pure3d::pddiRenderContext* context, const char* name, const char* parameter)
+{
+    return (pure3d::pddiBaseShader*)new pure3d::Class_00288540(context);
+}
+
 // [TODO] 0x002706C0 sub_002706C0 (33 B)
 // [TODO] 0x002706F0 sub_002706F0 (282 B)
 // ============================================================================

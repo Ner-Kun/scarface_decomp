@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/GlobalFunctions.cpp (8194 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/GlobalFunctions.cpp (8276 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 8,194 of 16,992 functions matched (48.22%). NOT COMPLETE YET.
-// The 8,798 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 8,276 of 16,992 functions matched (48.71%). NOT COMPLETE YET.
+// The 8,716 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -400,6 +400,38 @@ int Class_00401490::sub_00401490()
 }
 
 // ============================================================================
+// [VERIFIED] sub_004015A0 (0x004015A0, 37 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Returns a vector scaled by a number (number on the right).
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_004015A0.cpp --va 0x004015A0 --bin pc --match '??D@YA?AVVector@math@@ABV01@M@Z'
+// bin: pc
+// va: 0x004015A0
+// what: Returns a vector scaled by a number (number on the right).
+// unit: the 2003 engine's pure3d library (an inline of radmath); same text under both PC rows
+// how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
+// tool: claude-opus-5-5
+
+// hnr-src-2003: the 2003 engine declares this function as `RadicalMathLibrary::Vector __cdecl operator*(RadicalMathLibrary::Vector const &, float)`.
+
+namespace math {
+class Vector
+{
+public:
+    float x;
+    float y;
+    float z;
+    Vector() {}
+    Vector(float a, float b, float c) : x(a), y(b), z(c) {}
+};
+}
+
+math::Vector operator*(const math::Vector& v, float scale)
+{
+    return math::Vector(scale * v.x, scale * v.y, scale * v.z);
+}
+
+// ============================================================================
 // [VERIFIED] sub_004016E0 (0x004016E0, 26 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -561,6 +593,155 @@ public:
 float Class_00401880::sub_00401880() const
 {
     return m_Field00 * m_Field00 + m_Field04 * m_Field04 + m_Field08 * m_Field08;
+}
+
+// ============================================================================
+// [VERIFIED] sub_004018E0 (0x004018E0, 35 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Sound vector: returns the sum of this vector and another.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_004018E0.cpp --va 0x004018E0 --bin pc --match '??HradSoundVector'
+// bin: pc
+// va: 0x004018E0
+// what: Sound vector: returns the sum of this vector and another.
+// unit: the 2003 engine's radmusic library; same text under both PC rows
+// how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
+// tool: claude-opus-5-5
+
+// hnr-src-2003: the 2003 engine declares this function as `radSoundVector const __thiscall radSoundVector::operator+(radSoundVector const &) const`.
+
+class radSoundVector
+{
+public:
+    float x;
+    float y;
+    float z;
+    radSoundVector() {}
+    radSoundVector(float a, float b, float c) : x(a), y(b), z(c) {}
+    const radSoundVector operator+(const radSoundVector& v) const;
+    const radSoundVector GetVectorFrom(const radSoundVector& v) const;
+    const radSoundVector& operator*=(float s);
+};
+
+const radSoundVector radSoundVector::operator+(const radSoundVector& v) const
+{
+    return radSoundVector(v.x + x, v.y + y, v.z + z);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00401910 (0x00401910, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Vector += : adds the other vector to this one, component by component, and returns this.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00401910.cpp --va 0x00401910 --bin pc --match '??YVector@'
+// bin: pc
+// va: 0x00401910
+// what: Vector += : adds the other vector to this one, component by component, and returns this.
+// unit: the engine's radmath library; the 2003 engine's build of this function has the same bytes
+// how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
+// tool: claude-fable-5-2
+
+// hnr-src-2003: the 2003 engine declares this function as `Vector& RadicalMathLibrary::Vector::operator+=(const Vector&)`.
+
+namespace RadicalMathLibrary
+{
+class Vector
+{
+public:
+    float x, y, z;
+    Vector() {}
+    Vector(float nx, float ny, float nz) : x(nx), y(ny), z(nz) {}
+    Vector& operator+=(const Vector& a);
+    Vector& operator-=(const Vector& a);
+    void CrossProduct(const Vector& a);
+    void CrossProduct(const Vector& a, const Vector& b) { x = a.y * b.z - a.z * b.y; y = a.z * b.x - a.x * b.z; z = a.x * b.y - a.y * b.x; }
+    void Sub(const Vector& a, const Vector& b) { x = a.x - b.x; y = a.y - b.y; z = a.z - b.z; }
+    float MagnitudeSqr() const { return x * x + y * y + z * z; }
+    float DotProduct(const Vector& a) const { return x * a.x + y * a.y + z * a.z; }
+};
+Vector& Vector::operator+=(const Vector& a)
+{
+    x += a.x;
+    y += a.y;
+    z += a.z;
+    return *this;
+}
+}
+
+// ============================================================================
+// [VERIFIED] sub_00401940 (0x00401940, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Vector -= : subtracts the other vector from this one, component by component, and returns this.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00401940.cpp --va 0x00401940 --bin pc --match '??ZVector@'
+// bin: pc
+// va: 0x00401940
+// what: Vector -= : subtracts the other vector from this one, component by component, and returns this.
+// unit: the engine's radmath library; the 2003 engine's build of this function has the same bytes
+// how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
+// tool: claude-fable-5-2
+
+// hnr-src-2003: the 2003 engine declares this function as `Vector& RadicalMathLibrary::Vector::operator-=(const Vector&)`.
+
+namespace RadicalMathLibrary
+{
+class Vector
+{
+public:
+    float x, y, z;
+    Vector() {}
+    Vector(float nx, float ny, float nz) : x(nx), y(ny), z(nz) {}
+    Vector& operator+=(const Vector& a);
+    Vector& operator-=(const Vector& a);
+    void CrossProduct(const Vector& a);
+    void CrossProduct(const Vector& a, const Vector& b) { x = a.y * b.z - a.z * b.y; y = a.z * b.x - a.x * b.z; z = a.x * b.y - a.y * b.x; }
+    void Sub(const Vector& a, const Vector& b) { x = a.x - b.x; y = a.y - b.y; z = a.z - b.z; }
+    float MagnitudeSqr() const { return x * x + y * y + z * z; }
+    float DotProduct(const Vector& a) const { return x * a.x + y * a.y + z * a.z; }
+};
+Vector& Vector::operator-=(const Vector& a)
+{
+    x -= a.x;
+    y -= a.y;
+    z -= a.z;
+    return *this;
+}
+}
+
+// ============================================================================
+// [VERIFIED] sub_00401970 (0x00401970, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Sound vector: scales it in place by a number and returns it.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00401970.cpp --va 0x00401970 --bin pc --match '??XradSoundVector'
+// bin: pc
+// va: 0x00401970
+// what: Sound vector: scales it in place by a number and returns it.
+// unit: the 2003 engine's radmusic library; same text under both PC rows
+// how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
+// tool: claude-opus-5-5
+
+// hnr-src-2003: the 2003 engine declares this function as `radSoundVector const & __thiscall radSoundVector::operator*=(float)`.
+
+class radSoundVector
+{
+public:
+    float x;
+    float y;
+    float z;
+    radSoundVector() {}
+    radSoundVector(float a, float b, float c) : x(a), y(b), z(c) {}
+    const radSoundVector operator+(const radSoundVector& v) const;
+    const radSoundVector GetVectorFrom(const radSoundVector& v) const;
+    const radSoundVector& operator*=(float s);
+};
+
+const radSoundVector& radSoundVector::operator*=(float s)
+{
+    x *= s;
+    y *= s;
+    z *= s;
+    return *this;
 }
 
 // ============================================================================
@@ -2261,6 +2442,38 @@ public:
 void Class_00402A10::sub_00402A10()
 {
     m_Field1A4 = m_Field90;
+}
+
+// ============================================================================
+// [VERIFIED] sub_00402A70 (0x00402A70, 37 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Returns a vector scaled by a number (number on the left).
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00402A70.cpp --va 0x00402A70 --bin pc --match '??D@YA?AVVector@math@@MABV01@@Z'
+// bin: pc
+// va: 0x00402A70
+// what: Returns a vector scaled by a number (number on the left).
+// unit: the 2003 engine's radmath library (an inline of radmath); same text under both PC rows
+// how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
+// tool: claude-opus-5-5
+
+// hnr-src-2003: the 2003 engine declares this function as `RadicalMathLibrary::Vector __cdecl operator*(float, RadicalMathLibrary::Vector const &)`.
+
+namespace math {
+class Vector
+{
+public:
+    float x;
+    float y;
+    float z;
+    Vector() {}
+    Vector(float a, float b, float c) : x(a), y(b), z(c) {}
+};
+}
+
+math::Vector operator*(float scale, const math::Vector& v)
+{
+    return math::Vector(scale * v.x, scale * v.y, scale * v.z);
 }
 
 // ============================================================================
@@ -10917,6 +11130,48 @@ float Class_004151A0::sub_004151A0()
 }
 
 // ============================================================================
+// [VERIFIED] sub_00415240 (0x00415240, 76 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Brings an animation frame number into the clip: wraps it (helper 0x0040B330) when cyclic, else clamps it to the first and last frame.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00415240.cpp --va 0x00415240 --bin pc
+// bin: pc
+// va: 0x00415240
+// what: Brings an animation frame number into the clip: wraps it (helper 0x0040B330) when cyclic, else clamps it to the first and last frame.
+// unit: the 2003 engine's choreo library; /G7 (the /G6 row gives other bytes)
+// how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
+// tool: claude-opus-5-5
+
+// hnr-src-2003: the 2003 engine declares this function as `static float __cdecl choreo::Animation::MakeValidFrame(float, float, float, bool)`.
+
+float __cdecl sub_0040B330(float low, float high, float value);
+
+namespace choreo {
+class Animation
+{
+public:
+    static float MakeValidFrame(float frame, float firstFrame, float lastFrame, bool cyclic);
+};
+
+float Animation::MakeValidFrame(float frame, float firstFrame, float lastFrame, bool cyclic)
+{
+    if (cyclic)
+    {
+        return sub_0040B330(firstFrame, lastFrame, frame);
+    }
+    if (frame < firstFrame)
+    {
+        return firstFrame;
+    }
+    if (frame > lastFrame)
+    {
+        return lastFrame;
+    }
+    return frame;
+}
+}
+
+// ============================================================================
 // [VERIFIED] sub_00416410 (0x00416410, 97 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -11177,6 +11432,44 @@ DramaticCameraAction::~DramaticCameraAction()
 }
 
 // ============================================================================
+// [VERIFIED] sub_00418F80 (0x00418F80, 85 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Random float in 0..1: steps the two multiply-with-carry seeds (36969, 18000) and puts 23 random bits into the mantissa of 1.0.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00418F80.cpp --va 0x00418F80 --bin pc --match 'Float@Randomizer'
+// bin: pc
+// va: 0x00418F80
+// what: Random float in 0..1: steps the two multiply-with-carry seeds (36969, 18000) and puts 23 random bits into the mantissa of 1.0.
+// unit: the 2003 engine's radmath library; /G6 (the seeds go through a reference pair, so cl reloads them)
+// how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
+// tool: claude-opus-5-5
+
+// hnr-src-2003: the 2003 engine declares this function as `float __thiscall RadicalMathLibrary::Randomizer::Float(void)`.
+
+namespace math {
+inline unsigned int NextRandom(unsigned int& a, unsigned int& b)
+{
+    a = 36969 * (a & 0xFFFF) + (a >> 16);
+    b = 18000 * (b & 0xFFFF) + (b >> 16);
+    return (a << 16) + (b & 0xFFFF);
+}
+
+class Randomizer
+{
+public:
+    unsigned int m_Seed[2]; // +0x00, +0x04
+    float Float();
+    float FloatSigned();
+};
+
+float Randomizer::Float()
+{
+    unsigned int bits = (NextRandom(m_Seed[0], m_Seed[1]) & 0x7FFFFF) | 0x3F800000;
+    return *(float*)&bits - 1.0f;
+}
+}
+
+// ============================================================================
 // [VERIFIED] sub_004194F0 (0x004194F0, 93 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Destructor of LayeredAnimationAction: releases the object at +0x08 (virtual function 1), clears the pointer, then the destructor of its base FightAction.
@@ -11394,6 +11687,46 @@ extern "C" int DAT_007FD540;
 void __cdecl sub_0041B300(int a1)
 {
     ((Object*)DAT_007FD540)->vfunc_05(a1);
+}
+
+// ============================================================================
+// [VERIFIED] sub_0041B340 (0x0041B340, 12 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Destructor of a small holder: releases the object it points at, if any.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0041B340.cpp --va 0x0041B340 --bin pc --match '??1ParticleTarget@'
+// bin: pc
+// va: 0x0041B340
+// what: Destructor of a small holder: releases the object it points at, if any.
+// unit: the engine's sim library; the 2003 engine's build of this function has the same bytes
+// how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
+// tool: claude-fable-5-2
+
+// hnr-src-2003: the 2003 engine declares this function as `sim::FlexibleObject::ParticleTarget::~ParticleTarget()`.
+
+namespace sim
+{
+struct RefCounted
+{
+    virtual void AddRef() = 0;
+    virtual void Release() = 0;
+};
+class FlexibleObject
+{
+public:
+    struct ParticleTarget
+    {
+        ~ParticleTarget();
+        RefCounted* target;
+    };
+};
+FlexibleObject::ParticleTarget::~ParticleTarget()
+{
+    if (target)
+    {
+        target->Release();
+    }
+}
 }
 
 // ============================================================================
@@ -15111,6 +15444,50 @@ int Class_0041FF30::sub_0041FF30(int a1, int a2)
 }
 
 // ============================================================================
+// [VERIFIED] sub_0041FF60 (0x0041FF60, 90 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Returns the centre of a box: (high corner + low corner) scaled by 0.5.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0041FF60.cpp --va 0x0041FF60 --bin pc --match 'Mid@Box3D'
+// bin: pc
+// va: 0x0041FF60
+// what: Returns the centre of a box: (high corner + low corner) scaled by 0.5.
+// unit: the 2003 engine's pure3d library (an inline of radmath)
+// how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
+// tool: claude-opus-5-5
+
+// hnr-src-2003: the 2003 engine declares this function as `RadicalMathLibrary::Vector __thiscall RadicalMathLibrary::Box3D::Mid(void) const`.
+
+namespace math {
+class Vector
+{
+public:
+    float x;
+    float y;
+    float z;
+    Vector() {}
+    Vector(float a, float b, float c) : x(a), y(b), z(c) {}
+    Vector operator+(const Vector& v) const { return Vector(x + v.x, y + v.y, z + v.z); }
+    void Scale(float s) { x *= s; y *= s; z *= s; }
+};
+
+class Box3D
+{
+public:
+    Vector low;  // +0x00
+    Vector high; // +0x0C
+    Vector Mid() const;
+};
+
+Vector Box3D::Mid() const
+{
+    Vector mid = high + low;
+    mid.Scale(0.5f);
+    return mid;
+}
+}
+
+// ============================================================================
 // [VERIFIED] sub_00420210 (0x00420210, 25 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -15720,6 +16097,47 @@ inline bool operator<(const Class_00420B70 &left, const Class_00420B70 &right)
 
 // std::_Rotate for random-access iterators, instantiated for Class_00420B70.
 template void std::_Rotate<Class_00420B70 *, int, Class_00420B70>(Class_00420B70 *, Class_00420B70 *, Class_00420B70 *, int *, Class_00420B70 *);
+
+// ============================================================================
+// [VERIFIED] sub_00420C60 (0x00420C60, 73 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Sphere contains point: true when the squared distance from the centre is within radius squared.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00420C60.cpp --va 0x00420C60 --bin pc --match '?Contains@Sphere@'
+// bin: pc
+// va: 0x00420C60
+// what: Sphere contains point: true when the squared distance from the centre is within radius squared.
+// unit: the engine's radmath library; the 2003 engine's build of this function has the same bytes
+// how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
+// tool: claude-fable-5-2
+
+// hnr-src-2003: the 2003 engine declares this function as `bool RadicalMathLibrary::Sphere::Contains(const Vector&) const`.
+
+namespace RadicalMathLibrary
+{
+class Vector
+{
+public:
+    float x, y, z;
+    Vector() {}
+    Vector(float a, float b, float c) : x(a), y(b), z(c) {}
+    float DotProduct(const Vector& a) const { return x * a.x + y * a.y + z * a.z; }
+    void CrossProduct(const Vector& a);
+};
+inline Vector operator-(const Vector& a, const Vector& b) { return Vector(a.x - b.x, a.y - b.y, a.z - b.z); }
+class Sphere
+{
+public:
+    Vector centre;
+    float radius;
+    bool Contains(const Vector& p) const;
+};
+bool Sphere::Contains(const Vector& p) const
+{
+    Vector d = centre - p;
+    return d.DotProduct(d) <= radius * radius;
+}
+}
 
 // ============================================================================
 // [VERIFIED] sub_00420CB0 (0x00420CB0, 29 B)
@@ -22292,6 +22710,26 @@ Class_00437530* Class_00437530::sub_00437530(int a1, int a2, int a3)
 {
     sub_00436940(a1, a2, a3);
     return this;
+}
+
+// ============================================================================
+// [VERIFIED] sub_00437550 (0x00437550, 35 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Converts a float to an int by truncation (inline x87 conversion).
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00437550.cpp --va 0x00437550 --bin pc
+// bin: pc
+// va: 0x00437550
+// what: Converts a float to an int by truncation (inline x87 conversion).
+// unit: the 2003 engine's radmusic library; /G7 (the /G6 row calls the helper instead)
+// how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
+// tool: claude-opus-5-5
+
+// hnr-src-2003: the 2003 engine declares this function as `int __cdecl radSoundFloatToInt(float)`.
+
+int radSoundFloatToInt(float value)
+{
+    return (int)value;
 }
 
 // ============================================================================
@@ -32421,6 +32859,44 @@ void Class_00449540::sub_00449540(int a1)
 }
 
 // ============================================================================
+// [VERIFIED] sub_004496F0 (0x004496F0, 47 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Vector / float: multiplies each component by one over the divisor and returns the new vector.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_004496F0.cpp --va 0x004496F0 --bin pc --match '??K'
+// bin: pc
+// va: 0x004496F0
+// what: Vector / float: multiplies each component by one over the divisor and returns the new vector.
+// unit: the engine's radmath library; the 2003 engine's build of this function has the same bytes
+// how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
+// tool: claude-fable-5-2
+
+// hnr-src-2003: the 2003 engine declares this function as `Vector RadicalMathLibrary::operator/(const Vector&, float)`.
+
+namespace RadicalMathLibrary
+{
+class Vector
+{
+public:
+    float x, y, z;
+    Vector() {}
+    Vector(float nx, float ny, float nz) : x(nx), y(ny), z(nz) {}
+    Vector& operator+=(const Vector& a);
+    Vector& operator-=(const Vector& a);
+    void CrossProduct(const Vector& a);
+    void CrossProduct(const Vector& a, const Vector& b) { x = a.y * b.z - a.z * b.y; y = a.z * b.x - a.x * b.z; z = a.x * b.y - a.y * b.x; }
+    void Sub(const Vector& a, const Vector& b) { x = a.x - b.x; y = a.y - b.y; z = a.z - b.z; }
+    float MagnitudeSqr() const { return x * x + y * y + z * z; }
+    float DotProduct(const Vector& a) const { return x * a.x + y * a.y + z * a.z; }
+};
+Vector operator/(const Vector& a, float b)
+{
+    b = 1.0f / b;
+    return Vector(a.x * b, a.y * b, a.z * b);
+}
+}
+
+// ============================================================================
 // [VERIFIED] sub_004497E0 (0x004497E0, 17 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -38849,6 +39325,60 @@ Class_0046D160* Class_0046D160::sub_0046D160(int a1)
     m_Field20 = *(int*)(a1 + 32);
     m_Field24 = *(int*)(a1 + 36);
     return this;
+}
+
+// ============================================================================
+// [VERIFIED] sub_0046D3A0 (0x0046D3A0, 30 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Decal drawable destructor: puts back its own vtable, then the member at +0x04 (a reference holder) releases the object it holds and clears itself.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0046D3A0.cpp --va 0x0046D3A0 --bin pc --match '??1CDecalDrawable'
+// bin: pc
+// va: 0x0046D3A0
+// what: Decal drawable destructor: puts back its own vtable, then the member at +0x04 (a reference holder) releases the object it holds and clears itself.
+// unit: the game's class renderer::DecalPrimitive::CDecalDrawable (vtable 0x00737C78, its type information); the 2003 twin is Pure3D's tPrimGroupLoader
+// how: written from the PC disassembly with the examiner's probe (empty destructor + by-value holder member whose inline destructor releases), checked here by the compiler
+// tool: claude-opus-5-5
+
+// hnr-src-2003: the 2003 engine has the same bytes as `__thiscall tPrimGroupLoader::~tPrimGroupLoader(void)` (folded twin; the vtable stored here is the game's CDecalDrawable).
+
+namespace renderer {
+namespace DecalPrimitive {
+
+// The object the holder keeps alive; slot 1 of its vtable releases one reference.
+class Held_0046D3A0
+{
+public:
+    virtual void vfunc_00();
+    virtual void Release();
+};
+
+// Radical's reference holder: releases what it holds when it goes away.
+class RefHolder_0046D3A0
+{
+public:
+    Held_0046D3A0* m_Held;
+    ~RefHolder_0046D3A0()
+    {
+        if (m_Held)
+        {
+            m_Held->Release();
+            m_Held = 0;
+        }
+    }
+};
+
+struct CDecalDrawable
+{
+    virtual ~CDecalDrawable();
+    RefHolder_0046D3A0 m_Field04; // +0x04
+};
+
+CDecalDrawable::~CDecalDrawable()
+{
+}
+
+}
 }
 
 // ============================================================================
@@ -47633,6 +48163,44 @@ void Class_00488400::sub_00488400()
 {
     sub_00491850();
 }
+
+// ============================================================================
+// [VERIFIED] sub_00488410 (0x00488410, 20 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Smart pointer destructor: if it holds an object, clears the pointer and releases the object.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00488410.cpp --va 0x00488410 --bin pc --match '??1?$ref@'
+// bin: pc
+// va: 0x00488410
+// what: Smart pointer destructor: if it holds an object, clears the pointer and releases the object.
+// unit: the engine's radcore library; the 2003 engine's build of this function has the same bytes
+// how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
+// tool: claude-fable-5-2
+
+// hnr-src-2003: the 2003 engine declares this function as `ref<IRadFile>::~ref()`.
+
+struct IRadFile
+{
+    virtual void AddRef() = 0;
+    virtual void Release() = 0;
+};
+
+template <class T> class ref
+{
+public:
+    ~ref()
+    {
+        if (m_pInterface)
+        {
+            T* p = m_pInterface;
+            m_pInterface = 0;
+            p->Release();
+        }
+    }
+    T* m_pInterface;
+};
+
+template class ref<IRadFile>;
 
 // ============================================================================
 // [VERIFIED] sub_00488A20 (0x00488A20, 8 B)
@@ -56625,6 +57193,34 @@ Class_004ABF60* Class_004ABF60::sub_004ABF60()
 }
 
 // ============================================================================
+// [VERIFIED] sub_004AC0A0 (0x004AC0A0, 16 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Sets up a look-up record with both of its values at 1.0.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_004AC0A0.cpp --va 0x004AC0A0 --bin pc
+// bin: pc
+// va: 0x004AC0A0
+// what: Sets up a look-up record with both of its values at 1.0.
+// unit: the 2003 engine's pure3d library
+// how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
+// tool: claude-opus-5-5
+
+// hnr-src-2003: the 2003 engine declares this function as `__thiscall BaseLookUp::BaseLookUp(void)`.
+
+class BaseLookUp
+{
+public:
+    float m_Field00;
+    float m_Field04;
+    BaseLookUp();
+};
+
+BaseLookUp::BaseLookUp()
+    : m_Field00(1.0f), m_Field04(1.0f)
+{
+}
+
+// ============================================================================
 // [VERIFIED] sub_004AC1D0 (0x004AC1D0, 38 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -61885,6 +62481,30 @@ void Class_004BEC30::sub_004BEC30(int a1)
 }
 
 // ============================================================================
+// [VERIFIED] sub_004BEE00 (0x004BEE00, 31 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Returns the angle from the first to the second, brought into the range -pi..pi by the wrap helper at 0x0040B330.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_004BEE00.cpp --va 0x004BEE00 --bin pc
+// bin: pc
+// va: 0x004BEE00
+// what: Returns the angle from the first to the second, brought into the range -pi..pi by the wrap helper at 0x0040B330.
+// unit: the 2003 engine's choreo library
+// how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
+// tool: claude-opus-5-5
+
+// hnr-src-2003: the 2003 engine declares this function as `float __cdecl choreo::GetSmallestArc(float, float)`.
+
+float __cdecl sub_0040B330(float low, float high, float value);
+
+namespace choreo {
+float GetSmallestArc(float from, float to)
+{
+    return sub_0040B330(-3.14159265f, 3.14159265f, to - from);
+}
+}
+
+// ============================================================================
 // [VERIFIED] sub_004BEE20 (0x004BEE20, 43 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // What it does: Creates the global pool of 9,080 12-byte entries on first use.
@@ -64766,6 +65386,37 @@ public:
 
 BoatLocomotion::~BoatLocomotion()
 {
+}
+
+// ============================================================================
+// [VERIFIED] sub_004C8F10 (0x004C8F10, 14 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Sets both components of a two-component vector to zero.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_004C8F10.cpp --va 0x004C8F10 --bin pc
+// bin: pc
+// va: 0x004C8F10
+// what: Sets both components of a two-component vector to zero.
+// unit: the 2003 engine's pure3d library (inline of radmath); same text under both PC rows
+// how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
+// tool: claude-opus-5-5
+
+// hnr-src-2003: the 2003 engine declares this function as `void __thiscall RadicalMathLibrary::Vector2::Clear(void)`.
+
+namespace math {
+class Vector2
+{
+public:
+    float x;
+    float y;
+    void Clear();
+};
+
+void Vector2::Clear()
+{
+    x = 0.0f;
+    y = 0.0f;
+}
 }
 
 // ============================================================================
@@ -72884,6 +73535,39 @@ int __cdecl sub_004E7C90(void)
 }
 
 // ============================================================================
+// [VERIFIED] sub_004E7CA0 (0x004E7CA0, 19 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Profiler: keeps the allocator for profile samples, unless one is already set.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_004E7CA0.cpp --va 0x004E7CA0 --bin pc
+// bin: pc
+// va: 0x004E7CA0
+// what: Profiler: keeps the allocator for profile samples, unless one is already set.
+// unit: the 2003 engine's radcore library
+// how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
+// tool: claude-opus-5-5
+
+// hnr-src-2003: the 2003 engine declares this function as `static void __cdecl radProfileSample::SetProfileSampleMemoryAllocator(IRadMemoryAllocator *)`.
+
+extern "C" void* DAT_00822ACC;
+
+class IRadMemoryAllocator;
+
+class radProfileSample
+{
+public:
+    static void SetProfileSampleMemoryAllocator(IRadMemoryAllocator* allocator);
+};
+
+void radProfileSample::SetProfileSampleMemoryAllocator(IRadMemoryAllocator* allocator)
+{
+    if (DAT_00822ACC == 0)
+    {
+        DAT_00822ACC = allocator;
+    }
+}
+
+// ============================================================================
 // [VERIFIED] sub_004E7D90 (0x004E7D90, 4 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -74350,6 +75034,39 @@ L_67:
 }
 
 // ============================================================================
+// [VERIFIED] sub_004EF320 (0x004EF320, 21 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: GameLoadingManager destructor: puts back its vtable, marks its single-instance pointer (0x00822B98) dead, then the base destructor (0x00436590) runs.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_004EF320.cpp --va 0x004EF320 --bin pc --match '??1GameLoadingManager@@'
+// bin: pc
+// va: 0x004EF320
+// what: GameLoadingManager destructor: puts back its vtable, marks its single-instance pointer (0x00822B98) dead, then the base destructor (0x00436590) runs.
+// unit: the game's class GameLoadingManager (vtable 0x0073D1B0, its type information)
+// how: written from the PC disassembly; class and bases from the game's type information, checked here by the compiler
+// tool: claude-opus-5-5
+
+class FlowClient
+{
+public:
+    virtual ~FlowClient();
+};
+
+class GameLoadingManager : public FlowClient
+{
+public:
+    virtual ~GameLoadingManager();
+};
+
+// The single instance's pointer; the destructor marks it dead with 0xDDDDDDDD.
+extern GameLoadingManager* DAT_00822B98;
+
+GameLoadingManager::~GameLoadingManager()
+{
+    DAT_00822B98 = reinterpret_cast<GameLoadingManager*>(0xDDDDDDDD);
+}
+
+// ============================================================================
 // [VERIFIED] sub_004F0180 (0x004F0180, 37 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Makes the one object of its kind: 64 bytes from heap 9, constructed by sub_0022B650, kept in the global DAT_00491FC4 and returned.
@@ -74429,6 +75146,39 @@ extern "C" bool DAT_00822BE5;
 bool __cdecl sub_004F06B0(void)
 {
     return DAT_00822BE5;
+}
+
+// ============================================================================
+// [VERIFIED] sub_004F06C0 (0x004F06C0, 21 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: PauseManager destructor: puts back its vtable, marks its single-instance pointer (0x00822BE0) dead, then the base destructor (0x00436590) runs.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_004F06C0.cpp --va 0x004F06C0 --bin pc --match '??1PauseManager@@'
+// bin: pc
+// va: 0x004F06C0
+// what: PauseManager destructor: puts back its vtable, marks its single-instance pointer (0x00822BE0) dead, then the base destructor (0x00436590) runs.
+// unit: the game's class PauseManager (vtable 0x0073D4B8, its type information)
+// how: written from the PC disassembly; class and bases from the game's type information, checked here by the compiler
+// tool: claude-opus-5-5
+
+class FlowClient
+{
+public:
+    virtual ~FlowClient();
+};
+
+class PauseManager : public FlowClient
+{
+public:
+    virtual ~PauseManager();
+};
+
+// The single instance's pointer; the destructor marks it dead with 0xDDDDDDDD.
+extern PauseManager* DAT_00822BE0;
+
+PauseManager::~PauseManager()
+{
+    DAT_00822BE0 = reinterpret_cast<PauseManager*>(0xDDDDDDDD);
 }
 
 // ============================================================================
@@ -76628,6 +77378,72 @@ int __cdecl sub_004F5B30(void)
     }
 L_2B:
     return 0;
+}
+
+// ============================================================================
+// [VERIFIED] sub_004F5B60 (0x004F5B60, 21 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: StartupManager destructor: puts back its vtable, marks its single-instance pointer (0x008234C8) dead, then the base destructor (0x00436590) runs.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_004F5B60.cpp --va 0x004F5B60 --bin pc --match '??1StartupManager@@'
+// bin: pc
+// va: 0x004F5B60
+// what: StartupManager destructor: puts back its vtable, marks its single-instance pointer (0x008234C8) dead, then the base destructor (0x00436590) runs.
+// unit: the game's class StartupManager (vtable 0x0073E458, its type information)
+// how: written from the PC disassembly; class and bases from the game's type information, checked here by the compiler
+// tool: claude-opus-5-5
+
+class FlowClient
+{
+public:
+    virtual ~FlowClient();
+};
+
+class StartupManager : public FlowClient
+{
+public:
+    virtual ~StartupManager();
+};
+
+// The single instance's pointer; the destructor marks it dead with 0xDDDDDDDD.
+extern StartupManager* DAT_008234C8;
+
+StartupManager::~StartupManager()
+{
+    DAT_008234C8 = reinterpret_cast<StartupManager*>(0xDDDDDDDD);
+}
+
+// ============================================================================
+// [VERIFIED] sub_004F62F0 (0x004F62F0, 21 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: StateManager destructor: puts back its vtable, marks its single-instance pointer (0x008234E4) dead, then the base destructor (0x00436590) runs.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_004F62F0.cpp --va 0x004F62F0 --bin pc --match '??1StateManager@@'
+// bin: pc
+// va: 0x004F62F0
+// what: StateManager destructor: puts back its vtable, marks its single-instance pointer (0x008234E4) dead, then the base destructor (0x00436590) runs.
+// unit: the game's class StateManager (vtable 0x0073E63C, its type information)
+// how: written from the PC disassembly; class and bases from the game's type information, checked here by the compiler
+// tool: claude-opus-5-5
+
+class FlowClient
+{
+public:
+    virtual ~FlowClient();
+};
+
+class StateManager : public FlowClient
+{
+public:
+    virtual ~StateManager();
+};
+
+// The single instance's pointer; the destructor marks it dead with 0xDDDDDDDD.
+extern StateManager* DAT_008234E4;
+
+StateManager::~StateManager()
+{
+    DAT_008234E4 = reinterpret_cast<StateManager*>(0xDDDDDDDD);
 }
 
 // ============================================================================
@@ -127473,6 +128289,56 @@ void Class_005A8AA0::sub_005A8AA0()
 }
 
 // ============================================================================
+// [VERIFIED] sub_005A8AB0 (0x005A8AB0, 28 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: LockerWeaponHUD destructor: puts back its three vtables, then the generic weapon HUD base destructor runs.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_005A8AB0.cpp --va 0x005A8AB0 --bin pc --match '??1LockerWeaponHUD@@'
+// bin: pc
+// va: 0x005A8AB0
+// what: LockerWeaponHUD destructor: puts back its three vtables, then the generic weapon HUD base destructor runs.
+// unit: the game's class LockerWeaponHUD (vtable 0x0074EE4C, its type information)
+// how: written from the PC disassembly; class and bases from the game's type information, checked here by the compiler
+// tool: claude-opus-5-5
+
+class HUDElement2
+{
+public:
+    virtual ~HUDElement2();
+    char m_HUDElement2Data[0x60]; // +0x04..+0x63
+};
+
+class SubscriberInterface
+{
+public:
+    virtual void vfunc_00();
+};
+
+class GenericScrollerInterface
+{
+public:
+    virtual void vfunc_00();
+    char m_GenericScrollerData[0xA8]; // +0x68..+0x10F
+};
+
+class GenericWeaponHUD : public HUDElement2, public GenericScrollerInterface
+{
+public:
+    virtual ~GenericWeaponHUD();
+};
+
+class LockerWeaponHUD : public GenericWeaponHUD, public SubscriberInterface
+{
+public:
+    virtual ~LockerWeaponHUD();
+    virtual void vfunc_00();
+};
+
+LockerWeaponHUD::~LockerWeaponHUD()
+{
+}
+
+// ============================================================================
 // [VERIFIED] sub_005A8C20 (0x005A8C20, 18 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -129224,6 +130090,56 @@ public:
 unsigned char Class_005BE270::sub_005BE270()
 {
     return sub_005BE190(2, 1, 0) != 0;
+}
+
+// ============================================================================
+// [VERIFIED] sub_005BF460 (0x005BF460, 28 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: SatPhoneWeaponHUD destructor: puts back its three vtables, then the generic weapon HUD base destructor runs.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_005BF460.cpp --va 0x005BF460 --bin pc --match '??1SatPhoneWeaponHUD@@'
+// bin: pc
+// va: 0x005BF460
+// what: SatPhoneWeaponHUD destructor: puts back its three vtables, then the generic weapon HUD base destructor runs.
+// unit: the game's class SatPhoneWeaponHUD (vtable 0x00752484, its type information)
+// how: written from the PC disassembly; class and bases from the game's type information, checked here by the compiler
+// tool: claude-opus-5-5
+
+class HUDElement2
+{
+public:
+    virtual ~HUDElement2();
+    char m_HUDElement2Data[0x60]; // +0x04..+0x63
+};
+
+class SubscriberInterface
+{
+public:
+    virtual void vfunc_00();
+};
+
+class GenericScrollerInterface
+{
+public:
+    virtual void vfunc_00();
+    char m_GenericScrollerData[0xA8]; // +0x68..+0x10F
+};
+
+class GenericWeaponHUD : public HUDElement2, public GenericScrollerInterface
+{
+public:
+    virtual ~GenericWeaponHUD();
+};
+
+class SatPhoneWeaponHUD : public GenericWeaponHUD, public SubscriberInterface
+{
+public:
+    virtual ~SatPhoneWeaponHUD();
+    virtual void vfunc_00();
+};
+
+SatPhoneWeaponHUD::~SatPhoneWeaponHUD()
+{
 }
 
 // ============================================================================
@@ -131685,6 +132601,56 @@ template <> ConcreteClassRep<DistanceBubble>::ConcreteClassRep(const char* name,
 }
 
 // ============================================================================
+// [VERIFIED] sub_005C1A90 (0x005C1A90, 28 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: StreetWeaponHUD destructor: puts back its three vtables, then the generic weapon HUD base destructor runs.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_005C1A90.cpp --va 0x005C1A90 --bin pc --match '??1StreetWeaponHUD@@'
+// bin: pc
+// va: 0x005C1A90
+// what: StreetWeaponHUD destructor: puts back its three vtables, then the generic weapon HUD base destructor runs.
+// unit: the game's class StreetWeaponHUD (vtable 0x0075297C, its type information)
+// how: written from the PC disassembly; class and bases from the game's type information, checked here by the compiler
+// tool: claude-opus-5-5
+
+class HUDElement2
+{
+public:
+    virtual ~HUDElement2();
+    char m_HUDElement2Data[0x60]; // +0x04..+0x63
+};
+
+class SubscriberInterface
+{
+public:
+    virtual void vfunc_00();
+};
+
+class GenericScrollerInterface
+{
+public:
+    virtual void vfunc_00();
+    char m_GenericScrollerData[0xA8]; // +0x68..+0x10F
+};
+
+class GenericWeaponHUD : public HUDElement2, public GenericScrollerInterface
+{
+public:
+    virtual ~GenericWeaponHUD();
+};
+
+class StreetWeaponHUD : public GenericWeaponHUD, public SubscriberInterface
+{
+public:
+    virtual ~StreetWeaponHUD();
+    virtual void vfunc_00();
+};
+
+StreetWeaponHUD::~StreetWeaponHUD()
+{
+}
+
+// ============================================================================
 // [VERIFIED] sub_005C2220 (0x005C2220, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -131857,6 +132823,43 @@ void Class_005C2610::sub_005C2610(float value)
 }
 
 // ============================================================================
+// [VERIFIED] sub_005C2820 (0x005C2820, 18 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: HitsHUD destructor: puts back its two vtables (main part, and the subscriber part at +0x64), then the HUD element base destructor (0x005A4720) runs.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_005C2820.cpp --va 0x005C2820 --bin pc --match '??1HitsHUD@@'
+// bin: pc
+// va: 0x005C2820
+// what: HitsHUD destructor: puts back its two vtables (main part, and the subscriber part at +0x64), then the HUD element base destructor (0x005A4720) runs.
+// unit: the game's class HitsHUD (vtable 0x00752F24, its type information)
+// how: written from the PC disassembly; class and bases from the game's type information, checked here by the compiler
+// tool: claude-opus-5-5
+
+class HUDElement2
+{
+public:
+    virtual ~HUDElement2();
+    char m_HUDElement2Data[0x60]; // +0x04..+0x63
+};
+
+class SubscriberInterface
+{
+public:
+    virtual void vfunc_00();
+};
+
+class HitsHUD : public HUDElement2, public SubscriberInterface
+{
+public:
+    virtual ~HitsHUD();
+    virtual void vfunc_00();
+};
+
+HitsHUD::~HitsHUD()
+{
+}
+
+// ============================================================================
 // [VERIFIED] sub_005C2E50 (0x005C2E50, 85 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -131906,6 +132909,43 @@ Class_005C2E50* Class_005C2E50::sub_005C2E50(int a1, int a2)
     m_Field90 = 0;
     m_Field00 = (int)DAT_007532BC;
     return this;
+}
+
+// ============================================================================
+// [VERIFIED] sub_005C3820 (0x005C3820, 18 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: ErrorHandlerHUD destructor: puts back its two vtables (main part, and the subscriber part at +0x64), then the HUD element base destructor (0x005A4720) runs.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_005C3820.cpp --va 0x005C3820 --bin pc --match '??1ErrorHandlerHUD@@'
+// bin: pc
+// va: 0x005C3820
+// what: ErrorHandlerHUD destructor: puts back its two vtables (main part, and the subscriber part at +0x64), then the HUD element base destructor (0x005A4720) runs.
+// unit: the game's class ErrorHandlerHUD (vtable 0x0075388C, its type information)
+// how: written from the PC disassembly; class and bases from the game's type information, checked here by the compiler
+// tool: claude-opus-5-5
+
+class HUDElement2
+{
+public:
+    virtual ~HUDElement2();
+    char m_HUDElement2Data[0x60]; // +0x04..+0x63
+};
+
+class SubscriberInterface
+{
+public:
+    virtual void vfunc_00();
+};
+
+class ErrorHandlerHUD : public HUDElement2, public SubscriberInterface
+{
+public:
+    virtual ~ErrorHandlerHUD();
+    virtual void vfunc_00();
+};
+
+ErrorHandlerHUD::~ErrorHandlerHUD()
+{
 }
 
 // ============================================================================
@@ -132293,6 +133333,49 @@ void Class_005C6540::sub_005C6540()
 }
 
 // ============================================================================
+// [VERIFIED] sub_005C6A90 (0x005C6A90, 18 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: HUDVisibilityRate destructor: puts back its two vtables (main part, and the subscriber part at +0x64), then the meter-with-icon base destructor runs.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_005C6A90.cpp --va 0x005C6A90 --bin pc --match '??1HUDVisibilityRate@@'
+// bin: pc
+// va: 0x005C6A90
+// what: HUDVisibilityRate destructor: puts back its two vtables (main part, and the subscriber part at +0x64), then the meter-with-icon base destructor runs.
+// unit: the game's class HUDVisibilityRate (vtable 0x00753F74, its type information)
+// how: written from the PC disassembly; class and bases from the game's type information, checked here by the compiler
+// tool: claude-opus-5-5
+
+class HUDElement2
+{
+public:
+    virtual ~HUDElement2();
+    char m_HUDElement2Data[0x60]; // +0x04..+0x63
+};
+
+class SubscriberInterface
+{
+public:
+    virtual void vfunc_00();
+};
+
+class HUDMeterWithIcon : public HUDElement2, public SubscriberInterface
+{
+public:
+    virtual ~HUDMeterWithIcon();
+};
+
+class HUDVisibilityRate : public HUDMeterWithIcon
+{
+public:
+    virtual ~HUDVisibilityRate();
+    virtual void vfunc_00();
+};
+
+HUDVisibilityRate::~HUDVisibilityRate()
+{
+}
+
+// ============================================================================
 // [VERIFIED] sub_005C6D70 (0x005C6D70, 23 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -132359,6 +133442,49 @@ void Class_005C6D70::sub_005C6D70()
 }
 
 // ============================================================================
+// [VERIFIED] sub_005C6EC0 (0x005C6EC0, 18 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: HUDFrontMeter destructor: puts back its two vtables (main part, and the subscriber part at +0x64), then the meter-with-icon base destructor (0x005C61E0) runs.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_005C6EC0.cpp --va 0x005C6EC0 --bin pc --match '??1HUDFrontMeter@@'
+// bin: pc
+// va: 0x005C6EC0
+// what: HUDFrontMeter destructor: puts back its two vtables (main part, and the subscriber part at +0x64), then the meter-with-icon base destructor (0x005C61E0) runs.
+// unit: the game's class HUDFrontMeter (vtable 0x00754184, its type information)
+// how: written from the PC disassembly; class and bases from the game's type information, checked here by the compiler
+// tool: claude-opus-5-5
+
+class HUDElement2
+{
+public:
+    virtual ~HUDElement2();
+    char m_HUDElement2Data[0x60]; // +0x04..+0x63
+};
+
+class SubscriberInterface
+{
+public:
+    virtual void vfunc_00();
+};
+
+class HUDMeterWithIcon : public HUDElement2, public SubscriberInterface
+{
+public:
+    virtual ~HUDMeterWithIcon();
+};
+
+class HUDFrontMeter : public HUDMeterWithIcon
+{
+public:
+    virtual ~HUDFrontMeter();
+    virtual void vfunc_00();
+};
+
+HUDFrontMeter::~HUDFrontMeter()
+{
+}
+
+// ============================================================================
 // [VERIFIED] sub_005C7270 (0x005C7270, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -132382,6 +133508,49 @@ void Class_005C7270::sub_005C7270()
 {
     m_Field00 = (int)DAT_007542C0;
     sub_005A37E0();
+}
+
+// ============================================================================
+// [VERIFIED] sub_005C7280 (0x005C7280, 18 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: HUDNPCHealthMeter destructor: puts back its two vtables (main part, and the subscriber part at +0x64), then the meter-with-icon base destructor runs.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_005C7280.cpp --va 0x005C7280 --bin pc --match '??1HUDNPCHealthMeter@@'
+// bin: pc
+// va: 0x005C7280
+// what: HUDNPCHealthMeter destructor: puts back its two vtables (main part, and the subscriber part at +0x64), then the meter-with-icon base destructor runs.
+// unit: the game's class HUDNPCHealthMeter (vtable 0x007542D4, its type information)
+// how: written from the PC disassembly; class and bases from the game's type information, checked here by the compiler
+// tool: claude-opus-5-5
+
+class HUDElement2
+{
+public:
+    virtual ~HUDElement2();
+    char m_HUDElement2Data[0x60]; // +0x04..+0x63
+};
+
+class SubscriberInterface
+{
+public:
+    virtual void vfunc_00();
+};
+
+class HUDMeterWithIcon : public HUDElement2, public SubscriberInterface
+{
+public:
+    virtual ~HUDMeterWithIcon();
+};
+
+class HUDNPCHealthMeter : public HUDMeterWithIcon
+{
+public:
+    virtual ~HUDNPCHealthMeter();
+    virtual void vfunc_00();
+};
+
+HUDNPCHealthMeter::~HUDNPCHealthMeter()
+{
 }
 
 // ============================================================================
@@ -132828,6 +133997,41 @@ void __cdecl sub_005CD9E0(int a1)
     if (a1 == 11) {
         DAT_00828956 = true;
     }
+}
+
+// ============================================================================
+// [VERIFIED] sub_005CE9F0 (0x005CE9F0, 25 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: HUD timer restore data constructor: base part (0x005A37D0), its vtable, and the member at +0x08 zeroed.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_005CE9F0.cpp --va 0x005CE9F0 --bin pc --match '??0HUDTimerRestoreData'
+// bin: pc
+// va: 0x005CE9F0
+// what: HUD timer restore data constructor: base part (0x005A37D0), its vtable, and the member at +0x08 zeroed.
+// unit: the game's class HUDTimerRestoreData (vtable 0x0075512C, its type information)
+// how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
+// tool: claude-opus-5-5
+
+// hnr-src-2003: the 2003 engine declares this function as `__thiscall tGeometryOffset::tGeometryOffset(void) (folded twin: same bytes; the vtable stored here is the game's HUDTimerRestoreData)`.
+
+class Class_005A37D0
+{
+public:
+    Class_005A37D0();
+    virtual void vfunc_00();
+    int m_Field04; // +0x04
+};
+
+class HUDTimerRestoreData : public Class_005A37D0
+{
+public:
+    HUDTimerRestoreData();
+    int m_Field08; // +0x08
+};
+
+HUDTimerRestoreData::HUDTimerRestoreData()
+    : m_Field08(0)
+{
 }
 
 // ============================================================================
@@ -137007,6 +138211,43 @@ void Class_005D4890::sub_005D4890()
 }
 
 // ============================================================================
+// [VERIFIED] sub_005D5560 (0x005D5560, 18 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: WeaponHUD destructor: puts back its two vtables (main part, and the subscriber part at +0x64), then the HUD element base destructor (0x005A4720) runs.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_005D5560.cpp --va 0x005D5560 --bin pc --match '??1WeaponHUD@@'
+// bin: pc
+// va: 0x005D5560
+// what: WeaponHUD destructor: puts back its two vtables (main part, and the subscriber part at +0x64), then the HUD element base destructor (0x005A4720) runs.
+// unit: the game's class WeaponHUD (vtable 0x0075620C, its type information)
+// how: written from the PC disassembly; class and bases from the game's type information, checked here by the compiler
+// tool: claude-opus-5-5
+
+class HUDElement2
+{
+public:
+    virtual ~HUDElement2();
+    char m_HUDElement2Data[0x60]; // +0x04..+0x63
+};
+
+class SubscriberInterface
+{
+public:
+    virtual void vfunc_00();
+};
+
+class WeaponHUD : public HUDElement2, public SubscriberInterface
+{
+public:
+    virtual ~WeaponHUD();
+    virtual void vfunc_00();
+};
+
+WeaponHUD::~WeaponHUD()
+{
+}
+
+// ============================================================================
 // [VERIFIED] sub_005D5F20 (0x005D5F20, 59 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Reads a global value, sets the done flag, and unless bit 1 of sequence 78 is set, posts the named event with that value.
@@ -138091,6 +139332,44 @@ bool Class_005DAE30::sub_005DAE30()
         return false;
     }
     return true;
+}
+
+// ============================================================================
+// [VERIFIED] sub_005DAF60 (0x005DAF60, 41 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Sets up a BehaviourAnimPulse: its vtable and ten zeroed members +0x04..+0x28.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_005DAF60.cpp --va 0x005DAF60 --bin pc
+// bin: pc
+// va: 0x005DAF60
+// what: Sets up a BehaviourAnimPulse: its vtable and ten zeroed members +0x04..+0x28.
+// unit: the game's class BehaviourAnimPulse (vtable 0x00756DB8, its type information)
+// how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
+// tool: claude-opus-5-5
+
+// hnr-src-2003: the 2003 engine declares this function as `__thiscall sim::SimpleFilter3D::SimpleFilter3D(void) (same bytes; the vtable stored here is the game's BehaviourAnimPulse)`.
+
+class BehaviourAnimPulse
+{
+public:
+    BehaviourAnimPulse();
+    virtual void vfunc_00();
+    int m_Field04;
+    int m_Field08;
+    int m_Field0C;
+    int m_Field10;
+    int m_Field14;
+    int m_Field18;
+    int m_Field1C;
+    int m_Field20;
+    int m_Field24;
+    int m_Field28;
+};
+
+BehaviourAnimPulse::BehaviourAnimPulse()
+    : m_Field04(0), m_Field08(0), m_Field0C(0), m_Field10(0), m_Field14(0),
+      m_Field18(0), m_Field1C(0), m_Field20(0), m_Field24(0), m_Field28(0)
+{
 }
 
 // ============================================================================
@@ -141543,6 +142822,52 @@ Class_005E3920* Class_005E3920::sub_005E3920(int a1, int a2)
 }
 
 // ============================================================================
+// [VERIFIED] sub_005E3D10 (0x005E3D10, 25 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: PauseMenuPageMain destructor: puts back its 3 vtables, then the PauseMenuPage base destructor runs.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_005E3D10.cpp --va 0x005E3D10 --bin pc --match '??1PauseMenuPageMain@'
+// bin: pc
+// va: 0x005E3D10
+// what: PauseMenuPageMain destructor: puts back its 3 vtables, then the PauseMenuPage base destructor runs.
+// unit: the game's class PauseMenuPageMain (vtable 0x00758A54, its type information)
+// how: written from the PC disassembly; class and bases from the game's type information, checked here by the compiler
+// tool: claude-opus-5-5
+
+class HUDElement2
+{
+public:
+    virtual ~HUDElement2();
+    char m_Data[0x60];
+};
+class GenericScrollerInterface
+{
+public:
+    virtual void vfunc_00();
+    char m_Data[0x14];
+};
+class PauseMenuPage : public HUDElement2, public GenericScrollerInterface
+{
+public:
+    virtual ~PauseMenuPage();
+};
+class SubscriberInterface
+{
+public:
+    virtual void vfunc_00();
+};
+class PauseMenuPageMain : public PauseMenuPage, public SubscriberInterface
+{
+public:
+    virtual ~PauseMenuPageMain();
+    virtual void vfunc_00();
+};
+
+PauseMenuPageMain::~PauseMenuPageMain()
+{
+}
+
+// ============================================================================
 // [VERIFIED] sub_005E4190 (0x005E4190, 50 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -141612,6 +142937,52 @@ bool Class_005E4310::sub_005E4310(bool a1)
     m_Field7C = a1;
     m_Field80 = 0.0f;
     return a1;
+}
+
+// ============================================================================
+// [VERIFIED] sub_005E46C0 (0x005E46C0, 25 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: PauseMenuPageQuitPC destructor: puts back its 3 vtables, then the PauseMenuPage base destructor runs.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_005E46C0.cpp --va 0x005E46C0 --bin pc --match '??1PauseMenuPageQuitPC@'
+// bin: pc
+// va: 0x005E46C0
+// what: PauseMenuPageQuitPC destructor: puts back its 3 vtables, then the PauseMenuPage base destructor runs.
+// unit: the game's class PauseMenuPageQuitPC (vtable 0x00758F8C, its type information)
+// how: written from the PC disassembly; class and bases from the game's type information, checked here by the compiler
+// tool: claude-opus-5-5
+
+class HUDElement2
+{
+public:
+    virtual ~HUDElement2();
+    char m_Data[0x60];
+};
+class GenericScrollerInterface
+{
+public:
+    virtual void vfunc_00();
+    char m_Data[0x14];
+};
+class PauseMenuPage : public HUDElement2, public GenericScrollerInterface
+{
+public:
+    virtual ~PauseMenuPage();
+};
+class SubscriberInterface
+{
+public:
+    virtual void vfunc_00();
+};
+class PauseMenuPageQuitPC : public PauseMenuPage, public SubscriberInterface
+{
+public:
+    virtual ~PauseMenuPageQuitPC();
+    virtual void vfunc_00();
+};
+
+PauseMenuPageQuitPC::~PauseMenuPageQuitPC()
+{
 }
 
 // ============================================================================
@@ -147002,6 +148373,41 @@ template <> ConcreteClassRep<TapeTrackLibrary>::ConcreteClassRep(const char* nam
 }
 
 // ============================================================================
+// [VERIFIED] sub_005F0C00 (0x005F0C00, 18 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: TapeTrackLibrary destructor: puts back its 2 vtables (main part, the TapePlaylist part at +0x40), then the GameGroup base destructor (0x00441B90) runs.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_005F0C00.cpp --va 0x005F0C00 --bin pc --match '??1TapeTrackLibrary@'
+// bin: pc
+// va: 0x005F0C00
+// what: TapeTrackLibrary destructor: puts back its 2 vtables (main part, the TapePlaylist part at +0x40), then the GameGroup base destructor (0x00441B90) runs.
+// unit: the game's class TapeTrackLibrary (vtable 0x0075AFEC, its type information)
+// how: written from the PC disassembly; class and bases from the game's type information, checked here by the compiler
+// tool: claude-opus-5-5
+
+class GameGroup
+{
+public:
+    virtual ~GameGroup();
+    char m_Data[0x3C];
+};
+struct TapePlaylist
+{
+public:
+    virtual void vfunc_00();
+};
+class TapeTrackLibrary : public GameGroup, public TapePlaylist
+{
+public:
+    virtual ~TapeTrackLibrary();
+    virtual void vfunc_00();
+};
+
+TapeTrackLibrary::~TapeTrackLibrary()
+{
+}
+
+// ============================================================================
 // [VERIFIED] sub_005F0C40 (0x005F0C40, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for TapePlayer: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
@@ -147305,6 +148711,41 @@ void Class_005F14F0::sub_005F14F0()
 {
     m_Field00 = (int)DAT_0075B2B4;
     sub_00445550();
+}
+
+// ============================================================================
+// [VERIFIED] sub_005F1560 (0x005F1560, 18 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: TapeMixTape destructor: puts back its 2 vtables (main part, the TapePlaylist part at +0x20), then the ScriptObject base destructor (0x00445550) runs.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_005F1560.cpp --va 0x005F1560 --bin pc --match '??1TapeMixTape@'
+// bin: pc
+// va: 0x005F1560
+// what: TapeMixTape destructor: puts back its 2 vtables (main part, the TapePlaylist part at +0x20), then the ScriptObject base destructor (0x00445550) runs.
+// unit: the game's class TapeMixTape (vtable 0x0075B344, its type information)
+// how: written from the PC disassembly; class and bases from the game's type information, checked here by the compiler
+// tool: claude-opus-5-5
+
+class ScriptObject
+{
+public:
+    virtual ~ScriptObject();
+    char m_Data[0x1C];
+};
+struct TapePlaylist
+{
+public:
+    virtual void vfunc_00();
+};
+class TapeMixTape : public ScriptObject, public TapePlaylist
+{
+public:
+    virtual ~TapeMixTape();
+    virtual void vfunc_00();
+};
+
+TapeMixTape::~TapeMixTape()
+{
 }
 
 // ============================================================================
@@ -157042,6 +158483,47 @@ public:
 bool Class_0060D7F0::sub_0060D7F0()
 {
     return *(bool*)(m_Field150 + 62);
+}
+
+// ============================================================================
+// [VERIFIED] sub_0060D800 (0x0060D800, 103 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Random float in -1..1: like Float, then copies the random top bit in as the sign.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0060D800.cpp --va 0x0060D800 --bin pc --match 'FloatSigned'
+// bin: pc
+// va: 0x0060D800
+// what: Random float in -1..1: like Float, then copies the random top bit in as the sign.
+// unit: the 2003 engine's radmath library
+// how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
+// tool: claude-opus-5-5
+
+// hnr-src-2003: the 2003 engine declares this function as `float __thiscall RadicalMathLibrary::Randomizer::FloatSigned(void)`.
+
+namespace math {
+inline unsigned int NextRandom(unsigned int& a, unsigned int& b)
+{
+    a = 36969 * (a & 0xFFFF) + (a >> 16);
+    b = 18000 * (b & 0xFFFF) + (b >> 16);
+    return (a << 16) + (b & 0xFFFF);
+}
+
+class Randomizer
+{
+public:
+    unsigned int m_Seed[2]; // +0x00, +0x04
+    float Float();
+    float FloatSigned();
+};
+
+float Randomizer::FloatSigned()
+{
+    unsigned int random = NextRandom(m_Seed[0], m_Seed[1]);
+    unsigned int bits = (random & 0x7FFFFF) | 0x3F800000;
+    float result = *(float*)&bits - 1.0f;
+    *(unsigned int*)&result |= random & 0x80000000;
+    return result;
+}
 }
 
 // ============================================================================
@@ -183405,6 +184887,49 @@ void Class_00645120::sub_00645120(int a1, int a2, int a3)
 }
 
 // ============================================================================
+// [VERIFIED] sub_006451F0 (0x006451F0, 39 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Array destructor: runs the destructor of every 20-byte element (0x00645100) and frees the block.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_006451F0.cpp --va 0x006451F0 --bin pc --match '??1?$TArray@'
+// bin: pc
+// va: 0x006451F0
+// what: Array destructor: runs the destructor of every 20-byte element (0x00645100) and frees the block.
+// unit: the engine's sim library; the 2003 engine's build of this function has the same bytes; the element class is named for its destructor's address
+// how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
+// tool: claude-fable-5-2
+
+// hnr-src-2003: the 2003 engine declares this function as `sim::TArray<sim::CollisionObjectPair>::~TArray()`.
+
+void OperatorDelete(void* object);
+
+namespace sim
+{
+struct Class_00645100
+{
+    ~Class_00645100();
+    void operator delete[](void* object) { OperatorDelete(object); }
+    int words[5];
+};
+
+template <class T> class TArray
+{
+public:
+    ~TArray();
+    int mSize;
+    int mCapacity;
+    T* mArray;
+};
+
+template <class T> TArray<T>::~TArray()
+{
+    delete[] mArray;
+}
+
+template TArray<Class_00645100>::~TArray();
+}
+
+// ============================================================================
 // [VERIFIED] sub_00645400 (0x00645400, 26 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -184191,6 +185716,78 @@ fight::SequenceTrack::~SequenceTrack()
 }
 
 // ============================================================================
+// [VERIFIED] sub_00649490 (0x00649490, 43 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Formats text into a buffer from an argument list and always ends it with a zero.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00649490.cpp --va 0x00649490 --bin pc --match '?VStrPrintf@'
+// bin: pc
+// va: 0x00649490
+// what: Formats text into a buffer from an argument list and always ends it with a zero.
+// unit: the engine's choreo library; the 2003 engine's build of this function has the same bytes
+// how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
+// tool: claude-fable-5-2
+
+// hnr-src-2003: the 2003 engine declares this function as `int choreo::VStrPrintf(char*, int, const char*, char*)`.
+
+#define _DLL
+#include <stdio.h>
+#include <stdarg.h>
+
+namespace choreo
+{
+int VStrPrintf(char* buffer, int size, const char* format, va_list args)
+{
+    int result = _vsnprintf(buffer, size, format, args);
+    if (size > 0)
+    {
+        buffer[size - 1] = 0;
+    }
+    return result;
+}
+}
+
+// ============================================================================
+// [VERIFIED] sub_006494C0 (0x006494C0, 43 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: printf into a buffer of a given size; always ends the text with a zero.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_006494C0.cpp --va 0x006494C0 --bin pc --match '?StrPrintf@'
+// bin: pc
+// va: 0x006494C0
+// what: printf into a buffer of a given size; always ends the text with a zero.
+// unit: the engine's choreo library; the 2003 engine's build of this function has the same bytes
+// how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
+// tool: claude-fable-5-2
+
+// hnr-src-2003: the 2003 engine declares this function as `int choreo::StrPrintf(char*, int, const char*, ...)`.
+
+#define _DLL
+#include <stdio.h>
+#include <stdarg.h>
+
+namespace choreo
+{
+inline int VStrPrintf(char* buffer, int size, const char* format, va_list args)
+{
+    int result = _vsnprintf(buffer, size, format, args);
+    if (size > 0)
+    {
+        buffer[size - 1] = 0;
+    }
+    return result;
+}
+int StrPrintf(char* buffer, int size, const char* format, ...)
+{
+    va_list args;
+    va_start(args, format);
+    int result = VStrPrintf(buffer, size, format, args);
+    va_end(args);
+    return result;
+}
+}
+
+// ============================================================================
 // [VERIFIED] sub_006494F0 (0x006494F0, 33 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -184207,6 +185804,41 @@ int __cdecl sub_006494F0(int a1, int a2, int a3)
 {
     sub_006494C0(a1, a2, (int)DAT_00738D1C, a3);
     return a1;
+}
+
+// ============================================================================
+// [VERIFIED] sub_00649520 (0x00649520, 75 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Appends a string to a buffer of the given size, stopping when it is full, and terminates it; returns the buffer.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00649520.cpp --va 0x00649520 --bin pc
+// bin: pc
+// va: 0x00649520
+// what: Appends a string to a buffer of the given size, stopping when it is full, and terminates it; returns the buffer.
+// unit: the 2003 engine's choreo library; /G6 (the /G7 row gives other bytes)
+// how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
+// tool: claude-opus-5-5
+
+// hnr-src-2003: the 2003 engine declares this function as `char * __cdecl choreo::StrCat(char *, int, char const *)`.
+
+#include <string.h>
+
+namespace choreo {
+char* StrCat(char* destination, int size, const char* source)
+{
+    int length = strlen(destination);
+    char* end = destination + length;
+    while (*source != 0 && length < size)
+    {
+        *end++ = *source++;
+        length++;
+    }
+    if (size > 0)
+    {
+        *end = 0;
+    }
+    return destination;
+}
 }
 
 // ============================================================================
@@ -184591,6 +186223,52 @@ void Class_006527F0::sub_006527F0()
 }
 
 // ============================================================================
+// [VERIFIED] sub_00652A60 (0x00652A60, 76 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Adds a shader to the table of installable shaders: its name, the function that makes it, one more string.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00652A60.cpp --va 0x00652A60 --bin pc --match '?InstallShader@' --flags "/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4"
+// bin: pc
+// va: 0x00652A60
+// what: Adds a shader to the table of installable shaders: its name, the function that makes it, one more string.
+// unit: the engine's pure3d library; the 2003 engine's build of this function has the same bytes
+// how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
+// tool: claude-fable-5-2
+
+// hnr-src-2003: the 2003 engine declares this function as `static void pddiBaseShader::InstallShader(const char*, pddiBaseShader* (*)(pddiRenderContext*, const char*, const char*), const char*)`.
+
+#define _DLL
+#include <string.h>
+
+class pddiRenderContext;
+class pddiBaseShader;
+typedef pddiBaseShader* (*pddiShaderAllocProc)(pddiRenderContext*, const char*, const char*);
+
+struct ShaderEntry
+{
+    char name[64];
+    pddiShaderAllocProc allocate;
+    const char* aux;
+};
+
+extern int shaderCount;
+extern ShaderEntry DAT_00830A68[];
+
+class pddiBaseShader
+{
+public:
+    static void InstallShader(const char* name, pddiShaderAllocProc allocate, const char* aux);
+};
+
+void pddiBaseShader::InstallShader(const char* name, pddiShaderAllocProc allocate, const char* aux)
+{
+    strcpy(DAT_00830A68[shaderCount].name, name);
+    DAT_00830A68[shaderCount].allocate = allocate;
+    DAT_00830A68[shaderCount].aux = aux;
+    shaderCount++;
+}
+
+// ============================================================================
 // [VERIFIED] sub_00652B40 (0x00652B40, 25 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -184687,6 +186365,164 @@ extern "C" void __cdecl sub_00652BC0()
 }
 
 // ============================================================================
+// [VERIFIED] sub_00652BF0 (0x00652BF0, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Shader base set-up: base object first, then a serial number taken from the global shader counter at +0x0C.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00652BF0.cpp --va 0x00652BF0 --bin pc
+// bin: pc
+// va: 0x00652BF0
+// what: Shader base set-up: base object first, then a serial number taken from the global shader counter at +0x0C.
+// unit: the 2003 engine's pure3d library
+// how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
+// tool: claude-opus-5-5
+
+// hnr-src-2003: the 2003 engine declares this function as `__thiscall pddiBaseShader::pddiBaseShader(void)`.
+
+extern "C" int DAT_00830A58;
+
+namespace pure3d {
+class pddiObject
+{
+public:
+    pddiObject();
+    virtual void vfunc_00();
+};
+
+class pddiBaseShader : public pddiObject
+{
+public:
+    pddiBaseShader();
+    char m_pad04[0x8];
+    int m_Field0C; // +0x0C
+};
+
+pddiBaseShader::pddiBaseShader()
+{
+    m_Field0C = DAT_00830A58;
+    DAT_00830A58++;
+}
+}
+
+// ============================================================================
+// [VERIFIED] sub_00655850 (0x00655850, 29 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Counts the bits set in a 32-bit mask.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00655850.cpp --va 0x00655850 --bin pc --match '?BitCount@' --flags "/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4"
+// bin: pc
+// va: 0x00655850
+// what: Counts the bits set in a 32-bit mask.
+// unit: the engine's pure3d library; the 2003 engine's build of this function has the same bytes; file-local, so the compiler passes its argument in a register and needs a caller to keep it
+// how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
+// tool: claude-fable-5-2
+
+// hnr-src-2003: the 2003 engine declares this function as `int BitCount(unsigned int)`.
+
+static int BitCount(unsigned int mask)
+{
+    int count = 0;
+    for (int i = 0; i < 32; i++)
+    {
+        if (mask & (1 << i))
+        {
+            count++;
+        }
+    }
+    return count;
+}
+
+// The game's caller is the function that fills in a locked surface's pixel format (0x00656350).
+struct ChannelBits
+{
+    int red, green, blue, alpha;
+};
+
+void CountChannelBits(unsigned int redMask, unsigned int greenMask, unsigned int blueMask, unsigned int alphaMask, ChannelBits* bits)
+{
+    bits->red = BitCount(redMask);
+    bits->green = BitCount(greenMask);
+    bits->blue = BitCount(blueMask);
+    bits->alpha = BitCount(alphaMask);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00655B20 (0x00655B20, 39 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Replaces the Direct3D texture held at +0x10: takes a reference on the new one (COM slot 1), releases the old one (slot 2), keeps the new one.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00655B20.cpp --va 0x00655B20 --bin pc
+// bin: pc
+// va: 0x00655B20
+// what: Replaces the Direct3D texture held at +0x10: takes a reference on the new one (COM slot 1), releases the old one (slot 2), keeps the new one.
+// unit: the 2003 engine's pure3d library
+// how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
+// tool: claude-opus-5-5
+
+// hnr-src-2003: the 2003 engine declares this function as `void __thiscall d3dTexture::ChangeForgedTexture(IDirect3DTexture8 *)`.
+
+namespace pure3d {
+struct Class_00655B20_Texture
+{
+    virtual long __stdcall vfunc_00() = 0;
+    virtual unsigned long __stdcall vfunc_01() = 0;
+    virtual unsigned long __stdcall vfunc_02() = 0;
+};
+
+class d3dTexture
+{
+public:
+    void ChangeForgedTexture(Class_00655B20_Texture* texture);
+    char m_pad00[0x10];
+    Class_00655B20_Texture* m_Field10; // +0x10
+};
+
+void d3dTexture::ChangeForgedTexture(Class_00655B20_Texture* texture)
+{
+    if (texture != 0)
+    {
+        texture->vfunc_01();
+    }
+    if (m_Field10 != 0)
+    {
+        m_Field10->vfunc_02();
+    }
+    m_Field10 = texture;
+}
+}
+
+// ============================================================================
+// [VERIFIED] sub_00656BE0 (0x00656BE0, 54 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Hashes a vertex shader name: shift-and-add over its characters, folding the top four bits back in.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00656BE0.cpp --va 0x00656BE0 --bin pc
+// bin: pc
+// va: 0x00656BE0
+// what: Hashes a vertex shader name: shift-and-add over its characters, folding the top four bits back in.
+// unit: the 2003 engine's pure3d library; /G7 (the /G6 row gives other bytes)
+// how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
+// tool: claude-opus-5-5
+
+// hnr-src-2003: the 2003 engine declares this function as `unsigned long __cdecl Hash(char const *)`.
+
+unsigned long Hash(const char* text)
+{
+    unsigned long hash = 0;
+    while (*text != 0)
+    {
+        hash = (hash << 4) + *text++;
+        unsigned long high = hash & 0xF0000000;
+        if (high != 0)
+        {
+            hash ^= high >> 24;
+            hash ^= high;
+        }
+    }
+    return hash;
+}
+
+// ============================================================================
 // [VERIFIED] sub_00659E50 (0x00659E50, 25 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -184774,6 +186610,53 @@ void Class_00659ED0::sub_00659ED0()
     m_Field00 = (int)DAT_007683F4;
     sub_0043CE70(m_Field0C);
 }
+
+// ============================================================================
+// [VERIFIED] sub_0065A7A0 (0x0065A7A0, 84 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: State stack push: moves the top up one and copies the old top state into the new slot.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0065A7A0.cpp --va 0x0065A7A0 --bin pc --match '?Push@?$pddiStack@' --flags "/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4"
+// bin: pc
+// va: 0x0065A7A0
+// what: State stack push: moves the top up one and copies the old top state into the new slot.
+// unit: the engine's pure3d library; the 2003 engine's build of this function has the same bytes
+// how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
+// tool: claude-fable-5-2
+
+// hnr-src-2003: the 2003 engine declares this function as `void pddiStack<pddiRenderState>::Push()`.
+
+struct pddiRenderState
+{
+    virtual ~pddiRenderState();
+    int cullMode;
+    bool alphaTest;
+    int compareMode;
+    bool zWrite;
+    int zCompare;
+    bool flagA;
+    bool flagB;
+    bool flagC;
+    bool flagD;
+};
+
+template <class T> class pddiStack
+{
+public:
+    virtual ~pddiStack();
+    void Push();
+    int size;
+    int top;
+    T* stack;
+};
+
+template <class T> void pddiStack<T>::Push()
+{
+    top++;
+    stack[top] = stack[top - 1];
+}
+
+template void pddiStack<pddiRenderState>::Push();
 
 // ============================================================================
 // [VERIFIED] sub_0065AE00 (0x0065AE00, 13 B)
@@ -186351,6 +188234,44 @@ void Matrix::SetRotationAboutXToward(const Vector3& direction)
 }
 
 // ============================================================================
+// [VERIFIED] sub_00662400 (0x00662400, 78 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Scales a quaternion to unit length: divides each of its four parts by the root of their sum of squares.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00662400.cpp --va 0x00662400 --bin pc
+// bin: pc
+// va: 0x00662400
+// what: Scales a quaternion to unit length: divides each of its four parts by the root of their sum of squares.
+// unit: the 2003 engine's radmath library; same text under both PC rows
+// how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
+// tool: claude-opus-5-5
+
+// hnr-src-2003: the 2003 engine declares this function as `void __thiscall RadicalMathLibrary::Quaternion::Normalize(void)`.
+
+#include <math.h>
+
+namespace math {
+class Quaternion
+{
+public:
+    float x;
+    float y;
+    float z;
+    float w;
+    void Normalize();
+};
+
+void Quaternion::Normalize()
+{
+    float scale = 1.0f / (float)sqrt(x * x + y * y + z * z + w * w);
+    x *= scale;
+    y *= scale;
+    z *= scale;
+    w *= scale;
+}
+}
+
+// ============================================================================
 // [VERIFIED] sub_00662E10 (0x00662E10, 13 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -186684,6 +188605,48 @@ void Class_006672E0::sub_006672E0(int a1)
 }
 
 // ============================================================================
+// [VERIFIED] sub_00668090 (0x00668090, 55 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Transforms a four-part vector in place by a matrix, through the matrix helper at 0x00661150 and a temporary.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00668090.cpp --va 0x00668090 --bin pc
+// bin: pc
+// va: 0x00668090
+// what: Transforms a four-part vector in place by a matrix, through the matrix helper at 0x00661150 and a temporary.
+// unit: the 2003 engine's radmath library; same text under both PC rows
+// how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
+// tool: claude-opus-5-5
+
+// hnr-src-2003: the 2003 engine declares this function as `void __thiscall RadicalMathLibrary::Vector4::Transform(RadicalMathLibrary::Matrix const &)`.
+
+namespace math {
+class Matrix;
+
+class Vector4
+{
+public:
+    float x;
+    float y;
+    float z;
+    float w;
+    void Transform(const Matrix& m);
+};
+
+class Matrix
+{
+public:
+    void sub_00661150(const Vector4& in, Vector4* out) const;
+};
+
+void Vector4::Transform(const Matrix& m)
+{
+    Vector4 result;
+    m.sub_00661150(*this, &result);
+    *this = result;
+}
+}
+
+// ============================================================================
 // [VERIFIED] sub_00668270 (0x00668270, 61 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -186742,6 +188705,55 @@ Class_00668370* Class_00668370::sub_00668370(int a1)
     m_Field00 = *(int*)a1;
     return this;
 }
+
+// ============================================================================
+// [VERIFIED] sub_00668380 (0x00668380, 18 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: std::map<void*, unsigned> const_iterator ==: true when both point at the same tree node.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00668380.cpp --va 0x00668380 --bin pc --match '??8const_iterator@' --flags "/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4"
+// bin: pc
+// va: 0x00668380
+// what: std::map<void*, unsigned> const_iterator ==: true when both point at the same tree node.
+// unit: the engine's radcore (the compiler's own <map>) library; the 2003 engine's build of this function has the same bytes
+// how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
+// tool: claude-fable-5-2
+
+// hnr-src-2003: the 2003 engine declares this function as `bool std::map<void*, unsigned int>::const_iterator::operator==(const const_iterator&) const`.
+
+#include <map>
+
+typedef std::map<void*, unsigned int> PointerMap;
+
+bool Same(const PointerMap::const_iterator& a, const PointerMap::const_iterator& b);
+bool (PointerMap::const_iterator::*g_Equal)(const PointerMap::const_iterator&) const = &PointerMap::const_iterator::operator==;
+
+// ============================================================================
+// [VERIFIED] sub_006683A0 (0x006683A0, 15 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: MapElement less-than: orders two map elements by their keys (here pointers).
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_006683A0.cpp --va 0x006683A0 --bin pc --match '??M?$MapElement@'
+// bin: pc
+// va: 0x006683A0
+// what: MapElement less-than: orders two map elements by their keys (here pointers).
+// unit: the engine's sim library; the 2003 engine's build of this function has the same bytes
+// how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
+// tool: claude-fable-5-2
+
+// hnr-src-2003: the 2003 engine declares this function as `bool MapElement<sim::CollisionObject*, DynaPhysDSG*>::operator<(const MapElement&) const`.
+
+namespace sim { class CollisionObject; }
+class DynaPhysDSG;
+
+template <class K, class V> struct MapElement
+{
+    K first;
+    V second;
+    bool operator<(const MapElement& other) const { return first < other.first; }
+};
+
+template struct MapElement<sim::CollisionObject*, DynaPhysDSG*>;
 
 // ============================================================================
 // [VERIFIED] sub_006683B0 (0x006683B0, 16 B)
@@ -189126,6 +191138,102 @@ L_37:
 }
 
 // ============================================================================
+// [VERIFIED] sub_006762E0 (0x006762E0, 27 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Counts the 16-bit characters of a zero-terminated wide string; 0 for a null pointer.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_006762E0.cpp --va 0x006762E0 --bin pc
+// bin: pc
+// va: 0x006762E0
+// what: Counts the 16-bit characters of a zero-terminated wide string; 0 for a null pointer.
+// unit: the 2003 engine's pure3d library
+// how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
+// tool: claude-opus-5-5
+
+// hnr-src-2003: the 2003 engine declares this function as `int __cdecl p3d::UnicodeStrLen(unsigned short const *)`.
+
+namespace p3d {
+int UnicodeStrLen(const unsigned short* text)
+{
+    int length = 0;
+    if (text != 0)
+    {
+        while (text[length] != 0)
+        {
+            length++;
+        }
+    }
+    return length;
+}
+}
+
+// ============================================================================
+// [VERIFIED] sub_00676300 (0x00676300, 65 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Copies a zero-terminated wide string, at most the given number of characters (no limit when negative); returns the destination.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00676300.cpp --va 0x00676300 --bin pc
+// bin: pc
+// va: 0x00676300
+// what: Copies a zero-terminated wide string, at most the given number of characters (no limit when negative); returns the destination.
+// unit: the 2003 engine's pure3d library; /G7 (the /G6 row gives other bytes)
+// how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
+// tool: claude-opus-5-5
+
+// hnr-src-2003: the 2003 engine declares this function as `unsigned short * __cdecl p3d::UnicodeStrCpy(unsigned short const *, unsigned short *, int)`.
+
+namespace p3d {
+unsigned short* UnicodeStrCpy(const unsigned short* source, unsigned short* destination, int maxLength)
+{
+    if (source != 0 && destination != 0)
+    {
+        for (int i = 0; i < maxLength || maxLength < 0; i++)
+        {
+            destination[i] = source[i];
+            if (source[i] == 0)
+            {
+                break;
+            }
+        }
+    }
+    return destination;
+}
+}
+
+// ============================================================================
+// [VERIFIED] sub_006763A0 (0x006763A0, 72 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Widens an 8-bit string into a 16-bit one, at most one less than the given room, terminates it and returns the count.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_006763A0.cpp --va 0x006763A0 --bin pc
+// bin: pc
+// va: 0x006763A0
+// what: Widens an 8-bit string into a 16-bit one, at most one less than the given room, terminates it and returns the count.
+// unit: the 2003 engine's pure3d library
+// how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
+// tool: claude-opus-5-5
+
+// hnr-src-2003: the 2003 engine declares this function as `int __cdecl p3d::AsciiToUnicode(char const *, unsigned short *, int)`.
+
+namespace p3d {
+int AsciiToUnicode(const char* ascii, unsigned short* unicode, int maxLength)
+{
+    if (unicode == 0 || ascii == 0)
+    {
+        return 0;
+    }
+    int i = 0;
+    while (ascii[i] != 0 && i < maxLength - 1)
+    {
+        unicode[i] = ascii[i] & 0xFF;
+        i++;
+    }
+    unicode[i] = 0;
+    return i;
+}
+}
+
+// ============================================================================
 // [VERIFIED] sub_00677090 (0x00677090, 34 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -191001,6 +193109,40 @@ void* Class_00688CB0::sub_00688CB0()
 }
 
 // ============================================================================
+// [VERIFIED] sub_00688CC0 (0x00688CC0, 21 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Light: stores the sine and cosine of the given decay rotation angle about Y at +0x44 and +0x48.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00688CC0.cpp --va 0x00688CC0 --bin pc
+// bin: pc
+// va: 0x00688CC0
+// what: Light: stores the sine and cosine of the given decay rotation angle about Y at +0x44 and +0x48.
+// unit: the 2003 engine's pure3d library
+// how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
+// tool: claude-opus-5-5
+
+// hnr-src-2003: the 2003 engine declares this function as `void __thiscall tLight::SetDecayRotationY(float)`.
+
+#include <math.h>
+
+namespace pure3d {
+class Light
+{
+public:
+    char m_pad00[0x44];
+    float m_Field44; // +0x44
+    float m_Field48; // +0x48
+    void SetDecayRotationY(float angle);
+};
+
+void Light::SetDecayRotationY(float angle)
+{
+    m_Field44 = (float)sin(angle);
+    m_Field48 = (float)cos(angle);
+}
+}
+
+// ============================================================================
 // [VERIFIED] sub_00689170 (0x00689170, 44 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -191844,6 +193986,38 @@ void Class_00689AD0::sub_00689AD0()
 }
 
 // ============================================================================
+// [VERIFIED] sub_0068A4D0 (0x0068A4D0, 88 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Packs an 8-8-8-8 colour into the locked surface's pixel format with its per-channel shifts.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0068A4D0.cpp --va 0x0068A4D0 --bin pc --match '?MakeColour@'
+// bin: pc
+// va: 0x0068A4D0
+// what: Packs an 8-8-8-8 colour into the locked surface's pixel format with its per-channel shifts.
+// unit: the engine's pure3d library; the 2003 engine's build of this function has the same bytes
+// how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
+// tool: claude-fable-5-2
+
+// hnr-src-2003: the 2003 engine declares this function as `unsigned int pddiLockInfo::MakeColour(unsigned int)`.
+
+class pddiLockInfo
+{
+public:
+    unsigned int MakeColour(unsigned int colour);
+    int pad[6];
+    int rgbaLShift[4];
+    int rgbaRShift[4];
+};
+
+unsigned int pddiLockInfo::MakeColour(unsigned int colour)
+{
+    return (((colour & 0x00ff0000) >> rgbaRShift[0]) << rgbaLShift[0]) |
+           (((colour & 0x0000ff00) >> rgbaRShift[1]) << rgbaLShift[1]) |
+           (((colour & 0x000000ff) >> rgbaRShift[2]) << rgbaLShift[2]) |
+           (((colour & 0xff000000) >> rgbaRShift[3]) << rgbaLShift[3]);
+}
+
+// ============================================================================
 // [VERIFIED] sub_0068AE90 (0x0068AE90, 53 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -191924,6 +194098,58 @@ int Class_0068AED0::sub_0068AED0(int a1, int a2, int a3, int a4)
     m_Field9C = a3;
     m_FieldA0 = a4;
     return a3;
+}
+
+// ============================================================================
+// [VERIFIED] sub_0068AF40 (0x0068AF40, 63 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Looks through the image handlers for the first one that accepts the format; none gives 0.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_0068AF40.cpp --va 0x0068AF40 --bin pc --match '?FindHandler@' --flags "/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4"
+// bin: pc
+// va: 0x0068AF40
+// what: Looks through the image handlers for the first one that accepts the format; none gives 0.
+// unit: the engine's pure3d library; the 2003 engine's build of this function has the same bytes
+// how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
+// tool: claude-fable-5-2
+
+// hnr-src-2003: the 2003 engine declares this function as `tImageHandler* tImageFactory::FindHandler(tImageHandler::Format)`.
+
+class tImageHandler
+{
+public:
+    enum Format { IMG_UNKNOWN };
+    virtual void v00();
+    virtual void v01();
+    virtual void v02();
+    virtual void v03();
+    virtual void v04();
+    virtual void v05();
+    virtual void v06();
+    virtual void v07();
+    virtual void v08();
+    virtual bool CheckFormat(Format format);
+};
+
+class tImageFactory
+{
+public:
+    tImageHandler* FindHandler(tImageHandler::Format format);
+    int nHandlers;
+    tImageHandler* handlers[16];
+};
+tImageHandler* tImageFactory::FindHandler(tImageHandler::Format format)
+{
+    tImageHandler* handler = 0;
+    for (int i = 0; i < nHandlers; i++)
+    {
+        if (handlers[i]->CheckFormat(format))
+        {
+            handler = handlers[i];
+            break;
+        }
+    }
+    return handler;
 }
 
 // ============================================================================
@@ -195805,6 +198031,42 @@ Class_006AE5C0* Class_006AE5C0::sub_006AE5C0()
     m_Field04 = 0;
     m_Field06 = 0;
     return this;
+}
+
+// ============================================================================
+// [VERIFIED] sub_006AE5E0 (0x006AE5E0, 39 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Colour offset: copies the four 16-bit parts of another one and returns itself.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_006AE5E0.cpp --va 0x006AE5E0 --bin pc --match '??4ColourOffset'
+// bin: pc
+// va: 0x006AE5E0
+// what: Colour offset: copies the four 16-bit parts of another one and returns itself.
+// unit: the 2003 engine's pure3d library; /G7 (the /G6 row gives other bytes)
+// how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
+// tool: claude-opus-5-5
+
+// hnr-src-2003: the 2003 engine declares this function as `tColourOffset & __thiscall tColourOffset::operator=(tColourOffset const &)`.
+
+namespace pure3d {
+class ColourOffset
+{
+public:
+    short m_Field00;
+    short m_Field02;
+    short m_Field04;
+    short m_Field06;
+    ColourOffset& operator=(const ColourOffset& other);
+};
+
+ColourOffset& ColourOffset::operator=(const ColourOffset& other)
+{
+    m_Field00 = other.m_Field00;
+    m_Field02 = other.m_Field02;
+    m_Field04 = other.m_Field04;
+    m_Field06 = other.m_Field06;
+    return *this;
+}
 }
 
 // ============================================================================
@@ -200898,6 +203160,111 @@ Class_006D9940* Class_006D9940::sub_006D9940()
 }
 
 // ============================================================================
+// [VERIFIED] sub_006DBED0 (0x006DBED0, 54 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Counts one more user of the time system; the first one stores the performance-counter frequency.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_006DBED0.cpp --va 0x006DBED0 --bin pc
+// bin: pc
+// va: 0x006DBED0
+// what: Counts one more user of the time system; the first one stores the performance-counter frequency.
+// unit: the 2003 engine's radcore library; /G7 (the /G6 row gives other bytes)
+// how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
+// tool: claude-opus-5-5
+
+// hnr-src-2003: the 2003 engine declares this function as `void __cdecl radTimeInitialize(void)`.
+
+extern "C" __declspec(dllimport) int __stdcall QueryPerformanceCounter(__int64* count);
+extern "C" __declspec(dllimport) int __stdcall QueryPerformanceFrequency(__int64* frequency);
+extern "C" int DAT_00859E20;
+extern "C" unsigned __int64 DAT_00859E28;
+
+void radTimeInitialize()
+{
+    DAT_00859E20++;
+    if (DAT_00859E20 == 1)
+    {
+        __int64 frequency;
+        QueryPerformanceFrequency(&frequency);
+        DAT_00859E28 = frequency;
+    }
+}
+
+// ============================================================================
+// [VERIFIED] sub_006DBF10 (0x006DBF10, 46 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Time: returns the performance counter divided by the stored ticks-per-second, i.e. whole seconds since start-up.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_006DBF10.cpp --va 0x006DBF10 --bin pc --match 'radTimeGetSeconds'
+// bin: pc
+// va: 0x006DBF10
+// what: Time: returns the performance counter divided by the stored ticks-per-second, i.e. whole seconds since start-up.
+// unit: not known (not built under the other PC row)
+// how: text from the implementer's round 1248 letter (written from the PC disassembly; name from the 2003 Hit & Run reference pack, hnr-src-2003); filed by the examiner once the 64-bit divide helper had a name
+// tool: claude-opus-5-5
+
+extern "C" __declspec(dllimport) int __stdcall QueryPerformanceCounter(__int64* count);
+extern "C" unsigned __int64 DAT_00859E28;
+
+unsigned int radTimeGetSeconds(void)
+{
+    __int64 count;
+    QueryPerformanceCounter(&count);
+    return (unsigned int)((unsigned __int64)count / DAT_00859E28);
+}
+
+// ============================================================================
+// [VERIFIED] sub_006DBF40 (0x006DBF40, 68 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Reads the local date and time (GetLocalTime) into the engine's date record: year, month, day, hour, minute, second.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_006DBF40.cpp --va 0x006DBF40 --bin pc
+// bin: pc
+// va: 0x006DBF40
+// what: Reads the local date and time (GetLocalTime) into the engine's date record: year, month, day, hour, minute, second.
+// unit: the 2003 engine's radcore library
+// how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
+// tool: claude-opus-5-5
+
+// hnr-src-2003: the 2003 engine declares this function as `void __cdecl radTimeGetDate(radDate *)`.
+
+struct Class_006DBF40_SystemTime
+{
+    unsigned short m_Year;
+    unsigned short m_Month;
+    unsigned short m_DayOfWeek;
+    unsigned short m_Day;
+    unsigned short m_Hour;
+    unsigned short m_Minute;
+    unsigned short m_Second;
+    unsigned short m_Milliseconds;
+};
+
+extern "C" __declspec(dllimport) void __stdcall GetLocalTime(Class_006DBF40_SystemTime* time);
+
+struct radDate
+{
+    unsigned short m_Year;  // +0x00
+    unsigned char m_Month;  // +0x02
+    unsigned char m_Day;    // +0x03
+    unsigned char m_Hour;   // +0x04
+    unsigned char m_Minute; // +0x05
+    unsigned char m_Second; // +0x06
+};
+
+void radTimeGetDate(radDate* date)
+{
+    Class_006DBF40_SystemTime now;
+    GetLocalTime(&now);
+    date->m_Year = now.m_Year;
+    date->m_Month = (unsigned char)now.m_Month;
+    date->m_Day = (unsigned char)now.m_Day;
+    date->m_Hour = (unsigned char)now.m_Hour;
+    date->m_Minute = (unsigned char)now.m_Minute;
+    date->m_Second = (unsigned char)now.m_Second;
+}
+
+// ============================================================================
 // [VERIFIED] sub_006DC080 (0x006DC080, 5 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -201132,6 +203499,48 @@ public:
 void Class_006DC230::sub_006DC230()
 {
     sub_006DC190();
+}
+
+// ============================================================================
+// [VERIFIED] sub_006DC240 (0x006DC240, 171 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Fills the 256-entry CRC-32 table (polynomial 0x04C11DB7, most significant bit first) once.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_006DC240.cpp --va 0x006DC240 --bin pc
+// bin: pc
+// va: 0x006DC240
+// what: Fills the 256-entry CRC-32 table (polynomial 0x04C11DB7, most significant bit first) once.
+// unit: the 2003 engine's radcore library; /G7 (the /G6 row gives other bytes)
+// how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
+// tool: claude-opus-5-5
+
+// hnr-src-2003: the 2003 engine declares this function as `void __cdecl radCRCInit(void)`.
+
+extern "C" bool DAT_0085A230;
+extern "C" unsigned int DAT_00859E30[256];
+
+void radCRCInit()
+{
+    if (!DAT_0085A230)
+    {
+        for (unsigned int i = 0; i < 256; i++)
+        {
+            unsigned int crc = i << 24;
+            for (int bit = 0; bit < 8; bit++)
+            {
+                if (crc & 0x80000000)
+                {
+                    crc = (crc << 1) ^ 0x04C11DB7;
+                }
+                else
+                {
+                    crc <<= 1;
+                }
+            }
+            DAT_00859E30[i] = crc;
+        }
+        DAT_0085A230 = true;
+    }
 }
 
 // ============================================================================
@@ -201989,6 +204398,28 @@ void* __cdecl sub_006DEC00(void)
 }
 
 // ============================================================================
+// [VERIFIED] sub_006DEC10 (0x006DEC10, 26 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Assertion thread: shows the message in an "Internal Error" box (abort/retry/ignore, warning, topmost) and returns the button.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_006DEC10.cpp --va 0x006DEC10 --bin pc
+// bin: pc
+// va: 0x006DEC10
+// what: Assertion thread: shows the message in an "Internal Error" box (abort/retry/ignore, warning, topmost) and returns the button.
+// unit: the 2003 engine's radcore library
+// how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
+// tool: claude-opus-5-5
+
+// hnr-src-2003: the 2003 engine declares this function as `unsigned long __stdcall rAssertThreadProc(void *)`.
+
+extern "C" __declspec(dllimport) int __stdcall MessageBoxA(void* window, const char* text, const char* caption, unsigned int type);
+
+unsigned long __stdcall rAssertThreadProc(void* message)
+{
+    return MessageBoxA(0, (const char*)message, "Internal Error", 0x12032);
+}
+
+// ============================================================================
 // [VERIFIED] sub_006DEC90 (0x006DEC90, 24 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -202531,6 +204962,33 @@ int __cdecl sub_006DF690(const void* text)
 }
 
 // ============================================================================
+// [VERIFIED] sub_006DF6E0 (0x006DF6E0, 36 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Copies memory at once on PC and returns the one shared, already finished copy request (0x007F5ADC).
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_006DF6E0.cpp --va 0x006DF6E0 --bin pc
+// bin: pc
+// va: 0x006DF6E0
+// what: Copies memory at once on PC and returns the one shared, already finished copy request (0x007F5ADC).
+// unit: the 2003 engine's radcore library
+// how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
+// tool: claude-opus-5-5
+
+// hnr-src-2003: the 2003 engine declares this function as `IRadMemorySpaceCopyRequest * __cdecl radMemorySpaceCopyAsync(void *, radMemorySpace, void const *, radMemorySpace, unsigned int)`.
+
+#include <string.h>
+
+extern "C" char DAT_007F5ADC[];
+
+class IRadMemorySpaceCopyRequest;
+
+IRadMemorySpaceCopyRequest* radMemorySpaceCopyAsync(void* destination, int destinationSpace, const void* source, int sourceSpace, unsigned int size)
+{
+    memcpy(destination, source, size);
+    return (IRadMemorySpaceCopyRequest*)DAT_007F5ADC;
+}
+
+// ============================================================================
 // [VERIFIED] sub_006DF960 (0x006DF960, 6 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -202592,6 +205050,41 @@ void Class_006E0570::sub_006E0570()
     DAT_007F5A70 = m_Field08;
     m_Field04 = (int)DAT_00736074;
     m_Field00 = (int)DAT_0073523C;
+}
+
+// ============================================================================
+// [VERIFIED] sub_006E05D0 (0x006E05D0, 47 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Creates a string object: remembers the allocator, takes 0x18 bytes from it, builds the object there (0x006DFFC0) and hands it back, or null.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_006E05D0.cpp --va 0x006E05D0 --bin pc
+// bin: pc
+// va: 0x006E05D0
+// what: Creates a string object: remembers the allocator, takes 0x18 bytes from it, builds the object there (0x006DFFC0) and hands it back, or null.
+// unit: the 2003 engine's radcore library
+// how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
+// tool: claude-opus-5-5
+
+// hnr-src-2003: the 2003 engine declares this function as `void __cdecl radStringCreate(IRadString **, int)`.
+
+extern "C" int DAT_007F5A70;
+void* __cdecl sub_006DC390(int allocator, unsigned int size);
+
+namespace core {
+class IString;
+}
+
+class Class_006DFFC0
+{
+public:
+    core::IString* sub_006DFFC0();
+};
+
+void radStringCreate(core::IString** string, int allocator)
+{
+    DAT_007F5A70 = allocator;
+    void* memory = sub_006DC390(allocator, 0x18);
+    *string = memory ? ((Class_006DFFC0*)memory)->sub_006DFFC0() : 0;
 }
 
 // ============================================================================
@@ -204415,6 +206908,35 @@ int __cdecl sub_006E5480(void)
     t3 = ((Object*)DAT_0085CE2C)->vfunc_16();
     sub_006DF070((int)DAT_0085CE14);
     return t3;
+}
+
+// ============================================================================
+// [VERIFIED] sub_006E5F60 (0x006E5F60, 66 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Gives the drive of the current directory as two upper-case characters, such as C:.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_006E5F60.cpp --va 0x006E5F60 --bin pc
+// bin: pc
+// va: 0x006E5F60
+// what: Gives the drive of the current directory as two upper-case characters, such as C:.
+// unit: the 2003 engine's radcore library
+// how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
+// tool: claude-opus-5-5
+
+// hnr-src-2003: the 2003 engine declares this function as `void __cdecl PlatformDrivesGetDefaultDrive(char *)`.
+
+#define _DLL
+#include <string.h>
+
+extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentDirectoryA(unsigned long size, char* buffer);
+
+void PlatformDrivesGetDefaultDrive(char* drive)
+{
+    char directory[260];
+    GetCurrentDirectoryA(0x100, directory);
+    strncpy(drive, directory, 2);
+    drive[2] = 0;
+    _strupr(drive);
 }
 
 // ============================================================================
@@ -215949,6 +218471,496 @@ Class_00703F80* Class_00703F80::sub_00703F80(int a1)
     m_Field00 = (int)DAT_00774894;
     m_Field0C = *(int*)(*(int*)(a1 + 540) + 16);
     return this;
+}
+
+// ============================================================================
+// [VERIFIED] sub_007044D0 (0x007044D0, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: Shader factory: allocates 0x80 bytes with operator new and builds the shader there with constructor 0x007048E0 for the context; null if out of memory.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_007044D0.cpp --va 0x007044D0 --bin pc --match 'AllocPointSpriteShader' --flags '/O2 /Ot /Oy /G6 /Gd /GR /Zp4'
+// bin: pc
+// va: 0x007044D0
+// what: Shader factory: allocates 0x80 bytes with operator new and builds the shader there with constructor 0x007048E0 for the context; null if out of memory.
+// unit: the 2003 engine's pure3d library, built without /EHsc as the pack says (no frame around the new-expression)
+// how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
+// tool: claude-opus-5-5
+
+// hnr-src-2003: the 2003 engine declares this function as `pddiBaseShader * __cdecl AllocPointSpriteShader(pddiRenderContext *, char const *, char const *)`.
+
+extern "C" void* __cdecl OperatorNew(unsigned int size);
+
+namespace pure3d {
+class pddiRenderContext;
+class pddiBaseShader;
+
+class Class_007048E0
+{
+public:
+    Class_007048E0(pddiRenderContext* context);
+    static void* operator new(unsigned int size) { return OperatorNew(size); }
+    char m_Data[0x80];
+};
+}
+
+pure3d::pddiBaseShader* AllocPointSpriteShader(pure3d::pddiRenderContext* context, const char* name, const char* parameter)
+{
+    return (pure3d::pddiBaseShader*)new pure3d::Class_007048E0(context);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00704500 (0x00704500, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: Shader factory: allocates 0x9C bytes with operator new and builds the shader there with constructor 0x0065BD30 for the context; null if out of memory.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00704500.cpp --va 0x00704500 --bin pc --match 'sub_00704500' --flags '/O2 /Ot /Oy /G6 /Gd /GR /Zp4'
+// bin: pc
+// va: 0x00704500
+// what: Shader factory: allocates 0x9C bytes with operator new and builds the shader there with constructor 0x0065BD30 for the context; null if out of memory.
+// unit: the 2003 engine's pure3d library, built without /EHsc as the pack says (no frame around the new-expression)
+// how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
+// tool: claude-opus-5-5
+
+// hnr-src-2003: the 2003 engine declares this function as `pddiBaseShader * __cdecl Alloc...Shader(pddiRenderContext *, char const *, char const *) (shape of AllocPointSpriteShader; this one is not named in the pack)`.
+
+extern "C" void* __cdecl OperatorNew(unsigned int size);
+
+namespace pure3d {
+class pddiRenderContext;
+class pddiBaseShader;
+
+class Class_0065BD30
+{
+public:
+    Class_0065BD30(pddiRenderContext* context);
+    static void* operator new(unsigned int size) { return OperatorNew(size); }
+    char m_Data[0x9C];
+};
+}
+
+pure3d::pddiBaseShader* sub_00704500(pure3d::pddiRenderContext* context, const char* name, const char* parameter)
+{
+    return (pure3d::pddiBaseShader*)new pure3d::Class_0065BD30(context);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00704530 (0x00704530, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: Shader factory: allocates 0x98 bytes with operator new and builds the shader there with constructor 0x00704BE0 for the context; null if out of memory.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00704530.cpp --va 0x00704530 --bin pc --match 'sub_00704530' --flags '/O2 /Ot /Oy /G6 /Gd /GR /Zp4'
+// bin: pc
+// va: 0x00704530
+// what: Shader factory: allocates 0x98 bytes with operator new and builds the shader there with constructor 0x00704BE0 for the context; null if out of memory.
+// unit: the 2003 engine's pure3d library, built without /EHsc as the pack says (no frame around the new-expression)
+// how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
+// tool: claude-opus-5-5
+
+// hnr-src-2003: the 2003 engine declares this function as `pddiBaseShader * __cdecl Alloc...Shader(pddiRenderContext *, char const *, char const *) (shape of AllocPointSpriteShader; this one is not named in the pack)`.
+
+extern "C" void* __cdecl OperatorNew(unsigned int size);
+
+namespace pure3d {
+class pddiRenderContext;
+class pddiBaseShader;
+
+class Class_00704BE0
+{
+public:
+    Class_00704BE0(pddiRenderContext* context);
+    static void* operator new(unsigned int size) { return OperatorNew(size); }
+    char m_Data[0x98];
+};
+}
+
+pure3d::pddiBaseShader* sub_00704530(pure3d::pddiRenderContext* context, const char* name, const char* parameter)
+{
+    return (pure3d::pddiBaseShader*)new pure3d::Class_00704BE0(context);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00704560 (0x00704560, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: Shader factory: allocates 0xA4 bytes with operator new and builds the shader there with constructor 0x007050F0 for the context; null if out of memory.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00704560.cpp --va 0x00704560 --bin pc --match 'AllocProjectedTextureShader' --flags '/O2 /Ot /Oy /G6 /Gd /GR /Zp4'
+// bin: pc
+// va: 0x00704560
+// what: Shader factory: allocates 0xA4 bytes with operator new and builds the shader there with constructor 0x007050F0 for the context; null if out of memory.
+// unit: the 2003 engine's pure3d library, built without /EHsc as the pack says (no frame around the new-expression)
+// how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
+// tool: claude-opus-5-5
+
+// hnr-src-2003: the 2003 engine declares this function as `pddiBaseShader * __cdecl AllocProjectedTextureShader(pddiRenderContext *, char const *, char const *)`.
+
+extern "C" void* __cdecl OperatorNew(unsigned int size);
+
+namespace pure3d {
+class pddiRenderContext;
+class pddiBaseShader;
+
+class Class_007050F0
+{
+public:
+    Class_007050F0(pddiRenderContext* context);
+    static void* operator new(unsigned int size) { return OperatorNew(size); }
+    char m_Data[0xA4];
+};
+}
+
+pure3d::pddiBaseShader* AllocProjectedTextureShader(pure3d::pddiRenderContext* context, const char* name, const char* parameter)
+{
+    return (pure3d::pddiBaseShader*)new pure3d::Class_007050F0(context);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00704590 (0x00704590, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: Shader factory: allocates 0xA0 bytes with operator new and builds the shader there with constructor 0x00705B10 for the context; null if out of memory.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00704590.cpp --va 0x00704590 --bin pc --match 'sub_00704590' --flags '/O2 /Ot /Oy /G6 /Gd /GR /Zp4'
+// bin: pc
+// va: 0x00704590
+// what: Shader factory: allocates 0xA0 bytes with operator new and builds the shader there with constructor 0x00705B10 for the context; null if out of memory.
+// unit: the 2003 engine's pure3d library, built without /EHsc as the pack says (no frame around the new-expression)
+// how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
+// tool: claude-opus-5-5
+
+// hnr-src-2003: the 2003 engine declares this function as `pddiBaseShader * __cdecl Alloc...Shader(pddiRenderContext *, char const *, char const *) (shape of AllocPointSpriteShader; this one is not named in the pack)`.
+
+extern "C" void* __cdecl OperatorNew(unsigned int size);
+
+namespace pure3d {
+class pddiRenderContext;
+class pddiBaseShader;
+
+class Class_00705B10
+{
+public:
+    Class_00705B10(pddiRenderContext* context);
+    static void* operator new(unsigned int size) { return OperatorNew(size); }
+    char m_Data[0xA0];
+};
+}
+
+pure3d::pddiBaseShader* sub_00704590(pure3d::pddiRenderContext* context, const char* name, const char* parameter)
+{
+    return (pure3d::pddiBaseShader*)new pure3d::Class_00705B10(context);
+}
+
+// ============================================================================
+// [VERIFIED] sub_007045C0 (0x007045C0, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: Shader factory: allocates 0x98 bytes with operator new and builds the shader there with constructor 0x0065AF30 for the context; null if out of memory.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_007045C0.cpp --va 0x007045C0 --bin pc --match 'sub_007045C0' --flags '/O2 /Ot /Oy /G6 /Gd /GR /Zp4'
+// bin: pc
+// va: 0x007045C0
+// what: Shader factory: allocates 0x98 bytes with operator new and builds the shader there with constructor 0x0065AF30 for the context; null if out of memory.
+// unit: the 2003 engine's pure3d library, built without /EHsc as the pack says (no frame around the new-expression)
+// how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
+// tool: claude-opus-5-5
+
+// hnr-src-2003: the 2003 engine declares this function as `pddiBaseShader * __cdecl Alloc...Shader(pddiRenderContext *, char const *, char const *) (shape of AllocPointSpriteShader; this one is not named in the pack)`.
+
+extern "C" void* __cdecl OperatorNew(unsigned int size);
+
+namespace pure3d {
+class pddiRenderContext;
+class pddiBaseShader;
+
+class Class_0065AF30
+{
+public:
+    Class_0065AF30(pddiRenderContext* context);
+    static void* operator new(unsigned int size) { return OperatorNew(size); }
+    char m_Data[0x98];
+};
+}
+
+pure3d::pddiBaseShader* sub_007045C0(pure3d::pddiRenderContext* context, const char* name, const char* parameter)
+{
+    return (pure3d::pddiBaseShader*)new pure3d::Class_0065AF30(context);
+}
+
+// ============================================================================
+// [VERIFIED] sub_007045F0 (0x007045F0, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: Shader factory: allocates 0xC4 bytes with operator new and builds the shader there with constructor 0x00706AE0 for the context; null if out of memory.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_007045F0.cpp --va 0x007045F0 --bin pc --match 'sub_007045F0' --flags '/O2 /Ot /Oy /G6 /Gd /GR /Zp4'
+// bin: pc
+// va: 0x007045F0
+// what: Shader factory: allocates 0xC4 bytes with operator new and builds the shader there with constructor 0x00706AE0 for the context; null if out of memory.
+// unit: the 2003 engine's pure3d library, built without /EHsc as the pack says (no frame around the new-expression)
+// how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
+// tool: claude-opus-5-5
+
+// hnr-src-2003: the 2003 engine declares this function as `pddiBaseShader * __cdecl Alloc...Shader(pddiRenderContext *, char const *, char const *) (shape of AllocPointSpriteShader; this one is not named in the pack)`.
+
+extern "C" void* __cdecl OperatorNew(unsigned int size);
+
+namespace pure3d {
+class pddiRenderContext;
+class pddiBaseShader;
+
+class Class_00706AE0
+{
+public:
+    Class_00706AE0(pddiRenderContext* context);
+    static void* operator new(unsigned int size) { return OperatorNew(size); }
+    char m_Data[0xC4];
+};
+}
+
+pure3d::pddiBaseShader* sub_007045F0(pure3d::pddiRenderContext* context, const char* name, const char* parameter)
+{
+    return (pure3d::pddiBaseShader*)new pure3d::Class_00706AE0(context);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00704620 (0x00704620, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: Shader factory: allocates 0x88 bytes with operator new and builds the shader there with constructor 0x007078E0 for the context; null if out of memory.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00704620.cpp --va 0x00704620 --bin pc --match 'sub_00704620' --flags '/O2 /Ot /Oy /G6 /Gd /GR /Zp4'
+// bin: pc
+// va: 0x00704620
+// what: Shader factory: allocates 0x88 bytes with operator new and builds the shader there with constructor 0x007078E0 for the context; null if out of memory.
+// unit: the 2003 engine's pure3d library, built without /EHsc as the pack says (no frame around the new-expression)
+// how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
+// tool: claude-opus-5-5
+
+// hnr-src-2003: the 2003 engine declares this function as `pddiBaseShader * __cdecl Alloc...Shader(pddiRenderContext *, char const *, char const *) (shape of AllocPointSpriteShader; this one is not named in the pack)`.
+
+extern "C" void* __cdecl OperatorNew(unsigned int size);
+
+namespace pure3d {
+class pddiRenderContext;
+class pddiBaseShader;
+
+class Class_007078E0
+{
+public:
+    Class_007078E0(pddiRenderContext* context);
+    static void* operator new(unsigned int size) { return OperatorNew(size); }
+    char m_Data[0x88];
+};
+}
+
+pure3d::pddiBaseShader* sub_00704620(pure3d::pddiRenderContext* context, const char* name, const char* parameter)
+{
+    return (pure3d::pddiBaseShader*)new pure3d::Class_007078E0(context);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00704650 (0x00704650, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: Shader factory: allocates 0x98 bytes with operator new and builds the shader there with constructor 0x0065FD50 for the context; null if out of memory.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00704650.cpp --va 0x00704650 --bin pc --match 'sub_00704650' --flags '/O2 /Ot /Oy /G6 /Gd /GR /Zp4'
+// bin: pc
+// va: 0x00704650
+// what: Shader factory: allocates 0x98 bytes with operator new and builds the shader there with constructor 0x0065FD50 for the context; null if out of memory.
+// unit: the 2003 engine's pure3d library, built without /EHsc as the pack says (no frame around the new-expression)
+// how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
+// tool: claude-opus-5-5
+
+// hnr-src-2003: the 2003 engine declares this function as `pddiBaseShader * __cdecl Alloc...Shader(pddiRenderContext *, char const *, char const *) (shape of AllocPointSpriteShader; this one is not named in the pack)`.
+
+extern "C" void* __cdecl OperatorNew(unsigned int size);
+
+namespace pure3d {
+class pddiRenderContext;
+class pddiBaseShader;
+
+class Class_0065FD50
+{
+public:
+    Class_0065FD50(pddiRenderContext* context);
+    static void* operator new(unsigned int size) { return OperatorNew(size); }
+    char m_Data[0x98];
+};
+}
+
+pure3d::pddiBaseShader* sub_00704650(pure3d::pddiRenderContext* context, const char* name, const char* parameter)
+{
+    return (pure3d::pddiBaseShader*)new pure3d::Class_0065FD50(context);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00704680 (0x00704680, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: Shader factory: allocates 0x10C bytes with operator new and builds the shader there with constructor 0x007087B0 for the context; null if out of memory.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00704680.cpp --va 0x00704680 --bin pc --match 'sub_00704680' --flags '/O2 /Ot /Oy /G6 /Gd /GR /Zp4'
+// bin: pc
+// va: 0x00704680
+// what: Shader factory: allocates 0x10C bytes with operator new and builds the shader there with constructor 0x007087B0 for the context; null if out of memory.
+// unit: the 2003 engine's pure3d library, built without /EHsc as the pack says (no frame around the new-expression)
+// how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
+// tool: claude-opus-5-5
+
+// hnr-src-2003: the 2003 engine declares this function as `pddiBaseShader * __cdecl Alloc...Shader(pddiRenderContext *, char const *, char const *) (shape of AllocPointSpriteShader; this one is not named in the pack)`.
+
+extern "C" void* __cdecl OperatorNew(unsigned int size);
+
+namespace pure3d {
+class pddiRenderContext;
+class pddiBaseShader;
+
+class Class_007087B0
+{
+public:
+    Class_007087B0(pddiRenderContext* context);
+    static void* operator new(unsigned int size) { return OperatorNew(size); }
+    char m_Data[0x10C];
+};
+}
+
+pure3d::pddiBaseShader* sub_00704680(pure3d::pddiRenderContext* context, const char* name, const char* parameter)
+{
+    return (pure3d::pddiBaseShader*)new pure3d::Class_007087B0(context);
+}
+
+// ============================================================================
+// [VERIFIED] sub_007046B0 (0x007046B0, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: Shader factory: allocates 0x84 bytes with operator new and builds the shader there with constructor 0x00709030 for the context; null if out of memory.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_007046B0.cpp --va 0x007046B0 --bin pc --match 'sub_007046B0' --flags '/O2 /Ot /Oy /G6 /Gd /GR /Zp4'
+// bin: pc
+// va: 0x007046B0
+// what: Shader factory: allocates 0x84 bytes with operator new and builds the shader there with constructor 0x00709030 for the context; null if out of memory.
+// unit: the 2003 engine's pure3d library, built without /EHsc as the pack says (no frame around the new-expression)
+// how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
+// tool: claude-opus-5-5
+
+// hnr-src-2003: the 2003 engine declares this function as `pddiBaseShader * __cdecl Alloc...Shader(pddiRenderContext *, char const *, char const *) (shape of AllocPointSpriteShader; this one is not named in the pack)`.
+
+extern "C" void* __cdecl OperatorNew(unsigned int size);
+
+namespace pure3d {
+class pddiRenderContext;
+class pddiBaseShader;
+
+class Class_00709030
+{
+public:
+    Class_00709030(pddiRenderContext* context);
+    static void* operator new(unsigned int size) { return OperatorNew(size); }
+    char m_Data[0x84];
+};
+}
+
+pure3d::pddiBaseShader* sub_007046B0(pure3d::pddiRenderContext* context, const char* name, const char* parameter)
+{
+    return (pure3d::pddiBaseShader*)new pure3d::Class_00709030(context);
+}
+
+// ============================================================================
+// [VERIFIED] sub_007046E0 (0x007046E0, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: Shader factory: allocates 0x84 bytes with operator new and builds the shader there with constructor 0x00709110 for the context; null if out of memory.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_007046E0.cpp --va 0x007046E0 --bin pc --match 'sub_007046E0' --flags '/O2 /Ot /Oy /G6 /Gd /GR /Zp4'
+// bin: pc
+// va: 0x007046E0
+// what: Shader factory: allocates 0x84 bytes with operator new and builds the shader there with constructor 0x00709110 for the context; null if out of memory.
+// unit: the 2003 engine's pure3d library, built without /EHsc as the pack says (no frame around the new-expression)
+// how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
+// tool: claude-opus-5-5
+
+// hnr-src-2003: the 2003 engine declares this function as `pddiBaseShader * __cdecl Alloc...Shader(pddiRenderContext *, char const *, char const *) (shape of AllocPointSpriteShader; this one is not named in the pack)`.
+
+extern "C" void* __cdecl OperatorNew(unsigned int size);
+
+namespace pure3d {
+class pddiRenderContext;
+class pddiBaseShader;
+
+class Class_00709110
+{
+public:
+    Class_00709110(pddiRenderContext* context);
+    static void* operator new(unsigned int size) { return OperatorNew(size); }
+    char m_Data[0x84];
+};
+}
+
+pure3d::pddiBaseShader* sub_007046E0(pure3d::pddiRenderContext* context, const char* name, const char* parameter)
+{
+    return (pure3d::pddiBaseShader*)new pure3d::Class_00709110(context);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00704710 (0x00704710, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: Shader factory: allocates 0x9C bytes with operator new and builds the shader there with constructor 0x00709350 for the context; null if out of memory.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00704710.cpp --va 0x00704710 --bin pc --match 'sub_00704710' --flags '/O2 /Ot /Oy /G6 /Gd /GR /Zp4'
+// bin: pc
+// va: 0x00704710
+// what: Shader factory: allocates 0x9C bytes with operator new and builds the shader there with constructor 0x00709350 for the context; null if out of memory.
+// unit: the 2003 engine's pure3d library, built without /EHsc as the pack says (no frame around the new-expression)
+// how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
+// tool: claude-opus-5-5
+
+// hnr-src-2003: the 2003 engine declares this function as `pddiBaseShader * __cdecl Alloc...Shader(pddiRenderContext *, char const *, char const *) (shape of AllocPointSpriteShader; this one is not named in the pack)`.
+
+extern "C" void* __cdecl OperatorNew(unsigned int size);
+
+namespace pure3d {
+class pddiRenderContext;
+class pddiBaseShader;
+
+class Class_00709350
+{
+public:
+    Class_00709350(pddiRenderContext* context);
+    static void* operator new(unsigned int size) { return OperatorNew(size); }
+    char m_Data[0x9C];
+};
+}
+
+pure3d::pddiBaseShader* sub_00704710(pure3d::pddiRenderContext* context, const char* name, const char* parameter)
+{
+    return (pure3d::pddiBaseShader*)new pure3d::Class_00709350(context);
+}
+
+// ============================================================================
+// [VERIFIED] sub_00704740 (0x00704740, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: Shader factory: allocates 0x84 bytes with operator new and builds the shader there with constructor 0x007099B0 for the context; null if out of memory.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_00704740.cpp --va 0x00704740 --bin pc --match 'sub_00704740' --flags '/O2 /Ot /Oy /G6 /Gd /GR /Zp4'
+// bin: pc
+// va: 0x00704740
+// what: Shader factory: allocates 0x84 bytes with operator new and builds the shader there with constructor 0x007099B0 for the context; null if out of memory.
+// unit: the 2003 engine's pure3d library, built without /EHsc as the pack says (no frame around the new-expression)
+// how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
+// tool: claude-opus-5-5
+
+// hnr-src-2003: the 2003 engine declares this function as `pddiBaseShader * __cdecl Alloc...Shader(pddiRenderContext *, char const *, char const *) (shape of AllocPointSpriteShader; this one is not named in the pack)`.
+
+extern "C" void* __cdecl OperatorNew(unsigned int size);
+
+namespace pure3d {
+class pddiRenderContext;
+class pddiBaseShader;
+
+class Class_007099B0
+{
+public:
+    Class_007099B0(pddiRenderContext* context);
+    static void* operator new(unsigned int size) { return OperatorNew(size); }
+    char m_Data[0x84];
+};
+}
+
+pure3d::pddiBaseShader* sub_00704740(pure3d::pddiRenderContext* context, const char* name, const char* parameter)
+{
+    return (pure3d::pddiBaseShader*)new pure3d::Class_007099B0(context);
 }
 
 // ============================================================================
