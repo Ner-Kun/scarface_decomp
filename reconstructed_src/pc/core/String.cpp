@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, core/String.cpp (13 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, core/String.cpp (16 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 13 of 23 functions matched (56.52%). NOT COMPLETE YET.
-// The 10 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 16 of 23 functions matched (69.57%). NOT COMPLETE YET.
+// The 7 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -47,6 +47,52 @@ public:
 void Class_00657E30::sub_00657E30()
 {
     vfunc_16();
+}
+
+// ============================================================================
+// [VERIFIED] core::String::vfunc_05 (0x006E0020, 110 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: radString equals text: a null pointer equals only a null string; otherwise compares the characters.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_006E0020.cpp --va 0x006E0020 --bin pc --match '?Equals@radString@' --flags "/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4"
+// bin: pc
+// va: 0x006E0020
+// what: radString equals text: a null pointer equals only a null string; otherwise compares the characters.
+// unit: the engine's radcore library; the 2003 engine's build of this function has the same bytes
+// how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
+// tool: claude-fable-5-2
+
+// hnr-src-2003: the 2003 engine declares this function as `virtual bool radString::Equals(const char*)`.
+
+#define _DLL
+#include <string.h>
+
+class radString
+{
+public:
+    virtual void AddRef();
+    virtual void Release();
+    virtual bool Equals(const char* pChars);
+    bool IsNull() const { return m_Null; }
+    int m_Pad[3];
+    char* m_pChars;
+    unsigned int m_Size : 31;
+    unsigned int m_Null : 1;
+};
+bool radString::Equals(const char* pChars)
+{
+    if (pChars != 0)
+    {
+        if (!IsNull())
+        {
+            return strcmp(m_pChars, pChars) == 0;
+        }
+    }
+    else if (IsNull())
+    {
+        return true;
+    }
+    return false;
 }
 
 // ============================================================================
@@ -178,6 +224,52 @@ L_1E:
 }
 
 // ============================================================================
+// [VERIFIED] core::String::vfunc_09 (0x006E0210, 54 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: radString copy-out: copies up to size characters to the buffer; a null string gives an empty one.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_006E0210.cpp --va 0x006E0210 --bin pc --match '?GetChars@radString@'
+// bin: pc
+// va: 0x006E0210
+// what: radString copy-out: copies up to size characters to the buffer; a null string gives an empty one.
+// unit: the engine's radcore library; the 2003 engine's build of this function has the same bytes
+// how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
+// tool: claude-fable-5-2
+
+// hnr-src-2003: the 2003 engine declares this function as `virtual void radString::GetChars(char*, unsigned int) const`.
+
+#define _DLL
+#include <string.h>
+
+class radString
+{
+public:
+    virtual void AddRef();
+    virtual void Release();
+    virtual unsigned int GetLength() const;
+    virtual void GetChars(char* pChars, unsigned int size) const;
+    bool IsNull() const { return m_Null; }
+    int m_Pad[3];
+    char* m_pChars;
+    unsigned int m_Size : 31;
+    unsigned int m_Null : 1;
+};
+void radString::GetChars(char* pChars, unsigned int size) const
+{
+    if (pChars != 0 && size > 0)
+    {
+        if (!IsNull())
+        {
+            strncpy(pChars, m_pChars, size);
+        }
+        else
+        {
+            pChars[0] = 0;
+        }
+    }
+}
+
+// ============================================================================
 // [VERIFIED] core::String::vfunc_08 (0x006E0250, 17 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -217,6 +309,46 @@ int String::vfunc_08()
     return m_Field10;
 }
 
+}
+
+// ============================================================================
+// [VERIFIED] core::String::vfunc_10 (0x006E0270, 31 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: radString length: 0 for a null string, otherwise the length of its text.
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_006E0270.cpp --va 0x006E0270 --bin pc --match '?GetLength@radString@' --flags "/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4"
+// bin: pc
+// va: 0x006E0270
+// what: radString length: 0 for a null string, otherwise the length of its text.
+// unit: the engine's radcore library; the 2003 engine's build of this function has the same bytes
+// how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
+// tool: claude-fable-5-2
+
+// hnr-src-2003: the 2003 engine declares this function as `virtual unsigned int radString::GetLength() const`.
+
+#define _DLL
+#include <string.h>
+
+class radString
+{
+public:
+    virtual void AddRef();
+    virtual void Release();
+    virtual unsigned int GetLength() const;
+    virtual void GetChars(char* pChars, unsigned int size) const;
+    bool IsNull() const { return m_Null; }
+    int m_Pad[3];
+    char* m_pChars;
+    unsigned int m_Size : 31;
+    unsigned int m_Null : 1;
+};
+unsigned int radString::GetLength() const
+{
+    if (!IsNull())
+    {
+        return strlen(m_pChars);
+    }
+    return 0;
 }
 
 // ============================================================================

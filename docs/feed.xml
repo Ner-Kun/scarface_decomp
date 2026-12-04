@@ -5,356 +5,356 @@
   <link href="https://scarface-decomp.pages.dev/feed.xml" rel="self"/>
   <link href="https://scarface-decomp.pages.dev/"/>
   <id>tag:scarface-decomp.pages.dev,2026:matches</id>
-  <updated>2026-12-04T16:43:40Z</updated>
+  <updated>2026-12-04T16:47:36Z</updated>
   <author><name>Scarface decomp contributors</name></author>
   <entry>
-    <title>sub_004012A0 (PC, 35 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x004012A0"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x004012A0</id>
-    <updated>2026-12-04T16:43:40Z</updated>
-    <summary>Sound vector: returns this vector minus the given one (the vector from that point to this one). 0x004012A0 in the PC version, matched byte for byte with its original.</summary>
+    <title>sub_00704740 (PC, 33 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00704740"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00704740</id>
+    <updated>2026-12-04T16:47:36Z</updated>
+    <summary>Shader factory: allocates 0x84 bytes with operator new and builds the shader there with constructor 0x007099B0 for the context; null if out of memory. 0x00704740 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>audio::Clip::vfunc_03 (PC, 61 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x006EED30"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x006EED30</id>
-    <updated>2026-12-03T16:56:25Z</updated>
-    <summary>Ends a audio::Clip (its destructor), then, when asked to, gives its memory back to the allocator its group of objects shares. 0x006EED30 in the PC version, matched byte for byte with its original.</summary>
+    <title>sub_00704710 (PC, 33 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00704710"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00704710</id>
+    <updated>2026-12-04T16:47:34Z</updated>
+    <summary>Shader factory: allocates 0x9C bytes with operator new and builds the shader there with constructor 0x00709350 for the context; null if out of memory. 0x00704710 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_006E8280 (PC, 62 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x006E8280"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x006E8280</id>
-    <updated>2026-12-03T16:56:23Z</updated>
-    <summary>Forgets the request the drive thread was working on and deletes it. 0x006E8280 in the PC version, matched byte for byte with its original.</summary>
+    <title>sub_00270690 (Xbox prototype, 33 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=proto%3A0x00270690"/>
+    <id>tag:scarface-decomp.pages.dev,2026:proto:0x00270690</id>
+    <updated>2026-12-04T16:47:32Z</updated>
+    <summary>0x00270690 in the Xbox prototype version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_006E7E20 (PC, 107 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x006E7E20"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x006E7E20</id>
-    <updated>2026-12-03T16:56:22Z</updated>
-    <summary>core::DriveThread's destructor: sets the quit flag, wakes the thread, waits for it and destroys it, closes two semaphores, then restores the base tables. 0x006E7E20 in the PC version, matched byte for byte with its original.</summary>
+    <title>sub_00270600 (Xbox prototype, 33 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=proto%3A0x00270600"/>
+    <id>tag:scarface-decomp.pages.dev,2026:proto:0x00270600</id>
+    <updated>2026-12-04T16:47:31Z</updated>
+    <summary>0x00270600 in the Xbox prototype version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_006E6290 (PC, 31 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x006E6290"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x006E6290</id>
-    <updated>2026-12-03T16:56:21Z</updated>
-    <summary>Returns whether the drive is in an error state, read under its lock. 0x006E6290 in the PC version, matched byte for byte with its original.</summary>
+    <title>sub_007046E0 (PC, 33 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x007046E0"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x007046E0</id>
+    <updated>2026-12-04T16:47:30Z</updated>
+    <summary>Shader factory: allocates 0x84 bytes with operator new and builds the shader there with constructor 0x00709110 for the context; null if out of memory. 0x007046E0 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_006E6250 (PC, 50 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x006E6250"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x006E6250</id>
-    <updated>2026-12-03T16:56:20Z</updated>
-    <summary>Clears the drive's error state under its lock, then passes the retry answer to the drive's worker thread. 0x006E6250 in the PC version, matched byte for byte with its original.</summary>
+    <title>sub_007046B0 (PC, 33 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x007046B0"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x007046B0</id>
+    <updated>2026-12-04T16:47:29Z</updated>
+    <summary>Shader factory: allocates 0x84 bytes with operator new and builds the shader there with constructor 0x00709030 for the context; null if out of memory. 0x007046B0 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_006E6230 (PC, 29 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x006E6230"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x006E6230</id>
-    <updated>2026-12-03T16:56:18Z</updated>
-    <summary>Returns what the drive does about errors, read inside its lock. 0x006E6230 in the PC version, matched byte for byte with its original.</summary>
+    <title>sub_00704680 (PC, 33 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00704680"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00704680</id>
+    <updated>2026-12-04T16:47:27Z</updated>
+    <summary>Shader factory: allocates 0x10C bytes with operator new and builds the shader there with constructor 0x007087B0 for the context; null if out of memory. 0x00704680 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_006E6200 (PC, 33 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x006E6200"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x006E6200</id>
-    <updated>2026-12-03T16:56:17Z</updated>
-    <summary>Sets what the drive does about errors, inside its lock. 0x006E6200 in the PC version, matched byte for byte with its original.</summary>
+    <title>sub_00704650 (PC, 33 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00704650"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00704650</id>
+    <updated>2026-12-04T16:47:25Z</updated>
+    <summary>Shader factory: allocates 0x98 bytes with operator new and builds the shader there with constructor 0x0065FD50 for the context; null if out of memory. 0x00704650 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_006E61D0 (PC, 40 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x006E61D0"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x006E61D0</id>
-    <updated>2026-12-03T16:56:16Z</updated>
-    <summary>Sets the semaphore to signal on a drive error and switches error behaviour to 2, under the lock. 0x006E61D0 in the PC version, matched byte for byte with its original.</summary>
+    <title>sub_00270660 (Xbox prototype, 33 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=proto%3A0x00270660"/>
+    <id>tag:scarface-decomp.pages.dev,2026:proto:0x00270660</id>
+    <updated>2026-12-04T16:47:23Z</updated>
+    <summary>0x00270660 in the Xbox prototype version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_006E6160 (PC, 55 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x006E6160"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x006E6160</id>
-    <updated>2026-12-03T16:56:15Z</updated>
-    <summary>Installs an error handler and its data for the drive, notes the calling thread and switches error behaviour to 2, under the lock. 0x006E6160 in the PC version, matched byte for byte with its original.</summary>
+    <title>sub_00704620 (PC, 33 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00704620"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00704620</id>
+    <updated>2026-12-04T16:47:21Z</updated>
+    <summary>Shader factory: allocates 0x88 bytes with operator new and builds the shader there with constructor 0x007078E0 for the context; null if out of memory. 0x00704620 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_006E60E0 (PC, 36 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x006E60E0"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x006E60E0</id>
-    <updated>2026-12-03T16:56:13Z</updated>
-    <summary>Sets a drive's last error, inside its lock. 0x006E60E0 in the PC version, matched byte for byte with its original.</summary>
+    <title>sub_007045F0 (PC, 33 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x007045F0"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x007045F0</id>
+    <updated>2026-12-04T16:47:20Z</updated>
+    <summary>Shader factory: allocates 0xC4 bytes with operator new and builds the shader there with constructor 0x00706AE0 for the context; null if out of memory. 0x007045F0 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_006E60C0 (PC, 32 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x006E60C0"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x006E60C0</id>
-    <updated>2026-12-03T16:56:12Z</updated>
-    <summary>Returns the drive's last error, read under its lock. 0x006E60C0 in the PC version, matched byte for byte with its original.</summary>
+    <title>sub_007045C0 (PC, 33 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x007045C0"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x007045C0</id>
+    <updated>2026-12-04T16:47:18Z</updated>
+    <summary>Shader factory: allocates 0x98 bytes with operator new and builds the shader there with constructor 0x0065AF30 for the context; null if out of memory. 0x007045C0 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_006E4B40 (PC, 70 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x006E4B40"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x006E4B40</id>
-    <updated>2026-12-03T16:56:11Z</updated>
-    <summary>Constructs a find-first request: the drive-request base, the search's argument and a copy of the name, cut to 256 characters. 0x006E4B40 in the PC version, matched byte for byte with its original.</summary>
+    <title>sub_00270630 (Xbox prototype, 33 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=proto%3A0x00270630"/>
+    <id>tag:scarface-decomp.pages.dev,2026:proto:0x00270630</id>
+    <updated>2026-12-04T16:47:16Z</updated>
+    <summary>0x00270630 in the Xbox prototype version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>core::ControllerInputPointDirectInput::vfunc_10 (PC, 28 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x006DD440"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x006DD440</id>
-    <updated>2026-12-03T16:56:10Z</updated>
-    <summary>Writes the stored value at +0x18 out when asked, and returns the blend of +0x24 towards +0x28 by the factor at +0x14. 0x006DD440 in the PC version, matched byte for byte with its original.</summary>
+    <title>sub_00270570 (Xbox prototype, 33 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=proto%3A0x00270570"/>
+    <id>tag:scarface-decomp.pages.dev,2026:proto:0x00270570</id>
+    <updated>2026-12-04T16:47:15Z</updated>
+    <summary>0x00270570 in the Xbox prototype version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_006C4A50 (PC, 382 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x006C4A50"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x006C4A50</id>
-    <updated>2026-12-03T16:56:08Z</updated>
-    <summary>Stores chunks libpng does not know in the image's info structure (libpng png_set_unknown_chunks). 0x006C4A50 in the PC version, matched byte for byte with its original.</summary>
+    <title>sub_00704590 (PC, 33 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00704590"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00704590</id>
+    <updated>2026-12-04T16:47:15Z</updated>
+    <summary>Shader factory: allocates 0xA0 bytes with operator new and builds the shader there with constructor 0x00705B10 for the context; null if out of memory. 0x00704590 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_006C2CA0 (PC, 13 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x006C2CA0"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x006C2CA0</id>
-    <updated>2026-12-03T16:56:07Z</updated>
-    <summary>zlib's default free function: releases a block with free (zcfree). 0x006C2CA0 in the PC version, matched byte for byte with its original.</summary>
+    <title>sub_002704E0 (Xbox prototype, 33 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=proto%3A0x002704E0"/>
+    <id>tag:scarface-decomp.pages.dev,2026:proto:0x002704E0</id>
+    <updated>2026-12-04T16:47:14Z</updated>
+    <summary>0x002704E0 in the Xbox prototype version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_006C2C80 (PC, 20 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x006C2C80"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x006C2C80</id>
-    <updated>2026-12-03T16:56:05Z</updated>
-    <summary>Allocates count times size bytes with malloc (libpng zlib allocator callback). 0x006C2C80 in the PC version, matched byte for byte with its original.</summary>
+    <title>sub_00704560 (PC, 33 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00704560"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00704560</id>
+    <updated>2026-12-04T16:47:13Z</updated>
+    <summary>Shader factory: allocates 0xA4 bytes with operator new and builds the shader there with constructor 0x007050F0 for the context; null if out of memory. 0x00704560 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_006C22D0 (PC, 442 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x006C22D0"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x006C22D0</id>
-    <updated>2026-12-03T16:56:04Z</updated>
-    <summary>Reads a PNG file's sCAL chunk, the physical scale, checks it and stores it (libpng png_handle_sCAL). 0x006C22D0 in the PC version, matched byte for byte with its original.</summary>
+    <title>sub_00704530 (PC, 33 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00704530"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00704530</id>
+    <updated>2026-12-04T16:47:11Z</updated>
+    <summary>Shader factory: allocates 0x98 bytes with operator new and builds the shader there with constructor 0x00704BE0 for the context; null if out of memory. 0x00704530 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_006C11D0 (PC, 502 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x006C11D0"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x006C11D0</id>
-    <updated>2026-12-03T16:56:03Z</updated>
-    <summary>Reads a PNG file's sRGB chunk, the sRGB rendering intent, checks it and stores it (libpng png_handle_sRGB). 0x006C11D0 in the PC version, matched byte for byte with its original.</summary>
+    <title>sub_00270540 (Xbox prototype, 33 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=proto%3A0x00270540"/>
+    <id>tag:scarface-decomp.pages.dev,2026:proto:0x00270540</id>
+    <updated>2026-12-04T16:47:10Z</updated>
+    <summary>0x00270540 in the Xbox prototype version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_006C0CB0 (PC, 1311 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x006C0CB0"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x006C0CB0</id>
-    <updated>2026-12-03T16:56:01Z</updated>
-    <summary>Reads a PNG file's cHRM chunk: the white point and the primary colours, checked and stored (png_handle_cHRM). 0x006C0CB0 in the PC version, matched byte for byte with its original.</summary>
+    <title>sub_00704500 (PC, 33 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00704500"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00704500</id>
+    <updated>2026-12-04T16:47:09Z</updated>
+    <summary>Shader factory: allocates 0x9C bytes with operator new and builds the shader there with constructor 0x0065BD30 for the context; null if out of memory. 0x00704500 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_006C09B0 (PC, 378 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x006C09B0"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x006C09B0</id>
-    <updated>2026-12-03T16:56:00Z</updated>
-    <summary>Reads a PNG file's gAMA chunk, the gamma value, checks it and stores it (libpng png_handle_gAMA). 0x006C09B0 in the PC version, matched byte for byte with its original.</summary>
+    <title>sub_007044D0 (PC, 33 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x007044D0"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x007044D0</id>
+    <updated>2026-12-04T16:47:07Z</updated>
+    <summary>Shader factory: allocates 0x80 bytes with operator new and builds the shader there with constructor 0x007048E0 for the context; null if out of memory. 0x007044D0 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_006BF480 (PC, 970 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x006BF480"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x006BF480</id>
-    <updated>2026-12-03T16:55:58Z</updated>
-    <summary>Inflates the compressed part of a chunk into newly allocated memory (libpng png_decompress_chunk). 0x006BF480 in the PC version, matched byte for byte with its original.</summary>
+    <title>pure3d::d3dPrimBuffer::vfunc_09 (PC, 85 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00703BC0"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00703BC0</id>
+    <updated>2026-12-04T16:47:05Z</updated>
+    <summary>Copies 16-bit indices into the Direct3D index buffer (lock, copy, unlock) and records how many there are. 0x00703BC0 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_006BD930 (PC, 45 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x006BD930"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x006BD930</id>
-    <updated>2026-12-03T16:55:56Z</updated>
-    <summary>Frees memory through the user's free function or the default one; null is ignored (libpng png_free). 0x006BD930 in the PC version, matched byte for byte with its original.</summary>
+    <title>sub_006E5F60 (PC, 66 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x006E5F60"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x006E5F60</id>
+    <updated>2026-12-04T16:47:04Z</updated>
+    <summary>Gives the drive of the current directory as two upper-case characters, such as C:. 0x006E5F60 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_006BD8D0 (PC, 84 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x006BD8D0"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x006BD8D0</id>
-    <updated>2026-12-03T16:55:55Z</updated>
-    <summary>Allocates memory through the user's allocator or the default one; running out is a fatal error (libpng png_malloc). 0x006BD8D0 in the PC version, matched byte for byte with its original.</summary>
+    <title>sub_006E05D0 (PC, 47 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x006E05D0"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x006E05D0</id>
+    <updated>2026-12-04T16:47:02Z</updated>
+    <summary>Creates a string object: remembers the allocator, takes 0x18 bytes from it, builds the object there (0x006DFFC0) and hands it back, or null. 0x006E05D0 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_006BD7E0 (PC, 73 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x006BD7E0"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x006BD7E0</id>
-    <updated>2026-12-03T16:55:53Z</updated>
-    <summary>Frees a png or info structure, through the user's free function if one is given (libpng png_destroy_struct_2). 0x006BD7E0 in the PC version, matched byte for byte with its original.</summary>
+    <title>core::String::vfunc_10 (PC, 31 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x006E0270"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x006E0270</id>
+    <updated>2026-12-04T16:47:01Z</updated>
+    <summary>radString length: 0 for a null string, otherwise the length of its text. 0x006E0270 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_006BD760 (PC, 126 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x006BD760"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x006BD760</id>
-    <updated>2026-12-03T16:55:52Z</updated>
-    <summary>Allocates and clears a png or info structure by type, through the user's allocator if one is given (libpng png_create_struct_2). 0x006BD760 in the PC version, matched byte for byte with its original.</summary>
+    <title>core::String::vfunc_09 (PC, 54 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x006E0210"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x006E0210</id>
+    <updated>2026-12-04T16:46:59Z</updated>
+    <summary>radString copy-out: copies up to size characters to the buffer; a null string gives an empty one. 0x006E0210 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_006BD700 (PC, 38 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x006BD700"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x006BD700</id>
-    <updated>2026-12-03T16:55:50Z</updated>
-    <summary>Reports a fatal error with the current chunk's name put in front of the message (libpng png_chunk_error). 0x006BD700 in the PC version, matched byte for byte with its original.</summary>
+    <title>sub_0028CFF0 (Xbox, 36 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=xb%3A0x0028CFF0"/>
+    <id>tag:scarface-decomp.pages.dev,2026:xb:0x0028CFF0</id>
+    <updated>2026-12-04T16:46:57Z</updated>
+    <summary>0x0028CFF0 in the Xbox version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_006BD610 (PC, 156 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x006BD610"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x006BD610</id>
-    <updated>2026-12-03T16:55:48Z</updated>
-    <summary>Reports a fatal error through the user's handler; if that returns, the default handler takes over (libpng png_error). 0x006BD610 in the PC version, matched byte for byte with its original.</summary>
+    <title>sub_00248E90 (Xbox prototype, 36 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=proto%3A0x00248E90"/>
+    <id>tag:scarface-decomp.pages.dev,2026:proto:0x00248E90</id>
+    <updated>2026-12-04T16:46:57Z</updated>
+    <summary>0x00248E90 in the Xbox prototype version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_006BD4C0 (PC, 293 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x006BD4C0"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x006BD4C0</id>
-    <updated>2026-12-03T16:55:47Z</updated>
-    <summary>libpng's default warning handler: prints the warning text (png_default_warning). 0x006BD4C0 in the PC version, matched byte for byte with its original.</summary>
+    <title>core::String::vfunc_05 (PC, 110 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x006E0020"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x006E0020</id>
+    <updated>2026-12-04T16:46:57Z</updated>
+    <summary>radString equals text: a null pointer equals only a null string; otherwise compares the characters. 0x006E0020 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_006BD390 (PC, 296 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x006BD390"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x006BD390</id>
-    <updated>2026-12-03T16:55:46Z</updated>
-    <summary>libpng's default error handler: prints the error text and jumps back to the caller's saved point (png_default_error). 0x006BD390 in the PC version, matched byte for byte with its original.</summary>
+    <title>sub_006DF6E0 (PC, 36 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x006DF6E0"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x006DF6E0</id>
+    <updated>2026-12-04T16:46:56Z</updated>
+    <summary>Copies memory at once on PC and returns the one shared, already finished copy request (0x007F5ADC). 0x006DF6E0 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_006BD300 (PC, 143 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x006BD300"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x006BD300</id>
-    <updated>2026-12-03T16:55:44Z</updated>
-    <summary>Builds a libpng message: the four-letter chunk name, then the error text (png_format_buffer). 0x006BD300 in the PC version, matched byte for byte with its original.</summary>
+    <title>sub_006DEC10 (PC, 26 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x006DEC10"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x006DEC10</id>
+    <updated>2026-12-04T16:46:54Z</updated>
+    <summary>Assertion thread: shows the message in an "Internal Error" box (abort/retry/ignore, warning, topmost) and returns the button. 0x006DEC10 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_006BD260 (PC, 52 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x006BD260"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x006BD260</id>
-    <updated>2026-12-03T16:55:43Z</updated>
-    <summary>Reads image bytes from the file with fread and reports a read error if too few arrive (libpng png_default_read_data). 0x006BD260 in the PC version, matched byte for byte with its original.</summary>
+    <title>core::ControllerDirectInput::vfunc_04 (PC, 22 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x006DDFE0"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x006DDFE0</id>
+    <updated>2026-12-04T16:46:52Z</updated>
+    <summary>DirectInput controller: asks its device (slot 5 of the COM interface at +0x25C) about the buffer at +0x1C; connected when it returns 0. 0x006DDFE0 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_006BC960 (PC, 1117 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x006BC960"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x006BC960</id>
-    <updated>2026-12-03T16:55:41Z</updated>
-    <summary>Applies every enabled libpng transformation to one decoded row of pixels (png_do_read_transformations). 0x006BC960 in the PC version, matched byte for byte with its original.</summary>
+    <title>core::ControllerInputPointDirectInput::vfunc_14 (PC, 31 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x006DD5E0"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x006DD5E0</id>
+    <updated>2026-12-04T16:46:51Z</updated>
+    <summary>DirectInput input point set-up: keeps the first value at +0x10 and stores what helper 0x006DD2D0 returns for (0, second value) at +0x14. 0x006DD5E0 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_006BBF20 (PC, 2624 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x006BBF20"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x006BBF20</id>
-    <updated>2026-12-03T16:55:39Z</updated>
-    <summary>Prepares libpng's read transformations before the first row: background colour, gamma tables, palette changes (png_init_read_transformations). 0x006BBF20 in the PC version, matched byte for byte with its original.</summary>
+    <title>core::ControllerInputPointDirectInput::vfunc_06 (PC, 64 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x006DD200"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x006DD200</id>
+    <updated>2026-12-04T16:46:49Z</updated>
+    <summary>DirectInput input point: stores the tolerance at +0x20, clamped to 0..1. 0x006DD200 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_006BB800 (PC, 1615 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x006BB800"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x006BB800</id>
-    <updated>2026-12-03T16:55:37Z</updated>
-    <summary>Builds the lookup tables for gamma correction, for 8-bit and for 16-bit samples (libpng png_build_gamma_table). 0x006BB800 in the PC version, matched byte for byte with its original.</summary>
+    <title>core::ControllerInputPointDirectInput::vfunc_11 (PC, 17 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x006DD1C0"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x006DD1C0</id>
+    <updated>2026-12-04T16:46:48Z</updated>
+    <summary>DirectInput input point: stores the range (minimum at +0x24, maximum at +0x28). 0x006DD1C0 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_006B8C50 (PC, 399 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x006B8C50"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x006B8C50</id>
-    <updated>2026-12-03T16:55:35Z</updated>
-    <summary>Updates the info structure's colour type, bit depth and row size for the transformations asked for (libpng png_read_transform_info). 0x006B8C50 in the PC version, matched byte for byte with its original.</summary>
+    <title>sub_006DC240 (PC, 171 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x006DC240"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x006DC240</id>
+    <updated>2026-12-04T16:46:46Z</updated>
+    <summary>Fills the 256-entry CRC-32 table (polynomial 0x04C11DB7, most significant bit first) once. 0x006DC240 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_006B7CB0 (PC, 536 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x006B7CB0"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x006B7CB0</id>
-    <updated>2026-12-03T16:55:33Z</updated>
-    <summary>Creates the structure for reading a PNG: sets handlers, checks the library version, sets up zlib (libpng png_create_read_struct_2). 0x006B7CB0 in the PC version, matched byte for byte with its original.</summary>
+    <title>sub_006DBF40 (PC, 68 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x006DBF40"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x006DBF40</id>
+    <updated>2026-12-04T16:46:44Z</updated>
+    <summary>Reads the local date and time (GetLocalTime) into the engine's date record: year, month, day, hour, minute, second. 0x006DBF40 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_006A1380 (PC, 54 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x006A1380"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x006A1380</id>
-    <updated>2026-12-03T16:55:31Z</updated>
-    <summary>Makes a particle controller: a simple frame controller with its own flag, a 100-frame length and 30 a second, no systems yet, then reset. 0x006A1380 in the PC version, matched byte for byte with its original.</summary>
+    <title>sub_006DBF10 (PC, 46 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x006DBF10"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x006DBF10</id>
+    <updated>2026-12-04T16:46:43Z</updated>
+    <summary>Time: returns the performance counter divided by the stored ticks-per-second, i.e. whole seconds since start-up. 0x006DBF10 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_0069CEE0 (PC, 36 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x0069CEE0"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x0069CEE0</id>
-    <updated>2026-12-03T16:55:30Z</updated>
-    <summary>Takes a drawable hierarchy apart: drops what it keeps at +0x0C, then runs the reference-count teardown. 0x0069CEE0 in the PC version, matched byte for byte with its original.</summary>
+    <title>sub_006DBED0 (PC, 54 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x006DBED0"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x006DBED0</id>
+    <updated>2026-12-04T16:46:41Z</updated>
+    <summary>Counts one more user of the time system; the first one stores the performance-counter frequency. 0x006DBED0 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_0069C4E0 (PC, 105 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x0069C4E0"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x0069C4E0</id>
-    <updated>2026-12-03T16:55:28Z</updated>
-    <summary>Sets up a texture loader: registered for chunk 0x19000, with a new 0xA4-byte helper object and a new 4-byte one of its own. 0x0069C4E0 in the PC version, matched byte for byte with its original.</summary>
+    <title>sub_006AE5E0 (PC, 39 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x006AE5E0"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x006AE5E0</id>
+    <updated>2026-12-04T16:46:39Z</updated>
+    <summary>Colour offset: copies the four 16-bit parts of another one and returns itself. 0x006AE5E0 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_00698790 (PC, 96 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00698790"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00698790</id>
-    <updated>2026-12-03T16:55:27Z</updated>
-    <summary>Sets up a billboard-object loader: registered for chunk 0x17006, with a new billboard quad-group loader of its own (kept with a reference). 0x00698790 in the PC version, matched byte for byte with its original.</summary>
+    <title>sub_0068AF40 (PC, 63 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x0068AF40"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x0068AF40</id>
+    <updated>2026-12-04T16:46:38Z</updated>
+    <summary>Looks through the image handlers for the first one that accepts the format; none gives 0. 0x0068AF40 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_006948C0 (PC, 78 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x006948C0"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x006948C0</id>
-    <updated>2026-12-03T16:55:25Z</updated>
-    <summary>Takes a composite's element list apart: destroys and frees its elements, frees its active and index lists, and leaves it a bare reference count. 0x006948C0 in the PC version, matched byte for byte with its original.</summary>
+    <title>pure3d::TextureBuilder::vfunc_03 (PC, 40 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x0068ADE0"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x0068ADE0</id>
+    <updated>2026-12-04T16:46:36Z</updated>
+    <summary>Texture builder: when it has a target (+0x04), copies the given bytes straight into its buffer at +0x14. 0x0068ADE0 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_00694040 (PC, 101 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00694040"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00694040</id>
-    <updated>2026-12-03T16:55:24Z</updated>
-    <summary>Takes a composite drawable apart: lets go of its elements' state (slot 16), drops its pose, element list and controllers, then runs the drawable's teardown. 0x00694040 in the PC version, matched byte for byte with its original.</summary>
+    <title>sub_0068A4D0 (PC, 88 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x0068A4D0"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x0068A4D0</id>
+    <updated>2026-12-04T16:46:34Z</updated>
+    <summary>Packs an 8-8-8-8 colour into the locked surface's pixel format with its per-channel shifts. 0x0068A4D0 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_00690B10 (PC, 97 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00690B10"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00690B10</id>
-    <updated>2026-12-03T16:55:22Z</updated>
-    <summary>Takes a vertex-offset expression mixer apart: frees its offset tables and weights, drops its expression group, then runs the reference-count teardown. 0x00690B10 in the PC version, matched byte for byte with its original.</summary>
+    <title>sub_00688CC0 (PC, 21 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00688CC0"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00688CC0</id>
+    <updated>2026-12-04T16:46:33Z</updated>
+    <summary>Light: stores the sine and cosine of the given decay rotation angle about Y at +0x44 and +0x48. 0x00688CC0 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_0068E6F0 (PC, 138 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x0068E6F0"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x0068E6F0</id>
-    <updated>2026-12-03T16:55:20Z</updated>
-    <summary>Sets up a sprite loader for chunk 0x19005: two flags cleared, a new image converter, its own image loader (kept with a reference) and a new helper. 0x0068E6F0 in the PC version, matched byte for byte with its original.</summary>
+    <title>sub_006763A0 (PC, 72 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x006763A0"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x006763A0</id>
+    <updated>2026-12-04T16:46:31Z</updated>
+    <summary>Widens an 8-bit string into a 16-bit one, at most one less than the given room, terminates it and returns the count. 0x006763A0 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_0068B580 (PC, 52 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x0068B580"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x0068B580</id>
-    <updated>2026-12-03T16:55:19Z</updated>
-    <summary>Sets up the object: clears its members, stores the default and reads two values from the global device. 0x0068B580 in the PC version, matched byte for byte with its original.</summary>
+    <title>sub_00676300 (PC, 65 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00676300"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00676300</id>
+    <updated>2026-12-04T16:46:29Z</updated>
+    <summary>Copies a zero-terminated wide string, at most the given number of characters (no limit when negative); returns the destination. 0x00676300 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_0066EF90 (PC, 95 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x0066EF90"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x0066EF90</id>
-    <updated>2026-12-03T16:55:17Z</updated>
-    <summary>Sets up an animation loader: registered for chunk 0x121000, with a new channel loader of its own (kept with a reference) and +0x1C = -1. 0x0066EF90 in the PC version, matched byte for byte with its original.</summary>
+    <title>sub_006762E0 (PC, 27 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x006762E0"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x006762E0</id>
+    <updated>2026-12-04T16:46:28Z</updated>
+    <summary>Counts the 16-bit characters of a zero-terminated wide string; 0 for a null pointer. 0x006762E0 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>pure3d::d3dExtWin32Control::vfunc_44 (PC, 49 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x0065EB80"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x0065EB80</id>
-    <updated>2026-12-03T16:55:16Z</updated>
-    <summary>Clears three global flags and passes the four stored values at +0x20..+0x2C to the device context. 0x0065EB80 in the PC version, matched byte for byte with its original.</summary>
+    <title>sub_006683A0 (PC, 15 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x006683A0"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x006683A0</id>
+    <updated>2026-12-04T16:46:26Z</updated>
+    <summary>MapElement less-than: orders two map elements by their keys (here pointers). 0x006683A0 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>pure3d::d3dExtWin32Control::vfunc_22 (PC, 42 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x0065E050"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x0065E050</id>
-    <updated>2026-12-03T16:55:14Z</updated>
-    <summary>Clears four global flags and calls the device context with (1, 1, 1, 1). 0x0065E050 in the PC version, matched byte for byte with its original.</summary>
+    <title>sub_00668380 (PC, 18 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00668380"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00668380</id>
+    <updated>2026-12-04T16:46:24Z</updated>
+    <summary>std::map&lt;void*, unsigned&gt; const_iterator ==: true when both point at the same tree node. 0x00668380 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_00652BC0 (PC, 36 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00652BC0"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00652BC0</id>
-    <updated>2026-12-03T16:54:35Z</updated>
-    <summary>Clears the current shader: forgets it, marks the cached pass as none (-1), then tells the old one, if any, through its virtual at +0x38. 0x00652BC0 in the PC version, matched byte for byte with its original.</summary>
+    <title>sub_00291C90 (Xbox, 55 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=xb%3A0x00291C90"/>
+    <id>tag:scarface-decomp.pages.dev,2026:xb:0x00291C90</id>
+    <updated>2026-12-04T16:46:23Z</updated>
+    <summary>0x00291C90 in the Xbox version, matched byte for byte with its original.</summary>
   </entry>
 </feed>

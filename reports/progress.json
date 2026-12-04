@@ -1,30 +1,30 @@
 {
   "schema": "scarface_progress_v1",
-  "updated_at": "2026-12-04 16:43:40",
+  "updated_at": "2026-12-04 16:47:36",
   "compiler": "Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86",
   "verified": {
-    "pc": 12749,
-    "xb": 13170,
-    "proto": 11797,
+    "pc": 12843,
+    "xb": 13172,
+    "proto": 11808,
     "ps2": 3793,
-    "total": 25919,
-    "bytes": 1200962,
+    "total": 26015,
+    "bytes": 1204884,
     "ps2_bytes": 36032,
     "stubs": 2217
   },
   "readable": {
-    "pc": 141,
+    "pc": 180,
     "xb": 153,
-    "proto": 27,
+    "proto": 29,
     "ps2": 866,
-    "total": 294
+    "total": 333
   },
   "source": {
     "member_functions": {
-      "pc": 4555,
+      "pc": 4567,
       "xb": 4817,
-      "proto": 4526,
-      "total": 9372
+      "proto": 4527,
+      "total": 9384
     },
     "shared_class": {
       "pc": 159,
@@ -33,20 +33,20 @@
       "total": 3032
     },
     "named": {
-      "pc": 280,
+      "pc": 318,
       "xb": 2839,
       "proto": 2334,
-      "total": 3119
+      "total": 3157
     }
   },
   "described": {
-    "pc": 2341,
+    "pc": 2435,
     "xb": 3732,
     "proto": 1207,
     "ps2": 0,
-    "total": 6073,
+    "total": 6167,
     "how": {
-      "human": 2654,
+      "human": 2748,
       "read": 169,
       "bound": 0,
       "shape": 2106,
@@ -55,31 +55,31 @@
   },
   "size_buckets": {
     "1-9 B": 3718,
-    "10-19 B": 4148,
-    "20-39 B": 9628,
-    "40-79 B": 5446,
-    "80+ B": 2979
+    "10-19 B": 4164,
+    "20-39 B": 9677,
+    "40-79 B": 5469,
+    "80+ B": 2987
   },
   "contributors": {
-    "RRutherrfordd (Founder)": 35168,
+    "RRutherrfordd (Founder)": 35275,
     "NoahBPeterson": 6198,
     "lemiur": 122,
     "RRutherrford (Founder)": 21
   },
   "unattributed": 0,
   "queue": {
-    "pc": 11117,
-    "xb": 9178,
-    "proto": 10037,
+    "pc": 11023,
+    "xb": 9176,
+    "proto": 10026,
     "ps2": 20504,
-    "total": 20295,
+    "total": 20199,
     "tiers": {
-      "TIER_1_QUICK": 211,
-      "TIER_2_SMALL": 1340,
-      "TIER_3_MEDIUM": 4159,
-      "TIER_4_LARGE": 14585
+      "TIER_1_QUICK": 195,
+      "TIER_2_SMALL": 1291,
+      "TIER_3_MEDIUM": 4136,
+      "TIER_4_LARGE": 14577
     },
-    "bytes": 4891088,
+    "bytes": 4887166,
     "stubs": 92
   },
   "good_first": [
@@ -175,9 +175,9 @@
     }
   ],
   "pc_game": {
-    "verified": 12749,
+    "verified": 12843,
     "functions": 23866,
-    "verified_bytes": 563544,
+    "verified_bytes": 567375,
     "bytes": 3106391
   }
 }
