@@ -1,5 +1,7 @@
 # Draw distance (a first mod made from the decompilation)
 
+> **Parked (4 December 2026).** The project is working on the decompilation first. This mod has not yet been seen working in the game. See [../README.md](../README.md).
+
 **What it does.** The PC game stops drawing a world object once it is a certain distance away, and that distance
 depends on how big the object is. This plug-in raises those distances, so objects stay visible farther out than
 the game's own highest "Draw Distance" setting allows.
