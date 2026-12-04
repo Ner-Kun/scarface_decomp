@@ -1,0 +1,22 @@
+// verify: python portal/verify.py reports/to_submit/pc_0041EFE0.cpp --va 0x0041EFE0 --bin pc --match '??1SoundFadeTrack@'
+// bin: pc
+// va: 0x0041EFE0
+// what: SoundFadeTrack destructor: puts back its vtable, then the FightTrack base destructor (0x00435D70) runs.
+// unit: the game's class SoundFadeTrack (vtable 0x007326EC, its type information)
+// how: written from the PC disassembly; class and bases from the game's type information, checked here by the compiler
+// tool: claude-opus-5-5
+
+class FightTrack
+{
+public:
+    virtual ~FightTrack();
+};
+class SoundFadeTrack : public FightTrack
+{
+public:
+    virtual ~SoundFadeTrack();
+};
+
+SoundFadeTrack::~SoundFadeTrack()
+{
+}

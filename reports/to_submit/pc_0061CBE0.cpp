@@ -1,0 +1,22 @@
+// verify: python portal/verify.py reports/to_submit/pc_0061CBE0.cpp --va 0x0061CBE0 --bin pc --match '??1HelicopterPhysicsTemplate@'
+// bin: pc
+// va: 0x0061CBE0
+// what: HelicopterPhysicsTemplate destructor: puts back its vtable, then the Template base destructor (0x00619F60) runs.
+// unit: the game's class HelicopterPhysicsTemplate (vtable 0x007602F4, its type information)
+// how: written from the PC disassembly; class and bases from the game's type information, checked here by the compiler
+// tool: claude-opus-5-5
+
+class Template
+{
+public:
+    virtual ~Template();
+};
+class HelicopterPhysicsTemplate : public Template
+{
+public:
+    virtual ~HelicopterPhysicsTemplate();
+};
+
+HelicopterPhysicsTemplate::~HelicopterPhysicsTemplate()
+{
+}
