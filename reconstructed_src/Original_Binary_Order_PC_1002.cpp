@@ -1,8 +1,8 @@
 // ============================================================================
 // SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, every function in address order
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 12,748 of 23,866 functions matched (53.41%). NOT COMPLETE YET.
-// The 11,118 still to do are listed in their place below as "// [TODO] address name (size)"
+// PROGRESS: 12,749 of 23,866 functions matched (53.42%). NOT COMPLETE YET.
+// The 11,117 still to do are listed in their place below as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -277,7 +277,39 @@ void Class_00401290::sub_00401290()
     m_Field04 = false;
 }
 
-// [TODO] 0x004012A0 sub_004012A0 (35 B)
+// ============================================================================
+// [VERIFIED] sub_004012A0 (0x004012A0, 35 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Sound vector: returns this vector minus the given one (the vector from that point to this one).
+// ============================================================================
+// verify: python portal/verify.py reports/to_submit/pc_004012A0.cpp --va 0x004012A0 --bin pc --match 'GetVectorFrom'
+// bin: pc
+// va: 0x004012A0
+// what: Sound vector: returns this vector minus the given one (the vector from that point to this one).
+// unit: the 2003 engine's radsound library; same text under both PC rows
+// how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
+// tool: claude-opus-5-5
+
+// hnr-src-2003: the 2003 engine declares this function as `radSoundVector const __thiscall radSoundVector::GetVectorFrom(radSoundVector const &) const`.
+
+class radSoundVector
+{
+public:
+    float x;
+    float y;
+    float z;
+    radSoundVector() {}
+    radSoundVector(float a, float b, float c) : x(a), y(b), z(c) {}
+    const radSoundVector operator+(const radSoundVector& v) const;
+    const radSoundVector GetVectorFrom(const radSoundVector& v) const;
+    const radSoundVector& operator*=(float s);
+};
+
+const radSoundVector radSoundVector::GetVectorFrom(const radSoundVector& v) const
+{
+    return radSoundVector(x - v.x, y - v.y, z - v.z);
+}
+
 // [TODO] 0x004012D0 sub_004012D0 (86 B)
 // [TODO] 0x00401330 sub_00401330 (96 B)
 // ============================================================================

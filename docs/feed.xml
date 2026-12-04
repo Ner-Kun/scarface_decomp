@@ -5,8 +5,15 @@
   <link href="https://scarface-decomp.pages.dev/feed.xml" rel="self"/>
   <link href="https://scarface-decomp.pages.dev/"/>
   <id>tag:scarface-decomp.pages.dev,2026:matches</id>
-  <updated>2026-12-03T16:56:25Z</updated>
+  <updated>2026-12-04T16:43:40Z</updated>
   <author><name>Scarface decomp contributors</name></author>
+  <entry>
+    <title>sub_004012A0 (PC, 35 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x004012A0"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x004012A0</id>
+    <updated>2026-12-04T16:43:40Z</updated>
+    <summary>Sound vector: returns this vector minus the given one (the vector from that point to this one). 0x004012A0 in the PC version, matched byte for byte with its original.</summary>
+  </entry>
   <entry>
     <title>audio::Clip::vfunc_03 (PC, 61 bytes) by RRutherrfordd (Founder)</title>
     <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x006EED30"/>
@@ -349,12 +356,5 @@
     <id>tag:scarface-decomp.pages.dev,2026:pc:0x00652BC0</id>
     <updated>2026-12-03T16:54:35Z</updated>
     <summary>Clears the current shader: forgets it, marks the cached pass as none (-1), then tells the old one, if any, through its virtual at +0x38. 0x00652BC0 in the PC version, matched byte for byte with its original.</summary>
-  </entry>
-  <entry>
-    <title>sub_00645490 (PC, 32 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00645490"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00645490</id>
-    <updated>2026-12-03T16:54:34Z</updated>
-    <summary>Sets up one settable value of a fight::EnterExitScriptTrack for the fight system's data: the common part from the first value given, then its own. 0x00645490 in the PC version, matched byte for byte with its original.</summary>
   </entry>
 </feed>
