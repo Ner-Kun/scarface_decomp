@@ -1,7 +1,7 @@
 // verify: python portal/verify.py reports/to_submit/pc_00607AC0.cpp --va 0x00607AC0 --bin pc --match '??1ShotgunWeaponStateProp@'
 // bin: pc
 // va: 0x00607AC0
-// what: ShotgunWeaponStateProp destructor: puts back its 2 vtables (main part, the StatePropEngineListener part at +0xA8), then the WeaponStateProp base destructor (0x0060D570) runs.
+// what: ShotgunWeaponStateProp destructor: puts back its 2 vtables, then the WeaponStateProp base destructor runs.
 // unit: the game's class ShotgunWeaponStateProp (vtable 0x0075D9F4, its type information)
 // how: written from the PC disassembly; class and bases from the game's type information, checked here by the compiler
 // tool: claude-opus-5-5

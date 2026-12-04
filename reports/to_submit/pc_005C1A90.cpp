@@ -1,7 +1,7 @@
 // verify: python portal/verify.py reports/to_submit/pc_005C1A90.cpp --va 0x005C1A90 --bin pc --match '??1StreetWeaponHUD@@'
 // bin: pc
 // va: 0x005C1A90
-// what: StreetWeaponHUD destructor: puts back its three vtables (main part, the scroller part at +0x64, the subscriber part at +0x110), then the generic weapon HUD base destructor (0x005A35F0) runs.
+// what: StreetWeaponHUD destructor: puts back its three vtables, then the generic weapon HUD base destructor runs.
 // unit: the game's class StreetWeaponHUD (vtable 0x0075297C, its type information)
 // how: written from the PC disassembly; class and bases from the game's type information, checked here by the compiler
 // tool: claude-opus-5-5

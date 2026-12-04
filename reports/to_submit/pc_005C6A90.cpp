@@ -1,7 +1,7 @@
 // verify: python portal/verify.py reports/to_submit/pc_005C6A90.cpp --va 0x005C6A90 --bin pc --match '??1HUDVisibilityRate@@'
 // bin: pc
 // va: 0x005C6A90
-// what: HUDVisibilityRate destructor: puts back its two vtables (main part, and the subscriber part at +0x64), then the meter-with-icon base destructor (0x005C61E0) runs.
+// what: HUDVisibilityRate destructor: puts back its two vtables (main part, and the subscriber part at +0x64), then the meter-with-icon base destructor runs.
 // unit: the game's class HUDVisibilityRate (vtable 0x00753F74, its type information)
 // how: written from the PC disassembly; class and bases from the game's type information, checked here by the compiler
 // tool: claude-opus-5-5

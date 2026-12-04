@@ -1,7 +1,7 @@
 // verify: python portal/verify.py reports/to_submit/pc_005E3D10.cpp --va 0x005E3D10 --bin pc --match '??1PauseMenuPageMain@'
 // bin: pc
 // va: 0x005E3D10
-// what: PauseMenuPageMain destructor: puts back its 3 vtables (main part, the GenericScrollerInterface part at +0x64, the SubscriberInterface part at +0x7C), then the PauseMenuPage base destructor (0x005E1EF0) runs.
+// what: PauseMenuPageMain destructor: puts back its 3 vtables, then the PauseMenuPage base destructor runs.
 // unit: the game's class PauseMenuPageMain (vtable 0x00758A54, its type information)
 // how: written from the PC disassembly; class and bases from the game's type information, checked here by the compiler
 // tool: claude-opus-5-5
