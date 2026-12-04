@@ -625,6 +625,18 @@
    "va": "0x006BC960",
    "value": "0x00600000",
    "why": "libpng transformation bits, not an address: `test dword ptr [esi+0x70], 0x600000` tests PNG_RGB_TO_GRAY (png.h) in png_struct's transformations word."
+  },
+  {
+   "file": "Scarface.exe",
+   "va": "0x00418F80",
+   "value": "0x007FFFFF",
+   "why": "The 23-bit float mantissa mask, not an address: `and reg, 0x7fffff` keeps the random bits that are then ORed with 0x3F800000 (1.0f) to make a float in 1..2."
+  },
+  {
+   "file": "Scarface.exe",
+   "va": "0x0060D800",
+   "value": "0x007FFFFF",
+   "why": "The 23-bit float mantissa mask, not an address: `and reg, 0x7fffff` keeps the random bits that are then ORed with 0x3F800000 (1.0f) to make a float in 1..2."
   }
  ]
 }
