@@ -2,7 +2,7 @@
 // bin: pc
 // va: 0x006DD5E0
 // what: DirectInput input point set-up: keeps the first value at +0x10 and stores what helper 0x006DD2D0 returns for (0, second value) at +0x14.
-// unit: the 2003 unit radcore/src/radcontroller/directinputcontroller.cpp
+// unit: the 2003 engine's radcore library
 // how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
 // tool: claude-opus-5-5
 

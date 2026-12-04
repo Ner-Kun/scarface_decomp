@@ -2,7 +2,7 @@
 // bin: pc
 // va: 0x006763A0
 // what: Widens an 8-bit string into a 16-bit one, at most one less than the given room, terminates it and returns the count.
-// unit: the 2003 unit pure3d/p3d/unicode.cpp
+// unit: the 2003 engine's pure3d library
 // how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
 // tool: claude-opus-5-5
 

@@ -2,7 +2,7 @@
 // bin: pc
 // va: 0x007044D0
 // what: Shader factory: allocates 0x80 bytes with operator new and builds the shader there with constructor 0x007048E0 for the context; null if out of memory.
-// unit: the 2003 unit pure3d/pddi/dx8/shaders/shadersetup.cpp, built without /EHsc as the pack says (no frame around the new-expression)
+// unit: the 2003 engine's pure3d library, built without /EHsc as the pack says (no frame around the new-expression)
 // how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
 // tool: claude-opus-5-5
 

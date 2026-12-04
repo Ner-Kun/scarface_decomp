@@ -2,7 +2,7 @@
 // bin: pc
 // va: 0x006DDFE0
 // what: DirectInput controller: asks its device (slot 5 of the COM interface at +0x25C) about the buffer at +0x1C; connected when it returns 0.
-// unit: the 2003 unit radcore/src/radcontroller/directinputcontroller.cpp; /G7 (the /G6 row gives other bytes)
+// unit: the 2003 engine's radcore library; /G7 (the /G6 row gives other bytes)
 // how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
 // tool: claude-opus-5-5
 

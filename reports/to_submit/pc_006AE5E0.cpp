@@ -2,7 +2,7 @@
 // bin: pc
 // va: 0x006AE5E0
 // what: Colour offset: copies the four 16-bit parts of another one and returns itself.
-// unit: the 2003 unit pure3d/p3d/anim/vertexanimobject.cpp; /G7 (the /G6 row gives other bytes)
+// unit: the 2003 engine's pure3d library; /G7 (the /G6 row gives other bytes)
 // how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
 // tool: claude-opus-5-5
 

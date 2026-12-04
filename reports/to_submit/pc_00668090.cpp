@@ -2,7 +2,7 @@
 // bin: pc
 // va: 0x00668090
 // what: Transforms a four-part vector in place by a matrix, through the matrix helper at 0x00661150 and a temporary.
-// unit: the 2003 unit radmath/radmath/vector.cpp; same text under both PC rows
+// unit: the 2003 engine's radmath library; same text under both PC rows
 // how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
 // tool: claude-opus-5-5
 

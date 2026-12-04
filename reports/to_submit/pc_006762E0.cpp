@@ -2,7 +2,7 @@
 // bin: pc
 // va: 0x006762E0
 // what: Counts the 16-bit characters of a zero-terminated wide string; 0 for a null pointer.
-// unit: the 2003 unit pure3d/p3d/unicode.cpp
+// unit: the 2003 engine's pure3d library
 // how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
 // tool: claude-opus-5-5
 

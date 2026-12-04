@@ -2,7 +2,7 @@
 // bin: pc
 // va: 0x004015A0
 // what: Returns a vector scaled by a number (number on the right).
-// unit: the 2003 unit pure3d/p3d/effects/particleemitter.cpp (an inline of radmath); same text under both PC rows
+// unit: the 2003 engine's pure3d library (an inline of radmath); same text under both PC rows
 // how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
 // tool: claude-opus-5-5
 

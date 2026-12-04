@@ -2,7 +2,7 @@
 // bin: pc
 // va: 0x00662400
 // what: Scales a quaternion to unit length: divides each of its four parts by the root of their sum of squares.
-// unit: the 2003 unit radmath/radmath/quaternion.cpp; same text under both PC rows
+// unit: the 2003 engine's radmath library; same text under both PC rows
 // how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
 // tool: claude-opus-5-5
 

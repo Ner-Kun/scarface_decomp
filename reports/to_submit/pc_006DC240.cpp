@@ -2,7 +2,7 @@
 // bin: pc
 // va: 0x006DC240
 // what: Fills the 256-entry CRC-32 table (polynomial 0x04C11DB7, most significant bit first) once.
-// unit: the 2003 unit radcore/src/radfile/common/filesystem.cpp; /G7 (the /G6 row gives other bytes)
+// unit: the 2003 engine's radcore library; /G7 (the /G6 row gives other bytes)
 // how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
 // tool: claude-opus-5-5
 

@@ -2,7 +2,7 @@
 // bin: pc
 // va: 0x00659EA0
 // what: Base context: returns the one extension object it has (the global at 0x007F04FC) for extension 0x100, else null.
-// unit: the 2003 unit pure3d/pddi/base/basecontext.cpp
+// unit: the 2003 engine's pure3d library
 // how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
 // tool: claude-opus-5-5
 

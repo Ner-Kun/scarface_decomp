@@ -2,7 +2,7 @@
 // bin: pc
 // va: 0x00652BF0
 // what: Shader base set-up: base object first, then a serial number taken from the global shader counter at +0x0C.
-// unit: the 2003 unit pure3d/pddi/dx8/shaders/shader.cpp
+// unit: the 2003 engine's pure3d library
 // how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
 // tool: claude-opus-5-5
 

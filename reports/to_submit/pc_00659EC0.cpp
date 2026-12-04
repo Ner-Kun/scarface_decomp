@@ -2,7 +2,7 @@
 // bin: pc
 // va: 0x00659EC0
 // what: Base context: says whether an extension is supported; only extension 0x100 is.
-// unit: the 2003 unit pure3d/pddi/base/basecontext.cpp; /G6 per the pack
+// unit: the 2003 engine's pure3d library; /G6 per the pack
 // how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
 // tool: claude-opus-5-5
 
