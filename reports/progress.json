@@ -33,10 +33,10 @@
       "total": 3032
     },
     "named": {
-      "pc": 263,
+      "pc": 286,
       "xb": 2839,
       "proto": 2334,
-      "total": 3102
+      "total": 3125
     }
   },
   "described": {
@@ -89,7 +89,7 @@
       "va": "0x00098BE0",
       "symbol": "sub_00098BE0",
       "size": 6,
-      "why": "matching it also matches its 4 look-alikes",
+      "why": "matching it also matches its 5 look-alikes",
       "kind": "group"
     },
     {
@@ -152,7 +152,7 @@
       "va": "0x0015C6C0",
       "symbol": "sub_0015C6C0",
       "size": 10,
-      "why": "matching it also matches its 3 look-alikes",
+      "why": "matching it also matches its 5 look-alikes",
       "kind": "group"
     },
     {
