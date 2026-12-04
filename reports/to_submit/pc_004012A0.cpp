@@ -2,7 +2,7 @@
 // bin: pc
 // va: 0x004012A0
 // what: Sound vector: returns this vector minus the given one (the vector from that point to this one).
-// unit: the 2003 unit radsound/src/hal/common/softwarelistener.cpp; same text under both PC rows
+// unit: the 2003 engine's radsound library; same text under both PC rows
 // how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
 // tool: claude-opus-5-5
 

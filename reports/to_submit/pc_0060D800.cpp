@@ -2,7 +2,7 @@
 // bin: pc
 // va: 0x0060D800
 // what: Random float in -1..1: like Float, then copies the random top bit in as the sign.
-// unit: the 2003 unit radmath/radmath/random.cpp
+// unit: the 2003 engine's radmath library
 // how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
 // tool: claude-opus-5-5
 

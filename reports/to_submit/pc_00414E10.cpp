@@ -2,7 +2,7 @@
 // bin: pc
 // va: 0x00414E10
 // what: Drops one reference; when none are left the object deletes itself through its virtual destructor.
-// unit: the 2003 unit pure3d/pddi/base/pddiobj.cpp
+// unit: the 2003 engine's pure3d library
 // how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
 // tool: claude-opus-5-5
 

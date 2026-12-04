@@ -2,7 +2,7 @@
 // bin: pc
 // va: 0x006DD1C0
 // what: DirectInput input point: stores the range (minimum at +0x24, maximum at +0x28).
-// unit: the 2003 unit radcore/src/radcontroller/directinputcontroller.cpp; same text under both PC rows
+// unit: the 2003 engine's radcore library; same text under both PC rows
 // how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
 // tool: claude-opus-5-5
 

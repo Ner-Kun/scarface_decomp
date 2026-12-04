@@ -2,7 +2,7 @@
 // bin: pc
 // va: 0x00437550
 // what: Converts a float to an int by truncation (inline x87 conversion).
-// unit: the 2003 unit radmusic/src/radmusic/schema/schema_util.cpp; /G7 (the /G6 row calls the helper instead)
+// unit: the 2003 engine's radmusic library; /G7 (the /G6 row calls the helper instead)
 // how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
 // tool: claude-opus-5-5
 

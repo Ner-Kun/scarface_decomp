@@ -2,7 +2,7 @@
 // bin: pc
 // va: 0x005DAF60
 // what: Sets up a BehaviourAnimPulse: its vtable and ten zeroed members +0x04..+0x28.
-// unit: the game's class BehaviourAnimPulse (vtable 0x00756DB8, its type information); the 2003 twin is sim/simcommon/kalmann.cpp
+// unit: the game's class BehaviourAnimPulse (vtable 0x00756DB8, its type information)
 // how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
 // tool: claude-opus-5-5
 

@@ -7,11 +7,6 @@
       "by": "hnr-src-2003: the 2003 Hit & Run reference pack (reader: Claude for RRutherrfordd), checked against the PC 1.00.2 code",
       "why": "The 2003 engine's own source of `float RadicalMathLibrary::Vector::MagnitudeSqr(void) const`, compiled unchanged with the project's compiler, gives exactly this function's 31 bytes (addresses aside), and no other PC function has those bytes. The 2003 namespace RadicalMathLibrary is written math, as Scarface's own names have it. The argument types are that declaration's, not checked one by one here."
     },
-    "pc:0x0040B330": {
-      "name": "choreo::Wrap",
-      "by": "hnr-src-2003: the 2003 Hit & Run reference pack (reader: Claude for RRutherrfordd), checked against the PC 1.00.2 code",
-      "why": "The 2003 engine's own source of `float choreo::GetSmallestArc(float, float)`, compiled unchanged with the project's compiler, gives exactly the bytes of the PC function 0x004BEE00; where that source refers to `float choreo::Wrap(float, float, float)`, the PC function refers to this address (at +0x17), and no other 2003 name meets here. The name is the 2003 one as it is."
-    },
     "pc:0x0040F340": {
       "name": "UpperBodyAnimStateCondition::UpperBodyAnimStateCondition",
       "by": "the game's run-time type information, read by claude-fable-5-2 and checked in the code",
@@ -117,16 +112,6 @@
       "by": "hnr-src-2003: the 2003 Hit & Run reference pack (reader: Claude for RRutherrfordd), checked against the PC 1.00.2 code",
       "why": "The 2003 engine's own source of `void RadicalMathLibrary::Vector::Sub(RadicalMathLibrary::Vector const &, RadicalMathLibrary::Vector const &)`, compiled unchanged with the project's compiler, gives exactly this function's 35 bytes (addresses aside), and no other PC function has those bytes. The 2003 namespace RadicalMathLibrary is written math, as Scarface's own names have it. The argument types are that declaration's, not checked one by one here."
     },
-    "pc:0x00415240": {
-      "name": "choreo::Animation::MakeValidFrame",
-      "by": "hnr-src-2003: the 2003 Hit & Run reference pack (reader: Claude for RRutherrfordd), checked against the PC 1.00.2 code",
-      "why": "The 2003 engine's own source of `static float choreo::Animation::MakeValidFrame(float, float, float, bool)`, compiled unchanged with the project's compiler, gives exactly this function's 76 bytes (addresses aside), and no other PC function has those bytes. The name is the 2003 one as it is; Scarface's type information has no class to check its namespace against. The argument types are that declaration's, not checked one by one here."
-    },
-    "pc:0x00418F80": {
-      "name": "math::Randomizer::Float",
-      "by": "hnr-src-2003: the 2003 Hit & Run reference pack (reader: Claude for RRutherrfordd), checked against the PC 1.00.2 code",
-      "why": "The 2003 engine's own source of `float RadicalMathLibrary::Randomizer::Float(void)`, compiled unchanged with the project's compiler, gives exactly this function's 85 bytes (addresses aside), and no other PC function has those bytes. The 2003 namespace RadicalMathLibrary is written math, as Scarface's own names have it. The argument types are that declaration's, not checked one by one here."
-    },
     "pc:0x0041B8B0": {
       "name": "Animation360Track::Animation360Track",
       "by": "the game's run-time type information, read by claude-fable-5-2 and checked in the code",
@@ -212,11 +197,6 @@
       "by": "the game's run-time type information, read by claude-fable-5-2 and checked in the code",
       "why": "The create function of this class's factory (0x00413820, slot 7 of its vtable) calls it as the constructor of its new-expression, on memory fresh from operator new; the last vtable it stores (0x007328BC) is the one the type information names TargetAnimationTrack."
     },
-    "pc:0x0041FF60": {
-      "name": "math::Box3D::Mid",
-      "by": "hnr-src-2003: the 2003 Hit & Run reference pack (reader: Claude for RRutherrfordd), checked against the PC 1.00.2 code",
-      "why": "The 2003 engine's own source of `RadicalMathLibrary::Vector RadicalMathLibrary::Box3D::Mid(void) const`, compiled unchanged with the project's compiler, gives exactly this function's 90 bytes (addresses aside), and no other PC function has those bytes. The 2003 namespace RadicalMathLibrary is written math, as Scarface's own names have it. The argument types are that declaration's, not checked one by one here."
-    },
     "pc:0x00431380": {
       "name": "sim::BlockArray::RetrieveBlock",
       "by": "hnr-src-2003: the 2003 Hit & Run reference pack (reader: Claude for RRutherrfordd), checked against the PC 1.00.2 code",
@@ -254,45 +234,15 @@
       "by": "the game's run-time type information, read by claude-fable-5-2 and checked in the code",
       "why": "It stores the vtable 0x007399C8, whose type information names CScript::RegisteredFunction, clears +0x04 and +0x0A, keeps its one argument (a count; 0 when not positive) in the byte at +0x08 and returns this: the constructor that takes the number of arguments. The constructors of CScript::Function0 to Function8 and Method0 to Method8 call it with that number (0x0041FB90 and 80 like it). The argument is written as int."
     },
-    "pc:0x0049AC20": {
-      "name": "radMemorySpaceGetAllocator",
-      "by": "hnr-src-2003: the 2003 Hit & Run reference pack (reader: Claude for RRutherrfordd), checked against the PC 1.00.2 code",
-      "why": "The 2003 engine's own source of `IRadMemoryAllocator * radMemorySpaceGetAllocator(radMemorySpace, int)`, compiled unchanged with the project's compiler, gives exactly this function's 14 bytes (addresses aside), and no other PC function has those bytes. A free function: the 2003 name as it is. The argument types are that declaration's, not checked one by one here."
-    },
     "pc:0x004AC0A0": {
       "name": "BaseLookUp::BaseLookUp",
       "by": "hnr-src-2003: the 2003 Hit & Run reference pack (reader: Claude for RRutherrfordd), checked against the PC 1.00.2 code",
       "why": "The 2003 engine's own source of `BaseLookUp::BaseLookUp(void)`, compiled unchanged with the project's compiler, gives exactly this function's 16 bytes (addresses aside), and no other PC function has those bytes. The name is the 2003 one as it is; the class has no type information in Scarface. The argument types are that declaration's, not checked one by one here."
     },
-    "pc:0x004BB420": {
-      "name": "FeApp::FeApp",
-      "by": "hnr-src-2003: the 2003 Hit & Run reference pack (reader: Claude for RRutherrfordd), checked against the PC 1.00.2 code",
-      "why": "The 2003 engine's own source of `static FeApp * FeApp::GetInstance(void)`, compiled unchanged with the project's compiler, gives exactly the bytes of the PC function 0x004BB630; where that source refers to `FeApp::FeApp(void)`, the PC function refers to this address (at +0x3B), and no other 2003 name meets here. The name is the 2003 one as it is."
-    },
-    "pc:0x004BB630": {
-      "name": "FeApp::GetInstance",
-      "by": "hnr-src-2003: the 2003 Hit & Run reference pack (reader: Claude for RRutherrfordd), checked against the PC 1.00.2 code",
-      "why": "The 2003 engine's own source of `static FeApp * FeApp::GetInstance(void)`, compiled unchanged with the project's compiler, gives exactly this function's 105 bytes (addresses aside), and no other PC function has those bytes. The name is the 2003 one as it is; the class has no type information in Scarface. The argument types are that declaration's, not checked one by one here."
-    },
-    "pc:0x004BD160": {
-      "name": "choreo::ReplayBlender::AdvanceReplay",
-      "by": "hnr-src-2003: the 2003 Hit & Run reference pack (reader: Claude for RRutherrfordd), checked against the PC 1.00.2 code",
-      "why": "The 2003 engine's own source of `void choreo::Engine::AdvanceReplay(float)`, compiled unchanged with the project's compiler, gives exactly the bytes of the PC function 0x006312E0; where that source refers to `void choreo::ReplayBlender::AdvanceReplay(float)`, the PC function refers to this address (at +0x8), and no other 2003 name meets here. The name is the 2003 one as it is."
-    },
     "pc:0x004BEC90": {
       "name": "choreo::RotateYVector",
       "by": "hnr-src-2003: the 2003 Hit & Run reference pack (reader: Claude for RRutherrfordd), checked against the PC 1.00.2 code",
       "why": "The 2003 engine's own source of `void choreo::RotateYVector(float, RadicalMathLibrary::Vector &)`, compiled unchanged with the project's compiler, gives exactly this function's 82 bytes (addresses aside), and no other PC function has those bytes. The name is the 2003 one as it is; the class has no type information in Scarface. The argument types are that declaration's, not checked one by one here."
-    },
-    "pc:0x004BEE00": {
-      "name": "choreo::GetSmallestArc",
-      "by": "hnr-src-2003: the 2003 Hit & Run reference pack (reader: Claude for RRutherrfordd), checked against the PC 1.00.2 code",
-      "why": "The 2003 engine's own source of `float choreo::GetSmallestArc(float, float)`, compiled unchanged with the project's compiler, gives exactly this function's 31 bytes (addresses aside), and no other PC function has those bytes. The name is the 2003 one as it is; the class has no type information in Scarface. The argument types are that declaration's, not checked one by one here."
-    },
-    "pc:0x004BEE50": {
-      "name": "ods::pointer::pointer",
-      "by": "hnr-src-2003: the 2003 Hit & Run reference pack (reader: Claude for RRutherrfordd), checked against the PC 1.00.2 code",
-      "why": "The 2003 engine's own source of `ods::pointer_templ<ods::_beat_set>::pointer_templ<ods::_beat_set>(ods::block const *, unsigned int)`, compiled unchanged with the project's compiler, gives exactly the bytes of the PC function 0x00443B30; where that source refers to `ods::pointer::pointer(ods::block const *, unsigned int)`, the PC function refers to this address (at +0x10), and no other 2003 name meets here. The name is the 2003 one as it is."
     },
     "pc:0x004C1700": {
       "name": "math::Sphere::Sphere",
@@ -314,11 +264,6 @@
       "by": "hnr-src-2003: the 2003 Hit & Run reference pack (reader: Claude for RRutherrfordd), checked against the PC 1.00.2 code",
       "why": "The 2003 engine's own source of `sim::SkeletonInfo::JointInfo::JointInfo(void)`, compiled unchanged with the project's compiler, gives exactly this function's 25 bytes (addresses aside), and no other PC function has those bytes. The name is the 2003 one as it is; Scarface's type information has no class to check its namespace against. The argument types are that declaration's, not checked one by one here."
     },
-    "pc:0x004E7CA0": {
-      "name": "radProfileSample::SetProfileSampleMemoryAllocator",
-      "by": "hnr-src-2003: the 2003 Hit & Run reference pack (reader: Claude for RRutherrfordd), checked against the PC 1.00.2 code",
-      "why": "The 2003 engine's own source of `static void radProfileSample::SetProfileSampleMemoryAllocator(IRadMemoryAllocator *)`, compiled unchanged with the project's compiler, gives exactly this function's 19 bytes (addresses aside), and no other PC function has those bytes. The name is the 2003 one as it is; the class has no type information in Scarface. The argument types are that declaration's, not checked one by one here."
-    },
     "pc:0x00517CD0": {
       "name": "pure3d::d3dShader::SetFilterMode",
       "by": "hnr-src-2003: the 2003 Hit & Run reference pack (reader: Claude for RRutherrfordd), checked against the PC 1.00.2 code",
@@ -329,16 +274,6 @@
       "by": "hnr-src-2003: the 2003 Hit & Run reference pack (reader: Claude for RRutherrfordd), checked against the PC 1.00.2 code",
       "why": "The 2003 engine's own source of ``, compiled unchanged with the project's compiler, gives exactly the bytes of the PC function 0x0072AC60; where that source refers to `void d3dShader::SetShadeMode(int)`, the PC function refers to this address (at +0x15), and no other 2003 name meets here. The class is the one the game's type information calls pure3d::d3dShader."
     },
-    "pc:0x0052CDE0": {
-      "name": "FeResourceManager::P3DCallback::P3DCallback",
-      "by": "hnr-src-2003: the 2003 Hit & Run reference pack (reader: Claude for RRutherrfordd), checked against the PC 1.00.2 code",
-      "why": "The 2003 engine's own source of `FeResourceManager::P3DCallback::P3DCallback(void)`, compiled unchanged with the project's compiler, gives exactly this function's 25 bytes (addresses aside), and no other PC function has those bytes. The name is the 2003 one as it is; Scarface's type information has no class to check its namespace against. The argument types are that declaration's, not checked one by one here."
-    },
-    "pc:0x00570010": {
-      "name": "radmusic::_state_fade_update_fade_volumes",
-      "by": "hnr-src-2003: the 2003 Hit & Run reference pack (reader: Claude for RRutherrfordd), checked against the PC 1.00.2 code",
-      "why": "The 2003 engine's own source of `void radmusic::state_fade_set_volume(radmusic::struct_music_engine *, float)`, compiled unchanged with the project's compiler, gives exactly the bytes of the PC function 0x00587430; where that source refers to `void radmusic::_state_fade_update_fade_volumes(radmusic::struct_music_engine *)`, the PC function refers to this address (at +0x6), and no other 2003 name meets here. The name is the 2003 one as it is."
-    },
     "pc:0x00571650": {
       "name": "pure3d::Image8::SetUsedColours",
       "by": "hnr-src-2003: the 2003 Hit & Run reference pack (reader: Claude for RRutherrfordd), checked against the PC 1.00.2 code",
@@ -348,11 +283,6 @@
       "name": "sim::FlexJointModifier::SetRestMethod",
       "by": "hnr-src-2003: the 2003 Hit & Run reference pack (reader: Claude for RRutherrfordd), checked against the PC 1.00.2 code",
       "why": "The 2003 engine's own source of `void sim::FlexJointModifier::SetRestMethod(sim::RestPositionMethodEnum)`, compiled unchanged with the project's compiler, gives exactly this function's 13 bytes (addresses aside), and no other PC function has those bytes. The name is the 2003 one as it is; Scarface's type information has no class to check its namespace against. The argument types are that declaration's, not checked one by one here."
-    },
-    "pc:0x00587430": {
-      "name": "radmusic::state_fade_set_volume",
-      "by": "hnr-src-2003: the 2003 Hit & Run reference pack (reader: Claude for RRutherrfordd), checked against the PC 1.00.2 code",
-      "why": "The 2003 engine's own source of `void radmusic::state_fade_set_volume(radmusic::struct_music_engine *, float)`, compiled unchanged with the project's compiler, gives exactly this function's 12 bytes (addresses aside), and no other PC function has those bytes. The name is the 2003 one as it is; the class has no type information in Scarface. The argument types are that declaration's, not checked one by one here."
     },
     "pc:0x00593340": {
       "name": "DamageJointCondition::DamageJointCondition",
@@ -509,20 +439,10 @@
       "by": "the game's run-time type information, read by claude-fable-5-2 and checked in the code",
       "why": "The create function of this class's factory (0x00595EF0, slot 7 of its vtable) calls it as the constructor of its new-expression, on memory fresh from operator new; the last vtable it stores (0x0074BD24) is the one the type information names NISSequenceBranchTrack."
     },
-    "pc:0x005DAF60": {
-      "name": "sim::SimpleFilter3D::SimpleFilter3D",
-      "by": "hnr-src-2003: the 2003 Hit & Run reference pack (reader: Claude for RRutherrfordd), checked against the PC 1.00.2 code",
-      "why": "The 2003 engine's own source of `sim::SimpleFilter3D::SimpleFilter3D(void)`, compiled unchanged with the project's compiler, gives exactly this function's 41 bytes (addresses aside), and no other PC function has those bytes. The name is the 2003 one as it is; Scarface's type information has no class to check its namespace against. The argument types are that declaration's, not checked one by one here."
-    },
     "pc:0x005ECFA0": {
       "name": "pure3d::BillboardQuad::SetColour",
       "by": "hnr-src-2003: the 2003 Hit & Run reference pack (reader: Claude for RRutherrfordd), checked against the PC 1.00.2 code",
       "why": "The 2003 engine's own source of `void tBillboardQuad::SetColour(pddiColour)`, compiled unchanged with the project's compiler, gives exactly this function's 13 bytes (addresses aside), and no other PC function has those bytes. The class is the one the game's type information calls pure3d::BillboardQuad. The argument types are that declaration's, not checked one by one here."
-    },
-    "pc:0x005F74F0": {
-      "name": "content::LoadRequest::GetState",
-      "by": "hnr-src-2003: the 2003 Hit & Run reference pack (reader: Claude for RRutherrfordd), checked against the PC 1.00.2 code",
-      "why": "The 2003 engine's own source of `radLoadState tLoadRequest::GetState(void)`, compiled unchanged with the project's compiler, gives exactly this function's 15 bytes (addresses aside), and no other PC function has those bytes. The class is the one the game's type information calls content::LoadRequest. The argument types are that declaration's, not checked one by one here."
     },
     "pc:0x005F8F00": {
       "name": "sim::CollisionObject::SetManualUpdate",
@@ -538,16 +458,6 @@
       "name": "pure3d::BillboardQuad::SetDistance",
       "by": "hnr-src-2003: the 2003 Hit & Run reference pack (reader: Claude for RRutherrfordd), checked against the PC 1.00.2 code",
       "why": "The 2003 engine's own source of `void tBillboardQuad::SetDistance(float)`, compiled unchanged with the project's compiler, gives exactly this function's 13 bytes (addresses aside), and no other PC function has those bytes. The class is the one the game's type information calls pure3d::BillboardQuad. The argument types are that declaration's, not checked one by one here."
-    },
-    "pc:0x0060D800": {
-      "name": "math::Randomizer::FloatSigned",
-      "by": "hnr-src-2003: the 2003 Hit & Run reference pack (reader: Claude for RRutherrfordd), checked against the PC 1.00.2 code",
-      "why": "The 2003 engine's own source of `float RadicalMathLibrary::Randomizer::FloatSigned(void)`, compiled unchanged with the project's compiler, gives exactly this function's 103 bytes (addresses aside), and no other PC function has those bytes. The 2003 namespace RadicalMathLibrary is written math, as Scarface's own names have it. The argument types are that declaration's, not checked one by one here."
-    },
-    "pc:0x006312E0": {
-      "name": "choreo::Engine::AdvanceReplay",
-      "by": "hnr-src-2003: the 2003 Hit & Run reference pack (reader: Claude for RRutherrfordd), checked against the PC 1.00.2 code",
-      "why": "The 2003 engine's own source of `void choreo::Engine::AdvanceReplay(float)`, compiled unchanged with the project's compiler, gives exactly this function's 15 bytes (addresses aside), and no other PC function has those bytes. The name is the 2003 one as it is; Scarface's type information has no class to check its namespace against. The argument types are that declaration's, not checked one by one here."
     },
     "pc:0x00643850": {
       "name": "fight::ParamValueString::ParamValueString",
@@ -2071,11 +1981,6 @@
       "by": "hnr-src-2003: the 2003 Hit & Run reference pack (reader: Claude for RRutherrfordd), checked against the PC 1.00.2 code",
       "why": "The 2003 engine's own source of `void radLoadUpdatableRequest::SetStream(radLoadStream *)`, compiled unchanged with the project's compiler, gives exactly this function's 38 bytes (addresses aside), and no other PC function has those bytes. The name is the 2003 one as it is; the class has no type information in Scarface. The argument types are that declaration's, not checked one by one here."
     },
-    "pc:0x006EC650": {
-      "name": "core::CompletionCallbackRequest::CompletionCallbackRequest",
-      "by": "hnr-src-2003: the 2003 Hit & Run reference pack (reader: Claude for RRutherrfordd), checked against the PC 1.00.2 code",
-      "why": "The 2003 engine's own source of `CompletionCallbackRequest::CompletionCallbackRequest(IRadThread *)`, compiled unchanged with the project's compiler, gives exactly this function's 25 bytes (addresses aside), and no other PC function has those bytes. The class is the one the game's type information calls core::CompletionCallbackRequest. The argument types are that declaration's, not checked one by one here."
-    },
     "pc:0x006EC7A0": {
       "name": "om::MetaTypeBase::OperatorNew",
       "by": "Read from the code (Claude (AI), for RRutherrfordd)",
@@ -2114,6 +2019,12 @@
       "name": "ods::block_destroy",
       "by": "hnr-src-2003: the 2003 Hit & Run reference pack (reader: Claude for RRutherrfordd), checked against the PC 1.00.2 code",
       "why": "The 2003 engine's own source of `void ods::destroy_schema(void)`, compiled unchanged with the project's compiler, gives exactly the bytes of the PC function 0x0072B290; where that source refers to `void ods::block_destroy(ods::block *)`, the PC function refers to this address (at +0x10), and no other 2003 name meets here. The name is the 2003 one as it is."
+    },
+    "pc:0x0070290D": {
+      "name": "eh_vector_destructor_iterator",
+      "by": "the code itself, read by claude-fable-5-2",
+      "why": "Takes a pointer, an element size, a count and a destructor; steps the pointer to the end of the array and calls the destructor on each element from the last back to the first inside a guarded block. That is the compiler's own helper `eh vector destructor iterator`, called wherever an array of objects with destructors is destroyed (0x006451F0 passes it 20, the element count and 0x00645100).",
+      "decorated": "??_M@YGXPAXIHP6EX0@Z@Z"
     },
     "pc:0x0070297C": {
       "name": "_ftol2",

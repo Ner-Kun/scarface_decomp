@@ -2,7 +2,7 @@
 // bin: pc
 // va: 0x00401970
 // what: Sound vector: scales it in place by a number and returns it.
-// unit: the 2003 unit radmusic/src/radmusic/sequence/sequence_player.cpp; same text under both PC rows
+// unit: the 2003 engine's radmusic library; same text under both PC rows
 // how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
 // tool: claude-opus-5-5
 

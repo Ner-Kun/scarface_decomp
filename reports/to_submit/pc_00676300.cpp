@@ -2,7 +2,7 @@
 // bin: pc
 // va: 0x00676300
 // what: Copies a zero-terminated wide string, at most the given number of characters (no limit when negative); returns the destination.
-// unit: the 2003 unit pure3d/p3d/unicode.cpp; /G7 (the /G6 row gives other bytes)
+// unit: the 2003 engine's pure3d library; /G7 (the /G6 row gives other bytes)
 // how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
 // tool: claude-opus-5-5
 

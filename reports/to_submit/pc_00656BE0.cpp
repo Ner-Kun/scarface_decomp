@@ -2,7 +2,7 @@
 // bin: pc
 // va: 0x00656BE0
 // what: Hashes a vertex shader name: shift-and-add over its characters, folding the top four bits back in.
-// unit: the 2003 unit pure3d/pddi/dx8/vertprog.cpp; /G7 (the /G6 row gives other bytes)
+// unit: the 2003 engine's pure3d library; /G7 (the /G6 row gives other bytes)
 // how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
 // tool: claude-opus-5-5
 

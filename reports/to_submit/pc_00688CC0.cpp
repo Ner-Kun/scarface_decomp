@@ -2,7 +2,7 @@
 // bin: pc
 // va: 0x00688CC0
 // what: Light: stores the sine and cosine of the given decay rotation angle about Y at +0x44 and +0x48.
-// unit: the 2003 unit pure3d/p3d/light.cpp
+// unit: the 2003 engine's pure3d library
 // how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
 // tool: claude-opus-5-5
 

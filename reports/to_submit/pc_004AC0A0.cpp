@@ -2,7 +2,7 @@
 // bin: pc
 // va: 0x004AC0A0
 // what: Sets up a look-up record with both of its values at 1.0.
-// unit: the 2003 unit pure3d/p3d/effects/particleemitter.cpp
+// unit: the 2003 engine's pure3d library
 // how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
 // tool: claude-opus-5-5
 

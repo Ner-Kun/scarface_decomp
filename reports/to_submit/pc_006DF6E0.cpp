@@ -2,7 +2,7 @@
 // bin: pc
 // va: 0x006DF6E0
 // what: Copies memory at once on PC and returns the one shared, already finished copy request (0x007F5ADC).
-// unit: the 2003 unit radcore/src/radmemory/memoryspacewin32.cpp
+// unit: the 2003 engine's radcore library
 // how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
 // tool: claude-opus-5-5
 

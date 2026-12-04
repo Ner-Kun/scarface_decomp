@@ -2,7 +2,7 @@
 // bin: pc
 // va: 0x006E05D0
 // what: Creates a string object: remembers the allocator, takes 0x18 bytes from it, builds the object there (0x006DFFC0) and hands it back, or null.
-// unit: the 2003 unit radcore/src/radstring/string.cpp
+// unit: the 2003 engine's radcore library
 // how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
 // tool: claude-opus-5-5
 

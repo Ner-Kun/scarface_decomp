@@ -2,7 +2,7 @@
 // bin: pc
 // va: 0x005CE9F0
 // what: HUD timer restore data constructor: base part (0x005A37D0), its vtable, and the member at +0x08 zeroed.
-// unit: the game's class HUDTimerRestoreData (vtable 0x0075512C, its type information); the 2003 twin is pure3d/p3d/anim/sequencer.cpp
+// unit: the game's class HUDTimerRestoreData (vtable 0x0075512C, its type information)
 // how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
 // tool: claude-opus-5-5
 

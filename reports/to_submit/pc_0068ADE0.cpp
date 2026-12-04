@@ -2,7 +2,7 @@
 // bin: pc
 // va: 0x0068ADE0
 // what: Texture builder: when it has a target (+0x04), copies the given bytes straight into its buffer at +0x14.
-// unit: the 2003 unit pure3d/p3d/imagefactory.cpp; /G7 (the /G6 row gives other bytes)
+// unit: the 2003 engine's pure3d library; /G7 (the /G6 row gives other bytes)
 // how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
 // tool: claude-opus-5-5
 

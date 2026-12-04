@@ -2,7 +2,7 @@
 // bin: pc
 // va: 0x00415240
 // what: Brings an animation frame number into the clip: wraps it (helper 0x0040B330) when cyclic, else clamps it to the first and last frame.
-// unit: the 2003 unit choreo/src/animation.cpp; /G7 (the /G6 row gives other bytes)
+// unit: the 2003 engine's choreo library; /G7 (the /G6 row gives other bytes)
 // how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
 // tool: claude-opus-5-5
 

@@ -2,7 +2,7 @@
 // bin: pc
 // va: 0x004BEE00
 // what: Returns the angle from the first to the second, brought into the range -pi..pi by the wrap helper at 0x0040B330.
-// unit: the 2003 unit choreo/src/utility.cpp
+// unit: the 2003 engine's choreo library
 // how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
 // tool: claude-opus-5-5
 

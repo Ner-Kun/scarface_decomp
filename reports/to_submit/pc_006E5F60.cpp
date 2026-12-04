@@ -2,7 +2,7 @@
 // bin: pc
 // va: 0x006E5F60
 // what: Gives the drive of the current directory as two upper-case characters, such as C:.
-// unit: the 2003 unit radcore/src/radfile/common/platformdrives.cpp
+// unit: the 2003 engine's radcore library
 // how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
 // tool: claude-opus-5-5
 

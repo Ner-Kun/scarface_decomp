@@ -2,7 +2,7 @@
 // bin: pc
 // va: 0x006DBF40
 // what: Reads the local date and time (GetLocalTime) into the engine's date record: year, month, day, hour, minute, second.
-// unit: the 2003 unit radcore/src/radtime/time.cpp
+// unit: the 2003 engine's radcore library
 // how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
 // tool: claude-opus-5-5
 

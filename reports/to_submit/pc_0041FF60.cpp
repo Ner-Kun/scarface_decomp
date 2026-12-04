@@ -2,7 +2,7 @@
 // bin: pc
 // va: 0x0041FF60
 // what: Returns the centre of a box: (high corner + low corner) scaled by 0.5.
-// unit: the 2003 unit pure3d/p3d/anim/compositedrawable.cpp (an inline of radmath)
+// unit: the 2003 engine's pure3d library (an inline of radmath)
 // how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
 // tool: claude-opus-5-5
 

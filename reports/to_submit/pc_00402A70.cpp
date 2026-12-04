@@ -2,7 +2,7 @@
 // bin: pc
 // va: 0x00402A70
 // what: Returns a vector scaled by a number (number on the left).
-// unit: the 2003 unit radmath/radmath/plane.cpp (an inline of radmath); same text under both PC rows
+// unit: the 2003 engine's radmath library (an inline of radmath); same text under both PC rows
 // how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
 // tool: claude-opus-5-5
 

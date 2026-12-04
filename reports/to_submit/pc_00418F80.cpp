@@ -2,7 +2,7 @@
 // bin: pc
 // va: 0x00418F80
 // what: Random float in 0..1: steps the two multiply-with-carry seeds (36969, 18000) and puts 23 random bits into the mantissa of 1.0.
-// unit: the 2003 unit radmath/radmath/random.cpp; /G6 (the seeds go through a reference pair, so cl reloads them)
+// unit: the 2003 engine's radmath library; /G6 (the seeds go through a reference pair, so cl reloads them)
 // how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
 // tool: claude-opus-5-5
 

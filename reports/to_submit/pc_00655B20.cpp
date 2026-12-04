@@ -2,7 +2,7 @@
 // bin: pc
 // va: 0x00655B20
 // what: Replaces the Direct3D texture held at +0x10: takes a reference on the new one (COM slot 1), releases the old one (slot 2), keeps the new one.
-// unit: the 2003 unit pure3d/pddi/dx8/texture.cpp
+// unit: the 2003 engine's pure3d library
 // how: written from the PC disassembly; name and declaration from the 2003 Hit & Run reference pack (hnr-src-2003), checked here by the compiler
 // tool: claude-opus-5-5
 
