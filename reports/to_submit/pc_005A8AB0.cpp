@@ -1,0 +1,44 @@
+// verify: python portal/verify.py reports/to_submit/pc_005A8AB0.cpp --va 0x005A8AB0 --bin pc --match '??1LockerWeaponHUD@@'
+// bin: pc
+// va: 0x005A8AB0
+// what: LockerWeaponHUD destructor: puts back its three vtables, then the generic weapon HUD base destructor runs.
+// unit: the game's class LockerWeaponHUD (vtable 0x0074EE4C, its type information)
+// how: written from the PC disassembly; class and bases from the game's type information, checked here by the compiler
+// tool: claude-opus-5-5
+
+class HUDElement2
+{
+public:
+    virtual ~HUDElement2();
+    char m_HUDElement2Data[0x60]; // +0x04..+0x63
+};
+
+class SubscriberInterface
+{
+public:
+    virtual void vfunc_00();
+};
+
+class GenericScrollerInterface
+{
+public:
+    virtual void vfunc_00();
+    char m_GenericScrollerData[0xA8]; // +0x68..+0x10F
+};
+
+class GenericWeaponHUD : public HUDElement2, public GenericScrollerInterface
+{
+public:
+    virtual ~GenericWeaponHUD();
+};
+
+class LockerWeaponHUD : public GenericWeaponHUD, public SubscriberInterface
+{
+public:
+    virtual ~LockerWeaponHUD();
+    virtual void vfunc_00();
+};
+
+LockerWeaponHUD::~LockerWeaponHUD()
+{
+}
