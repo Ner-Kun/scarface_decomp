@@ -1,0 +1,5045 @@
+{
+ "what": "PC 1.00.2 classes by the places that create them: the size pushed to the allocator, the constructor called on the result, and the class named by the virtual table that constructor stores (run-time type information). Read from the game's own code by portal/scripts/pc_class_sizes.py; nothing here comes from outside the game.",
+ "allocators": [
+  "0x0043CE00",
+  "0x0043CE20"
+ ],
+ "classes": {
+  "AIActionCustomLogicalEffect": {
+   "sizes": {
+    "0x10": 1
+   },
+   "constructors": [
+    "0x0052C560"
+   ],
+   "places": 1
+  },
+  "AIActionDoBoth": {
+   "sizes": {
+    "0x18": 1
+   },
+   "constructors": [
+    "0x0052BB50"
+   ],
+   "places": 1
+  },
+  "AIActionRepeatIndefinite": {
+   "sizes": {
+    "0x10": 1
+   },
+   "constructors": [
+    "0x0052B860"
+   ],
+   "places": 1
+  },
+  "AIActionRepeatUntilFailure": {
+   "sizes": {
+    "0x10": 1
+   },
+   "constructors": [
+    "0x0052B900"
+   ],
+   "places": 1
+  },
+  "AIActionSetSharedIntRelativeToCurrentTime": {
+   "sizes": {
+    "0xC": 1
+   },
+   "constructors": [
+    "0x0052CA60"
+   ],
+   "places": 1
+  },
+  "AIActionSetSharedIntToRandom": {
+   "sizes": {
+    "0x14": 1
+   },
+   "constructors": [
+    "0x0052CB00"
+   ],
+   "places": 1
+  },
+  "AIActionSetSharedIntUsingPointer": {
+   "sizes": {
+    "0x10": 1
+   },
+   "constructors": [
+    "0x0052CB60"
+   ],
+   "places": 1
+  },
+  "AIActionSkip": {
+   "sizes": {
+    "0xC": 1
+   },
+   "constructors": [
+    "0x0052CDE0"
+   ],
+   "places": 1
+  },
+  "AIActionThenIfComplete": {
+   "sizes": {
+    "0x14": 2
+   },
+   "constructors": [
+    "0x0052BA90"
+   ],
+   "places": 2
+  },
+  "AIActionTriggerPhysicalState": {
+   "sizes": {
+    "0x10": 1
+   },
+   "constructors": [
+    "0x0052D730"
+   ],
+   "places": 1
+  },
+  "AIActionWaitForInterval": {
+   "sizes": {
+    "0x10": 1
+   },
+   "constructors": [
+    "0x0052C950"
+   ],
+   "places": 1
+  },
+  "AIBehavior": {
+   "sizes": {
+    "0x578": 1
+   },
+   "constructors": [
+    "0x00508FC0"
+   ],
+   "places": 1
+  },
+  "AICommandSequencer": {
+   "sizes": {
+    "0x5D0": 1
+   },
+   "constructors": [
+    "0x00541A60"
+   ],
+   "places": 1
+  },
+  "AIManager": {
+   "sizes": {
+    "0x4": 1
+   },
+   "constructors": [
+    "0x004E83B0"
+   ],
+   "places": 1
+  },
+  "AIStimulusTable": {
+   "sizes": {
+    "0x48": 1
+   },
+   "constructors": [
+    "0x0050CDA0"
+   ],
+   "places": 1
+  },
+  "AITask": {
+   "sizes": {
+    "0x38": 1
+   },
+   "constructors": [
+    "0x0050D6D0"
+   ],
+   "places": 1
+  },
+  "AITask_AvoidIncomingCar": {
+   "sizes": {
+    "0x8C": 1
+   },
+   "constructors": [
+    "0x0052FA40"
+   ],
+   "places": 1
+  },
+  "AITask_BasicInVehicle": {
+   "sizes": {
+    "0x6C": 1
+   },
+   "constructors": [
+    "0x005160E0"
+   ],
+   "places": 1
+  },
+  "AITask_BegForLife": {
+   "sizes": {
+    "0x150": 1
+   },
+   "constructors": [
+    "0x0050DF90"
+   ],
+   "places": 1
+  },
+  "AITask_BumpApology": {
+   "sizes": {
+    "0xC0": 1
+   },
+   "constructors": [
+    "0x00536A90"
+   ],
+   "places": 1
+  },
+  "AITask_BumpReflex": {
+   "sizes": {
+    "0xC4": 1
+   },
+   "constructors": [
+    "0x0052FF60"
+   ],
+   "places": 1
+  },
+  "AITask_CarjackingResponse": {
+   "sizes": {
+    "0x98": 1
+   },
+   "constructors": [
+    "0x00537110"
+   ],
+   "places": 1
+  },
+  "AITask_ChallengeTony": {
+   "sizes": {
+    "0x54": 1
+   },
+   "constructors": [
+    "0x0050E4A0"
+   ],
+   "places": 1
+  },
+  "AITask_Chicken": {
+   "sizes": {
+    "0x60": 1
+   },
+   "constructors": [
+    "0x0050ECF0"
+   ],
+   "places": 1
+  },
+  "AITask_CopChallenge": {
+   "sizes": {
+    "0xD4": 1
+   },
+   "constructors": [
+    "0x005308F0"
+   ],
+   "places": 1
+  },
+  "AITask_Cower": {
+   "sizes": {
+    "0xCC": 1
+   },
+   "constructors": [
+    "0x00535660"
+   ],
+   "places": 1
+  },
+  "AITask_DealerAttractTony": {
+   "sizes": {
+    "0x5C": 1
+   },
+   "constructors": [
+    "0x00532550"
+   ],
+   "places": 1
+  },
+  "AITask_DealerWarnTony": {
+   "sizes": {
+    "0x60": 1
+   },
+   "constructors": [
+    "0x005325A0"
+   ],
+   "places": 1
+  },
+  "AITask_DestroyObject": {
+   "sizes": {
+    "0x4C": 1
+   },
+   "constructors": [
+    "0x00514CC0"
+   ],
+   "places": 1
+  },
+  "AITask_Dummy": {
+   "sizes": {
+    "0x4C": 1
+   },
+   "constructors": [
+    "0x00514E70"
+   ],
+   "places": 1
+  },
+  "AITask_DummyInVehicle": {
+   "sizes": {
+    "0x70": 1
+   },
+   "constructors": [
+    "0x00514EB0"
+   ],
+   "places": 1
+  },
+  "AITask_Engage": {
+   "sizes": {
+    "0xD8": 1
+   },
+   "constructors": [
+    "0x00514BC0"
+   ],
+   "places": 1
+  },
+  "AITask_FleeFromExplodingCar": {
+   "sizes": {
+    "0xDC": 1
+   },
+   "constructors": [
+    "0x0050FF00"
+   ],
+   "places": 1
+  },
+  "AITask_FleeFromPosition": {
+   "sizes": {
+    "0x68": 1
+   },
+   "constructors": [
+    "0x0050FD80"
+   ],
+   "places": 1
+  },
+  "AITask_FleeWhenOutGunned": {
+   "sizes": {
+    "0x144": 1
+   },
+   "constructors": [
+    "0x0050FE20"
+   ],
+   "places": 1
+  },
+  "AITask_FollowActor": {
+   "sizes": {
+    "0x5C": 1
+   },
+   "constructors": [
+    "0x00532A30"
+   ],
+   "places": 1
+  },
+  "AITask_ForcedIntimidation": {
+   "sizes": {
+    "0x5C": 1
+   },
+   "constructors": [
+    "0x00532D90"
+   ],
+   "places": 1
+  },
+  "AITask_GawkAtCorpse": {
+   "sizes": {
+    "0x64": 1
+   },
+   "constructors": [
+    "0x00531AA0"
+   ],
+   "places": 1
+  },
+  "AITask_IdleAction": {
+   "sizes": {
+    "0x214": 1
+   },
+   "constructors": [
+    "0x00511460"
+   ],
+   "places": 1
+  },
+  "AITask_IdleChatInitiate": {
+   "sizes": {
+    "0x5C": 1
+   },
+   "constructors": [
+    "0x00527B80"
+   ],
+   "places": 1
+  },
+  "AITask_IdleChatResponse": {
+   "sizes": {
+    "0xC8": 1
+   },
+   "constructors": [
+    "0x005279E0"
+   ],
+   "places": 1
+  },
+  "AITask_InVehicle": {
+   "sizes": {
+    "0x58": 1
+   },
+   "constructors": [
+    "0x00516170"
+   ],
+   "places": 1
+  },
+  "AITask_MonitorCustomLoopState": {
+   "sizes": {
+    "0x18C": 1
+   },
+   "constructors": [
+    "0x00534380"
+   ],
+   "places": 1
+  },
+  "AITask_NearlyHitByCar": {
+   "sizes": {
+    "0x7C": 1
+   },
+   "constructors": [
+    "0x0052FB80"
+   ],
+   "places": 1
+  },
+  "AITask_Patrol": {
+   "sizes": {
+    "0x84": 1
+   },
+   "constructors": [
+    "0x00514D50"
+   ],
+   "places": 1
+  },
+  "AITask_PedFlee": {
+   "sizes": {
+    "0xDC": 1
+   },
+   "constructors": [
+    "0x00512060"
+   ],
+   "places": 1
+  },
+  "AITask_PedTraffic": {
+   "sizes": {
+    "0x4C": 1
+   },
+   "constructors": [
+    "0x00512170"
+   ],
+   "places": 1
+  },
+  "AITask_PossibleMildInterest": {
+   "sizes": {
+    "0xC8": 1
+   },
+   "constructors": [
+    "0x00535710"
+   ],
+   "places": 1
+  },
+  "AITask_ProvokeAnotherPed": {
+   "sizes": {
+    "0x5C": 1
+   },
+   "constructors": [
+    "0x00527C20"
+   ],
+   "places": 1
+  },
+  "AITask_ProvokeResponse": {
+   "sizes": {
+    "0xC0": 1
+   },
+   "constructors": [
+    "0x00536B10"
+   ],
+   "places": 1
+  },
+  "AITask_ReactToDangerReaction": {
+   "sizes": {
+    "0x78": 1
+   },
+   "constructors": [
+    "0x00534720"
+   ],
+   "places": 1
+  },
+  "AITask_ReactToStaggeredStim": {
+   "sizes": {
+    "0x50": 1
+   },
+   "constructors": [
+    "0x00512810"
+   ],
+   "places": 1
+  },
+  "AITask_ReactToStaggeredStimInStationaryVehicle": {
+   "sizes": {
+    "0x4C": 1
+   },
+   "constructors": [
+    "0x005129F0"
+   ],
+   "places": 1
+  },
+  "AITask_ReactToVisibleGun": {
+   "sizes": {
+    "0xC8": 1
+   },
+   "constructors": [
+    "0x005357C0"
+   ],
+   "places": 1
+  },
+  "AITask_RecognizeTony": {
+   "sizes": {
+    "0x54": 1
+   },
+   "constructors": [
+    "0x00535CA0"
+   ],
+   "places": 1
+  },
+  "AITask_RunToAssistCorpse": {
+   "sizes": {
+    "0x64": 1
+   },
+   "constructors": [
+    "0x00531A40"
+   ],
+   "places": 1
+  },
+  "AITask_SharkInteractWithBoat": {
+   "sizes": {
+    "0x64": 1
+   },
+   "constructors": [
+    "0x00513430"
+   ],
+   "places": 1
+  },
+  "AITask_SharkInteractWithSwimmer": {
+   "sizes": {
+    "0x68": 1
+   },
+   "constructors": [
+    "0x005133A0"
+   ],
+   "places": 1
+  },
+  "AITask_SharkWander": {
+   "sizes": {
+    "0x4C": 1
+   },
+   "constructors": [
+    "0x00513480"
+   ],
+   "places": 1
+  },
+  "AITask_SlowDownCarForCorpses": {
+   "sizes": {
+    "0x60": 1
+   },
+   "constructors": [
+    "0x00516260"
+   ],
+   "places": 1
+  },
+  "AITask_TauntResponse": {
+   "sizes": {
+    "0xE8": 1
+   },
+   "constructors": [
+    "0x005369F0"
+   ],
+   "places": 1
+  },
+  "AITask_TauntTony": {
+   "sizes": {
+    "0xCC": 1
+   },
+   "constructors": [
+    "0x00537830"
+   ],
+   "places": 1
+  },
+  "AITask_VehicleGetIn": {
+   "sizes": {
+    "0x68": 1
+   },
+   "constructors": [
+    "0x005172E0"
+   ],
+   "places": 1
+  },
+  "AITask_WaitWhenTonyIsNear": {
+   "sizes": {
+    "0x58": 1
+   },
+   "constructors": [
+    "0x00517850"
+   ],
+   "places": 1
+  },
+  "AITask_WatchDangerSource": {
+   "sizes": {
+    "0xF0": 1
+   },
+   "constructors": [
+    "0x00535580"
+   ],
+   "places": 1
+  },
+  "AK47ShotgunWeaponStateProp": {
+   "sizes": {
+    "0x16C": 1
+   },
+   "constructors": [
+    "0x00607AE0"
+   ],
+   "places": 1
+  },
+  "ActionMap": {
+   "sizes": {
+    "0x3C": 2
+   },
+   "constructors": [
+    "0x0042C3A0"
+   ],
+   "places": 2
+  },
+  "ActionState": {
+   "sizes": {
+    "0x40": 1
+   },
+   "constructors": [
+    "0x0056B740"
+   ],
+   "places": 1
+  },
+  "ActivityTemplate": {
+   "sizes": {
+    "0x5C": 1
+   },
+   "constructors": [
+    "0x00518050"
+   ],
+   "places": 1
+  },
+  "AddressManager": {
+   "sizes": {
+    "0x578": 1
+   },
+   "constructors": [
+    "0x0063D500"
+   ],
+   "places": 1
+  },
+  "AddressObject": {
+   "sizes": {
+    "0x2C": 1
+   },
+   "constructors": [
+    "0x0063E9D0"
+   ],
+   "places": 1
+  },
+  "AddressSpawnObject": {
+   "sizes": {
+    "0x220": 1
+   },
+   "constructors": [
+    "0x005F1C50"
+   ],
+   "places": 1
+  },
+  "AirplaneArtTemplate": {
+   "sizes": {
+    "0x138": 1
+   },
+   "constructors": [
+    "0x0061B5E0"
+   ],
+   "places": 1
+  },
+  "AirplaneControlFeedbackTemplate": {
+   "sizes": {
+    "0x68": 1
+   },
+   "constructors": [
+    "0x0062B070"
+   ],
+   "places": 1
+  },
+  "AirplaneFlapControlBehaviour": {
+   "sizes": {
+    "0x10": 1
+   },
+   "constructors": [
+    "0x0062B910"
+   ],
+   "places": 1
+  },
+  "AirplaneObject": {
+   "sizes": {
+    "0xEC": 4
+   },
+   "constructors": [
+    "0x006323A0"
+   ],
+   "places": 4
+  },
+  "AirplanePhysicsTemplate": {
+   "sizes": {
+    "0x228": 1
+   },
+   "constructors": [
+    "0x0061B830"
+   ],
+   "places": 1
+  },
+  "AirplaneTemplate": {
+   "sizes": {
+    "0x104": 1
+   },
+   "constructors": [
+    "0x0061BC80"
+   ],
+   "places": 1
+  },
+  "AirplaneZoneProperties": {
+   "sizes": {
+    "0x70": 1
+   },
+   "constructors": [
+    "0x0062D010"
+   ],
+   "places": 1
+  },
+  "AmbientSpawnObject": {
+   "sizes": {
+    "0x1F8": 1
+   },
+   "constructors": [
+    "0x005F20A0"
+   ],
+   "places": 1
+  },
+  "AnimationLoaderObject": {
+   "sizes": {
+    "0x28": 1
+   },
+   "constructors": [
+    "0x0056D9D0"
+   ],
+   "places": 1
+  },
+  "AnimationRetargetingAction": {
+   "sizes": {
+    "0x74": 1
+   },
+   "constructors": [
+    "0x00416C90"
+   ],
+   "places": 1
+  },
+  "AttractPoint": {
+   "sizes": {
+    "0x98": 1
+   },
+   "constructors": [
+    "0x00518350"
+   ],
+   "places": 1
+  },
+  "AttractPointTemplate": {
+   "sizes": {
+    "0x64": 1
+   },
+   "constructors": [
+    "0x00517C00"
+   ],
+   "places": 1
+  },
+  "AttractPointTemplateGroup": {
+   "sizes": {
+    "0x60": 1
+   },
+   "constructors": [
+    "0x00518180"
+   ],
+   "places": 1
+  },
+  "BehaviourAnimFade": {
+   "sizes": {
+    "0x3C": 6
+   },
+   "constructors": [
+    "0x005DAF00"
+   ],
+   "places": 6
+  },
+  "BehaviourAnimScale": {
+   "sizes": {
+    "0x40": 3
+   },
+   "constructors": [
+    "0x005DAEA0"
+   ],
+   "places": 3
+  },
+  "BehaviourAnimTranslate": {
+   "sizes": {
+    "0x3C": 3
+   },
+   "constructors": [
+    "0x005DAE40"
+   ],
+   "places": 3
+  },
+  "BlackjackHUD": {
+   "sizes": {
+    "0x108": 1
+   },
+   "constructors": [
+    "0x0059CA60"
+   ],
+   "places": 1
+  },
+  "BoatAIBehaviour": {
+   "sizes": {
+    "0x14C": 1
+   },
+   "constructors": [
+    "0x005482E0"
+   ],
+   "places": 1
+  },
+  "BoatAITask": {
+   "sizes": {
+    "0x30": 1
+   },
+   "constructors": [
+    "0x0054B0B0"
+   ],
+   "places": 1
+  },
+  "BoatAITask_CallForBoat": {
+   "sizes": {
+    "0x44": 1
+   },
+   "constructors": [
+    "0x0054B160"
+   ],
+   "places": 1
+  },
+  "BoatAITask_Enemy": {
+   "sizes": {
+    "0x64": 1
+   },
+   "constructors": [
+    "0x0054BB40"
+   ],
+   "places": 1
+  },
+  "BoatAITuneablesTemplate": {
+   "sizes": {
+    "0x44": 1
+   },
+   "constructors": [
+    "0x0061BCF0"
+   ],
+   "places": 1
+  },
+  "BoatArtTemplate": {
+   "sizes": {
+    "0x140": 1
+   },
+   "constructors": [
+    "0x0061BFE0"
+   ],
+   "places": 1
+  },
+  "BoatDamageProperties": {
+   "sizes": {
+    "0xE0": 1
+   },
+   "constructors": [
+    "0x0061C9C0"
+   ],
+   "places": 1
+  },
+  "BoatDrivingRewardsObject": {
+   "sizes": {
+    "0x1A8": 1
+   },
+   "constructors": [
+    "0x0063B920"
+   ],
+   "places": 1
+  },
+  "BoatEnginePivotProperties": {
+   "sizes": {
+    "0x70": 1
+   },
+   "constructors": [
+    "0x0061C910"
+   ],
+   "places": 1
+  },
+  "BoatObject": {
+   "sizes": {
+    "0xF0": 4
+   },
+   "constructors": [
+    "0x00633C50"
+   ],
+   "places": 4
+  },
+  "BoatPhysicsTemplate": {
+   "sizes": {
+    "0x488": 1
+   },
+   "constructors": [
+    "0x0061C420"
+   ],
+   "places": 1
+  },
+  "BoatPitchClampProperties": {
+   "sizes": {
+    "0x40": 1
+   },
+   "constructors": [
+    "0x0061C0C0"
+   ],
+   "places": 1
+  },
+  "BoatTemplate": {
+   "sizes": {
+    "0x10C": 1
+   },
+   "constructors": [
+    "0x0061CA70"
+   ],
+   "places": 1
+  },
+  "BoatZoneProperties": {
+   "sizes": {
+    "0x78": 1
+   },
+   "constructors": [
+    "0x0062CF90"
+   ],
+   "places": 1
+  },
+  "BoundarySphere": {
+   "sizes": {
+    "0x78": 1
+   },
+   "constructors": [
+    "0x005593F0"
+   ],
+   "places": 1
+  },
+  "BusinessDetailHUD": {
+   "sizes": {
+    "0x6C": 1
+   },
+   "constructors": [
+    "0x005C2C40"
+   ],
+   "places": 1
+  },
+  "BusinessHUD": {
+   "sizes": {
+    "0x84": 1
+   },
+   "constructors": [
+    "0x005C2DE0"
+   ],
+   "places": 1
+  },
+  "BusinessHUD::BusinessHUDMenuItemData": {
+   "sizes": {
+    "0x14": 1
+   },
+   "constructors": [
+    "0x005B22B0"
+   ],
+   "places": 1
+  },
+  "BusinessHUD::HenchmenItemData": {
+   "sizes": {
+    "0x28": 1
+   },
+   "constructors": [
+    "0x005B22E0"
+   ],
+   "places": 1
+  },
+  "CVLoadObject": {
+   "sizes": {
+    "0x20": 1
+   },
+   "constructors": [
+    "0x005F7620"
+   ],
+   "places": 1
+  },
+  "CVManager": {
+   "sizes": {
+    "0x3D8": 1
+   },
+   "constructors": [
+    "0x004EC520"
+   ],
+   "places": 1
+  },
+  "CallForVehicleSpawnObject": {
+   "sizes": {
+    "0xC0": 1
+   },
+   "constructors": [
+    "0x005F23D0"
+   ],
+   "places": 1
+  },
+  "CameraManager": {
+   "sizes": {
+    "0x100": 1
+   },
+   "constructors": [
+    "0x0055F100"
+   ],
+   "places": 1
+  },
+  "CameraState": {
+   "sizes": {
+    "0x38": 1
+   },
+   "constructors": [
+    "0x0056EF80"
+   ],
+   "places": 1
+  },
+  "CarAIBehavior": {
+   "sizes": {
+    "0x178": 1
+   },
+   "constructors": [
+    "0x00550610"
+   ],
+   "places": 1
+  },
+  "CarAITask": {
+   "sizes": {
+    "0x34": 1
+   },
+   "constructors": [
+    "0x00554750"
+   ],
+   "places": 1
+  },
+  "CarAITask_CallForCar": {
+   "sizes": {
+    "0x3C": 1
+   },
+   "constructors": [
+    "0x005547C0"
+   ],
+   "places": 1
+  },
+  "CarAITask_Enemy": {
+   "sizes": {
+    "0x84": 1
+   },
+   "constructors": [
+    "0x00555290"
+   ],
+   "places": 1
+  },
+  "CarAITask_Traffic": {
+   "sizes": {
+    "0x38": 1
+   },
+   "constructors": [
+    "0x00555380"
+   ],
+   "places": 1
+  },
+  "CarAITask_TrafficCop": {
+   "sizes": {
+    "0x50": 1
+   },
+   "constructors": [
+    "0x00555520"
+   ],
+   "places": 1
+  },
+  "CarDrivingRewardsObject": {
+   "sizes": {
+    "0x1F8": 1
+   },
+   "constructors": [
+    "0x0063BA30"
+   ],
+   "places": 1
+  },
+  "CellPhoneState": {
+   "sizes": {
+    "0x38": 1
+   },
+   "constructors": [
+    "0x0056F3B0"
+   ],
+   "places": 1
+  },
+  "CementLoadTracker": {
+   "sizes": {
+    "0xC": 1
+   },
+   "constructors": [
+    "0x0047C180"
+   ],
+   "places": 1
+  },
+  "CharacterContext": {
+   "sizes": {
+    "0x68": 1
+   },
+   "constructors": [
+    "0x0056FDF0"
+   ],
+   "places": 1
+  },
+  "CharacterDynamicAnimationTemplate": {
+   "sizes": {
+    "0x28": 1
+   },
+   "constructors": [
+    "0x00615880"
+   ],
+   "places": 1
+  },
+  "CharacterFightTreeTemplate": {
+   "sizes": {
+    "0x34": 1
+   },
+   "constructors": [
+    "0x00615800"
+   ],
+   "places": 1
+  },
+  "CharacterInVehicleSpawnObject": {
+   "sizes": {
+    "0x244": 1
+   },
+   "constructors": [
+    "0x005F2F20"
+   ],
+   "places": 1
+  },
+  "CharacterObject": {
+   "sizes": {
+    "0x430": 1
+   },
+   "constructors": [
+    "0x00573870"
+   ],
+   "places": 1
+  },
+  "CharacterSpeedsObject": {
+   "sizes": {
+    "0x12C": 1
+   },
+   "constructors": [
+    "0x00615900"
+   ],
+   "places": 1
+  },
+  "CharacterTemplate": {
+   "sizes": {
+    "0xA4": 1
+   },
+   "constructors": [
+    "0x00615510"
+   ],
+   "places": 1
+  },
+  "CharacterTunablesObject": {
+   "sizes": {
+    "0x68": 1
+   },
+   "constructors": [
+    "0x00615440"
+   ],
+   "places": 1
+  },
+  "Civilian": {
+   "sizes": {
+    "0x430": 3
+   },
+   "constructors": [
+    "0x0057C590"
+   ],
+   "places": 3
+  },
+  "CivilianBase": {
+   "sizes": {
+    "0x430": 1
+   },
+   "constructors": [
+    "0x0057C550"
+   ],
+   "places": 1
+  },
+  "CivilianInterior": {
+   "sizes": {
+    "0x430": 3
+   },
+   "constructors": [
+    "0x0057C5C0"
+   ],
+   "places": 3
+  },
+  "CollisionBehaviourTypeGroup": {
+   "sizes": {
+    "0x88": 1
+   },
+   "constructors": [
+    "0x00422070"
+   ],
+   "places": 1
+  },
+  "CollisionManager::CollisionManagerFlowClient": {
+   "sizes": {
+    "0x4": 1
+   },
+   "constructors": [
+    "0x00423870"
+   ],
+   "places": 1
+  },
+  "CollisionSurfaceType": {
+   "sizes": {
+    "0x60": 1
+   },
+   "constructors": [
+    "0x00425DC0"
+   ],
+   "places": 1
+  },
+  "ControllerManager::ControllerFlowClient": {
+   "sizes": {
+    "0x4": 1
+   },
+   "constructors": [
+    "0x0042DBE0"
+   ],
+   "places": 1
+  },
+  "CopManager": {
+   "sizes": {
+    "0x10": 1
+   },
+   "constructors": [
+    "0x0051AD90"
+   ],
+   "places": 1
+  },
+  "CopSpawnObject": {
+   "sizes": {
+    "0x40C": 2
+   },
+   "constructors": [
+    "0x005F40C0"
+   ],
+   "places": 2
+  },
+  "CoverManager": {
+   "sizes": {
+    "0x28": 1
+   },
+   "constructors": [
+    "0x0051B9B0"
+   ],
+   "places": 1
+  },
+  "CoverObject": {
+   "sizes": {
+    "0x84": 2
+   },
+   "constructors": [
+    "0x0051C180"
+   ],
+   "places": 2
+  },
+  "CubeVan": {
+   "sizes": {
+    "0x118": 4
+   },
+   "constructors": [
+    "0x0063B540"
+   ],
+   "places": 4
+  },
+  "DWHenchman": {
+   "sizes": {
+    "0x44C": 3
+   },
+   "constructors": [
+    "0x0057D810"
+   ],
+   "places": 3
+  },
+  "DWStreetDealer": {
+   "sizes": {
+    "0x434": 1
+   },
+   "constructors": [
+    "0x0057C840"
+   ],
+   "places": 1
+  },
+  "DanceState": {
+   "sizes": {
+    "0x34": 1
+   },
+   "constructors": [
+    "0x0056DDF0"
+   ],
+   "places": 1
+  },
+  "DataBroker": {
+   "sizes": {
+    "0x1C": 1
+   },
+   "constructors": [
+    "0x00430780"
+   ],
+   "places": 1
+  },
+  "DeadBody": {
+   "sizes": {
+    "0x430": 3
+   },
+   "constructors": [
+    "0x0057C5F0"
+   ],
+   "places": 3
+  },
+  "DealerSpawnObject": {
+   "sizes": {
+    "0x1E8": 2
+   },
+   "constructors": [
+    "0x005F7D50"
+   ],
+   "places": 2
+  },
+  "DistanceBubble": {
+   "sizes": {
+    "0x7C": 1
+   },
+   "constructors": [
+    "0x005C2470"
+   ],
+   "places": 1
+  },
+  "DriveManager": {
+   "sizes": {
+    "0x23C": 1
+   },
+   "constructors": [
+    "0x0047C200"
+   ],
+   "places": 1
+  },
+  "DrivingRewardsObject": {
+   "sizes": {
+    "0x168": 1
+   },
+   "constructors": [
+    "0x0063B740"
+   ],
+   "places": 1
+  },
+  "DrugWarsHUD": {
+   "sizes": {
+    "0xC0": 1
+   },
+   "constructors": [
+    "0x005C3600"
+   ],
+   "places": 1
+  },
+  "DrugWarsHUD::DrugWarsHUDMenuItemData": {
+   "sizes": {
+    "0x10": 2
+   },
+   "constructors": [
+    "0x005B1210"
+   ],
+   "places": 2
+  },
+  "EffectCollectionTemplate": {
+   "sizes": {
+    "0x28": 1
+   },
+   "constructors": [
+    "0x00630BC0"
+   ],
+   "places": 1
+  },
+  "EffectsObject": {
+   "sizes": {
+    "0xEC": 1
+   },
+   "constructors": [
+    "0x005E81B0"
+   ],
+   "places": 1
+  },
+  "EffectsTemplate": {
+   "sizes": {
+    "0x88": 1
+   },
+   "constructors": [
+    "0x00615C70"
+   ],
+   "places": 1
+  },
+  "EmpireHUD": {
+   "sizes": {
+    "0x80": 1
+   },
+   "constructors": [
+    "0x005C3790"
+   ],
+   "places": 1
+  },
+  "EnemyCharacterGeneratorSpawnObject": {
+   "sizes": {
+    "0x1F4": 1
+   },
+   "constructors": [
+    "0x005F8450"
+   ],
+   "places": 1
+  },
+  "EnemyVehicleGenerator": {
+   "sizes": {
+    "0x280": 1
+   },
+   "constructors": [
+    "0x005F85D0"
+   ],
+   "places": 1
+  },
+  "EnvironmentObject": {
+   "sizes": {
+    "0x18C": 1
+   },
+   "constructors": [
+    "0x005DFFF0"
+   ],
+   "places": 1
+  },
+  "ErrorHandlerHUD": {
+   "sizes": {
+    "0x80": 1
+   },
+   "constructors": [
+    "0x005C3A40"
+   ],
+   "places": 1
+  },
+  "ExitConditionAction": {
+   "sizes": {
+    "0x20": 2
+   },
+   "constructors": [
+    "0x00418FE0"
+   ],
+   "places": 2
+  },
+  "ExoticsHUD2": {
+   "sizes": {
+    "0xC4": 1
+   },
+   "constructors": [
+    "0x0059E2C0"
+   ],
+   "places": 1
+  },
+  "ExoticsHUD2::ExoticsHUDMenuItemData": {
+   "sizes": {
+    "0x14": 2
+   },
+   "constructors": [
+    "0x0059EB20"
+   ],
+   "places": 2
+  },
+  "ExplosionObject": {
+   "sizes": {
+    "0xF0": 2
+   },
+   "constructors": [
+    "0x00605DF0"
+   ],
+   "places": 2
+  },
+  "ExplosionTemplate": {
+   "sizes": {
+    "0xA4": 1
+   },
+   "constructors": [
+    "0x00616010"
+   ],
+   "places": 1
+  },
+  "FEBoxObject": {
+   "sizes": {
+    "0x34": 2
+   },
+   "constructors": [
+    "0x00437CF0",
+    "0x0043A760"
+   ],
+   "places": 2
+  },
+  "FEGroupObject": {
+   "sizes": {
+    "0x44": 1
+   },
+   "constructors": [
+    "0x0043A130"
+   ],
+   "places": 1
+  },
+  "FELayerObject": {
+   "sizes": {
+    "0x44": 1
+   },
+   "constructors": [
+    "0x0043A260"
+   ],
+   "places": 1
+  },
+  "FEMeshBroadcast": {
+   "sizes": {
+    "0x18": 1,
+    "0x3C": 1
+   },
+   "constructors": [
+    "0x004387E0",
+    "0x004389B0"
+   ],
+   "places": 2
+  },
+  "FEObject": {
+   "sizes": {
+    "0x28": 1
+   },
+   "constructors": [
+    "0x0043A050"
+   ],
+   "places": 1
+  },
+  "FEP3DObject": {
+   "sizes": {
+    "0x3C": 1
+   },
+   "constructors": [
+    "0x0043AA70"
+   ],
+   "places": 1
+  },
+  "FEPageObject": {
+   "sizes": {
+    "0x44": 2
+   },
+   "constructors": [
+    "0x00438B80",
+    "0x0043A360"
+   ],
+   "places": 2
+  },
+  "FEProjectObject": {
+   "sizes": {
+    "0x44": 2
+   },
+   "constructors": [
+    "0x00438C20",
+    "0x0043A560"
+   ],
+   "places": 2
+  },
+  "FERoundedRectangleObject": {
+   "sizes": {
+    "0x2C": 2
+   },
+   "constructors": [
+    "0x004382E0",
+    "0x0043A970"
+   ],
+   "places": 2
+  },
+  "FEScreenObject": {
+   "sizes": {
+    "0x44": 2
+   },
+   "constructors": [
+    "0x00438BC0",
+    "0x0043A460"
+   ],
+   "places": 2
+  },
+  "FESpriteObject": {
+   "sizes": {
+    "0x2C": 1
+   },
+   "constructors": [
+    "0x0043A870"
+   ],
+   "places": 1
+  },
+  "FETextObject": {
+   "sizes": {
+    "0x30": 2
+   },
+   "constructors": [
+    "0x00438430",
+    "0x0043A660"
+   ],
+   "places": 2
+  },
+  "FightBettingHUD": {
+   "sizes": {
+    "0x238": 1
+   },
+   "constructors": [
+    "0x005A0160"
+   ],
+   "places": 1
+  },
+  "FireObject": {
+   "sizes": {
+    "0x90": 3
+   },
+   "constructors": [
+    "0x0059BBA0"
+   ],
+   "places": 3
+  },
+  "FireTemplate": {
+   "sizes": {
+    "0x50": 1
+   },
+   "constructors": [
+    "0x0059C400"
+   ],
+   "places": 1
+  },
+  "FourWheelerPhysicsTemplate": {
+   "sizes": {
+    "0x328": 1
+   },
+   "constructors": [
+    "0x00629380"
+   ],
+   "places": 1
+  },
+  "FrontEndFlowClient": {
+   "sizes": {
+    "0x8": 1
+   },
+   "constructors": [
+    "0x00439390"
+   ],
+   "places": 1
+  },
+  "GOPoint": {
+   "sizes": {
+    "0x48": 2
+   },
+   "constructors": [
+    "0x005AE110",
+    "0x005AEAE0"
+   ],
+   "places": 2
+  },
+  "GameFightContext": {
+   "sizes": {
+    "0x20": 1
+   },
+   "constructors": [
+    "0x00593CD0"
+   ],
+   "places": 1
+  },
+  "GameGroup": {
+   "sizes": {
+    "0x40": 14
+   },
+   "constructors": [
+    "0x00441A40"
+   ],
+   "places": 14
+  },
+  "GameLoadingManager": {
+   "sizes": {
+    "0x10": 1
+   },
+   "constructors": [
+    "0x004EF6A0"
+   ],
+   "places": 1
+  },
+  "GameObject": {
+   "sizes": {
+    "0x74": 2
+   },
+   "constructors": [
+    "0x00441F90"
+   ],
+   "places": 2
+  },
+  "GameObjectManager": {
+   "sizes": {
+    "0x40": 1
+   },
+   "constructors": [
+    "0x004EFAD0"
+   ],
+   "places": 1
+  },
+  "GameObjectMover": {
+   "sizes": {
+    "0x5C": 1
+   },
+   "constructors": [
+    "0x00606180"
+   ],
+   "places": 1
+  },
+  "GameOverHUD": {
+   "sizes": {
+    "0xAC": 1
+   },
+   "constructors": [
+    "0x005A1B80"
+   ],
+   "places": 1
+  },
+  "GameSet": {
+   "sizes": {
+    "0x40": 18
+   },
+   "constructors": [
+    "0x00442410"
+   ],
+   "places": 18
+  },
+  "GameSetObject": {
+   "sizes": {
+    "0x30": 2
+   },
+   "constructors": [
+    "0x00442A90"
+   ],
+   "places": 2
+  },
+  "GameSimObject": {
+   "sizes": {
+    "0xA8": 1
+   },
+   "constructors": [
+    "0x00442F50"
+   ],
+   "places": 1
+  },
+  "GangMember": {
+   "sizes": {
+    "0x440": 3
+   },
+   "constructors": [
+    "0x0057C6F0"
+   ],
+   "places": 3
+  },
+  "GangNestSpawnObject": {
+   "sizes": {
+    "0x64": 1
+   },
+   "constructors": [
+    "0x005F8E70"
+   ],
+   "places": 1
+  },
+  "GangSpawnObject": {
+   "sizes": {
+    "0xB4": 2
+   },
+   "constructors": [
+    "0x005F92A0"
+   ],
+   "places": 2
+  },
+  "GenericBarMeter": {
+   "sizes": {
+    "0x2C": 5
+   },
+   "constructors": [
+    "0x005A24A0"
+   ],
+   "places": 5
+  },
+  "GenericCharacterCamera": {
+   "sizes": {
+    "0x2B8": 1
+   },
+   "constructors": [
+    "0x00565260"
+   ],
+   "places": 1
+  },
+  "GenericMenuClient": {
+   "sizes": {
+    "0x44": 6
+   },
+   "constructors": [
+    "0x005C60A0"
+   ],
+   "places": 6
+  },
+  "GenericMenuItemData": {
+   "sizes": {
+    "0x8": 2
+   },
+   "constructors": [
+    "0x005C4500"
+   ],
+   "places": 2
+  },
+  "GenericP3DMeter": {
+   "sizes": {
+    "0x24": 1
+   },
+   "constructors": [
+    "0x005A2390"
+   ],
+   "places": 1
+  },
+  "GenericScroller": {
+   "sizes": {
+    "0x4C": 11
+   },
+   "constructors": [
+    "0x005C45F0"
+   ],
+   "places": 11
+  },
+  "GenericSpawnObject": {
+   "sizes": {
+    "0x1F4": 1
+   },
+   "constructors": [
+    "0x005FB9E0"
+   ],
+   "places": 1
+  },
+  "GenericVehicleCamera": {
+   "sizes": {
+    "0x1A0": 1
+   },
+   "constructors": [
+    "0x005666D0"
+   ],
+   "places": 1
+  },
+  "GenericWeaponHUD": {
+   "sizes": {
+    "0x110": 1
+   },
+   "constructors": [
+    "0x005A3500"
+   ],
+   "places": 1
+  },
+  "GenericWeaponHUD::LockerPanelMenuItemData": {
+   "sizes": {
+    "0x30": 2
+   },
+   "constructors": [
+    "0x005B9E90"
+   ],
+   "places": 2
+  },
+  "GenericWeaponHUD::SatPhonePanelMenuItemData": {
+   "sizes": {
+    "0x30": 2
+   },
+   "constructors": [
+    "0x005B9E30"
+   ],
+   "places": 2
+  },
+  "GenericWeaponHUD::StreetPanelMenuItemData": {
+   "sizes": {
+    "0x30": 2
+   },
+   "constructors": [
+    "0x005B9DD0"
+   ],
+   "places": 2
+  },
+  "GenericWeaponHUD::TonyPanelMenuItemData": {
+   "sizes": {
+    "0x30": 1
+   },
+   "constructors": [
+    "0x005B9D70"
+   ],
+   "places": 1
+  },
+  "Graph": {
+   "sizes": {
+    "0x40": 1
+   },
+   "constructors": [
+    "0x0043BE50"
+   ],
+   "places": 1
+  },
+  "GroundObject": {
+   "sizes": {
+    "0xB8": 1
+   },
+   "constructors": [
+    "0x00642EB0"
+   ],
+   "places": 1
+  },
+  "HUDBalls": {
+   "sizes": {
+    "0xAC": 1
+   },
+   "constructors": [
+    "0x005C7EF0"
+   ],
+   "places": 1
+  },
+  "HUDCallout2": {
+   "sizes": {
+    "0xE4": 1
+   },
+   "constructors": [
+    "0x005D8170"
+   ],
+   "places": 1
+  },
+  "HUDCashReadout": {
+   "sizes": {
+    "0xA0": 1
+   },
+   "constructors": [
+    "0x005CFCD0"
+   ],
+   "places": 1
+  },
+  "HUDDebugInfo": {
+   "sizes": {
+    "0x94": 1
+   },
+   "constructors": [
+    "0x005C2E50"
+   ],
+   "places": 1
+  },
+  "HUDDrugsReadout": {
+   "sizes": {
+    "0xA0": 1
+   },
+   "constructors": [
+    "0x005CFD30"
+   ],
+   "places": 1
+  },
+  "HUDElement2": {
+   "sizes": {
+    "0x64": 1
+   },
+   "constructors": [
+    "0x005A37F0"
+   ],
+   "places": 1
+  },
+  "HUDFadeAnimation": {
+   "sizes": {
+    "0x24": 7
+   },
+   "constructors": [
+    "0x005DB270"
+   ],
+   "places": 7
+  },
+  "HUDFrontMeter": {
+   "sizes": {
+    "0x98": 1
+   },
+   "constructors": [
+    "0x005C8280"
+   ],
+   "places": 1
+  },
+  "HUDHealth": {
+   "sizes": {
+    "0x108": 1
+   },
+   "constructors": [
+    "0x005C7870"
+   ],
+   "places": 1
+  },
+  "HUDHeatMeter": {
+   "sizes": {
+    "0xB4": 1
+   },
+   "constructors": [
+    "0x005C8200"
+   ],
+   "places": 1
+  },
+  "HUDImageDisplay": {
+   "sizes": {
+    "0x84": 1
+   },
+   "constructors": [
+    "0x005C4330"
+   ],
+   "places": 1
+  },
+  "HUDLoadingScreen": {
+   "sizes": {
+    "0x98": 1
+   },
+   "constructors": [
+    "0x005D6050"
+   ],
+   "places": 1
+  },
+  "HUDManager2": {
+   "sizes": {
+    "0x5C": 1
+   },
+   "constructors": [
+    "0x005A6560"
+   ],
+   "places": 1
+  },
+  "HUDMeterWithIcon": {
+   "sizes": {
+    "0x98": 1
+   },
+   "constructors": [
+    "0x005C77E0"
+   ],
+   "places": 1
+  },
+  "HUDMissionReadout": {
+   "sizes": {
+    "0xC4": 1
+   },
+   "constructors": [
+    "0x005CFD90"
+   ],
+   "places": 1
+  },
+  "HUDNPCHealthMeter": {
+   "sizes": {
+    "0xCC": 1
+   },
+   "constructors": [
+    "0x005C82F0"
+   ],
+   "places": 1
+  },
+  "HUDScreenFX": {
+   "sizes": {
+    "0xDC": 1
+   },
+   "constructors": [
+    "0x005CC870"
+   ],
+   "places": 1
+  },
+  "HUDSubtitle": {
+   "sizes": {
+    "0x6C": 1
+   },
+   "constructors": [
+    "0x005D7630"
+   ],
+   "places": 1
+  },
+  "HUDTapePlayer": {
+   "sizes": {
+    "0xB8": 1
+   },
+   "constructors": [
+    "0x005CE6D0"
+   ],
+   "places": 1
+  },
+  "HUDTapePlayer::HUDTapePlayerMenuItemData": {
+   "sizes": {
+    "0x18": 1
+   },
+   "constructors": [
+    "0x005BA8B0"
+   ],
+   "places": 1
+  },
+  "HUDTimer": {
+   "sizes": {
+    "0x98": 1
+   },
+   "constructors": [
+    "0x005CEED0"
+   ],
+   "places": 1
+  },
+  "HUDTrackable": {
+   "sizes": {
+    "0xA0": 1
+   },
+   "constructors": [
+    "0x005CFB40"
+   ],
+   "places": 1
+  },
+  "HUDVisibilityRate": {
+   "sizes": {
+    "0x98": 1
+   },
+   "constructors": [
+    "0x005C81B0"
+   ],
+   "places": 1
+  },
+  "HelicopterAIBehavior": {
+   "sizes": {
+    "0x6C": 1
+   },
+   "constructors": [
+    "0x00555D30"
+   ],
+   "places": 1
+  },
+  "HelicopterAITask": {
+   "sizes": {
+    "0x64": 1
+   },
+   "constructors": [
+    "0x00557D10"
+   ],
+   "places": 1
+  },
+  "HelicopterArtTemplate": {
+   "sizes": {
+    "0x12C": 1
+   },
+   "constructors": [
+    "0x0061CAE0"
+   ],
+   "places": 1
+  },
+  "HelicopterObject": {
+   "sizes": {
+    "0xEC": 4
+   },
+   "constructors": [
+    "0x00634810"
+   ],
+   "places": 4
+  },
+  "HelicopterPhysicsTemplate": {
+   "sizes": {
+    "0x114": 1
+   },
+   "constructors": [
+    "0x0061CB50"
+   ],
+   "places": 1
+  },
+  "HelicopterTemplate": {
+   "sizes": {
+    "0xF4": 1
+   },
+   "constructors": [
+    "0x0061CC40"
+   ],
+   "places": 1
+  },
+  "HenchmanManager": {
+   "sizes": {
+    "0xC": 1
+   },
+   "constructors": [
+    "0x0051E3E0"
+   ],
+   "places": 1
+  },
+  "HitsHUD": {
+   "sizes": {
+    "0xAC": 1
+   },
+   "constructors": [
+    "0x005C2A20"
+   ],
+   "places": 1
+  },
+  "InstanceObject": {
+   "sizes": {
+    "0x38": 2
+   },
+   "constructors": [
+    "0x005E9150"
+   ],
+   "places": 2
+  },
+  "IntersectionObject": {
+   "sizes": {
+    "0x114": 1
+   },
+   "constructors": [
+    "0x0055A210"
+   ],
+   "places": 1
+  },
+  "IntimidationHUD": {
+   "sizes": {
+    "0x550": 1
+   },
+   "constructors": [
+    "0x005A7C00"
+   ],
+   "places": 1
+  },
+  "InvSelectionHUD": {
+   "sizes": {
+    "0x1CC": 1
+   },
+   "constructors": [
+    "0x005D02C0"
+   ],
+   "places": 1
+  },
+  "InventoryBox": {
+   "sizes": {
+    "0x48": 1
+   },
+   "constructors": [
+    "0x0057FF00"
+   ],
+   "places": 1
+  },
+  "InventoryObject": {
+   "sizes": {
+    "0x3C": 2
+   },
+   "constructors": [
+    "0x0057FE60"
+   ],
+   "places": 2
+  },
+  "InventoryOwner": {
+   "sizes": {
+    "0xAC": 1
+   },
+   "constructors": [
+    "0x005803E0"
+   ],
+   "places": 1
+  },
+  "InventoryType": {
+   "sizes": {
+    "0x4C": 1
+   },
+   "constructors": [
+    "0x0057FEB0"
+   ],
+   "places": 1
+  },
+  "LOSManager::LOSManagerFlowClient": {
+   "sizes": {
+    "0x4": 1
+   },
+   "constructors": [
+    "0x004260C0"
+   ],
+   "places": 1
+  },
+  "LOSTriggerVolumeObject": {
+   "sizes": {
+    "0xD0": 1
+   },
+   "constructors": [
+    "0x00632140"
+   ],
+   "places": 1
+  },
+  "LaunderCashHUD": {
+   "sizes": {
+    "0x98": 1
+   },
+   "constructors": [
+    "0x005A5040"
+   ],
+   "places": 1
+  },
+  "LightingObject": {
+   "sizes": {
+    "0xB4": 1
+   },
+   "constructors": [
+    "0x005EAA90"
+   ],
+   "places": 1
+  },
+  "LightingTemplate": {
+   "sizes": {
+    "0x30": 1
+   },
+   "constructors": [
+    "0x006164F0"
+   ],
+   "places": 1
+  },
+  "LightsVolumeObject": {
+   "sizes": {
+    "0x24": 1
+   },
+   "constructors": [
+    "0x0063C850"
+   ],
+   "places": 1
+  },
+  "LoadArbitrator": {
+   "sizes": {
+    "0x60": 1
+   },
+   "constructors": [
+    "0x004F0620"
+   ],
+   "places": 1
+  },
+  "LoadObject": {
+   "sizes": {
+    "0x2C": 2
+   },
+   "constructors": [
+    "0x005DC6D0"
+   ],
+   "places": 2
+  },
+  "LoadPackage": {
+   "sizes": {
+    "0x58": 2
+   },
+   "constructors": [
+    "0x005DCCA0"
+   ],
+   "places": 2
+  },
+  "LocatableSoundObject": {
+   "sizes": {
+    "0xD8": 1
+   },
+   "constructors": [
+    "0x005EF500"
+   ],
+   "places": 1
+  },
+  "LocatableSoundTemplate": {
+   "sizes": {
+    "0x34": 1
+   },
+   "constructors": [
+    "0x005EFAD0"
+   ],
+   "places": 1
+  },
+  "LockerWeaponHUD": {
+   "sizes": {
+    "0x114": 1
+   },
+   "constructors": [
+    "0x005A8BB0"
+   ],
+   "places": 1
+  },
+  "LookTutorialHUD": {
+   "sizes": {
+    "0x90": 1
+   },
+   "constructors": [
+    "0x005B7550"
+   ],
+   "places": 1
+  },
+  "M16MortarWeaponStateProp": {
+   "sizes": {
+    "0x168": 1
+   },
+   "constructors": [
+    "0x00607870"
+   ],
+   "places": 1
+  },
+  "MainCharacterTemplate": {
+   "sizes": {
+    "0xAC": 1
+   },
+   "constructors": [
+    "0x006157B0"
+   ],
+   "places": 1
+  },
+  "MapHUD2": {
+   "sizes": {
+    "0x178": 1
+   },
+   "constructors": [
+    "0x005A98B0"
+   ],
+   "places": 1
+  },
+  "MeleeWeaponStateProp": {
+   "sizes": {
+    "0x160": 1
+   },
+   "constructors": [
+    "0x00606A80"
+   ],
+   "places": 1
+  },
+  "MetaGameManager::MetaGameManagerFlowClient": {
+   "sizes": {
+    "0x4": 1
+   },
+   "constructors": [
+    "0x0063F650"
+   ],
+   "places": 1
+  },
+  "MiniHUDElement": {
+   "sizes": {
+    "0x28": 1
+   },
+   "constructors": [
+    "0x005AF6D0"
+   ],
+   "places": 1
+  },
+  "MissionCompleteHUD": {
+   "sizes": {
+    "0xF8": 1
+   },
+   "constructors": [
+    "0x005C8FA0"
+   ],
+   "places": 1
+  },
+  "MissionFailHUD": {
+   "sizes": {
+    "0xA4": 1
+   },
+   "constructors": [
+    "0x005AFAF0"
+   ],
+   "places": 1
+  },
+  "MissionGroup": {
+   "sizes": {
+    "0x58": 1
+   },
+   "constructors": [
+    "0x005DF320"
+   ],
+   "places": 1
+  },
+  "MissionHUD": {
+   "sizes": {
+    "0x90": 1
+   },
+   "constructors": [
+    "0x005AFF60"
+   ],
+   "places": 1
+  },
+  "MissionStage": {
+   "sizes": {
+    "0x90": 1
+   },
+   "constructors": [
+    "0x005DF3B0"
+   ],
+   "places": 1
+  },
+  "MissionTriggerObject": {
+   "sizes": {
+    "0xA0": 1
+   },
+   "constructors": [
+    "0x00631930"
+   ],
+   "places": 1
+  },
+  "MortarTemplate": {
+   "sizes": {
+    "0x1A4": 1
+   },
+   "constructors": [
+    "0x00616670"
+   ],
+   "places": 1
+  },
+  "MortarWeaponStateProp": {
+   "sizes": {
+    "0x168": 1
+   },
+   "constructors": [
+    "0x00607700"
+   ],
+   "places": 1
+  },
+  "MountedWeaponStateProp": {
+   "sizes": {
+    "0x188": 3
+   },
+   "constructors": [
+    "0x0060F410"
+   ],
+   "places": 3
+  },
+  "MovieDrawHandler": {
+   "sizes": {
+    "0x88": 1
+   },
+   "constructors": [
+    "0x0043D8F0"
+   ],
+   "places": 1
+  },
+  "NISCamera": {
+   "sizes": {
+    "0x254": 1
+   },
+   "constructors": [
+    "0x005697B0"
+   ],
+   "places": 1
+  },
+  "NISManager": {
+   "sizes": {
+    "0x2A4": 1
+   },
+   "constructors": [
+    "0x0043F710"
+   ],
+   "places": 1
+  },
+  "NISPartition": {
+   "sizes": {
+    "0x2C": 3
+   },
+   "constructors": [
+    "0x00440E10"
+   ],
+   "places": 3
+  },
+  "NestSpawnObject": {
+   "sizes": {
+    "0x4C": 1
+   },
+   "constructors": [
+    "0x005FC6E0"
+   ],
+   "places": 1
+  },
+  "NumericTextField": {
+   "sizes": {
+    "0x60": 12
+   },
+   "constructors": [
+    "0x005A6CE0"
+   ],
+   "places": 12
+  },
+  "OceanObject": {
+   "sizes": {
+    "0xF8": 1
+   },
+   "constructors": [
+    "0x005E0070"
+   ],
+   "places": 1
+  },
+  "OceanTemplate": {
+   "sizes": {
+    "0x38": 1
+   },
+   "constructors": [
+    "0x0061B0C0"
+   ],
+   "places": 1
+  },
+  "OceanTuningTemplate": {
+   "sizes": {
+    "0x60": 1
+   },
+   "constructors": [
+    "0x0061B110"
+   ],
+   "places": 1
+  },
+  "ParticleEffectObject": {
+   "sizes": {
+    "0xB4": 1
+   },
+   "constructors": [
+    "0x005EAC90"
+   ],
+   "places": 1
+  },
+  "ParticleEffectTemplate": {
+   "sizes": {
+    "0x34": 1
+   },
+   "constructors": [
+    "0x00616710"
+   ],
+   "places": 1
+  },
+  "PathGroup": {
+   "sizes": {
+    "0x68": 1
+   },
+   "constructors": [
+    "0x0051F010"
+   ],
+   "places": 1
+  },
+  "PathManager::PathManagerFlowClient": {
+   "sizes": {
+    "0x4": 1
+   },
+   "constructors": [
+    "0x00451960"
+   ],
+   "places": 1
+  },
+  "PauseManager": {
+   "sizes": {
+    "0x68": 1
+   },
+   "constructors": [
+    "0x004F0780"
+   ],
+   "places": 1
+  },
+  "PauseMenu": {
+   "sizes": {
+    "0xA4": 1
+   },
+   "constructors": [
+    "0x005E1900"
+   ],
+   "places": 1
+  },
+  "PauseMenuPage": {
+   "sizes": {
+    "0x7C": 1
+   },
+   "constructors": [
+    "0x005E1B50"
+   ],
+   "places": 1
+  },
+  "PauseMenuPage::PauseMenuPageItemData": {
+   "sizes": {
+    "0xC": 9
+   },
+   "constructors": [
+    "0x005E1ED0"
+   ],
+   "places": 9
+  },
+  "PauseMenuPageController": {
+   "sizes": {
+    "0x7C": 1
+   },
+   "constructors": [
+    "0x005E2130"
+   ],
+   "places": 1
+  },
+  "PauseMenuPageControllerConfig": {
+   "sizes": {
+    "0x7C": 1
+   },
+   "constructors": [
+    "0x005E25E0"
+   ],
+   "places": 1
+  },
+  "PauseMenuPageCredits": {
+   "sizes": {
+    "0x104": 1
+   },
+   "constructors": [
+    "0x005E2B00"
+   ],
+   "places": 1
+  },
+  "PauseMenuPageDebug": {
+   "sizes": {
+    "0x7C": 1
+   },
+   "constructors": [
+    "0x005E2ED0"
+   ],
+   "places": 1
+  },
+  "PauseMenuPageHome": {
+   "sizes": {
+    "0x90": 1
+   },
+   "constructors": [
+    "0x005E3240"
+   ],
+   "places": 1
+  },
+  "PauseMenuPageHome::PauseMenuPageHomeItemData": {
+   "sizes": {
+    "0xC": 2
+   },
+   "constructors": [
+    "0x005E3430"
+   ],
+   "places": 2
+  },
+  "PauseMenuPageKeyboardConfig": {
+   "sizes": {
+    "0x7C": 1
+   },
+   "constructors": [
+    "0x005E3920"
+   ],
+   "places": 1
+  },
+  "PauseMenuPageMain": {
+   "sizes": {
+    "0x98": 1
+   },
+   "constructors": [
+    "0x005E4110"
+   ],
+   "places": 1
+  },
+  "PauseMenuPageOptions": {
+   "sizes": {
+    "0x84": 1
+   },
+   "constructors": [
+    "0x005E4190"
+   ],
+   "places": 1
+  },
+  "PauseMenuPageQuitPC": {
+   "sizes": {
+    "0x80": 1
+   },
+   "constructors": [
+    "0x005E4770"
+   ],
+   "places": 1
+  },
+  "PauseMenuPageRewards": {
+   "sizes": {
+    "0x8C": 1
+   },
+   "constructors": [
+    "0x005E47D0"
+   ],
+   "places": 1
+  },
+  "PauseMenuPageSerialize": {
+   "sizes": {
+    "0x94": 1
+   },
+   "constructors": [
+    "0x005E55E0"
+   ],
+   "places": 1
+  },
+  "PauseMenuPageStats": {
+   "sizes": {
+    "0x7C": 1
+   },
+   "constructors": [
+    "0x005E5F40"
+   ],
+   "places": 1
+  },
+  "PersistentSpawnObject": {
+   "sizes": {
+    "0x208": 1
+   },
+   "constructors": [
+    "0x005FC840"
+   ],
+   "places": 1
+  },
+  "PersistentVehicleSpawnObject": {
+   "sizes": {
+    "0x288": 1
+   },
+   "constructors": [
+    "0x005FC900"
+   ],
+   "places": 1
+  },
+  "PickupSpawnObject": {
+   "sizes": {
+    "0x8C": 2
+   },
+   "constructors": [
+    "0x005FCDA0"
+   ],
+   "places": 2
+  },
+  "PimpYourMansionHUD": {
+   "sizes": {
+    "0x94": 1
+   },
+   "constructors": [
+    "0x005BDC30"
+   ],
+   "places": 1
+  },
+  "PimpYourMansionHUD::PimpHUDMenuItemData": {
+   "sizes": {
+    "0x18": 2
+   },
+   "constructors": [
+    "0x005B68D0"
+   ],
+   "places": 2
+  },
+  "PlayerHeadTracking": {
+   "sizes": {
+    "0x38": 1
+   },
+   "constructors": [
+    "0x0056DFB0"
+   ],
+   "places": 1
+  },
+  "PlayingCard": {
+   "sizes": {
+    "0x10": 1
+   },
+   "constructors": [
+    "0x005DC680"
+   ],
+   "places": 1
+  },
+  "PoiMarkerManager": {
+   "sizes": {
+    "0x14": 1
+   },
+   "constructors": [
+    "0x005E7910"
+   ],
+   "places": 1
+  },
+  "PoiMarkerObject": {
+   "sizes": {
+    "0xD8": 1
+   },
+   "constructors": [
+    "0x005E7AA0"
+   ],
+   "places": 1
+  },
+  "PokerHUD": {
+   "sizes": {
+    "0x140": 1
+   },
+   "constructors": [
+    "0x005BDDA0"
+   ],
+   "places": 1
+  },
+  "PositionObject": {
+   "sizes": {
+    "0x2C": 2
+   },
+   "constructors": [
+    "0x00443340"
+   ],
+   "places": 2
+  },
+  "PositionSetObject": {
+   "sizes": {
+    "0x30": 1
+   },
+   "constructors": [
+    "0x00443360"
+   ],
+   "places": 1
+  },
+  "PromptHUD": {
+   "sizes": {
+    "0xA0": 1
+   },
+   "constructors": [
+    "0x005D86E0"
+   ],
+   "places": 1
+  },
+  "PropAttachToObjectBehaviour": {
+   "sizes": {
+    "0x10": 1
+   },
+   "constructors": [
+    "0x004B4140"
+   ],
+   "places": 1
+  },
+  "PropSpawnObject": {
+   "sizes": {
+    "0xA8": 1
+   },
+   "constructors": [
+    "0x005FD820"
+   ],
+   "places": 1
+  },
+  "RCObject": {
+   "sizes": {
+    "0xB0": 1
+   },
+   "constructors": [
+    "0x00443500"
+   ],
+   "places": 1
+  },
+  "RaceSpawner": {
+   "sizes": {
+    "0x218": 1
+   },
+   "constructors": [
+    "0x005FDF40"
+   ],
+   "places": 1
+  },
+  "RageState": {
+   "sizes": {
+    "0xE4": 1
+   },
+   "constructors": [
+    "0x00586190"
+   ],
+   "places": 1
+  },
+  "RainObject": {
+   "sizes": {
+    "0x128": 1
+   },
+   "constructors": [
+    "0x005EAF70"
+   ],
+   "places": 1
+  },
+  "RainTemplate": {
+   "sizes": {
+    "0x38": 1
+   },
+   "constructors": [
+    "0x00616970"
+   ],
+   "places": 1
+  },
+  "RandomWaterObjectTemplate": {
+   "sizes": {
+    "0x2E4": 1
+   },
+   "constructors": [
+    "0x0061BED0"
+   ],
+   "places": 1
+  },
+  "RepGainHUD": {
+   "sizes": {
+    "0x140": 1
+   },
+   "constructors": [
+    "0x005CB620"
+   ],
+   "places": 1
+  },
+  "ResourceLoader": {
+   "sizes": {
+    "0xBC": 1
+   },
+   "constructors": [
+    "0x005FE510"
+   ],
+   "places": 1
+  },
+  "ResourceManager::ResourceManagerFlowClient": {
+   "sizes": {
+    "0x4": 1
+   },
+   "constructors": [
+    "0x0047F470"
+   ],
+   "places": 1
+  },
+  "RoomTriggerObject": {
+   "sizes": {
+    "0x2C": 1
+   },
+   "constructors": [
+    "0x006311B0"
+   ],
+   "places": 1
+  },
+  "SatPhoneWeaponHUD": {
+   "sizes": {
+    "0x114": 1
+   },
+   "constructors": [
+    "0x005BF540"
+   ],
+   "places": 1
+  },
+  "SaveGameController": {
+   "sizes": {
+    "0xC0": 2
+   },
+   "constructors": [
+    "0x00485BA0"
+   ],
+   "places": 2
+  },
+  "SaveGameManagerFlowClient": {
+   "sizes": {
+    "0x4": 1
+   },
+   "constructors": [
+    "0x00484540"
+   ],
+   "places": 1
+  },
+  "SaveGameObject": {
+   "sizes": {
+    "0x54": 2
+   },
+   "constructors": [
+    "0x004858C0"
+   ],
+   "places": 2
+  },
+  "ScatteredEnemyCharacterGeneratorSpawnObject": {
+   "sizes": {
+    "0xCC": 1
+   },
+   "constructors": [
+    "0x005FE710"
+   ],
+   "places": 1
+  },
+  "ScriptCar": {
+   "sizes": {
+    "0x104": 4
+   },
+   "constructors": [
+    "0x0063B480"
+   ],
+   "places": 4
+  },
+  "ScriptCharacter": {
+   "sizes": {
+    "0x434": 1
+   },
+   "constructors": [
+    "0x0057C640"
+   ],
+   "places": 1
+  },
+  "ScriptContextProperties": {
+   "sizes": {
+    "0x4C": 1
+   },
+   "constructors": [
+    "0x00499500"
+   ],
+   "places": 1
+  },
+  "ScriptDeclaration": {
+   "sizes": {
+    "0x20": 1
+   },
+   "constructors": [
+    "0x00443780"
+   ],
+   "places": 1
+  },
+  "ScriptDeclarationGroup": {
+   "sizes": {
+    "0x40": 1
+   },
+   "constructors": [
+    "0x00443650"
+   ],
+   "places": 1
+  },
+  "ScriptObject": {
+   "sizes": {
+    "0x20": 1
+   },
+   "constructors": [
+    "0x00444D00"
+   ],
+   "places": 1
+  },
+  "ScriptSchedulerFlowClient": {
+   "sizes": {
+    "0x4": 1
+   },
+   "constructors": [
+    "0x00489930"
+   ],
+   "places": 1
+  },
+  "SetDeclaration": {
+   "sizes": {
+    "0x40": 1
+   },
+   "constructors": [
+    "0x00443840"
+   ],
+   "places": 1
+  },
+  "ShadowObject": {
+   "sizes": {
+    "0xB4": 1
+   },
+   "constructors": [
+    "0x005EB0F0"
+   ],
+   "places": 1
+  },
+  "ShaftAndDiscMarker": {
+   "sizes": {
+    "0xE0": 1
+   },
+   "constructors": [
+    "0x005E7B80"
+   ],
+   "places": 1
+  },
+  "ShotgunWeaponStateProp": {
+   "sizes": {
+    "0x16C": 1
+   },
+   "constructors": [
+    "0x00607A70"
+   ],
+   "places": 1
+  },
+  "SkidmarkTemplate": {
+   "sizes": {
+    "0x2C": 1
+   },
+   "constructors": [
+    "0x00616820"
+   ],
+   "places": 1
+  },
+  "SkyObject": {
+   "sizes": {
+    "0xB4": 1
+   },
+   "constructors": [
+    "0x005EE2F0"
+   ],
+   "places": 1
+  },
+  "SkyTemplate": {
+   "sizes": {
+    "0x2C": 1
+   },
+   "constructors": [
+    "0x00619E40"
+   ],
+   "places": 1
+  },
+  "SlotMachineHUD": {
+   "sizes": {
+    "0x88": 1
+   },
+   "constructors": [
+    "0x005C11D0"
+   ],
+   "places": 1
+  },
+  "SniperState": {
+   "sizes": {
+    "0x54": 1
+   },
+   "constructors": [
+    "0x0058AF10"
+   ],
+   "places": 1
+  },
+  "SoundLocationObject": {
+   "sizes": {
+    "0x90": 1
+   },
+   "constructors": [
+    "0x005F0FF0"
+   ],
+   "places": 1
+  },
+  "SoundManager::SoundFlowClient": {
+   "sizes": {
+    "0x4": 1
+   },
+   "constructors": [
+    "0x0049B9E0"
+   ],
+   "places": 1
+  },
+  "SoundPoiObject": {
+   "sizes": {
+    "0x8C": 1
+   },
+   "constructors": [
+    "0x005F1380"
+   ],
+   "places": 1
+  },
+  "SoundPoiTemplate": {
+   "sizes": {
+    "0x3C": 1
+   },
+   "constructors": [
+    "0x005F1440"
+   ],
+   "places": 1
+  },
+  "SpawnObject": {
+   "sizes": {
+    "0x78": 1
+   },
+   "constructors": [
+    "0x00604520"
+   ],
+   "places": 1
+  },
+  "SpawnTemplateGroup": {
+   "sizes": {
+    "0x34": 1
+   },
+   "constructors": [
+    "0x006047B0"
+   ],
+   "places": 1
+  },
+  "SpawnTriggerObject": {
+   "sizes": {
+    "0x24": 1
+   },
+   "constructors": [
+    "0x006048C0"
+   ],
+   "places": 1
+  },
+  "SpeedDataTemplate": {
+   "sizes": {
+    "0x68": 1
+   },
+   "constructors": [
+    "0x00619E90"
+   ],
+   "places": 1
+  },
+  "Stamina": {
+   "sizes": {
+    "0x40": 1
+   },
+   "constructors": [
+    "0x0056E060"
+   ],
+   "places": 1
+  },
+  "StartupManager": {
+   "sizes": {
+    "0x38": 1
+   },
+   "constructors": [
+    "0x004F5BF0"
+   ],
+   "places": 1
+  },
+  "StateManager": {
+   "sizes": {
+    "0x2CC": 1
+   },
+   "constructors": [
+    "0x004F64E0"
+   ],
+   "places": 1
+  },
+  "StatePropAttachmentObject": {
+   "sizes": {
+    "0x70": 1
+   },
+   "constructors": [
+    "0x0060B2C0"
+   ],
+   "places": 1
+  },
+  "StatePropBehaviour": {
+   "sizes": {
+    "0xC": 1,
+    "0x10": 1
+   },
+   "constructors": [
+    "0x004AC9F0"
+   ],
+   "places": 2
+  },
+  "StatePropBehaviourTemplate": {
+   "sizes": {
+    "0x24": 1
+   },
+   "constructors": [
+    "0x006097C0"
+   ],
+   "places": 1
+  },
+  "StatePropDragTemplate": {
+   "sizes": {
+    "0x2C": 1
+   },
+   "constructors": [
+    "0x0060CB20"
+   ],
+   "places": 1
+  },
+  "StatePropManagerFlowClient": {
+   "sizes": {
+    "0x4": 1
+   },
+   "constructors": [
+    "0x004B0660"
+   ],
+   "places": 1
+  },
+  "StatePropObject": {
+   "sizes": {
+    "0x12C": 2
+   },
+   "constructors": [
+    "0x0060C350"
+   ],
+   "places": 2
+  },
+  "StatePropPhysicsTemplate": {
+   "sizes": {
+    "0x4C": 1
+   },
+   "constructors": [
+    "0x00630950"
+   ],
+   "places": 1
+  },
+  "StatePropSnapToWaterTemplate": {
+   "sizes": {
+    "0x28": 1
+   },
+   "constructors": [
+    "0x0060CC60"
+   ],
+   "places": 1
+  },
+  "StatePropTemplate": {
+   "sizes": {
+    "0x17C": 1
+   },
+   "constructors": [
+    "0x00630D00"
+   ],
+   "places": 1
+  },
+  "StatePropWaterCollisionBehaviour": {
+   "sizes": {
+    "0x14": 1
+   },
+   "constructors": [
+    "0x0060CD40"
+   ],
+   "places": 1
+  },
+  "StatePropWaterCollisionTemplate": {
+   "sizes": {
+    "0x38": 1
+   },
+   "constructors": [
+    "0x0060D120"
+   ],
+   "places": 1
+  },
+  "StreamManagerFlowClient": {
+   "sizes": {
+    "0xC": 1
+   },
+   "constructors": [
+    "0x004B5340"
+   ],
+   "places": 1
+  },
+  "StreamedTemplate": {
+   "sizes": {
+    "0x40": 1
+   },
+   "constructors": [
+    "0x00447F40"
+   ],
+   "places": 1
+  },
+  "StreetWeaponHUD": {
+   "sizes": {
+    "0x114": 1
+   },
+   "constructors": [
+    "0x005C1B70"
+   ],
+   "places": 1
+  },
+  "SubtitleManager::SubtitleFlowClient": {
+   "sizes": {
+    "0x18": 1
+   },
+   "constructors": [
+    "0x004BD010"
+   ],
+   "places": 1
+  },
+  "SystemDialogBox": {
+   "sizes": {
+    "0x494": 1
+   },
+   "constructors": [
+    "0x005D9BB0"
+   ],
+   "places": 1
+  },
+  "TODObject": {
+   "sizes": {
+    "0xCC": 1
+   },
+   "constructors": [
+    "0x005EC9B0"
+   ],
+   "places": 1
+  },
+  "TapeMixTape": {
+   "sizes": {
+    "0x44": 1
+   },
+   "constructors": [
+    "0x005F1500"
+   ],
+   "places": 1
+  },
+  "TapePlayer": {
+   "sizes": {
+    "0x44": 1
+   },
+   "constructors": [
+    "0x005F15E0"
+   ],
+   "places": 1
+  },
+  "TapeTrack": {
+   "sizes": {
+    "0x2C": 1
+   },
+   "constructors": [
+    "0x005F14A0"
+   ],
+   "places": 1
+  },
+  "TapeTrackLibrary": {
+   "sizes": {
+    "0x44": 1
+   },
+   "constructors": [
+    "0x005F0B90"
+   ],
+   "places": 1
+  },
+  "TargetHUD": {
+   "sizes": {
+    "0x128": 1
+   },
+   "constructors": [
+    "0x005D4B00"
+   ],
+   "places": 1
+  },
+  "Targeting": {
+   "sizes": {
+    "0x148": 1
+   },
+   "constructors": [
+    "0x00611420"
+   ],
+   "places": 1
+  },
+  "TargetingHUDUpdater": {
+   "sizes": {
+    "0xF8": 1
+   },
+   "constructors": [
+    "0x00613540"
+   ],
+   "places": 1
+  },
+  "TeleportHUD": {
+   "sizes": {
+    "0xA8": 1
+   },
+   "constructors": [
+    "0x005C1F10"
+   ],
+   "places": 1
+  },
+  "TeleportManager": {
+   "sizes": {
+    "0x9C": 1
+   },
+   "constructors": [
+    "0x004F6A00"
+   ],
+   "places": 1
+  },
+  "Template": {
+   "sizes": {
+    "0x24": 1
+   },
+   "constructors": [
+    "0x00447EC0"
+   ],
+   "places": 1
+  },
+  "TimeSlicer": {
+   "sizes": {
+    "0x34": 1
+   },
+   "constructors": [
+    "0x004C14B0"
+   ],
+   "places": 1
+  },
+  "TimerObject": {
+   "sizes": {
+    "0x30": 1
+   },
+   "constructors": [
+    "0x00631130"
+   ],
+   "places": 1
+  },
+  "TraceFireObject": {
+   "sizes": {
+    "0x118": 2
+   },
+   "constructors": [
+    "0x005ECC20"
+   ],
+   "places": 2
+  },
+  "TraceFireTemplate": {
+   "sizes": {
+    "0x34": 1
+   },
+   "constructors": [
+    "0x00619F10"
+   ],
+   "places": 1
+  },
+  "TrafficCar": {
+   "sizes": {
+    "0x104": 4
+   },
+   "constructors": [
+    "0x0063B330"
+   ],
+   "places": 4
+  },
+  "TrapezoidTemplate": {
+   "sizes": {
+    "0x34": 1
+   },
+   "constructors": [
+    "0x00619F90"
+   ],
+   "places": 1
+  },
+  "TriggerManager::TriggerManagerFlowClient": {
+   "sizes": {
+    "0x4": 1
+   },
+   "constructors": [
+    "0x004BE060"
+   ],
+   "places": 1
+  },
+  "TriggerVolumeObject": {
+   "sizes": {
+    "0xA0": 1
+   },
+   "constructors": [
+    "0x00632090"
+   ],
+   "places": 1
+  },
+  "TriggeredSpawnObject": {
+   "sizes": {
+    "0x1F8": 1
+   },
+   "constructors": [
+    "0x00604B40"
+   ],
+   "places": 1
+  },
+  "TurfTriggerObject": {
+   "sizes": {
+    "0x28": 1
+   },
+   "constructors": [
+    "0x006428A0"
+   ],
+   "places": 1
+  },
+  "TutorialManager": {
+   "sizes": {
+    "0x30": 1
+   },
+   "constructors": [
+    "0x004F7780"
+   ],
+   "places": 1
+  },
+  "TutorialPresentationState": {
+   "sizes": {
+    "0x80": 1
+   },
+   "constructors": [
+    "0x004F4200"
+   ],
+   "places": 1
+  },
+  "VarietyDeclarationGroup": {
+   "sizes": {
+    "0x40": 1
+   },
+   "constructors": [
+    "0x004BB6C0"
+   ],
+   "places": 1
+  },
+  "VarietyFile": {
+   "sizes": {
+    "0x20": 1
+   },
+   "constructors": [
+    "0x004B99B0"
+   ],
+   "places": 1
+  },
+  "VarietyFileBank": {
+   "sizes": {
+    "0x44": 1
+   },
+   "constructors": [
+    "0x004B9930"
+   ],
+   "places": 1
+  },
+  "VarietyObject": {
+   "sizes": {
+    "0x40": 1
+   },
+   "constructors": [
+    "0x004BB720"
+   ],
+   "places": 1
+  },
+  "VarietySlot": {
+   "sizes": {
+    "0x20": 1
+   },
+   "constructors": [
+    "0x004BB7B0"
+   ],
+   "places": 1
+  },
+  "VarietySlotManager": {
+   "sizes": {
+    "0x34": 1
+   },
+   "constructors": [
+    "0x004BB420"
+   ],
+   "places": 1
+  },
+  "VehicleAI": {
+   "sizes": {
+    "0x30": 1
+   },
+   "constructors": [
+    "0x00558FA0"
+   ],
+   "places": 1
+  },
+  "VehicleAITask": {
+   "sizes": {
+    "0x28": 1
+   },
+   "constructors": [
+    "0x00559310"
+   ],
+   "places": 1
+  },
+  "VehicleAITuneablesTemplate": {
+   "sizes": {
+    "0x24": 1
+   },
+   "constructors": [
+    "0x00629DB0"
+   ],
+   "places": 1
+  },
+  "VehicleArtTemplate": {
+   "sizes": {
+    "0x12C": 1
+   },
+   "constructors": [
+    "0x0062A150"
+   ],
+   "places": 1
+  },
+  "VehicleBehaviourTemplate": {
+   "sizes": {
+    "0x24": 1
+   },
+   "constructors": [
+    "0x0062A670"
+   ],
+   "places": 1
+  },
+  "VehicleCameraCategoryProperties": {
+   "sizes": {
+    "0x9C": 1
+   },
+   "constructors": [
+    "0x0062D6C0"
+   ],
+   "places": 1
+  },
+  "VehicleCameraProperties": {
+   "sizes": {
+    "0x40": 1
+   },
+   "constructors": [
+    "0x0062F500"
+   ],
+   "places": 1
+  },
+  "VehicleCharacterEntryTemplate": {
+   "sizes": {
+    "0xAC": 1
+   },
+   "constructors": [
+    "0x0062A6B0"
+   ],
+   "places": 1
+  },
+  "VehicleCollisionImpulseScaleProperties": {
+   "sizes": {
+    "0x58": 1
+   },
+   "constructors": [
+    "0x0062D4E0"
+   ],
+   "places": 1
+  },
+  "VehicleCollisionResponseProperties": {
+   "sizes": {
+    "0x10C": 1
+   },
+   "constructors": [
+    "0x0062EF10"
+   ],
+   "places": 1
+  },
+  "VehicleControllerTemplate": {
+   "sizes": {
+    "0x38": 1
+   },
+   "constructors": [
+    "0x0062D130"
+   ],
+   "places": 1
+  },
+  "VehicleDamageEffectProperties": {
+   "sizes": {
+    "0x80": 1
+   },
+   "constructors": [
+    "0x0062ED90"
+   ],
+   "places": 1
+  },
+  "VehicleDamagePropagationProperties": {
+   "sizes": {
+    "0x394": 1
+   },
+   "constructors": [
+    "0x0062A580"
+   ],
+   "places": 1
+  },
+  "VehicleDamageProperties": {
+   "sizes": {
+    "0xD4": 1
+   },
+   "constructors": [
+    "0x0062EA10"
+   ],
+   "places": 1
+  },
+  "VehicleDamageScaleProperties": {
+   "sizes": {
+    "0x3C": 1
+   },
+   "constructors": [
+    "0x0062D460"
+   ],
+   "places": 1
+  },
+  "VehicleDamageTransmitProperties": {
+   "sizes": {
+    "0x98": 1
+   },
+   "constructors": [
+    "0x0062A4B0"
+   ],
+   "places": 1
+  },
+  "VehicleDestroyPhysicsProperties": {
+   "sizes": {
+    "0x40": 1
+   },
+   "constructors": [
+    "0x0062A8A0"
+   ],
+   "places": 1
+  },
+  "VehicleDirtAccumulationProperties": {
+   "sizes": {
+    "0x2C": 1
+   },
+   "constructors": [
+    "0x0062D600"
+   ],
+   "places": 1
+  },
+  "VehicleDropObjectProperties": {
+   "sizes": {
+    "0x4C": 1
+   },
+   "constructors": [
+    "0x0061B9A0"
+   ],
+   "places": 1
+  },
+  "VehicleExhaustProperties": {
+   "sizes": {
+    "0x50": 1
+   },
+   "constructors": [
+    "0x0062F370"
+   ],
+   "places": 1
+  },
+  "VehicleFixedWeaponTemplate": {
+   "sizes": {
+    "0x7C": 1
+   },
+   "constructors": [
+    "0x0062B520"
+   ],
+   "places": 1
+  },
+  "VehicleFlappingCategoryProperties": {
+   "sizes": {
+    "0x58": 1
+   },
+   "constructors": [
+    "0x0062CB10"
+   ],
+   "places": 1
+  },
+  "VehicleFlappingJointProperties": {
+   "sizes": {
+    "0x40": 1
+   },
+   "constructors": [
+    "0x0062CB80"
+   ],
+   "places": 1
+  },
+  "VehicleFlappingPhysicsProperties": {
+   "sizes": {
+    "0x44": 1
+   },
+   "constructors": [
+    "0x0062B140"
+   ],
+   "places": 1
+  },
+  "VehicleInWaterProperties": {
+   "sizes": {
+    "0x44": 1
+   },
+   "constructors": [
+    "0x0062AEB0"
+   ],
+   "places": 1
+  },
+  "VehicleInterpolatedFeedbackProperties": {
+   "sizes": {
+    "0x40": 1
+   },
+   "constructors": [
+    "0x0062ADD0"
+   ],
+   "places": 1
+  },
+  "VehicleKamikazeProperties": {
+   "sizes": {
+    "0x34": 1
+   },
+   "constructors": [
+    "0x0062D3C0"
+   ],
+   "places": 1
+  },
+  "VehicleLightsTemplate": {
+   "sizes": {
+    "0x7C": 1
+   },
+   "constructors": [
+    "0x0062D7C0"
+   ],
+   "places": 1
+  },
+  "VehicleMaterialProperties": {
+   "sizes": {
+    "0x38": 1
+   },
+   "constructors": [
+    "0x0062A760"
+   ],
+   "places": 1
+  },
+  "VehicleMountedWeaponTemplate": {
+   "sizes": {
+    "0x80": 1
+   },
+   "constructors": [
+    "0x0062B420"
+   ],
+   "places": 1
+  },
+  "VehicleObject": {
+   "sizes": {
+    "0xEC": 1
+   },
+   "constructors": [
+    "0x006397D0"
+   ],
+   "places": 1
+  },
+  "VehicleParticleTriggerProperties": {
+   "sizes": {
+    "0x40": 1
+   },
+   "constructors": [
+    "0x0062D2B0"
+   ],
+   "places": 1
+  },
+  "VehiclePhysicsTemplate": {
+   "sizes": {
+    "0x70": 1
+   },
+   "constructors": [
+    "0x0062ACD0"
+   ],
+   "places": 1
+  },
+  "VehiclePropAttachmentBehaviour": {
+   "sizes": {
+    "0x14": 1
+   },
+   "constructors": [
+    "0x004DB640"
+   ],
+   "places": 1
+  },
+  "VehiclePropellerBehaviour": {
+   "sizes": {
+    "0x2C": 1
+   },
+   "constructors": [
+    "0x004DC120"
+   ],
+   "places": 1
+  },
+  "VehiclePropellerTemplate": {
+   "sizes": {
+    "0xA8": 1
+   },
+   "constructors": [
+    "0x0062C890"
+   ],
+   "places": 1
+  },
+  "VehicleRenderMaskTemplate": {
+   "sizes": {
+    "0x34": 1
+   },
+   "constructors": [
+    "0x0062B220"
+   ],
+   "places": 1
+  },
+  "VehicleRenderableObject": {
+   "sizes": {
+    "0xE8": 1
+   },
+   "constructors": [
+    "0x005EDF80"
+   ],
+   "places": 1
+  },
+  "VehicleSelectionHUD": {
+   "sizes": {
+    "0x154": 1
+   },
+   "constructors": [
+    "0x005D0160"
+   ],
+   "places": 1
+  },
+  "VehicleSeveredPartEffectProperties": {
+   "sizes": {
+    "0x4C": 1
+   },
+   "constructors": [
+    "0x0062F430"
+   ],
+   "places": 1
+  },
+  "VehicleShaderProperties": {
+   "sizes": {
+    "0x94": 1
+   },
+   "constructors": [
+    "0x00629E10"
+   ],
+   "places": 1
+  },
+  "VehicleSimpleThrustProperties": {
+   "sizes": {
+    "0x48": 1
+   },
+   "constructors": [
+    "0x0062A800"
+   ],
+   "places": 1
+  },
+  "VehicleSinkingProperties": {
+   "sizes": {
+    "0x44": 1
+   },
+   "constructors": [
+    "0x0062A9E0"
+   ],
+   "places": 1
+  },
+  "VehicleSirenBehaviour": {
+   "sizes": {
+    "0x34": 1
+   },
+   "constructors": [
+    "0x004DC3A0"
+   ],
+   "places": 1
+  },
+  "VehicleSirenTemplate": {
+   "sizes": {
+    "0xA4": 1
+   },
+   "constructors": [
+    "0x0062CC60"
+   ],
+   "places": 1
+  },
+  "VehicleSpawnObject": {
+   "sizes": {
+    "0x214": 1
+   },
+   "constructors": [
+    "0x00605170"
+   ],
+   "places": 1
+  },
+  "VehicleSuspensionProperties": {
+   "sizes": {
+    "0x54": 1
+   },
+   "constructors": [
+    "0x0062A940"
+   ],
+   "places": 1
+  },
+  "VehicleTargetingLocatorProperties": {
+   "sizes": {
+    "0x64": 1
+   },
+   "constructors": [
+    "0x00629E90"
+   ],
+   "places": 1
+  },
+  "VehicleTemplate": {
+   "sizes": {
+    "0xEC": 1
+   },
+   "constructors": [
+    "0x0062E3E0"
+   ],
+   "places": 1
+  },
+  "VehicleWaterSprayProperties": {
+   "sizes": {
+    "0x1B8": 1
+   },
+   "constructors": [
+    "0x0062F1D0"
+   ],
+   "places": 1
+  },
+  "VehicleWeaponStateProp": {
+   "sizes": {
+    "0x164": 2
+   },
+   "constructors": [
+    "0x0060D310"
+   ],
+   "places": 2
+  },
+  "VehicleZoneDamageProperties": {
+   "sizes": {
+    "0x5C": 1
+   },
+   "constructors": [
+    "0x0062B610"
+   ],
+   "places": 1
+  },
+  "VehicleZoneDamagePropertiesCollection": {
+   "sizes": {
+    "0x110": 1
+   },
+   "constructors": [
+    "0x0062CCD0"
+   ],
+   "places": 1
+  },
+  "VehicleZoneEffectProperties": {
+   "sizes": {
+    "0x368": 1
+   },
+   "constructors": [
+    "0x0062D090"
+   ],
+   "places": 1
+  },
+  "VehicleZoneMeshProperties": {
+   "sizes": {
+    "0x470": 1
+   },
+   "constructors": [
+    "0x0062C330"
+   ],
+   "places": 1
+  },
+  "VehicleZonePhysicsProperties": {
+   "sizes": {
+    "0x50": 1
+   },
+   "constructors": [
+    "0x0062CD10"
+   ],
+   "places": 1
+  },
+  "VehicleZoneProperties": {
+   "sizes": {
+    "0x60": 1
+   },
+   "constructors": [
+    "0x0062CD80"
+   ],
+   "places": 1
+  },
+  "VibeTemplate": {
+   "sizes": {
+    "0x44": 1
+   },
+   "constructors": [
+    "0x0061A090"
+   ],
+   "places": 1
+  },
+  "ViceCopHUD": {
+   "sizes": {
+    "0x88": 1
+   },
+   "constructors": [
+    "0x005D54E0"
+   ],
+   "places": 1
+  },
+  "ViceCopHUD::ViceCopHUDMenuItemData": {
+   "sizes": {
+    "0x18": 1
+   },
+   "constructors": [
+    "0x005B16D0"
+   ],
+   "places": 1
+  },
+  "VisibilityHUD": {
+   "sizes": {
+    "0x78": 1
+   },
+   "constructors": [
+    "0x005C2230"
+   ],
+   "places": 1
+  },
+  "VisibilityTriggerObject": {
+   "sizes": {
+    "0x2C": 1
+   },
+   "constructors": [
+    "0x00642BA0"
+   ],
+   "places": 1
+  },
+  "WakeObject": {
+   "sizes": {
+    "0xB4": 1
+   },
+   "constructors": [
+    "0x0063CD10"
+   ],
+   "places": 1
+  },
+  "WakeTemplate": {
+   "sizes": {
+    "0x2C": 1
+   },
+   "constructors": [
+    "0x0061A4D0"
+   ],
+   "places": 1
+  },
+  "WallCover": {
+   "sizes": {
+    "0xE8": 1
+   },
+   "constructors": [
+    "0x0056BDE0"
+   ],
+   "places": 1
+  },
+  "WeaponAnimationSlotCommunicator": {
+   "sizes": {
+    "0x30": 1
+   },
+   "constructors": [
+    "0x004E81D0"
+   ],
+   "places": 1
+  },
+  "WeaponDecalTemplate": {
+   "sizes": {
+    "0x190": 1
+   },
+   "constructors": [
+    "0x0061A570"
+   ],
+   "places": 1
+  },
+  "WeaponHUD": {
+   "sizes": {
+    "0xAC": 1
+   },
+   "constructors": [
+    "0x005D58E0"
+   ],
+   "places": 1
+  },
+  "WeaponPickup": {
+   "sizes": {
+    "0x138": 2
+   },
+   "constructors": [
+    "0x0060D420"
+   ],
+   "places": 2
+  },
+  "WeaponPickupContextProperties": {
+   "sizes": {
+    "0x4C": 1
+   },
+   "constructors": [
+    "0x004995F0"
+   ],
+   "places": 1
+  },
+  "WeaponStateProp": {
+   "sizes": {
+    "0x160": 2
+   },
+   "constructors": [
+    "0x0060E810"
+   ],
+   "places": 2
+  },
+  "WeaponTemplate": {
+   "sizes": {
+    "0x108": 1
+   },
+   "constructors": [
+    "0x0061AB70"
+   ],
+   "places": 1
+  },
+  "WheelDamageProperties": {
+   "sizes": {
+    "0x58": 1
+   },
+   "constructors": [
+    "0x0062FD20"
+   ],
+   "places": 1
+  },
+  "WheelPlayerControlProperties": {
+   "sizes": {
+    "0x40": 1
+   },
+   "constructors": [
+    "0x0062F840"
+   ],
+   "places": 1
+  },
+  "WheeledVehicleArtTemplate": {
+   "sizes": {
+    "0x1B8": 1
+   },
+   "constructors": [
+    "0x0062F5A0"
+   ],
+   "places": 1
+  },
+  "WheeledVehicleCoverProperties": {
+   "sizes": {
+    "0x40": 1
+   },
+   "constructors": [
+    "0x0062FDE0"
+   ],
+   "places": 1
+  },
+  "WheeledVehicleCrashedPhysicsProperties": {
+   "sizes": {
+    "0x34": 1
+   },
+   "constructors": [
+    "0x0062F8D0"
+   ],
+   "places": 1
+  },
+  "WheeledVehicleDamageProperties": {
+   "sizes": {
+    "0xFC": 1
+   },
+   "constructors": [
+    "0x006301A0"
+   ],
+   "places": 1
+  },
+  "WheeledVehicleLightsTemplate": {
+   "sizes": {
+    "0x40": 1
+   },
+   "constructors": [
+    "0x0062FE60"
+   ],
+   "places": 1
+  },
+  "WheeledVehicleObject": {
+   "sizes": {
+    "0x104": 1
+   },
+   "constructors": [
+    "0x00632930"
+   ],
+   "places": 1
+  },
+  "WheeledVehiclePhysicsTemplate": {
+   "sizes": {
+    "0x31C": 1
+   },
+   "constructors": [
+    "0x0062FB60"
+   ],
+   "places": 1
+  },
+  "WheeledVehicleTemplate": {
+   "sizes": {
+    "0x104": 1
+   },
+   "constructors": [
+    "0x006302A0"
+   ],
+   "places": 1
+  },
+  "WorldAmbienceSpawnObject": {
+   "sizes": {
+    "0xBC": 1
+   },
+   "constructors": [
+    "0x00605330"
+   ],
+   "places": 1
+  },
+  "ZoneSoundObject": {
+   "sizes": {
+    "0x28": 1
+   },
+   "constructors": [
+    "0x005F1B50"
+   ],
+   "places": 1
+  },
+  "audio::SeqEventTypeBase": {
+   "sizes": {
+    "0x2C": 23
+   },
+   "constructors": [
+    "0x006F5BB0"
+   ],
+   "places": 23
+  },
+  "fight::BufferFileReader": {
+   "sizes": {
+    "0x2C": 2
+   },
+   "constructors": [
+    "0x00648120",
+    "0x006481E0"
+   ],
+   "places": 2
+  },
+  "fight::ParamValueBool": {
+   "sizes": {
+    "0xC": 1
+   },
+   "constructors": [
+    "0x00643750"
+   ],
+   "places": 1
+  },
+  "fight::ParamValueBranch": {
+   "sizes": {
+    "0xC": 2
+   },
+   "constructors": [
+    "0x00643B90"
+   ],
+   "places": 2
+  },
+  "fight::ParamValueEnum": {
+   "sizes": {
+    "0x14": 3
+   },
+   "constructors": [
+    "0x00643930"
+   ],
+   "places": 3
+  },
+  "fight::ParamValueFloat": {
+   "sizes": {
+    "0xC": 16
+   },
+   "constructors": [
+    "0x006437E0"
+   ],
+   "places": 16
+  },
+  "fight::ParamValueName": {
+   "sizes": {
+    "0xC": 22
+   },
+   "constructors": [
+    "0x006438E0"
+   ],
+   "places": 22
+  },
+  "fight::ParamValueString": {
+   "sizes": {
+    "0xC": 2
+   },
+   "constructors": [
+    "0x00643850"
+   ],
+   "places": 2
+  },
+  "fight::ParamValueVector": {
+   "sizes": {
+    "0xC": 1
+   },
+   "constructors": [
+    "0x00643A60"
+   ],
+   "places": 1
+  },
+  "fight::ScriptReader": {
+   "sizes": {
+    "0x8F58": 1
+   },
+   "constructors": [
+    "0x00647EF0"
+   ],
+   "places": 1
+  },
+  "pure3d::AnimationMemoryBlock": {
+   "sizes": {
+    "0x20": 1
+   },
+   "constructors": [
+    "0x0066DE60"
+   ],
+   "places": 1
+  },
+  "pure3d::BoneMatrixList": {
+   "sizes": {
+    "0x28": 2
+   },
+   "constructors": [
+    "0x006A49D0",
+    "0x006A4AD0"
+   ],
+   "places": 2
+  },
+  "pure3d::BoolChannel": {
+   "sizes": {
+    "0x1C": 1
+   },
+   "constructors": [
+    "0x00671000"
+   ],
+   "places": 1
+  },
+  "pure3d::CharacterAnimationLayer": {
+   "sizes": {
+    "0x104": 2
+   },
+   "constructors": [
+    "0x0066BD90"
+   ],
+   "places": 2
+  },
+  "pure3d::CharacterPose": {
+   "sizes": {
+    "0x30": 1
+   },
+   "constructors": [
+    "0x00669C50"
+   ],
+   "places": 1
+  },
+  "pure3d::ColourChannel": {
+   "sizes": {
+    "0x1C": 1
+   },
+   "constructors": [
+    "0x006710F0"
+   ],
+   "places": 1
+  },
+  "pure3d::CompositeDrawable::ActiveControllerList": {
+   "sizes": {
+    "0x30": 1
+   },
+   "constructors": [
+    "0x006942C0"
+   ],
+   "places": 1
+  },
+  "pure3d::CompositeDrawable::ActivePrimitiveList": {
+   "sizes": {
+    "0x30": 2
+   },
+   "constructors": [
+    "0x00694710",
+    "0x00694780"
+   ],
+   "places": 2
+  },
+  "pure3d::EntityChannel": {
+   "sizes": {
+    "0x1C": 1
+   },
+   "constructors": [
+    "0x00670F40"
+   ],
+   "places": 1
+  },
+  "pure3d::Float1Channel": {
+   "sizes": {
+    "0x1C": 1
+   },
+   "constructors": [
+    "0x006707A0"
+   ],
+   "places": 1
+  },
+  "pure3d::Float2Channel": {
+   "sizes": {
+    "0x1C": 1
+   },
+   "constructors": [
+    "0x00670880"
+   ],
+   "places": 1
+  },
+  "pure3d::HeadTrackingLayer": {
+   "sizes": {
+    "0x100": 1
+   },
+   "constructors": [
+    "0x0066BF90"
+   ],
+   "places": 1
+  },
+  "pure3d::ImageHandler": {
+   "sizes": {
+    "0xA4": 1
+   },
+   "constructors": [
+    "0x0068B5F0"
+   ],
+   "places": 1
+  },
+  "pure3d::IntChannel": {
+   "sizes": {
+    "0x1C": 1
+   },
+   "constructors": [
+    "0x006706C0"
+   ],
+   "places": 1
+  },
+  "pure3d::Pose": {
+   "sizes": {
+    "0x24": 1
+   },
+   "constructors": [
+    "0x00669A20"
+   ],
+   "places": 1
+  },
+  "pure3d::QuaternionChannel": {
+   "sizes": {
+    "0x1C": 1
+   },
+   "constructors": [
+    "0x00670D60"
+   ],
+   "places": 1
+  },
+  "pure3d::ShaderFloatBroadcast": {
+   "sizes": {
+    "0x10": 1
+   },
+   "constructors": [
+    "0x0067EB20"
+   ],
+   "places": 1
+  },
+  "pure3d::ShadowMeshVertices": {
+   "sizes": {
+    "0x18": 1
+   },
+   "constructors": [
+    "0x00680610"
+   ],
+   "places": 1
+  },
+  "pure3d::SpriteParticleRenderer": {
+   "sizes": {
+    "0x8": 1
+   },
+   "constructors": [
+    "0x006ACC60"
+   ],
+   "places": 1
+  },
+  "pure3d::StringChannel": {
+   "sizes": {
+    "0x1C": 1
+   },
+   "constructors": [
+    "0x00670E50"
+   ],
+   "places": 1
+  },
+  "pure3d::Vector1DOFChannel": {
+   "sizes": {
+    "0x2C": 1
+   },
+   "constructors": [
+    "0x00670A00"
+   ],
+   "places": 1
+  },
+  "pure3d::Vector2DOFChannel": {
+   "sizes": {
+    "0x2C": 1
+   },
+   "constructors": [
+    "0x00670AE0"
+   ],
+   "places": 1
+  },
+  "pure3d::Vector3DOFChannel": {
+   "sizes": {
+    "0x1C": 1
+   },
+   "constructors": [
+    "0x00670BF0"
+   ],
+   "places": 1
+  },
+  "pure3d::VertexAnimKeyFrame": {
+   "sizes": {
+    "0x74": 1
+   },
+   "constructors": [
+    "0x006AD2A0"
+   ],
+   "places": 1
+  },
+  "pure3d::VertexAnimObject": {
+   "sizes": {
+    "0x18": 1
+   },
+   "constructors": [
+    "0x006AA560"
+   ],
+   "places": 1
+  },
+  "pure3d::VertexOffsetList": {
+   "sizes": {
+    "0x30": 2
+   },
+   "constructors": [
+    "0x006AF480",
+    "0x006B71E0"
+   ],
+   "places": 2
+  },
+  "pure3d::d3dCharacterShader": {
+   "sizes": {
+    "0x88": 1
+   },
+   "constructors": [
+    "0x007078E0"
+   ],
+   "places": 1
+  },
+  "pure3d::d3dDecalShader": {
+   "sizes": {
+    "0x9C": 1
+   },
+   "constructors": [
+    "0x00709350"
+   ],
+   "places": 1
+  },
+  "pure3d::d3dDisplay": {
+   "sizes": {
+    "0x234": 1
+   },
+   "constructors": [
+    "0x00654130"
+   ],
+   "places": 1
+  },
+  "pure3d::d3dErrorShader": {
+   "sizes": {
+    "0x80": 1
+   },
+   "constructors": [
+    "0x007048E0"
+   ],
+   "places": 1
+  },
+  "pure3d::d3dFBEffectsShader": {
+   "sizes": {
+    "0x98": 1
+   },
+   "constructors": [
+    "0x0065AF30"
+   ],
+   "places": 1
+  },
+  "pure3d::d3dLayeredShader": {
+   "sizes": {
+    "0xA0": 1
+   },
+   "constructors": [
+    "0x00705B10"
+   ],
+   "places": 1
+  },
+  "pure3d::d3dPointSpriteShader": {
+   "sizes": {
+    "0xA4": 1
+   },
+   "constructors": [
+    "0x007050F0"
+   ],
+   "places": 1
+  },
+  "pure3d::d3dPrimStream": {
+   "sizes": {
+    "0x164": 1
+   },
+   "constructors": [
+    "0x00657FB0"
+   ],
+   "places": 1
+  },
+  "pure3d::d3dReflShader": {
+   "sizes": {
+    "0x98": 1
+   },
+   "constructors": [
+    "0x00704BE0"
+   ],
+   "places": 1
+  },
+  "pure3d::d3dShadowDecalShader": {
+   "sizes": {
+    "0x84": 1
+   },
+   "constructors": [
+    "0x00709110"
+   ],
+   "places": 1
+  },
+  "pure3d::d3dShadowShader": {
+   "sizes": {
+    "0x84": 1
+   },
+   "constructors": [
+    "0x00709030"
+   ],
+   "places": 1
+  },
+  "pure3d::d3dSimpleCBVLitShader": {
+   "sizes": {
+    "0x98": 1
+   },
+   "constructors": [
+    "0x0065FD50"
+   ],
+   "places": 1
+  },
+  "pure3d::d3dSimpleShader": {
+   "sizes": {
+    "0x9C": 1
+   },
+   "constructors": [
+    "0x0065BD30"
+   ],
+   "places": 1
+  },
+  "pure3d::d3dSpecularShader": {
+   "sizes": {
+    "0xC4": 1
+   },
+   "constructors": [
+    "0x00706AE0"
+   ],
+   "places": 1
+  },
+  "pure3d::d3dTexture": {
+   "sizes": {
+    "0xFC": 1
+   },
+   "constructors": [
+    "0x00655960"
+   ],
+   "places": 1
+  },
+  "pure3d::d3dVehicleShader": {
+   "sizes": {
+    "0x10C": 1
+   },
+   "constructors": [
+    "0x007087B0"
+   ],
+   "places": 1
+  },
+  "pure3d::d3dVertexFadeShader": {
+   "sizes": {
+    "0x84": 1
+   },
+   "constructors": [
+    "0x007099B0"
+   ],
+   "places": 1
+  },
+  "pure3d::frontend::App": {
+   "sizes": {
+    "0x30": 1
+   },
+   "constructors": [
+    "0x00678DF0"
+   ],
+   "places": 1
+  },
+  "pure3d::win32OceanReflection": {
+   "sizes": {
+    "0x18": 1
+   },
+   "constructors": [
+    "0x006AE590"
+   ],
+   "places": 1
+  },
+  "ravenphysics::CollisionMesh::SharedData": {
+   "sizes": {
+    "0xA8": 1
+   },
+   "constructors": [
+    "0x006C7A50"
+   ],
+   "places": 1
+  },
+  "renderer::DecalPrimitive::COceanDecalDrawable": {
+   "sizes": {
+    "0x264": 1
+   },
+   "constructors": [
+    "0x0046D4E0"
+   ],
+   "places": 1
+  },
+  "renderer::DecalPrimitive::CStaticDecalDrawable": {
+   "sizes": {
+    "0xC": 1
+   },
+   "constructors": [
+    "0x0046D3C0"
+   ],
+   "places": 1
+  },
+  "renderer::GamePlayScene": {
+   "sizes": {
+    "0x24": 1
+   },
+   "constructors": [
+    "0x00468F90"
+   ],
+   "places": 1
+  },
+  "renderer::RenderFlowClient": {
+   "sizes": {
+    "0x4": 1
+   },
+   "constructors": [
+    "0x00465520"
+   ],
+   "places": 1
+  },
+  "renderer::RenderManager": {
+   "sizes": {
+    "0x104": 1
+   },
+   "constructors": [
+    "0x00467A00"
+   ],
+   "places": 1
+  },
+  "renderer::SkidMarksHandle": {
+   "sizes": {
+    "0x110": 1
+   },
+   "constructors": [
+    "0x00461980"
+   ],
+   "places": 1
+  },
+  "renderer::Skidmark": {
+   "sizes": {
+    "0x684": 1
+   },
+   "constructors": [
+    "0x00477340"
+   ],
+   "places": 1
+  }
+ }
+}
