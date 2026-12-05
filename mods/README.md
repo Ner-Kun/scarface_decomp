@@ -20,6 +20,7 @@ makes it possible.
 | Folder | What it is | State |
 | :--- | :--- | :--- |
 | [draw_distance](draw_distance) | Draws objects beyond the game's own "Far" setting, and (second part) lets cars and pedestrians appear and stay farther out. | Parked. Not yet seen working in the game. |
+| [MORE_MAP_SPEC.md](MORE_MAP_SPEC.md) | What the game's code allows for keeping more of the map loaded, and what a mod would have to change. | A specification only. Parked until the world streamer is decompiled. |
 
 A test plug-in with field-of-view, fog and ambient-light switches was removed on 4 December 2026: the
 field of view is in GangstaPatch, and the rest was for testing only. Its source is in the repository's
