@@ -4,12 +4,14 @@
 ![Compiler](https://img.shields.io/badge/compiler-MSVC%207.1%20(13.10.3052%20or%203077)-5C2D91?style=flat-square)
 ![Target](https://img.shields.io/badge/target-PC%201.00.2%20(main)%20%C2%B7%20Xbox%20%C2%B7%20PS2-c90016?style=flat-square)
 [![Discord](https://img.shields.io/badge/Discord-join%20us-5865F2?style=flat-square&logo=discord&logoColor=white)](https://discord.gg/azvrtGBvau)
+[![Reddit](https://img.shields.io/badge/Reddit-r%2FScarfaceTheGame-FF4500?style=flat-square&logo=reddit&logoColor=white)](https://www.reddit.com/r/ScarfaceTheGame/)
 [![Progress](https://scarface-decomp.pages.dev/badge.svg)](https://scarface-decomp.pages.dev/explore.html)
 
 **Website and live progress: [scarface-decomp.pages.dev](https://scarface-decomp.pages.dev)** ·
 **Map of the code: [Explore](https://scarface-decomp.pages.dev/explore.html)** ·
 **Playing and modding the game: [The game](https://scarface-decomp.pages.dev/game.html)** ·
-**Questions and help: [Discord](https://discord.gg/azvrtGBvau)**
+**Questions and help: [Discord](https://discord.gg/azvrtGBvau)** ·
+**Fan community: [r/ScarfaceTheGame](https://www.reddit.com/r/ScarfaceTheGame/)**
 
 A matching decompilation of **Scarface: The World Is Yours** (Radical Entertainment, 2006): C++ source
 that compiles, with the compiler the game was built with, to the same machine code as the game. It is
