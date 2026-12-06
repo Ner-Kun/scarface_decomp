@@ -1,8 +1,8 @@
 // ============================================================================
 // SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, every function in address order
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 13,210 of 23,866 functions matched (55.35%). NOT COMPLETE YET.
-// The 10,656 still to do are listed in their place below as "// [TODO] address name (size)"
+// PROGRESS: 13,212 of 23,866 functions matched (55.36%). NOT COMPLETE YET.
+// The 10,654 still to do are listed in their place below as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -76712,7 +76712,188 @@ template <> int om::EntityType<SoundDialogueText>::vfunc_02()
 // [TODO] 0x00482980 sub_00482980 (110 B)
 // [TODO] 0x004829F0 sub_004829F0 (110 B)
 // [TODO] 0x00482A60 sub_00482A60 (110 B)
-// [TODO] 0x00482AD0 sub_00482AD0 (1173 B)
+// ============================================================================
+// [VERIFIED] sub_00482AD0 (0x00482AD0, 1173 B)
+// By: RRutherrfordd (Founder) | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 28 external relocation(s) unchecked
+// ============================================================================
+// sub_00482AD0 (PC 0x00482AD0, 1173 bytes)
+// Registers ten named entries, then creates thirteen handler objects and adds them to a registry.
+//
+// Naming notes:
+//  * Every sub_XXXXXXXX / DAT_XXXXXXXX name is kept as is: those names are how the
+//    addresses are checked, and nothing visible here (no readable string, no
+//    callee body) shows what the individual entries, names or targets are.
+//  * m_Field00, m_Field04 and m_Field08 stay as stand-ins: this function only
+//    zeroes them (or never touches them), which does not show their purpose.
+
+// Scope object built with the value 6 on entry and destroyed on exit.
+class ScopeGuard
+{
+public:
+    ScopeGuard(int id);     // sub_0043C710
+    ~ScopeGuard();          // sub_0043C730
+private:
+    int m_Field00;          // purpose not shown here; stand-in kept
+};
+
+// Object the handlers are bound to; only the field at +0x2C is used here.
+struct HandlerTarget
+{
+    int GetKey() const { return m_Key; }
+
+    char m_Pad00[0x2C];
+    int  m_Key;             // +0x2C: named after its only use here, the value passed as the
+                            // second ("key") argument when the handler is added to the registry
+};
+
+// Common base of everything handed to the registry.
+class HandlerBase
+{
+public:
+    HandlerBase() : m_Field04(0) {}
+    virtual void sub_Virtual00();
+
+    static void* operator new(unsigned int size);   // sub_006E97D0
+    static void  operator delete(void* p);
+
+    int m_Field04;          // +0x04: only cleared to 0 here; stand-in kept
+};
+
+// Handler whose out-of-line constructor takes the target.
+class BoundHandler : public HandlerBase
+{
+public:
+    BoundHandler(HandlerTarget* target);            // sub_006EC650
+    virtual void sub_Virtual00();
+
+    static void* operator new(unsigned int size);   // sub_006EC620
+    static void  operator delete(void* p);
+
+    HandlerTarget* m_Target;                        // +0x08
+};
+
+// vtable 0x00738E84 - used for eleven of the thirteen handlers.
+class BoundHandlerA : public BoundHandler
+{
+public:
+    BoundHandlerA(HandlerTarget* target) : BoundHandler(target) {}
+    virtual void sub_Virtual00();
+};
+
+// vtable 0x00738E54 - used only for the handler bound to DAT_00811D78.
+class BoundHandlerB : public BoundHandler
+{
+public:
+    BoundHandlerB(HandlerTarget* target) : BoundHandler(target) {}
+    virtual void sub_Virtual00();
+};
+
+// vtable 0x00738E6C - built inline with no target; used only with DAT_00811DA8's key.
+class UnboundHandler : public HandlerBase
+{
+public:
+    UnboundHandler() : m_Field08(0) {}
+    virtual void sub_Virtual00();
+
+    int m_Field08;          // +0x08: only cleared to 0 here; stand-in kept
+};
+
+class HandlerRegistry
+{
+public:
+    // Takes a freshly created handler and the +0x2C value of a target.
+    void sub_006EA060(HandlerBase* handler, int key);
+};
+
+// Name strings, one per entry below (contents not visible from this function).
+extern "C" const char DAT_007390F8[];
+extern "C" const char DAT_0073910C[];
+extern "C" const char DAT_00739120[];
+extern "C" const char DAT_0073912C[];
+extern "C" const char DAT_0073913C[];
+extern "C" const char DAT_0073914C[];
+extern "C" const char DAT_00739158[];
+extern "C" const char DAT_00739168[];
+extern "C" const char DAT_00739174[];
+extern "C" const char DAT_00739180[];
+
+// Ten consecutive byte-sized entries, each paired with one of the names above.
+extern "C" char DAT_01005002;
+extern "C" char DAT_01005003;
+extern "C" char DAT_01005004;
+extern "C" char DAT_01005005;
+extern "C" char DAT_01005006;
+extern "C" char DAT_01005007;
+extern "C" char DAT_01005008;
+extern "C" char DAT_01005009;
+extern "C" char DAT_0100500A;
+extern "C" char DAT_0100500B;
+
+// Targets the handlers are bound to (a table of consecutive pointers).
+extern "C" HandlerTarget* DAT_00811D78;
+extern "C" HandlerTarget* DAT_00811D7C;
+extern "C" HandlerTarget* DAT_00811D80;
+extern "C" HandlerTarget* DAT_00811D84;
+extern "C" HandlerTarget* DAT_00811D88;
+extern "C" HandlerTarget* DAT_00811D8C;
+extern "C" HandlerTarget* DAT_00811D90;
+extern "C" HandlerTarget* DAT_00811D94;
+extern "C" HandlerTarget* DAT_00811D98;
+extern "C" HandlerTarget* DAT_00811D9C;
+extern "C" HandlerTarget* DAT_00811DA0;
+extern "C" HandlerTarget* DAT_00811DA8;
+extern "C" HandlerTarget* DAT_00811DAC;
+
+// The registry every handler is added to.
+extern "C" HandlerRegistry* DAT_0085CE58;
+
+// One function per entry; each takes the entry's name string and its byte.
+extern "C" void __cdecl sub_00482650(const char* name, char* entry);
+extern "C" void __cdecl sub_004826D0(const char* name, char* entry);
+extern "C" void __cdecl sub_00482750(const char* name, char* entry);
+extern "C" void __cdecl sub_004827C0(const char* name, char* entry);
+extern "C" void __cdecl sub_00482830(const char* name, char* entry);
+extern "C" void __cdecl sub_004828A0(const char* name, char* entry);
+extern "C" void __cdecl sub_00482910(const char* name, char* entry);
+extern "C" void __cdecl sub_00482980(const char* name, char* entry);
+extern "C" void __cdecl sub_004829F0(const char* name, char* entry);
+extern "C" void __cdecl sub_00482A60(const char* name, char* entry);
+
+void __cdecl sub_00482AD0()
+{
+    // Lives for the whole function; destroyed after the last handler is added.
+    ScopeGuard scope(6);
+
+    // Part 1: the ten (name, entry) pairs.
+    sub_00482750(DAT_00739180, &DAT_01005003);
+    sub_004826D0(DAT_00739174, &DAT_01005008);
+    sub_004827C0(DAT_00739168, &DAT_01005002);
+    sub_00482830(DAT_00739158, &DAT_01005005);
+    sub_004828A0(DAT_0073914C, &DAT_01005006);
+    sub_00482980(DAT_0073913C, &DAT_01005004);
+    sub_00482910(DAT_0073912C, &DAT_01005009);
+    sub_004829F0(DAT_00739120, &DAT_01005007);
+    sub_00482A60(DAT_0073910C, &DAT_0100500A);
+    sub_00482650(DAT_007390F8, &DAT_0100500B);
+
+    // Part 2: thirteen handlers, each added under the key of its target.
+    DAT_0085CE58->sub_006EA060(new BoundHandlerA(DAT_00811D88), DAT_00811D88->GetKey());
+    DAT_0085CE58->sub_006EA060(new BoundHandlerA(DAT_00811D84), DAT_00811D84->GetKey());
+    DAT_0085CE58->sub_006EA060(new BoundHandlerA(DAT_00811D8C), DAT_00811D8C->GetKey());
+    DAT_0085CE58->sub_006EA060(new BoundHandlerA(DAT_00811D90), DAT_00811D90->GetKey());
+    DAT_0085CE58->sub_006EA060(new BoundHandlerA(DAT_00811D94), DAT_00811D94->GetKey());
+    DAT_0085CE58->sub_006EA060(new BoundHandlerA(DAT_00811D9C), DAT_00811D9C->GetKey());
+    DAT_0085CE58->sub_006EA060(new BoundHandlerA(DAT_00811D98), DAT_00811D98->GetKey());
+    DAT_0085CE58->sub_006EA060(new BoundHandlerA(DAT_00811DA0), DAT_00811DA0->GetKey());
+    DAT_0085CE58->sub_006EA060(new BoundHandlerA(DAT_00811D80), DAT_00811D80->GetKey());
+    // The one handler of the second bound kind.
+    DAT_0085CE58->sub_006EA060(new BoundHandlerB(DAT_00811D78), DAT_00811D78->GetKey());
+    // The one handler with no target; only the key comes from DAT_00811DA8.
+    DAT_0085CE58->sub_006EA060(new UnboundHandler(), DAT_00811DA8->GetKey());
+    DAT_0085CE58->sub_006EA060(new BoundHandlerA(DAT_00811DAC), DAT_00811DAC->GetKey());
+    DAT_0085CE58->sub_006EA060(new BoundHandlerA(DAT_00811D7C), DAT_00811D7C->GetKey());
+}
+
 // [TODO] 0x00482F70 om::EntityType<SoundDialogueText>::vfunc_01 (139 B)
 // ============================================================================
 // [VERIFIED] SoundDialogueText::vfunc_12 (0x00483000, 6 B)
@@ -375051,7 +375232,136 @@ int Class_0067E810::sub_0067E810()
 // [TODO] 0x0067E850 sub_0067E850 (94 B)
 // [TODO] 0x0067E8B0 sub_0067E8B0 (45 B)
 // [TODO] 0x0067E8E0 sub_0067E8E0 (59 B)
-// [TODO] 0x0067E920 sub_0067E920 (501 B)
+// ============================================================================
+// [VERIFIED] sub_0067E920 (0x0067E920, 501 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4 | 1 external relocation(s) unchecked
+// ============================================================================
+// sub_0067E920 (PC 0x0067E920, 501 bytes)
+// Constructor: builds the base, asks the global factory for a ref-counted
+// object by name, then classifies the name into a type code.
+
+extern "C" int __cdecl strcmp(const char*, const char*);
+#pragma intrinsic(strcmp)
+
+struct RefCounted
+{
+    virtual void AddRef();
+};
+
+struct Factory
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual RefCounted* Create(const char* name, const char* arg2);
+};
+
+extern "C" Factory* DAT_0083167C;
+
+// Base class; its constructor is sub_006683F0.
+class Base_006683F0
+{
+public:
+    Base_006683F0();
+    virtual void vfunc_00();
+    int m_Field04; // +0x04
+    int m_Field08; // +0x08
+};
+
+class Class_0067E920 : public Base_006683F0
+{
+public:
+    Class_0067E920(const char* name, const char* arg2);
+
+    RefCounted* m_Object;       // +0x0C
+    int m_Field10;              // +0x10
+    bool m_Field14;             // +0x14
+    unsigned char m_Type;       // +0x15
+    unsigned char m_Flag0 : 1;  // +0x16
+    unsigned char m_Flag1 : 1;
+    unsigned char m_Flag2 : 1;
+    unsigned char m_Flag3 : 1;
+};
+
+Class_0067E920::Class_0067E920(const char* name, const char* arg2)
+    : m_Flag0(false), m_Flag1(false), m_Flag2(false), m_Flag3(false)
+{
+    m_Field10 = 0;
+    m_Field14 = false;
+    m_Type = 14;
+
+    m_Object = DAT_0083167C->Create(name, arg2);
+    m_Object->AddRef();
+
+    if (strcmp(name, "simple") == 0)                // DAT_00767724
+    {
+        m_Type = 0;
+    }
+    else if (strcmp(name, "cbvlit") == 0)           // DAT_007680E8
+    {
+        m_Type = 9;
+    }
+    else if (strcmp(name, "specular") == 0)         // DAT_007376F4
+    {
+        m_Type = 3;
+    }
+    else if (strcmp(name, "vehicle") == 0)          // DAT_007331B0
+    {
+        m_Type = 2;
+    }
+    else if (strcmp(name, "environment") == 0       // DAT_00745DF8 (11 chars)
+          || strcmp(name, "spheremap") == 0)        // DAT_00769C2C (9 chars)
+    {
+        m_Type = 1;
+    }
+    else if (strcmp(name, "character") == 0)        // DAT_0073E280 (9 chars)
+    {
+        m_Flag1 = true;
+        m_Type = 5;
+    }
+    else if (strcmp(name, "layered") == 0)          // DAT_00769BD0 (7 chars)
+    {
+        m_Type = 6;
+    }
+    else if (strcmp(name, "decal") == 0)            // DAT_00769C24
+    {
+        m_Type = 7;
+    }
+    else if (strcmp(name, "foam") == 0)             // DAT_00769C1C
+    {
+        m_Type = 8;
+    }
+    else if (strcmp(name, "nightlight") == 0)       // DAT_00769C10
+    {
+        m_Type = 11;
+    }
+    else if (strcmp(name, "shadowdecal") == 0)      // DAT_00769C04
+    {
+        m_Type = 10;
+    }
+    else if (strcmp(name, "untextured") == 0)       // DAT_00769BF8
+    {
+        m_Type = 12;
+    }
+    else if (strcmp(name, "vertexfade") == 0)       // DAT_007680BC
+    {
+        m_Type = 13;
+    }
+    else
+    {
+        m_Type = 14;
+    }
+}
+
 // ============================================================================
 // [VERIFIED] sub_0067EB20 (0x0067EB20, 32 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4

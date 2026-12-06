@@ -1,14 +1,14 @@
 {
   "schema": "scarface_progress_v1",
-  "updated_at": "2026-12-05 21:43:59",
+  "updated_at": "2026-12-05 22:36:33",
   "compiler": "Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86",
   "verified": {
-    "pc": 13210,
+    "pc": 13212,
     "xb": 13844,
     "proto": 12753,
     "ps2": 3793,
-    "total": 27054,
-    "bytes": 1283958,
+    "total": 27056,
+    "bytes": 1285632,
     "ps2_bytes": 36032,
     "stubs": 2221
   },
@@ -33,10 +33,10 @@
       "total": 3032
     },
     "named": {
-      "pc": 336,
+      "pc": 338,
       "xb": 2865,
       "proto": 2373,
-      "total": 3201
+      "total": 3203
     }
   },
   "described": {
@@ -58,28 +58,28 @@
     "10-19 B": 4178,
     "20-39 B": 9866,
     "40-79 B": 5987,
-    "80+ B": 3304
+    "80+ B": 3306
   },
   "contributors": {
-    "RRutherrfordd (Founder)": 37259,
+    "RRutherrfordd (Founder)": 37261,
     "NoahBPeterson": 6198,
     "lemiur": 122,
     "RRutherrford (Founder)": 21
   },
   "unattributed": 0,
   "queue": {
-    "pc": 10656,
+    "pc": 10654,
     "xb": 8504,
     "proto": 9081,
     "ps2": 20504,
-    "total": 19160,
+    "total": 19158,
     "tiers": {
       "TIER_1_QUICK": 180,
       "TIER_2_SMALL": 1102,
       "TIER_3_MEDIUM": 3618,
-      "TIER_4_LARGE": 14260
+      "TIER_4_LARGE": 14258
     },
-    "bytes": 4808092,
+    "bytes": 4806418,
     "stubs": 88
   },
   "good_first": [
@@ -89,7 +89,7 @@
       "va": "0x00098BE0",
       "symbol": "sub_00098BE0",
       "size": 6,
-      "why": "matching it also matches its 4 look-alikes",
+      "why": "matching it also matches its 5 look-alikes",
       "kind": "group"
     },
     {
@@ -152,7 +152,7 @@
       "va": "0x0015C6C0",
       "symbol": "sub_0015C6C0",
       "size": 10,
-      "why": "matching it also matches its 3 look-alikes",
+      "why": "matching it also matches its 5 look-alikes",
       "kind": "group"
     },
     {
@@ -175,9 +175,9 @@
     }
   ],
   "pc_game": {
-    "verified": 13210,
+    "verified": 13212,
     "functions": 23866,
-    "verified_bytes": 591749,
+    "verified_bytes": 593423,
     "bytes": 3106391,
     "described": 2435,
     "readable": 184

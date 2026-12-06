@@ -48107,6 +48107,16 @@
       "name": "Destructor",
       "by": "RRutherrfordd (Founder)",
       "why": "it stamps three vtable pointers in a row (0x769268, 0x76923C, 0x76922C) into `[this]`, freeing or releasing members between each one, which is the shape of an inlined derived-to-base destructor chain. (suggested by claude-fable-5-2)"
+    },
+    "pc:0x00482AD0": {
+      "name": "RegisterEntriesAndHandlers",
+      "by": "RRutherrfordd (Founder)",
+      "why": "it makes ten (name, entry) registration calls and then adds thirteen newly created handler objects to the one registry object through the same member function (suggested by claude-fable-5-2)"
+    },
+    "pc:0x0067E920": {
+      "name": "Class_0067E920::Class_0067E920",
+      "by": "RRutherrfordd (Founder)",
+      "why": "it calls the base constructor sub_006683F0 on `this`, installs its own vtable, fills in the members and returns `this`, so it is this class's constructor taking (name, arg2). (suggested by claude-fable-5-2)"
     }
   },
   "members": {

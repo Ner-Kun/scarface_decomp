@@ -1,5 +1,44 @@
 [
   {
+    "time": "2026-12-05 22:38:30",
+    "user": "RRutherrfordd (Founder)",
+    "action": "NAMED",
+    "symbol": "Class_0067E920::Class_0067E920",
+    "va": "PC 0x0067E920",
+    "bytes": "sub_0067E920"
+  },
+  {
+    "time": "2026-12-05 22:37:15",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "sub_0067E920",
+    "va": "PC 0x0067E920",
+    "bytes": "501/501 B"
+  },
+  {
+    "time": "2026-12-05 22:31:09",
+    "user": "RRutherrfordd (Founder)",
+    "action": "REVISED",
+    "symbol": "sub_00482AD0",
+    "va": "PC 0x00482AD0"
+  },
+  {
+    "time": "2026-12-05 22:28:52",
+    "user": "RRutherrfordd (Founder)",
+    "action": "NAMED",
+    "symbol": "RegisterEntriesAndHandlers",
+    "va": "PC 0x00482AD0",
+    "bytes": "sub_00482AD0"
+  },
+  {
+    "time": "2026-12-05 22:27:29",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "sub_00482AD0",
+    "va": "PC 0x00482AD0",
+    "bytes": "1173/1173 B"
+  },
+  {
     "time": "2026-12-05 21:44:00",
     "user": "RRutherrfordd (Founder)",
     "action": "VERIFIED",
@@ -1940,45 +1979,5 @@
     "symbol": "BehaviourAnimPulse::vfunc_01",
     "va": "0x001C48B0",
     "bytes": "39/39 B"
-  },
-  {
-    "time": "2026-12-05 19:28:06",
-    "user": "RRutherrfordd (Founder)",
-    "action": "VERIFIED",
-    "symbol": "WeaponHUD::vfunc_44",
-    "va": "0x001C3170",
-    "bytes": "311/311 B"
-  },
-  {
-    "time": "2026-12-05 19:28:05",
-    "user": "RRutherrfordd (Founder)",
-    "action": "VERIFIED",
-    "symbol": "sub_001C2C00",
-    "va": "0x001C2C00",
-    "bytes": "264/264 B"
-  },
-  {
-    "time": "2026-12-05 19:28:04",
-    "user": "RRutherrfordd (Founder)",
-    "action": "VERIFIED",
-    "symbol": "ViceCopHUD::vfunc_00",
-    "va": "0x001C2310",
-    "bytes": "60/60 B"
-  },
-  {
-    "time": "2026-12-05 19:28:03",
-    "user": "RRutherrfordd (Founder)",
-    "action": "VERIFIED",
-    "symbol": "1 look-alike(s) of TeleportHUD::vfunc_00",
-    "va": "0x001C1C00",
-    "bytes": "same code, own addresses"
-  },
-  {
-    "time": "2026-12-05 19:28:02",
-    "user": "RRutherrfordd (Founder)",
-    "action": "VERIFIED",
-    "symbol": "TeleportHUD::vfunc_00",
-    "va": "0x001C1C00",
-    "bytes": "41/41 B"
   }
 ]
