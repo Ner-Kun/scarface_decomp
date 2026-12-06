@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/HUDNPCHealthMeter.cpp (2 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/HUDNPCHealthMeter.cpp (3 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 2 of 9 functions matched (22.22%). NOT COMPLETE YET.
-// The 7 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 3 of 9 functions matched (33.33%). NOT COMPLETE YET.
+// The 6 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -30,6 +30,202 @@ public:
 void* HUDNPCHealthMeter::vfunc_00()
 {
     return DAT_008292C8;
+}
+
+// ============================================================================
+// [VERIFIED] HUDNPCHealthMeter::vfunc_59 (0x005C72B0, 249 B)
+// By: RRutherrfordd (Founder) | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 2 external relocation(s) unchecked
+// ============================================================================
+// HUDNPCHealthMeter::vfunc_59 (PC 0x005C72B0, 249 bytes)
+// The PC build does not inline the allocation: the meter object is created with a
+// class operator new (OperatorNew) and a real constructor (0x005A24A0), which is
+// what produces the exception frame around the constructor call.
+
+extern "C" char DAT_0073A14C[];
+extern "C" char DAT_007543CC[];
+extern "C" int __cdecl sub_00438F20(int);
+extern "C" int __cdecl OperatorNew(int);       // 0x0043CE00, name given
+extern "C" void __cdecl OperatorDelete(int);   // 0x0043CE70, name given
+extern "C" int __cdecl sub_004C0D70(int, int, int);
+
+// The object sub_00438F20 returns for m_Field6C (named only for that: it is the
+// result of the lookup). Only slots 34 and 36 are used here; each is handed two
+// addresses inside this HUD object, so the parameters are plain pointers.
+struct LookedUpObject
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34(void* out0, void* out1);   // vtable +0x88
+    virtual void vfunc_35();
+    virtual void vfunc_36(void* out0, void* out1);   // vtable +0x90
+};
+
+// 44-byte object created here; its constructor is the function at 0x005A24A0.
+struct MeterObject
+{
+    MeterObject();                       // 0x005A24A0
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10(int);              // vtable +0x28
+    virtual void vfunc_11(int, int, int);    // vtable +0x2C
+    virtual void vfunc_12(int, int);         // vtable +0x30
+    void sub_00703300(int);
+
+    // Class-level allocation, so that `new MeterObject` goes through the game's allocator.
+    static void* operator new(unsigned int size)
+    {
+        return (void*)OperatorNew((int)size);
+    }
+    static void operator delete(void* ptr)
+    {
+        OperatorDelete((int)ptr);
+    }
+
+    char m_pad04[0x28];
+};
+
+class HUDNPCHealthMeter
+{
+public:
+    virtual void* vfunc_00();                        // signature as in the matched vfunc_00
+    virtual HUDNPCHealthMeter* vfunc_01(int a1);     // signature as in the matched vfunc_01
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual void vfunc_44();
+    virtual void vfunc_45();
+    virtual void vfunc_46();
+    virtual void vfunc_47();
+    virtual void vfunc_48();
+    virtual void vfunc_49();
+    virtual void vfunc_50();
+    virtual void vfunc_51();
+    virtual void vfunc_52();
+    virtual void vfunc_53();
+    virtual void vfunc_54();
+    virtual void vfunc_55();
+    virtual void vfunc_56();
+    virtual void vfunc_57();
+    virtual void vfunc_58();
+    virtual void vfunc_59();
+    char m_pad04[0x64];
+    MeterObject* m_Meter; // +0x68  named for what is stored: the MeterObject created in vfunc_59
+    int m_Field6C; // +0x6C  key given to sub_00438F20 and first argument of the meter's slot 12
+    char m_pad70[0x18];
+    int m_Field88; // +0x88  argument of the meter's slot 10
+    int m_Field8C; // +0x8C  first argument of the meter's slot 11
+    int m_Field90; // +0x90  second argument of the meter's slot 11
+    int m_Field94; // +0x94  third argument of the meter's slot 11
+    char m_pad98[0x4];
+    int m_Field9C; // +0x9C  middle argument of sub_004C0D70
+    char m_padA0[0x18];
+    // Four 2-byte slots, filled in by the looked-up object. Only their addresses are
+    // taken here, so the 2-byte size comes from the spacing alone and the element
+    // type is unknown.
+    char m_FieldB8[2]; // +0xB8  first output of slot 34
+    char m_FieldBA[2]; // +0xBA  second output of slot 34
+    char m_FieldBC[2]; // +0xBC  first output of slot 36
+    char m_FieldBE[2]; // +0xBE  second output of slot 36
+};
+
+void HUDNPCHealthMeter::vfunc_59()
+{
+    LookedUpObject* lookedUp;
+    MeterObject* meter;
+
+    // If the lookup finds an object, let it fill in the two pairs at +0xB8 and +0xBC.
+    lookedUp = (LookedUpObject*)sub_00438F20(m_Field6C);
+    if (lookedUp) {
+        lookedUp->vfunc_34(m_FieldB8, m_FieldBA);
+        lookedUp->vfunc_36(m_FieldBC, m_FieldBE);
+    }
+
+    // Create the meter object, configure it from this object's fields, and keep it.
+    meter = new MeterObject;
+    meter->vfunc_12(m_Field6C, sub_004C0D70((int)DAT_0073A14C, m_Field9C, (int)DAT_007543CC));
+    meter->sub_00703300(1);
+    meter->vfunc_11(m_Field8C, m_Field90, m_Field94);
+    meter->vfunc_10(m_Field88);
+    m_Meter = meter;
 }
 
 // ============================================================================

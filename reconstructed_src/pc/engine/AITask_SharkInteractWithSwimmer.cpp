@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AITask_SharkInteractWithSwimmer.cpp (9 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AITask_SharkInteractWithSwimmer.cpp (10 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 9 of 11 functions matched (81.82%). NOT COMPLETE YET.
-// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 10 of 11 functions matched (90.91%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -233,6 +233,112 @@ void Class_00512AD0::sub_00512AD0(int* first, int* second)
 {
     *first = 0x41200000;
     *second = 0x40A00000;
+}
+
+// ============================================================================
+// [VERIFIED] AITask_SharkInteractWithSwimmer::vfunc_49 (0x00512E00, 168 B)
+// By: RRutherrfordd (Founder) | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4 | 9 external relocation(s) unchecked
+// ============================================================================
+// AITask_SharkInteractWithSwimmer::vfunc_49 (0x00512E00, 168 bytes, PC)
+//
+// Fetches two values, each once only, and hands both to the member object
+// at +0x64. Each value is a function-local static initialised from
+// sub_004920B0 on a data blob.
+// The PC build keeps the guarded static-local initialisers (hence the
+// exception frame and the guard bits at 0x823864); the Xbox build had them
+// flattened.
+
+// The object embedded in the task at +0x64.
+// The name "Timer" rests only on the note on the sibling vfunc_48 ("its
+// timer at +0x64 says it is done"); nothing in this function confirms it.
+struct Timer
+{
+    // Takes the two looked-up values. What it does with them is not visible
+    // here, so it keeps its address name.
+    void sub_00401460(int, int);
+};
+
+// Two data blobs used as the first argument of sub_004920B0. Their contents
+// are not visible here, so they keep their address names.
+extern "C" char DAT_0073FDF0[];
+extern "C" char DAT_0073FE10[];
+
+// Turns a data blob (plus a 0) into an int. What the int means is not shown
+// here, so it keeps its address name.
+// C++ linkage on purpose: under /EHsc an extern "C" function is assumed not to
+// throw, and the EH states around the static initialisers would disappear.
+int __cdecl sub_004920B0(const char*, int);
+
+class AITask_SharkInteractWithSwimmer
+{
+public:
+    virtual void vfunc_00();
+    // Signature as in the matched vfunc_01 (the scalar deleting destructor slot).
+    virtual AITask_SharkInteractWithSwimmer* vfunc_01(int a1);
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual int vfunc_40();   // returns int, as in the matched vfunc_40
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual int vfunc_44();   // returns int, as declared in the matched vfunc_40 unit
+    virtual void vfunc_45();
+    virtual void vfunc_46();
+    virtual void vfunc_47();
+    virtual void vfunc_48();
+    virtual void vfunc_49();
+
+    // +0x04..+0x63: not touched by this function. The matched vfunc_40 names
+    // two ints inside this range: m_Field4C (+0x4C) and m_Field58 (+0x58).
+    char m_pad04[0x60];
+    Timer m_timer; // +0x64, "timer" per the vfunc_48 note (see struct Timer)
+};
+
+void AITask_SharkInteractWithSwimmer::vfunc_49()
+{
+    // Each value is looked up on the first call only (guard bits 1 and 2).
+    // They are named for their argument position because their meaning is
+    // not shown.
+    static int s_firstArg = sub_004920B0(DAT_0073FE10, 0);
+    static int s_secondArg = sub_004920B0(DAT_0073FDF0, 0);
+
+    m_timer.sub_00401460(s_firstArg, s_secondArg);
 }
 
 // ============================================================================

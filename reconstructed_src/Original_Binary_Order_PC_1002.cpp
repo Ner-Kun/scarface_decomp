@@ -1,8 +1,8 @@
 // ============================================================================
 // SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, every function in address order
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 13,212 of 23,866 functions matched (55.36%). NOT COMPLETE YET.
-// The 10,654 still to do are listed in their place below as "// [TODO] address name (size)"
+// PROGRESS: 13,251 of 23,866 functions matched (55.52%). NOT COMPLETE YET.
+// The 10,615 still to do are listed in their place below as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -4680,7 +4680,45 @@ int __cdecl sub_0040A740(int a1)
     return a1;
 }
 
-// [TODO] 0x0040A750 sub_0040A750 (229 B)
+// ============================================================================
+// [VERIFIED] sub_0040A750 (0x0040A750, 229 B)
+// By: RRutherrfordd (Founder) | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4 | 13 external relocation(s) unchecked
+// ============================================================================
+// sub_0040A750: checks whether the argument equals one of three values that
+// are computed once from fixed strings and cached in function-local statics.
+// The PC build keeps an exception frame around each static initialiser,
+// so the callee must be a C++ function (it may throw), not extern "C".
+
+// The three fixed strings handed to sub_006683B0. Their contents are not
+// visible from this function, so they keep their address-based names.
+extern "C" char DAT_0072F5A8[];
+extern "C" char DAT_0072F9A4[];
+extern "C" char DAT_0072F9AC[];
+
+// Turns a string into an int. That is all this caller shows (it could be a
+// hash or a lookup), so the stand-in name is left as it is.
+int __cdecl sub_006683B0(const char* name);
+
+// value: the argument, named only for its use: it is compared against the
+// three cached ints.
+int __cdecl sub_0040A750(int value)
+{
+    // Initialised on the first call, guarded by bits 1, 2 and 4 of a shared flag.
+    static int s_key0 = sub_006683B0(DAT_0072F5A8);
+    static int s_key1 = sub_006683B0(DAT_0072F9AC);
+    static int s_key2 = sub_006683B0(DAT_0072F9A4);
+
+    // Equivalent to: value == s_key0 || value == s_key1 || value == s_key2.
+    // The goto form is kept so the branch layout stays the same.
+    if (value != s_key0) {
+        if (value == s_key1) goto L_match;
+        if (value == s_key2) goto L_match;
+        return 0;
+    }
+L_match:
+    return 1;
+}
+
 // [TODO] 0x0040A840 sub_0040A840 (93 B)
 // [TODO] 0x0040A8A0 sub_0040A8A0 (97 B)
 // ============================================================================
@@ -8807,7 +8845,74 @@ DistanceToTargetCondition* DistanceToTargetCondition::vfunc_03(int a1)
 }
 
 // [TODO] 0x004102A0 DistanceToTargetCondition::vfunc_15 (368 B)
-// [TODO] 0x00410410 sub_00410410 (160 B)
+// ============================================================================
+// [VERIFIED] sub_00410410 (0x00410410, 160 B)
+// By: RRutherrfordd (Founder) | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4 | 1 external relocation(s) unchecked
+// ============================================================================
+// sub_00410410: first-use initialisation guarded by a use count.
+// When the count is zero, a 20-byte object derived from fight::ParamValueEnum
+// is allocated, constructed and handed to sub_006436B0; the count is then
+// bumped.  The PC build keeps an exception frame around the allocation so the
+// memory can be released if construction throws.
+
+extern "C" char DAT_007303A8[];   // written to offset 0 right after the base constructor: the derived vtable
+extern "C" char DAT_007303D0[];   // argument passed to the fight::ParamValueEnum constructor
+extern "C" char DAT_007B9104[];   // stored at offset 8 of the new object
+extern "C" char DAT_007FD454[];   // first argument of sub_006436B0
+extern "C" int  DAT_007FD458;     // tested for zero, then incremented: a use count
+extern "C" char sub_006484B0[];   // code address stored at offset 0x10 of the new object
+extern "C" int __cdecl OperatorNew(int);             // name given: the allocator
+int __cdecl sub_006436B0(int, int, int);             // receives DAT_007FD454, the address of the object pointer, and 1
+
+namespace fight
+{
+    // Class name and constructor come from the given symbol
+    // ??0ParamValueEnum@fight@@QAE@H@Z.
+    struct ParamValueEnum
+    {
+        char* m_vtable;           // overwritten by the derived constructor with DAT_007303A8
+        int   m_Field04;
+
+        ParamValueEnum(int);
+    };
+}
+
+// Only its base class is known, so the name just says "derived from
+// fight::ParamValueEnum"; its real name is not visible here.
+struct DerivedParamValueEnum : fight::ParamValueEnum
+{
+    char* m_Field08;
+    int   m_Field0C;
+    char* m_callback;             // holds a code address (sub_006484B0)
+
+    static void* operator new(unsigned int size)
+    {
+        return (void*)OperatorNew((int)size);
+    }
+    static void operator delete(void* ptr);
+
+    // Parameter names only mirror the members they are stored into.
+    DerivedParamValueEnum(char* field08, int field0C, char* callback)
+        : fight::ParamValueEnum((int)DAT_007303D0)
+    {
+        m_vtable   = DAT_007303A8;
+        m_Field08  = field08;
+        m_Field0C  = field0C;
+        m_callback = callback;
+    }
+};
+
+void __cdecl sub_00410410(void)
+{
+    if (DAT_007FD458 == 0) {
+        // First use: build the object and pass it on by address.
+        DerivedParamValueEnum* newObject =
+            new DerivedParamValueEnum(DAT_007B9104, 6, sub_006484B0);
+        sub_006436B0((int)DAT_007FD454, (int)&newObject, 1);
+    }
+    DAT_007FD458 += 1;
+}
+
 // ============================================================================
 // [VERIFIED] WeaponGroupCondition::vfunc_03 (0x004104B0, 30 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -42230,7 +42335,74 @@ void Function1_bool__char__::vfunc_00(int a1, int a2)
 
 }
 
-// [TODO] 0x0043AB50 ConcreteClassRep<FEObject>::vfunc_02 (89 B)
+// ============================================================================
+// [VERIFIED] ConcreteClassRep<FEObject>::vfunc_02 (0x0043AB50, 89 B)
+// By: RRutherrfordd (Founder) | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// ConcreteClassRep<FEObject>::vfunc_02 (0x0043AB50, 89 bytes)
+// Names and types are guesses taken from the disassembly. Calls and globals use their real addresses.
+//
+// What the code shows:
+//   1. sub_00492600 is called with two globals read from memory.
+//   2. The address of DAT_0080F3E0 is stored into DAT_0080C2F8.
+//   3. A 16-byte block is requested from sub_0043CE20; if that succeeds,
+//      sub_0043AAC0 is run on it with the address of sub_00438D90.
+//   4. The result (or 0) goes to sub_00491A30 with two data addresses
+//      (DAT_0072FC64 is passed twice) and two constants 2.
+// The purpose of the callees and globals cannot be read from this function,
+// so they keep their address-based stand-in names.
+
+// Stand-in type for the 16-byte block (kept as "Object", as in vfunc_01).
+struct Object
+{
+    // Runs on the freshly obtained block with a code address; its return value
+    // is used as the finished object, i.e. it behaves like a constructor.
+    // Purpose unknown, so the address name stays.
+    int sub_0043AAC0(int);
+};
+
+extern "C" char DAT_0072FC64[];
+extern "C" char DAT_007BE114[];
+extern "C" int DAT_0080C2F4;
+extern "C" int DAT_0080C2F8;
+extern "C" char DAT_0080F3E0[];
+extern "C" int DAT_0080F400;
+extern "C" char sub_00438D90[];   // only its address is taken (pushed at +2C)
+// First parameter named "size": here it is 16 and the result is then initialised
+// as an object; in vfunc_01 it is 40 for an object whose fields reach +36.
+// The meaning of the second parameter is not visible (4 here, m_Field28 in vfunc_01).
+extern "C" int __cdecl sub_0043CE20(int size, int);
+extern "C" void __cdecl sub_00492600(int, int);
+extern "C" void __cdecl sub_00491A30(int, int, int, int, int, int);
+
+class FEObject;
+
+template <class T0> class ConcreteClassRep
+{
+public:
+    virtual void vfunc_00();
+    virtual int vfunc_01();
+    virtual void vfunc_02();
+    char m_pad04[0x24];
+    char m_Field28; // +0x28 (not used here; name kept from vfunc_01)
+};
+
+template <> void ConcreteClassRep<FEObject>::vfunc_02()
+{
+    // "block": the raw 16-byte result of sub_0043CE20, null-checked before use.
+    Object* block;
+    int creator;
+
+    sub_00492600(DAT_0080F400, DAT_0080C2F4);
+    DAT_0080C2F8 = (int)DAT_0080F3E0;
+
+    // Allocate-then-initialise: skipped when the allocation returns null.
+    block = (Object*)sub_0043CE20(16, 4);
+    creator = block ? block->sub_0043AAC0((int)sub_00438D90) : 0;
+
+    sub_00491A30((int)DAT_007BE114, (int)DAT_0072FC64, creator, (int)DAT_0072FC64, 2, 2);
+}
+
 // [TODO] 0x0043ABB0 sub_0043ABB0 (33 B)
 // [TODO] 0x0043ABE0 sub_0043ABE0 (239 B)
 // [TODO] 0x0043ACD0 sub_0043ACD0 (83 B)
@@ -51130,7 +51302,48 @@ void Class_00443E60::sub_00443E60()
     sub_00489B70(0, (int)DAT_0080EEA0, m_Field10, 0);
 }
 
-// [TODO] 0x00443E90 sub_00443E90 (139 B)
+// ============================================================================
+// [VERIFIED] sub_00443E90 (0x00443E90, 139 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// sub_00443E90: allocates a 16-byte object from pool/heap 3, initialises it,
+// then creates two more heap/pool objects if they do not exist yet.
+
+struct Object
+{
+    // Initialiser (constructor-like): returns the object itself.
+    Object* sub_00443B30(int, int);
+};
+
+extern "C" char DAT_00736EB0[];
+extern "C" char DAT_00736EC8[];
+extern "C" Object* DAT_0080EE94;
+extern "C" int DAT_0080EE98;
+extern "C" int DAT_0080EE9C;
+extern "C" int __cdecl sub_0043CE20(int, int);
+extern "C" void __cdecl sub_004457C0(void);
+extern "C" void __cdecl sub_006DCA60(int, int, int, int, int, int, int, int);
+
+bool __cdecl sub_00443E90(void)
+{
+    Object* object;
+
+    object = (Object*)sub_0043CE20(16, 3);
+    if (object) {
+        DAT_0080EE94 = object->sub_00443B30(3, 4096);
+    } else {
+        DAT_0080EE94 = 0;
+    }
+    sub_004457C0();
+    if (!DAT_0080EE98) {
+        sub_006DCA60((int)&DAT_0080EE98, 16, 4032, 0, 3, (int)DAT_00736EC8, 4, 0);
+    }
+    if (!DAT_0080EE9C) {
+        sub_006DCA60((int)&DAT_0080EE9C, 16, 1536, 0, 3, (int)DAT_00736EB0, 4, 0);
+    }
+    return true;
+}
+
 // [TODO] 0x00443F20 sub_00443F20 (33 B)
 // [TODO] 0x00443F50 sub_00443F50 (475 B)
 // [TODO] 0x00444130 sub_00444130 (204 B)
@@ -55927,7 +56140,54 @@ StreamedTemplate* StreamedTemplate::vfunc_01(int a1)
 // [TODO] 0x00448060 sub_00448060 (172 B)
 // [TODO] 0x00448110 sub_00448110 (55 B)
 // [TODO] 0x00448150 sub_00448150 (107 B)
-// [TODO] 0x004481C0 sub_004481C0 (175 B)
+// ============================================================================
+// [VERIFIED] sub_004481C0 (0x004481C0, 175 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// sub_004481C0: compares the incoming name against six known strings and
+// stores the index (0..5) of the first case-insensitive match in DAT_0080F86C.
+// The compare goes through the CRT DLL import slot of _strcmpi (0x0072F244).
+
+extern "C" char DAT_007372AC[];
+extern "C" char DAT_007372D0[];
+extern "C" char DAT_007372E8[];
+extern "C" char DAT_00737304[];
+extern "C" char DAT_0073731C[];
+extern "C" char DAT_00737338[];
+extern "C" int DAT_0080F86C;
+
+extern "C" __declspec(dllimport) int __cdecl _strcmpi(const char *, const char *);
+
+void __cdecl sub_004481C0(const char *name)
+{
+    int result;
+
+    result = _strcmpi(name, DAT_00737338);
+    if (!result) {
+        DAT_0080F86C = result;
+        return;
+    }
+    if (!_strcmpi(name, DAT_0073731C)) {
+        DAT_0080F86C = 1;
+        return;
+    }
+    if (!_strcmpi(name, DAT_00737304)) {
+        DAT_0080F86C = 2;
+        return;
+    }
+    if (!_strcmpi(name, DAT_007372E8)) {
+        DAT_0080F86C = 3;
+        return;
+    }
+    if (!_strcmpi(name, DAT_007372D0)) {
+        DAT_0080F86C = 4;
+        return;
+    }
+    if (!_strcmpi(name, DAT_007372AC)) {
+        DAT_0080F86C = 5;
+    }
+}
+
 // ============================================================================
 // [VERIFIED] sub_00448270 (0x00448270, 6 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -60782,7 +61042,249 @@ void Class_0045B0C0::sub_0045B0C0()
 // [TODO] 0x0045B110 sub_0045B110 (237 B)
 // [TODO] 0x0045B200 sub_0045B200 (53 B)
 // [TODO] 0x0045B240 sub_0045B240 (847 B)
-// [TODO] 0x0045B590 sub_0045B590 (723 B)
+// ============================================================================
+// [VERIFIED] sub_0045B590 (0x0045B590, 723 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// sub_0045B590 (PC 0x0045B590)
+// Draws four lists of render items in turn, changing render states between
+// them, then finishes with a closing step.
+
+// Object handed back by RenderDevice::Vfunc64; only the slots used here are known.
+struct RenderStateBlock {
+    virtual void Vfunc00(); virtual void Vfunc01(); virtual void Vfunc02(); virtual void Vfunc03();
+    virtual void Vfunc04(); virtual void Vfunc05(); virtual void Vfunc06(); virtual void Vfunc07();
+    virtual void Vfunc08(); virtual void Vfunc09(); virtual void Vfunc0A(); virtual void Vfunc0B();
+    virtual void Vfunc0C(); virtual void Vfunc0D(); virtual void Vfunc0E(); virtual void Vfunc0F();
+    virtual void Vfunc10(); virtual void Vfunc11(); virtual void Vfunc12(); virtual void Vfunc13();
+    virtual void Vfunc14(); virtual void Vfunc15(); virtual void Vfunc16(); virtual void Vfunc17();
+    virtual void Vfunc18(); virtual void Vfunc19(); virtual void Vfunc1A(); virtual void Vfunc1B();
+    virtual void Vfunc1C(); virtual void Vfunc1D(); virtual void Vfunc1E(); virtual void Vfunc1F();
+    virtual void Vfunc20(); virtual void Vfunc21(); virtual void Vfunc22(); virtual void Vfunc23();
+    virtual void Vfunc24(); virtual void Vfunc25(); virtual void Vfunc26();
+    virtual void Vfunc27();     // +0x9C  called before the first list
+    virtual void Vfunc28();     // +0xA0  called after the first list
+    virtual void Vfunc29();     // +0xA4  called before the last list
+    virtual void Vfunc2A();     // +0xA8  called after the last list
+    virtual void Vfunc2B();
+    virtual void Vfunc2C();
+    virtual void Vfunc2D();     // +0xB4  called before the two middle lists
+    virtual void Vfunc2E();     // +0xB8  called after the two middle lists
+};
+
+// Global render device / context at DAT_00831684.
+struct RenderDevice {
+    virtual void Vfunc00(); virtual void Vfunc01(); virtual void Vfunc02(); virtual void Vfunc03();
+    virtual void Vfunc04(); virtual void Vfunc05(); virtual void Vfunc06(); virtual void Vfunc07();
+    virtual void Vfunc08(); virtual void Vfunc09(); virtual void Vfunc0A(); virtual void Vfunc0B();
+    virtual void Vfunc0C(); virtual void Vfunc0D(); virtual void Vfunc0E(); virtual void Vfunc0F();
+    virtual void Vfunc10(); virtual void Vfunc11(); virtual void Vfunc12(); virtual void Vfunc13();
+    virtual void Vfunc14(); virtual void Vfunc15(); virtual void Vfunc16(); virtual void Vfunc17();
+    virtual void Vfunc18(); virtual void Vfunc19(); virtual void Vfunc1A(); virtual void Vfunc1B();
+    virtual void Vfunc1C(); virtual void Vfunc1D(); virtual void Vfunc1E(); virtual void Vfunc1F();
+    virtual void Vfunc20(); virtual void Vfunc21(); virtual void Vfunc22(); virtual void Vfunc23();
+    virtual void Vfunc24(); virtual void Vfunc25(); virtual void Vfunc26(); virtual void Vfunc27();
+    virtual void Vfunc28(); virtual void Vfunc29(); virtual void Vfunc2A(); virtual void Vfunc2B();
+    virtual void Vfunc2C(); virtual void Vfunc2D(); virtual void Vfunc2E(); virtual void Vfunc2F();
+    virtual void Vfunc30(); virtual void Vfunc31(); virtual void Vfunc32(); virtual void Vfunc33();
+    virtual void Vfunc34(); virtual void Vfunc35(); virtual void Vfunc36(); virtual void Vfunc37();
+    virtual void Vfunc38(); virtual void Vfunc39(); virtual void Vfunc3A(); virtual void Vfunc3B();
+    virtual void Vfunc3C(); virtual void Vfunc3D(); virtual void Vfunc3E(); virtual void Vfunc3F();
+    virtual void Vfunc40(); virtual void Vfunc41(); virtual void Vfunc42(); virtual void Vfunc43();
+    virtual void Vfunc44(); virtual void Vfunc45(); virtual void Vfunc46(); virtual void Vfunc47();
+    virtual void Vfunc48(); virtual void Vfunc49(); virtual void Vfunc4A(); virtual void Vfunc4B();
+    virtual void Vfunc4C(); virtual void Vfunc4D(); virtual void Vfunc4E(); virtual void Vfunc4F();
+    virtual void Vfunc50(); virtual void Vfunc51(); virtual void Vfunc52(); virtual void Vfunc53();
+    virtual void Vfunc54(); virtual void Vfunc55();
+    virtual void Vfunc56(int enable);               // +0x158
+    virtual void Vfunc57(); virtual void Vfunc58(); virtual void Vfunc59(); virtual void Vfunc5A();
+    virtual void Vfunc5B(); virtual void Vfunc5C(); virtual void Vfunc5D(); virtual void Vfunc5E();
+    virtual void Vfunc5F(); virtual void Vfunc60(); virtual void Vfunc61(); virtual void Vfunc62();
+    virtual void Vfunc63();
+    virtual RenderStateBlock* Vfunc64(int id);      // +0x190
+};
+
+// Object reached through DAT_00831688; brackets every item draw with a
+// push / set / pop of the item's matrix.
+struct MatrixStack {
+    virtual void Vfunc00(); virtual void Vfunc01(); virtual void Vfunc02(); virtual void Vfunc03();
+    virtual void Vfunc04(); virtual void Vfunc05(); virtual void Vfunc06(); virtual void Vfunc07();
+    virtual void Vfunc08(); virtual void Vfunc09(); virtual void Vfunc0A(); virtual void Vfunc0B();
+    virtual void Vfunc0C(); virtual void Vfunc0D(); virtual void Vfunc0E(); virtual void Vfunc0F();
+    virtual void Vfunc10();
+    virtual void PushMatrix(int which);                 // +0x44
+    virtual void PopMatrix(int which);                  // +0x48
+    virtual void Vfunc13(int which, void* matrix);      // +0x4C
+};
+
+struct Drawable {
+    virtual void Vfunc00(); virtual void Vfunc01(); virtual void Vfunc02(); virtual void Vfunc03();
+    virtual void Vfunc04(); virtual void Vfunc05(); virtual void Vfunc06(); virtual void Vfunc07();
+    virtual void Draw();                                // +0x20
+};
+
+struct RenderNode {
+    RenderNode* m_Next;         // +0x00
+    int         m_Field04;      // +0x04
+    char        m_Matrix[0x48]; // +0x08
+    Drawable**  m_Item;         // +0x50
+};
+
+struct RenderLists {
+    char        m_Pad00[0x24];
+    RenderNode* m_List24;       // +0x24
+    char        m_Pad28[0x08];
+    RenderNode* m_List30;       // +0x30
+    char        m_Pad34[0x98];
+    RenderNode* m_ListCC;       // +0xCC
+    char        m_PadD0[0x08];
+    RenderNode* m_ListD8;       // +0xD8
+};
+
+struct Renderer {
+    char         m_Pad00[0x30];
+    RenderLists* m_Lists;       // +0x30
+};
+
+struct C_0046B930 { void sub_0046B930(unsigned int); };
+struct C_0003f1b0 { int sub_00459910(unsigned int, unsigned int); };
+struct C_0003ffa0 { bool sub_0045B110(unsigned int, unsigned int, unsigned int); };
+
+struct Unk008111D0 {
+    char        m_Pad00[0x1c];
+    C_0046B930* m_Field1C;      // +0x1C
+};
+
+extern "C" Unk008111D0*  DAT_008111D0;
+extern "C" RenderDevice* DAT_00831684;
+extern "C" MatrixStack** DAT_00831688;
+extern "C" void* __cdecl sub_00461AD0(...);
+
+extern "C" void __fastcall sub_0045B590(Renderer* self, int unused)
+{
+    RenderStateBlock* state1;
+    RenderStateBlock* state1This;
+    void* spillB;               // stack slot shared by state1 and the later contexts
+    Drawable** itemRef1;
+    Drawable* item1;
+    char* matrix1;
+    Drawable** itemRef2;
+    Drawable* item2;
+    char* matrix2;
+    Drawable** itemRef3;
+    Drawable* item3;
+    char* matrix3;
+    RenderStateBlock* state4;
+    RenderStateBlock* state4This;
+    Drawable** itemRef4;
+    Drawable* item4;
+    char* matrix4;
+
+    DAT_008111D0->m_Field1C->sub_0046B930((unsigned int)1);
+
+    // ---- first list -------------------------------------------------------
+    void* context1 = sub_00461AD0();
+    RenderNode* node1 = self->m_Lists->m_List24;
+    void* spillA = context1;    // stack slot shared by context1 and the later state blocks
+    if (node1 != 0) {
+        state1 = DAT_00831684->Vfunc64(267);
+        state1This = state1;
+        spillB = state1;
+        state1This->Vfunc27();
+        do {
+            itemRef1 = node1->m_Item;
+            item1 = *itemRef1;
+            matrix1 = node1->m_Matrix;
+            if (((C_0003ffa0*)self)->sub_0045B110((unsigned int)spillA, (unsigned int)itemRef1, (unsigned int)matrix1)) {
+                (*DAT_00831688)->PushMatrix(0);
+                (*DAT_00831688)->Vfunc13(0, matrix1);
+                item1->Draw();
+                (*DAT_00831688)->PopMatrix(0);
+            }
+            node1 = node1->m_Next;
+        } while (node1 != 0);
+        ((RenderStateBlock*)spillB)->Vfunc28();
+    }
+
+    // ---- second list ------------------------------------------------------
+    RenderStateBlock* state2 = DAT_00831684->Vfunc64(267);
+    RenderStateBlock* state2This = state2;
+    spillA = state2;
+    state2This->Vfunc2D();
+    void* context2 = sub_00461AD0();
+    RenderNode* node2 = self->m_Lists->m_ListCC;
+    spillB = context2;
+    if (node2 != 0) {
+        DAT_00831684->Vfunc64(267);
+        do {
+            itemRef2 = node2->m_Item;
+            item2 = *itemRef2;
+            matrix2 = node2->m_Matrix;
+            if (((C_0003ffa0*)self)->sub_0045B110((unsigned int)spillB, (unsigned int)itemRef2, (unsigned int)matrix2)) {
+                (*DAT_00831688)->PushMatrix(0);
+                (*DAT_00831688)->Vfunc13(0, matrix2);
+                item2->Draw();
+                (*DAT_00831688)->PopMatrix(0);
+            }
+            node2 = node2->m_Next;
+        } while (node2 != 0);
+        state2 = (RenderStateBlock*)spillA;
+    }
+
+    // ---- third list -------------------------------------------------------
+    DAT_00831684->Vfunc56(0);
+    void* context3 = sub_00461AD0();
+    RenderNode* node3 = self->m_Lists->m_ListD8;
+    spillB = context3;
+    if (node3 != 0) {
+        DAT_00831684->Vfunc64(267);
+        do {
+            itemRef3 = node3->m_Item;
+            item3 = *itemRef3;
+            matrix3 = node3->m_Matrix;
+            if (((C_0003ffa0*)self)->sub_0045B110((unsigned int)spillB, (unsigned int)itemRef3, (unsigned int)matrix3)) {
+                (*DAT_00831688)->PushMatrix(0);
+                (*DAT_00831688)->Vfunc13(0, matrix3);
+                item3->Draw();
+                (*DAT_00831688)->PopMatrix(0);
+            }
+            node3 = node3->m_Next;
+        } while (node3 != 0);
+        state2 = (RenderStateBlock*)spillA;
+    }
+    DAT_00831684->Vfunc56(1);
+    state2->Vfunc2E();
+
+    // ---- fourth list ------------------------------------------------------
+    DAT_00831684->Vfunc56(0);
+    void* context4 = sub_00461AD0();
+    RenderNode* node4 = self->m_Lists->m_List30;
+    spillB = context4;
+    if (node4 != 0) {
+        state4 = DAT_00831684->Vfunc64(267);
+        state4This = state4;
+        spillA = state4;
+        state4This->Vfunc29();
+        do {
+            itemRef4 = node4->m_Item;
+            item4 = *itemRef4;
+            matrix4 = node4->m_Matrix;
+            if (((C_0003ffa0*)self)->sub_0045B110((unsigned int)spillB, (unsigned int)itemRef4, (unsigned int)matrix4)) {
+                (*DAT_00831688)->PushMatrix(0);
+                (*DAT_00831688)->Vfunc13(0, matrix4);
+                item4->Draw();
+                (*DAT_00831688)->PopMatrix(0);
+            }
+            node4 = node4->m_Next;
+        } while (node4 != 0);
+        ((RenderStateBlock*)spillA)->Vfunc2A();
+    }
+    DAT_00831684->Vfunc56(1);
+
+    ((C_0003f1b0*)self)->sub_00459910((unsigned int)75, (unsigned int)1);
+    return;
+}
+
 // [TODO] 0x0045B870 sub_0045B870 (787 B)
 // [TODO] 0x0045BB90 sub_0045BB90 (327 B)
 // [TODO] 0x0045BCE0 sub_0045BCE0 (592 B)
@@ -65363,7 +65865,39 @@ L_14:
     return r_eax;
 }
 
-// [TODO] 0x0046B4F0 sub_0046B4F0 (179 B)
+// ============================================================================
+// [VERIFIED] sub_0046B4F0 (0x0046B4F0, 179 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4 | 9 external relocation(s) unchecked
+// ============================================================================
+// sub_0046B4F0: checks whether the object's id (at +8) equals one of two
+// lazily-initialised ids built from two constant strings.
+// The ids are function-local statics; their dynamic initialisers can throw,
+// which is what produces the exception frame in this build.
+
+extern "C" char DAT_00737AC4[];
+extern "C" char DAT_00737AE4[];
+
+// Builds an id from a string (may throw, so it has C++ linkage).
+int __cdecl sub_006DC230(const char* name, int arg);
+
+struct IdHolder
+{
+    int m_Field00;
+    int m_Field04;
+    int m_Id;       // +0x08
+};
+
+bool __stdcall sub_0046B4F0(IdHolder* obj)
+{
+    static int s_firstId = sub_006DC230(DAT_00737AE4, 0);
+    static int s_secondId = sub_006DC230(DAT_00737AC4, 0);
+
+    int id = obj->m_Id;
+    if (id != s_firstId && id != s_secondId)
+        return false;
+    return true;
+}
+
 // [TODO] 0x0046B5B0 sub_0046B5B0 (35 B)
 // [TODO] 0x0046B5E0 sub_0046B5E0 (332 B)
 // ============================================================================
@@ -72751,7 +73285,58 @@ void Class_0047DA00::sub_0047DA00()
     sub_00435BF0();
 }
 
-// [TODO] 0x0047DA80 MemorySectionLoader::vfunc_06 (107 B)
+// ============================================================================
+// [VERIFIED] MemorySectionLoader::vfunc_06 (0x0047DA80, 107 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// MemorySectionLoader::vfunc_06 (PC 0x0047DA80)
+// what: Reads a memory section's name (a length byte, then the text) from its chunk and prints
+// "MemorySection : name" and a line of stars; it makes no object.
+// PC difference from the Xbox version: the debug print is an imported printf-style function
+// called through the import table slot at 0x0072F1DC, cached in a register for both calls.
+
+class DataStream
+{
+public:
+    void sub_006EB050(void* buffer, int count, int size, int swap);
+};
+
+class ChunkFile
+{
+public:
+    char m_pad000[0x284];
+    DataStream* stream; // +0x284
+};
+
+// Imported C runtime print (import table slot 0x0072F1DC).
+extern "C" __declspec(dllimport) int __cdecl printf(const char* format, ...);
+
+class MemorySectionLoader
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06(void** object, unsigned int* uid, ChunkFile* file, void* store);
+};
+
+void MemorySectionLoader::vfunc_06(void** object, unsigned int* uid, ChunkFile* file, void* store)
+{
+    char name[256];
+    unsigned char length;
+
+    file->stream->sub_006EB050(&length, 1, 1, 1);
+    int size = length;
+    file->stream->sub_006EB050(name, size, 1, 1);
+    name[size] = 0;
+
+    printf("MemorySection : %s\n", name);
+    printf("*******************************\n");
+}
+
 // ============================================================================
 // [VERIFIED] sub_0047DAF0 (0x0047DAF0, 27 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -83737,7 +84322,62 @@ BreakStmtNode* __cdecl sub_00490DC0(void* place)
 // [TODO] 0x00491040 sub_00491040 (64 B)
 // [TODO] 0x00491080 sub_00491080 (36 B)
 // [TODO] 0x004910B0 sub_004910B0 (36 B)
-// [TODO] 0x004910E0 sub_004910E0 (102 B)
+// ============================================================================
+// [VERIFIED] sub_004910E0 (0x004910E0, 102 B)
+// By: RRutherrfordd (Founder) | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// sub_004910E0: allocates a 32-byte object from the allocator at DAT_00815184,
+// runs sub_00490C40 on it, then fills in the fields at +0x10..+0x1C.
+//
+// The class, the members and the called functions keep their stand-in names:
+// nothing in this function shows what the object is or what the three stored
+// values mean.
+
+struct Allocator
+{
+    void* sub_00496880(int size);   // called with 32, result used as the new object
+};
+
+struct Object
+{
+    int m_Field00;
+    int m_Field04;
+    int m_Field08;
+    int m_Field0C;
+    int m_Field10;   // receives the 1st argument
+    int m_Field14;   // receives the 2nd argument
+    int m_Field18;   // receives the 3rd argument
+    int m_Field1C;   // three-valued: 1, 2 or 0 (see below)
+};
+
+extern "C" Allocator* DAT_00815184;
+extern "C" char DAT_0073A134[];
+extern "C" void __cdecl sub_00490C40(Object* obj);
+extern "C" int __cdecl sub_00498B10(char* str, int arg);
+
+// Parameter names rest only on where each value is stored:
+//   valueFor10 / valueFor14 / valueFor18 -> m_Field10 / m_Field14 / m_Field18
+//   setField1CToOne                      -> when true, m_Field1C is simply 1
+Object* __cdecl sub_004910E0(int valueFor10, int valueFor14, int valueFor18, bool setField1CToOne)
+{
+    Object* obj = (Object*)DAT_00815184->sub_00496880(32);
+    sub_00490C40(obj);
+
+    obj->m_Field10 = valueFor10;
+    obj->m_Field14 = valueFor14;
+    obj->m_Field18 = valueFor18;
+    if (setField1CToOne) {
+        obj->m_Field1C = 1;
+        return obj;
+    }
+
+    // Otherwise m_Field1C is 2 when the 2nd argument equals whatever
+    // sub_00498B10 returns for the string at DAT_0073A134, and 0 when it doesn't.
+    int stringResult = sub_00498B10(DAT_0073A134, 0);
+    obj->m_Field1C = (valueFor14 == stringResult) ? 2 : 0;
+    return obj;
+}
+
 // [TODO] 0x00491150 sub_00491150 (50 B)
 // [TODO] 0x00491190 sub_00491190 (57 B)
 // [TODO] 0x004911D0 sub_004911D0 (64 B)
@@ -87830,7 +88470,41 @@ void __cdecl SoundFadeinMix(void* object, int argc, const char** argv)
 
 }
 
-// [TODO] 0x0049A2B0 sub_0049A2B0 (120 B)
+// ============================================================================
+// [VERIFIED] sub_0049A2B0 (0x0049A2B0, 120 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// sub_0049A2B0 (PC) - script command SoundFadeoutMix.
+// Hands the mix looked up from argument 1, arguments 2 and 3 as numbers (else 500, 0)
+// and argument 4 as true / false (else false) to sub_0049B6A0.
+// On PC atoi is called through the CRT DLL import (pointer at 0x0072F1F0).
+
+extern "C" __declspec(dllimport) int __cdecl atoi(const char* text);   // import pointer at 0x0072F1F0
+extern "C" bool __cdecl sub_004C05C0(const char* text);   // text to true / false
+extern "C" int __cdecl sub_0049BE20(const char* name);    // look up the mix by name
+extern "C" void __cdecl sub_0049B6A0(int mix, int time, int a3, bool flag);
+
+namespace Script {
+
+void __cdecl SoundFadeoutMix(void* object, int argc, const char** argv)
+{
+    int time = 500;
+    int a3 = 0;
+    bool flag = false;
+    if (argc > 2) {
+        time = atoi(argv[2]);
+    }
+    if (argc > 3) {
+        a3 = atoi(argv[3]);
+    }
+    if (argc > 4) {
+        flag = sub_004C05C0(argv[4]);
+    }
+    sub_0049B6A0(sub_0049BE20(argv[1]), time, a3, flag);
+}
+
+}
+
 // [TODO] 0x0049A330 sub_0049A330 (97 B)
 // ============================================================================
 // [VERIFIED] sub_0049A3A0 (0x0049A3A0, 42 B)
@@ -96790,7 +97464,56 @@ extern "C" int __fastcall sub_004B68F0(char* value, int unused, int value2)
 // [TODO] 0x004B6D90 sub_004B6D90 (51 B)
 // [TODO] 0x004B6DD0 sub_004B6DD0 (115 B)
 // [TODO] 0x004B6E50 sub_004B6E50 (140 B)
-// [TODO] 0x004B6EE0 sub_004B6EE0 (152 B)
+// ============================================================================
+// [VERIFIED] sub_004B6EE0 (0x004B6EE0, 152 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// sub_004B6EE0: looks up an entry by name in the global lists selected by the
+// flags (1, 2, 4). For list 1 it also checks the default entry. Returns the
+// first match, or null.
+
+struct Entry
+{
+    const char* m_Name;     // +0x00, compared against the requested name
+};
+
+extern "C" Entry* DAT_0081D638;                                           // default entry
+extern "C" int (__cdecl *DAT_0072F244)(const char*, const char*);         // imported string compare (0 == equal)
+extern "C" int __cdecl sub_004B4A60(int listFlag);                        // gets the list for a flag
+extern "C" Entry* __cdecl sub_004B6D30(int list, const char* name);       // finds a name in a list
+
+extern "C" Entry* __cdecl sub_004B6EE0(const char* name, int flags)
+{
+    unsigned char mask;
+    Entry* found;
+
+    if (name == 0) {
+        return 0;
+    }
+    mask = (unsigned char)flags;
+    found = 0;
+    if ((mask & 1) != 0) {
+        found = sub_004B6D30(sub_004B4A60(1), name);
+        if (found != 0) {
+            return found;
+        }
+        if (DAT_0081D638 != 0) {
+            if (DAT_0072F244(name, DAT_0081D638->m_Name) == 0) {
+                found = DAT_0081D638;
+            }
+        }
+        if (found != 0) {
+            return found;
+        }
+    }
+    if ((mask & 2) == 0 || (found = sub_004B6D30(sub_004B4A60(2), name), found == 0)) {
+        if ((mask & 4) != 0) {
+            found = sub_004B6D30(sub_004B4A60(4), name);
+        }
+    }
+    return found;
+}
+
 // [TODO] 0x004B6F80 sub_004B6F80 (154 B)
 // [TODO] 0x004B7020 sub_004B7020 (345 B)
 // [TODO] 0x004B7180 sub_004B7180 (275 B)
@@ -97079,7 +97802,71 @@ int __cdecl sub_004B7E80(int a1)
 // [TODO] 0x004B7F70 sub_004B7F70 (58 B)
 // [TODO] 0x004B7FB0 sub_004B7FB0 (232 B)
 // [TODO] 0x004B80A0 sub_004B80A0 (255 B)
-// [TODO] 0x004B81A0 sub_004B81A0 (107 B)
+// ============================================================================
+// [VERIFIED] sub_004B81A0 (0x004B81A0, 107 B)
+// By: RRutherrfordd (Founder) | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// sub_004B81A0: allocates a 92-byte object (0x5C on PC; the Xbox build used 88),
+// constructs it with the given values, computes the byte field at +0x53, and
+// appends it to a global pointer list.
+
+extern "C" int __cdecl sub_0043CE20(...);   // allocator (size, heap)
+extern "C" int __cdecl sub_004B4AA0(...);   // returns the global pointer list
+extern "C" int __cdecl sub_004B4AD0(...);   // returns the heap/owner used for the allocation
+extern "C" int __cdecl sub_004B7A20(...);   // computes the byte stored at +0x53
+
+// The object being created. Only the size (0x5C, from the allocation) and the
+// byte at +0x53 (written here) are known; everything else is padding.
+struct C_000935d0 {
+    char          unknown_00[0x53];
+    unsigned char byte_53;          // +0x53: receives the low byte of sub_004B7A20(object)
+    char          unknown_54[8];    // pads the object to the 0x5C bytes that get allocated
+
+    // Constructor-like: called on the fresh memory, its return value is used as the object.
+    int sub_004B7FB0(unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int);
+};
+
+// The global list returned by sub_004B4AA0. Names rest on how this function uses it:
+// +4 is the slot written next (then advanced by one pointer), +8 is the bound it is checked against.
+struct PointerList {
+    int          unknown_00;    // +0: not touched here
+    C_000935d0** nextSlot;      // +4
+    C_000935d0** limit;         // +8
+};
+
+extern "C" int __cdecl sub_004B81A0(int value, int value2, int value3, int value4, int value5)
+{
+    C_000935d0* object;
+    int result;
+
+    // The same value goes to the allocator and to the constructor (4th argument).
+    int heap = sub_004B4AD0();
+
+    C_000935d0* memory = (C_000935d0*)sub_0043CE20(sizeof(C_000935d0), heap);
+    if (memory != 0) {
+        object = (C_000935d0*)memory->sub_004B7FB0(value, value2, value3, heap, value4, value5);
+    } else {
+        object = 0;
+    }
+
+    object->byte_53 = (unsigned char)sub_004B7A20(object);
+
+    // Append the object to the global list if there is still room.
+    PointerList* list = (PointerList*)sub_004B4AA0();
+    C_000935d0** slot = list->nextSlot;
+    if (slot < list->limit) {
+        list->nextSlot = slot + 1;
+        result = (int)object;
+        if (slot == 0) {
+            return result;
+        }
+        *slot = object;
+        return result;
+    }
+    result = (int)object;
+    return result;
+}
+
 // [TODO] 0x004B8210 sub_004B8210 (83 B)
 // [TODO] 0x004B8270 sub_004B8270 (122 B)
 // [TODO] 0x004B82F0 sub_004B82F0 (157 B)
@@ -98946,7 +99733,94 @@ void __cdecl sub_004BBC20(int a1, int a2, int a3)
     sub_004BC190(1);
 }
 
-// [TODO] 0x004BBC50 sub_004BBC50 (224 B)
+// ============================================================================
+// [VERIFIED] sub_004BBC50 (0x004BBC50, 224 B)
+// By: RRutherrfordd (Founder) | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// sub_004BBC50: Script command SubtitleManager_LocalisedDialogueEvent (PC build).
+//
+// Builds the path "localised\english\<argv[1]>" and hands it to sub_004BCEE0 together
+// with argv[2], argv[3] and argv[4] converted to numbers (argv[4] defaults to 10 when
+// it is not supplied).
+//
+// PC only: when sub_004BC1A0() returns 2, the argv[3] number is clamped against a value
+// read from the object at DAT_0080ECF4->m_FieldAC before the call.
+//
+// All sub_/DAT_ names are address stand-ins and are kept as they are; only locals and
+// parameters were renamed.
+
+extern "C" __declspec(dllimport) int __cdecl atoi(const char* text);   // import pointer at 0x0072F1F0
+
+// Formatted print into a sized buffer (called with buffer, size, format, args...).
+extern "C" int __cdecl sub_006DE930(char* to, int size, const char* format, ...);
+
+extern "C" char DAT_0073C21C[];   // "localised\\%s\\%s"
+extern "C" char DAT_0073C22C[];   // "english"
+
+// Receives the built path and the three numeric script arguments.
+// Parameter names only say which script argument each one is fed from.
+extern "C" void __cdecl sub_004BCEE0(const char* path, int arg2Value, int arg3Value, int arg4Value);
+
+// Mode query; only the result 2 takes the clamping path below.
+extern "C" int __cdecl sub_004BC1A0();
+
+struct UnknownTimeSource
+{
+    // Returns the unsigned value that the argv[3] number is clamped against.
+    unsigned int sub_0043FDE0();
+};
+
+struct UnknownOwner
+{
+    char m_Pad00[0xAC];
+    UnknownTimeSource* m_FieldAC;   // +0xAC: may be null; purpose not shown by this function
+};
+
+extern "C" UnknownOwner* DAT_0080ECF4;
+extern "C" unsigned int DAT_0081D734;   // base value added to / subtracted from the argv[3] number
+
+namespace Script {
+
+void __cdecl SubtitleManager_LocalisedDialogueEvent(void* object, int argc, const char** argv)
+{
+    char path[0x100];
+
+    // arg4Value: argv[4] as a number, 10 when the script passes fewer than 5 arguments.
+    int arg4Value = 10;
+    if (argc >= 5) {
+        arg4Value = atoi(argv[4]);
+    }
+
+    // "localised\english\<argv[1]>"
+    sub_006DE930(path, sizeof(path), DAT_0073C21C, DAT_0073C22C, argv[1]);
+
+    if (sub_004BC1A0() == 2) {
+        // arg3Value: argv[3] as a number, clamped below.
+        int arg3Value = atoi(argv[3]);
+
+        UnknownTimeSource* source = DAT_0080ECF4->m_FieldAC;
+        if (source) {
+            // If the source's current value has not yet reached base + arg3Value,
+            // replace arg3Value with (current - base), never going below zero.
+            unsigned int now = source->sub_0043FDE0();
+            if (now < DAT_0081D734 + arg3Value) {
+                arg3Value = now - DAT_0081D734;
+                if (arg3Value < 0) {
+                    arg3Value = 0;
+                }
+            }
+        }
+
+        sub_004BCEE0(path, atoi(argv[2]), arg3Value, arg4Value);
+        return;
+    }
+
+    // Normal path: pass the script numbers through unchanged.
+    sub_004BCEE0(path, atoi(argv[2]), atoi(argv[3]), arg4Value);
+}
+
+}
+
 // [TODO] 0x004BBD30 sub_004BBD30 (69 B)
 // ============================================================================
 // [VERIFIED] sub_004BBD80 (0x004BBD80, 23 B)
@@ -101427,7 +102301,32 @@ void Class_004C04D0::sub_004C04D0(int a1)
 }
 
 // [TODO] 0x004C04F0 sub_004C04F0 (205 B)
-// [TODO] 0x004C05C0 sub_004C05C0 (80 B)
+// ============================================================================
+// [VERIFIED] sub_004C05C0 (0x004C05C0, 80 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// sub_004C05C0: returns true when the given name is non-empty and is not equal to
+// any of three fixed strings. On PC the string compare is called through the
+// import table (pointer at 0x0072F244), the CRT's _strcmpi.
+
+extern "C" char DAT_00732D30[];
+extern "C" char DAT_007352C0[];
+extern "C" char DAT_0073C3C0[];
+extern "C" __declspec(dllimport) int __cdecl _strcmpi(const char*, const char*);
+
+bool __cdecl sub_004C05C0(const char* name)
+{
+    if (name == 0 || *name == 0) {
+        return false;
+    }
+    if (_strcmpi(name, DAT_007352C0) == 0 ||
+        _strcmpi(name, DAT_00732D30) == 0 ||
+        _strcmpi(name, DAT_0073C3C0) == 0) {
+        return false;
+    }
+    return true;
+}
+
 // ============================================================================
 // [VERIFIED] sub_004C0610 (0x004C0610, 18 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -116404,7 +117303,64 @@ void PauseManager::vfunc_02(int a1, int a2, int a3)
 }
 
 // [TODO] 0x004F0700 sub_004F0700 (115 B)
-// [TODO] 0x004F0780 sub_004F0780 (115 B)
+// ============================================================================
+// [VERIFIED] sub_004F0780 (0x004F0780, 115 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 1 external relocation(s) unchecked
+// ============================================================================
+// sub_004F0780 - PC constructor (Xbox counterpart 0x0022C280).
+// The PC build has an exception frame: a base sub-object with a non-trivial
+// destructor is live (state 0) while the rest of the object is set up.
+
+struct Field14
+{
+    void sub_00462000();
+};
+
+struct Field34
+{
+    void sub_00461EA0();
+};
+
+extern "C" char DAT_0073D4B8[];
+extern "C" char DAT_0073D4C8[];
+extern "C" char DAT_00822BF0[];
+extern "C" void __cdecl sub_00491A10(int, int, int);
+
+// Empty base: trivial construction, but it must be destroyed on unwind.
+struct Base_004F0780
+{
+    ~Base_004F0780();
+};
+
+class Class_sub_004F0780 : public Base_004F0780
+{
+public:
+    Class_sub_004F0780();
+    int m_Field00; // +0x00
+    int m_Field04; // +0x04
+    int m_Field08; // +0x08
+    int m_Field0C; // +0x0C
+    int m_Field10; // +0x10
+    Field14 m_Field14; // +0x14
+    char m_pad15[0x1B];
+    bool m_Field30; // +0x30
+    char m_pad31[0x3];
+    Field34 m_Field34; // +0x34
+};
+
+Class_sub_004F0780::Class_sub_004F0780()
+{
+    m_Field00 = (int)DAT_0073D4B8;
+    m_Field04 = -1;
+    m_Field08 = -1;
+    m_Field0C = 0;
+    m_Field10 = 0;
+    m_Field14.sub_00462000();
+    m_Field30 = false;
+    m_Field34.sub_00461EA0();
+    sub_00491A10((int)DAT_0073D4C8, 2, (int)DAT_00822BF0);
+}
+
 // ============================================================================
 // [VERIFIED] PauseManager::vfunc_00 (0x004F0800, 30 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -129158,7 +130114,91 @@ void AITask_ReactToStaggeredStim::vfunc_37()
     sub_0050EE20();
 }
 
-// [TODO] 0x00512440 AITask_ReactToStaggeredStim::vfunc_39 (122 B)
+// ============================================================================
+// [VERIFIED] AITask_ReactToStaggeredStim::vfunc_39 (0x00512440, 122 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// AITask_ReactToStaggeredStim::vfunc_39 (PC 0x00512440, 122 bytes)
+// The PC build keeps an exception frame alive around a 4-byte temporary that is
+// built from a string (init 0x00668440) and destroyed (dtor 0x005E1BB0) before
+// the flag at +0x4C is cleared.
+
+// 4-byte object built from a C string; it has a real destructor.
+// The inline constructor forwards to sub_00668440; the destructor is at 0x005E1BB0.
+struct NameKey
+{
+    NameKey(const char* text) { sub_00668440(text); }
+    ~NameKey();                          // sub_005E1BB0
+    void sub_00668440(const char* text);
+    int m_Value;
+};
+
+struct Object
+{
+    void sub_00576FC0();
+};
+
+extern "C" char DAT_0073FB58[];
+extern "C" int DAT_007CF5B0;
+extern "C" void __cdecl sub_0050EE20(void);
+
+class AITask_ReactToStaggeredStim
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    Object* sub_0050D6B0(const NameKey& name, int a2, int a3);
+    char m_pad04[0x48];
+    bool m_Field4C; // +0x4C
+};
+
+void AITask_ReactToStaggeredStim::vfunc_39()
+{
+    sub_0050EE20();
+    if (m_Field4C) {
+        sub_0050D6B0(NameKey(DAT_0073FB58), DAT_007CF5B0, 0)->sub_00576FC0();
+        m_Field4C = false;
+    }
+}
+
 // [TODO] 0x005124C0 AITask_ReactToStaggeredStim::vfunc_40 (569 B)
 // [TODO] 0x00512700 AITask_ReactToStaggeredStim::vfunc_41 (261 B)
 // ============================================================================
@@ -129863,8 +130903,146 @@ bool __cdecl sub_00512B60(int a1)
 
 // [TODO] 0x00512B80 AITask_SharkWander::vfunc_41 (166 B)
 // [TODO] 0x00512C30 sub_00512C30 (281 B)
-// [TODO] 0x00512D50 sub_00512D50 (168 B)
-// [TODO] 0x00512E00 AITask_SharkInteractWithSwimmer::vfunc_49 (168 B)
+// ============================================================================
+// [VERIFIED] sub_00512D50 (0x00512D50, 168 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4 | 9 external relocation(s) unchecked
+// ============================================================================
+// sub_00512D50: two function-local statics, each initialised once by a lookup
+// call (guard bits 1 and 2), then passed to an inline member at +0x64.
+
+struct Field64
+{
+    void sub_00401460(int, int);
+};
+
+extern "C" char DAT_0073FDB0[];
+extern "C" char DAT_0073FDD0[];
+
+// Not extern "C": under /EHsc the call must be able to throw so that the
+// static-initialiser guards get an exception frame.
+int __cdecl sub_004920B0(char*, int);
+
+class Class_00512D50
+{
+public:
+    void sub_00512D50();
+    char m_pad00[0x64];
+    Field64 m_Field64; // +0x64
+};
+
+void Class_00512D50::sub_00512D50()
+{
+    static int s_first = sub_004920B0(DAT_0073FDD0, 0);
+    static int s_second = sub_004920B0(DAT_0073FDB0, 0);
+    m_Field64.sub_00401460(s_first, s_second);
+}
+
+// ============================================================================
+// [VERIFIED] AITask_SharkInteractWithSwimmer::vfunc_49 (0x00512E00, 168 B)
+// By: RRutherrfordd (Founder) | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4 | 9 external relocation(s) unchecked
+// ============================================================================
+// AITask_SharkInteractWithSwimmer::vfunc_49 (0x00512E00, 168 bytes, PC)
+//
+// Fetches two values, each once only, and hands both to the member object
+// at +0x64. Each value is a function-local static initialised from
+// sub_004920B0 on a data blob.
+// The PC build keeps the guarded static-local initialisers (hence the
+// exception frame and the guard bits at 0x823864); the Xbox build had them
+// flattened.
+
+// The object embedded in the task at +0x64.
+// The name "Timer" rests only on the note on the sibling vfunc_48 ("its
+// timer at +0x64 says it is done"); nothing in this function confirms it.
+struct Timer
+{
+    // Takes the two looked-up values. What it does with them is not visible
+    // here, so it keeps its address name.
+    void sub_00401460(int, int);
+};
+
+// Two data blobs used as the first argument of sub_004920B0. Their contents
+// are not visible here, so they keep their address names.
+extern "C" char DAT_0073FDF0[];
+extern "C" char DAT_0073FE10[];
+
+// Turns a data blob (plus a 0) into an int. What the int means is not shown
+// here, so it keeps its address name.
+// C++ linkage on purpose: under /EHsc an extern "C" function is assumed not to
+// throw, and the EH states around the static initialisers would disappear.
+int __cdecl sub_004920B0(const char*, int);
+
+class AITask_SharkInteractWithSwimmer
+{
+public:
+    virtual void vfunc_00();
+    // Signature as in the matched vfunc_01 (the scalar deleting destructor slot).
+    virtual AITask_SharkInteractWithSwimmer* vfunc_01(int a1);
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual int vfunc_40();   // returns int, as in the matched vfunc_40
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual int vfunc_44();   // returns int, as declared in the matched vfunc_40 unit
+    virtual void vfunc_45();
+    virtual void vfunc_46();
+    virtual void vfunc_47();
+    virtual void vfunc_48();
+    virtual void vfunc_49();
+
+    // +0x04..+0x63: not touched by this function. The matched vfunc_40 names
+    // two ints inside this range: m_Field4C (+0x4C) and m_Field58 (+0x58).
+    char m_pad04[0x60];
+    Timer m_timer; // +0x64, "timer" per the vfunc_48 note (see struct Timer)
+};
+
+void AITask_SharkInteractWithSwimmer::vfunc_49()
+{
+    // Each value is looked up on the first call only (guard bits 1 and 2).
+    // They are named for their argument position because their meaning is
+    // not shown.
+    static int s_firstArg = sub_004920B0(DAT_0073FE10, 0);
+    static int s_secondArg = sub_004920B0(DAT_0073FDF0, 0);
+
+    m_timer.sub_00401460(s_firstArg, s_secondArg);
+}
+
 // ============================================================================
 // [VERIFIED] GameSetIteratorFunctionFilter<CharacterObject>::vfunc_00 (0x00512EB0, 14 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -133597,7 +134775,90 @@ Singleton* __cdecl sub_00518E30(void)
     return &s_Instance;
 }
 
-// [TODO] 0x00518E90 sub_00518E90 (109 B)
+// ============================================================================
+// [VERIFIED] sub_00518E90 (0x00518E90, 109 B)
+// By: RRutherrfordd (Founder) | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// sub_00518E90 (PC 0x00518E90, 109 bytes)
+// Gives the singleton's buffer at +0xC0 256 bytes of storage, passes
+// DAT_0073CC78 to the sub-object at +0xD0, and stores the result of
+// sub_0043D6A0 in DAT_007C93DC.
+// On PC the singleton accessor (GetInstance) is a real call instead of the
+// inlined guard/construct sequence the Xbox build had.
+
+// OperatorNew: known name of sub_0043CE00 (given).
+extern "C" int __cdecl OperatorNew(int);
+// Purpose unknown; keeps its address name. Arguments are not identified.
+extern "C" int __cdecl sub_0043D6A0(int, int, int, int, int);
+
+// Type of the sub-object at Manager+0xD0; nothing here shows what it is,
+// so the stand-in name stays.
+struct Object
+{
+    void sub_00517FA0(int);
+};
+
+// Three-pointer buffer: start, current position, end.
+// The names rest on Allocate(): start and current are both set to the new
+// block, and end is set to block + size.
+struct Buffer
+{
+    int m_Start;    // +0x0: address of the allocated block (0 if allocation failed)
+    int m_Current;  // +0x4: starts equal to m_Start
+    int m_End;      // +0x8: m_Start + size
+
+    // Allocates 'size' bytes via OperatorNew and sets the three fields;
+    // all three are zero when the allocation fails.
+    void Allocate(int size)
+    {
+        int memory = OperatorNew(size);
+        m_Start = memory;
+        if (memory) {
+            m_Current = memory;
+            m_End = memory + size;
+        } else {
+            m_Current = 0;
+            m_End = 0;
+        }
+    }
+};
+
+// The singleton returned by GetInstance. Only the offsets used here are known.
+struct Manager
+{
+    char   m_Pad00[0xC0];
+    Buffer m_BufferC0;   // +0xC0: buffer allocated below
+    int    m_FieldCC;    // +0xCC: not used here, stand-in
+    Object m_FieldD0;    // +0xD0: sub-object, role unknown, stand-in
+};
+
+extern "C" char DAT_00740FD0[];
+extern "C" int DAT_0073CC78;
+extern "C" int DAT_007C93DC;
+
+// GetInstance: known name of sub_00518E30 (given); returns the singleton.
+extern "C" Manager* __cdecl GetInstance(void);
+
+// Returns the singleton's sub-object at +0xD0.
+inline Object* GetObjectD0()
+{
+    return &GetInstance()->m_FieldD0;
+}
+
+void __cdecl sub_00518E90(void)
+{
+    // Give the singleton's buffer 256 bytes of storage.
+    GetInstance()->m_BufferC0.Allocate(256);
+
+    // Pass the global value to the sub-object at +0xD0.
+    int value = DAT_0073CC78;
+    Object* object = GetObjectD0();
+    object->sub_00517FA0(value);
+
+    // Result is kept in a global; the meaning of the arguments is not known.
+    DAT_007C93DC = sub_0043D6A0((int)DAT_00740FD0, 64, 152, 10, 8);
+}
+
 // [TODO] 0x00518F00 sub_00518F00 (54 B)
 // [TODO] 0x00518F40 sub_00518F40 (65 B)
 // ============================================================================
@@ -179453,7 +180714,52 @@ CellPhoneState* CellPhoneState::vfunc_01(int a1)
 }
 
 // [TODO] 0x0056F4A0 sub_0056F4A0 (278 B)
-// [TODO] 0x0056F5C0 sub_0056F5C0 (137 B)
+// ============================================================================
+// [VERIFIED] sub_0056F5C0 (0x0056F5C0, 137 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4 | 1 external relocation(s) unchecked
+// ============================================================================
+// sub_0056F5C0 - PC build. The temporary built from the string has a real
+// destructor here, so the function gets an exception frame.
+
+// 4-byte object constructed from a C string (ctor at 0x00668440, dtor at 0x005E1BB0)
+struct Object_00668440
+{
+    Object_00668440(const char* text);   // sub_00668440
+    ~Object_00668440();                  // sub_005E1BB0
+    int m_Value;
+};
+
+struct Object
+{
+    void sub_00572150();
+    void sub_005721B0(const Object_00668440& key);
+};
+
+extern "C" char DAT_00747AF4[];
+extern "C" Object* DAT_00825A78;
+
+class Class_0056F5C0
+{
+public:
+    bool sub_0056F5C0();
+    char m_pad00[0x30];
+    int m_Field30; // +0x30
+};
+
+bool Class_0056F5C0::sub_0056F5C0()
+{
+    Object* manager;
+
+    manager = DAT_00825A78;
+    if (m_Field30) {
+        manager->sub_005721B0(Object_00668440(DAT_00747AF4));
+        m_Field30 = 3;
+        manager->sub_00572150();
+        return true;
+    }
+    return false;
+}
+
 // ============================================================================
 // [VERIFIED] sub_0056F650 (0x0056F650, 17 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -189128,7 +190434,71 @@ void Class_0057CCC0::sub_0057CCC0()
 // [TODO] 0x0057D2F0 sub_0057D2F0 (480 B)
 // [TODO] 0x0057D4D0 sub_0057D4D0 (301 B)
 // [TODO] 0x0057D600 CivilianBase::vfunc_13 (397 B)
-// [TODO] 0x0057D790 CivilianInterior::vfunc_13 (117 B)
+// ============================================================================
+// [VERIFIED] CivilianInterior::vfunc_13 (0x0057D790, 117 B)
+// By: RRutherrfordd (Founder) | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4 | 5 external relocation(s) unchecked
+// ============================================================================
+// CivilianInterior::vfunc_13 (0x0057D790, 117 bytes, PC)
+//
+// What the function does, as far as the code shows:
+//   1. calls sub_0057D600 (no arguments, not a member call)
+//   2. on the first call only, runs sub_004920B0(DAT_00748F60, 0) and keeps the result
+//      in a function-local static
+//   3. passes this object, the kept result and 0 to sub_0057C880
+//
+// On PC the kept result is a function-local static: the guard flag (0x00825D78) and the
+// value (0x00825D74) are compiler-generated, and the exception frame exists only to
+// clear the guard bit if the initialiser throws.
+// The initialiser and the final call are declared with C++ linkage so the compiler
+// treats them as potentially throwing (extern "C" functions are assumed nothrow under
+// /EHsc). That keeps the EH state store back to -1 after the initialiser completes.
+//
+// The helper functions, the global and the virtual slots keep their stand-in names:
+// nothing here (no string, no member access) shows what they are for.
+
+class CivilianInterior;
+
+// Only its address is used, as the first argument of sub_004920B0; contents unknown.
+extern "C" char DAT_00748F60[];
+
+// Called once; its result is cached. Second argument is always 0 here.
+int __cdecl sub_004920B0(int, int);
+
+// First parameter typed as the object pointer because the only call passes `this`;
+// `cachedValue` is named after the cached static passed in; the third argument is 0 here.
+void __cdecl sub_0057C880(CivilianInterior* self, int cachedValue, int);
+
+extern "C" void __cdecl sub_0057D600(void);
+
+class CivilianInterior
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+};
+
+void CivilianInterior::vfunc_13()
+{
+    sub_0057D600();
+
+    // Initialised on the first call only (guard bit test / set in the disassembly).
+    static int s_cachedLookup = sub_004920B0((int)DAT_00748F60, 0);
+
+    sub_0057C880(this, s_cachedLookup, 0);
+}
+
 // [TODO] 0x0057D810 sub_0057D810 (95 B)
 // ============================================================================
 // [VERIFIED] DWHenchman::vfunc_00 (0x0057D870, 6 B)
@@ -196377,8 +197747,150 @@ template class Function3<void, ScriptObject*, unsigned int, bool>;
 // [TODO] 0x00589D10 sub_00589D10 (135 B)
 // [TODO] 0x00589DA0 sub_00589DA0 (135 B)
 // [TODO] 0x00589E30 sub_00589E30 (383 B)
-// [TODO] 0x00589FB0 sub_00589FB0 (350 B)
-// [TODO] 0x0058A110 sub_0058A110 (225 B)
+// ============================================================================
+// [VERIFIED] sub_00589FB0 (0x00589FB0, 350 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// sub_00589FB0: script field registration (PC build).
+// Sets a type byte, then for each of five fields allocates a 16-byte accessor
+// object, constructs it around a getter/setter function, and registers it.
+// Finally registers the owning script entry (id 0x449).
+
+extern "C" char sub_004477A0[];
+extern "C" char sub_004477B0[];
+extern "C" char sub_00587C50[];
+extern "C" char sub_00587C60[];
+extern "C" char sub_005895B0[];
+extern "C" char DAT_0072FC64[];
+extern "C" char DAT_007D1040[];
+extern "C" char DAT_007D1054[];
+extern "C" char DAT_007D1060[];
+extern "C" char DAT_007D1078[];
+extern "C" char DAT_007D1084[];
+extern "C" char DAT_007D10A0[];
+extern "C" char DAT_007D10AC[];
+extern "C" char DAT_007D10B8[];
+extern "C" char DAT_007D10C4[];
+extern "C" char DAT_007D10D0[];
+extern "C" char DAT_007D10DC[];
+extern "C" unsigned char DAT_00826E98;
+
+// Aligned allocator: (size, alignment)
+extern "C" void* __cdecl sub_0043CE20(unsigned int size, int alignment);
+
+// Registers one script field with its accessor object
+extern "C" void __cdecl sub_00492270(char* name, char* typeName, char* arg2, void* accessor, char* arg4, int arg5, int arg6);
+
+// Registers the script entry itself
+extern "C" void __cdecl sub_00495A00(char* name, int, int, int, int, int, int, int, int);
+
+// 16-byte accessor objects; each wraps one accessor function
+struct FieldAccessorA
+{
+    FieldAccessorA* sub_00446280(char* func);
+};
+
+struct FieldAccessorB
+{
+    FieldAccessorB* sub_00545560(char* func);
+};
+
+struct FieldAccessorC
+{
+    FieldAccessorC* sub_00526A60(char* func);
+};
+
+struct FieldAccessorD
+{
+    FieldAccessorD* sub_00446C20(char* func);
+};
+
+void __cdecl sub_00589FB0()
+{
+    DAT_00826E98 = 0xa;
+
+    void* mem0 = sub_0043CE20(0x10, 4);
+    FieldAccessorA* accessor0 = mem0 ? ((FieldAccessorA*)mem0)->sub_00446280(sub_004477A0) : 0;
+    sub_00492270(DAT_007D10D0, DAT_007D10DC, DAT_0072FC64, accessor0, DAT_0072FC64, 2, 2);
+
+    void* mem1 = sub_0043CE20(0x10, 4);
+    FieldAccessorA* accessor1 = mem1 ? ((FieldAccessorA*)mem1)->sub_00446280(sub_004477B0) : 0;
+    sub_00492270(DAT_007D10B8, DAT_007D10C4, DAT_0072FC64, accessor1, DAT_0072FC64, 2, 2);
+
+    void* mem2 = sub_0043CE20(0x10, 4);
+    FieldAccessorB* accessor2 = mem2 ? ((FieldAccessorB*)mem2)->sub_00545560(sub_00587C50) : 0;
+    sub_00492270(DAT_007D10A0, DAT_007D10AC, DAT_0072FC64, accessor2, DAT_0072FC64, 4, 4);
+
+    void* mem3 = sub_0043CE20(0x10, 4);
+    FieldAccessorC* accessor3 = mem3 ? ((FieldAccessorC*)mem3)->sub_00526A60(sub_00587C60) : 0;
+    sub_00492270(DAT_007D1078, DAT_007D1084, DAT_0072FC64, accessor3, DAT_0072FC64, 2, 2);
+
+    void* mem4 = sub_0043CE20(0x10, 4);
+    FieldAccessorD* accessor4 = mem4 ? ((FieldAccessorD*)mem4)->sub_00446C20(sub_005895B0) : 0;
+    sub_00492270(DAT_007D1054, DAT_007D1060, DAT_0072FC64, accessor4, DAT_0072FC64, 3, 3);
+
+    sub_00495A00(DAT_007D1040, 4, 0, 0, 0x449, 0, 0, 0, 0);
+}
+
+// ============================================================================
+// [VERIFIED] sub_0058A110 (0x0058A110, 225 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Registers two script callbacks and three script fields:
+// maxFollowTonyDistance, standardReactDistance, intimidatedDuration.
+
+// Callback wrapper objects (0x10 bytes each); the initialisers return the object.
+struct CallbackA
+{
+    int m_Field00;
+    int m_Field04;
+    int m_Field08;
+    int m_Field0C;
+    CallbackA* sub_00446280(void* fn);
+};
+
+struct CallbackB
+{
+    int m_Field00;
+    int m_Field04;
+    int m_Field08;
+    int m_Field0C;
+    CallbackB* sub_00545560(void* fn);
+};
+
+extern "C" char sub_004477A0[];
+extern "C" char sub_00587C50[];
+extern "C" char DAT_0072FC64[];
+extern "C" char DAT_007D10E8[];   // "intimidatedDuration"
+extern "C" char DAT_007D10FC[];   // "standardReactDistance"
+extern "C" char DAT_007D1114[];   // "maxFollowTonyDistance"
+extern "C" char DAT_007D112C[];
+extern "C" char DAT_007D1138[];
+extern "C" char DAT_007D1144[];
+extern "C" char DAT_007D1150[];
+extern "C" unsigned char DAT_00826EF0;
+
+extern "C" void* __cdecl sub_0043CE20(int size, int align);
+extern "C" void __cdecl sub_00492270(char* name, char* altName, char* str1, void* callback, char* str2, int a, int b);
+extern "C" void __cdecl sub_00495A00(char* name, int type, int, int, int offset, int, int, int, int);
+
+void __cdecl sub_0058A110()
+{
+    DAT_00826EF0 = 0xa;
+
+    CallbackA* memA = (CallbackA*)sub_0043CE20(0x10, 4);
+    CallbackA* cbA = memA ? memA->sub_00446280(sub_004477A0) : 0;
+    sub_00492270(DAT_007D1144, DAT_007D1150, DAT_0072FC64, cbA, DAT_0072FC64, 2, 2);
+
+    CallbackB* memB = (CallbackB*)sub_0043CE20(0x10, 4);
+    CallbackB* cbB = memB ? memB->sub_00545560(sub_00587C50) : 0;
+    sub_00492270(DAT_007D112C, DAT_007D1138, DAT_0072FC64, cbB, DAT_0072FC64, 4, 4);
+
+    sub_00495A00(DAT_007D1114, 6, 0, 0, 0x434, 0, 0, 0, 0);   // "maxFollowTonyDistance"
+    sub_00495A00(DAT_007D10FC, 6, 0, 0, 0x438, 0, 0, 0, 0);   // "standardReactDistance"
+    sub_00495A00(DAT_007D10E8, 6, 0, 0, 0x43c, 0, 0, 0, 0);   // "intimidatedDuration"
+}
+
 // [TODO] 0x0058A200 sub_0058A200 (118 B)
 // ============================================================================
 // [VERIFIED] sub_0058A280 (0x0058A280, 83 B)
@@ -197938,7 +199450,64 @@ bool Class_0058B590::sub_0058B590()
 }
 
 // [TODO] 0x0058B5A0 sub_0058B5A0 (64 B)
-// [TODO] 0x0058B5E0 sub_0058B5E0 (164 B)
+// ============================================================================
+// [VERIFIED] sub_0058B5E0 (0x0058B5E0, 164 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 1 external relocation(s) unchecked
+// ============================================================================
+// sub_0058B5E0 (PC 0x0058B5E0, 164 bytes)
+// The PC build keeps a temporary with a real constructor and destructor alive across the call,
+// which is what creates the exception frame.
+
+// 4-byte object built from a string; its real name is unknown.
+class NameKey
+{
+public:
+    NameKey(const char* text);      // 0x00668440
+    ~NameKey();                     // 0x005E1BB0
+    int m_Value;
+};
+
+struct Field08
+{
+    void sub_005721B0(const NameKey& key);
+    bool sub_005721D0();
+    bool sub_005722B0();
+    bool sub_00572690();
+    bool sub_00572880();
+};
+
+extern "C" char DAT_00749BE0[];
+extern "C" Field08* DAT_00825A78;
+extern "C" bool __cdecl sub_005865E0(void);
+extern "C" void __cdecl sub_005EE510(void);
+
+class Class_0058B5E0
+{
+public:
+    void sub_0058B5E0();
+    char m_pad00[0x8];
+    Field08* m_Field08; // +0x08
+};
+
+void Class_0058B5E0::sub_0058B5E0()
+{
+    if (m_Field08->sub_00572880())
+        return;
+    if (m_Field08->sub_005721D0())
+        return;
+    if (m_Field08->sub_00572690())
+        return;
+    if (sub_005865E0())
+        return;
+
+    m_Field08->sub_005721B0(NameKey(DAT_00749BE0));
+
+    if (DAT_00825A78 != 0 && m_Field08 == DAT_00825A78 && !m_Field08->sub_005722B0())
+    {
+        sub_005EE510();
+    }
+}
+
 // ============================================================================
 // [VERIFIED] sub_0058B690 (0x0058B690, 4 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -214463,7 +216032,73 @@ template class ParamEnum<SoundPlayTrack>;
 // [TODO] 0x00599F10 sub_00599F10 (288 B)
 // [TODO] 0x0059A030 sub_0059A030 (219 B)
 // [TODO] 0x0059A110 sub_0059A110 (219 B)
-// [TODO] 0x0059A1F0 sub_0059A1F0 (146 B)
+// ============================================================================
+// [VERIFIED] sub_0059A1F0 (0x0059A1F0, 146 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4 | 1 external relocation(s) unchecked
+// ============================================================================
+// Same machine code as sub_0041BA50 (PC 0x0041BA50), which was matched first;
+// its addresses and names were swapped for this function's.
+// sub_0059A1F0 (PC 0x0059A1F0, 146 bytes)
+// While the global counter DAT_0082745C is still zero, allocates a 12-byte callback
+// object wrapping sub_0041F620 and hands it to sub_006436B0 together with the
+// global object DAT_00827458. Every call then increments the counter.
+
+// Kept stand-ins: these names are how the addresses are checked.
+extern "C" char DAT_0074C300[];          // string passed to the base initialiser sub_00643750
+extern "C" char DAT_0074C230[];          // stored at offset 0 of the object, so it is its vtable
+extern "C" char DAT_00827458[];          // global object the new callback is handed to
+extern "C" int DAT_0082745C;             // tested for zero, incremented on every call
+extern "C" void __cdecl sub_0041F620(void);                          // function stored in the callback object
+
+// Known name from the task: sub_0043CE00 is OperatorNew (takes the byte size, returns the block).
+extern "C" void* __cdecl OperatorNew(unsigned int size);
+
+void __cdecl sub_006436B0(void* target, void* item, int count);      // may throw (C++ linkage)
+void __cdecl ReleaseMemory(void* ptr);   // only reached from the unwind funclet
+
+// Name rests on its use: the type of the parameterless __cdecl function stored at +8.
+typedef void (__cdecl *CallbackFunction)(void);
+
+struct Callback
+{
+    void* m_VTable;                 // +0: set to DAT_0074C230 after the base initialiser runs
+    int m_Field04;                  // +4: never touched here, purpose unknown, stand-in kept
+    CallbackFunction m_Function;    // +8: receives the function pointer (sub_0041F620)
+
+    // Base initialiser, called with the string; real name unknown, stand-in kept.
+    void sub_00643750(const char* name);
+
+    Callback(const char* name, CallbackFunction function)
+    {
+        sub_00643750(name);
+        m_VTable = DAT_0074C230;
+        m_Function = function;
+    }
+
+    // Allocation goes through the game's allocator.
+    static void* operator new(unsigned int size)
+    {
+        return OperatorNew(size);
+    }
+
+    // Only used if the constructor throws (exception unwind path).
+    static void operator delete(void* ptr)
+    {
+        ReleaseMemory(ptr);
+    }
+};
+
+void __cdecl sub_0059A1F0(void)
+{
+    // Only the call that finds the counter at zero creates and hands over the callback.
+    if (DAT_0082745C == 0) {
+        Callback* callback = new Callback(DAT_0074C300, sub_0041F620);
+        // The address of the pointer and a count of 1 are passed: one item.
+        sub_006436B0(DAT_00827458, &callback, 1);
+    }
+    DAT_0082745C++;
+}
+
 // [TODO] 0x0059A290 sub_0059A290 (346 B)
 // [TODO] 0x0059A3F0 sub_0059A3F0 (288 B)
 // [TODO] 0x0059A510 sub_0059A510 (425 B)
@@ -214482,7 +216117,73 @@ template class ParamEnum<SoundPlayTrack>;
 // [TODO] 0x0059B490 sub_0059B490 (288 B)
 // [TODO] 0x0059B5B0 sub_0059B5B0 (146 B)
 // [TODO] 0x0059B650 sub_0059B650 (146 B)
-// [TODO] 0x0059B6F0 sub_0059B6F0 (146 B)
+// ============================================================================
+// [VERIFIED] sub_0059B6F0 (0x0059B6F0, 146 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4 | 1 external relocation(s) unchecked
+// ============================================================================
+// Same machine code as sub_0041BA50 (PC 0x0041BA50), which was matched first;
+// its addresses and names were swapped for this function's.
+// sub_0059B6F0 (PC 0x0059B6F0, 146 bytes)
+// While the global counter DAT_0082742C is still zero, allocates a 12-byte callback
+// object wrapping sub_006E6420 and hands it to sub_006436B0 together with the
+// global object DAT_00827428. Every call then increments the counter.
+
+// Kept stand-ins: these names are how the addresses are checked.
+extern "C" char DAT_0074C2D0[];          // string passed to the base initialiser sub_006438E0
+extern "C" char DAT_0074C54C[];          // stored at offset 0 of the object, so it is its vtable
+extern "C" char DAT_00827428[];          // global object the new callback is handed to
+extern "C" int DAT_0082742C;             // tested for zero, incremented on every call
+extern "C" void __cdecl sub_006E6420(void);                          // function stored in the callback object
+
+// Known name from the task: sub_0043CE00 is OperatorNew (takes the byte size, returns the block).
+extern "C" void* __cdecl OperatorNew(unsigned int size);
+
+void __cdecl sub_006436B0(void* target, void* item, int count);      // may throw (C++ linkage)
+void __cdecl ReleaseMemory(void* ptr);   // only reached from the unwind funclet
+
+// Name rests on its use: the type of the parameterless __cdecl function stored at +8.
+typedef void (__cdecl *CallbackFunction)(void);
+
+struct Callback
+{
+    void* m_VTable;                 // +0: set to DAT_0074C54C after the base initialiser runs
+    int m_Field04;                  // +4: never touched here, purpose unknown, stand-in kept
+    CallbackFunction m_Function;    // +8: receives the function pointer (sub_006E6420)
+
+    // Base initialiser, called with the string; real name unknown, stand-in kept.
+    void sub_006438E0(const char* name);
+
+    Callback(const char* name, CallbackFunction function)
+    {
+        sub_006438E0(name);
+        m_VTable = DAT_0074C54C;
+        m_Function = function;
+    }
+
+    // Allocation goes through the game's allocator.
+    static void* operator new(unsigned int size)
+    {
+        return OperatorNew(size);
+    }
+
+    // Only used if the constructor throws (exception unwind path).
+    static void operator delete(void* ptr)
+    {
+        ReleaseMemory(ptr);
+    }
+};
+
+void __cdecl sub_0059B6F0(void)
+{
+    // Only the call that finds the counter at zero creates and hands over the callback.
+    if (DAT_0082742C == 0) {
+        Callback* callback = new Callback(DAT_0074C2D0, sub_006E6420);
+        // The address of the pointer and a count of 1 are passed: one item.
+        sub_006436B0(DAT_00827428, &callback, 1);
+    }
+    DAT_0082742C++;
+}
+
 // [TODO] 0x0059B790 sub_0059B790 (346 B)
 // [TODO] 0x0059B8F0 sub_0059B8F0 (411 B)
 // [TODO] 0x0059BA90 sub_0059BA90 (81 B)
@@ -215613,7 +217314,51 @@ void BlackjackHUD::vfunc_04()
 
 // [TODO] 0x0059CCA0 BlackjackHUD::vfunc_02 (116 B)
 // [TODO] 0x0059CD20 BlackjackHUD::vfunc_03 (175 B)
-// [TODO] 0x0059CDD0 sub_0059CDD0 (95 B)
+// ============================================================================
+// [VERIFIED] sub_0059CDD0 (0x0059CDD0, 95 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// sub_0059CDD0: compares two hand totals and stores the outcome:
+// 7 when the second hand is over 21, 3 when the first is higher,
+// 5 when they are equal, 4 when the first is lower.
+
+struct CardHand
+{
+    int sub_005DC550();     // returns the hand's total
+};
+
+struct CardGame
+{
+    char      m_Pad00[0xB4];
+    int       m_Result;         // +0xB4
+    char      m_PadB8[0x48];
+    CardHand* m_SecondHand;     // +0x100
+    CardHand* m_FirstHand;      // +0x104
+};
+
+extern "C" void __fastcall sub_0059CDD0(CardGame* game, int unused)
+{
+    int firstTotal = game->m_FirstHand->sub_005DC550();
+    int secondTotal = game->m_SecondHand->sub_005DC550();
+
+    if (secondTotal > 21) {
+        game->m_Result = 7;
+        return;
+    }
+    if (firstTotal > secondTotal) {
+        game->m_Result = 3;
+        return;
+    }
+    if (firstTotal == secondTotal) {
+        game->m_Result = 5;
+        return;
+    }
+    if (firstTotal < secondTotal) {
+        game->m_Result = 4;
+    }
+    return;
+}
+
 // ============================================================================
 // [VERIFIED] sub_0059CE30 (0x0059CE30, 103 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -221374,7 +223119,55 @@ bool MapHUD2::vfunc_37(int a1, int a2)
 
 // [TODO] 0x005A8CD0 sub_005A8CD0 (53 B)
 // [TODO] 0x005A8D10 sub_005A8D10 (746 B)
-// [TODO] 0x005A9000 sub_005A9000 (123 B)
+// ============================================================================
+// [VERIFIED] sub_005A9000 (0x005A9000, 123 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// sub_005A9000 (PC 0x005A9000)
+// what: Stores twelve caller-supplied values into consecutive members of the object
+//       (0xEC..0x10C and 0x11C..0x124). A __thiscall setter, 12 stack arguments (ret 0x30).
+
+class Object005A9000
+{
+public:
+    void sub_005A9000(int value0, int value1, int value2, int value3,
+                      int value4, int value5, int value6, int value7,
+                      int value8, int value9, int value10, int value11);
+
+    char m_Pad00[0xEC];
+    int m_FieldEC;
+    int m_FieldF0;
+    int m_FieldF4;
+    int m_FieldF8;
+    int m_FieldFC;
+    int m_Field100;
+    int m_Field104;
+    int m_Field108;
+    int m_Field10C;
+    char m_Pad110[0x0C];
+    int m_Field11C;
+    int m_Field120;
+    int m_Field124;
+};
+
+void Object005A9000::sub_005A9000(int value0, int value1, int value2, int value3,
+                                  int value4, int value5, int value6, int value7,
+                                  int value8, int value9, int value10, int value11)
+{
+    m_FieldEC = value0;
+    m_FieldF0 = value1;
+    m_FieldF4 = value2;
+    m_FieldF8 = value3;
+    m_FieldFC = value4;
+    m_Field100 = value5;
+    m_Field104 = value6;
+    m_Field108 = value7;
+    m_Field10C = value8;
+    m_Field11C = value9;
+    m_Field120 = value10;
+    m_Field124 = value11;
+}
+
 // ============================================================================
 // [VERIFIED] MapHUD2::vfunc_30 (0x005A9080, 5 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -222713,7 +224506,145 @@ void* MissionFailHUD::vfunc_00()
 
 // [TODO] 0x005AFB80 sub_005AFB80 (123 B)
 // [TODO] 0x005AFC00 MissionFailHUD::vfunc_29 (177 B)
-// [TODO] 0x005AFCC0 MissionFailHUD::vfunc_44 (252 B)
+// ============================================================================
+// [VERIFIED] MissionFailHUD::vfunc_44 (0x005AFCC0, 252 B)
+// By: RRutherrfordd (Founder) | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// MissionFailHUD::vfunc_44 (0x005AFCC0, 252 bytes, the PC game)
+// Based on the matched Xbox version (0x001AD320), with the PC build's differences applied.
+//
+// What the code shows: the argument is first handed to sub_005A3D20; if that
+// returns true this function returns true and does nothing else. Otherwise it
+// runs a fixed sequence of calls, stores three values in the object, clears
+// two flag bits and returns false.
+
+// Stand-in for several unrelated objects that are only reached through pointers here.
+struct Object
+{
+    void sub_004366C0(int, const char*);
+    int sub_00430580();
+    void sub_005D7DB0(int);
+    void sub_005A5B60(int, int);
+};
+
+// Character data only ever passed by address; contents not visible here.
+extern "C" char DAT_0074D9D4[];
+extern "C" char DAT_0074FAFC[];
+extern "C" char DAT_0074FB18[];
+extern "C" char DAT_0074FB38[];
+
+// Globals loaded into ecx as the 'this' of a member call, so they hold object pointers.
+extern "C" Object* DAT_0080AC04;
+extern "C" Object* DAT_00829E88;
+extern "C" Object* DAT_00827508;
+
+// Only tested against zero.
+extern "C" int DAT_008251AC;
+
+extern "C" void __cdecl sub_00491A70(const char*, int);
+extern "C" void __cdecl sub_004922D0(const char*, int, int, int, int);
+extern "C" int __cdecl sub_0049BE20(const char*);
+extern "C" void __cdecl sub_0049BF00(int, int, int, int, int);
+extern "C" Object* __stdcall sub_00430570(int, int); // result is used as 'this' for sub_00430580
+extern "C" int __cdecl sub_00431600(void);
+extern "C" bool __stdcall sub_005A3D20(int);
+extern "C" void __cdecl sub_004F2510(int);
+
+class MissionFailHUD
+{
+public:
+    virtual void vfunc_00();
+    // Slot 1: the matched body of this slot runs sub_005AFB80 and then frees
+    // 'this' when bit 0 of its argument is set, i.e. the scalar deleting destructor.
+    virtual void ScalarDeletingDtor();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual bool vfunc_44(int forwardedArg);
+    void sub_005AF920(int);
+
+    char m_pad04[0x90];         // +0x04 (the matched vfunc_47 shows two owned object pointers at +0x78 and +0x7C)
+    int m_Field94;              // +0x94  receives the return value of sub_00431600()
+    int m_ResultFor18;          // +0x98  sub_00430570(18, 0)->sub_00430580(), named after the call that fills it
+    int m_ResultFor22;          // +0x9C  sub_00430570(22, 0)->sub_00430580(), named after the call that fills it
+    unsigned char m_Flags;      // +0xA0  bit 4 is read here, bits 3 and 6 are cleared here
+};
+
+// forwardedArg: its only use is being passed unchanged to sub_005A3D20.
+bool MissionFailHUD::vfunc_44(int forwardedArg)
+{
+    int resultFor22;
+    unsigned char flags;
+
+    // Early out: sub_005A3D20 returning true means nothing below runs.
+    if (sub_005A3D20(forwardedArg)) {
+        return true;
+    }
+
+    DAT_00829E88->sub_005D7DB0(-1);
+    DAT_00827508->sub_005A5B60(70, 0);
+    sub_004922D0(DAT_0074FB38, 0, 0, 0, -1);
+    DAT_0080AC04->sub_004366C0(1, DAT_0074FB18);
+
+    // Store three values in the object.
+    m_Field94 = sub_00431600();
+    m_ResultFor18 = sub_00430570(18, 0)->sub_00430580();
+    resultFor22 = sub_00430570(22, 0)->sub_00430580();
+    flags = m_Flags;
+    m_ResultFor22 = resultFor22;
+
+    // Bit 4 of the flags goes out as a 0/1 value.
+    sub_00491A70(DAT_0074FAFC, (flags >> 4) & 1);
+    sub_0049BF00(sub_0049BE20(DAT_0074D9D4), 500, 0, 3, 0);
+
+    if (DAT_008251AC) {
+        m_Flags &= 0xF7; // clear bit 3
+    }
+    sub_004F2510(1);
+    sub_005AF920(1);
+    m_Flags &= 0xBF; // clear bit 6
+    return false;
+}
+
 // [TODO] 0x005AFDC0 MissionFailHUD::vfunc_45 (295 B)
 // [TODO] 0x005AFEF0 sub_005AFEF0 (79 B)
 // ============================================================================
@@ -227169,12 +229100,146 @@ extern "C" int __fastcall sub_005BE3C0(char* value, int unused)
 // [TODO] 0x005BE450 PokerHUD::vfunc_30 (124 B)
 // [TODO] 0x005BE4D0 PokerHUD::vfunc_31 (167 B)
 // [TODO] 0x005BE580 sub_005BE580 (184 B)
-// [TODO] 0x005BE640 sub_005BE640 (140 B)
+// ============================================================================
+// [VERIFIED] sub_005BE640 (0x005BE640, 140 B)
+// By: RRutherrfordd (Founder) | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 1 external relocation(s) unchecked
+// ============================================================================
+// sub_005BE640: PC build. Same logic as the Xbox version, but the 4-byte local
+// is a real object with a destructor, which gives the function its exception frame.
+//
+// What the function does, in order:
+//   1. builds a scoped 4-byte handle from sub_0043CC30(DAT_0073DDFC)
+//   2. calls the sibling member sub_005BE3C0
+//   3. calls sub_004922D0(DAT_007522A8, 0, 0, 0, -1)
+//   4. calls vtable slot 17 (call [eax+0x44]) on the object at +0x28 with 0
+//   5. calls sub_004F1C40(0) on the global DAT_00822C18
+//   6. releases the handle at scope exit
+// The purpose of these calls cannot be read from this code, so the callees and
+// globals keep their address-based stand-in names.
+
+// Interface of the object pointed to at +0x28. Only slot 17 is used here
+// (0x44 / 4 = 17); the other slots only pad the vtable so the slot lines up.
+// Nothing here shows what the object is, so it keeps its stand-in name.
+struct Field28
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17(int);   // slot 17, called with 0; purpose unknown
+};
+
+// KeyedHandle: 4-byte handle built from a single int key and released at scope exit.
+// Name rests on the usage: one 4-byte stack slot (push ecx), initialised by
+// sub_0043C710(key) and torn down by sub_0043C730() under the exception frame.
+struct KeyedHandle
+{
+    int m_value;                  // the only 4 bytes of the handle; meaning unknown
+
+    void sub_0043C710(int key);   // construct: called on the fresh local with the key
+    void sub_0043C730();          // destruct: called at scope exit (EH state -1)
+};
+
+// RAII wrapper: pairs the construct and destruct calls above so the compiler
+// emits the exception frame around the handle's lifetime.
+struct ScopedKeyedHandle : public KeyedHandle
+{
+    ScopedKeyedHandle(int key) { sub_0043C710(key); }
+    ~ScopedKeyedHandle() { sub_0043C730(); }
+};
+
+struct Manager
+{
+    void sub_004F1C40(int);
+};
+
+extern "C" char DAT_0073DDFC[];          // input to sub_0043CC30; contents not visible here
+extern "C" char DAT_007522A8[];          // first argument of sub_004922D0; contents not visible here
+extern "C" Manager* DAT_00822C18;        // global object pointer, receives sub_004F1C40(0)
+extern "C" int __cdecl sub_0043CC30(int);                    // turns DAT_0073DDFC into the handle key
+extern "C" void __cdecl sub_004922D0(int, int, int, int, int);
+
+class Class_005BE640
+{
+public:
+    void sub_005BE640();
+    void sub_005BE3C0();
+    char m_pad00[0x28];
+    Field28* m_Field28; // +0x28, polymorphic object; only its vtable slot 17 is used here
+};
+
+void Class_005BE640::sub_005BE640()
+{
+    // The handle lives for the whole function body; its key comes from sub_0043CC30.
+    ScopedKeyedHandle scopedHandle(sub_0043CC30((int)DAT_0073DDFC));
+
+    sub_005BE3C0();
+    sub_004922D0((int)DAT_007522A8, 0, 0, 0, -1);
+    m_Field28->vfunc_17(0);
+    DAT_00822C18->sub_004F1C40(0);
+}   // scopedHandle released here via sub_0043C730
+
 // [TODO] 0x005BE6D0 sub_005BE6D0 (763 B)
 // [TODO] 0x005BE9D0 sub_005BE9D0 (274 B)
 // [TODO] 0x005BEAF0 sub_005BEAF0 (290 B)
 // [TODO] 0x005BEB3A sub_005BEB3A (46 B)
-// [TODO] 0x005BEC20 sub_005BEC20 (146 B)
+// ============================================================================
+// [VERIFIED] sub_005BEC20 (0x005BEC20, 146 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// sub_005BEC20 is the destructor of the class: it stores its vtable, runs the body,
+// then destroys the member at +0x7C and the base class under an exception frame.
+// The destructor is declared non-virtual here so that only one function is emitted
+// (no scalar deleting destructor); the vtable store is still generated because the
+// class has virtual functions.
+
+struct Class_005A23C0
+{
+    ~Class_005A23C0(); // sub_005A23C0
+};
+
+extern "C" char DAT_0074C874[];
+extern "C" char DAT_0075231C[];
+extern "C" void __cdecl sub_004922D0(int, int, int, int, int);
+extern "C" void __cdecl sub_0049B6A0(int, int, int, int);
+extern "C" int __cdecl sub_0049BE20(int);
+
+class Class_005AF710
+{
+public:
+    ~Class_005AF710(); // sub_005AF710
+    virtual void VirtualSlot0();
+    char m_pad04[0x78];
+};
+
+class Class_sub_005BEC20 : public Class_005AF710
+{
+public:
+    ~Class_sub_005BEC20(); // sub_005BEC20
+    void sub_005BE3C0();
+    Class_005A23C0 m_Field7C; // +0x7C
+};
+
+Class_sub_005BEC20::~Class_sub_005BEC20()
+{
+    sub_004922D0((int)DAT_0075231C, 0, 0, 0, -1);
+    sub_005BE3C0();
+    sub_0049B6A0(sub_0049BE20((int)DAT_0074C874), 500, 0, 0);
+}
+
 // [TODO] 0x005BECC0 PokerHUD::vfunc_29 (782 B)
 // [TODO] 0x005BEFD0 PokerHUD::vfunc_32 (618 B)
 // [TODO] 0x005BF240 sub_005BF240 (402 B)
@@ -236836,7 +238901,202 @@ void* HUDNPCHealthMeter::vfunc_00()
     return DAT_008292C8;
 }
 
-// [TODO] 0x005C72B0 HUDNPCHealthMeter::vfunc_59 (249 B)
+// ============================================================================
+// [VERIFIED] HUDNPCHealthMeter::vfunc_59 (0x005C72B0, 249 B)
+// By: RRutherrfordd (Founder) | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 2 external relocation(s) unchecked
+// ============================================================================
+// HUDNPCHealthMeter::vfunc_59 (PC 0x005C72B0, 249 bytes)
+// The PC build does not inline the allocation: the meter object is created with a
+// class operator new (OperatorNew) and a real constructor (0x005A24A0), which is
+// what produces the exception frame around the constructor call.
+
+extern "C" char DAT_0073A14C[];
+extern "C" char DAT_007543CC[];
+extern "C" int __cdecl sub_00438F20(int);
+extern "C" int __cdecl OperatorNew(int);       // 0x0043CE00, name given
+extern "C" void __cdecl OperatorDelete(int);   // 0x0043CE70, name given
+extern "C" int __cdecl sub_004C0D70(int, int, int);
+
+// The object sub_00438F20 returns for m_Field6C (named only for that: it is the
+// result of the lookup). Only slots 34 and 36 are used here; each is handed two
+// addresses inside this HUD object, so the parameters are plain pointers.
+struct LookedUpObject
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34(void* out0, void* out1);   // vtable +0x88
+    virtual void vfunc_35();
+    virtual void vfunc_36(void* out0, void* out1);   // vtable +0x90
+};
+
+// 44-byte object created here; its constructor is the function at 0x005A24A0.
+struct MeterObject
+{
+    MeterObject();                       // 0x005A24A0
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10(int);              // vtable +0x28
+    virtual void vfunc_11(int, int, int);    // vtable +0x2C
+    virtual void vfunc_12(int, int);         // vtable +0x30
+    void sub_00703300(int);
+
+    // Class-level allocation, so that `new MeterObject` goes through the game's allocator.
+    static void* operator new(unsigned int size)
+    {
+        return (void*)OperatorNew((int)size);
+    }
+    static void operator delete(void* ptr)
+    {
+        OperatorDelete((int)ptr);
+    }
+
+    char m_pad04[0x28];
+};
+
+class HUDNPCHealthMeter
+{
+public:
+    virtual void* vfunc_00();                        // signature as in the matched vfunc_00
+    virtual HUDNPCHealthMeter* vfunc_01(int a1);     // signature as in the matched vfunc_01
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual void vfunc_44();
+    virtual void vfunc_45();
+    virtual void vfunc_46();
+    virtual void vfunc_47();
+    virtual void vfunc_48();
+    virtual void vfunc_49();
+    virtual void vfunc_50();
+    virtual void vfunc_51();
+    virtual void vfunc_52();
+    virtual void vfunc_53();
+    virtual void vfunc_54();
+    virtual void vfunc_55();
+    virtual void vfunc_56();
+    virtual void vfunc_57();
+    virtual void vfunc_58();
+    virtual void vfunc_59();
+    char m_pad04[0x64];
+    MeterObject* m_Meter; // +0x68  named for what is stored: the MeterObject created in vfunc_59
+    int m_Field6C; // +0x6C  key given to sub_00438F20 and first argument of the meter's slot 12
+    char m_pad70[0x18];
+    int m_Field88; // +0x88  argument of the meter's slot 10
+    int m_Field8C; // +0x8C  first argument of the meter's slot 11
+    int m_Field90; // +0x90  second argument of the meter's slot 11
+    int m_Field94; // +0x94  third argument of the meter's slot 11
+    char m_pad98[0x4];
+    int m_Field9C; // +0x9C  middle argument of sub_004C0D70
+    char m_padA0[0x18];
+    // Four 2-byte slots, filled in by the looked-up object. Only their addresses are
+    // taken here, so the 2-byte size comes from the spacing alone and the element
+    // type is unknown.
+    char m_FieldB8[2]; // +0xB8  first output of slot 34
+    char m_FieldBA[2]; // +0xBA  second output of slot 34
+    char m_FieldBC[2]; // +0xBC  first output of slot 36
+    char m_FieldBE[2]; // +0xBE  second output of slot 36
+};
+
+void HUDNPCHealthMeter::vfunc_59()
+{
+    LookedUpObject* lookedUp;
+    MeterObject* meter;
+
+    // If the lookup finds an object, let it fill in the two pairs at +0xB8 and +0xBC.
+    lookedUp = (LookedUpObject*)sub_00438F20(m_Field6C);
+    if (lookedUp) {
+        lookedUp->vfunc_34(m_FieldB8, m_FieldBA);
+        lookedUp->vfunc_36(m_FieldBC, m_FieldBE);
+    }
+
+    // Create the meter object, configure it from this object's fields, and keep it.
+    meter = new MeterObject;
+    meter->vfunc_12(m_Field6C, sub_004C0D70((int)DAT_0073A14C, m_Field9C, (int)DAT_007543CC));
+    meter->sub_00703300(1);
+    meter->vfunc_11(m_Field8C, m_Field90, m_Field94);
+    meter->vfunc_10(m_Field88);
+    m_Meter = meter;
+}
+
 // [TODO] 0x005C73B0 HUDNPCHealthMeter::vfunc_29 (176 B)
 // [TODO] 0x005C7460 HUDNPCHealthMeter::vfunc_52 (54 B)
 // [TODO] 0x005C74A0 HUDNPCHealthMeter::vfunc_42 (54 B)
@@ -253654,7 +255914,70 @@ template <> CScript::Method0<char* >::Method0(void* function) : RegisteredFuncti
     m_Field09 = sub_00488230((Class_005DFBF0_Type*)&function, 4);
 }
 
-// [TODO] 0x005DFC60 sub_005DFC60 (309 B)
+// ============================================================================
+// [VERIFIED] sub_005DFC60 (0x005DFC60, 309 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// sub_005DFC60: registers 5 script fields (state, title, description, musicSequence,
+// isTapePlayerMission) and two script methods. The PC build allocates a 16-byte
+// callback object for each method instead of passing the function address directly.
+
+extern "C" char sub_005DFA00[];
+extern "C" char sub_005DFA10[];
+extern "C" char sub_005DFA30[];
+extern "C" char DAT_0072FC64[];
+extern "C" char DAT_007D7D74[];
+extern "C" char DAT_007D7D84[];
+extern "C" char DAT_007D7D94[];
+extern "C" char DAT_007D7DA4[];
+extern "C" char DAT_007D7DB0[];
+extern "C" char DAT_007D7DC4[];
+extern "C" char DAT_007D7DD4[];
+extern "C" char DAT_007D7DE0[];
+extern "C" char DAT_007D7DE8[];
+extern "C" char DAT_007D7DF0[];
+extern "C" int DAT_0082A7F8;
+extern "C" int DAT_0082A7FC;
+extern "C" int DAT_0082A800;
+extern "C" void __cdecl sub_00495A00(int, int, int, int, int, int, int, int, int);
+extern "C" void __cdecl sub_00492270(int, int, int, int, int, int, int);
+extern "C" void* __cdecl sub_0043CE20(int size, int align);
+
+// 16-byte callback wrapper object; sub_005DFBF0 is its constructor (returns this).
+struct ScriptCallback
+{
+    int m_Field00;
+    int m_Field04;
+    int m_Field08;
+    int m_Field0C;
+
+    ScriptCallback* sub_005DFBF0(int function);
+};
+
+// The once-only block is how a static local with a constructor reads (a guard bit, then the object's
+// members): written with address names so that every address is checked.
+void __cdecl sub_005DFC60()
+{
+    if (!(1 & DAT_0082A800)) {
+        DAT_0082A800 |= 1;
+        DAT_0082A7F8 = 5;
+        DAT_0082A7FC = (int)DAT_007D7DF0;
+    }
+    sub_00495A00((int)DAT_007D7DE8, 9, 0, 0, 0x44, (int)&DAT_0082A7F8, (int)sub_005DFA30, 0, 0);   // "state"
+    sub_00495A00((int)DAT_007D7DE0, 8, 0, 0, 0x48, 0, 0, 0, 0);   // "title"
+    sub_00495A00((int)DAT_007D7DD4, 8, 0, 0, 0x4c, 0, 0, 0, 0);   // "description"
+    sub_00495A00((int)DAT_007D7DC4, 8, 0, 0, 0x50, 0, 0, 0, 0);   // "musicSequence"
+    sub_00495A00((int)DAT_007D7DB0, 4, 0, 0, 0x54, 0, 0, 0, 0);   // "isTapePlayerMission"
+
+    void* memory = sub_0043CE20(sizeof(ScriptCallback), 4);
+    ScriptCallback* callback = memory ? ((ScriptCallback*)memory)->sub_005DFBF0((int)sub_005DFA00) : 0;
+    sub_00492270((int)DAT_007D7D94, (int)DAT_007D7DA4, (int)DAT_0072FC64, (int)callback, (int)DAT_0072FC64, 2, 2);
+
+    memory = sub_0043CE20(sizeof(ScriptCallback), 4);
+    callback = memory ? ((ScriptCallback*)memory)->sub_005DFBF0((int)sub_005DFA10) : 0;
+    sub_00492270((int)DAT_007D7D74, (int)DAT_007D7D84, (int)DAT_0072FC64, (int)callback, (int)DAT_0072FC64, 2, 2);
+}
+
 // ============================================================================
 // [VERIFIED] sub_005DFDA0 (0x005DFDA0, 289 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -261930,7 +264253,65 @@ ParticleEffectObject* ParticleEffectObject::vfunc_01(int a1)
 }
 
 // [TODO] 0x005EAD20 sub_005EAD20 (86 B)
-// [TODO] 0x005EAD80 sub_005EAD80 (103 B)
+// ============================================================================
+// [VERIFIED] sub_005EAD80 (0x005EAD80, 103 B)
+// By: RRutherrfordd (Founder) | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 3 external relocation(s) unchecked
+// ============================================================================
+// RainObject::~RainObject (PC 0x005EAD80)
+// On PC this is the plain destructor with an exception frame; the deleting
+// wrapper is a separate function.
+//   EmbeddedMember::~EmbeddedMember -> 0x005F11A0
+//   RainObjectBase::~RainObjectBase -> 0x00443450
+//   RainObject vtable               -> 0x0075A4AC
+//
+// Order of work visible in the disassembly:
+//   1. store the RainObject vtable into *this
+//   2. sub_004A4500(&DAT_0075A49C)            (the only hand-written statement)
+//   3. destroy the member at +0x114           (compiler generated)
+//   4. RainObjectBase::~RainObjectBase(this)  (compiler generated)
+
+// Type of the object stored by value at RainObject+0x114.
+// Name rests only on the code: the destructor does `lea ecx,[esi+0x114]` and
+// calls this type's destructor directly, so it is an embedded (by-value) member
+// with a non-trivial destructor. Its real purpose is not shown here.
+struct EmbeddedMember
+{
+    ~EmbeddedMember();      // 0x005F11A0
+};
+
+// Left as a stand-in: a char array at 0x0075A49C, 16 bytes before the
+// RainObject vtable. Its contents are not visible from this function.
+extern "C" char DAT_0075A49C[];
+
+// Left as a stand-in: free __cdecl function that receives the address of
+// DAT_0075A49C. Nothing in this function shows what it does with it.
+void __cdecl sub_004A4500(int);
+
+class RainObjectBase
+{
+public:
+    virtual void vfunc_00();    // stand-in: only shows that the class has a vtable
+    ~RainObjectBase();          // 0x00443450
+    char m_pad04[0x110];        // +0x004 .. +0x113, not touched here
+};
+
+class RainObject : public RainObjectBase
+{
+public:
+    virtual void vfunc_00();    // stand-in: slot 0 override, role not shown here
+    ~RainObject();
+
+    // +0x114: by-value member, destroyed automatically after the destructor body
+    // (name rests on the `lea ecx,[esi+0x114]` + destructor call at +38/+43).
+    EmbeddedMember m_embeddedMember;
+};
+
+RainObject::~RainObject()
+{
+    // Only explicit statement; the member and base destructors follow implicitly.
+    sub_004A4500((int)DAT_0075A49C);
+}
+
 // ============================================================================
 // [VERIFIED] RainObject::vfunc_00 (0x005EADF0, 6 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -266440,7 +268821,70 @@ template <> int ConcreteClassRep<SoundPoiTemplate>::vfunc_01()
     return 0;
 }
 
-// [TODO] 0x005F0350 sub_005F0350 (273 B)
+// ============================================================================
+// [VERIFIED] sub_005F0350 (0x005F0350, 273 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4 | 5 external relocation(s) unchecked
+// ============================================================================
+// sub_005F0350: registers a script class and its 6 script fields
+// (PoiType, MaxDistance, ProvokeCount, CharmCount, ProvokeName, CharmName).
+// PC build: the class registration gets a heap-allocated creator object wrapping sub_005F0270,
+// and the PoiType enum table is a function-local static built once.
+
+extern "C" void __cdecl sub_005F0270();
+extern "C" char DAT_0072FC64[];
+extern "C" char DAT_007DACEC[];
+extern "C" char DAT_007DACF8[];
+extern "C" char DAT_007DAD04[];
+extern "C" char DAT_007DAD10[];
+extern "C" char DAT_007DAD20[];
+extern "C" char DAT_007DAD2C[];
+extern "C" char DAT_007DAD34[];
+extern "C" char DAT_007DAD5C[];
+extern "C" char DAT_007DAD70[];
+extern "C" void* __cdecl sub_0043CE20(int size, int alignment);
+extern "C" void __cdecl sub_00492270(int, int, int, int, int, int, int);
+extern "C" void __cdecl sub_00495A00(int, int, int, int, int, int, int, int, int);
+
+// 16-byte creator object, built in place from a creation function.
+class ScriptCreator
+{
+public:
+    ScriptCreator* sub_00446B20(void (__cdecl *createFn)());
+    int m_Field00;
+    int m_Field04;
+    int m_Field08;
+    int m_Field0C;
+};
+
+// Enum description handed to the field registration: entry count and the entry table.
+struct EnumTable
+{
+    int count;
+    char* entries;
+    EnumTable(int n, char* e) : count(n), entries(e) {}
+};
+
+void __cdecl sub_005F0350()
+{
+    ScriptCreator* creator;
+    void* mem = sub_0043CE20(sizeof(ScriptCreator), 4);
+    if (mem != 0)
+        creator = ((ScriptCreator*)mem)->sub_00446B20(sub_005F0270);
+    else
+        creator = 0;
+
+    sub_00492270((int)DAT_007DAD5C, (int)DAT_007DAD70, (int)DAT_0072FC64, (int)creator, (int)DAT_0072FC64, 3, 3);
+
+    static EnumTable poiTypes(5, DAT_007DAD34);
+
+    sub_00495A00((int)DAT_007DAD2C, 9, 0, 0, 0x24, (int)&poiTypes, 0, 0, 0);   // "PoiType"
+    sub_00495A00((int)DAT_007DAD20, 6, 0, 0, 0x28, 0, 0, 0, 0);   // "MaxDistance"
+    sub_00495A00((int)DAT_007DAD10, 2, 0, 0, 0x2c, 0, 0, 0, 0);   // "ProvokeCount"
+    sub_00495A00((int)DAT_007DAD04, 2, 0, 0, 0x30, 0, 0, 0, 0);   // "CharmCount"
+    sub_00495A00((int)DAT_007DACF8, 8, 0, 0, 0x34, 0, 0, 0, 0);   // "ProvokeName"
+    sub_00495A00((int)DAT_007DACEC, 8, 0, 0, 0x38, 0, 0, 0, 0);   // "CharmName"
+}
+
 // ============================================================================
 // [VERIFIED] ConcreteClassRep<SoundPoiTemplate>::vfunc_02 (0x005F0470, 36 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -287436,7 +289880,106 @@ StatePropObject* StatePropObject::vfunc_01(int a1)
 // [TODO] 0x0060C410 sub_0060C410 (216 B)
 // [TODO] 0x0060C4F0 MeleeWeaponStateProp::vfunc_09 (229 B)
 // [TODO] 0x0060C5E0 sub_0060C5E0 (166 B)
-// [TODO] 0x0060C690 sub_0060C690 (192 B)
+// ============================================================================
+// [VERIFIED] sub_0060C690 (0x0060C690, 192 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4 | 8 external relocation(s) unchecked
+// ============================================================================
+// sub_0060C690 - looks up an entry through a function-local static (built once from
+// a name string), then walks the entry's item array.
+
+struct Item
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual int vfunc_40();
+
+    int m_Field04;
+    int m_Field08;
+    int m_Field0C;
+    int m_Field10;
+};
+
+struct Container
+{
+    char   m_Pad00[0x30];
+    Item** m_Items;      // +0x30
+    int    m_Field34;
+    short  m_ItemCount;  // +0x38
+};
+
+extern "C" char DAT_0075E1E0[];
+extern "C" void __cdecl sub_004BDEC0(int, int, int);
+int __cdecl sub_006DC230(const char* name, int seed);
+
+struct NameRef
+{
+    int m_Field00;
+    int m_Hash;
+
+    NameRef(const char* name)
+        : m_Field00(0), m_Hash(0)
+    {
+        m_Hash = sub_006DC230(name, 0);
+    }
+
+    Container* sub_004BF5D0(int hash);
+};
+
+void __cdecl sub_0060C690(void)
+{
+    static NameRef s_ref(DAT_0075E1E0);
+
+    Container* container = s_ref.sub_004BF5D0(s_ref.m_Hash);
+    if (container) {
+        int count = container->m_ItemCount;
+        for (int i = 0; i < count; i++) {
+            Item* item = container->m_Items[(short)i];
+            int result = item->vfunc_40();
+            if (result) {
+                sub_004BDEC0(result, 2, item->m_Field10);
+            }
+        }
+    }
+}
+
 // [TODO] 0x0060C750 sub_0060C750 (69 B)
 // [TODO] 0x0060C7A0 sub_0060C7A0 (323 B)
 // [TODO] 0x0060C8F0 sub_0060C8F0 (254 B)
@@ -290907,7 +293450,89 @@ L_AF:
     ;
 }
 
-// [TODO] 0x00611130 sub_00611130 (95 B)
+// ============================================================================
+// [VERIFIED] sub_00611130 (0x00611130, 95 B)
+// By: RRutherrfordd (Founder) | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// sub_00611130 (PC 0x00611130), matched from the retail Xbox code at 0x001F6760.
+// Returns true when the given object
+//   - is not the global character (their +0x10 fields differ),
+//   - fails its own virtual check (vtable slot 18), and
+//   - is not the global character's linked object (when that check applies).
+// Returns false for a null object.
+
+// The object passed in. Only the vtable slot at +0x48 and the field at +0x10 are used here.
+struct Object {
+    virtual void s0();
+    virtual void s1();
+    virtual void s2();
+    virtual void s3();
+    virtual void s4();
+    virtual void s5();
+    virtual void s6();
+    virtual void s7();
+    virtual void s8();
+    virtual void s9();
+    virtual void s10();
+    virtual void s11();
+    virtual void s12();
+    virtual void s13();
+    virtual void s14();
+    virtual void s15();
+    virtual void s16();
+    virtual void s17();
+    // Slot 18 (call [edx+0x48]). The result is tested as a byte (test al,al), hence bool.
+    // What it checks is not visible from this function, so it keeps a slot name.
+    virtual bool vfunc18();
+
+    int unk_04[3];   // +0x04..+0x0F, not touched here
+    // +0x10. Only ever compared for equality with the same field of other objects,
+    // to decide "is this the same object"; hence "matchKey" (likely an ID, not proven).
+    int matchKey;
+};
+
+// What sub_005755D0 returns. Only its +0x10 field is read, and it is compared with
+// Object::matchKey, so the field gets the same name. "Linked" comes from the note above.
+struct LinkedObject {
+    char unk_00[0x10];
+    int matchKey;    // +0x10
+};
+
+// The object the global pointer refers to. "Character" comes from the note above
+// ("a certain global character"); the code itself only shows the members below.
+struct GlobalCharacter {
+    char unk_00[0x10];
+    int matchKey;    // +0x10, compared with Object::matchKey
+
+    // Result tested as a byte (test al,al): a yes/no query. Meaning unknown, stand-in kept.
+    bool sub_00572880();
+    // Result tested against null, then dereferenced at +0x10: returns a pointer. Stand-in kept.
+    LinkedObject* sub_005755D0();
+};
+
+// Global pointer to that character (read as a 4-byte pointer at 0x00825A78).
+extern "C" GlobalCharacter* DAT_00825A78;
+
+extern "C" bool __stdcall sub_00611130(Object* object)
+{
+    if (object != 0) {
+        // Not the global character itself.
+        if (object->matchKey != DAT_00825A78->matchKey) {
+            // The object's own check must fail.
+            if (!object->vfunc18()) {
+                // Either the character's query says no, or the character has no linked
+                // object, or the linked object is a different one than `object`.
+                if (!DAT_00825A78->sub_00572880() ||
+                    !(DAT_00825A78->sub_005755D0() != 0 &&
+                      DAT_00825A78->sub_005755D0()->matchKey == object->matchKey)) {
+                    return true;
+                }
+            }
+        }
+    }
+    return false;
+}
+
 // [TODO] 0x00611190 sub_00611190 (333 B)
 // ============================================================================
 // [VERIFIED] sub_006112E0 (0x006112E0, 17 B)
@@ -375555,7 +378180,114 @@ void Class_0067F1F0::sub_0067F1F0()
     sub_00680530();
 }
 
-// [TODO] 0x0067F200 sub_0067F200 (129 B)
+// ============================================================================
+// [VERIFIED] sub_0067F200 (0x0067F200, 129 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// sub_0067F200: sets the graphics device to a fixed set of default states and
+// stores one value read from it at +0x0C of the object.
+
+struct RenderDevice {
+    virtual void Unk_00();
+    virtual void Unk_01();
+    virtual void Unk_02();
+    virtual void Unk_03();
+    virtual void Unk_04();
+    virtual void Unk_05();
+    virtual void Unk_06();
+    virtual void Unk_07();
+    virtual void Unk_08();
+    virtual void Unk_09();
+    virtual void Unk_0A();
+    virtual void Unk_0B();
+    virtual int SetState0C(int);
+    virtual void Unk_0D();
+    virtual void Unk_0E();
+    virtual void Unk_0F();
+    virtual void Unk_10();
+    virtual void Unk_11();
+    virtual void Unk_12();
+    virtual void Unk_13();
+    virtual void Unk_14();
+    virtual void Unk_15();
+    virtual void Unk_16();
+    virtual void Unk_17();
+    virtual void Unk_18();
+    virtual void Unk_19();
+    virtual void Unk_1A();
+    virtual void Unk_1B();
+    virtual void Unk_1C();
+    virtual void Unk_1D();
+    virtual void Unk_1E();
+    virtual void Unk_1F();
+    virtual void Unk_20();
+    virtual void Unk_21();
+    virtual void Unk_22();
+    virtual void Unk_23();
+    virtual void Unk_24();
+    virtual void Unk_25();
+    virtual void Unk_26();
+    virtual void Unk_27();
+    virtual void Unk_28();
+    virtual void Unk_29();
+    virtual void Unk_2A();
+    virtual void Unk_2B();
+    virtual void Unk_2C();
+    virtual void Unk_2D();
+    virtual void Unk_2E();
+    virtual void Unk_2F();
+    virtual void Unk_30();
+    virtual void Unk_31();
+    virtual void Unk_32();
+    virtual void Unk_33();
+    virtual void Unk_34();
+    virtual void Unk_35();
+    virtual void Unk_36();
+    virtual void Unk_37();
+    virtual void Unk_38();
+    virtual void Unk_39();
+    virtual void Unk_3A();
+    virtual void Unk_3B();
+    virtual void Unk_3C();
+    virtual void Unk_3D();
+    virtual void Unk_3E();
+    virtual int GetState3F();
+    virtual void SetState40(int, int, int, int);
+    virtual void Unk_41();
+    virtual void Unk_42();
+    virtual void Unk_43();
+    virtual void SetState44(int);
+    virtual void Unk_45();
+    virtual void SetState46(int);
+    virtual void Unk_47();
+    virtual void SetState48(int);
+    virtual void Unk_49();
+    virtual void SetState4A(int);
+    virtual void Unk_4B();
+    virtual void Unk_4C();
+    virtual void Unk_4D();
+    virtual void SetState4E(int);
+    virtual void Unk_4F();
+    virtual void SetState50(int);
+};
+
+extern "C" int DAT_00831684;
+
+extern "C" void __fastcall sub_0067F200(char* value, int unused)
+{
+    int device = DAT_00831684;
+    ((RenderDevice*)device)->SetState46(0);
+    *(int*)((char*)(int)value + 0xc) = ((RenderDevice*)DAT_00831684)->GetState3F();
+    ((RenderDevice*)device)->SetState44(5);
+    ((RenderDevice*)device)->SetState48(1);
+    ((RenderDevice*)device)->SetState4A(1);
+    ((RenderDevice*)device)->SetState50(-1);
+    ((RenderDevice*)device)->SetState4E(-1);
+    ((RenderDevice*)device)->SetState40(0, 0, 0, 0);
+    ((RenderDevice*)device)->SetState0C(4);
+    return;
+}
+
 // [TODO] 0x0067F290 sub_0067F290 (453 B)
 // [TODO] 0x0067F460 sub_0067F460 (94 B)
 // ============================================================================
@@ -382861,7 +385593,191 @@ VertexOffsetExpressionMixer* VertexOffsetExpressionMixer::vfunc_03(int a1)
 
 }
 
-// [TODO] 0x00690D90 pure3d::VertexOffsetExpressionMixerLoader::vfunc_06 (446 B)
+// ============================================================================
+// [VERIFIED] pure3d::VertexOffsetExpressionMixerLoader::vfunc_06 (0x00690D90, 446 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 1 external relocation(s) unchecked
+// ============================================================================
+// pure3d::VertexOffsetExpressionMixerLoader::vfunc_06, PC build (0x00690D90).
+// what: Loads a vertex-offset expression mixer: its name, its expression group and the skin whose
+// controller gets it, and hands it back with its name's id.
+// PC differences from the Xbox version: no frame pointer, and no exception frame around the new
+// (the mixer's constructor is declared as not throwing).
+
+class DataStream
+{
+public:
+    void sub_006EB050(void* buffer, int count, int size, int swap);
+};
+
+class ChunkFile
+{
+public:
+    char m_pad000[0x284];
+    DataStream* stream; // +0x284
+
+    // Small readers, written in the class so they are inlined.
+    unsigned int GetUInt()
+    {
+        unsigned int value;
+        stream->sub_006EB050(&value, 1, 4, 1);
+        return value;
+    }
+    float GetFloat()
+    {
+        float value;
+        stream->sub_006EB050(&value, 1, 4, 1);
+        return value;
+    }
+    unsigned char GetUChar()
+    {
+        unsigned char value;
+        stream->sub_006EB050(&value, 1, 1, 1);
+        return value;
+    }
+    void GetData(void* buffer, int count, int size)
+    {
+        stream->sub_006EB050(buffer, count, size, 1);
+    }
+    void GetString(char* buffer)
+    {
+        int size = GetUChar();
+        GetData(buffer, size, 1);
+        buffer[size] = 0;
+    }
+};
+
+extern "C" void* __cdecl OperatorNew(unsigned int size);
+extern "C" void* __cdecl OperatorNew_Lib(unsigned int size);
+extern "C" unsigned int __cdecl sub_006DC230(const char* name, int);   // a name's uid
+extern "C" unsigned int __cdecl sub_006683B0(const char* name);        // a name's id
+
+class EntityStore;
+
+namespace core {
+struct IRefCount
+{
+    virtual void vfunc_00();   // keeps a reference
+    virtual void vfunc_01();   // drops one
+};
+}
+
+namespace content {
+class LoadObject : public core::IRefCount
+{
+public:
+    static void* operator new(unsigned int size) { return OperatorNew_Lib(size); }
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06(const char* name);   // +0x18: sets its name
+};
+class ObjectLoader : public core::IRefCount
+{
+};
+}
+
+namespace pure3d {
+class Entity : public content::LoadObject
+{
+public:
+    Entity();
+    int m_Field04;   // +0x04
+    int m_Field08;   // +0x08
+};
+}
+
+extern "C" void __cdecl sub_005E1BB0(const char* format, ...);   // a debug print, empty in this build
+
+namespace content {
+class LoadInventory
+{
+public:
+    class Caster
+    {
+    public:
+        virtual void* Cast(void* object) = 0;
+    };
+    template <class T> class DynamicCaster : public Caster
+    {
+    public:
+        virtual void* Cast(void* object);
+    };
+};
+}
+
+class EntityStore
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void* vfunc_04(const content::LoadInventory::Caster& caster, unsigned int key); // +0x10: finds an object
+};
+
+namespace pure3d {
+
+class ExpressionGroup : public Entity
+{
+};
+
+class VertexOffsetExpressionMixer : public Entity
+{
+public:
+    VertexOffsetExpressionMixer(ExpressionGroup* group) throw();   // 0x690CC0
+    char m_pad0C[0x28];
+};
+
+class ExpressionAnimationController : public core::IRefCount
+{
+public:
+    void sub_0069F620(VertexOffsetExpressionMixer* mixer);
+};
+
+class PolySkin : public Entity
+{
+public:
+    char m_pad0C[0x60];
+    ExpressionAnimationController* m_Controller;   // +0x6C
+};
+
+class VertexOffsetExpressionMixerLoader : public content::ObjectLoader
+{
+public:
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06(VertexOffsetExpressionMixer** object, unsigned int* uid, ChunkFile* file, EntityStore* store);
+};
+
+void VertexOffsetExpressionMixerLoader::vfunc_06(VertexOffsetExpressionMixer** object, unsigned int* uid, ChunkFile* file, EntityStore* store)
+{
+    file->GetUInt();
+    char name[256];
+    file->GetString(name);
+    file->GetUInt();
+    char skinName[256];
+    file->GetString(skinName);
+    char groupName[256];
+    file->GetString(groupName);
+    unsigned int groupUid = sub_006683B0(groupName);
+    ExpressionGroup* group = (ExpressionGroup*)store->vfunc_04(content::LoadInventory::DynamicCaster<ExpressionGroup>(), groupUid);
+    if (!group)
+        sub_005E1BB0("Warning : can't find expression group '%s' for mixer '%s'\n", groupName, name);
+    VertexOffsetExpressionMixer* mixer = new VertexOffsetExpressionMixer(group);
+    mixer->vfunc_06(name);
+    unsigned int skinUid = sub_006683B0(skinName);
+    PolySkin* skin = (PolySkin*)store->vfunc_04(content::LoadInventory::DynamicCaster<PolySkin>(), skinUid);
+    if (skin && skin->m_Controller)
+        skin->m_Controller->sub_0069F620(mixer);
+    *object = mixer;
+    *uid = sub_006DC230(name, 0);
+}
+
+}
+
 // [TODO] 0x00690F50 sub_00690F50 (416 B)
 // [TODO] 0x006910F0 sub_006910F0 (61 B)
 // [TODO] 0x00691130 sub_00691130 (72 B)

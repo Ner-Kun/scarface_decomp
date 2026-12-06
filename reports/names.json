@@ -48117,6 +48117,126 @@
       "name": "Class_0067E920::Class_0067E920",
       "by": "RRutherrfordd (Founder)",
       "why": "it calls the base constructor sub_006683F0 on `this`, installs its own vtable, fills in the members and returns `this`, so it is this class's constructor taking (name, arg2). (suggested by claude-fable-5-2)"
+    },
+    "pc:0x00690D90": {
+      "name": "pure3d::VertexOffsetExpressionMixerLoader::LoadObject",
+      "by": "RRutherrfordd (Founder)",
+      "why": "it reads the mixer's chunk fields from the file, builds the mixer, and returns the new object and its name's uid through the out-parameters of an ObjectLoader subclass. (suggested by claude-fable-5-2)"
+    },
+    "pc:0x0040A750": {
+      "name": "MatchesAnyOfThreeCachedKeys",
+      "by": "RRutherrfordd (Founder)",
+      "why": "returns 1 when the argument equals any of three function-local statics, each initialised once from a fixed string, and 0 otherwise (suggested by claude-fable-5-2)"
+    },
+    "pc:0x00410410": {
+      "name": "InitParamValueEnumOnFirstUse",
+      "by": "RRutherrfordd (Founder)",
+      "why": "when the counter DAT_007FD458 is zero it allocates and constructs a 20-byte object derived from fight::ParamValueEnum and passes it to sub_006436B0 with the slot DAT_007FD454, then increments the counter (suggested by claude-fable-5-2)"
+    },
+    "pc:0x00443E90": {
+      "name": "Initialize",
+      "by": "RRutherrfordd (Founder)",
+      "why": "it builds a global 16-byte object, calls a further setup routine, creates two more global things only if their slots are still zero, and always returns true (suggested by claude-fable-5-2)"
+    },
+    "pc:0x004481C0": {
+      "name": "SetIndexFromName",
+      "by": "RRutherrfordd (Founder)",
+      "why": "it compares the incoming string with _strcmpi against six fixed strings and stores the position (0..5) of the first match in one global int (suggested by claude-fable-5-2)"
+    },
+    "pc:0x0045B590": {
+      "name": "DrawRenderLists",
+      "by": "RRutherrfordd (Founder)",
+      "why": "it walks four node lists of the RenderLists object and calls each item's Draw() between a matrix push and pop, switching render states between the lists (suggested by claude-fable-5-2)"
+    },
+    "pc:0x0046B4F0": {
+      "name": "MatchesEitherStaticId",
+      "by": "RRutherrfordd (Founder)",
+      "why": "it returns true exactly when the id at obj+8 equals one of two function-local static ids built once from two constant strings. (suggested by claude-fable-5-2)"
+    },
+    "pc:0x0047DA80": {
+      "name": "MemorySectionLoader::ReadAndPrintSectionName",
+      "by": "RRutherrfordd (Founder)",
+      "why": "it reads a length byte and then that many name bytes from the chunk's stream, terminates the text, and prints it with the \"MemorySection : %s\\n\" format string and a line of stars. (suggested by claude-fable-5-2)"
+    },
+    "pc:0x0049A2B0": {
+      "name": "Script::SoundFadeoutMix",
+      "by": "RRutherrfordd (Founder)",
+      "why": "the verified source's own note and declaration identify it as the script command SoundFadeoutMix, and the body has that shape: it reads argc/argv, looks up a mix from argv[1] and forwards it with parsed options to one worker. (suggested by claude-fable-5-2)"
+    },
+    "pc:0x004B6EE0": {
+      "name": "FindEntryByName",
+      "by": "RRutherrfordd (Founder)",
+      "why": "it takes a name, searches the lists picked by flag bits 1, 2 and 4 (plus the default entry for list 1), and returns the first matching entry or null. (suggested by claude-fable-5-2)"
+    },
+    "pc:0x004B81A0": {
+      "name": "CreateAndAppendToList",
+      "by": "RRutherrfordd (Founder)",
+      "why": "it allocates sizeof-0x5C memory, runs the constructor-style member on it with the forwarded arguments, then stores the new pointer into the next free slot of the list returned by sub_004B4AA0. (suggested by claude-fable-5-2)"
+    },
+    "pc:0x004BBC50": {
+      "name": "SubtitleManager_LocalisedDialogueEvent",
+      "by": "RRutherrfordd (Founder)",
+      "why": "the notes give this as the script command name, and the body builds a \"localised\\\\%s\\\\%s\" path from \"english\" and argument 1 and hands it on with the numeric arguments (suggested by claude-fable-5-2)"
+    },
+    "pc:0x004C05C0": {
+      "name": "IsNonEmptyNonExcludedName",
+      "by": "RRutherrfordd (Founder)",
+      "why": "it returns false for a null or empty string or one that case-insensitively equals any of three fixed strings, and true otherwise (suggested by claude-fable-5-2)"
+    },
+    "pc:0x004F0780": {
+      "name": "Class_sub_004F0780::Class_sub_004F0780",
+      "by": "RRutherrfordd (Founder)",
+      "why": "it returns `this` in eax, runs under an exception frame guarding the base sub-object, and does nothing but give every member its initial value, so it is the class's constructor. (suggested by claude-fable-5-2)"
+    },
+    "pc:0x00512D50": {
+      "name": "Class_00512D50::ForwardCachedLookupPair",
+      "by": "RRutherrfordd (Founder)",
+      "why": "the body only caches two one-time lookup results in guarded function-local statics and passes both to the member object at +0x64. (suggested by claude-fable-5-2)"
+    },
+    "pc:0x00589FB0": {
+      "name": "RegisterScriptFields",
+      "by": "RRutherrfordd (Founder)",
+      "why": "per the original header note, it builds five accessor objects, passes each to the same field-registration call, then makes one entry-registration call with id 0x449. (suggested by claude-fable-5-2)"
+    },
+    "pc:0x0058A110": {
+      "name": "RegisterScriptCallbacksAndFields",
+      "by": "RRutherrfordd (Founder)",
+      "why": "it makes two callback-registration calls with freshly built callback objects, then three field-registration calls for \"maxFollowTonyDistance\", \"standardReactDistance\" and \"intimidatedDuration\". (suggested by claude-fable-5-2)"
+    },
+    "pc:0x0059A1F0": {
+      "name": "CreateCallbackOnZeroCount",
+      "by": "RRutherrfordd (Founder)",
+      "why": "The body builds a 12-byte callback object around sub_0041F620 and passes it to sub_006436B0 only while the counter DAT_0082745C is zero, then increments that counter on every call. (suggested by claude-fable-5-2)"
+    },
+    "pc:0x0059B6F0": {
+      "name": "CreateCallbackOnFirstCall",
+      "by": "RRutherrfordd (Founder)",
+      "why": "Only while the global counter is still zero does it allocate a 12-byte callback object and hand it over, and it increments that counter on every call. (suggested by claude-fable-5-2)"
+    },
+    "pc:0x0059CDD0": {
+      "name": "CompareHandTotalsAndSetResult",
+      "by": "RRutherrfordd (Founder)",
+      "why": "it fetches two hand totals through +0x104 and +0x100, tests the second against 21 and the two against each other, and stores one of four codes (7, 3, 5, 4) at +0xB4. (suggested by claude-fable-5-2)"
+    },
+    "pc:0x005C72B0": {
+      "name": "HUDNPCHealthMeter::CreateMeterObject",
+      "by": "RRutherrfordd (Founder)",
+      "why": "the body allocates and constructs a 44-byte MeterObject, configures it from this object's fields, and stores the pointer at +0x68 (suggested by claude-fable-5-2)"
+    },
+    "pc:0x005DFC60": {
+      "name": "RegisterMissionScriptMembers",
+      "by": "RRutherrfordd (Founder)",
+      "why": "It registers the script fields \"state\", \"title\", \"description\", \"musicSequence\" and \"isTapePlayerMission\" and then two script methods, each through a freshly constructed callback object. (suggested by claude-fable-5-2)"
+    },
+    "pc:0x005F0350": {
+      "name": "RegisterPoiScriptClass",
+      "by": "RRutherrfordd (Founder)",
+      "why": "it registers one script class through a heap-allocated creator object and then its six fields (PoiType, MaxDistance, ProvokeCount, CharmCount, ProvokeName, CharmName); \"Poi\" comes from the PoiType field, since the class-name string itself is not visible. (suggested by claude-fable-5-2)"
+    },
+    "pc:0x0067F200": {
+      "name": "ApplyDefaultDeviceStates",
+      "by": "RRutherrfordd (Founder)",
+      "why": "it does nothing but call nine state virtuals on the global device object with fixed constants (0, 5, 1, 1, -1, -1, four zeros, 4) and save one value read from it at +0x0C. (suggested by claude-fable-5-2)"
     }
   },
   "members": {
