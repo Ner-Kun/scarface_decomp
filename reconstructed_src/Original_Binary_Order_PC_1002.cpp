@@ -1,8 +1,8 @@
 // ============================================================================
 // SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, every function in address order
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 13,251 of 23,866 functions matched (55.52%). NOT COMPLETE YET.
-// The 10,615 still to do are listed in their place below as "// [TODO] address name (size)"
+// PROGRESS: 13,267 of 23,866 functions matched (55.59%). NOT COMPLETE YET.
+// The 10,599 still to do are listed in their place below as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -74080,7 +74080,30 @@ void __cdecl sub_0047FB70(int a1)
     sub_0047CB90(a1);
 }
 
-// [TODO] 0x0047FB90 sub_0047FB90 (36 B)
+// ============================================================================
+// [VERIFIED] sub_0047FB90 (0x0047FB90, 36 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_00064410 (0x00064410), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: xb
+// va: 0x0047FB90
+// what: Looks up an object for the given value, then runs two steps on it.
+// tool: c2scope il2c_lift + tidy64 (programs, no AI), run by Claude Opus 5.5
+
+extern "C" int __cdecl sub_0047CA30(...);
+extern "C" int __cdecl sub_0047CB90(...);
+extern "C" void __cdecl sub_0047F940(...);
+extern "C" int __cdecl sub_0042BF10(...);
+
+extern "C" void __cdecl sub_0047FB90(int value)
+{
+    int value2 = (int)sub_0047CA30((unsigned int)(int)sub_0042BF10((unsigned int)value));
+    sub_0047F940((unsigned int)value2);
+    sub_0047CB90((unsigned int)value2);
+    return;
+}
+
 // [TODO] 0x0047FBC0 sub_0047FBC0 (137 B)
 // ============================================================================
 // [VERIFIED] sub_0047FC50 (0x0047FC50, 49 B)
@@ -123017,7 +123040,52 @@ bool Class_004F9AE0::sub_004F9AE0(int a1)
     return (*(int*)(DAT_0080AC04 + 44) - m_Field524) <= a1;
 }
 
-// [TODO] 0x004F9B00 sub_004F9B00 (70 B)
+// ============================================================================
+// [VERIFIED] sub_004F9B00 (0x004F9B00, 70 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_000F0D70 (0x000F0D70), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: xb
+// va: 0x004F9B00
+// what: Returns true when the given object's entry is the same one found by following a chain of lookups from the second object.
+// tool: c2scope il2c_lift + tidy64 (programs, no AI), run by Claude Opus 5.5
+
+struct C_005755d0 { int sub_005755D0(); };
+struct C_00636740 { int sub_00636740(); };
+
+extern "C" bool __stdcall sub_004F9B00(int obj, int obj2)
+{
+    int ptr2;
+    int value;
+    int ptr3;
+    int value2;
+    bool result;
+    int ptr = (int)((C_005755d0*)obj2)->sub_005755D0();
+    if (ptr != 0) {
+        ptr2 = ptr;
+        ptr = (int)((C_00636740*)ptr2)->sub_00636740();
+        if (ptr != 0) {
+            value = *(int*)obj;
+            if (value != 0) {
+                ptr = *(int*)((char*)ptr + 0x20);
+                if (ptr != 0) {
+                    ptr3 = *(int*)ptr;
+                    if (ptr3 != 0) {
+                        value2 = *(int*)((char*)ptr3 + 0xc);
+                        if (value2 == *(int*)((char*)ptr + 4)) {
+                            result = value == ptr3;
+                            return result;
+                        }
+                    }
+                }
+            }
+        }
+    }
+    bool result2 = false;
+    return result2;
+}
+
 // [TODO] 0x004F9B50 sub_004F9B50 (66 B)
 // ============================================================================
 // [VERIFIED] sub_004F9BA0 (0x004F9BA0, 15 B)
@@ -164913,7 +164981,29 @@ Class_00543660* Class_00543660::sub_00543660()
     return this;
 }
 
-// [TODO] 0x00543670 AICommandMods::Mod_VehicleStateFlee::vfunc_01 (38 B)
+// ============================================================================
+// [VERIFIED] AICommandMods::Mod_VehicleStateFlee::vfunc_01 (0x00543670, 38 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as AICommandMods::Mod_VehicleStateFlee::vfunc_01 (0x00134EB0), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: xb
+// va: 0x00543670
+// what: Calls three setup functions on the given object with fixed values (7, then 0 and -1, then 5).
+// tool: c2scope il2c_lift + tidy64 (programs, no AI), run by Claude Opus 5.5
+
+extern "C" void __cdecl sub_005424E0(...);
+extern "C" int __cdecl sub_005426B0(...);
+extern "C" void __cdecl sub_00542850(...);
+
+extern "C" void __stdcall sub_00543670(int unused, int value)
+{
+    sub_005424E0((unsigned int)value, (unsigned int)7);
+    sub_00542850((unsigned int)value, (unsigned int)0, (unsigned int)-1);
+    sub_005426B0((unsigned int)value, (unsigned int)5);
+    return;
+}
+
 // ============================================================================
 // [VERIFIED] AICommandSequencer::Mod::vfunc_00 (0x005436A0, 31 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -238461,7 +238551,103 @@ unsigned char HUDHeatMeter::vfunc_36(int a1, int)
     return sub_005A42F0(a1, 0) != 0;
 }
 
-// [TODO] 0x005C6E10 HUDHeatMeter::vfunc_44 (50 B)
+// ============================================================================
+// [VERIFIED] HUDHeatMeter::vfunc_44 (0x005C6E10, 50 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as HUDHeatMeter::vfunc_44 (0x00199700), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: xb
+// va: 0x005C6E10
+// what: Returns true if an earlier check succeeds; otherwise saves a value read from a linked object and calls one of its own methods.
+// tool: c2scope il2c_lift + tidy64 (programs, no AI), run by Claude Opus 5.5
+
+struct VObject {
+    virtual void Unk_00();
+    virtual void Unk_01();
+    virtual void Unk_02();
+    virtual void Unk_03();
+    virtual void Unk_04();
+    virtual double Unk_05();
+};
+struct VObject2 {
+    virtual void Unk_00();
+    virtual void Unk_01();
+    virtual void Unk_02();
+    virtual void Unk_03();
+    virtual void Unk_04();
+    virtual void Unk_05();
+    virtual void Unk_06();
+    virtual void Unk_07();
+    virtual void Unk_08();
+    virtual void Unk_09();
+    virtual void Unk_0A();
+    virtual void Unk_0B();
+    virtual void Unk_0C();
+    virtual void Unk_0D();
+    virtual void Unk_0E();
+    virtual void Unk_0F();
+    virtual void Unk_10();
+    virtual void Unk_11();
+    virtual void Unk_12();
+    virtual void Unk_13();
+    virtual void Unk_14();
+    virtual void Unk_15();
+    virtual void Unk_16();
+    virtual void Unk_17();
+    virtual void Unk_18();
+    virtual void Unk_19();
+    virtual void Unk_1A();
+    virtual void Unk_1B();
+    virtual void Unk_1C();
+    virtual void Unk_1D();
+    virtual void Unk_1E();
+    virtual void Unk_1F();
+    virtual void Unk_20();
+    virtual void Unk_21();
+    virtual void Unk_22();
+    virtual void Unk_23();
+    virtual void Unk_24();
+    virtual void Unk_25();
+    virtual void Unk_26();
+    virtual void Unk_27();
+    virtual void Unk_28();
+    virtual void Unk_29();
+    virtual void Unk_2A();
+    virtual void Unk_2B();
+    virtual void Unk_2C();
+    virtual void Unk_2D();
+    virtual void Unk_2E();
+    virtual void Unk_2F();
+    virtual void Unk_30();
+    virtual void Unk_31();
+    virtual void Unk_32();
+    virtual void Unk_33();
+    virtual void Unk_34();
+    virtual void Unk_35();
+    virtual void Unk_36();
+    virtual void Unk_37();
+    virtual void Unk_38();
+    virtual void Unk_39();
+    virtual void Unk_3A();
+    virtual void Unk_3B();
+    virtual void Unk_3C();
+    virtual void Unk_3D();
+    virtual int Unk_3E();
+};
+
+struct C_005c6330 { int sub_005C6330(unsigned int); };
+
+extern "C" bool __fastcall sub_005C6E10(char* value, int unused, int unused2)
+{
+    if ((unsigned char)(int)((C_005c6330*)(int)value)->sub_005C6330((unsigned int)0) != 0) {
+        return (bool)true;
+    }
+    *(float*)((char*)(int)value + 0xa4) = (float)((VObject*)*(int*)((char*)(int)value + 0x68))->Unk_05();
+    ((VObject2*)(int)value)->Unk_3E();
+    return (bool)false;
+}
+
 // ============================================================================
 // [VERIFIED] HUDHeatMeter::vfunc_37 (0x005C6E50, 46 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -249194,7 +249380,60 @@ void __stdcall sub_005D4100(int a1, int a2, int a3)
 // [TODO] 0x005D4140 sub_005D4140 (79 B)
 // [TODO] 0x005D4190 sub_005D4190 (79 B)
 // [TODO] 0x005D41E0 sub_005D41E0 (704 B)
-// [TODO] 0x005D44A0 sub_005D44A0 (163 B)
+// ============================================================================
+// [VERIFIED] sub_005D44A0 (0x005D44A0, 163 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_001C0CD0 (0x001C0CD0), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: xb
+// va: 0x005D44A0
+// what: Maps a code to a number from 0 to 8 by a fixed table, or returns -1 for codes it does not know.
+// tool: c2scope il2c_lift + tidy64 (programs, no AI), run by Claude Opus 5.5
+
+extern "C" int __stdcall sub_005D44A0(int value)
+{
+    switch ((unsigned int)value) {
+      case 0:
+      case 1:
+      case 2:
+      case 3:
+      case 4:
+      case 5:
+        return 8;
+      case 6:
+      case 7:
+      case 8:
+        return 0;
+      case 9:
+      case 10:
+        return 3;
+      case 11:
+      case 12:
+      case 13:
+      case 14:
+      case 26:
+        return 2;
+      case 24:
+      case 25:
+        return 4;
+      case 20:
+      case 21:
+        return 6;
+      case 22:
+      case 23:
+        return 5;
+      case 17:
+      case 18:
+      case 19:
+        return 1;
+      case 15:
+      case 16:
+        return 7;
+    }
+    return value | -1;
+}
+
 // [TODO] 0x005D4550 sub_005D4550 (36 B)
 // ============================================================================
 // [VERIFIED] sub_005D4580 (0x005D4580, 47 B)
@@ -337552,7 +337791,32 @@ extern "C" void __cdecl sub_0063F280(int value, int value2)
     return;
 }
 
-// [TODO] 0x0063F2D0 sub_0063F2D0 (65 B)
+// ============================================================================
+// [VERIFIED] sub_0063F2D0 (0x0063F2D0, 65 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0021FB80 (0x0021FB80), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: xb
+// va: 0x0063F2D0
+// what: Formats a message into a 128-character buffer and, if a global receiver exists, sends it as a type 2 message.
+// tool: c2scope il2c_lift + tidy64 (programs, no AI), run by Claude Opus 5.5
+
+extern "C" int DAT_00829E88;
+struct C_005d8470 { int sub_005D8470(unsigned int, unsigned int); };
+extern "C" int __cdecl sub_006DE900(...);
+
+extern "C" void __cdecl sub_0063F2D0(int value, int value2)
+{
+    int v_l128[32];
+    sub_006DE900((unsigned int)(int)&v_l128, (unsigned int)128, (unsigned int)value, (unsigned int)(int)&value2);
+    int ptr = DAT_00829E88;
+    if (ptr != 0) {
+        ((C_005d8470*)ptr)->sub_005D8470((unsigned int)2, (unsigned int)(int)&v_l128);
+    }
+    return;
+}
+
 // [TODO] 0x0063F320 sub_0063F320 (95 B)
 // ============================================================================
 // [VERIFIED] sub_0063F380 (0x0063F380, 6 B)
@@ -367492,7 +367756,39 @@ void Class_00662E60::sub_00662EE0(Vector3* out, unsigned char flags) const
 // [TODO] 0x00663650 sub_00663650 (165 B)
 // [TODO] 0x00663700 sub_00663700 (187 B)
 // [TODO] 0x006637C0 sub_006637C0 (419 B)
-// [TODO] 0x00663970 sub_00663970 (129 B)
+// ============================================================================
+// [VERIFIED] sub_00663970 (0x00663970, 129 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_00245270 (0x00245270), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: xb
+// va: 0x00663970
+// what: Runs a check and, when the result is within the given limit, copies a point to the output and returns a second check's result.
+// tool: portal starter code (no AI)
+
+// sub_00663970 (0x00663970, 129 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+extern "C" float DAT_0072F994;
+extern "C" bool __cdecl sub_006637C0(int, int, int, int, int);
+extern "C" bool __cdecl sub_00666B80(int, int, int, int, int, int);
+
+bool __cdecl sub_00663970(int a1, int a2, float a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10)
+{
+    if (sub_00666B80(a1, a2, a4, a7, a9, a8)) {
+        if (*(float*)a8 < DAT_0072F994) goto L_7A;
+        if (a3 < *(float*)a8) goto L_7A;
+        *(int*)a10 = *(int*)a7;
+        *(int*)(a10 + 4) = *(int*)(a7 + 4);
+        *(int*)(a10 + 8) = *(int*)(a7 + 8);
+        return sub_006637C0(a9, a4, a5, a6, a7);
+    }
+L_7A:
+    return false;
+}
+
 // [TODO] 0x00663A00 sub_00663A00 (161 B)
 // [TODO] 0x00663AB0 sub_00663AB0 (253 B)
 // [TODO] 0x00663BB0 sub_00663BB0 (386 B)
@@ -454088,7 +454384,35 @@ void __cdecl sub_0071A2F0(void)
     sub_0070276E(sub_0072C870);
 }
 
-// [TODO] 0x0071A320 sub_0071A320 (32 B)
+// ============================================================================
+// [VERIFIED] sub_0071A320 (0x0071A320, 32 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// bin: pc
+// va: 0x0071A320
+// tool: Ner_Kun (scarface-mcp)
+// sub_0071A320 (PC 0x0071A320, 32 bytes)
+// Per-TU static registration: if the module's init hook exists, push a static
+// node onto the global list (node->next = *head; *head = &node).
+
+extern "C" void sub_0041FD00(void);          // 0x0041FD00: init hook checked for presence
+
+struct SfNode {
+    int      field_0;                        // 0x00
+    SfNode*  next;                           // 0x04
+};
+
+extern SfNode  DAT_007BB970;                 // 0x007BB970: static node
+extern SfNode* DAT_00811FEC;                 // 0x00811FEC: list head
+
+void sub_0071A320(void)
+{
+    if (sub_0041FD00) {
+        DAT_007BB970.next = DAT_00811FEC;
+        DAT_00811FEC = &DAT_007BB970;
+    }
+}
+
 // ============================================================================
 // [VERIFIED] sub_0071A340 (0x0071A340, 29 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -456135,7 +456459,37 @@ void __cdecl sub_0071B410(void)
     DAT_0080AB3C.sub_00491760(0, (int)DAT_007BD414, (int)sub_00433CD0, 0, 2, 2);
 }
 
-// [TODO] 0x0071B430 sub_0071B430 (32 B)
+// ============================================================================
+// [VERIFIED] sub_0071B430 (0x0071B430, 32 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A320 (PC 0x0071A320), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: pc
+// va: 0x0071B430
+// tool: Ner_Kun (scarface-mcp)
+// sub_0071B430 (PC 0x0071B430, 32 bytes)
+// Per-TU static registration: if the module's init hook exists, push a static
+// node onto the global list (node->next = *head; *head = &node).
+
+extern "C" void sub_00433CF0(void);          // 0x00433CF0: init hook checked for presence
+
+struct SfNode {
+    int      field_0;                        // 0x00
+    SfNode*  next;                           // 0x04
+};
+
+extern SfNode  DAT_007BD430;                 // 0x007BD430: static node
+extern SfNode* DAT_00811FEC;                 // 0x00811FEC: list head
+
+void sub_0071B430(void)
+{
+    if (sub_00433CF0) {
+        DAT_007BD430.next = DAT_00811FEC;
+        DAT_00811FEC = &DAT_007BD430;
+    }
+}
+
 // ============================================================================
 // [VERIFIED] sub_0071B450 (0x0071B450, 46 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -467483,7 +467837,37 @@ void __cdecl sub_0071EAB0(void)
     DAT_0081DA8C.sub_004917B0(0, (int)DAT_007C72FC, (int)sub_004BF960, 0, 3, 3);
 }
 
-// [TODO] 0x0071EAD0 sub_0071EAD0 (32 B)
+// ============================================================================
+// [VERIFIED] sub_0071EAD0 (0x0071EAD0, 32 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A320 (PC 0x0071A320), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: pc
+// va: 0x0071EAD0
+// tool: Ner_Kun (scarface-mcp)
+// sub_0071EAD0 (PC 0x0071EAD0, 32 bytes)
+// Per-TU static registration: if the module's init hook exists, push a static
+// node onto the global list (node->next = *head; *head = &node).
+
+extern "C" void sub_004C00C0(void);          // 0x004C00C0: init hook checked for presence
+
+struct SfNode {
+    int      field_0;                        // 0x00
+    SfNode*  next;                           // 0x04
+};
+
+extern SfNode  DAT_007C730C;                 // 0x007C730C: static node
+extern SfNode* DAT_00811FEC;                 // 0x00811FEC: list head
+
+void sub_0071EAD0(void)
+{
+    if (sub_004C00C0) {
+        DAT_007C730C.next = DAT_00811FEC;
+        DAT_00811FEC = &DAT_007C730C;
+    }
+}
+
 // ============================================================================
 // [VERIFIED] sub_0071EAF0 (0x0071EAF0, 37 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -469063,7 +469447,37 @@ void __cdecl sub_0071F3E0(void)
     DAT_00822E48.sub_004917B0(0, (int)DAT_007C7E84, (int)sub_004F1ED0, 0, 1, 1);
 }
 
-// [TODO] 0x0071F400 sub_0071F400 (32 B)
+// ============================================================================
+// [VERIFIED] sub_0071F400 (0x0071F400, 32 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A320 (PC 0x0071A320), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: pc
+// va: 0x0071F400
+// tool: Ner_Kun (scarface-mcp)
+// sub_0071F400 (PC 0x0071F400, 32 bytes)
+// Per-TU static registration: if the module's init hook exists, push a static
+// node onto the global list (node->next = *head; *head = &node).
+
+extern "C" void sub_004F52C0(void);          // 0x004F52C0: init hook checked for presence
+
+struct SfNode {
+    int      field_0;                        // 0x00
+    SfNode*  next;                           // 0x04
+};
+
+extern SfNode  DAT_007C821C;                 // 0x007C821C: static node
+extern SfNode* DAT_00811FEC;                 // 0x00811FEC: list head
+
+void sub_0071F400(void)
+{
+    if (sub_004F52C0) {
+        DAT_007C821C.next = DAT_00811FEC;
+        DAT_00811FEC = &DAT_007C821C;
+    }
+}
+
 // ============================================================================
 // [VERIFIED] sub_0071F420 (0x0071F420, 29 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -473156,7 +473570,37 @@ void __cdecl sub_00720E10(void)
     DAT_00824D20 = sub_006DC230((int)DAT_00745378, 0);
 }
 
-// [TODO] 0x00720E30 sub_00720E30 (32 B)
+// ============================================================================
+// [VERIFIED] sub_00720E30 (0x00720E30, 32 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A320 (PC 0x0071A320), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: pc
+// va: 0x00720E30
+// tool: Ner_Kun (scarface-mcp)
+// sub_00720E30 (PC 0x00720E30, 32 bytes)
+// Per-TU static registration: if the module's init hook exists, push a static
+// node onto the global list (node->next = *head; *head = &node).
+
+extern "C" void sub_00544580(void);          // 0x00544580: init hook checked for presence
+
+struct SfNode {
+    int      field_0;                        // 0x00
+    SfNode*  next;                           // 0x04
+};
+
+extern SfNode  DAT_007CDBDC;                 // 0x007CDBDC: static node
+extern SfNode* DAT_00811FEC;                 // 0x00811FEC: list head
+
+void sub_00720E30(void)
+{
+    if (sub_00544580) {
+        DAT_007CDBDC.next = DAT_00811FEC;
+        DAT_00811FEC = &DAT_007CDBDC;
+    }
+}
+
 // ============================================================================
 // [VERIFIED] sub_00720E50 (0x00720E50, 33 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -476070,7 +476514,37 @@ void __cdecl sub_00721DD0(void)
     DAT_00825FBC.sub_004917B0(0, (int)DAT_007CF934, (int)sub_00586F90, 0, 1, 1);
 }
 
-// [TODO] 0x00721DF0 sub_00721DF0 (32 B)
+// ============================================================================
+// [VERIFIED] sub_00721DF0 (0x00721DF0, 32 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A320 (PC 0x0071A320), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: pc
+// va: 0x00721DF0
+// tool: Ner_Kun (scarface-mcp)
+// sub_00721DF0 (PC 0x00721DF0, 32 bytes)
+// Per-TU static registration: if the module's init hook exists, push a static
+// node onto the global list (node->next = *head; *head = &node).
+
+extern "C" void sub_00587180(void);          // 0x00587180: init hook checked for presence
+
+struct SfNode {
+    int      field_0;                        // 0x00
+    SfNode*  next;                           // 0x04
+};
+
+extern SfNode  DAT_007D04BC;                 // 0x007D04BC: static node
+extern SfNode* DAT_00811FEC;                 // 0x00811FEC: list head
+
+void sub_00721DF0(void)
+{
+    if (sub_00587180) {
+        DAT_007D04BC.next = DAT_00811FEC;
+        DAT_00811FEC = &DAT_007D04BC;
+    }
+}
+
 // ============================================================================
 // [VERIFIED] sub_00721E10 (0x00721E10, 33 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -478781,7 +479255,37 @@ void __cdecl sub_00722970(void)
     sub_0070276E(sub_0072D600);
 }
 
-// [TODO] 0x007229A0 sub_007229A0 (32 B)
+// ============================================================================
+// [VERIFIED] sub_007229A0 (0x007229A0, 32 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A320 (PC 0x0071A320), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: pc
+// va: 0x007229A0
+// tool: Ner_Kun (scarface-mcp)
+// sub_007229A0 (PC 0x007229A0, 32 bytes)
+// Per-TU static registration: if the module's init hook exists, push a static
+// node onto the global list (node->next = *head; *head = &node).
+
+extern "C" void sub_0058A200(void);          // 0x0058A200: init hook checked for presence
+
+struct SfNode {
+    int      field_0;                        // 0x00
+    SfNode*  next;                           // 0x04
+};
+
+extern SfNode  DAT_007D0CE4;                 // 0x007D0CE4: static node
+extern SfNode* DAT_00811FEC;                 // 0x00811FEC: list head
+
+void sub_007229A0(void)
+{
+    if (sub_0058A200) {
+        DAT_007D0CE4.next = DAT_00811FEC;
+        DAT_00811FEC = &DAT_007D0CE4;
+    }
+}
+
 // ============================================================================
 // [VERIFIED] sub_007229C0 (0x007229C0, 21 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -489138,7 +489642,37 @@ void __cdecl sub_00726100(void)
     DAT_0082B534.sub_004917B0(0, (int)DAT_007DAA6C, (int)sub_005EFB80, 0, 1, 1);
 }
 
-// [TODO] 0x00726120 sub_00726120 (32 B)
+// ============================================================================
+// [VERIFIED] sub_00726120 (0x00726120, 32 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A320 (PC 0x0071A320), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: pc
+// va: 0x00726120
+// tool: Ner_Kun (scarface-mcp)
+// sub_00726120 (PC 0x00726120, 32 bytes)
+// Per-TU static registration: if the module's init hook exists, push a static
+// node onto the global list (node->next = *head; *head = &node).
+
+extern "C" void sub_005EFB90(void);          // 0x005EFB90: init hook checked for presence
+
+struct SfNode {
+    int      field_0;                        // 0x00
+    SfNode*  next;                           // 0x04
+};
+
+extern SfNode  DAT_007DAA88;                 // 0x007DAA88: static node
+extern SfNode* DAT_00811FEC;                 // 0x00811FEC: list head
+
+void sub_00726120(void)
+{
+    if (sub_005EFB90) {
+        DAT_007DAA88.next = DAT_00811FEC;
+        DAT_00811FEC = &DAT_007DAA88;
+    }
+}
+
 // ============================================================================
 // [VERIFIED] sub_00726140 (0x00726140, 33 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -496433,7 +496967,37 @@ void __cdecl sub_00728BB0(void)
     sub_0070276E(sub_0072E7C0);
 }
 
-// [TODO] 0x00728BE0 sub_00728BE0 (32 B)
+// ============================================================================
+// [VERIFIED] sub_00728BE0 (0x00728BE0, 32 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0071A320 (PC 0x0071A320), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: pc
+// va: 0x00728BE0
+// tool: Ner_Kun (scarface-mcp)
+// sub_00728BE0 (PC 0x00728BE0, 32 bytes)
+// Per-TU static registration: if the module's init hook exists, push a static
+// node onto the global list (node->next = *head; *head = &node).
+
+extern "C" void sub_006351E0(void);          // 0x006351E0: init hook checked for presence
+
+struct SfNode {
+    int      field_0;                        // 0x00
+    SfNode*  next;                           // 0x04
+};
+
+extern SfNode  DAT_007EA330;                 // 0x007EA330: static node
+extern SfNode* DAT_00811FEC;                 // 0x00811FEC: list head
+
+void sub_00728BE0(void)
+{
+    if (sub_006351E0) {
+        DAT_007EA330.next = DAT_00811FEC;
+        DAT_00811FEC = &DAT_007EA330;
+    }
+}
+
 // ============================================================================
 // [VERIFIED] sub_00728C00 (0x00728C00, 33 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4

@@ -1,8 +1,8 @@
 // ============================================================================
 // SCARFACE: THE WORLD IS YOURS — Retail Xbox default.xbe, every function in address order
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 13,844 of 22,348 functions matched (61.95%). NOT COMPLETE YET.
-// The 8,504 still to do are listed in their place below as "// [TODO] address name (size)"
+// PROGRESS: 13,873 of 22,348 functions matched (62.08%). NOT COMPLETE YET.
+// The 8,475 still to do are listed in their place below as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -35823,7 +35823,31 @@ void __cdecl sub_0004A4A0(int a1, int a2, int a3)
 }
 
 // [TODO] 0x0004A4C0 sub_0004A4C0 (70 B)
-// [TODO] 0x0004A510 sub_0004A510 (97 B)
+// ============================================================================
+// [VERIFIED] sub_0004A510 (0x0004A510, 97 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4 /arch:SSE
+// What it does: Packs three byte values into one colour value, passes it on, and stores it with a byte and a number in a global object.
+// ============================================================================
+// bin: xb
+// va: 0x0004A510
+// what: Packs three byte values into one colour value, passes it on, and stores it with a byte and a number in a global object.
+// tool: c2scope il2c_lift + tidy64 (programs, no AI), run by Claude Opus 5.5
+
+extern "C" int DAT_00475768;
+struct C_0003e420 { void sub_0003E420(unsigned int, unsigned int, unsigned int, unsigned int); };
+
+extern "C" int __cdecl sub_0004A510(int value, int value2, int value3, int value4, int value5, int value6)
+{
+    int value7 = ((((value3 | -256) << 8) | value4) << 8) | value5;
+    ((C_0003e420*)*(int*)((char*)DAT_00475768 + 0x10))->sub_0003E420((unsigned int)value, (unsigned int)value2, (unsigned int)value7, (unsigned int)value6);
+    int result = *(int*)((char*)DAT_00475768 + 0x1c);
+    float f = *(float*)&value6;
+    *(int*)((char*)result + 0xc38) = value7;
+    *(unsigned char*)((char*)result + 0xc40) = (unsigned char)value;
+    *(float*)((char*)result + 0xc3c) = f;
+    return result;
+}
+
 // [TODO] 0x0004A580 sub_0004A580 (166 B)
 // ============================================================================
 // [VERIFIED] sub_0004A630 (0x0004A630, 51 B)
@@ -39987,7 +40011,39 @@ bool __stdcall sub_00054750(int a1, bool a2)
 
 // [TODO] 0x00054770 sub_00054770 (80 B)
 // [TODO] 0x000547C0 sub_000547C0 (120 B)
-// [TODO] 0x00054840 sub_00054840 (64 B)
+// ============================================================================
+// [VERIFIED] sub_00054840 (0x00054840, 64 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: When the object has entries, asks a global manager to update it with on or off depending on which of two types its first entry is.
+// ============================================================================
+// bin: xb
+// va: 0x00054840
+// what: When the object has entries, asks a global manager to update it with on or off depending on which of two types its first entry is.
+// tool: c2scope il2c_lift + tidy64 (programs, no AI), run by Claude Opus 5.5
+
+extern "C" int DAT_00475768;
+extern "C" int DAT_00475938;
+extern "C" int DAT_0047593C;
+struct C_0004eb30 { int sub_0004EB30(unsigned int, unsigned int); };
+
+extern "C" int __fastcall sub_00054840(char* value, int unused)
+{
+    int value3;
+    int result = (int)value;
+    int value2 = *(int*)((char*)result + 0x8c);
+    int ptr = *(int*)((char*)DAT_00475768 + 0x1c);
+    if (value2 > 0) {
+        value3 = *(int*)((char*)*(int*)((char*)result + 0x84) + 8);
+        if (value3 == DAT_00475938) {
+            return (int)((C_0004eb30*)ptr)->sub_0004EB30((unsigned int)result, (unsigned int)1);
+        }
+        if (value3 == DAT_0047593C) {
+            result = (int)((C_0004eb30*)ptr)->sub_0004EB30((unsigned int)result, (unsigned int)0);
+        }
+    }
+    return result;
+}
+
 // ============================================================================
 // [VERIFIED] sub_00054880 (0x00054880, 97 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -47638,7 +47694,29 @@ void __cdecl sub_000643F0(int a1)
     sub_00061760(a1);
 }
 
-// [TODO] 0x00064410 sub_00064410 (36 B)
+// ============================================================================
+// [VERIFIED] sub_00064410 (0x00064410, 36 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: Looks up an object for the given value, then runs two steps on it.
+// ============================================================================
+// bin: xb
+// va: 0x00064410
+// what: Looks up an object for the given value, then runs two steps on it.
+// tool: c2scope il2c_lift + tidy64 (programs, no AI), run by Claude Opus 5.5
+
+extern "C" int __cdecl sub_00061640(...);
+extern "C" int __cdecl sub_00061760(...);
+extern "C" void __cdecl sub_00064240(...);
+extern "C" int __cdecl sub_000CB9A0(...);
+
+extern "C" void __cdecl sub_00064410(int value)
+{
+    int value2 = (int)sub_00061640((unsigned int)(int)sub_000CB9A0((unsigned int)value));
+    sub_00064240((unsigned int)value2);
+    sub_00061760((unsigned int)value2);
+    return;
+}
+
 // [TODO] 0x00064440 sub_00064440 (133 B)
 // ============================================================================
 // [VERIFIED] sub_000644D0 (0x000644D0, 49 B)
@@ -124093,7 +124171,51 @@ bool Class_000F0D50::sub_000F0D50(int a1)
     return (*(int*)(DAT_004879E8 + 44) - m_Field524) <= a1;
 }
 
-// [TODO] 0x000F0D70 sub_000F0D70 (70 B)
+// ============================================================================
+// [VERIFIED] sub_000F0D70 (0x000F0D70, 70 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: Returns true when the given object's entry is the same one found by following a chain of lookups from the second object.
+// ============================================================================
+// bin: xb
+// va: 0x000F0D70
+// what: Returns true when the given object's entry is the same one found by following a chain of lookups from the second object.
+// tool: c2scope il2c_lift + tidy64 (programs, no AI), run by Claude Opus 5.5
+
+struct C_00166ce0 { int sub_00166CE0(); };
+struct C_00217470 { int sub_00217470(); };
+
+extern "C" bool __stdcall sub_000F0D70(int obj, int obj2)
+{
+    int ptr2;
+    int value;
+    int ptr3;
+    int value2;
+    bool result;
+    int ptr = (int)((C_00166ce0*)obj2)->sub_00166CE0();
+    if (ptr != 0) {
+        ptr2 = ptr;
+        ptr = (int)((C_00217470*)ptr2)->sub_00217470();
+        if (ptr != 0) {
+            value = *(int*)obj;
+            if (value != 0) {
+                ptr = *(int*)((char*)ptr + 0x20);
+                if (ptr != 0) {
+                    ptr3 = *(int*)ptr;
+                    if (ptr3 != 0) {
+                        value2 = *(int*)((char*)ptr3 + 0xc);
+                        if (value2 == *(int*)((char*)ptr + 4)) {
+                            result = value == ptr3;
+                            return result;
+                        }
+                    }
+                }
+            }
+        }
+    }
+    bool result2 = false;
+    return result2;
+}
+
 // ============================================================================
 // [VERIFIED] sub_000F0DC0 (0x000F0DC0, 71 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
@@ -164541,7 +164663,28 @@ Class_00134EA0* Class_00134EA0::sub_00134EA0()
     return this;
 }
 
-// [TODO] 0x00134EB0 AICommandMods::Mod_VehicleStateFlee::vfunc_01 (38 B)
+// ============================================================================
+// [VERIFIED] AICommandMods::Mod_VehicleStateFlee::vfunc_01 (0x00134EB0, 38 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: Calls three setup functions on the given object with fixed values (7, then 0 and -1, then 5).
+// ============================================================================
+// bin: xb
+// va: 0x00134EB0
+// what: Calls three setup functions on the given object with fixed values (7, then 0 and -1, then 5).
+// tool: c2scope il2c_lift + tidy64 (programs, no AI), run by Claude Opus 5.5
+
+extern "C" void __cdecl sub_00133E80(...);
+extern "C" int __cdecl sub_00134050(...);
+extern "C" void __cdecl sub_001341F0(...);
+
+extern "C" void __stdcall sub_00134EB0(int unused, int value)
+{
+    sub_00133E80((unsigned int)value, (unsigned int)7);
+    sub_001341F0((unsigned int)value, (unsigned int)0, (unsigned int)-1);
+    sub_00134050((unsigned int)value, (unsigned int)5);
+    return;
+}
+
 // ============================================================================
 // [VERIFIED] AICommandMods::Mod_CarApplyWeeble::vfunc_01 (0x00134EE0, 30 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -176043,7 +176186,116 @@ void __cdecl sub_00155790(void)
 // [TODO] 0x001557B0 sub_001557B0 (192 B)
 // [TODO] 0x00155870 sub_00155870 (1202 B)
 // [TODO] 0x00155D30 GenericCharacterCamera::vfunc_37 (112 B)
-// [TODO] 0x00155DA0 GenericCharacterCamera::vfunc_39 (175 B)
+// ============================================================================
+// [VERIFIED] GenericCharacterCamera::vfunc_39 (0x00155DA0, 175 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// bin: xb
+// va: 0x00155DA0
+// tool: zillithegreat (gemini-3.8-flash)
+// verify: python portal/verify.py xb_00155DA0.cpp --bin xb --va 0x00155DA0 --match "vfunc_39@GenericCharacterCamera@@"
+// GenericCharacterCamera::vfunc_39 (0x00155DA0, 175 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Field28C
+{
+    void sub_00098B90(int);
+};
+
+extern "C" char DAT_004195CC[];
+extern "C" char DAT_00419D60[];
+extern "C" int __cdecl sub_0002AC90(int);
+extern "C" int __cdecl sub_002FC034(int, int, int, int, int);
+
+class GenericCharacterCamera
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39(int a1);
+    char m_pad04[0xC];
+    int m_Field10; // +0x10
+    char m_pad14[0x221];
+    bool m_Field235; // +0x235
+    char m_pad236[0x1];
+    bool m_Field237; // +0x237
+    int m_Field238; // +0x238
+    int m_Field23C; // +0x23C
+    int m_Field240; // +0x240
+    char m_pad244[0x44];
+    int m_Field288; // +0x288
+    Field28C m_Field28C; // +0x28C
+    char m_pad28D[0x16];
+    bool m_Field2A3; // +0x2A3
+};
+
+void GenericCharacterCamera::vfunc_39(int a1)
+{
+    int t1, t5;
+
+    t1 = sub_0002AC90(a1);
+    if (t1) {
+        if (a1 == m_Field10) goto L_4C;
+        if (!sub_002FC034(t1, 0, (int)DAT_004195CC, (int)DAT_00419D60, 0)) goto L_4C;
+        m_Field288 = a1;
+        m_Field28C.sub_00098B90(t1);
+        goto L_56;
+    }
+L_4C:
+    m_Field288 = 0;
+L_56:
+    t5 = sub_0002AC90(*(int*)((char*)this + 0x28C));
+    if (!m_Field237) {
+        if (!t5) goto L_A2;
+        m_Field235 = true;
+        m_Field238 = *(int*)(t5 + 84);
+        m_Field23C = *(int*)(t5 + 88);
+        m_Field240 = *(int*)(t5 + 92);
+        { bool* q = &m_Field2A3; *q = true; }
+        return;
+    }
+L_A2:
+    m_Field2A3 = true;
+}
+
 // [TODO] 0x00155E50 sub_00155E50 (268 B)
 // [TODO] 0x00155F60 sub_00155F60 (452 B)
 // [TODO] 0x00156130 sub_00156130 (821 B)
@@ -214058,7 +214310,326 @@ void FightBettingHUD::vfunc_00()
     }
 }
 
-// [TODO] 0x0018CA50 FightBettingHUD::vfunc_01 (259 B)
+// ============================================================================
+// [VERIFIED] FightBettingHUD::vfunc_01 (0x0018CA50, 259 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: The first time it runs, sets the colours and screen positions of the fight betting screen's parts.
+// ============================================================================
+// bin: xb
+// va: 0x0018CA50
+// what: The first time it runs, sets the colours and screen positions of the fight betting screen's parts.
+// tool: portal starter code (no AI)
+
+// FightBettingHUD::vfunc_01 (0x0018CA50, 259 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Field140
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31(int, int, int);
+};
+
+struct Field144
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31(int, int, int);
+};
+
+struct Field148
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33(int, int);
+};
+
+struct Field15C
+{
+    void sub_00023650(int, int);
+};
+
+struct Field16C
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33(int, int);
+};
+
+struct Field170
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33(int, int);
+};
+
+struct Field178
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31(int, int, int);
+};
+
+struct Object
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31(int, int, int);
+};
+
+class FightBettingHUD
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    char m_pad04[0x13C];
+    Field140* m_Field140; // +0x140
+    Field144* m_Field144; // +0x144
+    Field148* m_Field148; // +0x148
+    char m_pad14C[0x10];
+    Field15C* m_Field15C; // +0x15C
+    Field15C* m_Field160; // +0x160
+    Field15C* m_Field164; // +0x164
+    Field15C* m_Field168; // +0x168
+    Field16C* m_Field16C; // +0x16C
+    Field170* m_Field170; // +0x170
+    int m_Field174; // +0x174
+    Field178* m_Field178; // +0x178
+    char m_pad17C[0x10];
+    int m_Field18C; // +0x18C
+};
+
+void FightBettingHUD::vfunc_01()
+{
+    int t1;
+
+    if (!m_Field18C) {
+        t1 = m_Field174;
+        m_Field18C = 1;
+        ((Object*)t1)->vfunc_31(128, 128, 128);
+        m_Field178->vfunc_31(0, 0, 100);
+        m_Field140->vfunc_31(192, 192, 192);
+        m_Field144->vfunc_31(255, 255, 255);
+        m_Field16C->vfunc_33(43, 81);
+        m_Field170->vfunc_33(50, 80);
+        m_Field148->vfunc_33(135, 100);
+        m_Field15C->sub_00023650(251, 130);
+        m_Field160->sub_00023650(99, 130);
+        m_Field164->sub_00023650(251, 300);
+        m_Field168->sub_00023650(99, 300);
+    }
+}
+
 // ============================================================================
 // [VERIFIED] sub_0018CB60 (0x0018CB60, 92 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -223450,7 +224021,102 @@ unsigned char HUDHeatMeter::vfunc_36(int a1, int)
     return sub_00193B40(a1, 0) != 0;
 }
 
-// [TODO] 0x00199700 HUDHeatMeter::vfunc_44 (50 B)
+// ============================================================================
+// [VERIFIED] HUDHeatMeter::vfunc_44 (0x00199700, 50 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: Returns true if an earlier check succeeds; otherwise saves a value read from a linked object and calls one of its own methods.
+// ============================================================================
+// bin: xb
+// va: 0x00199700
+// what: Returns true if an earlier check succeeds; otherwise saves a value read from a linked object and calls one of its own methods.
+// tool: c2scope il2c_lift + tidy64 (programs, no AI), run by Claude Opus 5.5
+
+struct VObject {
+    virtual void Unk_00();
+    virtual void Unk_01();
+    virtual void Unk_02();
+    virtual void Unk_03();
+    virtual void Unk_04();
+    virtual double Unk_05();
+};
+struct VObject2 {
+    virtual void Unk_00();
+    virtual void Unk_01();
+    virtual void Unk_02();
+    virtual void Unk_03();
+    virtual void Unk_04();
+    virtual void Unk_05();
+    virtual void Unk_06();
+    virtual void Unk_07();
+    virtual void Unk_08();
+    virtual void Unk_09();
+    virtual void Unk_0A();
+    virtual void Unk_0B();
+    virtual void Unk_0C();
+    virtual void Unk_0D();
+    virtual void Unk_0E();
+    virtual void Unk_0F();
+    virtual void Unk_10();
+    virtual void Unk_11();
+    virtual void Unk_12();
+    virtual void Unk_13();
+    virtual void Unk_14();
+    virtual void Unk_15();
+    virtual void Unk_16();
+    virtual void Unk_17();
+    virtual void Unk_18();
+    virtual void Unk_19();
+    virtual void Unk_1A();
+    virtual void Unk_1B();
+    virtual void Unk_1C();
+    virtual void Unk_1D();
+    virtual void Unk_1E();
+    virtual void Unk_1F();
+    virtual void Unk_20();
+    virtual void Unk_21();
+    virtual void Unk_22();
+    virtual void Unk_23();
+    virtual void Unk_24();
+    virtual void Unk_25();
+    virtual void Unk_26();
+    virtual void Unk_27();
+    virtual void Unk_28();
+    virtual void Unk_29();
+    virtual void Unk_2A();
+    virtual void Unk_2B();
+    virtual void Unk_2C();
+    virtual void Unk_2D();
+    virtual void Unk_2E();
+    virtual void Unk_2F();
+    virtual void Unk_30();
+    virtual void Unk_31();
+    virtual void Unk_32();
+    virtual void Unk_33();
+    virtual void Unk_34();
+    virtual void Unk_35();
+    virtual void Unk_36();
+    virtual void Unk_37();
+    virtual void Unk_38();
+    virtual void Unk_39();
+    virtual void Unk_3A();
+    virtual void Unk_3B();
+    virtual void Unk_3C();
+    virtual void Unk_3D();
+    virtual int Unk_3E();
+};
+
+struct C_00198ca0 { int sub_00198CA0(unsigned int); };
+
+extern "C" bool __fastcall sub_00199700(char* value, int unused, int unused2)
+{
+    if ((unsigned char)(int)((C_00198ca0*)(int)value)->sub_00198CA0((unsigned int)0) != 0) {
+        return (bool)true;
+    }
+    *(float*)((char*)(int)value + 0xa4) = (float)((VObject*)*(int*)((char*)(int)value + 0x68))->Unk_05();
+    ((VObject2*)(int)value)->Unk_3E();
+    return (bool)false;
+}
+
 // ============================================================================
 // [VERIFIED] HUDHeatMeter::vfunc_37 (0x00199740, 47 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 /arch:SSE
@@ -224098,7 +224764,327 @@ L_57:
 }
 
 // [TODO] 0x00199D40 sub_00199D40 (186 B)
-// [TODO] 0x00199E00 sub_00199E00 (320 B)
+// ============================================================================
+// [VERIFIED] sub_00199E00 (0x00199E00, 320 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: Sets two modes and a highlight flag, switching its parts on or off to match and colouring them for the highlight.
+// ============================================================================
+// bin: xb
+// va: 0x00199E00
+// what: Sets two modes and a highlight flag, switching its parts on or off to match and colouring them for the highlight.
+// tool: c2scope il2c_lift + tidy64 (programs, no AI), run by Claude Opus 5.5
+
+struct VObject {
+    virtual void Unk_00();
+    virtual void Unk_01();
+    virtual void Unk_02();
+    virtual void Unk_03();
+    virtual void Unk_04();
+    virtual void Unk_05();
+    virtual void Unk_06();
+    virtual void Unk_07();
+    virtual void Unk_08();
+    virtual void Unk_09();
+    virtual void Unk_0A();
+    virtual void Unk_0B();
+    virtual void Unk_0C();
+    virtual void Unk_0D();
+    virtual void Unk_0E();
+    virtual void Unk_0F();
+    virtual void Unk_10();
+    virtual int Unk_11(int);
+};
+struct VObject2 {
+    virtual void Unk_00();
+    virtual void Unk_01();
+    virtual void Unk_02();
+    virtual void Unk_03();
+    virtual void Unk_04();
+    virtual void Unk_05();
+    virtual void Unk_06();
+    virtual void Unk_07();
+    virtual void Unk_08();
+    virtual void Unk_09();
+    virtual void Unk_0A();
+    virtual void Unk_0B();
+    virtual void Unk_0C();
+    virtual void Unk_0D();
+    virtual void Unk_0E();
+    virtual void Unk_0F();
+    virtual void Unk_10();
+    virtual void Unk_11(int);
+};
+struct VObject4 {
+    virtual void Unk_00();
+    virtual void Unk_01();
+    virtual void Unk_02();
+    virtual void Unk_03();
+    virtual void Unk_04();
+    virtual void Unk_05();
+    virtual void Unk_06();
+    virtual void Unk_07();
+    virtual void Unk_08();
+    virtual void Unk_09();
+    virtual void Unk_0A();
+    virtual void Unk_0B();
+    virtual void Unk_0C();
+    virtual void Unk_0D();
+    virtual void Unk_0E();
+    virtual void Unk_0F();
+    virtual void Unk_10();
+    virtual void Unk_11(int);
+};
+struct VObject5 {
+    virtual void Unk_00();
+    virtual void Unk_01();
+    virtual void Unk_02();
+    virtual void Unk_03();
+    virtual void Unk_04();
+    virtual void Unk_05();
+    virtual void Unk_06();
+    virtual void Unk_07();
+    virtual void Unk_08();
+    virtual void Unk_09();
+    virtual void Unk_0A();
+    virtual void Unk_0B();
+    virtual void Unk_0C();
+    virtual void Unk_0D();
+    virtual void Unk_0E();
+    virtual void Unk_0F();
+    virtual void Unk_10();
+    virtual int Unk_11(int);
+};
+struct VObject6 {
+    virtual void Unk_00();
+    virtual void Unk_01();
+    virtual void Unk_02();
+    virtual void Unk_03();
+    virtual void Unk_04();
+    virtual void Unk_05();
+    virtual void Unk_06();
+    virtual void Unk_07();
+    virtual void Unk_08();
+    virtual void Unk_09();
+    virtual void Unk_0A();
+    virtual void Unk_0B();
+    virtual void Unk_0C();
+    virtual void Unk_0D();
+    virtual void Unk_0E();
+    virtual void Unk_0F();
+    virtual void Unk_10();
+    virtual void Unk_11(int);
+};
+struct VObject7 {
+    virtual void Unk_00();
+    virtual void Unk_01();
+    virtual void Unk_02();
+    virtual void Unk_03();
+    virtual void Unk_04();
+    virtual void Unk_05();
+    virtual void Unk_06();
+    virtual void Unk_07();
+    virtual void Unk_08();
+    virtual void Unk_09();
+    virtual void Unk_0A();
+    virtual void Unk_0B();
+    virtual void Unk_0C();
+    virtual void Unk_0D();
+    virtual void Unk_0E();
+    virtual void Unk_0F();
+    virtual void Unk_10();
+    virtual void Unk_11(int);
+};
+struct VObject8 {
+    virtual void Unk_00();
+    virtual void Unk_01();
+    virtual void Unk_02();
+    virtual void Unk_03();
+    virtual void Unk_04();
+    virtual void Unk_05();
+    virtual void Unk_06();
+    virtual void Unk_07();
+    virtual void Unk_08();
+    virtual void Unk_09();
+    virtual void Unk_0A();
+    virtual int Unk_0B(int, int, int);
+};
+struct VObject9 {
+    virtual void Unk_00();
+    virtual void Unk_01();
+    virtual void Unk_02();
+    virtual void Unk_03();
+    virtual void Unk_04();
+    virtual void Unk_05();
+    virtual void Unk_06();
+    virtual void Unk_07();
+    virtual void Unk_08();
+    virtual void Unk_09();
+    virtual void Unk_0A();
+    virtual void Unk_0B();
+    virtual void Unk_0C();
+    virtual void Unk_0D();
+    virtual void Unk_0E();
+    virtual void Unk_0F();
+    virtual void Unk_10();
+    virtual void Unk_11();
+    virtual void Unk_12();
+    virtual void Unk_13();
+    virtual void Unk_14();
+    virtual void Unk_15();
+    virtual void Unk_16();
+    virtual void Unk_17();
+    virtual void Unk_18();
+    virtual void Unk_19();
+    virtual void Unk_1A();
+    virtual void Unk_1B();
+    virtual void Unk_1C();
+    virtual void Unk_1D();
+    virtual void Unk_1E();
+    virtual int Unk_1F(int, int, int);
+};
+struct VObject10 {
+    virtual void Unk_00();
+    virtual void Unk_01();
+    virtual void Unk_02();
+    virtual void Unk_03();
+    virtual void Unk_04();
+    virtual void Unk_05();
+    virtual void Unk_06();
+    virtual void Unk_07();
+    virtual void Unk_08();
+    virtual void Unk_09();
+    virtual void Unk_0A();
+    virtual int Unk_0B(int, int, int);
+};
+struct VObject11 {
+    virtual void Unk_00();
+    virtual void Unk_01();
+    virtual void Unk_02();
+    virtual void Unk_03();
+    virtual void Unk_04();
+    virtual void Unk_05();
+    virtual void Unk_06();
+    virtual void Unk_07();
+    virtual void Unk_08();
+    virtual void Unk_09();
+    virtual void Unk_0A();
+    virtual void Unk_0B();
+    virtual void Unk_0C();
+    virtual void Unk_0D();
+    virtual void Unk_0E();
+    virtual void Unk_0F();
+    virtual void Unk_10();
+    virtual void Unk_11();
+    virtual void Unk_12();
+    virtual void Unk_13();
+    virtual void Unk_14();
+    virtual void Unk_15();
+    virtual void Unk_16();
+    virtual void Unk_17();
+    virtual void Unk_18();
+    virtual void Unk_19();
+    virtual void Unk_1A();
+    virtual void Unk_1B();
+    virtual void Unk_1C();
+    virtual void Unk_1D();
+    virtual void Unk_1E();
+    virtual int Unk_1F(int, int, int);
+};
+struct VObject3 {
+    virtual void Unk_00();
+    virtual void Unk_01();
+    virtual void Unk_02();
+    virtual void Unk_03();
+    virtual void Unk_04();
+    virtual void Unk_05();
+    virtual void Unk_06();
+    virtual void Unk_07();
+    virtual void Unk_08();
+    virtual void Unk_09();
+    virtual void Unk_0A();
+    virtual void Unk_0B();
+    virtual void Unk_0C();
+    virtual void Unk_0D();
+    virtual void Unk_0E();
+    virtual void Unk_0F();
+    virtual void Unk_10();
+    virtual void Unk_11();
+    virtual void Unk_12();
+    virtual void Unk_13();
+    virtual void Unk_14();
+    virtual void Unk_15();
+    virtual void Unk_16();
+    virtual void Unk_17();
+    virtual void Unk_18();
+    virtual void Unk_19();
+    virtual void Unk_1A();
+    virtual void Unk_1B();
+    virtual void Unk_1C();
+    virtual void Unk_1D();
+    virtual void Unk_1E();
+    virtual int Unk_1F(int, int, int);
+};
+
+struct C_00023290 { int sub_00023290(unsigned int); };
+struct C_0018f0d0 { int sub_0018F0D0(unsigned int); };
+
+extern "C" void __fastcall sub_00199E00(char* value, int unused, int unused2, int value2, int value3, int value4)
+{
+    int value5;
+    int ptr4;
+    int ptr = *(int*)((char*)(int)value + 0x78);
+    *(int*)((char*)(int)value + 0xa0) = value2;
+    if (ptr != 0) {
+        value5 = *(int*)((char*)(int)value + 0xb4);
+        if (value5 != 0) {
+            if (value2 == 7) {
+                value5 = ((VObject*)ptr)->Unk_11(0);
+            } else {
+                ((VObject2*)ptr)->Unk_11(1);
+                value5 = (int)((C_00023290*)*(int*)((char*)(int)value + 0x78))->sub_00023290((unsigned int)value2);
+            }
+        }
+    }
+    int ptr2 = *(int*)((char*)(int)value + 0xb0);
+    *(int*)((char*)(int)value + 0xa4) = value3;
+    if (ptr2 != 0) {
+        value5 = *(int*)((char*)(int)value + 0x68);
+        if (value5 != 0) {
+            if (value3 == 7) {
+                ((VObject4*)ptr2)->Unk_11(0);
+                ((C_0018f0d0*)*(int*)((char*)(int)value + 0x68))->sub_0018F0D0((unsigned int)(int)*(short*)((char*)(int)value + 0xbc));
+                value5 = ((VObject5*)*(int*)((char*)(int)value + 0xb4))->Unk_11(0);
+            } else {
+                ((VObject6*)*(int*)((char*)(int)value + 0xb4))->Unk_11(1);
+                ((VObject7*)*(int*)((char*)(int)value + 0xb0))->Unk_11(1);
+                ((C_00023290*)*(int*)((char*)(int)value + 0xb0))->sub_00023290((unsigned int)value3);
+                value5 = (int)((C_0018f0d0*)*(int*)((char*)(int)value + 0x68))->sub_0018F0D0((unsigned int)(*(short*)((char*)(int)value + 0xbc) - 20));
+            }
+        }
+    }
+    int ptr3 = *(int*)((char*)(int)value + 0x68);
+    *(unsigned char*)((char*)(int)value + 0xa8) = (unsigned char)value4;
+    if ((unsigned char)value4 != 0) {
+        ((VObject8*)ptr3)->Unk_0B(236, 236, 236);
+        ptr4 = *(int*)((char*)(int)value + 0xac);
+        if (ptr4 == 0) {
+            return;
+        }
+        ((VObject9*)ptr4)->Unk_1F(50, 0, 0);
+        return;
+    }
+    ((VObject10*)ptr3)->Unk_0B(100, 0, 0);
+    int ptr5 = *(int*)((char*)(int)value + 0xac);
+    if (ptr5 != 0) {
+        if (*(int*)((char*)(int)value + 0xa4) == 7) {
+            ((VObject11*)ptr5)->Unk_1F(236, 236, 236);
+            return;
+        }
+        ((VObject3*)ptr5)->Unk_1F(0, 0, 0);
+    }
+    return;
+}
+
 // [TODO] 0x00199F40 sub_00199F40 (156 B)
 // [TODO] 0x00199FE0 sub_00199FE0 (117 B)
 // [TODO] 0x0019A060 sub_0019A060 (195 B)
@@ -234217,7 +235203,128 @@ void Class_001B3020::sub_001B3020()
 // [TODO] 0x001B3260 sub_001B3260 (160 B)
 // [TODO] 0x001B3300 sub_001B3300 (352 B)
 // [TODO] 0x001B3460 PimpYourMansionHUD::PimpHUDMenuItem::vfunc_05 (131 B)
-// [TODO] 0x001B34F0 EmpireHUD::vfunc_45 (174 B)
+// ============================================================================
+// [VERIFIED] EmpireHUD::vfunc_45 (0x001B34F0, 174 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: Unless an earlier check takes the input, releases its two held objects, clears several flags and returns false.
+// ============================================================================
+// bin: xb
+// va: 0x001B34F0
+// what: Unless an earlier check takes the input, releases its two held objects, clears several flags and returns false.
+// tool: portal starter code (no AI)
+
+// EmpireHUD::vfunc_45 (0x001B34F0, 174 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    virtual void vfunc_00(int);
+    void sub_001A7AD0(int);
+};
+
+extern "C" char DAT_003BE4B8[];
+extern "C" char DAT_003BFA94[];
+extern "C" char DAT_003C0978[];
+extern "C" int DAT_0048C23C;
+extern "C" int DAT_0048C898;
+extern "C" void __cdecl sub_000702E0(int, int, int, int, int);
+extern "C" void __cdecl sub_000802E0(int);
+
+class EmpireHUD
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual void vfunc_44();
+    virtual bool vfunc_45(int a1);
+    bool sub_00193D50(int);
+    char m_pad04[0x68];
+    int m_Field6C; // +0x6C
+    int m_Field70; // +0x70
+    char m_pad74[0x4];
+    int m_Field78; // +0x78
+    unsigned char m_Field7C; // +0x7C
+    unsigned char m_Field7D; // +0x7D
+};
+
+bool EmpireHUD::vfunc_45(int a1)
+{
+    int r_ebx, t3, t5;
+
+    if (m_Field78 == -1) {
+        *(unsigned char*)(DAT_0048C23C + 89) &= 223;
+    }
+    if (sub_00193D50(a1)) {
+        return true;
+    }
+    r_ebx = 0;
+    ((Object*)DAT_0048C898)->sub_001A7AD0(0);
+    *(bool*)(DAT_0048C898 + 356) = false;
+    t3 = m_Field6C;
+    if (m_Field6C) {
+        ((Object*)t3)->vfunc_00(1);
+        m_Field6C = 0;
+    }
+    t5 = m_Field70;
+    if (m_Field70 != r_ebx) {
+        ((Object*)t5)->vfunc_00(1);
+        m_Field70 = r_ebx;
+    }
+    sub_000702E0((int)DAT_003C0978, r_ebx, r_ebx, r_ebx, -1);
+    if (m_Field78 == -1) {
+        if (m_Field7C == ((unsigned char)r_ebx)) {
+            sub_000802E0((int)DAT_003BE4B8);
+        }
+        m_Field7C = (unsigned char)r_ebx;
+        sub_000702E0((int)DAT_003BFA94, r_ebx, r_ebx, r_ebx, -1);
+    }
+    m_Field7D = (unsigned char)r_ebx;
+    return false;
+}
+
 // [TODO] 0x001B35A0 sub_001B35A0 (228 B)
 // [TODO] 0x001B3690 sub_001B3690 (116 B)
 // [TODO] 0x001B3710 sub_001B3710 (90 B)
@@ -245241,7 +246348,59 @@ extern "C" void __fastcall sub_001C09D0(char* value, int unused, int obj, int ob
 }
 
 // [TODO] 0x001C0A20 sub_001C0A20 (684 B)
-// [TODO] 0x001C0CD0 sub_001C0CD0 (163 B)
+// ============================================================================
+// [VERIFIED] sub_001C0CD0 (0x001C0CD0, 163 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: Maps a code to a number from 0 to 8 by a fixed table, or returns -1 for codes it does not know.
+// ============================================================================
+// bin: xb
+// va: 0x001C0CD0
+// what: Maps a code to a number from 0 to 8 by a fixed table, or returns -1 for codes it does not know.
+// tool: c2scope il2c_lift + tidy64 (programs, no AI), run by Claude Opus 5.5
+
+extern "C" int __stdcall sub_001C0CD0(int value)
+{
+    switch ((unsigned int)value) {
+      case 0:
+      case 1:
+      case 2:
+      case 3:
+      case 4:
+      case 5:
+        return 8;
+      case 6:
+      case 7:
+      case 8:
+        return 0;
+      case 9:
+      case 10:
+        return 3;
+      case 11:
+      case 12:
+      case 13:
+      case 14:
+      case 26:
+        return 2;
+      case 24:
+      case 25:
+        return 4;
+      case 20:
+      case 21:
+        return 6;
+      case 22:
+      case 23:
+        return 5;
+      case 17:
+      case 18:
+      case 19:
+        return 1;
+      case 15:
+      case 16:
+        return 7;
+    }
+    return value | -1;
+}
+
 // [TODO] 0x001C0D80 sub_001C0D80 (42 B)
 // ============================================================================
 // [VERIFIED] sub_001C0DB0 (0x001C0DB0, 45 B)
@@ -325905,7 +327064,31 @@ void __cdecl sub_0021FB70(void)
 {
 }
 
-// [TODO] 0x0021FB80 sub_0021FB80 (65 B)
+// ============================================================================
+// [VERIFIED] sub_0021FB80 (0x0021FB80, 65 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: Formats a message into a 128-character buffer and, if a global receiver exists, sends it as a type 2 message.
+// ============================================================================
+// bin: xb
+// va: 0x0021FB80
+// what: Formats a message into a 128-character buffer and, if a global receiver exists, sends it as a type 2 message.
+// tool: c2scope il2c_lift + tidy64 (programs, no AI), run by Claude Opus 5.5
+
+extern "C" int DAT_0048C1DC;
+struct C_001926a0 { int sub_001926A0(unsigned int, unsigned int); };
+extern "C" int __cdecl sub_00248F00(...);
+
+extern "C" void __cdecl sub_0021FB80(int value, int value2)
+{
+    int v_l128[32];
+    sub_00248F00((unsigned int)(int)&v_l128, (unsigned int)128, (unsigned int)value, (unsigned int)(int)&value2);
+    int ptr = DAT_0048C1DC;
+    if (ptr != 0) {
+        ((C_001926a0*)ptr)->sub_001926A0((unsigned int)2, (unsigned int)(int)&v_l128);
+    }
+    return;
+}
+
 // ============================================================================
 // [VERIFIED] sub_0021FBC0 (0x0021FBC0, 1 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -326157,7 +327340,52 @@ MetaGameManagerFlowClient* MetaGameManagerFlowClient::vfunc_00(int a1)
 
 }
 
-// [TODO] 0x0021FFB0 sub_0021FFB0 (60 B)
+// ============================================================================
+// [VERIFIED] sub_0021FFB0 (0x0021FFB0, 60 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4 /arch:SSE
+// What it does: Returns 1 when a set of global flags and two global numbers all say a feature is on, and 0 otherwise.
+// ============================================================================
+// bin: xb
+// va: 0x0021FFB0
+// what: Returns 1 when a set of global flags and two global numbers all say a feature is on, and 0 otherwise.
+// tool: c2scope il2c_lift (a lifter program, no AI; tidy64 left it as is), run by Claude Opus 5.5
+
+extern "C" unsigned char DAT_0049151C[];
+extern "C" unsigned char DAT_00491528[];
+extern "C" unsigned char DAT_00491534[];
+extern "C" unsigned char DAT_0049153C[];
+
+extern "C" int __cdecl sub_0021FFB0(void)
+{
+    unsigned char t1;
+    float t1001;
+    float t1002;
+    float t1003;
+    unsigned char t1005;
+    unsigned char t5;
+    unsigned char t7;
+    int t1006;
+    int t1007;
+    t1 = (unsigned char)((unsigned char)(*(unsigned char*)DAT_0049153C) & (unsigned char)16);
+    t1001 = (float)((float)0);
+    if (t1 == (unsigned char)0 || (t1002 = (float)((float)(*(float*)DAT_00491528)), t1002 > t1001)) {
+        t1003 = (float)((float)(*(float*)DAT_0049151C));
+        if (t1003 > t1001) {
+            t1005 = (unsigned char)((unsigned char)(*(unsigned char*)DAT_00491534));
+            t5 = (unsigned char)(t1005 & (unsigned char)1);
+            if (t5 != (unsigned char)0) {
+                t7 = (unsigned char)(t1005 & (unsigned char)2);
+                if (t7 != (unsigned char)0) {
+                    t1006 = (int)((int)1);
+                    return (int)(t1006);
+                }
+            }
+        }
+    }
+    t1007 = (int)((int)0);
+    return (int)(t1007);
+}
+
 // ============================================================================
 // [VERIFIED] sub_0021FFF0 (0x0021FFF0, 48 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4 /arch:SSE
@@ -328308,7 +329536,78 @@ void __stdcall sub_00223C10(int a1, int a2, int a3)
 {
 }
 
-// [TODO] 0x00223C20 sub_00223C20 (144 B)
+// ============================================================================
+// [VERIFIED] sub_00223C20 (0x00223C20, 144 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// bin: xb
+// va: 0x00223C20
+// tool: zillithegreat (gemini-3.8-flash)
+// verify: python portal/verify.py xb_00223C20.cpp --bin xb --va 0x00223C20 --match "sub_00223C20"
+// sub_00223C20 (0x00223C20, 144 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    void sub_00120220();
+};
+
+extern "C" char DAT_003D1C38[];
+extern "C" void __cdecl sub_000E9AE0(void);
+extern "C" void __cdecl sub_000F0D20(void);
+extern "C" void __cdecl sub_001096D0(void);
+extern "C" void __cdecl sub_0010C440(int);
+extern "C" void __cdecl sub_0010FC30(void);
+extern "C" void __cdecl sub_001151F0(void);
+extern "C" void __cdecl sub_00117080(void);
+extern "C" void __cdecl sub_0011AA60(int);
+extern "C" void __cdecl sub_0011D7D0(int);
+extern "C" void __cdecl sub_0011E1F0(void);
+extern "C" int __stdcall sub_001203F0(int);
+extern "C" void __cdecl sub_00125390(void);
+extern "C" void __cdecl sub_00128840(void);
+extern "C" void __cdecl sub_0012D960(int);
+extern "C" void __cdecl sub_0012F720(void);
+extern "C" void __cdecl sub_00145720(int);
+extern "C" void __cdecl sub_00149C60(int);
+extern "C" void __cdecl sub_00149E20(int);
+extern "C" void __cdecl sub_0014A050(int);
+extern "C" void __cdecl sub_001C80A0(void);
+
+class Class_00223C20
+{
+public:
+    Class_00223C20* sub_00223C20();
+    int m_Field00; // +0x00
+};
+
+Class_00223C20* Class_00223C20::sub_00223C20()
+{
+    m_Field00 = (int)DAT_003D1C38;
+    sub_0011AA60(10);
+    sub_00149E20(10);
+    sub_00149C60(10);
+    sub_0014A050(10);
+    sub_0010C440(10);
+    sub_0012D960(10);
+    sub_0011D7D0(10);
+    sub_0011E1F0();
+    sub_0012F720();
+    sub_001151F0();
+    sub_001C80A0();
+    ((Object*)sub_001203F0(10))->sub_00120220();
+    sub_001096D0();
+    sub_00128840();
+    sub_0010FC30();
+    sub_00125390();
+    sub_000E9AE0();
+    sub_00117080();
+    sub_000F0D20();
+    sub_00145720(10);
+    return this;
+}
+
 // ============================================================================
 // [VERIFIED] AIManager::vfunc_00 (0x00223CB0, 36 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -330322,7 +331621,156 @@ L_6D:
 // [TODO] 0x00226560 sub_00226560 (85 B)
 // [TODO] 0x002265C0 sub_002265C0 (85 B)
 // [TODO] 0x00226620 sub_00226620 (173 B)
-// [TODO] 0x002266D0 sub_002266D0 (223 B)
+// ============================================================================
+// [VERIFIED] sub_002266D0 (0x002266D0, 223 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: Updates every active, visible object in its list, then runs a one-time setup once its conditions are met.
+// ============================================================================
+// bin: xb
+// va: 0x002266D0
+// what: Updates every active, visible object in its list, then runs a one-time setup once its conditions are met.
+// tool: portal starter code (no AI)
+
+// sub_002266D0 (0x002266D0, 223 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09(int);
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual bool vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual void vfunc_44();
+    virtual void vfunc_45();
+    virtual void vfunc_46();
+    virtual void vfunc_47();
+    virtual void vfunc_48();
+    virtual void vfunc_49();
+    virtual void vfunc_50();
+    virtual void vfunc_51();
+    virtual void vfunc_52();
+    virtual void vfunc_53();
+    virtual void vfunc_54();
+    virtual void vfunc_55();
+    virtual void vfunc_56();
+    virtual void vfunc_57();
+    virtual void vfunc_58();
+    virtual void vfunc_59();
+    virtual void vfunc_60();
+    virtual void vfunc_61();
+    virtual void vfunc_62();
+    virtual void vfunc_63();
+    virtual void vfunc_64();
+    virtual void vfunc_65();
+    virtual void vfunc_66();
+    virtual void vfunc_67();
+    virtual void vfunc_68();
+    virtual bool vfunc_69();
+    void sub_000EA460(int, int);
+};
+
+extern "C" char DAT_003D1CB0[];
+extern "C" int DAT_004879E8;
+extern "C" bool DAT_00491EF1;
+extern "C" bool __cdecl sub_000638A0(void);
+extern "C" void __cdecl sub_000904C0(int);
+extern "C" void __cdecl sub_000D7FB0(int);
+extern "C" bool __cdecl sub_00164090(void);
+extern "C" void __cdecl sub_001F4E40(void);
+extern "C" bool __cdecl sub_00224790(int, int);
+extern "C" int __cdecl sub_00242A50(void);
+
+class Class_002266D0
+{
+public:
+    void sub_002266D0(int a1);
+    char m_pad00[0x40];
+    int m_Field40; // +0x40
+    char m_pad44[0x384];
+    int m_Field3C8; // +0x3C8
+    int m_Field3CC; // +0x3CC
+    int m_Field3D0; // +0x3D0
+    int m_Field3D4; // +0x3D4
+};
+
+void Class_002266D0::sub_002266D0(int a1)
+{
+    int r_ebx, r_edi, r_esi;
+
+    if (DAT_00491EF1) goto L_DB;
+    r_ebx = *(short*)(m_Field40 + 56);
+    r_edi = 0;
+    if (r_ebx <= 0) goto L_5C;
+L_20:
+    r_esi = *(int*)(*(int*)(m_Field40 + 48) + (((short)((unsigned short)r_edi)) * 4));
+    if (((Object*)r_esi)->vfunc_69()) {
+        if (*(unsigned char*)(r_esi + 30) & 1) goto L_57;
+        if (((Object*)r_esi)->vfunc_18()) goto L_57;
+        ((Object*)r_esi)->vfunc_09(a1);
+    }
+L_57:
+    r_edi += 1;
+    if (r_edi < r_ebx) goto L_20;
+L_5C:
+    r_esi = 0;
+    if (sub_00164090()) {
+        r_esi = 1;
+    }
+    sub_000D7FB0(r_esi);
+    sub_001F4E40();
+    if (!m_Field3C8) {
+        if (!sub_000638A0()) goto L_DB;
+        if (!sub_00224790((int)(&m_Field3D0), (int)(&m_Field3D4))) goto L_DB;
+        m_Field3C8 = 1;
+        m_Field3CC = sub_00242A50();
+        sub_000904C0(1);
+        ((Object*)DAT_004879E8)->sub_000EA460(1, (int)DAT_003D1CB0);
+    }
+L_DB:
+    ;
+}
+
 // ============================================================================
 // [VERIFIED] sub_002267B0 (0x002267B0, 107 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -332194,7 +333642,54 @@ L_45:
     ;
 }
 
-// [TODO] 0x0022D810 sub_0022D810 (62 B)
+// ============================================================================
+// [VERIFIED] sub_0022D810 (0x0022D810, 62 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: Releases each of the five objects it holds and empties their slots.
+// ============================================================================
+// bin: xb
+// va: 0x0022D810
+// what: Releases each of the five objects it holds and empties their slots.
+// tool: portal starter code (no AI)
+
+// sub_0022D810 (0x0022D810, 62 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+};
+
+extern "C" void __cdecl sub_000782B0(int, int, int, int);
+
+class Class_0022D810
+{
+public:
+    void sub_0022D810();
+    char m_pad00[0x64];
+    int m_Field64; // +0x64
+};
+
+void Class_0022D810::sub_0022D810()
+{
+    int r_edi, r_esi, t1;
+
+    r_esi = (int)(&m_Field64);
+    r_edi = 5;
+    do {
+        t1 = *(int*)r_esi;
+        if (*(int*)r_esi) {
+            sub_000782B0(t1, 500, 0, 0);
+            ((Object*)*(int*)r_esi)->vfunc_01();
+            *(int*)r_esi = 0;
+        }
+        r_esi += 4;
+        r_edi -= 1;
+    } while (r_edi);
+}
+
 // ============================================================================
 // [VERIFIED] sub_0022D850 (0x0022D850, 26 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -345887,7 +347382,38 @@ void Class_00244750::sub_002447D0(Vector3* out, unsigned char flags) const
 // [TODO] 0x00244F60 sub_00244F60 (165 B)
 // [TODO] 0x00245010 sub_00245010 (187 B)
 // [TODO] 0x002450D0 sub_002450D0 (415 B)
-// [TODO] 0x00245270 sub_00245270 (129 B)
+// ============================================================================
+// [VERIFIED] sub_00245270 (0x00245270, 129 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: Runs a check and, when the result is within the given limit, copies a point to the output and returns a second check's result.
+// ============================================================================
+// bin: xb
+// va: 0x00245270
+// what: Runs a check and, when the result is within the given limit, copies a point to the output and returns a second check's result.
+// tool: portal starter code (no AI)
+
+// sub_00245270 (0x00245270, 129 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+extern "C" float DAT_0039D584;
+extern "C" bool __cdecl sub_002450D0(int, int, int, int, int);
+extern "C" bool __cdecl sub_00252CC0(int, int, int, int, int, int);
+
+bool __cdecl sub_00245270(int a1, int a2, float a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10)
+{
+    if (sub_00252CC0(a1, a2, a4, a7, a9, a8)) {
+        if (*(float*)a8 < DAT_0039D584) goto L_7A;
+        if (a3 < *(float*)a8) goto L_7A;
+        *(int*)a10 = *(int*)a7;
+        *(int*)(a10 + 4) = *(int*)(a7 + 4);
+        *(int*)(a10 + 8) = *(int*)(a7 + 8);
+        return sub_002450D0(a9, a4, a5, a6, a7);
+    }
+L_7A:
+    return false;
+}
+
 // [TODO] 0x00245300 sub_00245300 (161 B)
 // [TODO] 0x002453B0 sub_002453B0 (253 B)
 // [TODO] 0x002454B0 sub_002454B0 (389 B)
@@ -425711,7 +427237,28 @@ void __cdecl sub_002A4530(float value, int a2, int a3, int a4, Target_002A4530* 
 }
 
 // [TODO] 0x002A4550 sub_002A4550 (51 B)
-// [TODO] 0x002A4590 sub_002A4590 (20 B)
+// ============================================================================
+// [VERIFIED] sub_002A4590 (0x002A4590, 20 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: Advances a value in the given object by its rate times the given amount, and returns the object.
+// ============================================================================
+// bin: xb
+// va: 0x002A4590
+// what: Advances a value in the given object by its rate times the given amount, and returns the object.
+// tool: portal starter code (no AI)
+
+// sub_002A4590 (0x002A4590, 20 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+// This function keeps a frame pointer (push ebp; mov ebp, esp), so it is built with them on.
+#pragma optimize("y", off)
+
+int __cdecl sub_002A4590(float a1, int a2, int a3)
+{
+    *(float*)(a3 + 32) = (a1 * *(float*)(a3 + 40)) + *(float*)(a3 + 32);
+    return a3;
+}
+
 // [TODO] 0x002A45B0 sub_002A45B0 (219 B)
 // [TODO] 0x002A4690 sub_002A4690 (219 B)
 // [TODO] 0x002A4770 sub_002A4770 (163 B)
@@ -465156,7 +466703,52 @@ Class_002D0890* Class_002D0890::sub_002D0890()
     return this;
 }
 
-// [TODO] 0x002D08D0 sub_002D08D0 (91 B)
+// ============================================================================
+// [VERIFIED] sub_002D08D0 (0x002D08D0, 91 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: Resets four numbers on every entry of one list to 1 or 0, then updates every entry of a second list.
+// ============================================================================
+// bin: xb
+// va: 0x002D08D0
+// what: Resets four numbers on every entry of one list to 1 or 0, then updates every entry of a second list.
+// tool: c2scope il2c_lift + tidy64 (programs, no AI), run by Claude Opus 5.5
+
+struct C_002d06d0 { int sub_002D06D0(unsigned int); };
+
+extern "C" int __fastcall sub_002D08D0(char* value, int unused, int value2)
+{
+    int ptr;
+    int result = *(int*)((char*)(int)value + 0x28);
+    if (result != 0) {
+        do {
+            ptr = *(int*)((char*)result + 0x10);
+            do {
+                if (*(int*)((char*)ptr + 0x48) != 0) {
+                    if ((unsigned int)*(int*)((char*)result + 0x2c) <= 0) {
+                        *(int*)((char*)result + 0x1c) = 0;
+                        *(int*)((char*)result + 0x24) = 0;
+                        *(int*)((char*)result + 0x28) = 0;
+                        break;
+                    }
+                }
+                *(int*)((char*)result + 0x1c) = 1065353216;
+                *(int*)((char*)result + 0x24) = 1065353216;
+                *(int*)((char*)result + 0x28) = 1065353216;
+            } while (0);
+            *(int*)((char*)result + 0x20) = 1065353216;
+            result = *(int*)result;
+        } while (result != 0);
+    }
+    int ptr2 = *(int*)((char*)(int)value + 0x30);
+    if (ptr2 != 0) {
+        do {
+            result = (int)((C_002d06d0*)(ptr2 + -28))->sub_002D06D0((unsigned int)value2);
+            ptr2 = *(int*)ptr2;
+        } while (ptr2 != 0);
+    }
+    return result;
+}
+
 // [TODO] 0x002D0930 sub_002D0930 (97 B)
 // [TODO] 0x002D09A0 om::TRbTree<audio::MixerBuss, 0>::Comp<audio::MixerBuss, 0, om::Name<om::CaseSensitive32BitKey>>::vfunc_00 (29 B)
 // [TODO] 0x002D09C0 sub_002D09C0 (88 B)
@@ -468375,7 +469967,79 @@ int __cdecl sub_002D63A0(int a1)
 }
 
 // [TODO] 0x002D63B0 audio::HalRsdFileStream::vfunc_00 (68 B)
-// [TODO] 0x002D6400 audio::HalRsdFileStream::vfunc_05 (65 B)
+// ============================================================================
+// [VERIFIED] audio::HalRsdFileStream::vfunc_05 (0x002D6400, 65 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: Moves its position by the given amount, keeping it within range, and passes the new position on.
+// ============================================================================
+// bin: xb
+// va: 0x002D6400
+// what: Moves its position by the given amount, keeping it within range, and passes the new position on.
+// tool: c2scope il2c_lift + tidy64 (programs, no AI), run by Claude Opus 5.5
+
+struct VObject {
+    virtual void Unk_00();
+    virtual void Unk_01();
+    virtual void Unk_02();
+    virtual void Unk_03();
+    virtual void Unk_04();
+    virtual void Unk_05();
+    virtual void Unk_06();
+    virtual void Unk_07();
+    virtual void Unk_08();
+    virtual void Unk_09();
+    virtual void Unk_0A();
+    virtual void Unk_0B();
+    virtual void Unk_0C();
+    virtual void Unk_0D();
+    virtual void Unk_0E();
+    virtual void Unk_0F();
+    virtual int Unk_10();
+};
+struct VObject2 {
+    virtual void Unk_00();
+    virtual void Unk_01();
+    virtual void Unk_02();
+    virtual void Unk_03();
+    virtual void Unk_04();
+    virtual void Unk_05();
+    virtual void Unk_06();
+    virtual void Unk_07();
+    virtual void Unk_08();
+    virtual void Unk_09();
+    virtual void Unk_0A();
+    virtual void Unk_0B();
+    virtual void Unk_0C();
+    virtual void Unk_0D();
+    virtual void Unk_0E();
+    virtual void Unk_0F(int);
+};
+struct VObject3 {
+    virtual void Unk_00();
+    virtual void Unk_01();
+    virtual void Unk_02();
+    virtual void Unk_03();
+    virtual void Unk_04();
+    virtual void Unk_05();
+    virtual void Unk_06(int);
+};
+
+extern "C" void __fastcall sub_002D6400(char* value, int unused, int value2)
+{
+    int value3 = *(int*)((char*)(int)value + 0x34);
+    if (value3 == 0) {
+        value3 = ((VObject*)*(int*)((char*)(int)value + 0x20))->Unk_10();
+    }
+    int value4 = value3 - *(int*)((char*)(int)value + 0x2c) + value2;
+    *(int*)((char*)(int)value + 0x2c) = value3 - value4;
+    ((VObject2*)(int)value)->Unk_0F(3);
+    int value5 = *(int*)((char*)(int)value + 0x30);
+    int ptr = *(int*)((char*)(int)value + 0x20);
+    value2 = value5 + value4;
+    ((VObject3*)ptr)->Unk_06(value2);
+    return;
+}
+
 // ============================================================================
 // [VERIFIED] audio::HalRsdFileStream::vfunc_01 (0x002D6450, 68 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
@@ -484149,7 +485813,37 @@ void __cdecl sub_00311860(void)
     DAT_00467FA4.sub_000EB3F0(11, (int)sub_00011000, 0);
 }
 
-// [TODO] 0x00311880 sub_00311880 (32 B)
+// ============================================================================
+// [VERIFIED] sub_00311880 (0x00311880, 32 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_0071A320 (PC 0x0071A320), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: pc
+// va: 0x00311880
+// tool: Ner_Kun (scarface-mcp)
+// sub_00311880 (PC 0x00311880, 32 bytes)
+// Per-TU static registration: if the module's init hook exists, push a static
+// node onto the global list (node->next = *head; *head = &node).
+
+extern "C" void sub_00011690(void);          // 0x00011690: init hook checked for presence
+
+struct SfNode {
+    int      field_0;                        // 0x00
+    SfNode*  next;                           // 0x04
+};
+
+extern SfNode  DAT_00419198;                 // 0x00419198: static node
+extern SfNode* DAT_00476414;                 // 0x00476414: list head
+
+void sub_00311880(void)
+{
+    if (sub_00011690) {
+        DAT_00419198.next = DAT_00476414;
+        DAT_00476414 = &DAT_00419198;
+    }
+}
+
 // ============================================================================
 // [VERIFIED] sub_003118A0 (0x003118A0, 29 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -485045,7 +486739,37 @@ void __cdecl sub_00312280(void)
     DAT_00471684.sub_0006F830(0, (int)DAT_0041A060, (int)sub_00020AA0, 0, 2, 2);
 }
 
-// [TODO] 0x003122A0 sub_003122A0 (32 B)
+// ============================================================================
+// [VERIFIED] sub_003122A0 (0x003122A0, 32 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_0071A320 (PC 0x0071A320), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: pc
+// va: 0x003122A0
+// tool: Ner_Kun (scarface-mcp)
+// sub_003122A0 (PC 0x003122A0, 32 bytes)
+// Per-TU static registration: if the module's init hook exists, push a static
+// node onto the global list (node->next = *head; *head = &node).
+
+extern "C" void sub_00020AC0(void);          // 0x00020AC0: init hook checked for presence
+
+struct SfNode {
+    int      field_0;                        // 0x00
+    SfNode*  next;                           // 0x04
+};
+
+extern SfNode  DAT_0041A078;                 // 0x0041A078: static node
+extern SfNode* DAT_00476414;                 // 0x00476414: list head
+
+void sub_003122A0(void)
+{
+    if (sub_00020AC0) {
+        DAT_0041A078.next = DAT_00476414;
+        DAT_00476414 = &DAT_0041A078;
+    }
+}
+
 // ============================================================================
 // [VERIFIED] sub_003122C0 (0x003122C0, 47 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -494470,7 +496194,37 @@ void __cdecl sub_00314EC0(void)
     DAT_00481D90.sub_0006F880(0, (int)DAT_00423CC4, (int)sub_00098F20, 0, 3, 3);
 }
 
-// [TODO] 0x00314EE0 sub_00314EE0 (32 B)
+// ============================================================================
+// [VERIFIED] sub_00314EE0 (0x00314EE0, 32 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_0071A320 (PC 0x0071A320), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: pc
+// va: 0x00314EE0
+// tool: Ner_Kun (scarface-mcp)
+// sub_00314EE0 (PC 0x00314EE0, 32 bytes)
+// Per-TU static registration: if the module's init hook exists, push a static
+// node onto the global list (node->next = *head; *head = &node).
+
+extern "C" void sub_00099700(void);          // 0x00099700: init hook checked for presence
+
+struct SfNode {
+    int      field_0;                        // 0x00
+    SfNode*  next;                           // 0x04
+};
+
+extern SfNode  DAT_00423CD4;                 // 0x00423CD4: static node
+extern SfNode* DAT_00476414;                 // 0x00476414: list head
+
+void sub_00314EE0(void)
+{
+    if (sub_00099700) {
+        DAT_00423CD4.next = DAT_00476414;
+        DAT_00476414 = &DAT_00423CD4;
+    }
+}
+
 // ============================================================================
 // [VERIFIED] sub_00314F00 (0x00314F00, 37 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -501184,7 +502938,37 @@ void __cdecl sub_00317420(void)
     DAT_0048A0A8 = sub_00244040((int)DAT_003B1670, 0);
 }
 
-// [TODO] 0x00317440 sub_00317440 (32 B)
+// ============================================================================
+// [VERIFIED] sub_00317440 (0x00317440, 32 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_0071A320 (PC 0x0071A320), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: pc
+// va: 0x00317440
+// tool: Ner_Kun (scarface-mcp)
+// sub_00317440 (PC 0x00317440, 32 bytes)
+// Per-TU static registration: if the module's init hook exists, push a static
+// node onto the global list (node->next = *head; *head = &node).
+
+extern "C" void sub_00135E90(void);          // 0x00135E90: init hook checked for presence
+
+struct SfNode {
+    int      field_0;                        // 0x00
+    SfNode*  next;                           // 0x04
+};
+
+extern SfNode  DAT_0042D7B0;                 // 0x0042D7B0: static node
+extern SfNode* DAT_00476414;                 // 0x00476414: list head
+
+void sub_00317440(void)
+{
+    if (sub_00135E90) {
+        DAT_0042D7B0.next = DAT_00476414;
+        DAT_00476414 = &DAT_0042D7B0;
+    }
+}
+
 // ============================================================================
 // [VERIFIED] sub_00317460 (0x00317460, 24 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -504056,7 +505840,37 @@ void __cdecl sub_00318280(void)
     DAT_0048AE94.sub_0006F880(0, (int)DAT_0042F914, (int)sub_00177EA0, 0, 1, 1);
 }
 
-// [TODO] 0x003182A0 sub_003182A0 (32 B)
+// ============================================================================
+// [VERIFIED] sub_003182A0 (0x003182A0, 32 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_0071A320 (PC 0x0071A320), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: pc
+// va: 0x003182A0
+// tool: Ner_Kun (scarface-mcp)
+// sub_003182A0 (PC 0x003182A0, 32 bytes)
+// Per-TU static registration: if the module's init hook exists, push a static
+// node onto the global list (node->next = *head; *head = &node).
+
+extern "C" void sub_00177FA0(void);          // 0x00177FA0: init hook checked for presence
+
+struct SfNode {
+    int      field_0;                        // 0x00
+    SfNode*  next;                           // 0x04
+};
+
+extern SfNode  DAT_004304F4;                 // 0x004304F4: static node
+extern SfNode* DAT_00476414;                 // 0x00476414: list head
+
+void sub_003182A0(void)
+{
+    if (sub_00177FA0) {
+        DAT_004304F4.next = DAT_00476414;
+        DAT_00476414 = &DAT_004304F4;
+    }
+}
+
 // ============================================================================
 // [VERIFIED] sub_003182C0 (0x003182C0, 24 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -506748,7 +508562,37 @@ void __cdecl sub_00318DA0(void)
     sub_002FBBEF((int)sub_00324E20);
 }
 
-// [TODO] 0x00318DC0 sub_00318DC0 (32 B)
+// ============================================================================
+// [VERIFIED] sub_00318DC0 (0x00318DC0, 32 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_0071A320 (PC 0x0071A320), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: pc
+// va: 0x00318DC0
+// tool: Ner_Kun (scarface-mcp)
+// sub_00318DC0 (PC 0x00318DC0, 32 bytes)
+// Per-TU static registration: if the module's init hook exists, push a static
+// node onto the global list (node->next = *head; *head = &node).
+
+extern "C" void sub_0017A4C0(void);          // 0x0017A4C0: init hook checked for presence
+
+struct SfNode {
+    int      field_0;                        // 0x00
+    SfNode*  next;                           // 0x04
+};
+
+extern SfNode  DAT_00430EA4;                 // 0x00430EA4: static node
+extern SfNode* DAT_00476414;                 // 0x00476414: list head
+
+void sub_00318DC0(void)
+{
+    if (sub_0017A4C0) {
+        DAT_00430EA4.next = DAT_00476414;
+        DAT_00476414 = &DAT_00430EA4;
+    }
+}
+
 // ============================================================================
 // [VERIFIED] sub_00318DE0 (0x00318DE0, 21 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -517015,7 +518859,37 @@ void __cdecl sub_0031BF50(void)
     DAT_0048F230.sub_0006F880(0, (int)DAT_0043B3C4, (int)sub_001D6CE0, 0, 1, 1);
 }
 
-// [TODO] 0x0031BF70 sub_0031BF70 (32 B)
+// ============================================================================
+// [VERIFIED] sub_0031BF70 (0x0031BF70, 32 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_0071A320 (PC 0x0071A320), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: pc
+// va: 0x0031BF70
+// tool: Ner_Kun (scarface-mcp)
+// sub_0031BF70 (PC 0x0031BF70, 32 bytes)
+// Per-TU static registration: if the module's init hook exists, push a static
+// node onto the global list (node->next = *head; *head = &node).
+
+extern "C" void sub_001D6CF0(void);          // 0x001D6CF0: init hook checked for presence
+
+struct SfNode {
+    int      field_0;                        // 0x00
+    SfNode*  next;                           // 0x04
+};
+
+extern SfNode  DAT_0043B3E0;                 // 0x0043B3E0: static node
+extern SfNode* DAT_00476414;                 // 0x00476414: list head
+
+void sub_0031BF70(void)
+{
+    if (sub_001D6CF0) {
+        DAT_0043B3E0.next = DAT_00476414;
+        DAT_00476414 = &DAT_0043B3E0;
+    }
+}
+
 // ============================================================================
 // [VERIFIED] sub_0031BF90 (0x0031BF90, 24 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -523996,7 +525870,37 @@ void __cdecl sub_0031E040(void)
     sub_002FBBEF((int)sub_00328EE0);
 }
 
-// [TODO] 0x0031E060 sub_0031E060 (32 B)
+// ============================================================================
+// [VERIFIED] sub_0031E060 (0x0031E060, 32 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_0071A320 (PC 0x0071A320), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: pc
+// va: 0x0031E060
+// tool: Ner_Kun (scarface-mcp)
+// sub_0031E060 (PC 0x0031E060, 32 bytes)
+// Per-TU static registration: if the module's init hook exists, push a static
+// node onto the global list (node->next = *head; *head = &node).
+
+extern "C" void sub_00215EF0(void);          // 0x00215EF0: init hook checked for presence
+
+struct SfNode {
+    int      field_0;                        // 0x00
+    SfNode*  next;                           // 0x04
+};
+
+extern SfNode  DAT_0044C800;                 // 0x0044C800: static node
+extern SfNode* DAT_00476414;                 // 0x00476414: list head
+
+void sub_0031E060(void)
+{
+    if (sub_00215EF0) {
+        DAT_0044C800.next = DAT_00476414;
+        DAT_00476414 = &DAT_0044C800;
+    }
+}
+
 // ============================================================================
 // [VERIFIED] sub_0031E080 (0x0031E080, 24 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -528428,7 +530332,37 @@ void __cdecl sub_0031FE00(void)
     DAT_0049224C.sub_0006F880(0, (int)DAT_0044E274, (int)sub_0022D9C0, 0, 1, 1);
 }
 
-// [TODO] 0x0031FE20 sub_0031FE20 (32 B)
+// ============================================================================
+// [VERIFIED] sub_0031FE20 (0x0031FE20, 32 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_0071A320 (PC 0x0071A320), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: pc
+// va: 0x0031FE20
+// tool: Ner_Kun (scarface-mcp)
+// sub_0031FE20 (PC 0x0031FE20, 32 bytes)
+// Per-TU static registration: if the module's init hook exists, push a static
+// node onto the global list (node->next = *head; *head = &node).
+
+extern "C" void sub_00230CB0(void);          // 0x00230CB0: init hook checked for presence
+
+struct SfNode {
+    int      field_0;                        // 0x00
+    SfNode*  next;                           // 0x04
+};
+
+extern SfNode  DAT_0044E60C;                 // 0x0044E60C: static node
+extern SfNode* DAT_00476414;                 // 0x00476414: list head
+
+void sub_0031FE20(void)
+{
+    if (sub_00230CB0) {
+        DAT_0044E60C.next = DAT_00476414;
+        DAT_00476414 = &DAT_0044E60C;
+    }
+}
+
 // ============================================================================
 // [VERIFIED] sub_0031FE40 (0x0031FE40, 29 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4

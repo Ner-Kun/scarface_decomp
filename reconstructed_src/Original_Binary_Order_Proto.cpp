@@ -1,8 +1,8 @@
 // ============================================================================
 // SCARFACE: THE WORLD IS YOURS — April 2006 prototype game.xbe, every function in address order
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 12,753 of 21,834 functions matched (58.41%). NOT COMPLETE YET.
-// The 9,081 still to do are listed in their place below as "// [TODO] address name (size)"
+// PROGRESS: 12,764 of 21,834 functions matched (58.46%). NOT COMPLETE YET.
+// The 9,070 still to do are listed in their place below as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -297263,7 +297263,39 @@ void Class_00201BB0::sub_00201C30(Vector3* out, unsigned char flags) const
 // [TODO] 0x00202300 sub_00202300 (165 B)
 // [TODO] 0x002023B0 sub_002023B0 (187 B)
 // [TODO] 0x00202470 sub_00202470 (415 B)
-// [TODO] 0x00202610 sub_00202610 (129 B)
+// ============================================================================
+// [VERIFIED] sub_00202610 (0x00202610, 129 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_00245270 (0x00245270), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: xb
+// va: 0x00202610
+// what: Runs a check and, when the result is within the given limit, copies a point to the output and returns a second check's result.
+// tool: portal starter code (no AI)
+
+// sub_00202610 (0x00202610, 129 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+extern "C" float DAT_0037CD94;
+extern "C" bool __cdecl sub_00202470(int, int, int, int, int);
+extern "C" bool __cdecl sub_0020F050(int, int, int, int, int, int);
+
+bool __cdecl sub_00202610(int a1, int a2, float a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10)
+{
+    if (sub_0020F050(a1, a2, a4, a7, a9, a8)) {
+        if (*(float*)a8 < DAT_0037CD94) goto L_7A;
+        if (a3 < *(float*)a8) goto L_7A;
+        *(int*)a10 = *(int*)a7;
+        *(int*)(a10 + 4) = *(int*)(a7 + 4);
+        *(int*)(a10 + 8) = *(int*)(a7 + 8);
+        return sub_00202470(a9, a4, a5, a6, a7);
+    }
+L_7A:
+    return false;
+}
+
 // [TODO] 0x002026A0 sub_002026A0 (161 B)
 // [TODO] 0x00202750 sub_00202750 (253 B)
 // [TODO] 0x00202850 sub_00202850 (389 B)
@@ -409667,7 +409699,37 @@ void __cdecl sub_002DFA10(void)
     DAT_0043D884.sub_000D8D10(8, (int)sub_00011500, 0);
 }
 
-// [TODO] 0x002DFA30 sub_002DFA30 (32 B)
+// ============================================================================
+// [VERIFIED] sub_002DFA30 (0x002DFA30, 32 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_0071A320 (PC 0x0071A320), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: pc
+// va: 0x002DFA30
+// tool: Ner_Kun (scarface-mcp)
+// sub_002DFA30 (PC 0x002DFA30, 32 bytes)
+// Per-TU static registration: if the module's init hook exists, push a static
+// node onto the global list (node->next = *head; *head = &node).
+
+extern "C" void sub_00011BF0(void);          // 0x00011BF0: init hook checked for presence
+
+struct SfNode {
+    int      field_0;                        // 0x00
+    SfNode*  next;                           // 0x04
+};
+
+extern SfNode  DAT_003F41A8;                 // 0x003F41A8: static node
+extern SfNode* DAT_0044AF4C;                 // 0x0044AF4C: list head
+
+void sub_002DFA30(void)
+{
+    if (sub_00011BF0) {
+        DAT_003F41A8.next = DAT_0044AF4C;
+        DAT_0044AF4C = &DAT_003F41A8;
+    }
+}
+
 // ============================================================================
 // [VERIFIED] sub_002DFA50 (0x002DFA50, 29 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -410376,7 +410438,37 @@ void __cdecl sub_002E0360(void)
     DAT_004469B4.sub_00065550(0, (int)DAT_003F4F30, (int)sub_0001E900, 0, 2, 2);
 }
 
-// [TODO] 0x002E0380 sub_002E0380 (32 B)
+// ============================================================================
+// [VERIFIED] sub_002E0380 (0x002E0380, 32 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_0071A320 (PC 0x0071A320), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: pc
+// va: 0x002E0380
+// tool: Ner_Kun (scarface-mcp)
+// sub_002E0380 (PC 0x002E0380, 32 bytes)
+// Per-TU static registration: if the module's init hook exists, push a static
+// node onto the global list (node->next = *head; *head = &node).
+
+extern "C" void sub_0001E920(void);          // 0x0001E920: init hook checked for presence
+
+struct SfNode {
+    int      field_0;                        // 0x00
+    SfNode*  next;                           // 0x04
+};
+
+extern SfNode  DAT_003F4F48;                 // 0x003F4F48: static node
+extern SfNode* DAT_0044AF4C;                 // 0x0044AF4C: list head
+
+void sub_002E0380(void)
+{
+    if (sub_0001E920) {
+        DAT_003F4F48.next = DAT_0044AF4C;
+        DAT_0044AF4C = &DAT_003F4F48;
+    }
+}
+
 // ============================================================================
 // [VERIFIED] sub_002E03A0 (0x002E03A0, 47 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -420573,7 +420665,37 @@ void __cdecl sub_002E32E0(void)
     DAT_00454454.sub_00065460(0, (int)DAT_003FE9E4, (int)sub_0008D870, 0, 3, 3);
 }
 
-// [TODO] 0x002E3300 sub_002E3300 (32 B)
+// ============================================================================
+// [VERIFIED] sub_002E3300 (0x002E3300, 32 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_0071A320 (PC 0x0071A320), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: pc
+// va: 0x002E3300
+// tool: Ner_Kun (scarface-mcp)
+// sub_002E3300 (PC 0x002E3300, 32 bytes)
+// Per-TU static registration: if the module's init hook exists, push a static
+// node onto the global list (node->next = *head; *head = &node).
+
+extern "C" void sub_0008E140(void);          // 0x0008E140: init hook checked for presence
+
+struct SfNode {
+    int      field_0;                        // 0x00
+    SfNode*  next;                           // 0x04
+};
+
+extern SfNode  DAT_003FE9F0;                 // 0x003FE9F0: static node
+extern SfNode* DAT_0044AF4C;                 // 0x0044AF4C: list head
+
+void sub_002E3300(void)
+{
+    if (sub_0008E140) {
+        DAT_003FE9F0.next = DAT_0044AF4C;
+        DAT_0044AF4C = &DAT_003FE9F0;
+    }
+}
+
 // ============================================================================
 // [VERIFIED] sub_002E3320 (0x002E3320, 37 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -426414,7 +426536,37 @@ void __cdecl sub_002E53D0(void)
     DAT_0045C27C = sub_002014E0((int)DAT_0038F4F0, 0);
 }
 
-// [TODO] 0x002E53F0 sub_002E53F0 (32 B)
+// ============================================================================
+// [VERIFIED] sub_002E53F0 (0x002E53F0, 32 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_0071A320 (PC 0x0071A320), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: pc
+// va: 0x002E53F0
+// tool: Ner_Kun (scarface-mcp)
+// sub_002E53F0 (PC 0x002E53F0, 32 bytes)
+// Per-TU static registration: if the module's init hook exists, push a static
+// node onto the global list (node->next = *head; *head = &node).
+
+extern "C" void sub_0011AC90(void);          // 0x0011AC90: init hook checked for presence
+
+struct SfNode {
+    int      field_0;                        // 0x00
+    SfNode*  next;                           // 0x04
+};
+
+extern SfNode  DAT_0040887C;                 // 0x0040887C: static node
+extern SfNode* DAT_0044AF4C;                 // 0x0044AF4C: list head
+
+void sub_002E53F0(void)
+{
+    if (sub_0011AC90) {
+        DAT_0040887C.next = DAT_0044AF4C;
+        DAT_0044AF4C = &DAT_0040887C;
+    }
+}
+
 // ============================================================================
 // [VERIFIED] sub_002E5410 (0x002E5410, 24 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -429091,7 +429243,37 @@ void __cdecl sub_002E6070(void)
     sub_002C8EB3((int)sub_002F3210);
 }
 
-// [TODO] 0x002E6090 sub_002E6090 (32 B)
+// ============================================================================
+// [VERIFIED] sub_002E6090 (0x002E6090, 32 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_0071A320 (PC 0x0071A320), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: pc
+// va: 0x002E6090
+// tool: Ner_Kun (scarface-mcp)
+// sub_002E6090 (PC 0x002E6090, 32 bytes)
+// Per-TU static registration: if the module's init hook exists, push a static
+// node onto the global list (node->next = *head; *head = &node).
+
+extern "C" void sub_00157EE0(void);          // 0x00157EE0: init hook checked for presence
+
+struct SfNode {
+    int      field_0;                        // 0x00
+    SfNode*  next;                           // 0x04
+};
+
+extern SfNode  DAT_0040BAA0;                 // 0x0040BAA0: static node
+extern SfNode* DAT_0044AF4C;                 // 0x0044AF4C: list head
+
+void sub_002E6090(void)
+{
+    if (sub_00157EE0) {
+        DAT_0040BAA0.next = DAT_0044AF4C;
+        DAT_0044AF4C = &DAT_0040BAA0;
+    }
+}
+
 // ============================================================================
 // [VERIFIED] sub_002E60B0 (0x002E60B0, 24 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -431594,7 +431776,37 @@ void __cdecl sub_002E6B10(void)
     sub_002C8EB3((int)sub_002F3450);
 }
 
-// [TODO] 0x002E6B30 sub_002E6B30 (32 B)
+// ============================================================================
+// [VERIFIED] sub_002E6B30 (0x002E6B30, 32 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_0071A320 (PC 0x0071A320), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: pc
+// va: 0x002E6B30
+// tool: Ner_Kun (scarface-mcp)
+// sub_002E6B30 (PC 0x002E6B30, 32 bytes)
+// Per-TU static registration: if the module's init hook exists, push a static
+// node onto the global list (node->next = *head; *head = &node).
+
+extern "C" void sub_0015A350(void);          // 0x0015A350: init hook checked for presence
+
+struct SfNode {
+    int      field_0;                        // 0x00
+    SfNode*  next;                           // 0x04
+};
+
+extern SfNode  DAT_0040C870;                 // 0x0040C870: static node
+extern SfNode* DAT_0044AF4C;                 // 0x0044AF4C: list head
+
+void sub_002E6B30(void)
+{
+    if (sub_0015A350) {
+        DAT_0040C870.next = DAT_0044AF4C;
+        DAT_0044AF4C = &DAT_0040C870;
+    }
+}
+
 // ============================================================================
 // [VERIFIED] sub_002E6B50 (0x002E6B50, 24 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -439473,7 +439685,37 @@ void __cdecl sub_002E9180(void)
     DAT_0046070C.sub_00065550(0, (int)DAT_00414A3C, (int)sub_0019ECF0, 0, 2, 2);
 }
 
-// [TODO] 0x002E91A0 sub_002E91A0 (32 B)
+// ============================================================================
+// [VERIFIED] sub_002E91A0 (0x002E91A0, 32 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_0071A320 (PC 0x0071A320), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: pc
+// va: 0x002E91A0
+// tool: Ner_Kun (scarface-mcp)
+// sub_002E91A0 (PC 0x002E91A0, 32 bytes)
+// Per-TU static registration: if the module's init hook exists, push a static
+// node onto the global list (node->next = *head; *head = &node).
+
+extern "C" void sub_0019ED10(void);          // 0x0019ED10: init hook checked for presence
+
+struct SfNode {
+    int      field_0;                        // 0x00
+    SfNode*  next;                           // 0x04
+};
+
+extern SfNode  DAT_00414A4C;                 // 0x00414A4C: static node
+extern SfNode* DAT_0044AF4C;                 // 0x0044AF4C: list head
+
+void sub_002E91A0(void)
+{
+    if (sub_0019ED10) {
+        DAT_00414A4C.next = DAT_0044AF4C;
+        DAT_0044AF4C = &DAT_00414A4C;
+    }
+}
+
 // ============================================================================
 // [VERIFIED] sub_002E91C0 (0x002E91C0, 24 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -446185,7 +446427,37 @@ void __cdecl sub_002EB110(void)
     sub_002C8EB3((int)sub_002F74B0);
 }
 
-// [TODO] 0x002EB130 sub_002EB130 (32 B)
+// ============================================================================
+// [VERIFIED] sub_002EB130 (0x002EB130, 32 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_0071A320 (PC 0x0071A320), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: pc
+// va: 0x002EB130
+// tool: Ner_Kun (scarface-mcp)
+// sub_002EB130 (PC 0x002EB130, 32 bytes)
+// Per-TU static registration: if the module's init hook exists, push a static
+// node onto the global list (node->next = *head; *head = &node).
+
+extern "C" void sub_001DA700(void);          // 0x001DA700: init hook checked for presence
+
+struct SfNode {
+    int      field_0;                        // 0x00
+    SfNode*  next;                           // 0x04
+};
+
+extern SfNode  DAT_0042614C;                 // 0x0042614C: static node
+extern SfNode* DAT_0044AF4C;                 // 0x0044AF4C: list head
+
+void sub_002EB130(void)
+{
+    if (sub_001DA700) {
+        DAT_0042614C.next = DAT_0044AF4C;
+        DAT_0044AF4C = &DAT_0042614C;
+    }
+}
+
 // ============================================================================
 // [VERIFIED] sub_002EB150 (0x002EB150, 24 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -450141,7 +450413,37 @@ void __cdecl sub_002ECC70(void)
     DAT_004631E8.sub_000655A0(0, (int)DAT_0042795C, (int)sub_001ECCC0, 0, 1, 1);
 }
 
-// [TODO] 0x002ECC90 sub_002ECC90 (32 B)
+// ============================================================================
+// [VERIFIED] sub_002ECC90 (0x002ECC90, 32 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_0071A320 (PC 0x0071A320), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: pc
+// va: 0x002ECC90
+// tool: Ner_Kun (scarface-mcp)
+// sub_002ECC90 (PC 0x002ECC90, 32 bytes)
+// Per-TU static registration: if the module's init hook exists, push a static
+// node onto the global list (node->next = *head; *head = &node).
+
+extern "C" void sub_001EF640(void);          // 0x001EF640: init hook checked for presence
+
+struct SfNode {
+    int      field_0;                        // 0x00
+    SfNode*  next;                           // 0x04
+};
+
+extern SfNode  DAT_00427B7C;                 // 0x00427B7C: static node
+extern SfNode* DAT_0044AF4C;                 // 0x0044AF4C: list head
+
+void sub_002ECC90(void)
+{
+    if (sub_001EF640) {
+        DAT_00427B7C.next = DAT_0044AF4C;
+        DAT_0044AF4C = &DAT_00427B7C;
+    }
+}
+
 // ============================================================================
 // [VERIFIED] sub_002ECCB0 (0x002ECCB0, 29 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -450973,7 +451275,37 @@ void __cdecl sub_002ED1E0(void)
 }
 
 // [TODO] 0x002ED200 sub_002ED200 (149 B)
-// [TODO] 0x002ED2A0 sub_002ED2A0 (32 B)
+// ============================================================================
+// [VERIFIED] sub_002ED2A0 (0x002ED2A0, 32 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_0071A320 (PC 0x0071A320), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: pc
+// va: 0x002ED2A0
+// tool: Ner_Kun (scarface-mcp)
+// sub_002ED2A0 (PC 0x002ED2A0, 32 bytes)
+// Per-TU static registration: if the module's init hook exists, push a static
+// node onto the global list (node->next = *head; *head = &node).
+
+extern "C" void sub_001F1030(void);          // 0x001F1030: init hook checked for presence
+
+struct SfNode {
+    int      field_0;                        // 0x00
+    SfNode*  next;                           // 0x04
+};
+
+extern SfNode  DAT_00427F28;                 // 0x00427F28: static node
+extern SfNode* DAT_0044AF4C;                 // 0x0044AF4C: list head
+
+void sub_002ED2A0(void)
+{
+    if (sub_001F1030) {
+        DAT_00427F28.next = DAT_0044AF4C;
+        DAT_0044AF4C = &DAT_00427F28;
+    }
+}
+
 // ============================================================================
 // [VERIFIED] sub_002ED2C0 (0x002ED2C0, 12 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
