@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/GlobalFunctions.cpp (8565 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/GlobalFunctions.cpp (8570 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 8,565 of 16,983 functions matched (50.43%). NOT COMPLETE YET.
-// The 8,418 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 8,570 of 16,983 functions matched (50.46%). NOT COMPLETE YET.
+// The 8,413 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -5904,6 +5904,48 @@ void Class_0040E540::sub_0040E540(int a1)
     if (m_Field10) {
         ((Object*)t7)->vfunc_05(0, a1, 0);
     }
+}
+
+// ============================================================================
+// [VERIFIED] sub_0040E850 (0x0040E850, 40 B)
+// By: RRutherrfordd (Founder) | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// sub_0040E850 (PC 0x0040E850, 40 bytes)
+// Puts the object into its default state: five int fields are zeroed, the
+// float at +0x08 becomes 1.0f, and the addresses of two globals are stored
+// at +0x0C and +0x10. Returns this.
+
+// Two globals whose contents are not visible from this function, so they keep
+// their address-based names. They sit 0x60 bytes apart.
+extern "C" char DAT_0072F738[];
+extern "C" char DAT_0072F798[];
+
+class Class_0040E850
+{
+public:
+    Class_0040E850* sub_0040E850();
+
+    int   m_Field00;          // +0x00  only seen being zeroed here; purpose unknown
+    int   m_Field04;          // +0x04  only seen being zeroed here; purpose unknown
+    float m_FloatInitOne;     // +0x08  name rests on: a float whose default is 1.0f (0x3F800000)
+    char* m_pData0072F798;    // +0x0C  name rests on: it receives the address of DAT_0072F798
+    char* m_pData0072F738;    // +0x10  name rests on: it receives the address of DAT_0072F738
+    int   m_Field14;          // +0x14  only seen being zeroed here; purpose unknown
+    int   m_Field18;          // +0x18  only seen being zeroed here; purpose unknown
+    int   m_Field1C;          // +0x1C  only seen being zeroed here; purpose unknown
+};
+
+Class_0040E850* Class_0040E850::sub_0040E850()
+{
+    m_Field00 = 0;
+    m_Field04 = 0;
+    m_FloatInitOne = 1.0f;
+    m_pData0072F798 = DAT_0072F798;
+    m_pData0072F738 = DAT_0072F738;
+    m_Field14 = 0;
+    m_Field18 = 0;
+    m_Field1C = 0;
+    return this;
 }
 
 // ============================================================================
@@ -14931,6 +14973,36 @@ void __cdecl sub_0041E470(void)
 }
 
 // ============================================================================
+// [VERIFIED] sub_0041E4D0 (0x0041E4D0, 40 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 1 external relocation(s) unchecked
+// ============================================================================
+// sub_0041E4D0 (PC 0x0041E4D0, 40 bytes)
+// Returns an object by value, built from a table entry selected by the byte at +0x28.
+
+extern "C" int DAT_007BB228[];
+
+// Value type returned through the hidden return pointer; its constructor is at 0x00668440.
+struct Object
+{
+    Object(int value);   // 0x00668440
+    ~Object();
+    int m_Field00;
+};
+
+class Class_0041E4D0
+{
+public:
+    Object sub_0041E4D0();
+    char m_pad00[0x28];
+    unsigned char m_Index; // +0x28
+};
+
+Object Class_0041E4D0::sub_0041E4D0()
+{
+    return Object(DAT_007BB228[m_Index]);
+}
+
+// ============================================================================
 // [VERIFIED] sub_0041E500 (0x0041E500, 6 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Reads flag bit 0 of the byte at +0x29.
@@ -18362,6 +18434,52 @@ int __cdecl sub_004260A0(int a1, int a2)
 }
 
 // ============================================================================
+// [VERIFIED] sub_004260C0 (0x004260C0, 40 B)
+// By: RRutherrfordd (Founder) | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// sub_004260C0 (PC 0x004260C0, 40 bytes)
+// Constructor-shaped routine: installs the object's table pointer at +0x00,
+// resets four globals, and returns the object.
+
+// Address stored into the object's first slot. It is used only as a pointer value here,
+// so the DAT_ name stays; by position it is most likely this class's vtable.
+extern "C" char DAT_00732CE4[];
+
+// Three globals that are all reset to -1 here. Their purpose is not visible in this
+// function, so they keep their stand-in names.
+extern "C" int DAT_007BBE78;
+extern "C" int DAT_007BBE7C;
+extern "C" int DAT_007BBE80;
+
+// Global set to the constant 12 here. Its meaning is not visible in this function.
+extern "C" int DAT_008018D8;
+
+class Class_004260C0
+{
+public:
+    Class_004260C0* sub_004260C0();
+
+    // +0x00: receives the address of DAT_00732CE4 and is the first thing written
+    // in a function that returns `this`, i.e. the vtable-pointer slot.
+    void* m_vtable; // +0x00
+};
+
+Class_004260C0* Class_004260C0::sub_004260C0()
+{
+    m_vtable = DAT_00732CE4;
+
+    DAT_008018D8 = 12;
+
+    // Each of these is simply -1. The `(int)this | -1` spelling is kept because it is
+    // what makes the compiler emit `or ecx, -1` and reuse that register for all three stores.
+    DAT_007BBE7C = (int)this | -1;
+    DAT_007BBE78 = (int)this | -1;
+    DAT_007BBE80 = (int)this | -1;
+
+    return this;
+}
+
+// ============================================================================
 // [VERIFIED] sub_00426260 (0x00426260, 37 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -19855,6 +19973,80 @@ bool Class_0042E380::sub_0042E380(int a1, bool a2)
     m_Field3D = a2;
     m_Field41 = 4;
     return a2;
+}
+
+// ============================================================================
+// [VERIFIED] sub_0042EB20 (0x0042EB20, 40 B)
+// By: RRutherrfordd (Founder) | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// sub_0042EB20 (PC 0x0042EB20, 40 bytes)
+// Zero-initializes every member of the object and returns `this`
+// (the shape of a compiler-emitted default constructor body).
+//
+// Naming notes:
+//  * The code never reads any member, calls anything or references a string,
+//    so nothing shows what the ten int members mean. They keep their
+//    offset-based stand-in names rather than getting invented ones.
+//  * The two byte-wide members are renamed m_flag1C / m_flag28. This rests only
+//    on the single-byte stores of `false` (mov [eax+0x1c], cl and
+//    mov [eax+0x28], cl). What the flags control is unknown.
+
+class Class_0042EB20
+{
+public:
+    Class_0042EB20* sub_0042EB20();
+
+    int  m_Field00;     // +0x00  meaning unknown; only ever set to 0 here
+    int  m_Field04;     // +0x04  meaning unknown
+    int  m_Field08;     // +0x08  meaning unknown
+    int  m_Field0C;     // +0x0C  meaning unknown
+    int  m_Field10;     // +0x10  meaning unknown
+    int  m_Field14;     // +0x14  meaning unknown
+    int  m_Field18;     // +0x18  meaning unknown
+    bool m_flag1C;      // +0x1C  one-byte boolean (byte store of false); purpose unknown
+    char m_pad1D[0x3];  // alignment padding, never touched
+    int  m_Field20;     // +0x20  meaning unknown
+    int  m_Field24;     // +0x24  meaning unknown
+    bool m_flag28;      // +0x28  one-byte boolean (byte store of false); purpose unknown
+    char m_pad29[0x3];  // alignment padding, never touched
+    int  m_Field2C;     // +0x2C  meaning unknown
+};
+
+Class_0042EB20* Class_0042EB20::sub_0042EB20()
+{
+    // The statement order mirrors the store order in the binary
+    // (+0x10..+0x18 are cleared before +0x08/+0x0C), so it must stay as is.
+    m_Field00 = 0;
+    m_Field04 = 0;
+    m_Field10 = 0;
+    m_Field14 = 0;
+    m_Field18 = 0;
+    m_Field08 = 0;
+    m_Field0C = 0;
+    m_flag1C = false;
+    m_Field20 = 0;
+    m_Field24 = 0;
+    m_flag28 = false;
+    m_Field2C = 0;
+    return this;
+}
+
+// ============================================================================
+// [VERIFIED] sub_0042F590 = Script::ActionMap_BindFunction (0x0042F590, 40 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// sub_0042F590 (PC 0x0042F590, 40 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    void sub_0042C8B0(int, int, int, int, int, int, int, int, int, int);
+};
+
+void __cdecl sub_0042F590(int a1, int a2, int a3)
+{
+    ((Object*)a1)->sub_0042C8B0(*(int*)(a3 + 8), *(int*)(a3 + 12), 0, *(int*)(a3 + 16), 0, -1, 0, 0, 1, 1);
 }
 
 // ============================================================================
