@@ -319,6 +319,19 @@ def test_queue_shows_lookalike_groups_first(portal):
     assert sizes[0] > 5 and sizes == sorted(sizes, reverse=True)      # then the largest group left, however far the queue has got
 
 
+def test_error_reports_are_kept_here_and_offered_not_sent(portal):
+    """A script error the page tells the portal about becomes a report with a ready-made GitHub issue; the
+    portal keeps it on this computer and lists it, and sends it nowhere."""
+    code, res = post(portal, "/api/client-error", {"message": "TypeError: row has no id", "where": "view-workbench",
+                                                   "stack": "TypeError: row has no id\n    at renderQueue (http://localhost:8085/:10:5)"})
+    rep = res["report"]
+    assert code == 200 and len(rep["id"]) == 8 and rep["where"] == "the page: view-workbench"
+    assert rep["issue_url"].startswith("https://github.com/scarface-decomp/scarface_decomp/issues/new?")
+    assert "localhost:8085" not in rep["detail"]
+    listed = get(portal, "/api/errors")["errors"]
+    assert listed and listed[0]["id"] == rep["id"]
+
+
 def test_other_websites_and_hosts_are_refused(portal):
     """A page on another site can make the visitor's browser POST to localhost; the portal refuses it.
     So does a request whose Host header names another site (DNS rebinding)."""
