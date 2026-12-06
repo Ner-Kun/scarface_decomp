@@ -55,6 +55,7 @@ import names as NAMES  # noqa: E402
 import class_merge as CM  # noqa: E402
 import error_reports as ER  # noqa: E402
 import xb_to_pc as X2P  # noqa: E402
+import claims_client as CLAIMS_CLIENT  # noqa: E402
 import good_first as GOOD  # noqa: E402
 import readability as READ  # noqa: E402
 import discord_feed as DISCORD  # noqa: E402
@@ -93,6 +94,7 @@ REGISTRY_JSON = REPORTS_DIR / "verified_registry.json"
 QUEUE_JSON = REPORTS_DIR / "full_remaining_queue.json"
 OVERLAY_JSON = REPORTS_DIR / "task_progress_state.json"
 AUDIT_JSON = REPORTS_DIR / "decomp_audit_log.json"
+CLAIMS = CLAIMS_CLIENT.Claims(PORTAL_DIR / "claims_service.json", PRIVATE_DIR / "claims_secret.json")
 ERRORS_LOG = PRIVATE_DIR / "portal_errors.log"         # this computer's error reports (gitignored; never sent by the portal)
 PARTIAL_CPP = RECON_DIR / "Partial_Proven_Checkpoints.cpp"
 INDEX_HTML = PORTAL_DIR / "website_kit" / "index.html"
@@ -1075,6 +1077,11 @@ def setup_checklist() -> List[dict]:
     row("blender", "Blender", exe is not None, str(exe) if exe else "",
         "Install Blender from blender.org; if the portal still can't find it, give it the path in Game files.",
         "To open models, the map and cutscenes")
+    cs = CLAIMS.status()
+    if cs["enabled"]:
+        row("claims", "Shared claim list", not cs["error"], "Connected: claims are checked with everyone else's",
+            "Can't reach " + cs["url"] + " (" + cs["error"] + "). Claims are made on this computer only until it is back.",
+            "So two people don't work on the same function")
     return rows
 
 
@@ -1226,7 +1233,7 @@ def live_task(t: dict) -> dict:
                                                                      relocs=starter_relocs(t, tb)))
         out["starter_from"], out["starter_kind"] = src, kind
     out["server_now"] = now_ts()
-    return out
+    return show_elsewhere(out, t, out["server_now"])
 
 
 _SLUG_RE = re.compile(r"^[A-Za-z0-9_-]{1,64}$")
@@ -1263,13 +1270,31 @@ def decompme_prepare(t: dict) -> dict:
             "fields": fields, "existing_url": f"{DME.DECOMPME_URL}/scratch/{slug}" if slug else ""}
 
 
+def held_elsewhere(t: dict) -> Optional[Tuple[str, int]]:
+    """(name, seconds left) when the shared claim list (services/claims) says someone is working on t from
+    another computer and nobody holds it here."""
+    if t["status"] == "VERIFIED" or (t["status"] == "CLAIMED" and now_ts() < t.get("claim_expires_at", 0)):
+        return None
+    return CLAIMS.holder(t["id"])
+
+
+def show_elsewhere(out: dict, t: dict, n: int) -> dict:
+    """A function someone holds on the shared list shows as claimed by them, "(elsewhere)" so that it is never
+    taken for this computer's own claim."""
+    held = held_elsewhere(t)
+    if held:
+        out.update(status="CLAIMED", claimed_by=held[0] + " (elsewhere)", claimed_elsewhere=True,
+                   claim_expires_at=n + held[1], claim_remaining_sec=held[1])
+    return out
+
+
 def queue_item(t: dict, n: int) -> dict:
     named = community_name(t)
-    return {k: t.get(k) for k in ("id", "lane", "symbol", "va", "size", "tier", "tier_label", "est_label",
-                                   "lease_minutes", "status", "claimed_by", "best_matched_bytes", "best_pct", "best_by",
-                                   "lookalikes")} | {
+    return show_elsewhere({k: t.get(k) for k in ("id", "lane", "symbol", "va", "size", "tier", "tier_label", "est_label",
+                                                 "lease_minutes", "status", "claimed_by", "best_matched_bytes", "best_pct",
+                                                 "best_by", "lookalikes")} | {
         "claim_remaining_sec": max(0, t.get("claim_expires_at", 0) - n) if t["status"] == "CLAIMED" else None,
-        "name": named["name"] if named and named["name"] != t.get("symbol") else ""}
+        "name": named["name"] if named and named["name"] != t.get("symbol") else ""}, t, n)
 
 
 def queue_matches(t: dict, q: str) -> bool:
@@ -3610,6 +3635,18 @@ class Handler(BaseHTTPRequestHandler):
         user = self._auth(body)
         if not user:
             return
+        # The shared claim list first (outside the lock: it is a network call). Down or not set up: claim here.
+        t0 = TASK_BY_ID.get(body.get("id"))
+        if t0 and t0["status"] != "VERIFIED" and CLAIMS.enabled():
+            got, info = CLAIMS.claim(t0["id"], user, int(t0.get("lease_minutes", 30)))
+            if got == "taken":
+                left = max(1, (int(info.get("expires_at") or 0) - int(info.get("now") or now_ts())) // 60)
+                return self._json({"ok": False, "elsewhere": True, "task": live_task(t0),
+                                   "error": f"{info.get('holder') or 'Someone'} is working on this one on another computer "
+                                            f"(the shared claim list), for up to {left} more minute{'s' if left != 1 else ''}."})
+            if got == "refused":
+                return self._json({"ok": False, "error": "The shared claim list turned this claim down: "
+                                                         + str(info.get("error") or "no reason given.")})
         with STATE_LOCK:
             t = TASK_BY_ID.get(body.get("id"))
             if not t:
@@ -3651,6 +3688,7 @@ class Handler(BaseHTTPRequestHandler):
             t["claim_expires_at"] = 0
             t["status"] = "PARTIAL" if t.get("best_matched_bytes", 0) > 0 else "UNCLAIMED"
             save_overlay(t)
+            CLAIMS.release(t["id"], user)
             if t["status"] == "PARTIAL":
                 append_audit({"time": stamp(), "user": user, "action": "PARTIAL", "symbol": t["symbol"], "va": t["va"],
                               "bytes": f"{t['best_matched_bytes']}/{t['size']} B"})
@@ -3690,6 +3728,7 @@ class Handler(BaseHTTPRequestHandler):
                     t["match_substr"] = tv.get("match_substr", "")
                 t.update(status="VERIFIED", claimed_by="", claim_expires_at=0)
                 save_overlay(t)
+                CLAIMS.release(t["id"], user)
                 append_audit({"time": stamp(), "user": user, "action": "VERIFIED", "symbol": t["symbol"], "va": t["va"],
                               "bytes": f"{t['size']}/{t['size']} B"})
                 newly = True
@@ -4314,6 +4353,9 @@ def main() -> None:
         else:
             import webbrowser
             threading.Timer(1.0, lambda: webbrowser.open(url)).start()
+    if CLAIMS.enabled():
+        print(f"  Shared claims: {CLAIMS.url()} (checked before every claim)")
+        CLAIMS.start_polling()
     ThreadingHTTPServer((HOST, PORT), Handler).serve_forever()
 
 
