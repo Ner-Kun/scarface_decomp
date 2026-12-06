@@ -1257,6 +1257,186 @@
     "va": "0x00317881",
     "kind": "nonstart",
     "why": "misaligned decode (first insn js; prev byte 68)"
+   },
+   {
+    "va": "0x0001E630",
+    "kind": "nonstart",
+    "why": "Not a function start: the last 1 byte(s) (ret ) of the function at 0x0001E5E0, whose code runs straight into them after `mov dword ptr [0x471494], 0`. The match was a match of that function's ending, and it cut the bytes off the function they belong to."
+   },
+   {
+    "va": "0x00063DA0",
+    "kind": "nonstart",
+    "why": "Not a function start: the last 1 byte(s) (ret ) of the function at 0x00063D60, whose code runs straight into them after `mov dword ptr [eax + 0x138], ecx` and jumps to them. The match was a match of that function's ending, and it cut the bytes off the function they belong to."
+   },
+   {
+    "va": "0x000643C0",
+    "kind": "nonstart",
+    "why": "Not a function start: the last 1 byte(s) (ret ) of the function at 0x00064380, whose code runs straight into them after `mov byte ptr [ecx + 0x13e], al`. The match was a match of that function's ending, and it cut the bytes off the function they belong to."
+   },
+   {
+    "va": "0x000711F0",
+    "kind": "nonstart",
+    "why": "Not a function start: the last 1 byte(s) (ret ) of the function at 0x000711D0, whose code runs straight into them after `mov eax, 0x39d520` and jumps to them. The match was a match of that function's ending, and it cut the bytes off the function they belong to."
+   },
+   {
+    "va": "0x000720A0",
+    "kind": "nonstart",
+    "why": "Not a function start: the last 3 byte(s) (ret 0xc) of the function at 0x00072070, whose code runs straight into them after `mov dword ptr [eax + 0x114], edx`. The match was a match of that function's ending, and it cut the bytes off the function they belong to."
+   },
+   {
+    "va": "0x0007ABC0",
+    "kind": "nonstart",
+    "why": "Not a function start: the last 3 byte(s) (ret 4) of the function at 0x0007AB60, whose code runs straight into them after `mov eax, 5` and jumps to them. The match was a match of that function's ending, and it cut the bytes off the function they belong to."
+   },
+   {
+    "va": "0x00088060",
+    "kind": "nonstart",
+    "why": "Not a function start: the last 1 byte(s) (ret ) of the function at 0x00088040, whose code runs straight into them after `mov word ptr [eax + 8], 0`. The match was a match of that function's ending, and it cut the bytes off the function they belong to."
+   },
+   {
+    "va": "0x00090660",
+    "kind": "nonstart",
+    "why": "Not a function start: the last 6 byte(s) (mov eax, 0x423308) of the function at 0x00090600, whose code runs straight into them after `movss dword ptr [0x423310], xmm0` and jumps to them. The match was a match of that function's ending, and it cut the bytes off the function they belong to."
+   },
+   {
+    "va": "0x00098460",
+    "kind": "nonstart",
+    "why": "Not a function start: the last 1 byte(s) (ret ) of the function at 0x000983E0, whose code runs straight into them after `fadd dword ptr [0x3a4838]` and jumps to them. The match was a match of that function's ending, and it cut the bytes off the function they belong to."
+   },
+   {
+    "va": "0x00098840",
+    "kind": "nonstart",
+    "why": "Not a function start: the last 3 byte(s) (ret 4) of the function at 0x00098800, whose code runs straight into them after `movss dword ptr [eax], xmm0`. The match was a match of that function's ending, and it cut the bytes off the function they belong to."
+   },
+   {
+    "va": "0x000A4A50",
+    "kind": "nonstart",
+    "why": "Not a function start: the last 1 byte(s) (ret ) of the function at 0x000A4920, whose code runs straight into them after `movss dword ptr [eax + 0x80], xmm1`. The match was a match of that function's ending, and it cut the bytes off the function they belong to."
+   },
+   {
+    "va": "0x000D00A0",
+    "kind": "nonstart",
+    "why": "Not a function start: the last 3 byte(s) (ret 4) of the function at 0x000D0070, whose code runs straight into them after `mov byte ptr [ecx + 0x198], al` and jumps to them. The match was a match of that function's ending, and it cut the bytes off the function they belong to."
+   },
+   {
+    "va": "0x000DD3D0",
+    "kind": "nonstart",
+    "why": "Not a function start: the last 3 byte(s) (ret 8) of the function at 0x000DD3B0, whose code runs straight into them after `call 0x242d30` and jumps to them. The match was a match of that function's ending, and it cut the bytes off the function they belong to."
+   },
+   {
+    "va": "0x000DD480",
+    "kind": "nonstart",
+    "why": "Not a function start: the last 3 byte(s) (ret 8) of the function at 0x000DD460, whose code runs straight into them after `call 0x242d30` and jumps to them. The match was a match of that function's ending, and it cut the bytes off the function they belong to."
+   },
+   {
+    "va": "0x000E9A90",
+    "kind": "nonstart",
+    "why": "Not a function start: the last 1 byte(s) (ret ) of the function at 0x000E9A60, whose code runs straight into them after `mov eax, 0x487940`. The match was a match of that function's ending, and it cut the bytes off the function they belong to."
+   },
+   {
+    "va": "0x000E9AD0",
+    "kind": "nonstart",
+    "why": "Not a function start: the last 1 byte(s) (ret ) of the function at 0x000E9AA0, whose code runs straight into them after `mov eax, 0x487968`. The match was a match of that function's ending, and it cut the bytes off the function they belong to."
+   },
+   {
+    "va": "0x000F4EE0",
+    "kind": "nonstart",
+    "why": "Not a function start: the last 3 byte(s) (ret 0xc) of the function at 0x000F4EA0, whose code runs straight into them after `mov dword ptr [ecx], 0`. The match was a match of that function's ending, and it cut the bytes off the function they belong to."
+   },
+   {
+    "va": "0x001067A0",
+    "kind": "nonstart",
+    "why": "Not a function start: the last 1 byte(s) (ret ) of the function at 0x00106790, whose code runs straight into them after `movss dword ptr [eax], xmm0`. The match was a match of that function's ending, and it cut the bytes off the function they belong to."
+   },
+   {
+    "va": "0x00126450",
+    "kind": "nonstart",
+    "why": "Not a function start: the last 1 byte(s) (ret ) of the function at 0x00126420, whose code runs straight into them after `mov eax, 0x489e04`. The match was a match of that function's ending, and it cut the bytes off the function they belong to."
+   },
+   {
+    "va": "0x00126520",
+    "kind": "nonstart",
+    "why": "Not a function start: the last 1 byte(s) (ret ) of the function at 0x001264F0, whose code runs straight into them after `mov eax, 0x489e2c`. The match was a match of that function's ending, and it cut the bytes off the function they belong to."
+   },
+   {
+    "va": "0x00154560",
+    "kind": "nonstart",
+    "why": "Not a function start: the last 1 byte(s) (ret ) of the function at 0x00154550, whose code runs straight into them after `movss dword ptr [ecx + 0x204], xmm0`. The match was a match of that function's ending, and it cut the bytes off the function they belong to."
+   },
+   {
+    "va": "0x001B73AE",
+    "kind": "nonstart",
+    "why": "Not a function start: the last 1 byte(s) (ret ) of the function at 0x001B73A0, whose code runs straight into them after `call dword ptr [eax + 0xfc]`. The match was a match of that function's ending, and it cut the bytes off the function they belong to."
+   },
+   {
+    "va": "0x001D76E0",
+    "kind": "nonstart",
+    "why": "Not a function start: the last 1 byte(s) (ret ) of the function at 0x001D76B0, whose code runs straight into them after `call 0x1d81f0`. The match was a match of that function's ending, and it cut the bytes off the function they belong to."
+   },
+   {
+    "va": "0x001D7720",
+    "kind": "nonstart",
+    "why": "Not a function start: the last 1 byte(s) (ret ) of the function at 0x001D76F0, whose code runs straight into them after `call 0x1d8220`. The match was a match of that function's ending, and it cut the bytes off the function they belong to."
+   },
+   {
+    "va": "0x001DA510",
+    "kind": "nonstart",
+    "why": "Not a function start: the last 3 byte(s) (ret 0x14) of the function at 0x001DA4C0, whose code runs straight into them after `mov byte ptr [eax + 0x1b8], cl` and jumps to them. The match was a match of that function's ending, and it cut the bytes off the function they belong to."
+   },
+   {
+    "va": "0x001E01C0",
+    "kind": "nonstart",
+    "why": "Not a function start: the last 3 byte(s) (ret 8) of the function at 0x001E0180, whose code runs straight into them after `mov dword ptr [ecx + 0xac], 3` and jumps to them. The match was a match of that function's ending, and it cut the bytes off the function they belong to."
+   },
+   {
+    "va": "0x001EA880",
+    "kind": "nonstart",
+    "why": "Not a function start: the last 3 byte(s) (ret 8) of the function at 0x001EA860, whose code runs straight into them after `fld dword ptr [0x3a3bf0]`. The match was a match of that function's ending, and it cut the bytes off the function they belong to."
+   },
+   {
+    "va": "0x001FEEC0",
+    "kind": "nonstart",
+    "why": "Not a function start: the last 1 byte(s) (ret ) of the function at 0x001FEEA0, whose code runs straight into them after `mov dword ptr [0x4903a4], eax`. The match was a match of that function's ending, and it cut the bytes off the function they belong to."
+   },
+   {
+    "va": "0x0022B410",
+    "kind": "nonstart",
+    "why": "Not a function start: the last 3 byte(s) (ret 8) of the function at 0x0022B3D0, whose code runs straight into them after `mov eax, 1`. The match was a match of that function's ending, and it cut the bytes off the function they belong to."
+   },
+   {
+    "va": "0x002304E0",
+    "kind": "nonstart",
+    "why": "Not a function start: the last 1 byte(s) (ret ) of the function at 0x002304D0, whose code runs straight into them after `mov byte ptr [ecx + 0x9c], al`. The match was a match of that function's ending, and it cut the bytes off the function they belong to."
+   },
+   {
+    "va": "0x00248800",
+    "kind": "nonstart",
+    "why": "Not a function start: the last 3 byte(s) (ret 4) of the function at 0x002487F0, whose code runs straight into them after `mov dword ptr [ecx + 0x1c], 0` and jumps to them. The match was a match of that function's ending, and it cut the bytes off the function they belong to."
+   },
+   {
+    "va": "0x00255790",
+    "kind": "nonstart",
+    "why": "Not a function start: the last 6 byte(s) (mov eax, dword ptr [0x494050]) of the function at 0x00255760, whose code runs straight into them after `call 0x278ab0`. The match was a match of that function's ending, and it cut the bytes off the function they belong to."
+   },
+   {
+    "va": "0x002CC090",
+    "kind": "nonstart",
+    "why": "Not a function start: the last 1 byte(s) (ret ) of the function at 0x002CC080, whose code runs straight into them after `mov dword ptr [eax + 0x104], ecx`. The match was a match of that function's ending, and it cut the bytes off the function they belong to."
+   },
+   {
+    "va": "0x002CE340",
+    "kind": "nonstart",
+    "why": "Not a function start: the last 1 byte(s) (ret ) of the function at 0x002CE320, whose code runs straight into them after `mov word ptr [eax + 4], 2`. The match was a match of that function's ending, and it cut the bytes off the function they belong to."
+   },
+   {
+    "va": "0x002D8200",
+    "kind": "nonstart",
+    "why": "Not a function start: the last 3 byte(s) (ret 0xc) of the function at 0x002D81B0, whose code runs straight into them after `mov dword ptr [ecx + 0x104], eax`. The match was a match of that function's ending, and it cut the bytes off the function they belong to."
+   },
+   {
+    "va": "0x003237C1",
+    "kind": "nonstart",
+    "why": "Not a function start: the last 1 byte(s) (ret ) of the function at 0x00323790, whose code runs straight into them after `mov word ptr [0x429096], ax`. The match was a match of that function's ending, and it cut the bytes off the function they belong to."
    }
   ],
   "proto": [
@@ -2169,6 +2349,11 @@
     "va": "0x002F003C",
     "kind": "nonstart",
     "why": "The last two bytes (pop ecx; ret) of the static initializer at 0x002F0010, which pushes 0x002F7E00 and calls atexit (0x002C8EB3) just before. A data word equal to this address was read as slot 0 of M16MortarWeaponStateProp's vtable; no function can start with pop ecx; ret."
+   },
+   {
+    "va": "0x002D002E",
+    "kind": "nonstart",
+    "why": "Five bytes inside a function, right after its call to 0x002CFDD2 (mov eax, [ebp+8]; ...): a data word equal to this address was read as slot 1 of M16MortarWeaponStateProp's vtable, like slot 0 (0x002F003C)."
    }
   ],
   "pc": [
@@ -2326,6 +2511,16 @@
     "va": "0x00702E14",
     "kind": "protection",
     "why": "The copy protection's jump is in this function's bytes in the accepted Scarface.exe (at +0x0): a jump into the encrypted part of the code where a copy of the same build with the protection removed has the game's own instructions. It cannot be matched against the accepted file."
+   },
+   {
+    "va": "0x00705430",
+    "kind": "nonstart",
+    "why": "Not a function start: the last 1 byte(s) (ret ) of the function at 0x00705420, whose code runs straight into them after `mov eax, 0x7680f0` and jumps to them. The match was a match of that function's ending, and it cut the bytes off the function they belong to."
+   },
+   {
+    "va": "0x007073A0",
+    "kind": "nonstart",
+    "why": "Not a function start: the last 1 byte(s) (ret ) of the function at 0x00707390, whose code runs straight into them after `mov eax, 0x768160` and jumps to them. The match was a match of that function's ending, and it cut the bytes off the function they belong to."
    }
   ]
  }
