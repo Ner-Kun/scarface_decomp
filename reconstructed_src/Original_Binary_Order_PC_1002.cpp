@@ -1,8 +1,8 @@
 // ============================================================================
 // SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, every function in address order
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 13,270 of 23,857 functions matched (55.62%). NOT COMPLETE YET.
-// The 10,587 still to do are listed in their place below as "// [TODO] address name (size)"
+// PROGRESS: 13,271 of 23,857 functions matched (55.63%). NOT COMPLETE YET.
+// The 10,586 still to do are listed in their place below as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -392802,7 +392802,40 @@ void Class_006A0C40::sub_006A0C40(bool value)
     m_Field480 = value;
 }
 
-// [TODO] 0x006A0C50 pure3d::win32OceanRenderer::vfunc_09 (7 B)
+// ============================================================================
+// [VERIFIED] pure3d::win32OceanRenderer::vfunc_09 (0x006A0C50, 7 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// pure3d::win32OceanRenderer::vfunc_09 (PC 0x006A0C50, 7 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+namespace pure3d {
+
+class win32OceanRenderer
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual bool vfunc_09();
+    char m_pad04[0x47C];
+    bool m_Field480; // +0x480
+};
+
+bool win32OceanRenderer::vfunc_09()
+{
+    return m_Field480;
+}
+
+}
+
 // [TODO] 0x006A0C60 sub_006A0C60 (163 B)
 // ============================================================================
 // [VERIFIED] sub_006A0D10 (0x006A0D10, 323 B)
@@ -451028,7 +451061,7 @@ void* d3dLayeredShader::vfunc_04()
 
 }
 
-// [TODO] 0x00705420 pure3d::d3dLayeredShader::vfunc_24 (16 B)
+// [TODO] 0x00705420 pure3d::d3dLayeredShader::vfunc_24 (17 B)
 // ============================================================================
 // [VERIFIED] sub_00705440 (0x00705440, 44 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -451616,7 +451649,7 @@ void* d3dCharacterShader::vfunc_04()
 }
 
 // [TODO] 0x00707360 pure3d::d3dShader::vfunc_22 (38 B)
-// [TODO] 0x00707390 pure3d::d3dCharacterShader::vfunc_24 (16 B)
+// [TODO] 0x00707390 pure3d::d3dCharacterShader::vfunc_24 (17 B)
 // [TODO] 0x007073B0 sub_007073B0 (1319 B)
 // [TODO] 0x007078E0 sub_007078E0 (77 B)
 // ============================================================================
