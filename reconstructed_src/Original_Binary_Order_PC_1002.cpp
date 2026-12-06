@@ -74928,7 +74928,7 @@ SoundSequenceLoader* SoundSequenceLoader::vfunc_03(int a1)
 // [TODO] 0x00480AA0 sub_00480AA0 (293 B)
 // [TODO] 0x00480BD0 sub_00480BD0 (86 B)
 // ============================================================================
-// [VERIFIED] sub_00480C30 (0x00480C30, 115 B)
+// [VERIFIED] sub_00480C30 = CreateGlobalVehicleSoundMetaType (0x00480C30, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Creates the type record for GlobalVehicleSound objects (their name and size go to its base) and stores it in the game's slot for it.
 // ============================================================================
@@ -74967,7 +74967,7 @@ void __cdecl sub_00480C30(int a1, int a2)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00480CB0 (0x00480CB0, 115 B)
+// [VERIFIED] sub_00480CB0 = CreateCarSoundMetaType (0x00480CB0, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00480C30 (PC 0x00480C30), which was matched first;
@@ -75007,7 +75007,7 @@ void __cdecl sub_00480CB0(int a1, int a2)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00480D30 (0x00480D30, 115 B)
+// [VERIFIED] sub_00480D30 = CreateBoatSoundMetaType (0x00480D30, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00480C30 (PC 0x00480C30), which was matched first;
@@ -75047,7 +75047,7 @@ void __cdecl sub_00480D30(int a1, int a2)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00480DB0 (0x00480DB0, 115 B)
+// [VERIFIED] sub_00480DB0 = CreatePlaneSoundMetaType (0x00480DB0, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00480C30 (PC 0x00480C30), which was matched first;
@@ -75087,7 +75087,7 @@ void __cdecl sub_00480DB0(int a1, int a2)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00480E30 (0x00480E30, 115 B)
+// [VERIFIED] sub_00480E30 = CreateCollisionSoundMetaType (0x00480E30, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00480C30 (PC 0x00480C30), which was matched first;
@@ -75127,7 +75127,7 @@ void __cdecl sub_00480E30(int a1, int a2)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00480EB0 (0x00480EB0, 115 B)
+// [VERIFIED] sub_00480EB0 = CreateFeHudSoundMetaType (0x00480EB0, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00480C30 (PC 0x00480C30), which was matched first;
@@ -75167,7 +75167,7 @@ void __cdecl sub_00480EB0(int a1, int a2)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00480F30 (0x00480F30, 115 B)
+// [VERIFIED] sub_00480F30 = CreateStatePropSoundMetaType (0x00480F30, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00480C30 (PC 0x00480C30), which was matched first;
@@ -75207,7 +75207,7 @@ void __cdecl sub_00480F30(int a1, int a2)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00480FB0 (0x00480FB0, 115 B)
+// [VERIFIED] sub_00480FB0 = CreateFirearmSoundMetaType (0x00480FB0, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00480C30 (PC 0x00480C30), which was matched first;
@@ -75247,7 +75247,7 @@ void __cdecl sub_00480FB0(int a1, int a2)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00481030 (0x00481030, 115 B)
+// [VERIFIED] sub_00481030 = CreateSoundBankMetaType (0x00481030, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00480C30 (PC 0x00480C30), which was matched first;
@@ -75287,7 +75287,7 @@ void __cdecl sub_00481030(int a1, int a2)
 }
 
 // ============================================================================
-// [VERIFIED] sub_004810B0 (0x004810B0, 115 B)
+// [VERIFIED] sub_004810B0 = CreateSoundDialogueTextMetaType (0x004810B0, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00480C30 (PC 0x00480C30), which was matched first;

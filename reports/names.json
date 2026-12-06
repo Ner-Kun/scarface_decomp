@@ -62357,6 +62357,106 @@
       "name": "ApplyDefaultDeviceStates",
       "by": "RRutherrfordd (Founder)",
       "why": "it does nothing but call nine state virtuals on the global device object with fixed constants (0, 5, 1, 1, -1, -1, four zeros, 4) and save one value read from it at +0x0C. (suggested by claude-fable-5-2)"
+    },
+    "pc:0x00480C30": {
+      "name": "CreateGlobalVehicleSoundMetaType",
+      "by": "the game's own type information and attribute registrations, read from the PC code",
+      "why": "It allocates 0x58 bytes, constructs the object-model type on them, stores the vtable the type information names om::MetaType<GlobalVehicleSound> and keeps the object in 0x00811DB0, the global every GlobalVehicleSound attribute is registered against."
+    },
+    "pc:0x00480CB0": {
+      "name": "CreateCarSoundMetaType",
+      "by": "the game's own type information and attribute registrations, read from the PC code",
+      "why": "It allocates 0x58 bytes, constructs the object-model type on them, stores the vtable the type information names om::MetaType<CarSound> and keeps the object in 0x00811DB4, the global every CarSound attribute is registered against."
+    },
+    "pc:0x00480D30": {
+      "name": "CreateBoatSoundMetaType",
+      "by": "the game's own type information and attribute registrations, read from the PC code",
+      "why": "It allocates 0x58 bytes, constructs the object-model type on them, stores the vtable the type information names om::MetaType<BoatSound> and keeps the object in 0x00811DB8, the global every BoatSound attribute is registered against."
+    },
+    "pc:0x00480DB0": {
+      "name": "CreatePlaneSoundMetaType",
+      "by": "the game's own type information and attribute registrations, read from the PC code",
+      "why": "It allocates 0x58 bytes, constructs the object-model type on them, stores the vtable the type information names om::MetaType<PlaneSound> and keeps the object in 0x00811DBC, the global every PlaneSound attribute is registered against."
+    },
+    "pc:0x00480E30": {
+      "name": "CreateCollisionSoundMetaType",
+      "by": "the game's own type information and attribute registrations, read from the PC code",
+      "why": "It allocates 0x58 bytes, constructs the object-model type on them, stores the vtable the type information names om::MetaType<CollisionSound> and keeps the object in 0x00811DC0, the global every CollisionSound attribute is registered against."
+    },
+    "pc:0x00480EB0": {
+      "name": "CreateFeHudSoundMetaType",
+      "by": "the game's own type information and attribute registrations, read from the PC code",
+      "why": "It allocates 0x58 bytes, constructs the object-model type on them, stores the vtable the type information names om::MetaType<FeHudSound> and keeps the object in 0x00811DC4, the global every FeHudSound attribute is registered against."
+    },
+    "pc:0x00480F30": {
+      "name": "CreateStatePropSoundMetaType",
+      "by": "the game's own type information and attribute registrations, read from the PC code",
+      "why": "It allocates 0x58 bytes, constructs the object-model type on them, stores the vtable the type information names om::MetaType<StatePropSound> and keeps the object in 0x00811DC8, the global every StatePropSound attribute is registered against."
+    },
+    "pc:0x00480FB0": {
+      "name": "CreateFirearmSoundMetaType",
+      "by": "the game's own type information and attribute registrations, read from the PC code",
+      "why": "It allocates 0x58 bytes, constructs the object-model type on them, stores the vtable the type information names om::MetaType<FirearmSound> and keeps the object in 0x00811DCC, the global every FirearmSound attribute is registered against."
+    },
+    "pc:0x00481030": {
+      "name": "CreateSoundBankMetaType",
+      "by": "the game's own type information and attribute registrations, read from the PC code",
+      "why": "It allocates 0x58 bytes, constructs the object-model type on them, stores the vtable the type information names om::MetaType<SoundBank> and keeps the object in 0x00811DD0, the global every SoundBank attribute is registered against."
+    },
+    "pc:0x004810B0": {
+      "name": "CreateSoundDialogueTextMetaType",
+      "by": "the game's own type information and attribute registrations, read from the PC code",
+      "why": "It allocates 0x58 bytes, constructs the object-model type on them, stores the vtable the type information names om::MetaType<SoundDialogueText> and keeps the object in 0x00811DD4, the global every SoundDialogueText attribute is registered against."
+    },
+    "pc:0x004A8B30": {
+      "name": "RegisterSoundMetaAttribs",
+      "by": "the game's own type information and attribute registrations, read from the PC code",
+      "why": "It registers the object-model attributes of ten sound types one after another (GlobalVehicleSound, CarSound, BoatSound, PlaneSound, CollisionSound, FeHudSound, StatePropSound, FirearmSound, SoundBank, SoundDialogueText): 85 attributes, each with its name string, its offset and the type's global (g...MetaType), and for numbers their range and default."
+    },
+    "pc:0x006F0680": {
+      "name": "RegisterLayerTemplateMetaAttribs",
+      "by": "the game's own type information and attribute registrations, read from the PC code",
+      "why": "It registers the object-model attributes of audio::LayerTemplate (mLayerName, mBussName, mVolume, mPitch, mTempo, mTimeSignature, mStartBeat, mMinMaxDistance) against gLayerTemplateMetaType."
+    },
+    "pc:0x006F32B0": {
+      "name": "om::MetaAttribBase::MetaAttribBase",
+      "by": "the game's own type information and attribute registrations, read from the PC code",
+      "why": "Every attribute registration calls it with (type, name, offset) on fresh memory before storing its own vtable; it stores the vtable the type information names om::MetaAttribBase and inserts the attribute into the type's tree of attributes keyed by name (om::TRbTree<MetaAttribBase>)."
+    },
+    "pc:0x004A7E00": {
+      "name": "om::MetaAttribScalar<om::String>::MetaAttribScalar",
+      "by": "the game's own type information and attribute registrations, read from the PC code",
+      "why": "It calls om::MetaAttribBase::MetaAttribBase and then stores the vtable the type information names om::MetaAttribScalar<om::String>; RegisterSoundMetaAttribs uses it for every name-valued sound attribute (mEngineSoundName, mLoadedTrack, mImpactSequence...)."
+    },
+    "pc:0x004A8430": {
+      "name": "om::MetaAttribScalar<container::ArrayDynamic<unsigned short> >::MetaAttribScalar",
+      "by": "the game's own type information and attribute registrations, read from the PC code",
+      "why": "It calls om::MetaAttribBase::MetaAttribBase and then stores the vtable the type information names om::MetaAttribScalar<container::ArrayDynamic<unsigned short,container::AllocatorNew> >; it registers SoundDialogueText's mText."
+    },
+    "pc:0x004A8680": {
+      "name": "om::MetaAttribScalar<container::ArrayDynamic<om::String> >::MetaAttribScalar",
+      "by": "the game's own type information and attribute registrations, read from the PC code",
+      "why": "It calls om::MetaAttribBase::MetaAttribBase and then stores the vtable the type information names om::MetaAttribScalar<container::ArrayDynamic<om::String,container::AllocatorNew> >; it registers SoundBank's mElements."
+    },
+    "pc:0x004A8020": {
+      "name": "om::NewMetaAttrib_ArrayFixedFloat32",
+      "by": "the game's own type information and attribute registrations, read from the PC code",
+      "why": "It allocates 0x1C bytes, constructs om::MetaAttribBase on them with its (type, name, offset) arguments and stores the vtable the type information names om::MetaAttrib<container::ArrayFixed<float,32> >; it registers CarSound's mPitchGraph1 and mVolGraph1."
+    },
+    "pc:0x004A80A0": {
+      "name": "om::NewMetaAttrib_ArrayDynamicString",
+      "by": "the game's own type information and attribute registrations, read from the PC code",
+      "why": "It allocates, constructs om::MetaAttribBase with its (type, name, offset) arguments and stores the vtable the type information names om::MetaAttrib<container::ArrayDynamic<om::String,container::AllocatorNew> >; it registers CollisionSound's mMaterialNames."
+    },
+    "pc:0x004A8120": {
+      "name": "om::NewMetaAttrib_ArrayDynamicArrayDynamicString",
+      "by": "the game's own type information and attribute registrations, read from the PC code",
+      "why": "It allocates, constructs om::MetaAttribBase with its (type, name, offset) arguments and stores the vtable the type information names om::MetaAttrib<container::ArrayDynamic<container::ArrayDynamic<om::String> > >; it registers CollisionSound's mEntries."
+    },
+    "pc:0x006F05B0": {
+      "name": "om::MetaAttrib<om::String>::MetaAttrib",
+      "by": "the game's own type information and attribute registrations, read from the PC code",
+      "why": "It calls om::MetaAttribBase::MetaAttribBase and then stores the vtable the type information names om::MetaAttrib<om::String>; it registers audio::LayerTemplate's mLayerName and mBussName."
     }
   },
   "members": {
@@ -62757,6 +62857,493 @@
         "name": "m_namespace",
         "by": "Read from the code (Claude (AI), for RRutherrfordd), with the examiner's notes",
         "why": "The object's Namespace*: 0 in the constructor, set later; the console looks the object's methods up through it with Namespace::Lookup (0x00072420)."
+      }
+    },
+    "pc:BoatSound": {
+      "+0x28": {
+        "name": "mEngineSoundName",
+        "by": "the game's own type information and attribute registrations, read from the PC code",
+        "why": "RegisterSoundMetaAttribs (0x004A8B30) registers attribute \"mEngineSoundName\" of BoatSound at offset 0x28."
+      },
+      "+0x34": {
+        "name": "mForwardPitchMin",
+        "by": "the game's own type information and attribute registrations, read from the PC code",
+        "why": "RegisterSoundMetaAttribs (0x004A8B30) registers attribute \"mForwardPitchMin\" of BoatSound at offset 0x34. Registered as a float from 0.01 to 3, default 1."
+      },
+      "+0x38": {
+        "name": "mForwardPitchMax",
+        "by": "the game's own type information and attribute registrations, read from the PC code",
+        "why": "RegisterSoundMetaAttribs (0x004A8B30) registers attribute \"mForwardPitchMax\" of BoatSound at offset 0x38. Registered as a float from 0.01 to 3, default 1."
+      },
+      "+0x3C": {
+        "name": "mReversePitchMin",
+        "by": "the game's own type information and attribute registrations, read from the PC code",
+        "why": "RegisterSoundMetaAttribs (0x004A8B30) registers attribute \"mReversePitchMin\" of BoatSound at offset 0x3C. Registered as a float from 0.01 to 3, default 1."
+      },
+      "+0x40": {
+        "name": "mReversePitchMax",
+        "by": "the game's own type information and attribute registrations, read from the PC code",
+        "why": "RegisterSoundMetaAttribs (0x004A8B30) registers attribute \"mReversePitchMax\" of BoatSound at offset 0x40. Registered as a float from 0.01 to 3, default 1."
+      },
+      "+0x44": {
+        "name": "mMaxForwardKmH",
+        "by": "the game's own type information and attribute registrations, read from the PC code",
+        "why": "RegisterSoundMetaAttribs (0x004A8B30) registers attribute \"mMaxForwardKmH\" of BoatSound at offset 0x44. Registered as a float from 0 to 200, default 30."
+      },
+      "+0x48": {
+        "name": "mMaxReverseKmH",
+        "by": "the game's own type information and attribute registrations, read from the PC code",
+        "why": "RegisterSoundMetaAttribs (0x004A8B30) registers attribute \"mMaxReverseKmH\" of BoatSound at offset 0x48. Registered as a float from 0 to 100, default 30."
+      },
+      "+0x4C": {
+        "name": "mThrottleV0",
+        "by": "the game's own type information and attribute registrations, read from the PC code",
+        "why": "RegisterSoundMetaAttribs (0x004A8B30) registers attribute \"mThrottleV0\" of BoatSound at offset 0x4C. Registered as a float from 0 to 1, default 0.4."
+      },
+      "+0x50": {
+        "name": "mOscillationFreq",
+        "by": "the game's own type information and attribute registrations, read from the PC code",
+        "why": "RegisterSoundMetaAttribs (0x004A8B30) registers attribute \"mOscillationFreq\" of BoatSound at offset 0x50. Registered as a float from 0 to 0.5, default 0.09."
+      },
+      "+0x54": {
+        "name": "mOscillationAmp",
+        "by": "the game's own type information and attribute registrations, read from the PC code",
+        "why": "RegisterSoundMetaAttribs (0x004A8B30) registers attribute \"mOscillationAmp\" of BoatSound at offset 0x54. Registered as a float from 2 to 50, default 20."
+      }
+    },
+    "pc:GlobalVehicleSound": {
+      "+0x28": {
+        "name": "mLfoOneDepthScale",
+        "by": "the game's own type information and attribute registrations, read from the PC code",
+        "why": "RegisterSoundMetaAttribs (0x004A8B30) registers attribute \"mLfoOneDepthScale\" of GlobalVehicleSound at offset 0x28. Registered as a float from -100000 to 100000, default 0."
+      },
+      "+0x2C": {
+        "name": "mLfoOneDepthRand",
+        "by": "the game's own type information and attribute registrations, read from the PC code",
+        "why": "RegisterSoundMetaAttribs (0x004A8B30) registers attribute \"mLfoOneDepthRand\" of GlobalVehicleSound at offset 0x2C. Registered as a float from -100000 to 100000, default 0."
+      },
+      "+0x30": {
+        "name": "mLfoOneLengthScale",
+        "by": "the game's own type information and attribute registrations, read from the PC code",
+        "why": "RegisterSoundMetaAttribs (0x004A8B30) registers attribute \"mLfoOneLengthScale\" of GlobalVehicleSound at offset 0x30. Registered as a float from -100000 to 100000, default 0."
+      },
+      "+0x34": {
+        "name": "mLfoOneLengthRand",
+        "by": "the game's own type information and attribute registrations, read from the PC code",
+        "why": "RegisterSoundMetaAttribs (0x004A8B30) registers attribute \"mLfoOneLengthRand\" of GlobalVehicleSound at offset 0x34. Registered as a float from -100000 to 100000, default 0."
+      },
+      "+0x38": {
+        "name": "mLfoOnePauseScale",
+        "by": "the game's own type information and attribute registrations, read from the PC code",
+        "why": "RegisterSoundMetaAttribs (0x004A8B30) registers attribute \"mLfoOnePauseScale\" of GlobalVehicleSound at offset 0x38. Registered as a float from -100000 to 100000, default 0."
+      },
+      "+0x3C": {
+        "name": "mLfoOnePauseRand",
+        "by": "the game's own type information and attribute registrations, read from the PC code",
+        "why": "RegisterSoundMetaAttribs (0x004A8B30) registers attribute \"mLfoOnePauseRand\" of GlobalVehicleSound at offset 0x3C. Registered as a float from -100000 to 100000, default 0."
+      },
+      "+0x40": {
+        "name": "mLfoOneRepeatScale",
+        "by": "the game's own type information and attribute registrations, read from the PC code",
+        "why": "RegisterSoundMetaAttribs (0x004A8B30) registers attribute \"mLfoOneRepeatScale\" of GlobalVehicleSound at offset 0x40. Registered as a float from -100000 to 100000, default 0."
+      },
+      "+0x44": {
+        "name": "mLfoOneRepeatRand",
+        "by": "the game's own type information and attribute registrations, read from the PC code",
+        "why": "RegisterSoundMetaAttribs (0x004A8B30) registers attribute \"mLfoOneRepeatRand\" of GlobalVehicleSound at offset 0x44. Registered as a float from -100000 to 100000, default 0."
+      },
+      "+0x48": {
+        "name": "mLfoOneType",
+        "by": "the game's own type information and attribute registrations, read from the PC code",
+        "why": "RegisterSoundMetaAttribs (0x004A8B30) registers attribute \"mLfoOneType\" of GlobalVehicleSound at offset 0x48. Registered as a int."
+      },
+      "+0x4C": {
+        "name": "mLfoOneTarget",
+        "by": "the game's own type information and attribute registrations, read from the PC code",
+        "why": "RegisterSoundMetaAttribs (0x004A8B30) registers attribute \"mLfoOneTarget\" of GlobalVehicleSound at offset 0x4C. Registered as a int."
+      },
+      "+0x50": {
+        "name": "mLfoTwoDepthScale",
+        "by": "the game's own type information and attribute registrations, read from the PC code",
+        "why": "RegisterSoundMetaAttribs (0x004A8B30) registers attribute \"mLfoTwoDepthScale\" of GlobalVehicleSound at offset 0x50. Registered as a float from -100000 to 100000, default 0."
+      },
+      "+0x54": {
+        "name": "mLfoTwoDepthRand",
+        "by": "the game's own type information and attribute registrations, read from the PC code",
+        "why": "RegisterSoundMetaAttribs (0x004A8B30) registers attribute \"mLfoTwoDepthRand\" of GlobalVehicleSound at offset 0x54. Registered as a float from -100000 to 100000, default 0."
+      },
+      "+0x58": {
+        "name": "mLfoTwoLengthScale",
+        "by": "the game's own type information and attribute registrations, read from the PC code",
+        "why": "RegisterSoundMetaAttribs (0x004A8B30) registers attribute \"mLfoTwoLengthScale\" of GlobalVehicleSound at offset 0x58. Registered as a float from -100000 to 100000, default 0."
+      },
+      "+0x5C": {
+        "name": "mLfoTwoLengthRand",
+        "by": "the game's own type information and attribute registrations, read from the PC code",
+        "why": "RegisterSoundMetaAttribs (0x004A8B30) registers attribute \"mLfoTwoLengthRand\" of GlobalVehicleSound at offset 0x5C. Registered as a float from -100000 to 100000, default 0."
+      },
+      "+0x60": {
+        "name": "mLfoTwoPauseScale",
+        "by": "the game's own type information and attribute registrations, read from the PC code",
+        "why": "RegisterSoundMetaAttribs (0x004A8B30) registers attribute \"mLfoTwoPauseScale\" of GlobalVehicleSound at offset 0x60. Registered as a float from -100000 to 100000, default 0."
+      },
+      "+0x64": {
+        "name": "mLfoTwoPauseRand",
+        "by": "the game's own type information and attribute registrations, read from the PC code",
+        "why": "RegisterSoundMetaAttribs (0x004A8B30) registers attribute \"mLfoTwoPauseRand\" of GlobalVehicleSound at offset 0x64. Registered as a float from -100000 to 100000, default 0."
+      },
+      "+0x68": {
+        "name": "mLfoTwoRepeatScale",
+        "by": "the game's own type information and attribute registrations, read from the PC code",
+        "why": "RegisterSoundMetaAttribs (0x004A8B30) registers attribute \"mLfoTwoRepeatScale\" of GlobalVehicleSound at offset 0x68. Registered as a float from -100000 to 100000, default 0."
+      },
+      "+0x6C": {
+        "name": "mLfoTwoRepeatRand",
+        "by": "the game's own type information and attribute registrations, read from the PC code",
+        "why": "RegisterSoundMetaAttribs (0x004A8B30) registers attribute \"mLfoTwoRepeatRand\" of GlobalVehicleSound at offset 0x6C. Registered as a float from -100000 to 100000, default 0."
+      },
+      "+0x70": {
+        "name": "mLfoTwoType",
+        "by": "the game's own type information and attribute registrations, read from the PC code",
+        "why": "RegisterSoundMetaAttribs (0x004A8B30) registers attribute \"mLfoTwoType\" of GlobalVehicleSound at offset 0x70. Registered as a int."
+      },
+      "+0x74": {
+        "name": "mLfoTwoTarget",
+        "by": "the game's own type information and attribute registrations, read from the PC code",
+        "why": "RegisterSoundMetaAttribs (0x004A8B30) registers attribute \"mLfoTwoTarget\" of GlobalVehicleSound at offset 0x74. Registered as a int."
+      },
+      "+0x78": {
+        "name": "mMaxVolChange",
+        "by": "the game's own type information and attribute registrations, read from the PC code",
+        "why": "RegisterSoundMetaAttribs (0x004A8B30) registers attribute \"mMaxVolChange\" of GlobalVehicleSound at offset 0x78. Registered as a float from -100000 to 100000, default 0."
+      },
+      "+0x7C": {
+        "name": "mMaxPitchChange",
+        "by": "the game's own type information and attribute registrations, read from the PC code",
+        "why": "RegisterSoundMetaAttribs (0x004A8B30) registers attribute \"mMaxPitchChange\" of GlobalVehicleSound at offset 0x7C. Registered as a float from -100000 to 100000, default 0."
+      },
+      "+0x80": {
+        "name": "mOverrideDamageFactor",
+        "by": "the game's own type information and attribute registrations, read from the PC code",
+        "why": "RegisterSoundMetaAttribs (0x004A8B30) registers attribute \"mOverrideDamageFactor\" of GlobalVehicleSound at offset 0x80. Registered as a float from -100000 to 100000, default 0."
+      },
+      "+0x84": {
+        "name": "mTimeOffThrottleBeforeRev",
+        "by": "the game's own type information and attribute registrations, read from the PC code",
+        "why": "RegisterSoundMetaAttribs (0x004A8B30) registers attribute \"mTimeOffThrottleBeforeRev\" of GlobalVehicleSound at offset 0x84. Registered as a float from -100000 to 100000, default 0."
+      }
+    },
+    "pc:CarSound": {
+      "+0x28": {
+        "name": "mLoadedTrack",
+        "by": "the game's own type information and attribute registrations, read from the PC code",
+        "why": "RegisterSoundMetaAttribs (0x004A8B30) registers attribute \"mLoadedTrack\" of CarSound at offset 0x28."
+      },
+      "+0x34": {
+        "name": "mUnloadedTrack",
+        "by": "the game's own type information and attribute registrations, read from the PC code",
+        "why": "RegisterSoundMetaAttribs (0x004A8B30) registers attribute \"mUnloadedTrack\" of CarSound at offset 0x34."
+      },
+      "+0x40": {
+        "name": "mRevTrack",
+        "by": "the game's own type information and attribute registrations, read from the PC code",
+        "why": "RegisterSoundMetaAttribs (0x004A8B30) registers attribute \"mRevTrack\" of CarSound at offset 0x40."
+      },
+      "+0x4C": {
+        "name": "mForwardMaxSpeed",
+        "by": "the game's own type information and attribute registrations, read from the PC code",
+        "why": "RegisterSoundMetaAttribs (0x004A8B30) registers attribute \"mForwardMaxSpeed\" of CarSound at offset 0x4C. Registered as a float from 0 to 500, default 200."
+      },
+      "+0x50": {
+        "name": "mPressGasForwardLoadedEngineVolumeMin",
+        "by": "the game's own type information and attribute registrations, read from the PC code",
+        "why": "RegisterSoundMetaAttribs (0x004A8B30) registers attribute \"mPressGasForwardLoadedEngineVolumeMin\" of CarSound at offset 0x50. Registered as a float from 0 to 1, default 0."
+      },
+      "+0x54": {
+        "name": "mPressGasForwardLoadedEngineVolumeMax",
+        "by": "the game's own type information and attribute registrations, read from the PC code",
+        "why": "RegisterSoundMetaAttribs (0x004A8B30) registers attribute \"mPressGasForwardLoadedEngineVolumeMax\" of CarSound at offset 0x54. Registered as a float."
+      },
+      "+0x58": {
+        "name": "mForwardUnloadedLoadedEnginePitchMin",
+        "by": "the game's own type information and attribute registrations, read from the PC code",
+        "why": "RegisterSoundMetaAttribs (0x004A8B30) registers attribute \"mForwardUnloadedLoadedEnginePitchMin\" of CarSound at offset 0x58. Registered as a float from 0.01 to 3, default 0."
+      },
+      "+0x5C": {
+        "name": "mForwardUnloadedLoadedEnginePitchMax",
+        "by": "the game's own type information and attribute registrations, read from the PC code",
+        "why": "RegisterSoundMetaAttribs (0x004A8B30) registers attribute \"mForwardUnloadedLoadedEnginePitchMax\" of CarSound at offset 0x5C. Registered as a float from 0.01 to 3, default 1."
+      },
+      "+0x60": {
+        "name": "mForwardClutchSpeed0",
+        "by": "the game's own type information and attribute registrations, read from the PC code",
+        "why": "RegisterSoundMetaAttribs (0x004A8B30) registers attribute \"mForwardClutchSpeed0\" of CarSound at offset 0x60. Registered as a float."
+      },
+      "+0x64": {
+        "name": "mForwardClutchSpeed1",
+        "by": "the game's own type information and attribute registrations, read from the PC code",
+        "why": "RegisterSoundMetaAttribs (0x004A8B30) registers attribute \"mForwardClutchSpeed1\" of CarSound at offset 0x64. Registered as a float."
+      },
+      "+0x68": {
+        "name": "mForwardClutchSpeed2",
+        "by": "the game's own type information and attribute registrations, read from the PC code",
+        "why": "RegisterSoundMetaAttribs (0x004A8B30) registers attribute \"mForwardClutchSpeed2\" of CarSound at offset 0x68. Registered as a float."
+      },
+      "+0x6C": {
+        "name": "mForwardClutchSpeed3",
+        "by": "the game's own type information and attribute registrations, read from the PC code",
+        "why": "RegisterSoundMetaAttribs (0x004A8B30) registers attribute \"mForwardClutchSpeed3\" of CarSound at offset 0x6C. Registered as a float."
+      },
+      "+0x70": {
+        "name": "mForwardClutchSpeed4",
+        "by": "the game's own type information and attribute registrations, read from the PC code",
+        "why": "RegisterSoundMetaAttribs (0x004A8B30) registers attribute \"mForwardClutchSpeed4\" of CarSound at offset 0x70. Registered as a float."
+      },
+      "+0x74": {
+        "name": "mReverseMaxSpeed",
+        "by": "the game's own type information and attribute registrations, read from the PC code",
+        "why": "RegisterSoundMetaAttribs (0x004A8B30) registers attribute \"mReverseMaxSpeed\" of CarSound at offset 0x74. Registered as a float from 0 to 200, default 100."
+      },
+      "+0x78": {
+        "name": "mReverseLoadedEngineVolume",
+        "by": "the game's own type information and attribute registrations, read from the PC code",
+        "why": "RegisterSoundMetaAttribs (0x004A8B30) registers attribute \"mReverseLoadedEngineVolume\" of CarSound at offset 0x78. Registered as a float."
+      },
+      "+0x7C": {
+        "name": "mReverseUnloadedEngineVolume",
+        "by": "the game's own type information and attribute registrations, read from the PC code",
+        "why": "RegisterSoundMetaAttribs (0x004A8B30) registers attribute \"mReverseUnloadedEngineVolume\" of CarSound at offset 0x7C. Registered as a float."
+      },
+      "+0x80": {
+        "name": "mReverseUnloadedLoadedEngineMaxPitch",
+        "by": "the game's own type information and attribute registrations, read from the PC code",
+        "why": "RegisterSoundMetaAttribs (0x004A8B30) registers attribute \"mReverseUnloadedLoadedEngineMaxPitch\" of CarSound at offset 0x80. Registered as a float from 0.01 to 3, default 1."
+      },
+      "+0x84": {
+        "name": "mMinRollSpeed",
+        "by": "the game's own type information and attribute registrations, read from the PC code",
+        "why": "RegisterSoundMetaAttribs (0x004A8B30) registers attribute \"mMinRollSpeed\" of CarSound at offset 0x84. Registered as a float from 0 to 10, default 0.05."
+      },
+      "+0x88": {
+        "name": "mMidRollSpeed",
+        "by": "the game's own type information and attribute registrations, read from the PC code",
+        "why": "RegisterSoundMetaAttribs (0x004A8B30) registers attribute \"mMidRollSpeed\" of CarSound at offset 0x88. Registered as a float from 0 to 300, default 15."
+      },
+      "+0x8C": {
+        "name": "mMaxRollSpeed",
+        "by": "the game's own type information and attribute registrations, read from the PC code",
+        "why": "RegisterSoundMetaAttribs (0x004A8B30) registers attribute \"mMaxRollSpeed\" of CarSound at offset 0x8C. Registered as a float from 0 to 300, default 120."
+      },
+      "+0x90": {
+        "name": "mEndRollVolume",
+        "by": "the game's own type information and attribute registrations, read from the PC code",
+        "why": "RegisterSoundMetaAttribs (0x004A8B30) registers attribute \"mEndRollVolume\" of CarSound at offset 0x90. Registered as a float from 0 to 1, default 0.3."
+      },
+      "+0x94": {
+        "name": "mMinRollPitch",
+        "by": "the game's own type information and attribute registrations, read from the PC code",
+        "why": "RegisterSoundMetaAttribs (0x004A8B30) registers attribute \"mMinRollPitch\" of CarSound at offset 0x94. Registered as a float from 0.01 to 3, default 1."
+      },
+      "+0x98": {
+        "name": "mMaxRollPitch",
+        "by": "the game's own type information and attribute registrations, read from the PC code",
+        "why": "RegisterSoundMetaAttribs (0x004A8B30) registers attribute \"mMaxRollPitch\" of CarSound at offset 0x98. Registered as a float from 0.01 to 3, default 1.5."
+      },
+      "+0x9C": {
+        "name": "mMaxSkidLateralSpeed",
+        "by": "the game's own type information and attribute registrations, read from the PC code",
+        "why": "RegisterSoundMetaAttribs (0x004A8B30) registers attribute \"mMaxSkidLateralSpeed\" of CarSound at offset 0x9C. Registered as a float from 0 to 10, default 0.7."
+      },
+      "+0xA0": {
+        "name": "mBeginUnloadedFadeOut",
+        "by": "the game's own type information and attribute registrations, read from the PC code",
+        "why": "RegisterSoundMetaAttribs (0x004A8B30) registers attribute \"mBeginUnloadedFadeOut\" of CarSound at offset 0xA0. Registered as a float."
+      },
+      "+0xA4": {
+        "name": "mEndUnloadedFadeOut",
+        "by": "the game's own type information and attribute registrations, read from the PC code",
+        "why": "RegisterSoundMetaAttribs (0x004A8B30) registers attribute \"mEndUnloadedFadeOut\" of CarSound at offset 0xA4. Registered as a float."
+      },
+      "+0xA8": {
+        "name": "mPitchGraph1",
+        "by": "the game's own type information and attribute registrations, read from the PC code",
+        "why": "RegisterSoundMetaAttribs (0x004A8B30) registers attribute \"mPitchGraph1\" of CarSound at offset 0xA8."
+      },
+      "+0x128": {
+        "name": "mVolGraph1",
+        "by": "the game's own type information and attribute registrations, read from the PC code",
+        "why": "RegisterSoundMetaAttribs (0x004A8B30) registers attribute \"mVolGraph1\" of CarSound at offset 0x128."
+      }
+    },
+    "pc:PlaneSound": {
+      "+0x28": {
+        "name": "mEngineSoundName",
+        "by": "the game's own type information and attribute registrations, read from the PC code",
+        "why": "RegisterSoundMetaAttribs (0x004A8B30) registers attribute \"mEngineSoundName\" of PlaneSound at offset 0x28."
+      },
+      "+0x34": {
+        "name": "mForwardPitchMin",
+        "by": "the game's own type information and attribute registrations, read from the PC code",
+        "why": "RegisterSoundMetaAttribs (0x004A8B30) registers attribute \"mForwardPitchMin\" of PlaneSound at offset 0x34. Registered as a float."
+      },
+      "+0x38": {
+        "name": "mForwardPitchMax",
+        "by": "the game's own type information and attribute registrations, read from the PC code",
+        "why": "RegisterSoundMetaAttribs (0x004A8B30) registers attribute \"mForwardPitchMax\" of PlaneSound at offset 0x38. Registered as a float."
+      },
+      "+0x3C": {
+        "name": "mMaxForwardKmH",
+        "by": "the game's own type information and attribute registrations, read from the PC code",
+        "why": "RegisterSoundMetaAttribs (0x004A8B30) registers attribute \"mMaxForwardKmH\" of PlaneSound at offset 0x3C. Registered as a float from 0 to 500, default 180."
+      },
+      "+0x40": {
+        "name": "mSplutterSpeedMin",
+        "by": "the game's own type information and attribute registrations, read from the PC code",
+        "why": "RegisterSoundMetaAttribs (0x004A8B30) registers attribute \"mSplutterSpeedMin\" of PlaneSound at offset 0x40. Registered as a float."
+      },
+      "+0x44": {
+        "name": "mSplutterSpeedMax",
+        "by": "the game's own type information and attribute registrations, read from the PC code",
+        "why": "RegisterSoundMetaAttribs (0x004A8B30) registers attribute \"mSplutterSpeedMax\" of PlaneSound at offset 0x44. Registered as a float."
+      }
+    },
+    "pc:CollisionSound": {
+      "+0x28": {
+        "name": "mMaterialNames",
+        "by": "the game's own type information and attribute registrations, read from the PC code",
+        "why": "RegisterSoundMetaAttribs (0x004A8B30) registers attribute \"mMaterialNames\" of CollisionSound at offset 0x28."
+      },
+      "+0x38": {
+        "name": "mEntries",
+        "by": "the game's own type information and attribute registrations, read from the PC code",
+        "why": "RegisterSoundMetaAttribs (0x004A8B30) registers attribute \"mEntries\" of CollisionSound at offset 0x38."
+      }
+    },
+    "pc:FeHudSound": {
+      "+0x28": {
+        "name": "mMenuName",
+        "by": "the game's own type information and attribute registrations, read from the PC code",
+        "why": "RegisterSoundMetaAttribs (0x004A8B30) registers attribute \"mMenuName\" of FeHudSound at offset 0x28."
+      },
+      "+0x34": {
+        "name": "mHudName",
+        "by": "the game's own type information and attribute registrations, read from the PC code",
+        "why": "RegisterSoundMetaAttribs (0x004A8B30) registers attribute \"mHudName\" of FeHudSound at offset 0x34."
+      }
+    },
+    "pc:StatePropSound": {
+      "+0x28": {
+        "name": "mStateSequence",
+        "by": "the game's own type information and attribute registrations, read from the PC code",
+        "why": "RegisterSoundMetaAttribs (0x004A8B30) registers attribute \"mStateSequence\" of StatePropSound at offset 0x28."
+      },
+      "+0x34": {
+        "name": "mImpactSequence",
+        "by": "the game's own type information and attribute registrations, read from the PC code",
+        "why": "RegisterSoundMetaAttribs (0x004A8B30) registers attribute \"mImpactSequence\" of StatePropSound at offset 0x34."
+      },
+      "+0x40": {
+        "name": "mScrapeSequence",
+        "by": "the game's own type information and attribute registrations, read from the PC code",
+        "why": "RegisterSoundMetaAttribs (0x004A8B30) registers attribute \"mScrapeSequence\" of StatePropSound at offset 0x40."
+      }
+    },
+    "pc:FirearmSound": {
+      "+0x28": {
+        "name": "mStateSequence",
+        "by": "the game's own type information and attribute registrations, read from the PC code",
+        "why": "RegisterSoundMetaAttribs (0x004A8B30) registers attribute \"mStateSequence\" of FirearmSound at offset 0x28."
+      },
+      "+0x34": {
+        "name": "mImpactSequence",
+        "by": "the game's own type information and attribute registrations, read from the PC code",
+        "why": "RegisterSoundMetaAttribs (0x004A8B30) registers attribute \"mImpactSequence\" of FirearmSound at offset 0x34."
+      },
+      "+0x40": {
+        "name": "mScrapeSequence",
+        "by": "the game's own type information and attribute registrations, read from the PC code",
+        "why": "RegisterSoundMetaAttribs (0x004A8B30) registers attribute \"mScrapeSequence\" of FirearmSound at offset 0x40."
+      },
+      "+0x4C": {
+        "name": "mRepeatDelayMs",
+        "by": "the game's own type information and attribute registrations, read from the PC code",
+        "why": "RegisterSoundMetaAttribs (0x004A8B30) registers attribute \"mRepeatDelayMs\" of FirearmSound at offset 0x4C. Registered as a float from 30 to 3000, default 500."
+      },
+      "+0x50": {
+        "name": "mIsAutomatic",
+        "by": "the game's own type information and attribute registrations, read from the PC code",
+        "why": "RegisterSoundMetaAttribs (0x004A8B30) registers attribute \"mIsAutomatic\" of FirearmSound at offset 0x50. Registered as a bool."
+      },
+      "+0x51": {
+        "name": "mIsOwnerDependent",
+        "by": "the game's own type information and attribute registrations, read from the PC code",
+        "why": "RegisterSoundMetaAttribs (0x004A8B30) registers attribute \"mIsOwnerDependent\" of FirearmSound at offset 0x51. Registered as a bool."
+      }
+    },
+    "pc:SoundBank": {
+      "+0x28": {
+        "name": "mElements",
+        "by": "the game's own type information and attribute registrations, read from the PC code",
+        "why": "RegisterSoundMetaAttribs (0x004A8B30) registers attribute \"mElements\" of SoundBank at offset 0x28."
+      }
+    },
+    "pc:SoundDialogueText": {
+      "+0x28": {
+        "name": "mText",
+        "by": "the game's own type information and attribute registrations, read from the PC code",
+        "why": "RegisterSoundMetaAttribs (0x004A8B30) registers attribute \"mText\" of SoundDialogueText at offset 0x28."
+      },
+      "+0x38": {
+        "name": "mDelay",
+        "by": "the game's own type information and attribute registrations, read from the PC code",
+        "why": "RegisterSoundMetaAttribs (0x004A8B30) registers attribute \"mDelay\" of SoundDialogueText at offset 0x38. Registered as a int."
+      },
+      "+0x3C": {
+        "name": "mDuration",
+        "by": "the game's own type information and attribute registrations, read from the PC code",
+        "why": "RegisterSoundMetaAttribs (0x004A8B30) registers attribute \"mDuration\" of SoundDialogueText at offset 0x3C."
+      }
+    },
+    "pc:audio::LayerTemplate": {
+      "+0x3C": {
+        "name": "mLayerName",
+        "by": "the game's own type information and attribute registrations, read from the PC code",
+        "why": "The game registers attribute \"mLayerName\" of audio::LayerTemplate at offset 0x3C (0x006F0680)."
+      },
+      "+0x30": {
+        "name": "mBussName",
+        "by": "the game's own type information and attribute registrations, read from the PC code",
+        "why": "The game registers attribute \"mBussName\" of audio::LayerTemplate at offset 0x30 (0x006F0680)."
+      },
+      "+0x48": {
+        "name": "mVolume",
+        "by": "the game's own type information and attribute registrations, read from the PC code",
+        "why": "The game registers attribute \"mVolume\" of audio::LayerTemplate at offset 0x48 (0x006F0680)."
+      },
+      "+0x60": {
+        "name": "mTempo",
+        "by": "the game's own type information and attribute registrations, read from the PC code",
+        "why": "The game registers attribute \"mTempo\" of audio::LayerTemplate at offset 0x60 (0x006F0680)."
+      },
+      "+0x4C": {
+        "name": "mPitch",
+        "by": "the game's own type information and attribute registrations, read from the PC code",
+        "why": "The game registers attribute \"mPitch\" of audio::LayerTemplate at offset 0x4C (0x006F0680)."
+      },
+      "+0x54": {
+        "name": "mTimeSignature",
+        "by": "the game's own type information and attribute registrations, read from the PC code",
+        "why": "The game registers attribute \"mTimeSignature.mNumerator\" of audio::LayerTemplate at offset 0x54 (0x006F0680)."
+      },
+      "+0x5C": {
+        "name": "mStartBeat",
+        "by": "the game's own type information and attribute registrations, read from the PC code",
+        "why": "The game registers attribute \"mStartBeat\" of audio::LayerTemplate at offset 0x5C (0x006F0680)."
+      },
+      "+0x64": {
+        "name": "mMinMaxDistance",
+        "by": "the game's own type information and attribute registrations, read from the PC code",
+        "why": "The game registers attribute \"mMinMaxDistance.mMin\" of audio::LayerTemplate at offset 0x64 (0x006F0680)."
       }
     }
   },
@@ -63272,6 +63859,86 @@
       "name": "g_pRadMemoryAllocator_Malloc",
       "by": "hnr-src-2003: the 2003 Hit & Run reference pack (reader: Claude for RRutherrfordd), checked against the PC 1.00.2 code",
       "why": "The 2003 engine's own source of `void radMemoryUnregisterAllocator(int)`, compiled unchanged with the project's compiler, gives exactly the bytes of the PC function 0x006DC570; where that source uses `radMemoryAllocatorMalloc *g_pRadMemoryAllocator_Malloc`, the PC function uses this address (at +0x49), and no other 2003 name meets here."
+    },
+    "pc:0x00811DB0": {
+      "name": "gGlobalVehicleSoundMetaType",
+      "by": "the game's own type information and attribute registrations, read from the PC code",
+      "why": "The code that creates the object whose vtable the type information names om::MetaType<GlobalVehicleSound> stores it here, and the attribute registrations for GlobalVehicleSound pass it as the type they belong to."
+    },
+    "pc:0x00811DB4": {
+      "name": "gCarSoundMetaType",
+      "by": "the game's own type information and attribute registrations, read from the PC code",
+      "why": "The code that creates the object whose vtable the type information names om::MetaType<CarSound> stores it here, and the attribute registrations for CarSound pass it as the type they belong to."
+    },
+    "pc:0x00811DB8": {
+      "name": "gBoatSoundMetaType",
+      "by": "the game's own type information and attribute registrations, read from the PC code",
+      "why": "The code that creates the object whose vtable the type information names om::MetaType<BoatSound> stores it here, and the attribute registrations for BoatSound pass it as the type they belong to."
+    },
+    "pc:0x00811DBC": {
+      "name": "gPlaneSoundMetaType",
+      "by": "the game's own type information and attribute registrations, read from the PC code",
+      "why": "The code that creates the object whose vtable the type information names om::MetaType<PlaneSound> stores it here, and the attribute registrations for PlaneSound pass it as the type they belong to."
+    },
+    "pc:0x00811DC0": {
+      "name": "gCollisionSoundMetaType",
+      "by": "the game's own type information and attribute registrations, read from the PC code",
+      "why": "The code that creates the object whose vtable the type information names om::MetaType<CollisionSound> stores it here, and the attribute registrations for CollisionSound pass it as the type they belong to."
+    },
+    "pc:0x00811DC4": {
+      "name": "gFeHudSoundMetaType",
+      "by": "the game's own type information and attribute registrations, read from the PC code",
+      "why": "The code that creates the object whose vtable the type information names om::MetaType<FeHudSound> stores it here, and the attribute registrations for FeHudSound pass it as the type they belong to."
+    },
+    "pc:0x00811DC8": {
+      "name": "gStatePropSoundMetaType",
+      "by": "the game's own type information and attribute registrations, read from the PC code",
+      "why": "The code that creates the object whose vtable the type information names om::MetaType<StatePropSound> stores it here, and the attribute registrations for StatePropSound pass it as the type they belong to."
+    },
+    "pc:0x00811DCC": {
+      "name": "gFirearmSoundMetaType",
+      "by": "the game's own type information and attribute registrations, read from the PC code",
+      "why": "The code that creates the object whose vtable the type information names om::MetaType<FirearmSound> stores it here, and the attribute registrations for FirearmSound pass it as the type they belong to."
+    },
+    "pc:0x00811DD0": {
+      "name": "gSoundBankMetaType",
+      "by": "the game's own type information and attribute registrations, read from the PC code",
+      "why": "The code that creates the object whose vtable the type information names om::MetaType<SoundBank> stores it here, and the attribute registrations for SoundBank pass it as the type they belong to."
+    },
+    "pc:0x00811DD4": {
+      "name": "gSoundDialogueTextMetaType",
+      "by": "the game's own type information and attribute registrations, read from the PC code",
+      "why": "The code that creates the object whose vtable the type information names om::MetaType<SoundDialogueText> stores it here, and the attribute registrations for SoundDialogueText pass it as the type they belong to."
+    },
+    "pc:0x0085CEDC": {
+      "name": "gMixMetaType",
+      "by": "the game's own type information and attribute registrations, read from the PC code",
+      "why": "The code that creates the object whose vtable the type information names om::MetaType<audio::Mix> stores it here, and the attribute registrations for audio::Mix pass it as the type they belong to."
+    },
+    "pc:0x0085CEE0": {
+      "name": "gClipMetaType",
+      "by": "the game's own type information and attribute registrations, read from the PC code",
+      "why": "The code that creates the object whose vtable the type information names om::MetaType<audio::Clip> stores it here, and the attribute registrations for audio::Clip pass it as the type they belong to."
+    },
+    "pc:0x0085CEE4": {
+      "name": "gSequenceMetaType",
+      "by": "the game's own type information and attribute registrations, read from the PC code",
+      "why": "The code that creates the object whose vtable the type information names om::MetaType<audio::Sequence> stores it here, and the attribute registrations for audio::Sequence pass it as the type they belong to."
+    },
+    "pc:0x0085CED8": {
+      "name": "gSeqEventMetaType",
+      "by": "the game's own type information and attribute registrations, read from the PC code",
+      "why": "The code that creates the object whose vtable the type information names om::MetaType<audio::SeqEvent> stores it here, and the attribute registrations for audio::SeqEvent pass it as the type they belong to."
+    },
+    "pc:0x0085D138": {
+      "name": "gLayerTemplateMetaType",
+      "by": "the game's own type information and attribute registrations, read from the PC code",
+      "why": "The code that creates the object whose vtable the type information names om::MetaType<audio::LayerTemplate> stores it here, and the attribute registrations for audio::LayerTemplate pass it as the type they belong to."
+    },
+    "pc:0x0085D4EC": {
+      "name": "gListenerEffectWin32MetaType",
+      "by": "the game's own type information and attribute registrations, read from the PC code",
+      "why": "The code that creates the object whose vtable the type information names om::MetaType<audio::ListenerEffectWin32> stores it here, and the attribute registrations for audio::ListenerEffectWin32 pass it as the type they belong to."
     }
   }
 }
