@@ -193,7 +193,14 @@ def check_pending(reg: dict, problems: list) -> None:
         m = re.fullmatch(r"([a-z0-9]+)_([0-9A-Fa-f]{8})", f.stem)
         if m and f"{m.group(1)}:0x{m.group(2).upper()}" in entries:
             problems.append(f"reports/to_submit/{f.name}: already verified in the registry (not open); "
-                            f"remove it, or send a better text through the portal")
+                            f"better text for it goes in reports/to_revise/")
+    better = ROOT / "reports" / "to_revise"
+    for f in sorted(better.glob("*.cpp")) if better.is_dir() else []:
+        m = re.fullmatch(r"([a-z0-9]+)_([0-9A-Fa-f]{8})", f.stem)
+        if not m:
+            problems.append(f"reports/to_revise/{f.name}: name it <bin>_<8 hex digits>.cpp")
+        elif f"{m.group(1)}:0x{m.group(2).upper()}" not in entries:
+            problems.append(f"reports/to_revise/{f.name}: not matched yet; send it as a new match in reports/to_submit/")
 
 
 def check_tracked(problems: list) -> None:
