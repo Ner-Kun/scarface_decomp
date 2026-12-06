@@ -3,14 +3,14 @@
   "updated_at": "2026-12-06 02:19:26",
   "compiler": "Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86",
   "verified": {
-    "pc": 13267,
-    "xb": 13873,
+    "pc": 13265,
+    "xb": 13837,
     "proto": 12764,
     "ps2": 3793,
-    "total": 27140,
-    "bytes": 1296169,
+    "total": 27102,
+    "bytes": 1296095,
     "ps2_bytes": 36032,
-    "stubs": 2230
+    "stubs": 2229
   },
   "readable": {
     "pc": 185,
@@ -41,27 +41,27 @@
   },
   "described": {
     "pc": 2435,
-    "xb": 4134,
+    "xb": 4100,
     "proto": 2121,
     "ps2": 0,
-    "total": 6569,
+    "total": 6535,
     "how": {
       "human": 3150,
       "read": 169,
       "bound": 0,
-      "shape": 2106,
+      "shape": 2072,
       "twin": 1144
     }
   },
   "size_buckets": {
-    "1-9 B": 3719,
+    "1-9 B": 3681,
     "10-19 B": 4178,
     "20-39 B": 9889,
     "40-79 B": 5997,
     "80+ B": 3357
   },
   "contributors": {
-    "RRutherrfordd (Founder)": 37356,
+    "RRutherrfordd (Founder)": 37318,
     "NoahBPeterson": 6198,
     "lemiur": 122,
     "RRutherrford (Founder)": 21
@@ -70,7 +70,7 @@
   "queue": {
     "pc": 10599,
     "xb": 8475,
-    "proto": 9070,
+    "proto": 9068,
     "ps2": 20504,
     "total": 19074,
     "tiers": {
@@ -175,10 +175,10 @@
     }
   ],
   "pc_game": {
-    "verified": 13267,
-    "functions": 23866,
-    "verified_bytes": 601367,
-    "bytes": 3106391,
+    "verified": 13265,
+    "functions": 23864,
+    "verified_bytes": 601365,
+    "bytes": 3106389,
     "described": 2435,
     "readable": 185
   }

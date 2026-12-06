@@ -1,8 +1,8 @@
 // ============================================================================
 // SCARFACE: THE WORLD IS YOURS — April 2006 prototype game.xbe, every function in address order
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 12,764 of 21,834 functions matched (58.46%). NOT COMPLETE YET.
-// The 9,070 still to do are listed in their place below as "// [TODO] address name (size)"
+// PROGRESS: 12,764 of 21,832 functions matched (58.46%). NOT COMPLETE YET.
+// The 9,068 still to do are listed in their place below as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -409366,7 +409366,6 @@ void __cdecl sub_002CECC2(void)
 // [TODO] 0x002CFCB6 sub_002CFCB6 (25 B)
 // [TODO] 0x002CFFEF sub_002CFFEF (34 B)
 // [TODO] 0x002D0011 sub_002D0011 (29 B)
-// [TODO] 0x002D002E M16MortarWeaponStateProp::vfunc_01 (5 B)
 // [TODO] 0x002D0033 sub_002D0033 (34 B)
 // [TODO] 0x002D0055 sub_002D0055 (60 B)
 // [TODO] 0x002D0091 sub_002D0091 (60 B)
@@ -454824,8 +454823,7 @@ void __cdecl sub_002EFFE0(void)
     sub_002C8EB3((int)sub_002F7DD0);
 }
 
-// [TODO] 0x002F0010 sub_002F0010 (44 B)
-// [TODO] 0x002F003C M16MortarWeaponStateProp::vfunc_00 (2 B)
+// [TODO] 0x002F0010 sub_002F0010 (46 B)
 // ============================================================================
 // [VERIFIED] sub_002F0040 (0x002F0040, 46 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4

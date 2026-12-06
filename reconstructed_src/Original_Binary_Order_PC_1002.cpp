@@ -1,7 +1,7 @@
 // ============================================================================
 // SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, every function in address order
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 13,267 of 23,866 functions matched (55.59%). NOT COMPLETE YET.
+// PROGRESS: 13,265 of 23,864 functions matched (55.59%). NOT COMPLETE YET.
 // The 10,599 still to do are listed in their place below as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
@@ -450758,20 +450758,6 @@ void* d3dLayeredShader::vfunc_04()
 
 // [TODO] 0x00705420 pure3d::d3dLayeredShader::vfunc_24 (16 B)
 // ============================================================================
-// [VERIFIED] sub_00705430 (0x00705430, 1 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
-// ============================================================================
-// Same machine code as sub_006DEDF0 (PC 0x006DEDF0), which was matched first;
-// its addresses and names were swapped for this function's.
-// sub_00705430 (PC 0x00705430, 1 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
-
-void __cdecl sub_00705430(void)
-{
-}
-
-// ============================================================================
 // [VERIFIED] sub_00705440 (0x00705440, 44 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -451359,20 +451345,6 @@ void* d3dCharacterShader::vfunc_04()
 
 // [TODO] 0x00707360 pure3d::d3dShader::vfunc_22 (38 B)
 // [TODO] 0x00707390 pure3d::d3dCharacterShader::vfunc_24 (16 B)
-// ============================================================================
-// [VERIFIED] sub_007073A0 (0x007073A0, 1 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
-// ============================================================================
-// Same machine code as sub_006DEDF0 (PC 0x006DEDF0), which was matched first;
-// its addresses and names were swapped for this function's.
-// sub_007073A0 (PC 0x007073A0, 1 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
-
-void __cdecl sub_007073A0(void)
-{
-}
-
 // [TODO] 0x007073B0 sub_007073B0 (1319 B)
 // [TODO] 0x007078E0 sub_007078E0 (77 B)
 // ============================================================================

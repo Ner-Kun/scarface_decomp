@@ -1,7 +1,7 @@
 // ============================================================================
 // SCARFACE: THE WORLD IS YOURS — Retail Xbox default.xbe, every function in address order
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 13,873 of 22,348 functions matched (62.08%). NOT COMPLETE YET.
+// PROGRESS: 13,837 of 22,312 functions matched (62.02%). NOT COMPLETE YET.
 // The 8,475 still to do are listed in their place below as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
@@ -4246,19 +4246,6 @@ int __cdecl sub_0001E5D0(void)
 }
 
 // [TODO] 0x0001E5E0 sub_0001E5E0 (80 B)
-// ============================================================================
-// [VERIFIED] sub_0001E630 (0x0001E630, 1 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
-// What it does: Does nothing (an empty function, e.g. a base-class default).
-// ============================================================================
-// sub_0001E630 (0x0001E630, 1 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
-
-void __cdecl sub_0001E630(void)
-{
-}
-
 // ============================================================================
 // [VERIFIED] sub_0001E640 (0x0001E640, 48 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 /arch:SSE
@@ -47538,19 +47525,6 @@ void __cdecl sub_00063CC0(void)
 // [TODO] 0x00063CD0 sub_00063CD0 (76 B)
 // [TODO] 0x00063D20 sub_00063D20 (62 B)
 // [TODO] 0x00063D60 sub_00063D60 (64 B)
-// ============================================================================
-// [VERIFIED] sub_00063DA0 (0x00063DA0, 1 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
-// What it does: Does nothing (an empty function, e.g. a base-class default).
-// ============================================================================
-// sub_00063DA0 (0x00063DA0, 1 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
-
-void __cdecl sub_00063DA0(void)
-{
-}
-
 // [TODO] 0x00063DB0 sub_00063DB0 (93 B)
 // [TODO] 0x00063E10 sub_00063E10 (317 B)
 // [TODO] 0x00063F50 sub_00063F50 (253 B)
@@ -47627,19 +47601,6 @@ void __cdecl sub_00064190()
 // [TODO] 0x000642B0 sub_000642B0 (77 B)
 // [TODO] 0x00064300 sub_00064300 (116 B)
 // [TODO] 0x00064380 sub_00064380 (64 B)
-// ============================================================================
-// [VERIFIED] sub_000643C0 (0x000643C0, 1 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
-// What it does: Does nothing (an empty function, e.g. a base-class default).
-// ============================================================================
-// sub_000643C0 (0x000643C0, 1 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
-
-void __cdecl sub_000643C0(void)
-{
-}
-
 // ============================================================================
 // [VERIFIED] ResourceManager::ResourceManagerFlowClient::vfunc_00 (0x000643D0, 30 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -55034,19 +54995,6 @@ int __cdecl strstr(void* object, int argc, const char** argv)
 // [TODO] 0x000710B0 sub_000710B0 (105 B)
 // [TODO] 0x00071120 sub_00071120 (163 B)
 // [TODO] 0x000711D0 sub_000711D0 (32 B)
-// ============================================================================
-// [VERIFIED] sub_000711F0 (0x000711F0, 1 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
-// What it does: Does nothing (an empty function, e.g. a base-class default).
-// ============================================================================
-// sub_000711F0 (0x000711F0, 1 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
-
-void __cdecl sub_000711F0(void)
-{
-}
-
 // [TODO] 0x00071200 sub_00071200 (292 B)
 // [TODO] 0x00071330 sub_00071330 (146 B)
 // [TODO] 0x000713D0 sub_000713D0 (92 B)
@@ -55494,19 +55442,6 @@ L_71:
 
 // [TODO] 0x00071FF0 sub_00071FF0 (125 B)
 // [TODO] 0x00072070 sub_00072070 (48 B)
-// ============================================================================
-// [VERIFIED] sub_000720A0 (0x000720A0, 3 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
-// What it does: Does nothing (an empty function, e.g. a base-class default).
-// ============================================================================
-// sub_000720A0 (0x000720A0, 3 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
-
-void __stdcall sub_000720A0(int a1, int a2, int a3)
-{
-}
-
 // ============================================================================
 // [VERIFIED] sub_000720B0 (0x000720B0, 51 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -59730,21 +59665,6 @@ void Class_0007AAB0::sub_0007AAB0(int a1, int a2)
 }
 
 // [TODO] 0x0007AB60 sub_0007AB60 (96 B)
-// ============================================================================
-// [VERIFIED] sub_0007ABC0 (0x0007ABC0, 3 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
-// What it does: Does nothing (an empty function, e.g. a base-class default).
-// ============================================================================
-// Same machine code as sub_00079FC0 (0x00079FC0), which was matched first;
-// its addresses and names were swapped for this function's.
-// sub_0007ABC0 (0x0007ABC0, 3 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
-
-void __stdcall sub_0007ABC0(int a1)
-{
-}
-
 // ============================================================================
 // [VERIFIED] sub_0007ABD0 (0x0007ABD0, 36 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -64701,19 +64621,6 @@ void __cdecl sub_00088000(void)
 
 // [TODO] 0x00088040 sub_00088040 (32 B)
 // ============================================================================
-// [VERIFIED] sub_00088060 (0x00088060, 1 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
-// What it does: Does nothing (an empty function, e.g. a base-class default).
-// ============================================================================
-// sub_00088060 (0x00088060, 1 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
-
-void __cdecl sub_00088060(void)
-{
-}
-
-// ============================================================================
 // [VERIFIED] sub_00088070 (0x00088070, 16 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -68256,21 +68163,6 @@ int __cdecl sub_000905E0()
 }
 
 // [TODO] 0x00090600 sub_00090600 (96 B)
-// ============================================================================
-// [VERIFIED] sub_00090660 (0x00090660, 6 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
-// ============================================================================
-// sub_00090660 (0x00090660, 6 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
-
-extern "C" char DAT_00423308[];
-
-void* __cdecl sub_00090660(void)
-{
-    return DAT_00423308;
-}
-
 // ============================================================================
 // [VERIFIED] sub_00090670 (0x00090670, 40 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -72047,19 +71939,6 @@ void Class_00098170::sub_00098170(int a1)
 // [TODO] 0x00098320 sub_00098320 (186 B)
 // [TODO] 0x000983E0 sub_000983E0 (128 B)
 // ============================================================================
-// [VERIFIED] sub_00098460 (0x00098460, 1 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
-// What it does: Does nothing (an empty function, e.g. a base-class default).
-// ============================================================================
-// sub_00098460 (0x00098460, 1 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
-
-void __cdecl sub_00098460(void)
-{
-}
-
-// ============================================================================
 // [VERIFIED] sub_00098470 (0x00098470, 37 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4 /arch:SSE
 // ============================================================================
@@ -72224,21 +72103,6 @@ Class_000987E0* Class_000987E0::sub_000987E0(float a1, float a2)
 }
 
 // [TODO] 0x00098800 sub_00098800 (64 B)
-// ============================================================================
-// [VERIFIED] sub_00098840 (0x00098840, 3 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
-// What it does: Does nothing (an empty function, e.g. a base-class default).
-// ============================================================================
-// Same machine code as sub_00079FC0 (0x00079FC0), which was matched first;
-// its addresses and names were swapped for this function's.
-// sub_00098840 (0x00098840, 3 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
-
-void __stdcall sub_00098840(int a1)
-{
-}
-
 // [TODO] 0x00098850 sub_00098850 (85 B)
 // ============================================================================
 // [VERIFIED] sub_000988B0 (0x000988B0, 64 B)
@@ -78146,19 +78010,6 @@ void Class_000A4900::sub_000A4900()
 }
 
 // [TODO] 0x000A4920 sub_000A4920 (304 B)
-// ============================================================================
-// [VERIFIED] sub_000A4A50 (0x000A4A50, 1 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
-// What it does: Does nothing (an empty function, e.g. a base-class default).
-// ============================================================================
-// sub_000A4A50 (0x000A4A50, 1 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
-
-void __cdecl sub_000A4A50(void)
-{
-}
-
 // ============================================================================
 // [VERIFIED] sub_000A4A60 (0x000A4A60, 59 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 /arch:SSE
@@ -100135,21 +99986,6 @@ int Class_000D0050::sub_000D0050(int a1)
 }
 
 // [TODO] 0x000D0070 sub_000D0070 (48 B)
-// ============================================================================
-// [VERIFIED] sub_000D00A0 (0x000D00A0, 3 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
-// What it does: Does nothing (an empty function, e.g. a base-class default).
-// ============================================================================
-// Same machine code as sub_00079FC0 (0x00079FC0), which was matched first;
-// its addresses and names were swapped for this function's.
-// sub_000D00A0 (0x000D00A0, 3 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
-
-void __stdcall sub_000D00A0(int a1)
-{
-}
-
 // [TODO] 0x000D00B0 sub_000D00B0 (103 B)
 // ============================================================================
 // [VERIFIED] sub_000D0120 (0x000D0120, 88 B)
@@ -104940,19 +104776,6 @@ L_16:
 
 // [TODO] 0x000DD3B0 AnimationStateCondition::vfunc_15 (32 B)
 // ============================================================================
-// [VERIFIED] sub_000DD3D0 (0x000DD3D0, 3 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
-// What it does: Does nothing (an empty function, e.g. a base-class default).
-// ============================================================================
-// sub_000DD3D0 (0x000DD3D0, 3 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
-
-void __stdcall sub_000DD3D0(int a1, int a2)
-{
-}
-
-// ============================================================================
 // [VERIFIED] sub_000DD3E0 (0x000DD3E0, 31 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -105103,21 +104926,6 @@ L_16:
 }
 
 // [TODO] 0x000DD460 LocomotionTypeCondition::vfunc_15 (32 B)
-// ============================================================================
-// [VERIFIED] sub_000DD480 (0x000DD480, 3 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
-// What it does: Does nothing (an empty function, e.g. a base-class default).
-// ============================================================================
-// Same machine code as sub_000DD3D0 (0x000DD3D0), which was matched first;
-// its addresses and names were swapped for this function's.
-// sub_000DD480 (0x000DD480, 3 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
-
-void __stdcall sub_000DD480(int a1, int a2)
-{
-}
-
 // ============================================================================
 // [VERIFIED] sub_000DD490 (0x000DD490, 31 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -117931,33 +117739,7 @@ Class_000E9A40* Class_000E9A40::sub_000E9A40(int a1)
 }
 
 // [TODO] 0x000E9A60 sub_000E9A60 (48 B)
-// ============================================================================
-// [VERIFIED] sub_000E9A90 (0x000E9A90, 1 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
-// What it does: Does nothing (an empty function, e.g. a base-class default).
-// ============================================================================
-// sub_000E9A90 (0x000E9A90, 1 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
-
-void __cdecl sub_000E9A90(void)
-{
-}
-
 // [TODO] 0x000E9AA0 sub_000E9AA0 (48 B)
-// ============================================================================
-// [VERIFIED] sub_000E9AD0 (0x000E9AD0, 1 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
-// What it does: Does nothing (an empty function, e.g. a base-class default).
-// ============================================================================
-// sub_000E9AD0 (0x000E9AD0, 1 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
-
-void __cdecl sub_000E9AD0(void)
-{
-}
-
 // ============================================================================
 // [VERIFIED] sub_000E9AE0 (0x000E9AE0, 81 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -126258,21 +126040,6 @@ void Class_000F4E60::sub_000F4E60(bool a1)
 }
 
 // [TODO] 0x000F4EA0 sub_000F4EA0 (64 B)
-// ============================================================================
-// [VERIFIED] sub_000F4EE0 (0x000F4EE0, 3 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
-// What it does: Does nothing (an empty function, e.g. a base-class default).
-// ============================================================================
-// Same machine code as sub_000720A0 (0x000720A0), which was matched first;
-// its addresses and names were swapped for this function's.
-// sub_000F4EE0 (0x000F4EE0, 3 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
-
-void __stdcall sub_000F4EE0(int a1, int a2, int a3)
-{
-}
-
 // [TODO] 0x000F4EF0 sub_000F4EF0 (1140 B)
 // [TODO] 0x000F5370 sub_000F5370 (848 B)
 // [TODO] 0x000F56C0 sub_000F56C0 (103 B)
@@ -129432,19 +129199,6 @@ void __cdecl sub_00106780(float* out, float angle)
 }
 
 // [TODO] 0x00106790 sub_00106790 (16 B)
-// ============================================================================
-// [VERIFIED] sub_001067A0 (0x001067A0, 1 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
-// What it does: Does nothing (an empty function, e.g. a base-class default).
-// ============================================================================
-// sub_001067A0 (0x001067A0, 1 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
-
-void __cdecl sub_001067A0(void)
-{
-}
-
 // ============================================================================
 // [VERIFIED] AIActionTreeCreatingTask::vfunc_29 (0x001067B0, 67 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -155730,34 +155484,8 @@ int AITask_IdleChatResponse::vfunc_28(int a1)
 }
 
 // [TODO] 0x00126420 sub_00126420 (48 B)
-// ============================================================================
-// [VERIFIED] sub_00126450 (0x00126450, 1 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
-// What it does: Does nothing (an empty function, e.g. a base-class default).
-// ============================================================================
-// sub_00126450 (0x00126450, 1 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
-
-void __cdecl sub_00126450(void)
-{
-}
-
 // [TODO] 0x00126460 sub_00126460 (138 B)
 // [TODO] 0x001264F0 AITask_ProvokeAnotherPed::vfunc_59 (48 B)
-// ============================================================================
-// [VERIFIED] sub_00126520 (0x00126520, 1 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
-// What it does: Does nothing (an empty function, e.g. a base-class default).
-// ============================================================================
-// sub_00126520 (0x00126520, 1 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
-
-void __cdecl sub_00126520(void)
-{
-}
-
 // [TODO] 0x00126530 sub_00126530 (219 B)
 // ============================================================================
 // [VERIFIED] AITask_IdleChatResponse::vfunc_47 (0x00126610, 56 B)
@@ -175815,19 +175543,6 @@ int Class_00154540::sub_00154540()
 }
 
 // [TODO] 0x00154550 sub_00154550 (16 B)
-// ============================================================================
-// [VERIFIED] sub_00154560 (0x00154560, 1 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
-// What it does: Does nothing (an empty function, e.g. a base-class default).
-// ============================================================================
-// sub_00154560 (0x00154560, 1 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
-
-void __cdecl sub_00154560(void)
-{
-}
-
 // ============================================================================
 // [VERIFIED] sub_00154570 (0x00154570, 8 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -236292,19 +236007,6 @@ void Class_001B7330::sub_001B7330()
 // [TODO] 0x001B7360 sub_001B7360 (52 B)
 // [TODO] 0x001B73A0 LockerWeaponHUD::vfunc_04 (14 B)
 // ============================================================================
-// [VERIFIED] sub_001B73AE (0x001B73AE, 1 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
-// What it does: Does nothing (an empty function, e.g. a base-class default).
-// ============================================================================
-// sub_001B73AE (0x001B73AE, 1 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
-
-void __cdecl sub_001B73AE(void)
-{
-}
-
-// ============================================================================
 // [VERIFIED] sub_001B73B0 (0x001B73B0, 34 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -264526,33 +264228,7 @@ int __cdecl TapeMixTape_GetTrackIndex(Class_001D7670* object, int argc, const ch
 }
 
 // [TODO] 0x001D76B0 sub_001D76B0 (48 B)
-// ============================================================================
-// [VERIFIED] sub_001D76E0 (0x001D76E0, 1 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
-// What it does: Does nothing (an empty function, e.g. a base-class default).
-// ============================================================================
-// sub_001D76E0 (0x001D76E0, 1 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
-
-void __cdecl sub_001D76E0(void)
-{
-}
-
 // [TODO] 0x001D76F0 sub_001D76F0 (48 B)
-// ============================================================================
-// [VERIFIED] sub_001D7720 (0x001D7720, 1 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
-// What it does: Does nothing (an empty function, e.g. a base-class default).
-// ============================================================================
-// sub_001D7720 (0x001D7720, 1 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
-
-void __cdecl sub_001D7720(void)
-{
-}
-
 // ============================================================================
 // [VERIFIED] sub_001D7730 = Script::TapePlayer_GetCurrentTrack (0x001D7730, 18 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -267430,19 +267106,6 @@ extern "C" int __fastcall sub_001DA4A0(char* value, int unused, int value2, int 
 }
 
 // [TODO] 0x001DA4C0 sub_001DA4C0 (80 B)
-// ============================================================================
-// [VERIFIED] sub_001DA510 (0x001DA510, 3 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
-// What it does: Does nothing (an empty function, e.g. a base-class default).
-// ============================================================================
-// sub_001DA510 (0x001DA510, 3 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
-
-void __stdcall sub_001DA510(int a1, int a2, int a3, int a4, int a5)
-{
-}
-
 // [TODO] 0x001DA520 sub_001DA520 (188 B)
 // [TODO] 0x001DA5E0 sub_001DA5E0 (49 B)
 // [TODO] 0x001DA620 sub_001DA620 (2037 B)
@@ -269440,21 +269103,6 @@ void GangSpawnObject::vfunc_37()
 }
 
 // [TODO] 0x001E0180 GangSpawnObject::vfunc_40 (64 B)
-// ============================================================================
-// [VERIFIED] sub_001E01C0 (0x001E01C0, 3 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
-// What it does: Does nothing (an empty function, e.g. a base-class default).
-// ============================================================================
-// Same machine code as sub_000DD3D0 (0x000DD3D0), which was matched first;
-// its addresses and names were swapped for this function's.
-// sub_001E01C0 (0x001E01C0, 3 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
-
-void __stdcall sub_001E01C0(int a1, int a2)
-{
-}
-
 // ============================================================================
 // [VERIFIED] GangSpawnObject::vfunc_41 (0x001E01D0, 82 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -276729,21 +276377,6 @@ void Class_001EA850::sub_001EA850()
 }
 
 // [TODO] 0x001EA860 TriggeredSpawnObject::vfunc_39 (32 B)
-// ============================================================================
-// [VERIFIED] sub_001EA880 (0x001EA880, 3 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
-// What it does: Does nothing (an empty function, e.g. a base-class default).
-// ============================================================================
-// Same machine code as sub_000DD3D0 (0x000DD3D0), which was matched first;
-// its addresses and names were swapped for this function's.
-// sub_001EA880 (0x001EA880, 3 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
-
-void __stdcall sub_001EA880(int a1, int a2)
-{
-}
-
 // ============================================================================
 // [VERIFIED] sub_001EA890 = TriggeredSpawnObject::SetVehicleSpawnsWithNoSpawnUsage (0x001EA890, 27 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
@@ -292286,19 +291919,6 @@ void* TrapezoidTemplate::vfunc_00()
 
 // [TODO] 0x001FEE40 sub_001FEE40 (96 B)
 // [TODO] 0x001FEEA0 sub_001FEEA0 (32 B)
-// ============================================================================
-// [VERIFIED] sub_001FEEC0 (0x001FEEC0, 1 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
-// What it does: Does nothing (an empty function, e.g. a base-class default).
-// ============================================================================
-// sub_001FEEC0 (0x001FEEC0, 1 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
-
-void __cdecl sub_001FEEC0(void)
-{
-}
-
 // ============================================================================
 // [VERIFIED] sub_001FEED0 (0x001FEED0, 9 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -332204,21 +331824,6 @@ L_57:
 }
 
 // [TODO] 0x0022B3D0 GameLoadingManager::vfunc_03 (64 B)
-// ============================================================================
-// [VERIFIED] sub_0022B410 (0x0022B410, 3 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
-// What it does: Does nothing (an empty function, e.g. a base-class default).
-// ============================================================================
-// Same machine code as sub_000DD3D0 (0x000DD3D0), which was matched first;
-// its addresses and names were swapped for this function's.
-// sub_0022B410 (0x0022B410, 3 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
-
-void __stdcall sub_0022B410(int a1, int a2)
-{
-}
-
 // [TODO] 0x0022B420 sub_0022B420 (34 B)
 // [TODO] 0x0022B450 sub_0022B450 (77 B)
 // ============================================================================
@@ -335456,19 +335061,6 @@ void __cdecl sub_002304B0(int a1)
 }
 
 // [TODO] 0x002304D0 sub_002304D0 (16 B)
-// ============================================================================
-// [VERIFIED] sub_002304E0 (0x002304E0, 1 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
-// What it does: Does nothing (an empty function, e.g. a base-class default).
-// ============================================================================
-// sub_002304E0 (0x002304E0, 1 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
-
-void __cdecl sub_002304E0(void)
-{
-}
-
 // ============================================================================
 // [VERIFIED] sub_002304F0 = CVM_SetNestSpawnObjectsEnabled (0x002304F0, 17 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -349088,21 +348680,6 @@ void ControllerSystemXBox::vfunc_09(int a1)
 
 // [TODO] 0x002487F0 core::ControllerSystemXBox::vfunc_12 (16 B)
 // ============================================================================
-// [VERIFIED] sub_00248800 (0x00248800, 3 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
-// What it does: Does nothing (an empty function, e.g. a base-class default).
-// ============================================================================
-// Same machine code as sub_00079FC0 (0x00079FC0), which was matched first;
-// its addresses and names were swapped for this function's.
-// sub_00248800 (0x00248800, 3 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
-
-void __stdcall sub_00248800(int a1)
-{
-}
-
-// ============================================================================
 // [VERIFIED] core::ControllerSystemXBox::vfunc_00 (0x00248810, 8 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -354763,23 +354340,6 @@ Class_00255720* Class_00255720::sub_00255720()
 }
 
 // [TODO] 0x00255760 sub_00255760 (48 B)
-// ============================================================================
-// [VERIFIED] sub_00255790 (0x00255790, 6 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
-// ============================================================================
-// Same machine code as sub_0001E5D0 (0x0001E5D0), which was matched first;
-// its addresses and names were swapped for this function's.
-// sub_00255790 (0x00255790, 6 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
-
-extern "C" int DAT_00494050;
-
-int __cdecl sub_00255790(void)
-{
-    return DAT_00494050;
-}
-
 // ============================================================================
 // [VERIFIED] sub_002557A0 (0x002557A0, 69 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -463528,19 +463088,6 @@ void __cdecl sub_002CBE60(const unsigned char* input, unsigned int inputSize, un
 }
 
 // [TODO] 0x002CC080 sub_002CC080 (16 B)
-// ============================================================================
-// [VERIFIED] sub_002CC090 (0x002CC090, 1 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
-// What it does: Does nothing (an empty function, e.g. a base-class default).
-// ============================================================================
-// sub_002CC090 (0x002CC090, 1 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
-
-void __cdecl sub_002CC090(void)
-{
-}
-
 // [TODO] 0x002CC0A0 sub_002CC0A0 (122 B)
 // ============================================================================
 // [VERIFIED] sub_002CC120 (0x002CC120, 60 B)
@@ -464140,19 +463687,6 @@ int Class_002CE2A0::sub_002CE2A0()
 
 // [TODO] 0x002CE2B0 sub_002CE2B0 (98 B)
 // [TODO] 0x002CE320 sub_002CE320 (32 B)
-// ============================================================================
-// [VERIFIED] sub_002CE340 (0x002CE340, 1 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
-// What it does: Does nothing (an empty function, e.g. a base-class default).
-// ============================================================================
-// sub_002CE340 (0x002CE340, 1 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
-
-void __cdecl sub_002CE340(void)
-{
-}
-
 // ============================================================================
 // [VERIFIED] sub_002CE350 (0x002CE350, 12 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -472149,21 +471683,6 @@ extern "C" bool __fastcall sub_002D8180(char* value, int unused, int obj)
 }
 
 // [TODO] 0x002D81B0 audio::WmaDecoderStream::vfunc_06 (80 B)
-// ============================================================================
-// [VERIFIED] sub_002D8200 (0x002D8200, 3 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
-// What it does: Does nothing (an empty function, e.g. a base-class default).
-// ============================================================================
-// Same machine code as sub_000720A0 (0x000720A0), which was matched first;
-// its addresses and names were swapped for this function's.
-// sub_002D8200 (0x002D8200, 3 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
-
-void __stdcall sub_002D8200(int a1, int a2, int a3)
-{
-}
-
 // [TODO] 0x002D8210 sub_002D8210 (167 B)
 // [TODO] 0x002D82C0 sub_002D82C0 (390 B)
 // ============================================================================
@@ -536467,19 +535986,6 @@ int __cdecl sub_00323750(void)
 }
 
 // [TODO] 0x00323790 sub_00323790 (49 B)
-// ============================================================================
-// [VERIFIED] sub_003237C1 (0x003237C1, 1 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
-// What it does: Does nothing (an empty function, e.g. a base-class default).
-// ============================================================================
-// sub_003237C1 (0x003237C1, 1 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
-
-void __cdecl sub_003237C1(void)
-{
-}
-
 // ============================================================================
 // [VERIFIED] sub_003237D0 (0x003237D0, 50 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
