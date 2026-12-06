@@ -5,356 +5,356 @@
   <link href="https://scarface-decomp.pages.dev/feed.xml" rel="self"/>
   <link href="https://scarface-decomp.pages.dev/"/>
   <id>tag:scarface-decomp.pages.dev,2026:matches</id>
-  <updated>2026-12-05T19:33:08Z</updated>
+  <updated>2026-12-05T21:43:59Z</updated>
   <author><name>Scarface decomp contributors</name></author>
   <entry>
-    <title>sub_0071A420 (PC, 163 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x0071A420"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x0071A420</id>
-    <updated>2026-12-05T19:33:08Z</updated>
-    <summary>0x0071A420 in the PC version, matched byte for byte with its original.</summary>
+    <title>sub_00533460 (PC, 50 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00533460"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00533460</id>
+    <updated>2026-12-05T21:43:59Z</updated>
+    <summary>0x00533460 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_00311960 (Xbox, 163 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=xb%3A0x00311960"/>
-    <id>tag:scarface-decomp.pages.dev,2026:xb:0x00311960</id>
-    <updated>2026-12-05T19:33:07Z</updated>
-    <summary>Clears a block of 32 global values to zero. 0x00311960 in the Xbox version, matched byte for byte with its original.</summary>
+    <title>sub_00533390 (PC, 50 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00533390"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00533390</id>
+    <updated>2026-12-05T21:43:59Z</updated>
+    <summary>0x00533390 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_002ED900 (Xbox, 89 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=xb%3A0x002ED900"/>
-    <id>tag:scarface-decomp.pages.dev,2026:xb:0x002ED900</id>
-    <updated>2026-12-05T19:33:05Z</updated>
-    <summary>Builds a temporary physics object from the given body and its shape data with a factor of 1.0, and hands it to the target. 0x002ED900 in the Xbox version, matched byte for byte with its original.</summary>
+    <title>sub_0041EB30 (PC, 50 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x0041EB30"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x0041EB30</id>
+    <updated>2026-12-05T21:43:59Z</updated>
+    <summary>0x0041EB30 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_006C85B0 (PC, 89 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x006C85B0"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x006C85B0</id>
-    <updated>2026-12-05T19:33:05Z</updated>
-    <summary>0x006C85B0 in the PC version, matched byte for byte with its original.</summary>
+    <title>sub_0041EAF0 (PC, 50 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x0041EAF0"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x0041EAF0</id>
+    <updated>2026-12-05T21:42:56Z</updated>
+    <summary>0x0041EAF0 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_002E3B40 (Xbox, 49 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=xb%3A0x002E3B40"/>
-    <id>tag:scarface-decomp.pages.dev,2026:xb:0x002E3B40</id>
-    <updated>2026-12-05T19:33:03Z</updated>
-    <summary>Returns null when the object is busy, otherwise returns its resource, creating it first if it is missing. 0x002E3B40 in the Xbox version, matched byte for byte with its original.</summary>
+    <title>sub_00671180 (PC, 128 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00671180"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00671180</id>
+    <updated>2026-12-05T21:40:10Z</updated>
+    <summary>0x00671180 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_002E21B0 (Xbox, 50 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=xb%3A0x002E21B0"/>
-    <id>tag:scarface-decomp.pages.dev,2026:xb:0x002E21B0</id>
-    <updated>2026-12-05T19:33:02Z</updated>
-    <summary>Adds the given item to one of the object's lists, counts it, and tells the item it now belongs to this object. 0x002E21B0 in the Xbox version, matched byte for byte with its original.</summary>
+    <title>sub_00671070 (PC, 128 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00671070"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00671070</id>
+    <updated>2026-12-05T21:40:10Z</updated>
+    <summary>0x00671070 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_002E1DA0 (Xbox, 46 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=xb%3A0x002E1DA0"/>
-    <id>tag:scarface-decomp.pages.dev,2026:xb:0x002E1DA0</id>
-    <updated>2026-12-05T19:33:01Z</updated>
-    <summary>Notifies the object's linked owner when that owner is in state 3, then sets the object's state to 4 and returns 4. 0x002E1DA0 in the Xbox version, matched byte for byte with its original.</summary>
+    <title>sub_00670910 (PC, 128 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00670910"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00670910</id>
+    <updated>2026-12-05T21:40:09Z</updated>
+    <summary>0x00670910 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_002E1B40 (Xbox, 61 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=xb%3A0x002E1B40"/>
-    <id>tag:scarface-decomp.pages.dev,2026:xb:0x002E1B40</id>
-    <updated>2026-12-05T19:32:59Z</updated>
-    <summary>Returns the parser's current token if it starts with t, otherwise the next one; either way the parser moves on one token. 0x002E1B40 in the Xbox version, matched byte for byte with its original.</summary>
+    <title>sub_00670800 (PC, 128 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00670800"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00670800</id>
+    <updated>2026-12-05T21:40:09Z</updated>
+    <summary>0x00670800 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_002E16C0 (Xbox, 108 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=xb%3A0x002E16C0"/>
-    <id>tag:scarface-decomp.pages.dev,2026:xb:0x002E16C0</id>
-    <updated>2026-12-05T19:32:58Z</updated>
-    <summary>Joins tokens read by the parser into its text buffer until an empty one comes, and returns the start of the joined text. 0x002E16C0 in the Xbox version, matched byte for byte with its original.</summary>
+    <title>sub_00670720 (PC, 128 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00670720"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00670720</id>
+    <updated>2026-12-05T21:39:05Z</updated>
+    <summary>0x00670720 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_002DE910 (Xbox, 39 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=xb%3A0x002DE910"/>
-    <id>tag:scarface-decomp.pages.dev,2026:xb:0x002DE910</id>
-    <updated>2026-12-05T19:32:56Z</updated>
-    <summary>Drops the object's use count by one, and when it reaches zero and nothing holds it back, runs its finish routine. 0x002DE910 in the Xbox version, matched byte for byte with its original.</summary>
+    <title>pure3d::BillboardObjectLoader::vfunc_03 (Xbox prototype, 56 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=proto%3A0x0022E070"/>
+    <id>tag:scarface-decomp.pages.dev,2026:proto:0x0022E070</id>
+    <updated>2026-12-05T21:35:25Z</updated>
+    <summary>0x0022E070 in the Xbox prototype version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>audio::SeqCommandLogicRepeat::vfunc_00 (Xbox, 113 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=xb%3A0x002DCFA0"/>
-    <id>tag:scarface-decomp.pages.dev,2026:xb:0x002DCFA0</id>
-    <updated>2026-12-05T19:32:55Z</updated>
-    <summary>Steps a repeat block in an audio sequence: runs its current command, moves to the next and loops back until the repeat count is reached. 0x002DCFA0 in the Xbox version, matched byte for byte with its original.</summary>
+    <title>pure3d::AnimationLoader::vfunc_03 (Xbox prototype, 56 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=proto%3A0x00227E00"/>
+    <id>tag:scarface-decomp.pages.dev,2026:proto:0x00227E00</id>
+    <updated>2026-12-05T21:35:24Z</updated>
+    <summary>0x00227E00 in the Xbox prototype version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>audio::SeqActionStream::vfunc_01 (PC, 133 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x006FA370"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x006FA370</id>
-    <updated>2026-12-05T19:32:54Z</updated>
-    <summary>0x006FA370 in the PC version, matched byte for byte with its original.</summary>
+    <title>pure3d::OptimizedParticleSystemLoader::vfunc_03 (Xbox prototype, 56 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=proto%3A0x00222B60"/>
+    <id>tag:scarface-decomp.pages.dev,2026:proto:0x00222B60</id>
+    <updated>2026-12-05T21:35:24Z</updated>
+    <summary>0x00222B60 in the Xbox prototype version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>audio::SeqActionStream::vfunc_01 (Xbox, 133 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=xb%3A0x002DC7C0"/>
-    <id>tag:scarface-decomp.pages.dev,2026:xb:0x002DC7C0</id>
-    <updated>2026-12-05T19:32:53Z</updated>
-    <summary>Updates an audio sequencer stream action: when its stream is ready, refreshes its level and settings and starts it, then finishes the action. 0x002DC7C0 in the Xbox version, matched byte for byte with its original.</summary>
+    <title>pure3d::BillboardObjectLoader::vfunc_03 (PC, 56 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x006987F0"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x006987F0</id>
+    <updated>2026-12-05T21:35:24Z</updated>
+    <summary>0x006987F0 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_006F9CF0 (PC, 48 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x006F9CF0"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x006F9CF0</id>
-    <updated>2026-12-05T19:32:52Z</updated>
-    <summary>0x006F9CF0 in the PC version, matched byte for byte with its original.</summary>
+    <title>pure3d::AnimationLoader::vfunc_03 (PC, 56 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x0066EFF0"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x0066EFF0</id>
+    <updated>2026-12-05T21:34:16Z</updated>
+    <summary>0x0066EFF0 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_002DC0E0 (Xbox, 48 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=xb%3A0x002DC0E0"/>
-    <id>tag:scarface-decomp.pages.dev,2026:xb:0x002DC0E0</id>
-    <updated>2026-12-05T19:32:51Z</updated>
-    <summary>Passes the product of four float multipliers from the action, its sequence and its owner on to the action's audio stream. 0x002DC0E0 in the Xbox version, matched byte for byte with its original.</summary>
+    <title>sub_001DAD60 (Xbox prototype, 35 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=proto%3A0x001DAD60"/>
+    <id>tag:scarface-decomp.pages.dev,2026:proto:0x001DAD60</id>
+    <updated>2026-12-05T21:31:16Z</updated>
+    <summary>0x001DAD60 in the Xbox prototype version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>audio::SeqActionVarPosDist::vfunc_06 (Xbox, 29 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=xb%3A0x002DBB10"/>
-    <id>tag:scarface-decomp.pages.dev,2026:xb:0x002DBB10</id>
-    <updated>2026-12-05T19:32:50Z</updated>
-    <summary>Points the sequence's position-distance variable at this audio action's data, then finishes the action. 0x002DBB10 in the Xbox version, matched byte for byte with its original.</summary>
+    <title>sub_001DAD30 (Xbox prototype, 35 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=proto%3A0x001DAD30"/>
+    <id>tag:scarface-decomp.pages.dev,2026:proto:0x001DAD30</id>
+    <updated>2026-12-05T21:31:16Z</updated>
+    <summary>0x001DAD30 in the Xbox prototype version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>audio::SeqActionVarPosDist::vfunc_06 (PC, 29 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x006F9750"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x006F9750</id>
-    <updated>2026-12-05T19:32:50Z</updated>
-    <summary>0x006F9750 in the PC version, matched byte for byte with its original.</summary>
+    <title>sub_001DAA00 (Xbox prototype, 35 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=proto%3A0x001DAA00"/>
+    <id>tag:scarface-decomp.pages.dev,2026:proto:0x001DAA00</id>
+    <updated>2026-12-05T21:31:16Z</updated>
+    <summary>0x001DAA00 in the Xbox prototype version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>audio::SeqActionVarTempo::vfunc_06 (PC, 41 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x006F9540"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x006F9540</id>
-    <updated>2026-12-05T19:32:49Z</updated>
-    <summary>0x006F9540 in the PC version, matched byte for byte with its original.</summary>
+    <title>sub_00635900 (PC, 35 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00635900"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00635900</id>
+    <updated>2026-12-05T21:31:15Z</updated>
+    <summary>0x00635900 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>audio::SeqActionVarTempo::vfunc_06 (Xbox, 41 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=xb%3A0x002DB900"/>
-    <id>tag:scarface-decomp.pages.dev,2026:xb:0x002DB900</id>
-    <updated>2026-12-05T19:32:48Z</updated>
-    <summary>Points the sequence's tempo variable fields at this audio action's data, then finishes the action. 0x002DB900 in the Xbox version, matched byte for byte with its original.</summary>
+    <title>sub_006358D0 (PC, 35 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x006358D0"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x006358D0</id>
+    <updated>2026-12-05T21:30:09Z</updated>
+    <summary>0x006358D0 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>audio::SeqActionExpression::vfunc_06 (PC, 68 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x006F7FC0"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x006F7FC0</id>
-    <updated>2026-12-05T19:32:47Z</updated>
-    <summary>0x006F7FC0 in the PC version, matched byte for byte with its original.</summary>
+    <title>sub_005D3D00 (PC, 59 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x005D3D00"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x005D3D00</id>
+    <updated>2026-12-05T21:27:58Z</updated>
+    <summary>0x005D3D00 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>audio::SeqActionExpression::vfunc_06 (Xbox, 68 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=xb%3A0x002DA3A0"/>
-    <id>tag:scarface-decomp.pages.dev,2026:xb:0x002DA3A0</id>
-    <updated>2026-12-05T19:32:46Z</updated>
-    <summary>Evaluates the audio sequencer action's expression using a temporary string and the sequence's variable table. 0x002DA3A0 in the Xbox version, matched byte for byte with its original.</summary>
+    <title>sub_005D3280 (PC, 59 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x005D3280"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x005D3280</id>
+    <updated>2026-12-05T21:27:58Z</updated>
+    <summary>0x005D3280 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_002D84B0 (Xbox, 38 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=xb%3A0x002D84B0"/>
-    <id>tag:scarface-decomp.pages.dev,2026:xb:0x002D84B0</id>
-    <updated>2026-12-05T19:32:44Z</updated>
-    <summary>Stores the result of a lookup on one of the object's members with the two given values into the output, returning the second value. 0x002D84B0 in the Xbox version, matched byte for byte with its original.</summary>
+    <title>sub_005D1300 (PC, 59 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x005D1300"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x005D1300</id>
+    <updated>2026-12-05T21:27:57Z</updated>
+    <summary>0x005D1300 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>audio::WmaDecoderStream::vfunc_08 (Xbox, 42 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=xb%3A0x002D8180"/>
-    <id>tag:scarface-decomp.pages.dev,2026:xb:0x002D8180</id>
-    <updated>2026-12-05T19:32:43Z</updated>
-    <summary>Writes the WMA stream's available amount into the output and returns true when decoding has finished or the data is ready. 0x002D8180 in the Xbox version, matched byte for byte with its original.</summary>
+    <title>sub_005D0EF0 (PC, 59 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x005D0EF0"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x005D0EF0</id>
+    <updated>2026-12-05T21:27:57Z</updated>
+    <summary>0x005D0EF0 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_002D7E90 (Xbox, 135 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=xb%3A0x002D7E90"/>
-    <id>tag:scarface-decomp.pages.dev,2026:xb:0x002D7E90</id>
-    <updated>2026-12-05T19:32:41Z</updated>
-    <summary>Sets up a streaming buffer: stores its source and sizes, allocates two buffers and starts the first read from the source. 0x002D7E90 in the Xbox version, matched byte for byte with its original.</summary>
+    <title>sub_005D0EB0 (PC, 59 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x005D0EB0"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x005D0EB0</id>
+    <updated>2026-12-05T21:26:53Z</updated>
+    <summary>0x005D0EB0 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>audio::WmaDecoderStream::vfunc_01 (Xbox, 56 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=xb%3A0x002D7AE0"/>
-    <id>tag:scarface-decomp.pages.dev,2026:xb:0x002D7AE0</id>
-    <updated>2026-12-05T19:32:40Z</updated>
-    <summary>Returns the WMA decoder stream's status (1, 2 or 3) according to its decoding state. 0x002D7AE0 in the Xbox version, matched byte for byte with its original.</summary>
+    <title>sub_00597D70 (PC, 97 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00597D70"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00597D70</id>
+    <updated>2026-12-05T21:24:38Z</updated>
+    <summary>0x00597D70 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>audio::WmaDecoderStream::vfunc_12 (Xbox, 15 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=xb%3A0x002D7AD0"/>
-    <id>tag:scarface-decomp.pages.dev,2026:xb:0x002D7AD0</id>
-    <updated>2026-12-05T19:32:39Z</updated>
-    <summary>Destroys the inner object embedded in the WMA decoder stream, when the stream is not null. 0x002D7AD0 in the Xbox version, matched byte for byte with its original.</summary>
+    <title>sub_00518E30 (PC, 90 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00518E30"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00518E30</id>
+    <updated>2026-12-05T21:20:44Z</updated>
+    <summary>0x00518E30 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_002D7050 (Xbox, 295 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=xb%3A0x002D7050"/>
-    <id>tag:scarface-decomp.pages.dev,2026:xb:0x002D7050</id>
-    <updated>2026-12-05T19:32:37Z</updated>
-    <summary>Reads an audio record from a data stream: its name as a name key, a value, two small numbers, two flags and a sub-object; true on success. 0x002D7050 in the Xbox version, matched byte for byte with its original.</summary>
+    <title>sub_004A1840 (PC, 66 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x004A1840"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x004A1840</id>
+    <updated>2026-12-05T21:16:56Z</updated>
+    <summary>0x004A1840 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>audio::SeqEvent::vfunc_01 (Xbox, 51 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=xb%3A0x002D6A20"/>
-    <id>tag:scarface-decomp.pages.dev,2026:xb:0x002D6A20</id>
-    <updated>2026-12-05T19:32:36Z</updated>
-    <summary>Runs the audio sequencer event's step with a temporary helper object made and released around it, returning the result. 0x002D6A20 in the Xbox version, matched byte for byte with its original.</summary>
+    <title>sub_0043AA70 (PC, 35 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x0043AA70"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x0043AA70</id>
+    <updated>2026-12-05T21:13:51Z</updated>
+    <summary>0x0043AA70 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>audio::SeqEvent::vfunc_01 (PC, 51 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x006F5760"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x006F5760</id>
-    <updated>2026-12-05T19:32:36Z</updated>
-    <summary>0x006F5760 in the PC version, matched byte for byte with its original.</summary>
+    <title>sub_0043A970 (PC, 35 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x0043A970"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x0043A970</id>
+    <updated>2026-12-05T21:13:50Z</updated>
+    <summary>0x0043A970 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_002D6770 (Xbox, 58 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=xb%3A0x002D6770"/>
-    <id>tag:scarface-decomp.pages.dev,2026:xb:0x002D6770</id>
-    <updated>2026-12-05T19:32:34Z</updated>
-    <summary>Calls an optional global callback with the given arguments and stores its byte result in the object; returns 0 when none is set. 0x002D6770 in the Xbox version, matched byte for byte with its original.</summary>
+    <title>sub_0043A870 (PC, 35 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x0043A870"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x0043A870</id>
+    <updated>2026-12-05T21:13:50Z</updated>
+    <summary>0x0043A870 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_006F37E0 (PC, 58 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x006F37E0"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x006F37E0</id>
-    <updated>2026-12-05T19:32:34Z</updated>
-    <summary>0x006F37E0 in the PC version, matched byte for byte with its original.</summary>
+    <title>sub_0043A760 (PC, 35 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x0043A760"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x0043A760</id>
+    <updated>2026-12-05T21:13:50Z</updated>
+    <summary>0x0043A760 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>audio::HalRsdFileStream::vfunc_07 (Xbox, 118 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=xb%3A0x002D6520"/>
-    <id>tag:scarface-decomp.pages.dev,2026:xb:0x002D6520</id>
-    <updated>2026-12-05T19:32:33Z</updated>
-    <summary>Starts reading up to the requested number of bytes from the audio file, capped by what is left, and returns the amount asked for. 0x002D6520 in the Xbox version, matched byte for byte with its original.</summary>
+    <title>sub_0043A660 (PC, 35 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x0043A660"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x0043A660</id>
+    <updated>2026-12-05T21:12:46Z</updated>
+    <summary>0x0043A660 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>audio::HalRsdFileStream::vfunc_01 (Xbox, 68 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=xb%3A0x002D6450"/>
-    <id>tag:scarface-decomp.pages.dev,2026:xb:0x002D6450</id>
-    <updated>2026-12-05T19:32:31Z</updated>
-    <summary>Returns the audio file stream's status (0 to 3) according to its internal state. 0x002D6450 in the Xbox version, matched byte for byte with its original.</summary>
+    <title>sub_0041F410 (PC, 346 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x0041F410"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x0041F410</id>
+    <updated>2026-12-05T21:09:30Z</updated>
+    <summary>0x0041F410 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>audio::HalRsdFileStream::vfunc_01 (PC, 68 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x006F34F0"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x006F34F0</id>
-    <updated>2026-12-05T19:32:31Z</updated>
-    <summary>0x006F34F0 in the PC version, matched byte for byte with its original.</summary>
+    <title>sub_0041BA50 (PC, 146 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x0041BA50"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x0041BA50</id>
+    <updated>2026-12-05T21:04:42Z</updated>
+    <summary>0x0041BA50 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_002D5840 (Xbox, 58 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=xb%3A0x002D5840"/>
-    <id>tag:scarface-decomp.pages.dev,2026:xb:0x002D5840</id>
-    <updated>2026-12-05T19:32:29Z</updated>
-    <summary>Checks the type in the low bits of a virtual call's result and sends types 4 and 6 to their own handlers, otherwise returns the object. 0x002D5840 in the Xbox version, matched byte for byte with its original.</summary>
+    <title>pure3d::DrawableHierarchy::vfunc_03 (Xbox prototype, 57 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=proto%3A0x00232820"/>
+    <id>tag:scarface-decomp.pages.dev,2026:proto:0x00232820</id>
+    <updated>2026-12-05T21:00:56Z</updated>
+    <summary>0x00232820 in the Xbox prototype version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_002D5170 (Xbox, 37 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=xb%3A0x002D5170"/>
-    <id>tag:scarface-decomp.pages.dev,2026:xb:0x002D5170</id>
-    <updated>2026-12-05T19:32:28Z</updated>
-    <summary>Resets the object's state to zero, first clearing the link to its partner when the state was 2; always returns true. 0x002D5170 in the Xbox version, matched byte for byte with its original.</summary>
+    <title>pure3d::Texture::vfunc_03 (Xbox prototype, 57 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=proto%3A0x00231D90"/>
+    <id>tag:scarface-decomp.pages.dev,2026:proto:0x00231D90</id>
+    <updated>2026-12-05T21:00:56Z</updated>
+    <summary>0x00231D90 in the Xbox prototype version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_002D4F10 (Xbox, 106 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=xb%3A0x002D4F10"/>
-    <id>tag:scarface-decomp.pages.dev,2026:xb:0x002D4F10</id>
-    <updated>2026-12-05T19:32:27Z</updated>
-    <summary>Returns a memory block to its pool's free list for that size, or to the general heap when it is too big, updating usage counts. 0x002D4F10 in the Xbox version, matched byte for byte with its original.</summary>
+    <title>pure3d::Shader::vfunc_03 (Xbox prototype, 57 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=proto%3A0x00212100"/>
+    <id>tag:scarface-decomp.pages.dev,2026:proto:0x00212100</id>
+    <updated>2026-12-05T21:00:55Z</updated>
+    <summary>0x00212100 in the Xbox prototype version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_002D3580 (Xbox, 41 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=xb%3A0x002D3580"/>
-    <id>tag:scarface-decomp.pages.dev,2026:xb:0x002D3580</id>
-    <updated>2026-12-05T19:32:26Z</updated>
-    <summary>Divides the given number by the product of a count from the object's header word and a size looked up by its format bits. 0x002D3580 in the Xbox version, matched byte for byte with its original.</summary>
+    <title>pure3d::DrawableHierarchy::vfunc_03 (PC, 57 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x0069CF10"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x0069CF10</id>
+    <updated>2026-12-05T21:00:55Z</updated>
+    <summary>0x0069CF10 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_002D2CE0 (Xbox, 55 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=xb%3A0x002D2CE0"/>
-    <id>tag:scarface-decomp.pages.dev,2026:xb:0x002D2CE0</id>
-    <updated>2026-12-05T19:32:24Z</updated>
-    <summary>Frees a memory block from a global heap and subtracts its size from that heap's count of bytes in use. 0x002D2CE0 in the Xbox version, matched byte for byte with its original.</summary>
+    <title>pure3d::Texture::vfunc_03 (PC, 57 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x0069C4A0"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x0069C4A0</id>
+    <updated>2026-12-05T21:00:55Z</updated>
+    <summary>0x0069C4A0 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>audio::LayerTemplate::vfunc_06 (PC, 45 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x006F0400"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x006F0400</id>
-    <updated>2026-12-05T19:32:23Z</updated>
-    <summary>0x006F0400 in the PC version, matched byte for byte with its original.</summary>
+    <title>pure3d::Shader::vfunc_03 (PC, 57 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x0067EB70"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x0067EB70</id>
+    <updated>2026-12-05T20:59:52Z</updated>
+    <summary>0x0067EB70 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>audio::LayerTemplate::vfunc_06 (Xbox, 45 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=xb%3A0x002D1CF0"/>
-    <id>tag:scarface-decomp.pages.dev,2026:xb:0x002D1CF0</id>
-    <updated>2026-12-05T19:32:22Z</updated>
-    <summary>Loads the audio layer template's data, then stores the name key of its name string. 0x002D1CF0 in the Xbox version, matched byte for byte with its original.</summary>
+    <title>pure3d::pddiStack&lt;pure3d::pddiStencilState&gt;::vfunc_00 (PC, 43 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x0065A9D0"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x0065A9D0</id>
+    <updated>2026-12-05T20:56:29Z</updated>
+    <summary>0x0065A9D0 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_006ED500 (PC, 75 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x006ED500"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x006ED500</id>
-    <updated>2026-12-05T19:32:21Z</updated>
-    <summary>0x006ED500 in the PC version, matched byte for byte with its original.</summary>
+    <title>pure3d::pddiStack&lt;pure3d::pddiFogState&gt;::vfunc_00 (PC, 43 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x0065A930"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x0065A930</id>
+    <updated>2026-12-05T20:56:29Z</updated>
+    <summary>0x0065A930 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_002CFAA0 (Xbox, 75 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=xb%3A0x002CFAA0"/>
-    <id>tag:scarface-decomp.pages.dev,2026:xb:0x002CFAA0</id>
-    <updated>2026-12-05T19:32:20Z</updated>
-    <summary>Reads a string from the given source, stores its name key in the output and returns whether the read succeeded. 0x002CFAA0 in the Xbox version, matched byte for byte with its original.</summary>
+    <title>pure3d::pddiStack&lt;pure3d::pddiLightingState&gt;::vfunc_00 (PC, 43 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x0065A890"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x0065A890</id>
+    <updated>2026-12-05T20:56:28Z</updated>
+    <summary>0x0065A890 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>pure3d::d3dContext::vfunc_122 (Xbox, 260 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=xb%3A0x0029F050"/>
-    <id>tag:scarface-decomp.pages.dev,2026:xb:0x0029F050</id>
-    <updated>2026-12-05T19:32:19Z</updated>
-    <summary>Creates the graphics context's five resource pools, each with four entries, and stores where each pool's data ends. 0x0029F050 in the Xbox version, matched byte for byte with its original.</summary>
+    <title>pure3d::pddiStack&lt;pure3d::pddiRenderState&gt;::vfunc_00 (PC, 43 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x0065A770"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x0065A770</id>
+    <updated>2026-12-05T20:56:28Z</updated>
+    <summary>0x0065A770 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_00278690 (Xbox, 37 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=xb%3A0x00278690"/>
-    <id>tag:scarface-decomp.pages.dev,2026:xb:0x00278690</id>
-    <updated>2026-12-05T19:32:17Z</updated>
-    <summary>Counts one fewer user and, at zero, frees a global buffer and clears it. 0x00278690 in the Xbox version, matched byte for byte with its original.</summary>
+    <title>pure3d::pddiStack&lt;pure3d::pddiViewState&gt;::vfunc_00 (PC, 43 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x0065A6D0"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x0065A6D0</id>
+    <updated>2026-12-05T20:56:28Z</updated>
+    <summary>0x0065A6D0 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_002565D0 (Xbox, 129 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=xb%3A0x002565D0"/>
-    <id>tag:scarface-decomp.pages.dev,2026:xb:0x002565D0</id>
-    <updated>2026-12-05T19:32:16Z</updated>
-    <summary>Sets the graphics device to a fixed set of default states and stores one value read from it. 0x002565D0 in the Xbox version, matched byte for byte with its original.</summary>
+    <title>pure3d::pddiStack&lt;math::Matrix&gt;::vfunc_00 (PC, 43 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00659EF0"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00659EF0</id>
+    <updated>2026-12-05T20:55:14Z</updated>
+    <summary>0x00659EF0 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_002427B0 (Xbox, 41 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=xb%3A0x002427B0"/>
-    <id>tag:scarface-decomp.pages.dev,2026:xb:0x002427B0</id>
-    <updated>2026-12-05T19:32:14Z</updated>
-    <summary>Shuts down and releases a global object, if it exists, and clears the pointer to it. 0x002427B0 in the Xbox version, matched byte for byte with its original.</summary>
+    <title>sub_0059F120 (PC, 106 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x0059F120"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x0059F120</id>
+    <updated>2026-12-05T20:52:37Z</updated>
+    <summary>0x0059F120 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_006DBEA0 (PC, 41 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x006DBEA0"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x006DBEA0</id>
-    <updated>2026-12-05T19:32:14Z</updated>
-    <summary>0x006DBEA0 in the PC version, matched byte for byte with its original.</summary>
+    <title>sub_0055E3E0 (PC, 156 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x0055E3E0"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x0055E3E0</id>
+    <updated>2026-12-05T20:48:55Z</updated>
+    <summary>0x0055E3E0 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_00241A30 (Xbox, 156 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=xb%3A0x00241A30"/>
-    <id>tag:scarface-decomp.pages.dev,2026:xb:0x00241A30</id>
-    <updated>2026-12-05T19:32:12Z</updated>
-    <summary>Sorts the object's linked list with the given compare function, using a shared buffer, and relinks it in order. 0x00241A30 in the Xbox version, matched byte for byte with its original.</summary>
+    <title>sub_0053DAE0 (PC, 197 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x0053DAE0"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x0053DAE0</id>
+    <updated>2026-12-05T20:45:09Z</updated>
+    <summary>0x0053DAE0 in the PC version, matched byte for byte with its original.</summary>
   </entry>
   <entry>
-    <title>sub_002411C0 (Xbox, 154 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=xb%3A0x002411C0"/>
-    <id>tag:scarface-decomp.pages.dev,2026:xb:0x002411C0</id>
-    <updated>2026-12-05T19:32:11Z</updated>
-    <summary>Repeatedly finds the item stored under the given name (ignoring a leading dot) and releases it once per count, until none remain. 0x002411C0 in the Xbox version, matched byte for byte with its original.</summary>
+    <title>sub_0046DC10 (PC, 99 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x0046DC10"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x0046DC10</id>
+    <updated>2026-12-05T20:41:13Z</updated>
+    <summary>0x0046DC10 in the PC version, matched byte for byte with its original.</summary>
   </entry>
 </feed>

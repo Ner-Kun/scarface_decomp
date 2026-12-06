@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — April 2006 prototype game.xbe, engine/GlobalFunctions.cpp (7956 verified)
+// SCARFACE: THE WORLD IS YOURS — April 2006 prototype game.xbe, engine/GlobalFunctions.cpp (7959 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 7,956 of 15,072 functions matched (52.79%). NOT COMPLETE YET.
-// The 7,116 still to do are listed in their place in Original_Binary_Order_Proto.cpp as "// [TODO] address name (size)"
+// PROGRESS: 7,959 of 15,072 functions matched (52.81%). NOT COMPLETE YET.
+// The 7,113 still to do are listed in their place in Original_Binary_Order_Proto.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -138939,6 +138939,33 @@ void __cdecl sub_001DA9B0(int a1, int a2, int a3)
 }
 
 // ============================================================================
+// [VERIFIED] sub_001DAA00 (0x001DAA00, 35 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_006358D0 (PC 0x006358D0), which was matched first;
+// its addresses and names were swapped for this function's.
+// sub_001DAA00 (PC 0x001DAA00, 35 bytes)
+// Null-checks the object returned by the owner's getter, then forwards to that object's bool query.
+
+struct Inner
+{
+    bool sub_001DB7D0();
+};
+
+struct Object
+{
+    Inner* sub_001DB8F0();
+};
+
+bool __cdecl sub_001DAA00(Object* owner)
+{
+    if (owner->sub_001DB8F0()) {
+        return owner->sub_001DB8F0()->sub_001DB7D0();
+    }
+    return false;
+}
+
+// ============================================================================
 // [VERIFIED] sub_001DAA30 (0x001DAA30, 46 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
 // ============================================================================
@@ -138975,6 +139002,60 @@ void __cdecl VehicleObject_SetSirenEnabled(Class_00217470_00216030* object, int 
     }
 }
 
+}
+
+// ============================================================================
+// [VERIFIED] sub_001DAD30 (0x001DAD30, 35 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_006358D0 (PC 0x006358D0), which was matched first;
+// its addresses and names were swapped for this function's.
+// sub_001DAD30 (PC 0x001DAD30, 35 bytes)
+// Null-checks the object returned by the owner's getter, then forwards to that object's bool query.
+
+struct Inner
+{
+    bool sub_001DE010();
+};
+
+struct Object
+{
+    Inner* sub_001DB8F0();
+};
+
+bool __cdecl sub_001DAD30(Object* owner)
+{
+    if (owner->sub_001DB8F0()) {
+        return owner->sub_001DB8F0()->sub_001DE010();
+    }
+    return false;
+}
+
+// ============================================================================
+// [VERIFIED] sub_001DAD60 (0x001DAD60, 35 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_006358D0 (PC 0x006358D0), which was matched first;
+// its addresses and names were swapped for this function's.
+// sub_001DAD60 (PC 0x001DAD60, 35 bytes)
+// Null-checks the object returned by the owner's getter, then forwards to that object's bool query.
+
+struct Inner
+{
+    bool sub_001DB850();
+};
+
+struct Object
+{
+    Inner* sub_001DB8F0();
+};
+
+bool __cdecl sub_001DAD60(Object* owner)
+{
+    if (owner->sub_001DB8F0()) {
+        return owner->sub_001DB8F0()->sub_001DB850();
+    }
+    return false;
 }
 
 // ============================================================================

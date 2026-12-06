@@ -48032,6 +48032,81 @@
       "decorated": "??0PointCamera@pure3d@@QAE@XZ",
       "by": "the game's run-time type information, read by the implementer and checked in the code",
       "why": "It calls pure3d::Camera's constructor (0x28C320), stores the vtable 0x3D6284 (pure3d::PointCamera), sets position and target to the origin and up to (0, 1, 0), takes no arguments and returns this: the default constructor."
+    },
+    "pc:0x0053DA10": {
+      "name": "AddItemToCurrentGroup",
+      "by": "RRutherrfordd (Founder)",
+      "why": "it allocates a new Item from `arg`, stores it in the next free slot of the item array, and records that slot index as the current group's first item if the group had none (-1). (suggested by claude-fable-5-2)"
+    },
+    "pc:0x0059C400": {
+      "name": "Class_sub_0059C400::Class_sub_0059C400",
+      "by": "RRutherrfordd (Founder)",
+      "why": "It calls the base constructor at 0x00444D00, stores the vtable 0x0074C79C, constructs the member at +0x24 and returns this, so it is this class's constructor. (suggested by claude-fable-5-2)"
+    },
+    "pc:0x006A1830": {
+      "name": "pure3d::VertexAnimController::ScalarDeletingDestructor",
+      "by": "RRutherrfordd (Founder)",
+      "why": "it stores the class's own vtable, releases the +0x34 reference, calls the base destructor, frees `this` only when bit 0 of the argument is set, and returns `this`. (suggested by claude-fable-5-2)"
+    },
+    "pc:0x0041CE60": {
+      "name": "RegisterCallbackEntries",
+      "by": "RRutherrfordd (Founder)",
+      "why": "when the counter DAT_007FD58C is zero it allocates three named entries, each holding a function pointer, passes them as an array of 3 to sub_006436B0 with DAT_007FD588, then increments the counter. (suggested by claude-fable-5-2)"
+    },
+    "pc:0x0053DAE0": {
+      "name": "AllocateNextSlot",
+      "by": "RRutherrfordd (Founder)",
+      "why": "it takes the slot at m_slotCount (limit 60), increments the count, and stores a newly allocated 8-byte object in that slot (suggested by claude-fable-5-2)"
+    },
+    "pc:0x0055E3E0": {
+      "name": "LookedUpFloatDiffersFromBothReferences",
+      "by": "RRutherrfordd (Founder)",
+      "why": "it fetches a float from the object using a once-computed id and returns true only when that float equals neither DAT_00746D84 nor DAT_0072F994 (suggested by claude-fable-5-2)"
+    },
+    "pc:0x0067EB70": {
+      "name": "pure3d::Shader::ScalarDeletingDestructor",
+      "by": "RRutherrfordd (Founder)",
+      "why": "it sets the Shader vtable, releases m_Shader, runs the base teardown, deletes `this` when flag bit 0 is set and returns `this`, and the Xbox twin's symbol is `??_GShader@pure3d@@UAEPAXI@Z`. (suggested by claude-fable-5-2)"
+    },
+    "pc:0x0041BA50": {
+      "name": "RegisterCallbackOnFirstUse",
+      "by": "RRutherrfordd (Founder)",
+      "why": "when the counter DAT_007FD54C is zero it allocates a callback object holding sub_004E6DA0 and passes it to sub_006436B0 with the global DAT_007FD548, then increments the counter on every call (suggested by claude-fable-5-2)"
+    },
+    "pc:0x0041F410": {
+      "name": "InitCallbackEntriesRefCounted",
+      "by": "RRutherrfordd (Founder)",
+      "why": "it builds four name-plus-callback entries and passes them to sub_006436B0 only when the counter DAT_007FD6AC is zero, then always increments that counter. (suggested by claude-fable-5-2)"
+    },
+    "pc:0x0043A660": {
+      "name": "Constructor",
+      "by": "RRutherrfordd (Founder)",
+      "why": "it runs the ScriptObject(int, int) base constructor on `this`, stores a constant table address at +0x00 (the vtable slot), initialises two fields and returns `this`. (suggested by claude-fable-5-2)"
+    },
+    "pc:0x004A1840": {
+      "name": "ConstructCopyInPlace",
+      "by": "RRutherrfordd (Founder)",
+      "why": "the body is a single placement new-expression that copy-constructs `source` into the raw storage at `destination` (suggested by claude-fable-5-2)"
+    },
+    "pc:0x00518E30": {
+      "name": "GetInstance",
+      "by": "RRutherrfordd (Founder)",
+      "why": "the body only constructs a function-local static object on first call (guard flag, constructor, atexit destructor) and returns its address (suggested by claude-fable-5-2)"
+    },
+    "pc:0x006358D0": {
+      "name": "InnerQueryOrFalse",
+      "by": "RRutherrfordd (Founder)",
+      "why": "it null-checks the Inner pointer returned by the owner's getter, then tail-calls that Inner's bool method, returning false (`xor al, al`) when the pointer is null (suggested by claude-fable-5-2)"
+    },
+    "pc:0x0066EFF0": {
+      "name": "pure3d::AnimationLoader::ScalarDeletingDestructor",
+      "by": "RRutherrfordd (Founder)",
+      "why": "it installs the class's own table, releases the held object, drops back to the base table, frees `this` when flag bit 0 is set and returns `this`, and the matched Xbox twin is the symbol `??_GAnimationLoader@pure3d@@UAEPAXI@Z`. (suggested by claude-fable-5-2)"
+    },
+    "pc:0x00670720": {
+      "name": "Destructor",
+      "by": "RRutherrfordd (Founder)",
+      "why": "it stamps three vtable pointers in a row (0x769268, 0x76923C, 0x76922C) into `[this]`, freeing or releasing members between each one, which is the shape of an inlined derived-to-base destructor chain. (suggested by claude-fable-5-2)"
     }
   },
   "members": {

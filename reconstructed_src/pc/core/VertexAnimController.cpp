@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, core/VertexAnimController.cpp (1 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, core/VertexAnimController.cpp (2 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 1 of 5 functions matched (20.00%). NOT COMPLETE YET.
-// The 4 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 2 of 5 functions matched (40.00%). NOT COMPLETE YET.
+// The 3 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -64,6 +64,84 @@ int VertexAnimController::vfunc_05()
         return r_esi;
     }
     return 0;
+}
+
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::VertexAnimController::vfunc_03 (0x006A1830, 57 B)
+// By: RRutherrfordd (Founder) | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// pure3d::VertexAnimController::vfunc_03 (PC 0x006A1830, 57 bytes)
+// Scalar deleting destructor: releases the ref-counted object at +0x34, runs the base
+// destructor, and frees the memory when bit 0 of the flags is set.
+
+// Interface of the object held at +0x34. Slot 0 is called when a second holder takes
+// the pointer (vfunc_05, vfunc_07) and slot 1 when a holder drops it (here), hence
+// AddRef / Release.
+struct RefCounted
+{
+    virtual void AddRef();
+    virtual void Release();
+};
+
+// Releases a ref-counted pointer and clears it.
+template <class T>
+inline void ReleaseAndClear(T*& ptr)
+{
+    if (ptr) {
+        ptr->Release();
+        ptr = 0;
+    }
+}
+
+// Vtable of VertexAnimController: stored into the object's first word here and in
+// vfunc_05 right after the new copy is constructed. Name kept (address-checked).
+extern "C" char DAT_0076B86C[];
+
+// Frees the object's memory; called only when the delete flag is set. Name kept
+// (address-checked).
+extern "C" void __cdecl sub_006E9810(int);
+
+namespace pure3d {
+
+class VertexAnimController
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual VertexAnimController* vfunc_03(int flags);
+
+    // Base-class teardown: called on this after the derived part is released.
+    // Name kept (address-checked).
+    void sub_0066A7C0();
+
+    char m_pad04[0x30];
+
+    // +0x34: ref-counted object this controller holds a reference to. Named for what
+    // the code does with it: Release()d and cleared here, AddRef()ed when copied in
+    // vfunc_05 and when replaced in vfunc_07. What kind of object it is isn't shown.
+    RefCounted* m_OwnedRef; // +0x34
+};
+
+VertexAnimController* VertexAnimController::vfunc_03(int flags)
+{
+    // Reset the vtable pointer to this class's vtable (the vptr is implicit, so it
+    // can only be written through the raw first word).
+    *(int*)this = (int)DAT_0076B86C;
+
+    // Drop our reference to the held object.
+    ReleaseAndClear(m_OwnedRef);
+
+    // Run the base-class destructor.
+    sub_0066A7C0();
+
+    // Bit 0 of the flags: the object was heap-allocated and must be freed.
+    if (flags & 1) {
+        sub_006E9810((int)this);
+    }
+    return this;
 }
 
 }
