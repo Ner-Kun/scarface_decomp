@@ -2164,6 +2164,11 @@
     "va": "0x002DF9FE",
     "kind": "nonstart",
     "why": "exception-handling stub: mov eax, FuncInfo; jmp __CxxFrameHandler (compiler-made)"
+   },
+   {
+    "va": "0x002F003C",
+    "kind": "nonstart",
+    "why": "The last two bytes (pop ecx; ret) of the static initializer at 0x002F0010, which pushes 0x002F7E00 and calls atexit (0x002C8EB3) just before. A data word equal to this address was read as slot 0 of M16MortarWeaponStateProp's vtable; no function can start with pop ecx; ret."
    }
   ],
   "pc": [

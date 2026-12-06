@@ -615,6 +615,7 @@ def load_tasks() -> None:
         tasks += done
     verified = set(REGISTRY["entries"])
     tasks = drop_non_code(tasks, verified)
+    tasks = drop_listed_nonstarts(tasks, verified)
     if any("lookalikes" not in t for t in tasks if "fva_int" in t):
         images = {b: image_for(b) for b in BIN_ORDER if image_for(b)}
         if images:
@@ -676,6 +677,30 @@ def load_tasks() -> None:
             t["status"] = "UNCLAIMED"
         if t["status"] == "PARTIAL" and not t.get("best_matched_bytes"):
             t["status"] = "UNCLAIMED"
+
+
+def drop_listed_nonstarts(tasks: List[dict], verified: set) -> List[dict]:
+    """Starts reports/queue_exclusions.json lists as not function starts leave a queue built before they were
+    listed, unless matched. The function they were cut off from gets its bytes back when it ends right there."""
+    kept = RO.drop_excluded(tasks, REPORTS_DIR)
+    if kept is None or len(kept) == len(tasks):
+        return tasks
+    ids = {id(t) for t in kept}
+    gone = [t for t in tasks if id(t) not in ids]
+    back = [t for t in gone if f"{t.get('bin')}:0x{t.get('fva_int', 0):08X}" in verified]
+    by_end = {(t.get("bin"), t["fva_int"] + int(t.get("size") or 0)): t for t in kept if "fva_int" in t}
+    from queue_builder import tier
+    for t in gone:
+        if t in back:
+            continue
+        prev = by_end.get((t.get("bin"), t.get("fva_int")))
+        if prev and f"{prev['bin']}:0x{prev['fva_int']:08X}" not in verified:
+            n = int(prev["size"]) + int(t.get("size") or 0)
+            prev["hint"] = re.sub(r"\b%d bytes" % int(prev["size"]), f"{n} bytes", prev.get("hint", ""))
+            prev["size"] = n
+            prev.update(tier(n))
+    print(f"[*] {len(gone) - len(back):,} listed non-starts taken out of the work queue.")
+    return kept + back
 
 
 def drop_non_code(tasks: List[dict], verified: set) -> List[dict]:
