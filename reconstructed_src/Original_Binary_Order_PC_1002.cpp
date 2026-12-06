@@ -1,8 +1,8 @@
 // ============================================================================
 // SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, every function in address order
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 13,265 of 23,864 functions matched (55.59%). NOT COMPLETE YET.
-// The 10,599 still to do are listed in their place below as "// [TODO] address name (size)"
+// PROGRESS: 13,263 of 23,857 functions matched (55.59%). NOT COMPLETE YET.
+// The 10,594 still to do are listed in their place below as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -90343,7 +90343,6 @@ void __cdecl sub_0049DF70(int a1, int a2, int a3, int a4, int a5)
     ((Object*)a1)->sub_0049D780(a2, a3, a4, a5);
 }
 
-// [TODO] 0x0049DF86 sub_0049DF86 (8 B)
 // [TODO] 0x0049DF90 sub_0049DF90 (76 B)
 // ============================================================================
 // [VERIFIED] content::LoadInventory::DynamicCaster<BoatSound>::vfunc_00 (0x0049DFE0, 30 B)
@@ -188066,7 +188065,6 @@ L_CF:
     ;
 }
 
-// [TODO] 0x005751AE sub_005751AE (130 B)
 // ============================================================================
 // [VERIFIED] sub_00575230 (0x00575230, 36 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -385587,7 +385585,6 @@ Class_0068F1F0* Class_0068F1F0::sub_0068F1F0(int a1, int a2, int a3, int a4)
     return this;
 }
 
-// [TODO] 0x0068F22E sub_0068F22E (92 B)
 // [TODO] 0x0068F290 pure3d::prop::StatePropDataLoader::vfunc_06 (2888 B)
 // [TODO] 0x0068F2E5 sub_0068F2E5 (2803 B)
 // [TODO] 0x0068FDE0 pure3d::ExpressionLoader::vfunc_06 (357 B)
@@ -400699,7 +400696,6 @@ int __cdecl sub_006BF3A0(int a1)
 // libpng 1.2.8, Copyright (c) 1998-2004 Glenn Randers-Pehrson and others. The file is the published one.
 #include "libpng-1.2.8/pngrutil.c"
 
-// [TODO] 0x006BFEB4 sub_006BFEB4 (78 B)
 // ============================================================================
 // [VERIFIED] sub_006C0030 = png_read_filter_row (0x006C0030, 468 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 1 external relocation(s) unchecked
@@ -400716,7 +400712,6 @@ int __cdecl sub_006BF3A0(int a1)
 // libpng 1.2.8, Copyright (c) 1998-2004 Glenn Randers-Pehrson and others. The file is the published one.
 #include "libpng-1.2.8/pngrutil.c"
 
-// [TODO] 0x006C0170 sub_006C0170 (95 B)
 // ============================================================================
 // [VERIFIED] sub_006C0210 = png_read_start_row (0x006C0210, 691 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 9 external relocation(s) unchecked
@@ -407477,18 +407472,6 @@ void __cdecl sub_006DEC90(void)
 
 // [TODO] 0x006DECB0 sub_006DECB0 (118 B)
 // [TODO] 0x006DED30 sub_006DED30 (193 B)
-// ============================================================================
-// [VERIFIED] sub_006DEDF0 (0x006DEDF0, 1 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
-// ============================================================================
-// sub_006DEDF0 (PC 0x006DEDF0, 1 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
-
-void __cdecl sub_006DEDF0(void)
-{
-}
-
 // [TODO] 0x006DEE00 sub_006DEE00 (131 B)
 // [TODO] 0x006DEE90 sub_006DEE90 (94 B)
 // [TODO] 0x006DEEF0 sub_006DEEF0 (94 B)
@@ -451405,20 +451388,6 @@ d3dCharacterShader* d3dCharacterShader::vfunc_03(int a1)
 
 // [TODO] 0x00707980 pure3d::d3dCharacterShader::vfunc_15 (417 B)
 // [TODO] 0x00707B30 sub_00707B30 (593 B)
-// ============================================================================
-// [VERIFIED] sub_00707D80 (0x00707D80, 1 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
-// ============================================================================
-// Same machine code as sub_006DEDF0 (PC 0x006DEDF0), which was matched first;
-// its addresses and names were swapped for this function's.
-// sub_00707D80 (PC 0x00707D80, 1 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
-
-void __cdecl sub_00707D80(void)
-{
-}
-
 // [TODO] 0x00707D90 pure3d::d3dCharacterShader::vfunc_25 (58 B)
 // [TODO] 0x00707DD0 sub_00707DD0 (141 B)
 // [TODO] 0x00707E60 sub_00707E60 (57 B)

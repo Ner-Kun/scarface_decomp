@@ -1,8 +1,8 @@
 // ============================================================================
 // SCARFACE: THE WORLD IS YOURS — April 2006 prototype game.xbe, every function in address order
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 12,764 of 21,832 functions matched (58.46%). NOT COMPLETE YET.
-// The 9,068 still to do are listed in their place below as "// [TODO] address name (size)"
+// PROGRESS: 12,763 of 21,825 functions matched (58.48%). NOT COMPLETE YET.
+// The 9,062 still to do are listed in their place below as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -14415,7 +14415,6 @@ extern "C" void __cdecl sub_000251B0(void)
     return;
 }
 
-// [TODO] 0x000251FD sub_000251FD (68 B)
 // ============================================================================
 // [VERIFIED] sub_00025250 (0x00025250, 5 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -22741,7 +22740,6 @@ int Class_000312A0::sub_000312A0(int a1, int a2)
     return t1;
 }
 
-// [TODO] 0x000312BA sub_000312BA (18 B)
 // [TODO] 0x000312D0 sub_000312D0 (683 B)
 // [TODO] 0x00031580 sub_00031580 (63 B)
 // [TODO] 0x000315C0 sub_000315C0 (95 B)
@@ -230570,7 +230568,6 @@ Class_001A6F40* Class_001A6F40::sub_001A6F40(int a1, int a2)
     return this;
 }
 
-// [TODO] 0x001A6F4F sub_001A6F4F (42 B)
 // ============================================================================
 // [VERIFIED] EnemyCharacterGeneratorSpawnObject::vfunc_00 (0x001A6F80, 6 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -287592,20 +287589,6 @@ int __cdecl sub_001F4558(void)
 
 // [TODO] 0x001F455E sub_001F455E (29 B)
 // [TODO] 0x001F457B sub_001F457B (30 B)
-// ============================================================================
-// [VERIFIED] sub_001F47B0 (0x001F47B0, 3 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
-// ============================================================================
-// Same machine code as sub_000E3560 (0x000E3560), which was matched first;
-// its addresses and names were swapped for this function's.
-// sub_001F47B0 (0x001F47B0, 3 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
-
-void __stdcall sub_001F47B0(int a1, int a2, int a3, int a4)
-{
-}
-
 // [TODO] 0x001F5A53 sub_001F5A53 (1887 B)
 // [TODO] 0x001F61BB sub_001F61BB (19 B)
 // [TODO] 0x001F63AF sub_001F63AF (19 B)
@@ -318143,7 +318126,6 @@ int PolySkin::vfunc_05()
 
 }
 
-// [TODO] 0x00229B35 sub_00229B35 (28 B)
 // ============================================================================
 // [VERIFIED] pure3d::PolySkin::vfunc_28 (0x00229B60, 40 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -363689,7 +363671,6 @@ void* core::FileRequest::vfunc_00(unsigned int flags)
     return this;
 }
 
-// [TODO] 0x0026D27F sub_0026D27F (71 B)
 // ============================================================================
 // [VERIFIED] sub_0026D2D0 (0x0026D2D0, 30 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -438009,7 +437990,6 @@ void __cdecl sub_002E8770(void)
     DAT_0046011C.sub_00065550((int)DAT_004133B4, (int)DAT_004133AC, (int)sub_00196A70, 0, 3, 3);
 }
 
-// [TODO] 0x002E878A sub_002E878A (6 B)
 // ============================================================================
 // [VERIFIED] sub_002E8790 (0x002E8790, 32 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4

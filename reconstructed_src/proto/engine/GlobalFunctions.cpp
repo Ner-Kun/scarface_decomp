@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — April 2006 prototype game.xbe, engine/GlobalFunctions.cpp (7970 verified)
+// SCARFACE: THE WORLD IS YOURS — April 2006 prototype game.xbe, engine/GlobalFunctions.cpp (7969 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 7,970 of 15,072 functions matched (52.88%). NOT COMPLETE YET.
-// The 7,102 still to do are listed in their place in Original_Binary_Order_Proto.cpp as "// [TODO] address name (size)"
+// PROGRESS: 7,969 of 15,065 functions matched (52.90%). NOT COMPLETE YET.
+// The 7,096 still to do are listed in their place in Original_Binary_Order_Proto.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -146726,20 +146726,6 @@ extern "C" int DAT_00497034;
 int __cdecl sub_001F4558(void)
 {
     return DAT_00497034;
-}
-
-// ============================================================================
-// [VERIFIED] sub_001F47B0 (0x001F47B0, 3 B)
-// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
-// ============================================================================
-// Same machine code as sub_000E3560 (0x000E3560), which was matched first;
-// its addresses and names were swapped for this function's.
-// sub_001F47B0 (0x001F47B0, 3 bytes)
-// Starter code written from the disassembly. Names and types are guesses; rename and
-// retype them as you work it out. Calls and globals already use their real addresses.
-
-void __stdcall sub_001F47B0(int a1, int a2, int a3, int a4)
-{
 }
 
 // ============================================================================

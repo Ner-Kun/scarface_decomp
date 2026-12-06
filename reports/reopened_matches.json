@@ -716,6 +716,617 @@
         "tool_used": "gemini-3.8-flash",
         "flags": "/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4"
       }
+    },
+    {
+      "key": "pc:0x006DEDF0",
+      "kind": "nonstart",
+      "why": "Not a function start: the last 1 byte(s) of the function at 0x006DED30, whose code runs straight into them after `add esp, 0x400`. The match was a match of that function's ending.",
+      "was": {
+        "size": 1,
+        "symbol": "sub_006DEDF0",
+        "verified_by": "RRutherrfordd (Founder)",
+        "verified_at": "2026-11-09 07:59:05",
+        "tool_used": "gemini-3.8-flash",
+        "flags": "/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4"
+      }
+    },
+    {
+      "key": "pc:0x00707D80",
+      "kind": "nonstart",
+      "why": "Not a function start: the last 1 byte(s) of the function at 0x00707B30, whose code runs straight into them after `add esp, 0x240`. The match was a match of that function's ending.",
+      "was": {
+        "size": 1,
+        "symbol": "sub_00707D80",
+        "verified_by": "RRutherrfordd (Founder)",
+        "verified_at": "2026-11-09 07:59:05",
+        "tool_used": "gemini-3.8-flash",
+        "flags": "/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4"
+      }
+    },
+    {
+      "key": "xb:0x00011170",
+      "kind": "nonstart",
+      "why": "Not a function start: the last 1 byte(s) of the function at 0x00011010, whose code runs straight into them after `add esp, 0xc0c`. The match was a match of that function's ending.",
+      "was": {
+        "size": 1,
+        "symbol": "sub_00011170",
+        "verified_by": "RRutherrfordd (Founder)",
+        "verified_at": "2026-11-10 23:21:00",
+        "tool_used": "gemini-3.8-flash",
+        "flags": "/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4"
+      }
+    },
+    {
+      "key": "xb:0x000231B0",
+      "kind": "nonstart",
+      "why": "Not a function start: the last 1 byte(s) of the function at 0x000231A0, whose code runs straight into them after `fld dword ptr [0x39d664]`. The match was a match of that function's ending.",
+      "was": {
+        "size": 1,
+        "symbol": "sub_000231B0",
+        "verified_by": "RRutherrfordd (Founder)",
+        "verified_at": "2026-11-10 23:21:23",
+        "tool_used": "gemini-3.8-flash",
+        "flags": "/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4"
+      }
+    },
+    {
+      "key": "xb:0x00023F20",
+      "kind": "nonstart",
+      "why": "Not a function start: the last 1 byte(s) of the function at 0x00023F10, whose code runs straight into them after `mov dword ptr [0x41a6ac], 1`. The match was a match of that function's ending.",
+      "was": {
+        "size": 1,
+        "symbol": "sub_00023F20",
+        "verified_by": "RRutherrfordd (Founder)",
+        "verified_at": "2026-11-10 23:21:28",
+        "tool_used": "gemini-3.8-flash",
+        "flags": "/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4"
+      }
+    },
+    {
+      "key": "xb:0x0002B9F0",
+      "kind": "nonstart",
+      "why": "Not a function start: the last 1 byte(s) of the function at 0x0002B9E0, whose code runs straight into them after `call 0x98670`. The match was a match of that function's ending.",
+      "was": {
+        "size": 1,
+        "symbol": "sub_0002B9F0",
+        "verified_by": "RRutherrfordd (Founder)",
+        "verified_at": "2026-11-10 23:21:34",
+        "tool_used": "gemini-3.8-flash",
+        "flags": "/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4"
+      }
+    },
+    {
+      "key": "xb:0x000356A0",
+      "kind": "nonstart",
+      "why": "Not a function start: the last 1 byte(s) of the function at 0x00035670, whose code runs straight into them after `mov eax, dword ptr [ecx*4 + 0x474b0c]`. The match was a match of that function's ending.",
+      "was": {
+        "size": 1,
+        "symbol": "sub_000356A0",
+        "verified_by": "RRutherrfordd (Founder)",
+        "verified_at": "2026-11-10 23:21:39",
+        "tool_used": "gemini-3.8-flash",
+        "flags": "/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4"
+      }
+    },
+    {
+      "key": "xb:0x00036CD0",
+      "kind": "nonstart",
+      "why": "Not a function start: the last 1 byte(s) of the function at 0x000369C0, whose code runs straight into them after `add esp, 0xb0`. The match was a match of that function's ending.",
+      "was": {
+        "size": 1,
+        "symbol": "sub_00036CD0",
+        "verified_by": "RRutherrfordd (Founder)",
+        "verified_at": "2026-11-10 23:21:44",
+        "tool_used": "gemini-3.8-flash",
+        "flags": "/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4"
+      }
+    },
+    {
+      "key": "xb:0x0003D580",
+      "kind": "nonstart",
+      "why": "Not a function start: the last 1 byte(s) of the function at 0x0003D150, whose code runs straight into them after `add esp, 0x8c`. The match was a match of that function's ending.",
+      "was": {
+        "size": 1,
+        "symbol": "sub_0003D580",
+        "verified_by": "RRutherrfordd (Founder)",
+        "verified_at": "2026-11-10 23:21:49",
+        "tool_used": "gemini-3.8-flash",
+        "flags": "/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4"
+      }
+    },
+    {
+      "key": "xb:0x000476A0",
+      "kind": "nonstart",
+      "why": "Not a function start: the last 1 byte(s) of the function at 0x00047480, whose code runs straight into them after `add esp, 0xac`. The match was a match of that function's ending.",
+      "was": {
+        "size": 1,
+        "symbol": "sub_000476A0",
+        "verified_by": "RRutherrfordd (Founder)",
+        "verified_at": "2026-11-10 23:21:57",
+        "tool_used": "gemini-3.8-flash",
+        "flags": "/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4"
+      }
+    },
+    {
+      "key": "xb:0x00047FE0",
+      "kind": "nonstart",
+      "why": "Not a function start: the last 1 byte(s) of the function at 0x00047FD0, whose code runs straight into them after `call 0x4c330`. The match was a match of that function's ending.",
+      "was": {
+        "size": 1,
+        "symbol": "sub_00047FE0",
+        "verified_by": "RRutherrfordd (Founder)",
+        "verified_at": "2026-11-10 23:22:03",
+        "tool_used": "gemini-3.8-flash",
+        "flags": "/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4"
+      }
+    },
+    {
+      "key": "xb:0x00048010",
+      "kind": "nonstart",
+      "why": "Not a function start: the last 1 byte(s) of the function at 0x00048000, whose code runs straight into them after `call 0x4c370`. The match was a match of that function's ending.",
+      "was": {
+        "size": 1,
+        "symbol": "sub_00048010",
+        "verified_by": "RRutherrfordd (Founder)",
+        "verified_at": "2026-11-10 23:22:09",
+        "tool_used": "gemini-3.8-flash",
+        "flags": "/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4"
+      }
+    },
+    {
+      "key": "xb:0x00048490",
+      "kind": "nonstart",
+      "why": "Not a function start: the last 1 byte(s) of the function at 0x00048480, whose code runs straight into them after `call 0x4c3c0`. The match was a match of that function's ending.",
+      "was": {
+        "size": 1,
+        "symbol": "sub_00048490",
+        "verified_by": "RRutherrfordd (Founder)",
+        "verified_at": "2026-11-10 23:22:14",
+        "tool_used": "gemini-3.8-flash",
+        "flags": "/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4"
+      }
+    },
+    {
+      "key": "xb:0x0004F3F0",
+      "kind": "nonstart",
+      "why": "Not a function start: the last 1 byte(s) of the function at 0x0004ECF0, whose code runs straight into them after `add esp, 0x170`. The match was a match of that function's ending.",
+      "was": {
+        "size": 1,
+        "symbol": "sub_0004F3F0",
+        "verified_by": "RRutherrfordd (Founder)",
+        "verified_at": "2026-11-10 23:22:20",
+        "tool_used": "gemini-3.8-flash",
+        "flags": "/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4"
+      }
+    },
+    {
+      "key": "xb:0x00050020",
+      "kind": "nonstart",
+      "why": "Not a function start: the last 1 byte(s) of the function at 0x0004FFB0, whose code runs straight into them after `add esp, 0x140`. The match was a match of that function's ending.",
+      "was": {
+        "size": 1,
+        "symbol": "sub_00050020",
+        "verified_by": "RRutherrfordd (Founder)",
+        "verified_at": "2026-11-10 23:22:27",
+        "tool_used": "gemini-3.8-flash",
+        "flags": "/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4"
+      }
+    },
+    {
+      "key": "xb:0x00050BB0",
+      "kind": "nonstart",
+      "why": "Not a function start: the last 1 byte(s) of the function at 0x00050BA0, whose code runs straight into them after `mov eax, 1` and jumps to them. The match was a match of that function's ending.",
+      "was": {
+        "size": 1,
+        "symbol": "sub_00050BB0",
+        "verified_by": "RRutherrfordd (Founder)",
+        "verified_at": "2026-11-10 23:22:33",
+        "tool_used": "gemini-3.8-flash",
+        "flags": "/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4"
+      }
+    },
+    {
+      "key": "xb:0x00056610",
+      "kind": "nonstart",
+      "why": "Not a function start: the last 1 byte(s) of the function at 0x00056220, whose code runs straight into them after `add esp, 0xe0`. The match was a match of that function's ending.",
+      "was": {
+        "size": 1,
+        "symbol": "sub_00056610",
+        "verified_by": "RRutherrfordd (Founder)",
+        "verified_at": "2026-11-10 23:22:40",
+        "tool_used": "gemini-3.8-flash",
+        "flags": "/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4"
+      }
+    },
+    {
+      "key": "xb:0x000573D0",
+      "kind": "nonstart",
+      "why": "Not a function start: the last 1 byte(s) of the function at 0x000572D0, whose code runs straight into them after `add esp, 0x80`. The match was a match of that function's ending.",
+      "was": {
+        "size": 1,
+        "symbol": "sub_000573D0",
+        "verified_by": "RRutherrfordd (Founder)",
+        "verified_at": "2026-11-10 23:22:46",
+        "tool_used": "gemini-3.8-flash",
+        "flags": "/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4"
+      }
+    },
+    {
+      "key": "xb:0x0005D860",
+      "kind": "nonstart",
+      "why": "Not a function start: the last 1 byte(s) of the function at 0x0005D850, whose code runs straight into them after `mov eax, 1` and jumps to them. The match was a match of that function's ending.",
+      "was": {
+        "size": 1,
+        "symbol": "sub_0005D860",
+        "verified_by": "RRutherrfordd (Founder)",
+        "verified_at": "2026-11-10 23:22:56",
+        "tool_used": "gemini-3.8-flash",
+        "flags": "/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4"
+      }
+    },
+    {
+      "key": "xb:0x00067BA0",
+      "kind": "nonstart",
+      "why": "Not a function start: the last 1 byte(s) of the function at 0x00067A10, whose code runs straight into them after `add esp, 0x104`. The match was a match of that function's ending.",
+      "was": {
+        "size": 1,
+        "symbol": "sub_00067BA0",
+        "verified_by": "RRutherrfordd (Founder)",
+        "verified_at": "2026-11-10 23:23:16",
+        "tool_used": "gemini-3.8-flash",
+        "flags": "/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4"
+      }
+    },
+    {
+      "key": "xb:0x000721C0",
+      "kind": "nonstart",
+      "why": "Not a function start: the last 1 byte(s) of the function at 0x000721B0, whose code runs straight into them after `add eax, 0x47b370`. The match was a match of that function's ending.",
+      "was": {
+        "size": 1,
+        "symbol": "sub_000721C0",
+        "verified_by": "RRutherrfordd (Founder)",
+        "verified_at": "2026-11-10 23:23:29",
+        "tool_used": "gemini-3.8-flash",
+        "flags": "/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4"
+      }
+    },
+    {
+      "key": "xb:0x000905D0",
+      "kind": "nonstart",
+      "why": "Not a function start: the last 1 byte(s) of the function at 0x000905C0, whose code runs straight into them after `mov eax, dword ptr [eax]`. The match was a match of that function's ending.",
+      "was": {
+        "size": 1,
+        "symbol": "sub_000905D0",
+        "verified_by": "RRutherrfordd (Founder)",
+        "verified_at": "2026-11-10 23:23:44",
+        "tool_used": "gemini-3.8-flash",
+        "flags": "/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4"
+      }
+    },
+    {
+      "key": "xb:0x000D7FE0",
+      "kind": "nonstart",
+      "why": "Not a function start: the last 1 byte(s) of the function at 0x000D7FB0, whose code runs straight into them after `mov dword ptr [0x4875f4], eax` and jumps to them. The match was a match of that function's ending.",
+      "was": {
+        "size": 1,
+        "symbol": "sub_000D7FE0",
+        "verified_by": "RRutherrfordd (Founder)",
+        "verified_at": "2026-11-10 23:24:08",
+        "tool_used": "gemini-3.8-flash",
+        "flags": "/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4"
+      }
+    },
+    {
+      "key": "xb:0x00120E10",
+      "kind": "nonstart",
+      "why": "Not a function start: the last 1 byte(s) of the function at 0x00120E00, whose code runs straight into them after `call 0x1759d0`. The match was a match of that function's ending.",
+      "was": {
+        "size": 1,
+        "symbol": "sub_00120E10",
+        "verified_by": "RRutherrfordd (Founder)",
+        "verified_at": "2026-11-10 23:24:42",
+        "tool_used": "gemini-3.8-flash",
+        "flags": "/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4"
+      }
+    },
+    {
+      "key": "xb:0x00126070",
+      "kind": "nonstart",
+      "why": "Not a function start: the last 1 byte(s) of the function at 0x00126060, whose code runs straight into them after `call dword ptr [eax + 0xd0]`. The match was a match of that function's ending.",
+      "was": {
+        "size": 1,
+        "symbol": "sub_00126070",
+        "verified_by": "RRutherrfordd (Founder)",
+        "verified_at": "2026-11-10 23:24:52",
+        "tool_used": "gemini-3.8-flash",
+        "flags": "/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4"
+      }
+    },
+    {
+      "key": "xb:0x00128A50",
+      "kind": "nonstart",
+      "why": "Not a function start: the last 1 byte(s) of the function at 0x00128A40, whose code runs straight into them after `inc dword ptr [0x489f20]`. The match was a match of that function's ending.",
+      "was": {
+        "size": 1,
+        "symbol": "sub_00128A50",
+        "verified_by": "RRutherrfordd (Founder)",
+        "verified_at": "2026-11-10 23:25:24",
+        "tool_used": "gemini-3.8-flash",
+        "flags": "/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4"
+      }
+    },
+    {
+      "key": "xb:0x001416E0",
+      "kind": "nonstart",
+      "why": "Not a function start: the last 1 byte(s) of the function at 0x001411B0, whose code runs straight into them after `add esp, 0x90`. The match was a match of that function's ending.",
+      "was": {
+        "size": 1,
+        "symbol": "sub_001416E0",
+        "verified_by": "RRutherrfordd (Founder)",
+        "verified_at": "2026-11-10 23:25:34",
+        "tool_used": "gemini-3.8-flash",
+        "flags": "/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4"
+      }
+    },
+    {
+      "key": "xb:0x00192A60",
+      "kind": "nonstart",
+      "why": "Not a function start: the last 1 byte(s) of the function at 0x001929D0, whose code runs straight into them after `add esp, 0x104`. The match was a match of that function's ending.",
+      "was": {
+        "size": 1,
+        "symbol": "sub_00192A60",
+        "verified_by": "RRutherrfordd (Founder)",
+        "verified_at": "2026-11-10 23:25:55",
+        "tool_used": "gemini-3.8-flash",
+        "flags": "/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4"
+      }
+    },
+    {
+      "key": "xb:0x001D12D0",
+      "kind": "nonstart",
+      "why": "Not a function start: the last 1 byte(s) of the function at 0x001D1080, whose code runs straight into them after `add esp, 0x110`. The match was a match of that function's ending.",
+      "was": {
+        "size": 1,
+        "symbol": "sub_001D12D0",
+        "verified_by": "RRutherrfordd (Founder)",
+        "verified_at": "2026-11-10 23:26:18",
+        "tool_used": "gemini-3.8-flash",
+        "flags": "/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4"
+      }
+    },
+    {
+      "key": "xb:0x0021FB70",
+      "kind": "nonstart",
+      "why": "Not a function start: the last 1 byte(s) of the function at 0x0021FB30, whose code runs straight into them after `add esp, 0x80`. The match was a match of that function's ending.",
+      "was": {
+        "size": 1,
+        "symbol": "sub_0021FB70",
+        "verified_by": "RRutherrfordd (Founder)",
+        "verified_at": "2026-11-10 23:27:08",
+        "tool_used": "gemini-3.8-flash",
+        "flags": "/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4"
+      }
+    },
+    {
+      "key": "xb:0x0021FBC0",
+      "kind": "nonstart",
+      "why": "Not a function start: the last 1 byte(s) of the function at 0x0021FB80, whose code runs straight into them after `add esp, 0x80`. The match was a match of that function's ending.",
+      "was": {
+        "size": 1,
+        "symbol": "sub_0021FBC0",
+        "verified_by": "RRutherrfordd (Founder)",
+        "verified_at": "2026-11-10 23:27:26",
+        "tool_used": "gemini-3.8-flash",
+        "flags": "/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4"
+      }
+    },
+    {
+      "key": "xb:0x00246630",
+      "kind": "nonstart",
+      "why": "Not a function start: the last 1 byte(s) of the function at 0x00245D10, whose code runs straight into them after `add esp, 0xb0`. The match was a match of that function's ending.",
+      "was": {
+        "size": 1,
+        "symbol": "sub_00246630",
+        "verified_by": "RRutherrfordd (Founder)",
+        "verified_at": "2026-11-10 23:27:51",
+        "tool_used": "gemini-3.8-flash",
+        "flags": "/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4"
+      }
+    },
+    {
+      "key": "xb:0x002F0AF0",
+      "kind": "nonstart",
+      "why": "Not a function start: the last 1 byte(s) of the function at 0x002F0950, whose code runs straight into them after `add esp, 0x90`. The match was a match of that function's ending.",
+      "was": {
+        "size": 1,
+        "symbol": "sub_002F0AF0",
+        "verified_by": "RRutherrfordd (Founder)",
+        "verified_at": "2026-11-10 23:29:05",
+        "tool_used": "gemini-3.8-flash",
+        "flags": "/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4"
+      }
+    },
+    {
+      "key": "xb:0x00079FC0",
+      "kind": "nonstart",
+      "why": "Not a function start: the last 3 byte(s) of the function at 0x00079B60, whose code runs straight into them after `add esp, 0x90`. The match was a match of that function's ending.",
+      "was": {
+        "size": 3,
+        "symbol": "sub_00079FC0",
+        "verified_by": "RRutherrfordd (Founder)",
+        "verified_at": "2026-11-13 06:25:35",
+        "tool_used": "Claude Opus 5.5",
+        "flags": "/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4"
+      }
+    },
+    {
+      "key": "xb:0x00083950",
+      "kind": "nonstart",
+      "why": "Not a function start: the last 3 byte(s) of the function at 0x00083940, whose code runs straight into them after `call 0x2ce640`. The match was a match of that function's ending.",
+      "was": {
+        "size": 3,
+        "symbol": "sub_00083950",
+        "verified_by": "RRutherrfordd (Founder)",
+        "verified_at": "2026-11-13 06:25:35",
+        "tool_used": "Claude Opus 5.5",
+        "flags": "/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4"
+      }
+    },
+    {
+      "key": "xb:0x00083F50",
+      "kind": "nonstart",
+      "why": "Not a function start: the last 3 byte(s) of the function at 0x00083F40, whose code runs straight into them after `call 0x83f60`. The match was a match of that function's ending.",
+      "was": {
+        "size": 3,
+        "symbol": "sub_00083F50",
+        "verified_by": "RRutherrfordd (Founder)",
+        "verified_at": "2026-11-13 06:25:35",
+        "tool_used": "Claude Opus 5.5",
+        "flags": "/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4"
+      }
+    },
+    {
+      "key": "xb:0x00084070",
+      "kind": "nonstart",
+      "why": "Not a function start: the last 3 byte(s) of the function at 0x00084060, whose code runs straight into them after `call 0x84080`. The match was a match of that function's ending.",
+      "was": {
+        "size": 3,
+        "symbol": "sub_00084070",
+        "verified_by": "RRutherrfordd (Founder)",
+        "verified_at": "2026-11-13 06:25:35",
+        "tool_used": "Claude Opus 5.5",
+        "flags": "/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4"
+      }
+    },
+    {
+      "key": "xb:0x000F1710",
+      "kind": "nonstart",
+      "why": "Not a function start: the last 3 byte(s) of the function at 0x000F1700, whose code runs straight into them after `mov byte ptr [eax + 0x101], 0`. The match was a match of that function's ending.",
+      "was": {
+        "size": 3,
+        "symbol": "sub_000F1710",
+        "verified_by": "RRutherrfordd (Founder)",
+        "verified_at": "2026-11-13 06:25:36",
+        "tool_used": "Claude Opus 5.5",
+        "flags": "/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4"
+      }
+    },
+    {
+      "key": "xb:0x001EA730",
+      "kind": "nonstart",
+      "why": "Not a function start: the last 3 byte(s) of the function at 0x001EA5F0, whose code runs straight into them after `add esp, 0x208`. The match was a match of that function's ending.",
+      "was": {
+        "size": 3,
+        "symbol": "sub_001EA730",
+        "verified_by": "RRutherrfordd (Founder)",
+        "verified_at": "2026-11-13 06:25:37",
+        "tool_used": "Claude Opus 5.5",
+        "flags": "/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4"
+      }
+    },
+    {
+      "key": "xb:0x001F4CB0",
+      "kind": "nonstart",
+      "why": "Not a function start: the last 3 byte(s) of the function at 0x001F4C70, whose code runs straight into them after `add esp, 0x80`. The match was a match of that function's ending.",
+      "was": {
+        "size": 3,
+        "symbol": "sub_001F4CB0",
+        "verified_by": "RRutherrfordd (Founder)",
+        "verified_at": "2026-11-13 06:25:37",
+        "tool_used": "Claude Opus 5.5",
+        "flags": "/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4"
+      }
+    },
+    {
+      "key": "xb:0x00119470",
+      "kind": "nonstart",
+      "why": "Not a function start: the last 3 byte(s) of the function at 0x00118DE0, whose code runs straight into them after `add esp, 0x98`. The match was a match of that function's ending.",
+      "was": {
+        "size": 3,
+        "symbol": "sub_00119470",
+        "verified_by": "RRutherrfordd (Founder)",
+        "verified_at": "2026-11-13 06:28:52",
+        "tool_used": "Claude Opus 5.5",
+        "flags": "/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4"
+      }
+    },
+    {
+      "key": "xb:0x00223C10",
+      "kind": "nonstart",
+      "why": "Not a function start: the last 3 byte(s) of the function at 0x00223BF0, whose code runs straight into them after `call 0x2a9290`. The match was a match of that function's ending.",
+      "was": {
+        "size": 3,
+        "symbol": "sub_00223C10",
+        "verified_by": "RRutherrfordd (Founder)",
+        "verified_at": "2026-11-13 06:33:12",
+        "tool_used": "Claude Opus 5.5",
+        "flags": "/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4"
+      }
+    },
+    {
+      "key": "xb:0x000E3560",
+      "kind": "nonstart",
+      "why": "Not a function start: the last 3 byte(s) of the function at 0x000E3250, whose code runs straight into them after `add esp, 0xb0`. The match was a match of that function's ending.",
+      "was": {
+        "size": 3,
+        "symbol": "sub_000E3560",
+        "verified_by": "RRutherrfordd (Founder)",
+        "verified_at": "2026-11-13 06:36:06",
+        "tool_used": "Claude Opus 5.5",
+        "flags": "/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4"
+      }
+    },
+    {
+      "key": "xb:0x0014CB70",
+      "kind": "nonstart",
+      "why": "Not a function start: the last 3 byte(s) of the function at 0x0014CA50, whose code runs straight into them after `add esp, 0x118`. The match was a match of that function's ending.",
+      "was": {
+        "size": 3,
+        "symbol": "sub_0014CB70",
+        "verified_by": "RRutherrfordd (Founder)",
+        "verified_at": "2026-11-13 06:36:06",
+        "tool_used": "Claude Opus 5.5",
+        "flags": "/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4"
+      }
+    },
+    {
+      "key": "xb:0x00236D36",
+      "kind": "nonstart",
+      "why": "Not a function start: the last 3 byte(s) of the function at 0x00236ADE, whose code runs straight into them after `leave `. The match was a match of that function's ending.",
+      "was": {
+        "size": 3,
+        "symbol": "sub_00236D36",
+        "verified_by": "RRutherrfordd (Founder)",
+        "verified_at": "2026-11-13 06:36:06",
+        "tool_used": "Claude Opus 5.5",
+        "flags": "/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4"
+      }
+    },
+    {
+      "key": "proto:0x001F47B0",
+      "kind": "nonstart",
+      "why": "Not a function start: the last 3 byte(s) of the function at 0x001F457B, whose code runs straight into them after `leave `. The match was a match of that function's ending.",
+      "was": {
+        "size": 3,
+        "symbol": "sub_001F47B0",
+        "verified_by": "RRutherrfordd (Founder)",
+        "verified_at": "2026-11-13 06:36:07",
+        "tool_used": "Claude Opus 5.5",
+        "flags": "/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4"
+      }
+    },
+    {
+      "key": "xb:0x00075970",
+      "kind": "nonstart",
+      "why": "Not a function start: the last 6 byte(s) of the function at 0x00075940, whose code runs straight into them after `mov byte ptr [0x47d9f8], cl`. The match was a match of that function's ending.",
+      "was": {
+        "size": 6,
+        "symbol": "sub_00075970",
+        "verified_by": "RRutherrfordd (Founder)",
+        "verified_at": "2026-11-13 07:00:39",
+        "tool_used": "Claude Opus 5.5",
+        "flags": "/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4"
+      }
     }
   ]
 }
