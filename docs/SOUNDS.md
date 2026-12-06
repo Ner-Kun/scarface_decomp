@@ -176,7 +176,7 @@ Every sound entity in the scripts decodes completely (718 of 718, no byte left o
 
 ### Cars
 
-Top speed and reverse speed in the game's units; clutch points are the share of top speed where the engine note drops a gear (-1: no such gear); pitch is the engine's lowest to highest pitch when loaded.
+Columns are the CarSound attributes `mForwardMaxSpeed`, `mReverseMaxSpeed`, `mForwardClutchSpeed0`–`4` (values of -1 left out; they look like shares of top speed where the engine note changes gear), `mForwardUnloadedLoadedEnginePitchMin`–`Max` and `mUnloadedTrack`.
 
 | Car | Top speed | Reverse | Clutch speeds | Pitch | Unloaded track |
 |---|---|---|---|---|---|
