@@ -21,6 +21,8 @@ can record a function as verified. Every request that changes something needs th
 | decomp.me target | `GET /api/decompme?id=<id>` | `obj_b64` (COFF target), `fields` for `POST https://decomp.me/api/scratch`, `existing_url` |
 | Remember a scratch | `POST /api/decompme {"id", "slug"}` | or `{"id", "create": true}` to have the portal create it |
 
+An MCP client can use all of this as typed tools instead: `portal/mcp_server.py` ([MCP.md](MCP.md)).
+
 Without the portal, `python portal/verify.py file.cpp --va 0x... --bin pc|xb --show-diff` applies the same
 rules but records nothing.
 

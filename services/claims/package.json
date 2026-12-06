@@ -1,0 +1,10 @@
+{
+  "name": "scarface-claims",
+  "private": true,
+  "type": "module",
+  "description": "The shared claim list for the Scarface decomp portal (a Cloudflare Worker with D1).",
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "deploy": "wrangler deploy"
+  }
+}

@@ -56,3 +56,7 @@ work/
 build/
 # A contributor's own licensed copy of the PS2 compiler (not ours to ship)
 portal/tools/mwcps2/
+
+# The claim service (services/claims): its packages and wrangler state
+services/claims/node_modules/
+services/claims/.wrangler/

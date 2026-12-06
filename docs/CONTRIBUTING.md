@@ -25,6 +25,9 @@ may come from and how AI tools may be used.
    the April 2006 prototype and the PS2 game are on **Other versions**, the same page with their own lists. New here? Choose **Good first functions** above the list: small
    ones with a head start (a look-alike already matched, matched before, or named), with the reason shown.
    **Described by the specs** lists the ones whose job is already written down in `docs/cleanroom`.
+   Claims are checked with everyone else's on the shared claim list ([services/claims](../services/claims/README.md)),
+   so nobody works on a function someone else holds: those show as claimed "(elsewhere)". Working with an AI
+   agent? [MCP.md](MCP.md) sets up the portal as tools for it.
    A claim is a timed lease, from 15 minutes for tiny functions to
    2 hours for large ones; only you can submit or cancel it while it lasts.
 4. **Write the C++** in the editor. It starts with C++ written from the function's own machine code,
