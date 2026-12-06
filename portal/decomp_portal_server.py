@@ -871,8 +871,12 @@ def in_default_queue(t: dict) -> bool:
 
 def counterpart_starter(t: dict) -> Tuple[str, str]:
     """When the same method is already matched in another build but its code differs here, its C++ is
-    still the best place to start: (code, id it came from) or ("", "")."""
-    for m in counterparts(t):
+    still the best place to start: (code, id it came from) or ("", ""). The nearest build's match is used
+    first: the Xbox game's for the prototype, the PC and the PS2 (the same compiler setup as the prototype,
+    and the PC's twin pairing), the prototype's for the Xbox game."""
+    near = {"proto": ("xb", "pc"), "pc": ("xb", "proto"), "xb": ("proto", "pc")}.get(t["bin"], ("xb", "proto", "pc"))
+    rank = lambda m: near.index(m["bin"]) if m["bin"] in near else len(near)  # noqa: E731
+    for m in sorted(counterparts(t), key=rank):
         e = REGISTRY["entries"].get(task_key(m)) if m["status"] == "VERIFIED" else None
         if e and (e.get("code") or "").strip():
             head = (f"// {t['symbol']} is already matched in {BUILD_NAMES.get(m['bin'], m['bin'])} ({m['va']}); this is\n"

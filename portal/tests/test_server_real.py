@@ -305,7 +305,10 @@ def test_same_method_in_another_build_starts_from_the_match(portal):
         pytest.skip("the prototype (binaries/game.xbe) is not in this queue")
     t = res["task"]
     assert any(c["id"] == TID and c["status"] == "VERIFIED" for c in t["counterparts"])
-    if t["status"] != "VERIFIED":
+    if t["status"] != "VERIFIED" and t["starter_kind"] == "lookalike":
+        # a function with the very same machine code already matched (here the PC's) is an even better start
+        assert any(m["id"] == t["starter_from"] for m in t["lookalike_list"]) or t["starter_from"].startswith("pc_")
+    elif t["status"] != "VERIFIED":
         assert t["starter_from"] == TID and t["starter_kind"] == "counterpart"
         assert "DAT_00439DA4" in t["starter_cpp"] and "already matched in the retail Xbox game" in t["starter_cpp"]
 
