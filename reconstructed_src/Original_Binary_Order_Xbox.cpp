@@ -1,8 +1,8 @@
 // ============================================================================
 // SCARFACE: THE WORLD IS YOURS — Retail Xbox default.xbe, every function in address order
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 13,793 of 22,216 functions matched (62.09%). NOT COMPLETE YET.
-// The 8,423 still to do are listed in their place below as "// [TODO] address name (size)"
+// PROGRESS: 13,793 of 22,203 functions matched (62.12%). NOT COMPLETE YET.
+// The 8,410 still to do are listed in their place below as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -68085,7 +68085,6 @@ L_37:
 // [TODO] 0x000911B0 sub_000911B0 (81 B)
 // [TODO] 0x00091210 sub_00091210 (110 B)
 // [TODO] 0x00091280 sub_00091280 (154 B)
-// [TODO] 0x00091290 sub_00091290 (138 B)
 // [TODO] 0x00091320 sub_00091320 (210 B)
 // [TODO] 0x00091400 sub_00091400 (125 B)
 // [TODO] 0x00091480 sub_00091480 (807 B)
@@ -125968,7 +125967,6 @@ L_31:
 // [TODO] 0x000F6BE0 sub_000F6BE0 (91 B)
 // [TODO] 0x000F6C40 sub_000F6C40 (757 B)
 // [TODO] 0x000F6F40 sub_000F6F40 (1033 B)
-// [TODO] 0x000F734B WakeObject::vfunc_02 (377 B)
 // [TODO] 0x000F74D0 sub_000F74D0 (454 B)
 // [TODO] 0x000F76A0 sub_000F76A0 (2577 B)
 // [TODO] 0x000F80C0 sub_000F80C0 (1181 B)
@@ -295242,7 +295240,6 @@ template <> void ConcreteClassRep<RandomWaterObjectTemplate>::vfunc_02()
 }
 
 // [TODO] 0x002026E0 sub_002026E0 (3230 B)
-// [TODO] 0x00203380 WakeObject::vfunc_01 (2137 B)
 // ============================================================================
 // [VERIFIED] sub_00203BE0 (0x00203BE0, 166 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
@@ -356493,7 +356490,6 @@ Class_00258320* Class_00258320::sub_00258320()
 }
 
 // [TODO] 0x00258340 pure3d::ShadowMeshLoader::vfunc_06 (1657 B)
-// [TODO] 0x002584DF sub_002584DF (1196 B)
 // ============================================================================
 // [VERIFIED] sub_002589C0 (0x002589C0, 27 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -357090,7 +357086,6 @@ void __stdcall sub_0025AAE0(int a1, int a2)
 // [TODO] 0x0025AB10 sub_0025AB10 (105 B)
 // [TODO] 0x0025AB80 sub_0025AB80 (182 B)
 // [TODO] 0x0025AC40 sub_0025AC40 (297 B)
-// [TODO] 0x0025AD10 sub_0025AD10 (89 B)
 // ============================================================================
 // [VERIFIED] sub_0025AD70 (0x0025AD70, 90 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
@@ -448421,15 +448416,8 @@ int Class_002AF280::sub_002AF280()
 // [TODO] 0x002AF6F0 sub_002AF6F0 (2086 B)
 // [TODO] 0x002AFF20 sub_002AFF20 (974 B)
 // [TODO] 0x002B02F0 sub_002B02F0 (6965 B)
-// [TODO] 0x002B0507 sub_002B0507 (53 B)
-// [TODO] 0x002B0707 sub_002B0707 (36 B)
 // [TODO] 0x002B1E30 sub_002B1E30 (7385 B)
 // [TODO] 0x002B3B10 sub_002B3B10 (6705 B)
-// [TODO] 0x002B3D3A sub_002B3D3A (54 B)
-// [TODO] 0x002B44F7 sub_002B44F7 (106 B)
-// [TODO] 0x002B46A7 sub_002B46A7 (79 B)
-// [TODO] 0x002B491C sub_002B491C (83 B)
-// [TODO] 0x002B4AB7 sub_002B4AB7 (56 B)
 // [TODO] 0x002B5550 sub_002B5550 (6849 B)
 // [TODO] 0x002B7020 sub_002B7020 (400 B)
 // [TODO] 0x002B71B0 sub_002B71B0 (99 B)
@@ -482608,7 +482596,6 @@ int Class_002EB250::sub_002EB250(int a1, int a2)
 // [TODO] 0x002EBCA0 sub_002EBCA0 (153 B)
 // [TODO] 0x002EBD40 sub_002EBD40 (165 B)
 // [TODO] 0x002EBDF0 sub_002EBDF0 (451 B)
-// [TODO] 0x002EBFB5 WakeObject::vfunc_00 (194 B)
 // ============================================================================
 // [VERIFIED] ravenphysics::BroadPhaseDetectorSweepAndPrune::vfunc_07 (0x002EC080, 7 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4

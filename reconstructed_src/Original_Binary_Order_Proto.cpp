@@ -1,8 +1,8 @@
 // ============================================================================
 // SCARFACE: THE WORLD IS YOURS — April 2006 prototype game.xbe, every function in address order
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 12,763 of 21,764 functions matched (58.64%). NOT COMPLETE YET.
-// The 9,001 still to do are listed in their place below as "// [TODO] address name (size)"
+// PROGRESS: 12,763 of 21,756 functions matched (58.66%). NOT COMPLETE YET.
+// The 8,993 still to do are listed in their place below as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -31972,7 +31972,6 @@ void DecalContainer::vfunc_10(int a1, int a2)
 // [TODO] 0x0004B590 sub_0004B590 (16 B)
 // [TODO] 0x0004B5A0 sub_0004B5A0 (53 B)
 // [TODO] 0x0004B5E0 sub_0004B5E0 (156 B)
-// [TODO] 0x0004B620 sub_0004B620 (92 B)
 // ============================================================================
 // [VERIFIED] sub_0004B680 (0x0004B680, 26 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -72967,14 +72966,12 @@ void Class_000A4CB0::sub_000A4CB0()
 // [TODO] 0x000A58A0 sub_000A58A0 (131 B)
 // [TODO] 0x000A5930 sub_000A5930 (355 B)
 // [TODO] 0x000A5AA0 sub_000A5AA0 (105 B)
-// [TODO] 0x000A5B0A om::MetaAttribScalar<bool>::vfunc_07 (193 B)
 // [TODO] 0x000A5BD0 sub_000A5BD0 (895 B)
 // [TODO] 0x000A5F50 WheelControlCalculator::vfunc_01 (647 B)
 // [TODO] 0x000A61E0 sub_000A61E0 (2453 B)
 // [TODO] 0x000A6B80 sub_000A6B80 (847 B)
 // [TODO] 0x000A6ED0 sub_000A6ED0 (476 B)
 // [TODO] 0x000A70B0 sub_000A70B0 (627 B)
-// [TODO] 0x000A7325 audio::SeqEvent::vfunc_08 (1762 B)
 // [TODO] 0x000A7A10 sub_000A7A10 (775 B)
 // [TODO] 0x000A7D20 sub_000A7D20 (1717 B)
 // ============================================================================
@@ -196215,8 +196212,6 @@ void* HUDHealth::vfunc_00()
 }
 
 // [TODO] 0x00171BB0 HUDHealth::vfunc_00 (650 B)
-// [TODO] 0x00171BFF sub_00171BFF (336 B)
-// [TODO] 0x00171C1A sub_00171C1A (309 B)
 // [TODO] 0x00171E40 sub_00171E40 (237 B)
 // ============================================================================
 // [VERIFIED] HUDBalls::vfunc_01 (0x00171F30, 87 B)
@@ -206048,7 +206043,6 @@ GenericMenuItemData* GenericMenuItemData::vfunc_00(int a1)
 }
 
 // [TODO] 0x00186C10 sub_00186C10 (624 B)
-// [TODO] 0x00186DDD sub_00186DDD (134 B)
 // [TODO] 0x00186E80 sub_00186E80 (254 B)
 // [TODO] 0x00186F80 sub_00186F80 (286 B)
 // [TODO] 0x001870A0 sub_001870A0 (352 B)
@@ -300281,7 +300275,6 @@ void Class_00207220::sub_00207220(int a1)
 // [TODO] 0x002072A0 pure3d::frontend::Menu::vfunc_03 (57 B)
 // [TODO] 0x002072E0 sub_002072E0 (61 B)
 // [TODO] 0x00207320 sub_00207320 (4 B)
-// [TODO] 0x00207325 om::TRbTree<om::MetaTypeBase, 4>::Comp<om::MetaTypeBase, 4, om::String>::vfunc_01 (114 B)
 // [TODO] 0x002073A0 sub_002073A0 (117 B)
 // [TODO] 0x00207420 pure3d::frontend::Polygon::vfunc_12 (229 B)
 // ============================================================================
@@ -408560,7 +408553,6 @@ extern "C" void __fastcall sub_002BDC30(char* value, int unused, int obj, int va
 // [TODO] 0x002BFD80 sub_002BFD80 (318 B)
 // [TODO] 0x002BFEC0 sub_002BFEC0 (665 B)
 // [TODO] 0x002C0160 sub_002C0160 (1981 B)
-// [TODO] 0x002C0920 TutorialManager::vfunc_04 (119 B)
 // [TODO] 0x002C12E0 sub_002C12E0 (514 B)
 // [TODO] 0x002C14F0 sub_002C14F0 (630 B)
 // [TODO] 0x002C1770 sub_002C1770 (4303 B)

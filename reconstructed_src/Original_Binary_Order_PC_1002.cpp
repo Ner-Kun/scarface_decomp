@@ -1,8 +1,8 @@
 // ============================================================================
 // SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, every function in address order
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 13,270 of 23,812 functions matched (55.73%). NOT COMPLETE YET.
-// The 10,542 still to do are listed in their place below as "// [TODO] address name (size)"
+// PROGRESS: 13,270 of 23,802 functions matched (55.75%). NOT COMPLETE YET.
+// The 10,532 still to do are listed in their place below as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -28635,7 +28635,6 @@ L_4D:
 // [TODO] 0x00422540 sub_00422540 (270 B)
 // [TODO] 0x00422650 sub_00422650 (335 B)
 // [TODO] 0x004227A0 sub_004227A0 (1424 B)
-// [TODO] 0x00422C0A sub_00422C0A (272 B)
 // [TODO] 0x00422D30 sub_00422D30 (949 B)
 // [TODO] 0x004230F0 sub_004230F0 (397 B)
 // [TODO] 0x00423280 sub_00423280 (78 B)
@@ -30475,7 +30474,6 @@ L_4E:
 // [TODO] 0x0042B720 VehicleFlappingDoorBroker::vfunc_00 (122 B)
 // [TODO] 0x0042B7A0 FightVolumeVehicleBroker::vfunc_00 (429 B)
 // [TODO] 0x0042B950 StatePropVehicleCollisionBroker::vfunc_00 (1463 B)
-// [TODO] 0x0042BBD0 sub_0042BBD0 (823 B)
 // [TODO] 0x0042BF10 sub_0042BF10 (126 B)
 // [TODO] 0x0042BF90 sub_0042BF90 (99 B)
 // [TODO] 0x0042C000 sub_0042C000 (178 B)
@@ -58723,7 +58721,6 @@ PathManagerFlowClient* PathManagerFlowClient::vfunc_00(int a1)
 // [TODO] 0x00452C20 sub_00452C20 (1321 B)
 // [TODO] 0x00453150 sub_00453150 (1308 B)
 // [TODO] 0x00453670 sub_00453670 (1343 B)
-// [TODO] 0x00453A50 sub_00453A50 (351 B)
 // [TODO] 0x00453BB0 sub_00453BB0 (596 B)
 // [TODO] 0x00453E10 PathManager::PathManagerFlowClient::vfunc_02 (305 B)
 // [TODO] 0x00453F50 sub_00453F50 (45 B)
@@ -66565,7 +66562,6 @@ void __cdecl sub_0046CAA0(Target* target, int a2)
 // [TODO] 0x0046CE10 sub_0046CE10 (14 B)
 // [TODO] 0x0046CE20 renderer::DecalPrimitive::COceanDecalDrawable::vfunc_02 (54 B)
 // [TODO] 0x0046CE60 sub_0046CE60 (112 B)
-// [TODO] 0x0046CEDB sub_0046CEDB (181 B)
 // [TODO] 0x0046CF90 sub_0046CF90 (91 B)
 // ============================================================================
 // [VERIFIED] sub_0046CFF0 (0x0046CFF0, 80 B)
@@ -218570,7 +218566,6 @@ void Class_0059FFF0::sub_0059FFF0()
 }
 
 // [TODO] 0x005A0050 sub_005A0050 (9 B)
-// [TODO] 0x005A005B ConcreteClassRep<VehicleSelectionHUD>::vfunc_02 (113 B)
 // [TODO] 0x005A00D0 sub_005A00D0 (133 B)
 // [TODO] 0x005A0160 sub_005A0160 (1186 B)
 // ============================================================================
@@ -231282,7 +231277,6 @@ void __cdecl sub_005C0020(Object* object)
 }
 
 // [TODO] 0x005C0030 sub_005C0030 (45 B)
-// [TODO] 0x005C0060 ConcreteClassRep<VehicleSelectionHUD>::vfunc_01 (67 B)
 // ============================================================================
 // [VERIFIED] ConcreteClassRep<LaunderCashHUD>::vfunc_01 (0x005C00B0, 45 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -376929,7 +376923,6 @@ int AsciiToUnicode(const char* ascii, unsigned short* unicode, int maxLength)
 // [TODO] 0x00676680 sub_00676680 (779 B)
 // [TODO] 0x00676990 sub_00676990 (732 B)
 // [TODO] 0x00676C70 sub_00676C70 (510 B)
-// [TODO] 0x00676E70 pure3d::PNGHandler::vfunc_17 (510 B)
 // ============================================================================
 // [VERIFIED] content::LoadInventory::DynamicCaster<pure3d::frontend::Page>::vfunc_00 (0x00677070, 30 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -399173,7 +399166,6 @@ Class_006AF480* Class_006AF480::sub_006AF480(int a1)
 // [TODO] 0x006AFA00 sub_006AFA00 (2095 B)
 // [TODO] 0x006B0230 sub_006B0230 (992 B)
 // [TODO] 0x006B0610 sub_006B0610 (6905 B)
-// [TODO] 0x006B1CAD sub_006B1CAD (141 B)
 // [TODO] 0x006B2110 sub_006B2110 (6881 B)
 // [TODO] 0x006B3C00 sub_006B3C00 (6905 B)
 // [TODO] 0x006B5700 sub_006B5700 (6873 B)
@@ -451399,7 +451391,6 @@ d3dSpecularShader* d3dSpecularShader::vfunc_03(int a1)
 }
 
 // [TODO] 0x00706BE0 pure3d::d3dSpecularShader::vfunc_15 (385 B)
-// [TODO] 0x00706D62 pure3d::BMPHandler::vfunc_17 (297 B)
 // [TODO] 0x00706E90 sub_00706E90 (1067 B)
 // [TODO] 0x007072C0 pure3d::d3dSpecularShader::vfunc_25 (77 B)
 // ============================================================================
@@ -463073,7 +463064,6 @@ void __cdecl sub_0071D1D0(void)
     DAT_00811E94.sub_00491760((int)DAT_007C1B08, (int)DAT_007C1AFC, (int)sub_00487BE0, 0, 3, 6);
 }
 
-// [TODO] 0x0071D1F1 sub_0071D1F1 (31 B)
 // ============================================================================
 // [VERIFIED] sub_0071D210 (0x0071D210, 32 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4

@@ -68,18 +68,18 @@
   },
   "unattributed": 0,
   "queue": {
-    "pc": 10542,
-    "xb": 8423,
-    "proto": 9001,
+    "pc": 10532,
+    "xb": 8410,
+    "proto": 8993,
     "ps2": 20504,
-    "total": 18965,
+    "total": 18942,
     "tiers": {
       "TIER_1_QUICK": 170,
-      "TIER_2_SMALL": 1077,
-      "TIER_3_MEDIUM": 3580,
-      "TIER_4_LARGE": 14138
+      "TIER_2_SMALL": 1075,
+      "TIER_3_MEDIUM": 3575,
+      "TIER_4_LARGE": 14122
     },
-    "bytes": 4760618,
+    "bytes": 4753234,
     "stubs": 79
   },
   "good_first": [
@@ -176,9 +176,9 @@
   ],
   "pc_game": {
     "verified": 13270,
-    "functions": 23812,
+    "functions": 23802,
     "verified_bytes": 601582,
-    "bytes": 3091337,
+    "bytes": 3088551,
     "described": 2435,
     "readable": 185
   }

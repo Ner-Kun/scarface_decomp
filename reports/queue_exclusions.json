@@ -1917,6 +1917,71 @@
     "va": "0x0007A29D",
     "kind": "nonstart",
     "why": "Inside the function at 0x0007A253: its code runs straight on into this address after `call 0x78110` (and the address is not 16-byte aligned, as the game's function starts are)."
+   },
+   {
+    "va": "0x000F734B",
+    "kind": "nonstart",
+    "why": "In the middle of an instruction: the code of the function at 0x000F6F40 has `movss dword ptr [esi + 0xec], xmm1` at 0xf7349, which runs over this address, and the bytes from here decode as nonsense."
+   },
+   {
+    "va": "0x002584DF",
+    "kind": "nonstart",
+    "why": "In the middle of an instruction: the code of the function at 0x00258340 has `mov ecx, dword ptr [ebx + 0x284]` at 0x2584dc, which runs over this address, and the bytes from here decode as nonsense."
+   },
+   {
+    "va": "0x002B0507",
+    "kind": "nonstart",
+    "why": "In the middle of an instruction: the code of the function at 0x002B02F0 has `fld dword ptr [eax + ecx]` at 0x2b0506, which runs over this address, and the bytes from here decode as nonsense."
+   },
+   {
+    "va": "0x002B0707",
+    "kind": "nonstart",
+    "why": "In the middle of an instruction: the code of the function at 0x002B0507 has `mov edx, dword ptr [esi + 8]` at 0x2b0706, which runs over this address, and the bytes from here decode as nonsense."
+   },
+   {
+    "va": "0x002B3D3A",
+    "kind": "nonstart",
+    "why": "In the middle of an instruction: the code of the function at 0x002B3B10 has `fadd dword ptr [eax + ecx + 8]` at 0x2b3d37, which runs over this address, and the bytes from here decode as nonsense."
+   },
+   {
+    "va": "0x002B44F7",
+    "kind": "nonstart",
+    "why": "In the middle of an instruction: the code of the function at 0x002B3D3A has `fadd dword ptr [eax + ecx + 4]` at 0x2b44f6, which runs over this address, and the bytes from here decode as nonsense."
+   },
+   {
+    "va": "0x002B46A7",
+    "kind": "nonstart",
+    "why": "In the middle of an instruction: the code of the function at 0x002B44F7 has `fadd dword ptr [eax + ecx + 4]` at 0x2b46a6, which runs over this address, and the bytes from here decode as nonsense."
+   },
+   {
+    "va": "0x002B491C",
+    "kind": "nonstart",
+    "why": "In the middle of an instruction: the code of the function at 0x002B46A7 has `call dword ptr [edx + 0x34]` at 0x2b491a, which runs over this address, and the bytes from here decode as nonsense."
+   },
+   {
+    "va": "0x002B4AB7",
+    "kind": "nonstart",
+    "why": "In the middle of an instruction: the code of the function at 0x002B491C has `call dword ptr [edx + 0x34]` at 0x2b4ab5, which runs over this address, and the bytes from here decode as nonsense."
+   },
+   {
+    "va": "0x002EBFB5",
+    "kind": "nonstart",
+    "why": "In the middle of an instruction: the code of the function at 0x002EBDF0 has `mov ecx, dword ptr [esp + 0x18]` at 0x2ebfb3, which runs over this address, and the bytes from here decode as nonsense."
+   },
+   {
+    "va": "0x00091290",
+    "kind": "nonstart",
+    "why": "In the middle of an instruction: the code of the function at 0x00091280 has `xor al, al` at 0x9128f, which runs over this address, and the bytes from here decode as nonsense."
+   },
+   {
+    "va": "0x0025AD10",
+    "kind": "nonstart",
+    "why": "In the middle of an instruction: the code of the function at 0x0025AC40 has `mov esi, dword ptr [ebx + 4]` at 0x25ad0f, which runs over this address, and the bytes from here decode as nonsense."
+   },
+   {
+    "va": "0x00203380",
+    "kind": "nonstart",
+    "why": "In the middle of an instruction: the code of the function at 0x002026E0 has `add esp, 0x48` at 0x20337e, which runs over this address, and the bytes from here decode as nonsense."
    }
   ],
   "proto": [
@@ -4149,6 +4214,46 @@
     "va": "0x002DED3C",
     "kind": "library",
     "why": "The prototype's copy of Xbox 0x310dce, a Microsoft library function (C runtime or XAPILIB) in reports/library_functions.json or queue_exclusions.json: the two builds' bytes agree at 96% over its 479 bytes (the rest are addresses), and the function pairing (reports/pairing_xb_proto.json) puts them together."
+   },
+   {
+    "va": "0x000A5B0A",
+    "kind": "nonstart",
+    "why": "In the middle of an instruction: the code of the function at 0x000A5AA0 has `push 0x3c` at 0xa5b09, which runs over this address, and the bytes from here decode as nonsense."
+   },
+   {
+    "va": "0x000A7325",
+    "kind": "nonstart",
+    "why": "In the middle of an instruction: the code of the function at 0x000A70B0 has `mov eax, dword ptr [esp + 0x54]` at 0xa7323, which runs over this address, and the bytes from here decode as nonsense."
+   },
+   {
+    "va": "0x00171BFF",
+    "kind": "nonstart",
+    "why": "In the middle of an instruction: the code of the function at 0x00171BB0 has `mov edx, dword ptr [esi - 0x40]` at 0x171bfd, which runs over this address, and the bytes from here decode as nonsense."
+   },
+   {
+    "va": "0x00171C1A",
+    "kind": "nonstart",
+    "why": "In the middle of an instruction: the code of the function at 0x00171BFF has `call 0xd8fa0` at 0x171c19, which runs over this address, and the bytes from here decode as nonsense."
+   },
+   {
+    "va": "0x00186DDD",
+    "kind": "nonstart",
+    "why": "In the middle of an instruction: the code of the function at 0x00186C10 has `ret 8` at 0x186ddc, which runs over this address, and the bytes from here decode as nonsense."
+   },
+   {
+    "va": "0x00207325",
+    "kind": "nonstart",
+    "why": "In the middle of an instruction: the code of the function at 0x00207320 has `mov ecx, dword ptr [esi + 0x18]` at 0x207324, which runs over this address, and the bytes from here decode as nonsense."
+   },
+   {
+    "va": "0x0004B620",
+    "kind": "nonstart",
+    "why": "In the middle of an instruction: the code of the function at 0x0004B5E0 has `jbe 0x4b62a` at 0x4b61f, which runs over this address, and the bytes from here decode as nonsense."
+   },
+   {
+    "va": "0x002C0920",
+    "kind": "nonstart",
+    "why": "In the middle of an instruction: the code of the function at 0x002C0160 has `fld dword ptr [esp + 0x2c]` at 0x2c091d, which runs over this address, and the bytes from here decode as nonsense."
    }
   ],
   "pc": [
@@ -4576,6 +4681,56 @@
     "va": "0x00650874",
     "kind": "nonstart",
     "why": "Inside the function at 0x00650810: its code runs straight on into this address after `call 0x64c8c0` (and the address is not 16-byte aligned, as the game's function starts are)."
+   },
+   {
+    "va": "0x00422C0A",
+    "kind": "nonstart",
+    "why": "In the middle of an instruction: the code of the function at 0x004227A0 has `fstp dword ptr [esp + 0x68]` at 0x422c08, which runs over this address, and the bytes from here decode as nonsense."
+   },
+   {
+    "va": "0x0046CEDB",
+    "kind": "nonstart",
+    "why": "In the middle of an instruction: the code of the function at 0x0046CE60 has `jle 0x46cf8b` at 0x46ced9, which runs over this address, and the bytes from here decode as nonsense."
+   },
+   {
+    "va": "0x005A005B",
+    "kind": "nonstart",
+    "why": "In the middle of an instruction: the code of the function at 0x005A0050 has `push 0x7396a8` at 0x5a0059, which runs over this address, and the bytes from here decode as nonsense."
+   },
+   {
+    "va": "0x006B1CAD",
+    "kind": "nonstart",
+    "why": "In the middle of an instruction: the code of the function at 0x006B0610 has `mov ecx, dword ptr [eax + edx*8 + 4]` at 0x6b1cac, which runs over this address, and the bytes from here decode as nonsense."
+   },
+   {
+    "va": "0x00706D62",
+    "kind": "nonstart",
+    "why": "In the middle of an instruction: the code of the function at 0x00706BE0 has `mov dword ptr [esp + 0x24], 0` at 0x706d61, which runs over this address, and the bytes from here decode as nonsense."
+   },
+   {
+    "va": "0x0071D1F1",
+    "kind": "nonstart",
+    "why": "In the middle of an instruction: the code of the function at 0x0071D1D0 has `push 3` at 0x71d1f0, which runs over this address, and the bytes from here decode as nonsense."
+   },
+   {
+    "va": "0x0042BBD0",
+    "kind": "nonstart",
+    "why": "In the middle of an instruction: the code of the function at 0x0042B950 has `push 1` at 0x42bbcf, which runs over this address, and the bytes from here decode as nonsense."
+   },
+   {
+    "va": "0x00453A50",
+    "kind": "nonstart",
+    "why": "In the middle of an instruction: the code of the function at 0x00453670 has `mov edx, ecx` at 0x453a4f, which runs over this address, and the bytes from here decode as nonsense."
+   },
+   {
+    "va": "0x005C0060",
+    "kind": "nonstart",
+    "why": "In the middle of an instruction: the code of the function at 0x005C0030 has `mov word ptr [esi + 0x10], 8` at 0x5c005d, which runs over this address, and the bytes from here decode as nonsense."
+   },
+   {
+    "va": "0x00676E70",
+    "kind": "nonstart",
+    "why": "In the middle of an instruction: the code of the function at 0x00676C70 has `lea eax, [esp + 0x34]` at 0x676e6e, which runs over this address, and the bytes from here decode as nonsense."
    }
   ]
  }
