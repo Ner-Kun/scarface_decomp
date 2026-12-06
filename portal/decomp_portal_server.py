@@ -454,7 +454,15 @@ def progress() -> dict:
     total = remaining + len(retail)
     proto_left = left.get("proto", 0)
     proto_done = by_bin.get("proto", 0)
+    # The PC game, the main target: functions and, the honest measure, bytes of its code.
+    pc_done = [e for e in entries.values() if e["bin"] == "pc"]
+    pc_open = [t for t in ALL_TASKS if t["bin"] == "pc" and t["status"] != "VERIFIED"]
+    pc_bytes = sum(int(e.get("size", 0)) for e in pc_done)
+    pc_total_bytes = pc_bytes + sum(int(t.get("size") or 0) for t in pc_open)
+    pc_total = len(pc_done) + (len(pc_open) or left.get("pc", 0))
     return {
+        "pc": {"matched": len(pc_done), "total": pc_total, "matched_bytes": pc_bytes, "total_bytes": pc_total_bytes,
+               "percent_bytes": round(pc_bytes / pc_total_bytes * 100.0, 2) if pc_total_bytes else 0.0},
         "matched_functions": len(retail),
         "no_game": "xb" in missing,         # nothing to work on until the Xbox game is in binaries/
         "total_functions": total,
@@ -3240,12 +3248,13 @@ class Handler(BaseHTTPRequestHandler):
                 listed = [t for t in ALL_TASKS if in_default_queue(t)]
                 tiers = Counter(t["tier"] for t in listed if t["status"] != "VERIFIED")
                 tiers["PARTIAL"] = sum(1 for t in listed if t["status"] == "PARTIAL")
+                tiers_pc = Counter(t["tier"] for t in listed if t["status"] != "VERIFIED" and t["bin"] == "pc")
                 remaining = sum(1 for t in listed if t["status"] != "VERIFIED")
                 remaining_pc = sum(1 for t in listed if t["status"] != "VERIFIED" and t["bin"] == "pc")
                 copies = Counter(t["in_retail"] for t in ALL_TASKS if t.get("in_retail") and t["status"] != "VERIFIED")
                 return self._json({"progress": progress(), "leaderboard": leaderboard(),
                                    "audit_log": read_json(AUDIT_JSON, []), "sources": list_sources(),
-                                   "tier_counts": dict(tiers), "total_remaining_indexed": remaining,
+                                   "tier_counts": dict(tiers), "tier_counts_pc": dict(tiers_pc), "total_remaining_indexed": remaining,
                                    "remaining_by_game": {"pc": remaining_pc, "other": remaining - remaining_pc},
                                    "repo_url": REPO_URL, "lookalikes": lookalike_summary(),
                                    "binary_problems": BINARY_PROBLEMS, "scripts": script_check_summary(),

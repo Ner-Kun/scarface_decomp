@@ -1,8 +1,8 @@
 // ============================================================================
 // SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, every function in address order
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 13,270 of 23,802 functions matched (55.75%). NOT COMPLETE YET.
-// The 10,532 still to do are listed in their place below as "// [TODO] address name (size)"
+// PROGRESS: 13,270 of 23,797 functions matched (55.76%). NOT COMPLETE YET.
+// The 10,527 still to do are listed in their place below as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -52243,7 +52243,6 @@ template <> Made* ConcreteClassRep<GameGroup>::vfunc_01()
     return 0;
 }
 
-// [TODO] 0x00445E86 sub_00445E86 (1006 B)
 // ============================================================================
 // [VERIFIED] sub_00446280 (0x00446280, 103 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -87444,11 +87443,8 @@ int __cdecl sub_00497D50(void)
 // [TODO] 0x00497D80 sub_00497D80 (219 B)
 // [TODO] 0x00497E60 sub_00497E60 (422 B)
 // [TODO] 0x00498010 sub_00498010 (102 B)
-// [TODO] 0x00498380 sub_00498380 (8 B)
 // [TODO] 0x004983D0 sub_004983D0 (18 B)
-// [TODO] 0x00498410 sub_00498410 (8 B)
 // [TODO] 0x00498460 sub_00498460 (18 B)
-// [TODO] 0x004984A0 sub_004984A0 (8 B)
 // [TODO] 0x004984F0 sub_004984F0 (18 B)
 // [TODO] 0x00498530 sub_00498530 (23 B)
 // ============================================================================
@@ -148053,7 +148049,6 @@ void __cdecl sub_005281E0(int a1, int a2, int a3)
     ((Object*)DAT_00823A20)->sub_0051E2D0(*(int*)(a3 + 4), *(int*)(a3 + 8));
 }
 
-// [TODO] 0x00528218 sub_00528218 (18 B)
 // ============================================================================
 // [VERIFIED] sub_00528230 = Script::NME_SetWeaponPickerWeights (0x00528230, 20 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4

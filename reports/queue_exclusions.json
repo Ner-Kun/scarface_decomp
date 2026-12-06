@@ -4254,6 +4254,11 @@
     "va": "0x002C0920",
     "kind": "nonstart",
     "why": "In the middle of an instruction: the code of the function at 0x002C0160 has `fld dword ptr [esp + 0x2c]` at 0x2c091d, which runs over this address, and the bytes from here decode as nonsense."
+   },
+   {
+    "va": "0x002CFB67",
+    "kind": "nonstart",
+    "why": "In the middle of an instruction: the bytes here decode as `fist word ptr [ebp-0x75]; in al, dx`, and decoding from any point before them runs over this address instead of stopping on it."
    }
   ],
   "pc": [
@@ -4731,6 +4736,31 @@
     "va": "0x00676E70",
     "kind": "nonstart",
     "why": "In the middle of an instruction: the code of the function at 0x00676C70 has `lea eax, [esp + 0x34]` at 0x676e6e, which runs over this address, and the bytes from here decode as nonsense."
+   },
+   {
+    "va": "0x00445E86",
+    "kind": "nonstart",
+    "why": "In the middle of an instruction: the bytes here decode as `pop es; ja; jmp [ebx*4+...] (bytes of a jump into a switch)`, and decoding from any point before them runs over this address instead of stopping on it."
+   },
+   {
+    "va": "0x00498380",
+    "kind": "nonstart",
+    "why": "In the middle of an instruction: the bytes here decode as `xchg ebp, eax: the last bytes of `mov dword ptr [0x008195CC], eax` at 0x0049837E`, and decoding from any point before them runs over this address instead of stopping on it."
+   },
+   {
+    "va": "0x00498410",
+    "kind": "nonstart",
+    "why": "In the middle of an instruction: the bytes here decode as `xchg ebp, eax: the last bytes of `mov dword ptr [0x008195CC], eax` at 0x0049840E`, and decoding from any point before them runs over this address instead of stopping on it."
+   },
+   {
+    "va": "0x004984A0",
+    "kind": "nonstart",
+    "why": "In the middle of an instruction: the bytes here decode as `xchg ebp, eax: the last bytes of `mov dword ptr [0x008195CC], eax` at 0x0049849E`, and decoding from any point before them runs over this address instead of stopping on it."
+   },
+   {
+    "va": "0x00528218",
+    "kind": "nonstart",
+    "why": "In the middle of an instruction: the bytes here decode as `adc eax, 0x0072F1F0`, and decoding from any point before them runs over this address instead of stopping on it."
    }
   ]
  }
