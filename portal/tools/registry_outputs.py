@@ -24,6 +24,7 @@ portal/scripts/reverify_all.py), not these files.
 
 from __future__ import annotations
 
+import json
 import os
 import time
 import re
@@ -202,8 +203,19 @@ def pc_totals(registry: dict, recon_dir: Path) -> dict:
             if e.get("bin") == "pc"}
     sizes = {va: int(t.get("size") or 0) for va, t in listed.items()}
     sizes.update(done)
-    return {"verified": len(done), "functions": len(sizes),
-            "verified_bytes": sum(done.values()), "bytes": sum(sizes.values())}
+    out = {"verified": len(done), "functions": len(sizes),
+           "verified_bytes": sum(done.values()), "bytes": sum(sizes.values())}
+    # Matching is half the work; the other half is reading like source. How many of the PC matches say in
+    # plain words what they do, and how many have no stand-in names left (tools/readability.py).
+    pc_entries = [e for e in registry.get("entries", {}).values() if e.get("bin") == "pc"]
+    out["described"] = sum(1 for e in pc_entries if (e.get("what") or "").strip())
+    names_path = recon_dir.parent / "reports" / "names.json"
+    try:
+        names = json.loads(names_path.read_text(encoding="utf-8")).get("names", {}) if names_path.is_file() else {}
+    except (OSError, ValueError):
+        names = {}
+    out["readable"] = _readable_counts(pc_entries, names)["pc"]
+    return out
 
 
 def status_block(registry: dict, pc: Optional[dict] = None) -> str:
@@ -218,9 +230,14 @@ def status_block(registry: dict, pc: Optional[dict] = None) -> str:
     largest = max((int(e.get("size", 0)) for e in entries), default=0)
     headline = []
     if pc and pc.get("functions") and pc.get("bytes"):
-        headline = [f"**PC `Scarface.exe` 1.00.2, the main target: {pc['verified']:,} of {pc['functions']:,} functions "
-                    f"verified ({100.0 * pc['verified'] / pc['functions']:.1f}%), "
-                    f"{100.0 * pc['verified_bytes'] / pc['bytes']:.1f}% of its code by size.**", ""]
+        # By size first: small functions went first, so the count runs well ahead of the work done.
+        headline = [f"**PC `Scarface.exe` 1.00.2, the main target: {100.0 * pc['verified_bytes'] / pc['bytes']:.1f}% "
+                    f"of its code verified by size ({pc['verified']:,} of {pc['functions']:,} functions, "
+                    f"{100.0 * pc['verified'] / pc['functions']:.1f}%).**", ""]
+        if "described" in pc:
+            headline += [f"Matching is half the work; reading like source is the other half. Of the PC matches, "
+                         f"{pc['described']:,} say in plain words what they do and {pc.get('readable', 0):,} have no "
+                         f"stand-in names left (`sub_…`, `m_Field08`).", ""]
     lines = [STATUS_START] + headline + [
         "| | PC `Scarface.exe` 1.00.2 | Xbox `default.xbe` | Both |",
         "| :--- | ---: | ---: | ---: |",

@@ -53,6 +53,7 @@ import lookalikes as LA  # noqa: E402
 import game_files as GF  # noqa: E402
 import names as NAMES  # noqa: E402
 import class_merge as CM  # noqa: E402
+import error_reports as ER  # noqa: E402
 import good_first as GOOD  # noqa: E402
 import readability as READ  # noqa: E402
 import discord_feed as DISCORD  # noqa: E402
@@ -91,6 +92,7 @@ REGISTRY_JSON = REPORTS_DIR / "verified_registry.json"
 QUEUE_JSON = REPORTS_DIR / "full_remaining_queue.json"
 OVERLAY_JSON = REPORTS_DIR / "task_progress_state.json"
 AUDIT_JSON = REPORTS_DIR / "decomp_audit_log.json"
+ERRORS_LOG = PRIVATE_DIR / "portal_errors.log"         # this computer's error reports (gitignored; never sent by the portal)
 PARTIAL_CPP = RECON_DIR / "Partial_Proven_Checkpoints.cpp"
 INDEX_HTML = PORTAL_DIR / "website_kit" / "index.html"
 HANDOFF_MD = BASE_DIR / "docs" / "SCARFACE_DECOMP_AI_HANDOFF.md"
@@ -465,6 +467,15 @@ def progress() -> dict:
         "total_label": "verified / (verified + functions in the work queue), retail PC and Xbox",
         "compiler": compiler_version(),
     }
+
+
+def error_report(exc: BaseException, where: str) -> Optional[dict]:
+    """Keep a report of something the server could not finish; what the page needs of it (tools/error_reports.py)."""
+    try:
+        head = _git_head()
+        return ER.public(ER.record(exc, where, version=(head or "")[:8] or None, log=ERRORS_LOG, root=BASE_DIR))
+    except Exception:  # noqa: BLE001 - reporting an error must never be the second error
+        return None
 
 
 def leaderboard() -> dict:
@@ -3078,6 +3089,20 @@ class Handler(BaseHTTPRequestHandler):
 
     # ---------------------------------------------------------------- GET
     def do_GET(self):
+        try:
+            self._get()
+        except ER.QUIET:
+            raise
+        except Exception as e:  # keep the server alive, say what happened, and offer a report
+            import traceback
+            traceback.print_exc()
+            try:
+                self._json({"ok": False, "error": f"Server error: {type(e).__name__}: {e}",
+                            "report": error_report(e, "GET " + urllib.parse.urlparse(self.path).path)}, 500)
+            except Exception:  # noqa: BLE001 - the answer had already started; the log has the report
+                pass
+
+    def _get(self):
         if not self._allowed():
             return
         expire_leases()
@@ -3187,9 +3212,10 @@ class Handler(BaseHTTPRequestHandler):
                     items.sort(key=lambda x: (readable_grade(task_key(x), REGISTRY["entries"][task_key(x)].get("code", ""))["left"],
                                               -x["size"]))
                 elif sort_by == "DEFAULT":
-                    # One function of each look-alike group first, biggest group first: matching it
-                    # also matches the rest of its group.
-                    items.sort(key=lambda x: -x.get("lookalikes", 0) if x.get("lookalike_rep") else 0)
+                    # The PC game, the main target, first. Within each game: one function of each
+                    # look-alike group first, biggest group first (matching it also matches the rest).
+                    items.sort(key=lambda x: (x["bin"] != "pc",
+                                              -x.get("lookalikes", 0) if x.get("lookalike_rep") else 0))
                 elif sort_by == "SIZE_ASC":
                     items.sort(key=lambda x: x["size"])
                 elif sort_by == "SIZE_DESC":
@@ -3202,6 +3228,8 @@ class Handler(BaseHTTPRequestHandler):
                 start = (page - 1) * limit
                 return self._json({"total": len(items), "page": page, "limit": limit,
                                    "items": [queue_item(t, n) for t in items[start:start + limit]]})
+        if u.path == "/api/errors":           # this session's error reports, newest first (nothing is sent anywhere)
+            return self._json({"errors": [ER.public(r) for r in ER.recent()]})
         if u.path == "/api/decompme":
             with STATE_LOCK:
                 t = TASK_BY_ID.get(q1("id"))
@@ -3335,7 +3363,7 @@ class Handler(BaseHTTPRequestHandler):
             "/api/game-files/ffmpeg-install": self.post_game_files_ffmpeg_install,
             "/api/game-files/open": self.post_game_files_open,
             "/api/dme-bridge/run": self.post_bridge_run, "/api/dme-bridge/result": self.post_bridge_result,
-            "/api/describe": self.post_describe,
+            "/api/describe": self.post_describe, "/api/client-error": self.post_client_error,
         }.get(path)
         if not route:
             return self._json({"ok": False, "error": "Not found."}, 404)
@@ -3343,10 +3371,20 @@ class Handler(BaseHTTPRequestHandler):
         _BATCH.on = isinstance(body, dict) and body.get("batch") is True
         try:
             route(body)
-        except Exception as e:  # keep the server alive and say what happened
+        except Exception as e:  # keep the server alive, say what happened, and offer a report
             import traceback
             traceback.print_exc()
-            self._json({"ok": False, "error": f"Server error: {type(e).__name__}: {e}"}, 500)
+            self._json({"ok": False, "error": f"Server error: {type(e).__name__}: {e}",
+                        "report": error_report(e, "POST " + path)}, 500)
+
+    def post_client_error(self, body):
+        """A script error on the page: keep a report of it and hand back the ready-made issue."""
+        if not isinstance(body, dict):
+            return self._json({"ok": False, "error": "Not a report."}, 400)
+        head = _git_head()
+        rep = ER.record_page(body.get("message"), body.get("stack"), body.get("where"),
+                             version=(head or "")[:8] or None, log=ERRORS_LOG, root=BASE_DIR)
+        self._json({"ok": True, "report": ER.public(rep)})
 
     def _auth(self, body) -> Optional[str]:
         ok, msg = authenticate(body.get("user", ""), body.get("pin", ""))

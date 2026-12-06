@@ -42,6 +42,7 @@ BINARIES = {"pc": ROOT / "binaries" / "Scarface.exe", "xb": ROOT / "binaries" / 
 QUEUE = ROOT / "reports" / "full_remaining_queue.json"
 WORK = ROOT / "work"
 TO_SUBMIT = ROOT / "reports" / "to_submit"
+TO_REVISE = ROOT / "reports" / "to_revise"        # clearer text for functions already matched
 DEFAULT_FLAGS = "/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4"
 HEADER = re.compile(r"^//\s*(bin|va|what|tool|spec):\s*(.*)$", re.M)
 CLASSMATES = 3
@@ -605,11 +606,11 @@ def cmd_keep(args) -> int:
         print("Not kept yet: fill in '// what:' (one plain sentence on what the function does) and '// tool:' "
               "(what wrote the code, e.g. the model's name) at the top of the file.")
         return 1
-    if key_of(t["bin"], t["fva_int"]) in registry():
-        print("This function is already matched in the registry. A better version of it is made in the portal.")
-        return 1
-    TO_SUBMIT.mkdir(parents=True, exist_ok=True)
-    dest = TO_SUBMIT / f"{t['bin']}_{t['fva_int']:08X}.cpp"
+    # Already matched: a clearer text of it (real names, same bytes) waits in reports/to_revise/, and the
+    # portal keeps it only if it leaves fewer things to name (portal/scripts/submit_matches.py).
+    folder = TO_REVISE if key_of(t["bin"], t["fva_int"]) in registry() else TO_SUBMIT
+    folder.mkdir(parents=True, exist_ok=True)
+    dest = folder / f"{t['bin']}_{t['fva_int']:08X}.cpp"
     import msvc_verify as MV
     if (args.match or args.flags) and not MV.verify_line_options(text):
         # say in the file how it was checked, so submit_matches.py and the portal check it the same way
@@ -619,7 +620,11 @@ def cmd_keep(args) -> int:
         dest.write_text(line + "\n" + text, encoding="utf-8")
     else:
         shutil.copyfile(path, dest)
-    print(f"Kept: {dest.relative_to(ROOT)}. A person records it with: python portal/scripts/submit_matches.py")
+    if folder is TO_REVISE:
+        print(f"Already matched, so kept as a clearer text: {dest.relative_to(ROOT)}. A person sends it with: "
+              "python portal/scripts/submit_matches.py (the portal keeps it if it leaves fewer things to name)")
+    else:
+        print(f"Kept: {dest.relative_to(ROOT)}. A person records it with: python portal/scripts/submit_matches.py")
     return 0
 
 

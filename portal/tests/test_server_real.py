@@ -312,8 +312,24 @@ def test_same_method_in_another_build_starts_from_the_match(portal):
 
 def test_queue_shows_lookalike_groups_first(portal):
     q = get(portal, "/api/queue?limit=20")
-    sizes = [i["lookalikes"] for i in q["items"]]
-    assert sizes[0] > 5 and sizes == sorted(sizes, reverse=True)      # the largest group left, however far the queue has got
+    games = [i["id"].split("_")[0] for i in q["items"]]
+    first = games[0]
+    assert games == sorted(games, key=lambda g: g != "pc")            # the PC game, the main target, leads the list
+    sizes = [i["lookalikes"] for i, g in zip(q["items"], games) if g == first]
+    assert sizes[0] > 5 and sizes == sorted(sizes, reverse=True)      # then the largest group left, however far the queue has got
+
+
+def test_error_reports_are_kept_here_and_offered_not_sent(portal):
+    """A script error the page tells the portal about becomes a report with a ready-made GitHub issue; the
+    portal keeps it on this computer and lists it, and sends it nowhere."""
+    code, res = post(portal, "/api/client-error", {"message": "TypeError: row has no id", "where": "view-workbench",
+                                                   "stack": "TypeError: row has no id\n    at renderQueue (http://localhost:8085/:10:5)"})
+    rep = res["report"]
+    assert code == 200 and len(rep["id"]) == 8 and rep["where"] == "the page: view-workbench"
+    assert rep["issue_url"].startswith("https://github.com/scarface-decomp/scarface_decomp/issues/new?")
+    assert "localhost:8085" not in rep["detail"]
+    listed = get(portal, "/api/errors")["errors"]
+    assert listed and listed[0]["id"] == rep["id"]
 
 
 def test_other_websites_and_hosts_are_refused(portal):

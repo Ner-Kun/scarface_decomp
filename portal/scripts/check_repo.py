@@ -181,6 +181,28 @@ def check_names(problems: list) -> None:
     problems.extend(NAMES.problems(NAMES.load(path), known))
 
 
+def check_pending(reg: dict, problems: list) -> None:
+    """A proposal for a function the registry already holds is work done twice: an "open" function is one with
+    no registry entry and no waiting file, whatever its name in the listing says. (A better text for a
+    recorded function goes through the portal.)"""
+    entries = (reg or {}).get("entries", {})
+    folder = ROOT / "reports" / "to_submit"
+    if not entries or not folder.is_dir():
+        return
+    for f in sorted(folder.glob("*.cpp")):
+        m = re.fullmatch(r"([a-z0-9]+)_([0-9A-Fa-f]{8})", f.stem)
+        if m and f"{m.group(1)}:0x{m.group(2).upper()}" in entries:
+            problems.append(f"reports/to_submit/{f.name}: already verified in the registry (not open); "
+                            f"better text for it goes in reports/to_revise/")
+    better = ROOT / "reports" / "to_revise"
+    for f in sorted(better.glob("*.cpp")) if better.is_dir() else []:
+        m = re.fullmatch(r"([a-z0-9]+)_([0-9A-Fa-f]{8})", f.stem)
+        if not m:
+            problems.append(f"reports/to_revise/{f.name}: name it <bin>_<8 hex digits>.cpp")
+        elif f"{m.group(1)}:0x{m.group(2).upper()}" not in entries:
+            problems.append(f"reports/to_revise/{f.name}: not matched yet; send it as a new match in reports/to_submit/")
+
+
 def check_tracked(problems: list) -> None:
     try:
         out = subprocess.run(["git", "ls-files"], cwd=ROOT, capture_output=True, text=True, timeout=60)
@@ -201,6 +223,7 @@ def main() -> int:
     reg = check_registry(problems)
     check_generated(reg, problems)
     check_names(problems)
+    check_pending(reg, problems)
     check_tracked(problems)
     n = len(reg.get("entries", {})) if reg else 0
     if problems:

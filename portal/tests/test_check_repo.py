@@ -72,3 +72,22 @@ def test_a_start_listed_as_not_a_function_is_not_counted_from_an_older_queue(tmp
     assert [(t["bin"], t["fva_int"]) for t in kept] == [("pc", 0x006BBF20), ("pc", 0x006DE900), ("xb", 0x006BC12B)]
     assert RO.drop_excluded(None, reports) is None
     assert RO.drop_excluded(queue, tmp_path / "nowhere") == queue
+
+
+def test_a_proposal_for_an_already_verified_function_is_refused(tmp_path, monkeypatch):
+    """An open function is one with no registry entry and no waiting file, whatever the listing calls it."""
+    (tmp_path / "reports" / "to_submit").mkdir(parents=True)
+    (tmp_path / "reports" / "to_submit" / "pc_0040F480.cpp").write_text("// done twice\n", encoding="utf-8")
+    (tmp_path / "reports" / "to_submit" / "pc_0040F4B0.cpp").write_text("// open\n", encoding="utf-8")
+    monkeypatch.setattr(check_repo, "ROOT", tmp_path)
+    problems = []
+    check_repo.check_pending({"entries": {"pc:0x0040F480": {}}}, problems)
+    assert len(problems) == 1 and "pc_0040F480.cpp: already verified" in problems[0]
+    (tmp_path / "reports" / "to_revise").mkdir()
+    (tmp_path / "reports" / "to_revise" / "pc_0040F480.cpp").write_text("// better names\n", encoding="utf-8")
+    (tmp_path / "reports" / "to_revise" / "pc_0040F4B0.cpp").write_text("// not matched yet\n", encoding="utf-8")
+    problems = []
+    check_repo.check_pending({"entries": {"pc:0x0040F480": {}}}, problems)
+    assert sorted(problems) == [
+        "reports/to_revise/pc_0040F4B0.cpp: not matched yet; send it as a new match in reports/to_submit/",
+        "reports/to_submit/pc_0040F480.cpp: already verified in the registry (not open); better text for it goes in reports/to_revise/"]
