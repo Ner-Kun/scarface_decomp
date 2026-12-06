@@ -530,6 +530,7 @@ def starts_not_queued(tasks: list, have) -> int:
     neither in the queue nor matched: more than a handful means the queue was built before the list grew."""
     listed = read_json(BASE_DIR / "reports" / "extra_function_starts.json", {}) or {}
     there = {task_key(t) for t in tasks or [] if "fva_int" in t and t.get("bin")} | set(REGISTRY["entries"])
+    there |= never_queued()             # listed later as library code or not a function start: not missing
     n = 0
     for b, starts in (listed.get("starts") or {}).items():
         if b in have:
