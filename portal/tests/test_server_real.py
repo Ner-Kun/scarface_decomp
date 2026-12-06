@@ -310,6 +310,14 @@ def test_same_method_in_another_build_starts_from_the_match(portal):
         assert "DAT_00439DA4" in t["starter_cpp"] and "already matched in the retail Xbox game" in t["starter_cpp"]
 
 
+def test_workbench_lists_one_game_at_a_time(portal):
+    """game=pc is the Workbench (the PC game only); game=other is every other version."""
+    pc = get(portal, "/api/queue?game=pc&limit=200")["items"]
+    other = get(portal, "/api/queue?game=other&limit=200")["items"]
+    assert pc and all(i["id"].startswith("pc_") for i in pc)
+    assert other and not any(i["id"].startswith("pc_") for i in other)
+
+
 def test_queue_shows_lookalike_groups_first(portal):
     q = get(portal, "/api/queue?limit=20")
     games = [i["id"].split("_")[0] for i in q["items"]]

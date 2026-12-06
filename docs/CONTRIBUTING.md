@@ -21,7 +21,8 @@ may come from and how AI tools may be used.
    portal says your name is locked with a different PIN and you can't recall it: close the portal, rename
    `portal/private/contributor_tokens.json`, start the portal and sign in with a new PIN. Your earlier
    matches stay yours; they are in the registry under your name.
-3. **Claim** a function from the queue. New here? Choose **Good first functions** above the list: small
+3. **Claim** a function from the queue. The **Workbench** lists the PC game, the main target; the Xbox game,
+   the April 2006 prototype and the PS2 game are on **Other versions**, the same page with their own lists. New here? Choose **Good first functions** above the list: small
    ones with a head start (a look-alike already matched, matched before, or named), with the reason shown.
    **Described by the specs** lists the ones whose job is already written down in `docs/cleanroom`.
    A claim is a timed lease, from 15 minutes for tiny functions to

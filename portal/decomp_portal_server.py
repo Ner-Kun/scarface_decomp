@@ -3248,12 +3248,17 @@ class Handler(BaseHTTPRequestHandler):
             except ValueError:
                 return self._json({"ok": False, "error": "page/limit must be numbers"}, 400)
             lane, tier, sort_by, q = q1("lane", "ALL"), q1("tier", "ALL"), q1("sort", "DEFAULT"), q1("q").strip().lower()
+            # The Workbench is the PC game's (game=pc); the other versions have a page of their own (game=other).
+            game = q1("game", "all")
+
+            def in_game(t: dict) -> bool:
+                return game == "all" or (t["bin"] == "pc") == (game == "pc")
             with STATE_LOCK:
                 items = []
                 if lane == "GOOD_FIRST":
                     picks = {p["id"]: p["why"] for p in GOOD.rank(ALL_TASKS)}
                     for t in ALL_TASKS:
-                        if t["id"] in picks and (tier == "ALL" or t.get("tier") == tier) and (
+                        if t["id"] in picks and in_game(t) and (tier == "ALL" or t.get("tier") == tier) and (
                                 queue_matches(t, q)):
                             items.append(dict(t, good_first=picks[t["id"]]))
                     order = list(picks)
@@ -3263,6 +3268,8 @@ class Handler(BaseHTTPRequestHandler):
                     return self._json({"total": len(items), "page": page, "limit": limit,
                                        "items": [dict(queue_item(t, n), good_first=t["good_first"]) for t in items[start:start + limit]]})
                 for t in ALL_TASKS:
+                    if not in_game(t):
+                        continue
                     st = t["status"]
                     if lane in ("UNCLAIMED", "CLAIMED", "VERIFIED") and st != lane:
                         continue
