@@ -683,15 +683,30 @@ def drop_listed_nonstarts(tasks: List[dict], verified: set) -> List[dict]:
     """Starts reports/queue_exclusions.json lists as not function starts leave a queue built before they were
     listed, unless matched. The function they were cut off from gets its bytes back when it ends right there."""
     kept = RO.drop_excluded(tasks, REPORTS_DIR)
-    if kept is None or len(kept) == len(tasks):
+    if kept is None:
+        return tasks
+    # Library and Bink code listed after a queue was built leaves it too (a queue built now never has it).
+    lib = set()
+    for b, rows in (read_json(REPORTS_DIR / "queue_exclusions.json", {}) or {}).get("starts", {}).items():
+        for r in rows if isinstance(rows, list) else []:
+            try:
+                if r.get("kind") in ("library", "bink"):
+                    lib.add((b, int(str(r.get("va")), 16)))
+            except (AttributeError, TypeError, ValueError):
+                pass
+    if lib:
+        kept = [t for t in kept if (t.get("bin"), t.get("fva_int")) not in lib
+                or f"{t.get('bin')}:0x{t.get('fva_int', 0):08X}" in verified]
+    if len(kept) == len(tasks):
         return tasks
     ids = {id(t) for t in kept}
     gone = [t for t in tasks if id(t) not in ids]
     back = [t for t in gone if f"{t.get('bin')}:0x{t.get('fva_int', 0):08X}" in verified]
+    nonstart = {(t.get("bin"), t.get("fva_int")) for t in gone} - lib
     by_end = {(t.get("bin"), t["fva_int"] + int(t.get("size") or 0)): t for t in kept if "fva_int" in t}
     from queue_builder import tier
     for t in gone:
-        if t in back:
+        if t in back or (t.get("bin"), t.get("fva_int")) not in nonstart:
             continue
         prev = by_end.get((t.get("bin"), t.get("fva_int")))
         if prev and f"{prev['bin']}:0x{prev['fva_int']:08X}" not in verified:
@@ -699,7 +714,7 @@ def drop_listed_nonstarts(tasks: List[dict], verified: set) -> List[dict]:
             prev["hint"] = re.sub(r"\b%d bytes" % int(prev["size"]), f"{n} bytes", prev.get("hint", ""))
             prev["size"] = n
             prev.update(tier(n))
-    print(f"[*] {len(gone) - len(back):,} listed non-starts taken out of the work queue.")
+    print(f"[*] {len(gone) - len(back):,} listed non-starts and library functions taken out of the work queue.")
     return kept + back
 
 
