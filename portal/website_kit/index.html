@@ -3709,6 +3709,11 @@
     let keepMonitor = false;
     let mon;
 
+    // Read before claiming: the claim's answer replaces currentTask with a version that doesn't say where
+    // the editor's starter code came from.
+    const twinKind = ['counterpart', 'lookalike'].includes(t.starter_kind) && !!(editorEl().value || '').trim() &&
+      !(Number(t.best_matched_bytes) > 0) ? t.starter_kind : '';
+
     try {
       if (t.status !== 'VERIFIED' && !isMine(t)) {
         const claimed = await claimCurrentFunction({ internal: true });
@@ -3721,8 +3726,33 @@
       mon = startActivityMonitor('Step 1/2: Running local x86 → C++ synthesizer...', 35);
       updateActivityMonitor(null, 'Synthesizing C++ for ' + t.size + ' B function...', 35);
 
+      // A starter from a matched twin (the Xbox version with PC addresses, or a matched look-alike) is already
+      // the function's own source: the AI starts from it. The local synthesizer would only throw it away,
+      // because its guess can share more bytes at the start while being far from the real code.
+      const fromTwin = !!twinKind;
+      const twinWord = twinKind === 'lookalike' ? 'look-alike' : 'Xbox version';
+      if (fromTwin) {
+        updateActivityMonitor('Step 1/2: Compiling the matched ' + twinWord + "'s code...",
+          'Checking byte parity...', 60);
+        const r = await verifyCurrentFunction({ fromLoop: true, gen: myGen });
+        if (cancelled()) return false;
+        if (r && r.is_exact) {
+          updateActivityMonitor('100% match verified!', 'The matched twin\'s code matched ' + r.matched_bytes + '/' + r.total_bytes + ' B.', 100);
+          keepMonitor = true;
+          setTimeout(() => stopActivityMonitor(mon), 1200);
+          return true;
+        }
+        if (r && r.ok) {
+          bestScore = Math.max(bestScore, Number(r.matched_bytes) || 0);
+          activeRun.bestVerified = true;
+          bestFeedback = buildDiffFeedback(r, 'The current best C++ (the matched ' + twinWord + ' of this function, addresses renamed for it)');
+        }
+        updateActivityMonitor(null, 'Matched twin\'s code: ' + (r && r.ok ? r.matched_bytes + '/' + r.total_bytes + ' B' : 'did not compile') +
+          '. Starting the AI from it.');
+      }
+
       // --- Local structural synthesizer ---
-      try {
+      if (!fromTwin) try {
         const fast = await postJson('/api/fast-synthesize', { id: t.id }, signal);
         if (cancelled()) return false;
         if (fast.ok && fast.cpp_code) {
