@@ -88,6 +88,13 @@ It changes nothing. Asking for help? `python portal/doctor.py --share` prints th
 or folders, ready to paste into #help on Discord. `START_PORTAL` runs a quick version every time it starts and
 shows only what needs fixing.
 
+**When the portal itself breaks**, it shows a box in the corner with the error and three buttons: see whether
+it is already reported on GitHub, report it (a new GitHub issue opens with everything filled in; you add one
+line about what you were doing and press Submit), or copy it for #help on Discord. Nothing is sent unless you
+do that. Folder names and your user name are taken out first, and each report is also kept in
+`portal/private/portal_errors.log` on your computer. The same bug gets the same id (`[portal 1a2b3c4d]`) on
+every computer, so a quick search finds an existing report.
+
 ### Updating
 
 In a folder made with `git clone`, run `git pull`. It brings in the new code and keeps your verified

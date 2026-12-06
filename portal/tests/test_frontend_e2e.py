@@ -1667,3 +1667,59 @@ def test_wrong_reference_is_only_reported_when_the_rest_lines_up(page):
       buildDiffFeedback({matched_bytes: 37, total_bytes: 41, reloc_mismatch: ['+0x6: named for 0x003FD9D8'], diff_details: []}, 'Your code').includes('Wrong references'),
     ]""")
     assert got == [True, False, False, False, False, True]
+
+
+REPORT = {"id": "a1b2c3d4", "when": "2026-12-05T21:00:00", "where": "POST /api/verify",
+          "summary": "ValueError: bad size", "setup": "portal abc12345 · Python 3.12.0 · Windows 11",
+          "detail": "Traceback (most recent call last):\n  File \"<project>/portal/x.py\"\nValueError: bad size",
+          "issue_url": "https://github.com/scarface-decomp/scarface_decomp/issues/new?title=%5Bportal+a1b2c3d4%5D",
+          "search_url": "https://github.com/scarface-decomp/scarface_decomp/issues?q=is%3Aissue+a1b2c3d4",
+          "times": 1, "source": "server"}
+
+
+def test_a_server_error_offers_a_report_and_sends_nothing_itself(page):
+    """When the portal answers with an error report, the page shows it with a ready-made GitHub issue and a
+    search for duplicates. It opens nothing and sends nothing until the person presses a button."""
+    import json as _json
+    page.wait_for_function("document.getElementById('wb-title').textContent.includes('Func')")
+    assert page.is_hidden("#err-report")
+    page.route("**/api/zz-broken", lambda r: r.fulfill(status=500, content_type="application/json",
+               body=_json.dumps({"ok": False, "error": "Server error: ValueError: bad size", "report": REPORT})))
+    page.evaluate("apiFetchJson('/api/zz-broken')")
+    page.wait_for_selector("#err-report:not([hidden])")
+    assert page.text_content("#err-report-what") == "ValueError: bad size"
+    assert "a1b2c3d4" in page.text_content("#err-report-meta") and "POST /api/verify" in page.text_content("#err-report-meta")
+    assert page.get_attribute("#err-report-send", "href") == REPORT["issue_url"]
+    assert page.get_attribute("#err-report-search", "href") == REPORT["search_url"]
+    assert page.get_attribute("#err-report-send", "target") == "_blank"
+    assert "Nothing is sent unless you press Report" in page.text_content("#err-report .err-note")
+    assert "<project>/portal/x.py" in page.text_content("#err-report-detail")
+    assert len(page.context.pages) == 1                                 # no tab was opened for them
+    page.click("#err-report >> text=Dismiss")
+    assert page.is_hidden("#err-report")
+    page.evaluate("apiFetchJson('/api/zz-broken')")                     # the same bug again: don't nag
+    page.wait_for_timeout(300)
+    assert page.is_hidden("#err-report")
+
+
+def test_a_script_error_on_the_page_is_reported_the_same_way(page):
+    import json as _json
+    page.wait_for_function("document.getElementById('wb-title').textContent.includes('Func')")
+    sent = []
+    rep = dict(REPORT, id="0badc0de", where="the page: view-workbench", source="page")
+
+    def answer(route):
+        sent.append(_json.loads(route.request.post_data))
+        route.fulfill(status=200, content_type="application/json", body=_json.dumps({"ok": True, "report": rep}))
+    page.route("**/api/client-error", answer)
+    page.evaluate("setTimeout(() => { throw new Error('queue row has no id'); }, 0)")
+    page.wait_for_selector("#err-report:not([hidden])")
+    assert "0badc0de" in page.text_content("#err-report-meta")
+    assert len(sent) == 1 and "queue row has no id" in sent[0]["message"] and "pin" not in sent[0]
+    # a request that was cancelled, or one the portal could not be reached for, is not a script error
+    page.click("#err-report >> text=Dismiss")
+    page.evaluate("(() => { Promise.reject(Object.assign(new Error('gone'), {name: 'AbortError'})); })()")
+    page.evaluate("(() => { Promise.reject(Object.assign(new Error('cannot reach'), {status: 0})); })()")
+    page.wait_for_timeout(300)
+    assert len(sent) == 1
+    page.errors.clear()                                                 # the three errors above were the test's own
