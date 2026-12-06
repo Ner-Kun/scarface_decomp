@@ -1,8 +1,8 @@
 // ============================================================================
 // SCARFACE: THE WORLD IS YOURS — April 2006 prototype game.xbe, every function in address order
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 12,736 of 21,834 functions matched (58.33%). NOT COMPLETE YET.
-// The 9,098 still to do are listed in their place below as "// [TODO] address name (size)"
+// PROGRESS: 12,753 of 21,834 functions matched (58.41%). NOT COMPLETE YET.
+// The 9,081 still to do are listed in their place below as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -274657,7 +274657,33 @@ void __cdecl sub_001DA9B0(int a1, int a2, int a3)
 }
 
 // [TODO] 0x001DA9D0 sub_001DA9D0 (44 B)
-// [TODO] 0x001DAA00 sub_001DAA00 (35 B)
+// ============================================================================
+// [VERIFIED] sub_001DAA00 (0x001DAA00, 35 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_006358D0 (PC 0x006358D0), which was matched first;
+// its addresses and names were swapped for this function's.
+// sub_001DAA00 (PC 0x001DAA00, 35 bytes)
+// Null-checks the object returned by the owner's getter, then forwards to that object's bool query.
+
+struct Inner
+{
+    bool sub_001DB7D0();
+};
+
+struct Object
+{
+    Inner* sub_001DB8F0();
+};
+
+bool __cdecl sub_001DAA00(Object* owner)
+{
+    if (owner->sub_001DB8F0()) {
+        return owner->sub_001DB8F0()->sub_001DB7D0();
+    }
+    return false;
+}
+
 // ============================================================================
 // [VERIFIED] sub_001DAA30 (0x001DAA30, 46 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
@@ -274708,8 +274734,60 @@ void __cdecl VehicleObject_SetSirenEnabled(Class_00217470_00216030* object, int 
 // [TODO] 0x001DACB0 sub_001DACB0 (46 B)
 // [TODO] 0x001DACE0 sub_001DACE0 (48 B)
 // [TODO] 0x001DAD10 sub_001DAD10 (21 B)
-// [TODO] 0x001DAD30 sub_001DAD30 (35 B)
-// [TODO] 0x001DAD60 sub_001DAD60 (35 B)
+// ============================================================================
+// [VERIFIED] sub_001DAD30 (0x001DAD30, 35 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_006358D0 (PC 0x006358D0), which was matched first;
+// its addresses and names were swapped for this function's.
+// sub_001DAD30 (PC 0x001DAD30, 35 bytes)
+// Null-checks the object returned by the owner's getter, then forwards to that object's bool query.
+
+struct Inner
+{
+    bool sub_001DE010();
+};
+
+struct Object
+{
+    Inner* sub_001DB8F0();
+};
+
+bool __cdecl sub_001DAD30(Object* owner)
+{
+    if (owner->sub_001DB8F0()) {
+        return owner->sub_001DB8F0()->sub_001DE010();
+    }
+    return false;
+}
+
+// ============================================================================
+// [VERIFIED] sub_001DAD60 (0x001DAD60, 35 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_006358D0 (PC 0x006358D0), which was matched first;
+// its addresses and names were swapped for this function's.
+// sub_001DAD60 (PC 0x001DAD60, 35 bytes)
+// Null-checks the object returned by the owner's getter, then forwards to that object's bool query.
+
+struct Inner
+{
+    bool sub_001DB850();
+};
+
+struct Object
+{
+    Inner* sub_001DB8F0();
+};
+
+bool __cdecl sub_001DAD60(Object* owner)
+{
+    if (owner->sub_001DB8F0()) {
+        return owner->sub_001DB8F0()->sub_001DB850();
+    }
+    return false;
+}
+
 // ============================================================================
 // [VERIFIED] sub_001DAD90 (0x001DAD90, 40 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -291949,8 +292027,78 @@ Class_001FC7A0* Class_001FC7A0::sub_001FC7A0(int a1)
     return this;
 }
 
-// [TODO] 0x001FC7C0 fight::ParamBranch<ExitConditionTrack>::vfunc_02 (34 B)
-// [TODO] 0x001FC7F0 fight::ParamBranch<ExitConditionTrack>::vfunc_03 (34 B)
+// ============================================================================
+// [VERIFIED] fight::ParamBranch<ExitConditionTrack>::vfunc_02 (0x001FC7C0, 34 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as fight::ParamBranch<ExitConditionTrack>::vfunc_02 (PC 0x00643BB0), which was matched first;
+// its addresses and names were swapped for this function's.
+// fight::ParamBranch<ExitConditionTrack>::vfunc_02 (PC 0x001FC7C0, 34 bytes)
+
+class ExitConditionTrack
+{
+public:
+    bool sub_001FCD70(int a1);
+};
+
+namespace fight { 
+template <class T0> class ParamBranch
+{
+public:
+    virtual void vfunc_00();
+    virtual int vfunc_01();
+    virtual bool vfunc_02(int a1, int a2);
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual T0* vfunc_05(int a1);
+};
+}
+
+template <> bool fight::ParamBranch<ExitConditionTrack>::vfunc_02(int a1, int a2)
+{
+    ExitConditionTrack* track = vfunc_05(a1);
+    if (!track) {
+        return false;
+    }
+    return track->sub_001FCD70(a2);
+}
+
+// ============================================================================
+// [VERIFIED] fight::ParamBranch<ExitConditionTrack>::vfunc_03 (0x001FC7F0, 34 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as fight::ParamBranch<ExitConditionTrack>::vfunc_02 (PC 0x00643BB0), which was matched first;
+// its addresses and names were swapped for this function's.
+// fight::ParamBranch<ExitConditionTrack>::vfunc_03 (PC 0x001FC7F0, 34 bytes)
+
+class ExitConditionTrack
+{
+public:
+    bool sub_001FCCE0(int a1);
+};
+
+namespace fight { 
+template <class T0> class ParamBranch
+{
+public:
+    virtual void vfunc_00();
+    virtual int vfunc_01();
+    virtual bool vfunc_03(int a1, int a2);
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual T0* vfunc_05(int a1);
+};
+}
+
+template <> bool fight::ParamBranch<ExitConditionTrack>::vfunc_03(int a1, int a2)
+{
+    ExitConditionTrack* track = vfunc_05(a1);
+    if (!track) {
+        return false;
+    }
+    return track->sub_001FCCE0(a2);
+}
+
 // [TODO] 0x001FC820 fight::ParamBranch<ExitConditionTrack>::vfunc_04 (45 B)
 // ============================================================================
 // [VERIFIED] sub_001FC850 (0x001FC850, 18 B)
@@ -291977,8 +292125,78 @@ Class_001FC850* Class_001FC850::sub_001FC850(int a1)
     return this;
 }
 
-// [TODO] 0x001FC870 fight::ParamConditionGroup<ExitConditionTrack>::vfunc_02 (34 B)
-// [TODO] 0x001FC8A0 fight::ParamConditionGroup<ExitConditionTrack>::vfunc_03 (34 B)
+// ============================================================================
+// [VERIFIED] fight::ParamConditionGroup<ExitConditionTrack>::vfunc_02 (0x001FC870, 34 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as fight::ParamBranch<ExitConditionTrack>::vfunc_02 (PC 0x00643BB0), which was matched first;
+// its addresses and names were swapped for this function's.
+// fight::ParamConditionGroup<ExitConditionTrack>::vfunc_02 (PC 0x001FC870, 34 bytes)
+
+class ExitConditionTrack
+{
+public:
+    bool sub_001FC9A0(int a1);
+};
+
+namespace fight { 
+template <class T0> class ParamConditionGroup
+{
+public:
+    virtual void vfunc_00();
+    virtual int vfunc_01();
+    virtual bool vfunc_02(int a1, int a2);
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual T0* vfunc_05(int a1);
+};
+}
+
+template <> bool fight::ParamConditionGroup<ExitConditionTrack>::vfunc_02(int a1, int a2)
+{
+    ExitConditionTrack* track = vfunc_05(a1);
+    if (!track) {
+        return false;
+    }
+    return track->sub_001FC9A0(a2);
+}
+
+// ============================================================================
+// [VERIFIED] fight::ParamConditionGroup<ExitConditionTrack>::vfunc_03 (0x001FC8A0, 34 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as fight::ParamBranch<ExitConditionTrack>::vfunc_02 (PC 0x00643BB0), which was matched first;
+// its addresses and names were swapped for this function's.
+// fight::ParamConditionGroup<ExitConditionTrack>::vfunc_03 (PC 0x001FC8A0, 34 bytes)
+
+class ExitConditionTrack
+{
+public:
+    bool sub_001FC9D0(int a1);
+};
+
+namespace fight { 
+template <class T0> class ParamConditionGroup
+{
+public:
+    virtual void vfunc_00();
+    virtual int vfunc_01();
+    virtual bool vfunc_03(int a1, int a2);
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual T0* vfunc_05(int a1);
+};
+}
+
+template <> bool fight::ParamConditionGroup<ExitConditionTrack>::vfunc_03(int a1, int a2)
+{
+    ExitConditionTrack* track = vfunc_05(a1);
+    if (!track) {
+        return false;
+    }
+    return track->sub_001FC9D0(a2);
+}
+
 // [TODO] 0x001FC8D0 fight::ParamConditionGroup<ExitConditionTrack>::vfunc_04 (45 B)
 // [TODO] 0x001FC900 fight::ParamBool<AnimationTrack>::vfunc_04 (116 B)
 // ============================================================================
@@ -304752,7 +304970,69 @@ int ShaderFloatBroadcast::vfunc_04(int a1)
 
 }
 
-// [TODO] 0x00212100 pure3d::Shader::vfunc_03 (57 B)
+// ============================================================================
+// [VERIFIED] pure3d::Shader::vfunc_03 (0x00212100, 57 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as pure3d::Shader::vfunc_03 (PC 0x0067EB70), which was matched first;
+// its addresses and names were swapped for this function's.
+// pure3d::Shader::vfunc_03 (PC 0x00212100, 57 bytes)
+// what: Destroys a shader: drops the renderer's shader it kept, runs the reference-count
+//       teardown, and frees the shader's memory when asked (flag bit 0).
+
+extern "C" char DAT_003AEAD8[];                    // pure3d::Shader vtable
+extern "C" void __cdecl sub_001FCF60(void* p);     // operator delete
+
+namespace core {
+struct IRefCount
+{
+    virtual void vfunc_00();   // keeps a reference
+    virtual void vfunc_01();   // drops one
+};
+}
+
+// Drops the reference p holds and clears it.
+template <class T> inline void Release(T*& p)
+{
+    if (p)
+    {
+        p->vfunc_01();
+        p = 0;
+    }
+}
+
+namespace pure3d {
+
+class pddiShader : public core::IRefCount
+{
+};
+
+class Shader
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void* vfunc_03(unsigned int flags);
+    void sub_001F7E30();         // base (reference count) teardown
+    char m_pad04[0x08];
+    pddiShader* m_Shader;        // +0x0C
+};
+
+void* Shader::vfunc_03(unsigned int flags)
+{
+    *(void**)this = DAT_003AEAD8;
+    Release(m_Shader);
+    sub_001F7E30();
+    if (flags & 1)
+    {
+        sub_001FCF60(this);
+    }
+    return this;
+}
+
+}
+
 // ============================================================================
 // [VERIFIED] sub_00212140 (0x00212140, 27 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -312528,7 +312808,65 @@ ParticleSystemLoader* ParticleSystemLoader::vfunc_03(int a1)
 }
 
 // [TODO] 0x00222AB0 sub_00222AB0 (167 B)
-// [TODO] 0x00222B60 pure3d::OptimizedParticleSystemLoader::vfunc_03 (56 B)
+// ============================================================================
+// [VERIFIED] pure3d::OptimizedParticleSystemLoader::vfunc_03 (0x00222B60, 56 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as pure3d::AnimationLoader::vfunc_03 (PC 0x0066EFF0), which was matched first;
+// its addresses and names were swapped for this function's.
+// pure3d::OptimizedParticleSystemLoader::vfunc_03 (PC 0x00222B60, 56 bytes)
+// Scalar deleting destructor of the animation loader, written out by hand: drops the object
+// it holds at +0x14, resets it to the base part, frees its memory when asked (flag bit 0)
+// and returns it.
+
+extern "C" char DAT_0037D85C[];   // base-class table
+extern "C" char DAT_003AF974[];   // OptimizedParticleSystemLoader table
+extern "C" void __cdecl sub_001FCF60(void* p);   // library operator delete
+
+namespace core {
+struct IRefCount
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();   // drops a reference
+};
+}
+
+// Drops the reference p holds and clears it.
+template <class T> inline void Release(T*& p)
+{
+    if (p)
+    {
+        p->vfunc_01();
+        p = 0;
+    }
+}
+
+namespace pure3d {
+
+class OptimizedParticleSystemLoader
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual OptimizedParticleSystemLoader* vfunc_03(int flags);
+    char m_pad04[0x10];
+    core::IRefCount* m_Field14;   // +0x14
+};
+
+OptimizedParticleSystemLoader* OptimizedParticleSystemLoader::vfunc_03(int flags)
+{
+    *(int*)this = (int)DAT_003AF974;
+    Release(m_Field14);
+    *(int*)this = (int)DAT_0037D85C;
+    if (flags & 1) {
+        sub_001FCF60(this);
+    }
+    return this;
+}
+
+}
+
 // [TODO] 0x00222BA0 sub_00222BA0 (93 B)
 // [TODO] 0x00222C00 sub_00222C00 (93 B)
 // [TODO] 0x00222C60 sub_00222C60 (481 B)
@@ -316320,7 +316658,65 @@ Animation* Animation::vfunc_03(int a1)
 
 // [TODO] 0x00227D50 sub_00227D50 (74 B)
 // [TODO] 0x00227DA0 sub_00227DA0 (95 B)
-// [TODO] 0x00227E00 pure3d::AnimationLoader::vfunc_03 (56 B)
+// ============================================================================
+// [VERIFIED] pure3d::AnimationLoader::vfunc_03 (0x00227E00, 56 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as pure3d::AnimationLoader::vfunc_03 (PC 0x0066EFF0), which was matched first;
+// its addresses and names were swapped for this function's.
+// pure3d::AnimationLoader::vfunc_03 (PC 0x00227E00, 56 bytes)
+// Scalar deleting destructor of the animation loader, written out by hand: drops the object
+// it holds at +0x14, resets it to the base part, frees its memory when asked (flag bit 0)
+// and returns it.
+
+extern "C" char DAT_0037D85C[];   // base-class table
+extern "C" char DAT_003AFD70[];   // AnimationLoader table
+extern "C" void __cdecl sub_001FCF60(void* p);   // library operator delete
+
+namespace core {
+struct IRefCount
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();   // drops a reference
+};
+}
+
+// Drops the reference p holds and clears it.
+template <class T> inline void Release(T*& p)
+{
+    if (p)
+    {
+        p->vfunc_01();
+        p = 0;
+    }
+}
+
+namespace pure3d {
+
+class AnimationLoader
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual AnimationLoader* vfunc_03(int flags);
+    char m_pad04[0x10];
+    core::IRefCount* m_Field14;   // +0x14
+};
+
+AnimationLoader* AnimationLoader::vfunc_03(int flags)
+{
+    *(int*)this = (int)DAT_003AFD70;
+    Release(m_Field14);
+    *(int*)this = (int)DAT_0037D85C;
+    if (flags & 1) {
+        sub_001FCF60(this);
+    }
+    return this;
+}
+
+}
+
 // ============================================================================
 // [VERIFIED] pure3d::AnimationGroup::vfunc_00 (0x00227E40, 44 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -318650,7 +319046,65 @@ int __cdecl sub_0022CEE0(int a1, int a2, int a3)
 // [TODO] 0x0022D410 sub_0022D410 (1640 B)
 // [TODO] 0x0022DA80 sub_0022DA80 (1417 B)
 // [TODO] 0x0022E010 sub_0022E010 (96 B)
-// [TODO] 0x0022E070 pure3d::BillboardObjectLoader::vfunc_03 (56 B)
+// ============================================================================
+// [VERIFIED] pure3d::BillboardObjectLoader::vfunc_03 (0x0022E070, 56 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as pure3d::AnimationLoader::vfunc_03 (PC 0x0066EFF0), which was matched first;
+// its addresses and names were swapped for this function's.
+// pure3d::BillboardObjectLoader::vfunc_03 (PC 0x0022E070, 56 bytes)
+// Scalar deleting destructor of the animation loader, written out by hand: drops the object
+// it holds at +0x14, resets it to the base part, frees its memory when asked (flag bit 0)
+// and returns it.
+
+extern "C" char DAT_0037D85C[];   // base-class table
+extern "C" char DAT_003B0114[];   // BillboardObjectLoader table
+extern "C" void __cdecl sub_001FCF60(void* p);   // library operator delete
+
+namespace core {
+struct IRefCount
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();   // drops a reference
+};
+}
+
+// Drops the reference p holds and clears it.
+template <class T> inline void Release(T*& p)
+{
+    if (p)
+    {
+        p->vfunc_01();
+        p = 0;
+    }
+}
+
+namespace pure3d {
+
+class BillboardObjectLoader
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual BillboardObjectLoader* vfunc_03(int flags);
+    char m_pad04[0x10];
+    core::IRefCount* m_Field14;   // +0x14
+};
+
+BillboardObjectLoader* BillboardObjectLoader::vfunc_03(int flags)
+{
+    *(int*)this = (int)DAT_003B0114;
+    Release(m_Field14);
+    *(int*)this = (int)DAT_0037D85C;
+    if (flags & 1) {
+        sub_001FCF60(this);
+    }
+    return this;
+}
+
+}
+
 // [TODO] 0x0022E0B0 sub_0022E0B0 (75 B)
 // [TODO] 0x0022E100 pure3d::BillboardQuadGroup::vfunc_14 (24 B)
 // ============================================================================
@@ -319580,7 +320034,69 @@ Class_00231540* Class_00231540::sub_00231540()
 // [TODO] 0x00231680 sub_00231680 (525 B)
 // [TODO] 0x00231890 sub_00231890 (758 B)
 // [TODO] 0x00231B90 sub_00231B90 (504 B)
-// [TODO] 0x00231D90 pure3d::Texture::vfunc_03 (57 B)
+// ============================================================================
+// [VERIFIED] pure3d::Texture::vfunc_03 (0x00231D90, 57 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as pure3d::Shader::vfunc_03 (PC 0x0067EB70), which was matched first;
+// its addresses and names were swapped for this function's.
+// pure3d::Texture::vfunc_03 (PC 0x00231D90, 57 bytes)
+// what: Destroys a shader: drops the renderer's shader it kept, runs the reference-count
+//       teardown, and frees the shader's memory when asked (flag bit 0).
+
+extern "C" char DAT_003B0460[];                    // pure3d::Texture vtable
+extern "C" void __cdecl sub_001FCF60(void* p);     // operator delete
+
+namespace core {
+struct IRefCount
+{
+    virtual void vfunc_00();   // keeps a reference
+    virtual void vfunc_01();   // drops one
+};
+}
+
+// Drops the reference p holds and clears it.
+template <class T> inline void Release(T*& p)
+{
+    if (p)
+    {
+        p->vfunc_01();
+        p = 0;
+    }
+}
+
+namespace pure3d {
+
+class pddiShader : public core::IRefCount
+{
+};
+
+class Texture
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void* vfunc_03(unsigned int flags);
+    void sub_001F7E30();         // base (reference count) teardown
+    char m_pad04[0x08];
+    pddiShader* m_Shader;        // +0x0C
+};
+
+void* Texture::vfunc_03(unsigned int flags)
+{
+    *(void**)this = DAT_003B0460;
+    Release(m_Shader);
+    sub_001F7E30();
+    if (flags & 1)
+    {
+        sub_001FCF60(this);
+    }
+    return this;
+}
+
+}
+
 // [TODO] 0x00231DD0 sub_00231DD0 (105 B)
 // ============================================================================
 // [VERIFIED] pure3d::TextureLoader::vfunc_03 (0x00231E40, 75 B)
@@ -320101,7 +320617,69 @@ void DecalContainer::vfunc_16()
 }
 
 // [TODO] 0x002327F0 sub_002327F0 (36 B)
-// [TODO] 0x00232820 pure3d::DrawableHierarchy::vfunc_03 (57 B)
+// ============================================================================
+// [VERIFIED] pure3d::DrawableHierarchy::vfunc_03 (0x00232820, 57 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as pure3d::Shader::vfunc_03 (PC 0x0067EB70), which was matched first;
+// its addresses and names were swapped for this function's.
+// pure3d::DrawableHierarchy::vfunc_03 (PC 0x00232820, 57 bytes)
+// what: Destroys a shader: drops the renderer's shader it kept, runs the reference-count
+//       teardown, and frees the shader's memory when asked (flag bit 0).
+
+extern "C" char DAT_003B057C[];                    // pure3d::DrawableHierarchy vtable
+extern "C" void __cdecl sub_001FCF60(void* p);     // operator delete
+
+namespace core {
+struct IRefCount
+{
+    virtual void vfunc_00();   // keeps a reference
+    virtual void vfunc_01();   // drops one
+};
+}
+
+// Drops the reference p holds and clears it.
+template <class T> inline void Release(T*& p)
+{
+    if (p)
+    {
+        p->vfunc_01();
+        p = 0;
+    }
+}
+
+namespace pure3d {
+
+class pddiShader : public core::IRefCount
+{
+};
+
+class DrawableHierarchy
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void* vfunc_03(unsigned int flags);
+    void sub_001F7E30();         // base (reference count) teardown
+    char m_pad04[0x08];
+    pddiShader* m_Shader;        // +0x0C
+};
+
+void* DrawableHierarchy::vfunc_03(unsigned int flags)
+{
+    *(void**)this = DAT_003B057C;
+    Release(m_Shader);
+    sub_001F7E30();
+    if (flags & 1)
+    {
+        sub_001FCF60(this);
+    }
+    return this;
+}
+
+}
+
 // [TODO] 0x00232860 sub_00232860 (147 B)
 // [TODO] 0x00232900 sub_00232900 (99 B)
 // [TODO] 0x00232970 sub_00232970 (136 B)
@@ -341219,7 +341797,62 @@ void Class_0025B260::sub_0025B260(int a1)
     m_Field34 = r_esi;
 }
 
-// [TODO] 0x0025B290 pure3d::VertexAnimController::vfunc_03 (57 B)
+// ============================================================================
+// [VERIFIED] pure3d::VertexAnimController::vfunc_03 (0x0025B290, 57 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as pure3d::VertexAnimController::vfunc_03 (PC 0x006A1830), which was matched first;
+// its addresses and names were swapped for this function's.
+// pure3d::VertexAnimController::vfunc_03 (PC 0x0025B290, 57 bytes)
+// Scalar deleting destructor: releases the ref-counted object at +0x34, runs the base
+// destructor, and frees the memory when bit 0 of the flags is set.
+
+struct RefCounted
+{
+    virtual void AddRef();
+    virtual void Release();
+};
+
+// Releases a ref-counted pointer and clears it.
+template <class T>
+inline void ReleaseAndClear(T*& ptr)
+{
+    if (ptr) {
+        ptr->Release();
+        ptr = 0;
+    }
+}
+
+extern "C" char DAT_003B2AB4[];
+extern "C" void __cdecl sub_001FCF60(int);
+
+namespace pure3d {
+
+class VertexAnimController
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual VertexAnimController* vfunc_03(int flags);
+    void sub_002258E0();
+    char m_pad04[0x30];
+    RefCounted* m_Field34; // +0x34
+};
+
+VertexAnimController* VertexAnimController::vfunc_03(int flags)
+{
+    *(int*)this = (int)DAT_003B2AB4;
+    ReleaseAndClear(m_Field34);
+    sub_002258E0();
+    if (flags & 1) {
+        sub_001FCF60((int)this);
+    }
+    return this;
+}
+
+}
+
 // ============================================================================
 // [VERIFIED] pure3d::VertexAnimController::vfunc_07 (0x0025B2D0, 64 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -341847,7 +342480,62 @@ L_22:
 }
 
 // [TODO] 0x0025C1A0 pure3d::ShaderAnimationController::vfunc_09 (463 B)
-// [TODO] 0x0025C370 pure3d::ShaderAnimationController::vfunc_03 (57 B)
+// ============================================================================
+// [VERIFIED] pure3d::ShaderAnimationController::vfunc_03 (0x0025C370, 57 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as pure3d::VertexAnimController::vfunc_03 (PC 0x006A1830), which was matched first;
+// its addresses and names were swapped for this function's.
+// pure3d::ShaderAnimationController::vfunc_03 (PC 0x0025C370, 57 bytes)
+// Scalar deleting destructor: releases the ref-counted object at +0x34, runs the base
+// destructor, and frees the memory when bit 0 of the flags is set.
+
+struct RefCounted
+{
+    virtual void AddRef();
+    virtual void Release();
+};
+
+// Releases a ref-counted pointer and clears it.
+template <class T>
+inline void ReleaseAndClear(T*& ptr)
+{
+    if (ptr) {
+        ptr->Release();
+        ptr = 0;
+    }
+}
+
+extern "C" char DAT_003B2C84[];
+extern "C" void __cdecl sub_001FCF60(int);
+
+namespace pure3d {
+
+class ShaderAnimationController
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual ShaderAnimationController* vfunc_03(int flags);
+    void sub_002258E0();
+    char m_pad04[0x30];
+    RefCounted* m_Field34; // +0x34
+};
+
+ShaderAnimationController* ShaderAnimationController::vfunc_03(int flags)
+{
+    *(int*)this = (int)DAT_003B2C84;
+    ReleaseAndClear(m_Field34);
+    sub_002258E0();
+    if (flags & 1) {
+        sub_001FCF60((int)this);
+    }
+    return this;
+}
+
+}
+
 // ============================================================================
 // [VERIFIED] pure3d::ShaderAnimationController::vfunc_05 (0x0025C3B0, 79 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -342030,7 +342718,62 @@ void Class_0025C4F0::sub_0025C4F0(int a1)
     m_Field34 = a1;
 }
 
-// [TODO] 0x0025C520 pure3d::TextureAnimationController::vfunc_03 (57 B)
+// ============================================================================
+// [VERIFIED] pure3d::TextureAnimationController::vfunc_03 (0x0025C520, 57 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as pure3d::VertexAnimController::vfunc_03 (PC 0x006A1830), which was matched first;
+// its addresses and names were swapped for this function's.
+// pure3d::TextureAnimationController::vfunc_03 (PC 0x0025C520, 57 bytes)
+// Scalar deleting destructor: releases the ref-counted object at +0x34, runs the base
+// destructor, and frees the memory when bit 0 of the flags is set.
+
+struct RefCounted
+{
+    virtual void AddRef();
+    virtual void Release();
+};
+
+// Releases a ref-counted pointer and clears it.
+template <class T>
+inline void ReleaseAndClear(T*& ptr)
+{
+    if (ptr) {
+        ptr->Release();
+        ptr = 0;
+    }
+}
+
+extern "C" char DAT_003B2D1C[];
+extern "C" void __cdecl sub_001FCF60(int);
+
+namespace pure3d {
+
+class TextureAnimationController
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual TextureAnimationController* vfunc_03(int flags);
+    void sub_002258E0();
+    char m_pad04[0x30];
+    RefCounted* m_Field34; // +0x34
+};
+
+TextureAnimationController* TextureAnimationController::vfunc_03(int flags)
+{
+    *(int*)this = (int)DAT_003B2D1C;
+    ReleaseAndClear(m_Field34);
+    sub_002258E0();
+    if (flags & 1) {
+        sub_001FCF60((int)this);
+    }
+    return this;
+}
+
+}
+
 // ============================================================================
 // [VERIFIED] pure3d::TextureAnimationController::vfunc_05 (0x0025C560, 79 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -342178,7 +342921,62 @@ bool BillboardQuadGroupAnimationController::vfunc_28(int a1)
 }
 
 // [TODO] 0x0025C660 pure3d::BillboardQuadGroupAnimationController::vfunc_09 (597 B)
-// [TODO] 0x0025C8C0 pure3d::BillboardQuadGroupAnimationController::vfunc_03 (57 B)
+// ============================================================================
+// [VERIFIED] pure3d::BillboardQuadGroupAnimationController::vfunc_03 (0x0025C8C0, 57 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as pure3d::VertexAnimController::vfunc_03 (PC 0x006A1830), which was matched first;
+// its addresses and names were swapped for this function's.
+// pure3d::BillboardQuadGroupAnimationController::vfunc_03 (PC 0x0025C8C0, 57 bytes)
+// Scalar deleting destructor: releases the ref-counted object at +0x34, runs the base
+// destructor, and frees the memory when bit 0 of the flags is set.
+
+struct RefCounted
+{
+    virtual void AddRef();
+    virtual void Release();
+};
+
+// Releases a ref-counted pointer and clears it.
+template <class T>
+inline void ReleaseAndClear(T*& ptr)
+{
+    if (ptr) {
+        ptr->Release();
+        ptr = 0;
+    }
+}
+
+extern "C" char DAT_003B2DB4[];
+extern "C" void __cdecl sub_001FCF60(int);
+
+namespace pure3d {
+
+class BillboardQuadGroupAnimationController
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual BillboardQuadGroupAnimationController* vfunc_03(int flags);
+    void sub_002258E0();
+    char m_pad04[0x30];
+    RefCounted* m_Field34; // +0x34
+};
+
+BillboardQuadGroupAnimationController* BillboardQuadGroupAnimationController::vfunc_03(int flags)
+{
+    *(int*)this = (int)DAT_003B2DB4;
+    ReleaseAndClear(m_Field34);
+    sub_002258E0();
+    if (flags & 1) {
+        sub_001FCF60((int)this);
+    }
+    return this;
+}
+
+}
+
 // ============================================================================
 // [VERIFIED] pure3d::BillboardQuadGroupAnimationController::vfunc_05 (0x0025C900, 79 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4

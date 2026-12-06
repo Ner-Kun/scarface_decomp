@@ -1,8 +1,8 @@
 // ============================================================================
 // SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, every function in address order
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 13,149 of 23,866 functions matched (55.10%). NOT COMPLETE YET.
-// The 10,717 still to do are listed in their place below as "// [TODO] address name (size)"
+// PROGRESS: 13,210 of 23,866 functions matched (55.35%). NOT COMPLETE YET.
+// The 10,656 still to do are listed in their place below as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -6325,7 +6325,46 @@ bool Class_0040F330::sub_0040F330(int a1)
     return true;
 }
 
-// [TODO] 0x0040F340 sub_0040F340 (79 B)
+// ============================================================================
+// [VERIFIED] sub_0040F340 (0x0040F340, 79 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 2 external relocation(s) unchecked
+// ============================================================================
+// sub_0040F340 (PC 0x0040F340, 79 bytes)
+// Constructor of a class derived from the base constructed by sub_004349B0.
+// The base has a non-trivial destructor (hence the EH frame); the body assigns
+// a constant string to the member object at +0x10.
+
+struct Field10
+{
+    void sub_00668440(const char* text);
+};
+
+extern "C" char DAT_0072FC64[];
+
+class Base_004349B0
+{
+public:
+    Base_004349B0();                 // sub_004349B0
+    ~Base_004349B0();
+    virtual void VFunc00();
+
+    char m_pad04[0xC];               // +0x04
+};
+
+class Class_0040F340 : public Base_004349B0
+{
+public:
+    Class_0040F340();                // sub_0040F340
+    virtual void VFunc00();
+
+    Field10 m_Field10;               // +0x10
+};
+
+Class_0040F340::Class_0040F340()
+{
+    m_Field10.sub_00668440(DAT_0072FC64);
+}
+
 // ============================================================================
 // [VERIFIED] UpperBodyAnimStateCondition::vfunc_00 (0x0040F390, 5 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -19589,7 +19628,71 @@ template class ParamName<Animation360Track>;
 
 }
 
-// [TODO] 0x0041BA50 sub_0041BA50 (146 B)
+// ============================================================================
+// [VERIFIED] sub_0041BA50 (0x0041BA50, 146 B)
+// By: RRutherrfordd (Founder) | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4 | 1 external relocation(s) unchecked
+// ============================================================================
+// sub_0041BA50 (PC 0x0041BA50, 146 bytes)
+// While the global counter DAT_007FD54C is still zero, allocates a 12-byte callback
+// object wrapping sub_004E6DA0 and hands it to sub_006436B0 together with the
+// global object DAT_007FD548. Every call then increments the counter.
+
+// Kept stand-ins: these names are how the addresses are checked.
+extern "C" char DAT_00730C34[];          // string passed to the base initialiser sub_006438E0
+extern "C" char DAT_007312C8[];          // stored at offset 0 of the object, so it is its vtable
+extern "C" char DAT_007FD548[];          // global object the new callback is handed to
+extern "C" int DAT_007FD54C;             // tested for zero, incremented on every call
+extern "C" void __cdecl sub_004E6DA0(void);                          // function stored in the callback object
+
+// Known name from the task: sub_0043CE00 is OperatorNew (takes the byte size, returns the block).
+extern "C" void* __cdecl OperatorNew(unsigned int size);
+
+void __cdecl sub_006436B0(void* target, void* item, int count);      // may throw (C++ linkage)
+void __cdecl ReleaseMemory(void* ptr);   // only reached from the unwind funclet
+
+// Name rests on its use: the type of the parameterless __cdecl function stored at +8.
+typedef void (__cdecl *CallbackFunction)(void);
+
+struct Callback
+{
+    void* m_VTable;                 // +0: set to DAT_007312C8 after the base initialiser runs
+    int m_Field04;                  // +4: never touched here, purpose unknown, stand-in kept
+    CallbackFunction m_Function;    // +8: receives the function pointer (sub_004E6DA0)
+
+    // Base initialiser, called with the string; real name unknown, stand-in kept.
+    void sub_006438E0(const char* name);
+
+    Callback(const char* name, CallbackFunction function)
+    {
+        sub_006438E0(name);
+        m_VTable = DAT_007312C8;
+        m_Function = function;
+    }
+
+    // Allocation goes through the game's allocator.
+    static void* operator new(unsigned int size)
+    {
+        return OperatorNew(size);
+    }
+
+    // Only used if the constructor throws (exception unwind path).
+    static void operator delete(void* ptr)
+    {
+        ReleaseMemory(ptr);
+    }
+};
+
+void __cdecl sub_0041BA50(void)
+{
+    // Only the call that finds the counter at zero creates and hands over the callback.
+    if (DAT_007FD54C == 0) {
+        Callback* callback = new Callback(DAT_00730C34, sub_004E6DA0);
+        // The address of the pointer and a count of 1 are passed: one item.
+        sub_006436B0(DAT_007FD548, &callback, 1);
+    }
+    DAT_007FD54C++;
+}
+
 // [TODO] 0x0041BAF0 sub_0041BAF0 (114 B)
 // ============================================================================
 // [VERIFIED] sub_0041BB70 (0x0041BB70, 82 B)
@@ -21245,7 +21348,85 @@ BlendTrack* BlendTrack::vfunc_03(int a1)
     return this;
 }
 
-// [TODO] 0x0041C900 sub_0041C900 (219 B)
+// ============================================================================
+// [VERIFIED] sub_0041C900 (0x0041C900, 219 B)
+// By: RRutherrfordd (Founder) | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4 | 3 external relocation(s) unchecked
+// ============================================================================
+// sub_0041C900 (PC 0x0041C900, 219 bytes)
+//
+// Counted setup: the first time this runs (counter DAT_007FD578 is zero) it
+// allocates two function-pointer entries and passes them, as an array of two,
+// to sub_006436B0 together with the object at DAT_007FD574. Every call then
+// adds one to the counter.
+
+// Engine allocator; name given by the known-names list. It keeps C++ linkage
+// (it may throw), which is why the EH state is set around each allocation.
+void* __cdecl OperatorNew(unsigned int size);
+
+// Stand-in names kept: the code does not show what these strings contain.
+extern "C" char DAT_00731930[];   // text passed to the second entry's constructor
+extern "C" char DAT_0073193C[];   // text passed to the first entry's constructor
+
+// Stand-in names kept: the object handed to sub_006436B0 and the call counter.
+extern "C" char DAT_007FD574[];
+extern "C" int DAT_007FD578;
+
+// The two callbacks stored in the entries (stand-in names kept).
+extern "C" void __cdecl sub_0041C130(void);
+extern "C" void __cdecl sub_00649070(void);
+
+// Type of the plain function pointer stored at offset 8 of an entry.
+typedef void (__cdecl* CallbackFn)(void);
+
+// Base entry: its constructor is out of line at 0x006437E0 and takes one
+// string pointer. Class name describes its role only (base of the two entries
+// built below).
+class EntryBase
+{
+public:
+    EntryBase(const char* name);
+    virtual void Invoke();
+
+    // Allocation goes through the engine allocator (call at +28 / +6D).
+    void* operator new(unsigned int size) { return OperatorNew(size); }
+
+    int m_Field04;   // offset 4, not touched here; stand-in kept
+};
+
+// Derived entry (vtable at 0x00731918) that stores a plain function pointer
+// at offset 8, written inline after the base constructor returns.
+class FunctionEntry : public EntryBase
+{
+public:
+    FunctionEntry(const char* name, CallbackFn function)
+        : EntryBase(name), m_Function(function)
+    {
+    }
+    virtual void Invoke();
+
+    CallbackFn m_Function;   // offset 8: the stored callback
+};
+
+// Receives the object at DAT_007FD574, the entry array and its length (2).
+// Stand-in name kept; parameter names follow how the call site uses them.
+int __cdecl sub_006436B0(void* owner, EntryBase** entries, int count);
+
+void __cdecl sub_0041C900(void)
+{
+    // Only the first call builds and hands over the entries.
+    if (DAT_007FD578 == 0)
+    {
+        EntryBase* entries[2] =
+        {
+            new FunctionEntry(DAT_0073193C, sub_00649070),
+            new FunctionEntry(DAT_00731930, sub_0041C130)
+        };
+        sub_006436B0(DAT_007FD574, entries, 2);
+    }
+    // Count this call (compiled as add [mem], 1).
+    DAT_007FD578 += 1;
+}
+
 // ============================================================================
 // [VERIFIED] sub_0041C9E0 (0x0041C9E0, 32 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -21736,7 +21917,99 @@ JointCollisionTrack* JointCollisionTrack::vfunc_03(int a1)
     return this;
 }
 
-// [TODO] 0x0041CE60 sub_0041CE60 (288 B)
+// ============================================================================
+// [VERIFIED] sub_0041CE60 (0x0041CE60, 288 B)
+// By: RRutherrfordd (Founder) | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4 | 4 external relocation(s) unchecked
+// ============================================================================
+// sub_0041CE60 (PC 0x0041CE60, 288 bytes)
+// The first time through (the counter DAT_007FD58C is still zero) this allocates
+// three named entries, each holding a function pointer, and hands them as an
+// array to sub_006436B0 together with DAT_007FD588. The counter is incremented
+// on every call.
+
+// Plain void(void) function pointer: this is what gets stored at +8 of each entry.
+typedef void (__cdecl *CallbackFn)();
+
+extern "C" char DAT_00731B78[];   // string passed to the third entry's base constructor
+extern "C" char DAT_00731B84[];   // string passed to the second entry's base constructor
+extern "C" char DAT_00731B90[];   // string passed to the first entry's base constructor
+extern "C" char DAT_007FD588[];   // object the entries are handed to (first argument of sub_006436B0)
+extern "C" int DAT_007FD58C;      // counter: tested against zero, then incremented on every call
+
+// The three functions whose addresses are stored in the entries.
+extern "C" void __cdecl sub_0041C1A0();
+extern "C" void __cdecl sub_0041C1B0();
+extern "C" void __cdecl sub_004E6DA0();
+
+// Allocator; name given by the task notes (was sub_0043CE00).
+void* __cdecl OperatorNew(unsigned int size);
+
+// Receives DAT_007FD588, the array of entry pointers and the entry count (3).
+void __cdecl sub_006436B0(void* registry, void** entries, int count);
+
+// Base class whose constructor is at 0x006437E0 and takes one string.
+// "Named" rests on that single string argument only.
+class NamedEntryA
+{
+public:
+    NamedEntryA(const char* name);          // 0x006437E0
+    virtual void VFunc00();
+
+    // Class-level operator new so the allocation goes through OperatorNew.
+    static void* operator new(unsigned int size) { return OperatorNew(size); }
+    static void operator delete(void* p);
+
+    int m_Field04;                          // +4, not touched here; purpose unknown
+};
+
+// Second base class, same shape, constructor at 0x006438E0.
+class NamedEntryB
+{
+public:
+    NamedEntryB(const char* name);          // 0x006438E0
+    virtual void VFunc00();
+
+    static void* operator new(unsigned int size) { return OperatorNew(size); }
+    static void operator delete(void* p);
+
+    int m_Field04;                          // +4, not touched here; purpose unknown
+};
+
+// 12-byte entry, vtable at 0x00731B40: NamedEntryA plus a function pointer at +8.
+class CallbackEntryA : public NamedEntryA
+{
+public:
+    CallbackEntryA(const char* name, CallbackFn fn) : NamedEntryA(name), m_Callback(fn) {}
+
+    CallbackFn m_Callback;                  // +8, function address stored after the base constructor
+};
+
+// 12-byte entry, vtable at 0x00731B5C: NamedEntryB plus a function pointer at +8.
+class CallbackEntryB : public NamedEntryB
+{
+public:
+    CallbackEntryB(const char* name, CallbackFn fn) : NamedEntryB(name), m_Callback(fn) {}
+
+    CallbackFn m_Callback;                  // +8, function address stored after the base constructor
+};
+
+void __cdecl sub_0041CE60(void)
+{
+    // Only the first call builds and hands over the entries.
+    if (DAT_007FD58C == 0) {
+        void* entries[3];
+
+        entries[0] = new CallbackEntryA(DAT_00731B90, sub_0041C1A0);
+        entries[1] = new CallbackEntryA(DAT_00731B84, sub_0041C1B0);
+        entries[2] = new CallbackEntryB(DAT_00731B78, sub_004E6DA0);
+
+        sub_006436B0(DAT_007FD588, entries, 3);
+    }
+
+    // Every call is counted, whether or not it did the work above.
+    DAT_007FD58C++;
+}
+
 // ============================================================================
 // [VERIFIED] sub_0041CF80 (0x0041CF80, 12 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -24360,8 +24633,72 @@ Class_0041EAC0* Class_0041EAC0::sub_0041EAC0(int a1)
     return this;
 }
 
-// [TODO] 0x0041EAF0 sub_0041EAF0 (50 B)
-// [TODO] 0x0041EB30 sub_0041EB30 (50 B)
+// ============================================================================
+// [VERIFIED] sub_0041EAF0 (0x0041EAF0, 50 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// sub_0041EAF0 (PC 0x0041EAF0, 50 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+extern "C" char DAT_007324E4[];
+extern "C" char DAT_007FD62C[];
+extern "C" unsigned char DAT_007FD650;
+
+int __cdecl sub_0041EAF0(void)
+{
+    int r_eax, r_edx;
+    bool t1;
+
+    if (!(DAT_007FD650 & 1)) {
+        *(int*)&DAT_007FD650 |= 1;
+        r_eax = (int)DAT_007324E4;
+        r_edx = (int)DAT_007FD62C;
+        r_edx -= (int)DAT_007324E4;
+        do {
+            t1 = *(bool*)r_eax;
+            *(bool*)(r_edx + r_eax) = *(bool*)r_eax;
+            r_eax += 1;
+        } while (t1);
+    }
+    r_eax = (int)DAT_007FD62C;
+    return r_eax;
+}
+
+// ============================================================================
+// [VERIFIED] sub_0041EB30 (0x0041EB30, 50 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0041EAF0 (PC 0x0041EAF0), which was matched first;
+// its addresses and names were swapped for this function's.
+// sub_0041EB30 (PC 0x0041EB30, 50 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+extern "C" char DAT_007324F8[];
+extern "C" char DAT_007FD654[];
+extern "C" unsigned char DAT_007FD678;
+
+int __cdecl sub_0041EB30(void)
+{
+    int r_eax, r_edx;
+    bool t1;
+
+    if (!(DAT_007FD678 & 1)) {
+        *(int*)&DAT_007FD678 |= 1;
+        r_eax = (int)DAT_007324F8;
+        r_edx = (int)DAT_007FD654;
+        r_edx -= (int)DAT_007324F8;
+        do {
+            t1 = *(bool*)r_eax;
+            *(bool*)(r_edx + r_eax) = *(bool*)r_eax;
+            r_eax += 1;
+        } while (t1);
+    }
+    r_eax = (int)DAT_007FD654;
+    return r_eax;
+}
+
 // ============================================================================
 // [VERIFIED] sub_0041EB70 (0x0041EB70, 10 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -25480,7 +25817,124 @@ template class ParamEnumConstList<DirectionalGetHitCondition>;
 
 // [TODO] 0x0041F1B0 sub_0041F1B0 (302 B)
 // [TODO] 0x0041F2E0 sub_0041F2E0 (302 B)
-// [TODO] 0x0041F410 sub_0041F410 (346 B)
+// ============================================================================
+// [VERIFIED] sub_0041F410 (0x0041F410, 346 B)
+// By: RRutherrfordd (Founder) | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4 | 5 external relocation(s) unchecked
+// ============================================================================
+// sub_0041F410 (PC 0x0041F410, 346 bytes)
+// Reference-counted start-up routine: when the counter DAT_007FD6AC is zero it
+// allocates four small "name + callback" objects and passes the array of them
+// to sub_006436B0 together with &DAT_007FD6A8; it then always bumps the counter.
+
+typedef unsigned int size_t;
+
+// Game heap allocator; the name OperatorNew is given by the task notes.
+void* __cdecl OperatorNew(size_t size);
+
+// Common root of all entries (allocation goes through OperatorNew).
+// Layout: vtable at +0, name string at +4 (the constructors take a const char*).
+class FunctionEntry
+{
+public:
+    static void* operator new(size_t size) { return OperatorNew(size); }
+    static void  operator delete(void* p)  { ::operator delete(p); }
+
+    virtual void Invoke() = 0;
+
+protected:
+    const char* m_Name;                                  // +4
+};
+
+// Three entry kinds, told apart only by which out-of-line constructor is called.
+class FunctionEntryKindA : public FunctionEntry
+{
+public:
+    FunctionEntryKindA(const char* name);                // 0x006437E0
+};
+
+class FunctionEntryKindB : public FunctionEntry
+{
+public:
+    FunctionEntryKindB(const char* name);                // 0x00643750
+};
+
+class FunctionEntryKindC : public FunctionEntry
+{
+public:
+    FunctionEntryKindC(const char* name);                // 0x00643850
+};
+
+// The value stored at +8 of each entry is the address of a code routine.
+typedef void (__cdecl *EntryCallback)();
+
+// Derived entries: base constructor, then own vtable, then callback stored at +8.
+class CallbackEntryA : public FunctionEntryKindA         // vtable 0x00732828
+{
+public:
+    CallbackEntryA(const char* name, EntryCallback callback)
+        : FunctionEntryKindA(name), m_Callback(callback) {}
+    virtual void Invoke();
+
+    EntryCallback m_Callback;                            // +8
+};
+
+class CallbackEntryB : public FunctionEntryKindB         // vtable 0x00732844
+{
+public:
+    CallbackEntryB(const char* name, EntryCallback callback)
+        : FunctionEntryKindB(name), m_Callback(callback) {}
+    virtual void Invoke();
+
+    EntryCallback m_Callback;                            // +8
+};
+
+class CallbackEntryC : public FunctionEntryKindC         // vtable 0x00732860
+{
+public:
+    CallbackEntryC(const char* name, EntryCallback callback)
+        : FunctionEntryKindC(name), m_Callback(callback) {}
+    virtual void Invoke();
+
+    EntryCallback m_Callback;                            // +8
+};
+
+// Strings passed as the entries' names (contents not visible here, so the
+// stand-in names stay).
+extern "C" const char DAT_007314C8[];
+extern "C" const char DAT_007328A4[];
+extern "C" const char DAT_00732898[];
+extern "C" const char DAT_00732890[];
+
+// Routines stored as the entries' callbacks (purpose not visible here).
+extern "C" void __cdecl sub_0040F330();
+extern "C" void __cdecl sub_00649070();
+extern "C" void __cdecl sub_0041F040();
+extern "C" void __cdecl sub_0041F000();
+
+extern "C" void* DAT_007FD6A8;                           // passed by address to sub_006436B0
+extern "C" int   DAT_007FD6AC;                           // tested for zero, then incremented
+
+// Receives &DAT_007FD6A8, the entry array and its length (4).
+void __cdecl sub_006436B0(void** handle, FunctionEntry** entries, int count);
+
+void __cdecl sub_0041F410(void)
+{
+    // Only the first caller (counter still zero) builds the entries.
+    if (DAT_007FD6AC == 0)
+    {
+        FunctionEntry* entries[4];
+
+        entries[0] = new CallbackEntryA(DAT_007314C8, sub_0040F330);
+        entries[1] = new CallbackEntryA(DAT_007328A4, sub_00649070);
+        entries[2] = new CallbackEntryB(DAT_00732898, sub_0041F040);
+        entries[3] = new CallbackEntryC(DAT_00732890, sub_0041F000);
+
+        sub_006436B0(&DAT_007FD6A8, entries, 4);
+    }
+    // Every call counts as one more user.
+    ++DAT_007FD6AC;
+}
+
 // [TODO] 0x0041F570 sub_0041F570 (37 B)
 // ============================================================================
 // [VERIFIED] AnimationTrack::vfunc_27 (0x0041F5A0, 4 B)
@@ -40947,7 +41401,52 @@ template <> int ConcreteClassRep<FETextObject>::vfunc_01()
     return 0;
 }
 
-// [TODO] 0x0043A660 sub_0043A660 (35 B)
+// ============================================================================
+// [VERIFIED] sub_0043A660 (0x0043A660, 35 B)
+// By: RRutherrfordd (Founder) | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// sub_0043A660 (PC 0x0043A660, 35 bytes)
+// Constructor-shaped function of a class built on top of ScriptObject:
+// base constructor, field initialisation, vtable install, return this.
+
+// Address of the table stored at +0x00 of the object (this class's vtable, see below).
+// Keeps its DAT_ name because that is how its address is checked.
+extern "C" char DAT_00735664[];
+
+// Name and signature come from the given symbol ??0ScriptObject@@QAE@HH@Z
+// (public: __thiscall ScriptObject::ScriptObject(int, int)).
+// Its real members are not known here, so it is declared empty (occupies no space as a base).
+class ScriptObject
+{
+public:
+    ScriptObject(int, int);
+};
+
+// Derived from ScriptObject: the function below runs ScriptObject's constructor on its own
+// `this` before installing its own table at +0x00.
+class Class_0043A660 : public ScriptObject
+{
+public:
+    Class_0043A660* sub_0043A660(int a1, int a2);
+
+    void* m_vtable;      // +0x00  named for the constant table address written here right after the base constructor
+    char m_pad04[0x1C];
+    int m_Field20;       // +0x20  purpose unknown; cleared to 0
+    bool m_Field24;      // +0x24  purpose unknown; set to true
+};
+
+// a1 / a2 are never read; they only account for the 8 bytes of arguments the function pops.
+Class_0043A660* Class_0043A660::sub_0043A660(int a1, int a2)
+{
+    // Explicit base-constructor call on this object (MSVC extension syntax).
+    this->ScriptObject::ScriptObject(0, 0);
+
+    m_Field20 = 0;
+    m_Field24 = true;
+    m_vtable = DAT_00735664;
+    return this;
+}
+
 // ============================================================================
 // [VERIFIED] ConcreteClassRep<FETextObject>::vfunc_02 (0x0043A690, 32 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -41083,7 +41582,38 @@ template <> int ConcreteClassRep<FEBoxObject>::vfunc_01()
     return 0;
 }
 
-// [TODO] 0x0043A760 sub_0043A760 (35 B)
+// ============================================================================
+// [VERIFIED] sub_0043A760 (0x0043A760, 35 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0043A660 (PC 0x0043A660), which was matched first;
+// its addresses and names were swapped for this function's.
+// sub_0043A760 (PC 0x0043A760, 35 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+extern "C" char DAT_0073572C[];
+extern "C" void __stdcall sub_00444D00(int, int);
+
+class Class_0043A760
+{
+public:
+    Class_0043A760* sub_0043A760(int a1, int a2);
+    int m_Field00; // +0x00
+    char m_pad04[0x1C];
+    int m_Field20; // +0x20
+    bool m_Field24; // +0x24
+};
+
+Class_0043A760* Class_0043A760::sub_0043A760(int a1, int a2)
+{
+    sub_00444D00(0, 0);
+    m_Field20 = 0;
+    m_Field24 = true;
+    m_Field00 = (int)DAT_0073572C;
+    return this;
+}
+
 // ============================================================================
 // [VERIFIED] ConcreteClassRep<FEBoxObject>::vfunc_02 (0x0043A790, 36 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -41221,7 +41751,38 @@ template <> int ConcreteClassRep<FESpriteObject>::vfunc_01()
     return 0;
 }
 
-// [TODO] 0x0043A870 sub_0043A870 (35 B)
+// ============================================================================
+// [VERIFIED] sub_0043A870 (0x0043A870, 35 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0043A660 (PC 0x0043A660), which was matched first;
+// its addresses and names were swapped for this function's.
+// sub_0043A870 (PC 0x0043A870, 35 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+extern "C" char DAT_00735874[];
+extern "C" void __stdcall sub_00444D00(int, int);
+
+class Class_0043A870
+{
+public:
+    Class_0043A870* sub_0043A870(int a1, int a2);
+    int m_Field00; // +0x00
+    char m_pad04[0x1C];
+    int m_Field20; // +0x20
+    bool m_Field24; // +0x24
+};
+
+Class_0043A870* Class_0043A870::sub_0043A870(int a1, int a2)
+{
+    sub_00444D00(0, 0);
+    m_Field20 = 0;
+    m_Field24 = true;
+    m_Field00 = (int)DAT_00735874;
+    return this;
+}
+
 // ============================================================================
 // [VERIFIED] ConcreteClassRep<FESpriteObject>::vfunc_02 (0x0043A8A0, 32 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -41357,7 +41918,38 @@ template <> int ConcreteClassRep<FERoundedRectangleObject>::vfunc_01()
     return 0;
 }
 
-// [TODO] 0x0043A970 sub_0043A970 (35 B)
+// ============================================================================
+// [VERIFIED] sub_0043A970 (0x0043A970, 35 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0043A660 (PC 0x0043A660), which was matched first;
+// its addresses and names were swapped for this function's.
+// sub_0043A970 (PC 0x0043A970, 35 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+extern "C" char DAT_00735914[];
+extern "C" void __stdcall sub_00444D00(int, int);
+
+class Class_0043A970
+{
+public:
+    Class_0043A970* sub_0043A970(int a1, int a2);
+    int m_Field00; // +0x00
+    char m_pad04[0x1C];
+    int m_Field20; // +0x20
+    bool m_Field24; // +0x24
+};
+
+Class_0043A970* Class_0043A970::sub_0043A970(int a1, int a2)
+{
+    sub_00444D00(0, 0);
+    m_Field20 = 0;
+    m_Field24 = true;
+    m_Field00 = (int)DAT_00735914;
+    return this;
+}
+
 // ============================================================================
 // [VERIFIED] ConcreteClassRep<FERoundedRectangleObject>::vfunc_02 (0x0043A9A0, 32 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -41493,7 +42085,38 @@ template <> int ConcreteClassRep<FEP3DObject>::vfunc_01()
     return 0;
 }
 
-// [TODO] 0x0043AA70 sub_0043AA70 (35 B)
+// ============================================================================
+// [VERIFIED] sub_0043AA70 (0x0043AA70, 35 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0043A660 (PC 0x0043A660), which was matched first;
+// its addresses and names were swapped for this function's.
+// sub_0043AA70 (PC 0x0043AA70, 35 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+extern "C" char DAT_007357CC[];
+extern "C" void __stdcall sub_00444D00(int, int);
+
+class Class_0043AA70
+{
+public:
+    Class_0043AA70* sub_0043AA70(int a1, int a2);
+    int m_Field00; // +0x00
+    char m_pad04[0x1C];
+    int m_Field20; // +0x20
+    bool m_Field24; // +0x24
+};
+
+Class_0043AA70* Class_0043AA70::sub_0043AA70(int a1, int a2)
+{
+    sub_00444D00(0, 0);
+    m_Field20 = 0;
+    m_Field24 = true;
+    m_Field00 = (int)DAT_007357CC;
+    return this;
+}
+
 // ============================================================================
 // [VERIFIED] ConcreteClassRep<FEP3DObject>::vfunc_02 (0x0043AAA0, 32 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -55767,7 +56390,32 @@ bool __cdecl OptionManager_GetInvertStatus(void* object, int argc, const char** 
 
 // [TODO] 0x004484E0 sub_004484E0 (91 B)
 // [TODO] 0x00448540 sub_00448540 (109 B)
-// [TODO] 0x004485B0 sub_004485B0 (7 B)
+// ============================================================================
+// [VERIFIED] sub_004485B0 (0x004485B0, 7 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// sub_004485B0 (PC 0x004485B0, 7 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Field00
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+};
+
+class Class_004485B0
+{
+public:
+    void sub_004485B0();
+    Field00* m_Field00; // +0x00
+};
+
+void Class_004485B0::sub_004485B0()
+{
+    m_Field00->vfunc_01();
+}
+
 // [TODO] 0x004485C0 sub_004485C0 (52 B)
 // [TODO] 0x00448600 sub_00448600 (53 B)
 // ============================================================================
@@ -55906,7 +56554,55 @@ L_5E:
 
 // [TODO] 0x00448700 sub_00448700 (94 B)
 // [TODO] 0x00448760 sub_00448760 (151 B)
-// [TODO] 0x00448800 sub_00448800 (87 B)
+// ============================================================================
+// [VERIFIED] sub_00448800 (0x00448800, 87 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 1 external relocation(s) unchecked
+// ============================================================================
+// sub_00448800 (PC 0x00448800, 87 bytes)
+// Destructor of a vector-like container (begin / end / capacity) that owns
+// a reference to a polymorphic allocator. The body resets end to begin and
+// frees the storage; the allocator reference member then releases itself.
+
+struct Allocator
+{
+    virtual void vfunc_00();
+    virtual void Release();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void Free(void* ptr);
+};
+
+struct AllocatorRef
+{
+    Allocator* m_Allocator;
+
+    ~AllocatorRef()
+    {
+        m_Allocator->Release();
+    }
+};
+
+class Vector_sub_00448800
+{
+public:
+    ~Vector_sub_00448800();
+
+    void* m_Begin;          // +0x00
+    void* m_End;            // +0x04
+    void* m_Capacity;       // +0x08
+    AllocatorRef m_Alloc;   // +0x0C
+};
+
+Vector_sub_00448800::~Vector_sub_00448800()
+{
+    m_End = m_Begin;
+    if (m_Begin)
+    {
+        m_Alloc.m_Allocator->Free(m_Begin);
+    }
+}
+
 // [TODO] 0x00448860 sub_00448860 (297 B)
 // [TODO] 0x00448990 sub_00448990 (102 B)
 // ============================================================================
@@ -65624,7 +66320,61 @@ DecalContainer* DecalContainer::vfunc_03(int a1)
 
 }
 
-// [TODO] 0x0046DC10 sub_0046DC10 (99 B)
+// ============================================================================
+// [VERIFIED] sub_0046DC10 (0x0046DC10, 99 B)
+// By: RRutherrfordd (Founder) | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 2 external relocation(s) unchecked
+// ============================================================================
+// sub_0046DC10 (PC 0x0046DC10, 99 bytes)
+// Destructor of a class derived from the class whose destructor is at 0x00474930.
+// It releases the ref-counted object held at +0x84, then runs the base destructor.
+
+// Interface of the object held at +0x84.
+// Release: the destructor calls vtable slot 1 (call [eax+4]) and then nulls the
+// pointer, which is the usual "drop my reference" pattern.
+// AddRef: slot 0 is never called here; the name is only the conventional partner
+// of Release and is kept from the verified source.
+struct IRefCount
+{
+    virtual void AddRef();
+    virtual void Release();
+};
+
+// Base class; its destructor is sub_00474930 (called at +4E with ecx = this).
+class Base_sub_00474930
+{
+public:
+    ~Base_sub_00474930();
+
+    // FirstVtableEntry: declared only so the class carries a vtable pointer at +0
+    // (the destructor writes one there: mov [esi], 0x737cac). It is never called
+    // in this function, so what slot 0 really does is not known; the name says
+    // only that it is the first entry of the vtable.
+    virtual void FirstVtableEntry();
+
+    // Unknown base data filling +0x04..+0x83, so the derived member lands at +0x84.
+    char m_pad04[0x80];
+};
+
+class Class_sub_0046DC10 : public Base_sub_00474930
+{
+public:
+    ~Class_sub_0046DC10();
+
+    // m_pRefObject: pointer tested for null, Release()d and zeroed in the destructor.
+    IRefCount* m_pRefObject; // +0x84
+};
+
+Class_sub_0046DC10::~Class_sub_0046DC10()
+{
+    // Drop our reference to the held object, if there is one.
+    if (m_pRefObject)
+    {
+        m_pRefObject->Release();
+        m_pRefObject = 0;
+    }
+    // The base destructor (sub_00474930) runs implicitly after this body.
+}
+
 // [TODO] 0x0046DC80 sub_0046DC80 (97 B)
 // [TODO] 0x0046DCF0 sub_0046DCF0 (116 B)
 // [TODO] 0x0046DD70 renderer::DecalPrimitive::CDecalDrawable::vfunc_00 (50 B)
@@ -89275,7 +90025,44 @@ void Class_004A17B0::sub_004A17B0()
 // [TODO] 0x004A17C0 CompletedConversationsTracker::vfunc_00 (23 B)
 // [TODO] 0x004A17E0 CompletedConversationsTracker::vfunc_01 (33 B)
 // [TODO] 0x004A1810 CompletedConversationsTracker::vfunc_02 (33 B)
-// [TODO] 0x004A1840 sub_004A1840 (66 B)
+// ============================================================================
+// [VERIFIED] sub_004A1840 (0x004A1840, 66 B)
+// By: RRutherrfordd (Founder) | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 1 external relocation(s) unchecked
+// ============================================================================
+// sub_004A1840 (PC 0x004A1840, 66 bytes)
+// Placement copy-construct helper (same shape as the STL's _Construct):
+// builds a copy of 'source' in the raw storage at 'destination'.
+// The EH frame comes from the placement new-expression, which needs a
+// matching placement delete to exist. The null test on 'destination'
+// (+1D) is the new-expression checking the result of a throw() operator new.
+
+// Placement new: hands back the caller's storage unchanged.
+inline void* operator new(unsigned int, void* where) throw()
+{
+    return where;
+}
+
+// Matching placement delete: only exists so the new-expression can unwind.
+inline void operator delete(void*, void*) throw()
+{
+}
+
+// The type whose copy constructor lives at 0x00668370.
+// Named for the only property this code shows: it is copy-constructed
+// (the call at +2E). What it actually is, and its layout, are not
+// visible from here, so the name describes just that.
+struct CopyConstructible
+{
+    CopyConstructible(const CopyConstructible& other);   // sub_00668370
+};
+
+// destination: raw storage, used as 'this' for the constructor ([esp+0x14] -> ecx).
+// source: the object being copied, pushed as the constructor's argument (+29..+2D).
+void sub_004A1840(CopyConstructible* destination, const CopyConstructible& source)
+{
+    new (destination) CopyConstructible(source);
+}
+
 // ============================================================================
 // [VERIFIED] sub_004A1890 (0x004A1890, 45 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -132597,7 +133384,38 @@ int Class_00518AA0::sub_00518AA0(int a1, int a2)
 // [TODO] 0x00518D20 sub_00518D20 (195 B)
 // [TODO] 0x00518DF0 sub_00518DF0 (12 B)
 // [TODO] 0x00518E00 sub_00518E00 (41 B)
-// [TODO] 0x00518E30 sub_00518E30 (90 B)
+// ============================================================================
+// [VERIFIED] sub_00518E30 (0x00518E30, 90 B)
+// By: RRutherrfordd (Founder) | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4 | 8 external relocation(s) unchecked
+// ============================================================================
+// sub_00518E30 (PC 0x00518E30, 90 bytes)
+// Accessor for a function-local static singleton.
+// The compiler emits the guard flag (0x008239DC), the constructor call
+// (0x00518AD0) on the static storage (0x008238F8), and the atexit
+// registration of the destructor thunk (0x0072CE10) by itself.
+
+// "Singleton": the only thing the code shows about this class is that exactly
+// one instance of it lives in static storage, built on first use and handed
+// out by address. What it actually holds is not visible here, so the name
+// describes its role only.
+struct Singleton
+{
+    Singleton();   // 0x00518AD0, called once with ecx = 0x008238F8
+    ~Singleton();  // reached through the atexit thunk at 0x0072CE10
+
+    // Contents unknown; only the size is known. 0xE4 bytes is the distance
+    // from the static storage (0x008238F8) to its guard flag (0x008239DC).
+    char m_Opaque[0xE4];
+};
+
+Singleton* __cdecl sub_00518E30(void)
+{
+    // First call: set guard bit, run the constructor, register the destructor
+    // with atexit. Every call: return the address of the one instance.
+    static Singleton s_Instance;
+    return &s_Instance;
+}
+
 // [TODO] 0x00518E90 sub_00518E90 (109 B)
 // [TODO] 0x00518F00 sub_00518F00 (54 B)
 // [TODO] 0x00518F40 sub_00518F40 (65 B)
@@ -154313,9 +155131,75 @@ int AITask_IdleChatResponse::vfunc_28(int a1)
     return *(int*)sub_00445790(a1, (int)this + 196, 2);
 }
 
-// [TODO] 0x00533390 sub_00533390 (50 B)
+// ============================================================================
+// [VERIFIED] sub_00533390 (0x00533390, 50 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0041EAF0 (PC 0x0041EAF0), which was matched first;
+// its addresses and names were swapped for this function's.
+// sub_00533390 (PC 0x00533390, 50 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+extern "C" char DAT_00743A28[];
+extern "C" char DAT_00824A7C[];
+extern "C" unsigned char DAT_00824AA0;
+
+int __cdecl sub_00533390(void)
+{
+    int r_eax, r_edx;
+    bool t1;
+
+    if (!(DAT_00824AA0 & 1)) {
+        *(int*)&DAT_00824AA0 |= 1;
+        r_eax = (int)DAT_00743A28;
+        r_edx = (int)DAT_00824A7C;
+        r_edx -= (int)DAT_00743A28;
+        do {
+            t1 = *(bool*)r_eax;
+            *(bool*)(r_edx + r_eax) = *(bool*)r_eax;
+            r_eax += 1;
+        } while (t1);
+    }
+    r_eax = (int)DAT_00824A7C;
+    return r_eax;
+}
+
 // [TODO] 0x005333D0 sub_005333D0 (138 B)
-// [TODO] 0x00533460 sub_00533460 (50 B)
+// ============================================================================
+// [VERIFIED] sub_00533460 (0x00533460, 50 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0041EAF0 (PC 0x0041EAF0), which was matched first;
+// its addresses and names were swapped for this function's.
+// sub_00533460 (PC 0x00533460, 50 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+extern "C" char DAT_00743A34[];
+extern "C" char DAT_00824AA4[];
+extern "C" unsigned char DAT_00824AC8;
+
+int __cdecl sub_00533460(void)
+{
+    int r_eax, r_edx;
+    bool t1;
+
+    if (!(DAT_00824AC8 & 1)) {
+        *(int*)&DAT_00824AC8 |= 1;
+        r_eax = (int)DAT_00743A34;
+        r_edx = (int)DAT_00824AA4;
+        r_edx -= (int)DAT_00743A34;
+        do {
+            t1 = *(bool*)r_eax;
+            *(bool*)(r_edx + r_eax) = *(bool*)r_eax;
+            r_eax += 1;
+        } while (t1);
+    }
+    r_eax = (int)DAT_00824AA4;
+    return r_eax;
+}
+
 // [TODO] 0x005334A0 sub_005334A0 (223 B)
 // ============================================================================
 // [VERIFIED] AITask_IdleChatResponse::vfunc_47 (0x00533580, 5 B)
@@ -160045,8 +160929,192 @@ void Class_0053D2A0::sub_0053D2A0()
 // [TODO] 0x0053D7F0 sub_0053D7F0 (158 B)
 // [TODO] 0x0053D890 sub_0053D890 (175 B)
 // [TODO] 0x0053D940 sub_0053D940 (197 B)
-// [TODO] 0x0053DA10 sub_0053DA10 (204 B)
-// [TODO] 0x0053DAE0 sub_0053DAE0 (197 B)
+// ============================================================================
+// [VERIFIED] sub_0053DA10 (0x0053DA10, 204 B)
+// By: RRutherrfordd (Founder) | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4 | 4 external relocation(s) unchecked
+// ============================================================================
+// sub_0053DA10 (PC 0x0053DA10, 204 bytes)
+
+extern "C" int DAT_00824D10;                           // allocator id handed to the scope object
+extern "C" void* __cdecl OperatorNew(unsigned int size);  // raw allocation (known name, was sub_0043CE00)
+
+// Scoped object constructed with DAT_00824D10 around the allocation (sub_0043C710 / sub_0043C730)
+class AllocatorScope
+{
+public:
+    AllocatorScope(int allocator);   // sub_0043C710
+    ~AllocatorScope();               // sub_0043C730
+private:
+    int m_Field00;                   // never touched here; stand-in kept
+};
+
+// 12-byte object created for every slot (constructor = sub_00542B30)
+class Item
+{
+public:
+    Item(int arg);                   // sub_00542B30
+
+    // class-level new forwards to the game's allocator: "push 0xc / call OperatorNew"
+    static void* operator new(unsigned int size) { return OperatorNew(size); }
+    static void operator delete(void* ptr);
+
+private:
+    // contents unknown from this function; stand-ins kept, only the 12-byte size is shown
+    int m_Field00;
+    int m_Field04;
+    int m_Field08;
+};
+
+// 16-byte record, indexed by the current-group number (shl eax,4 / +0x54)
+struct Group
+{
+    int  m_Field00;                  // not used here; stand-in kept
+    int  m_Field04;                  // not used here; stand-in kept
+    int  m_Field08;                  // not used here; stand-in kept
+    char m_FirstItem;                // -1 until the first item is added; then index into m_Items
+};
+
+class Class_0053DA10
+{
+public:
+    void sub_0053DA10(int arg);
+
+    // capacity of the item table: the "cmp dl, 0x3c" bound and the array size agree
+    enum { kMaxItems = 60 };
+
+    char        m_Pad000[0x54];
+    Group       m_Groups[31];        // 0x054
+    Item*       m_Items[kMaxItems];  // 0x244
+    char        m_Pad334[0x5C0 - 0x334];
+    signed char m_CurrentGroup;      // 0x5C0  index into m_Groups; must be > 0 to add
+    signed char m_ItemCount;         // 0x5C1  number of used entries in m_Items
+    char        m_Pad5C2[3];
+    bool        m_Enabled;           // 0x5C5  nothing happens when this is false
+};
+
+// Appends a new Item built from 'arg' to the item table and, if the current
+// group has no items yet, records the new index as that group's first item.
+void Class_0053DA10::sub_0053DA10(int arg)
+{
+    if (m_Enabled && m_CurrentGroup > 0 && m_ItemCount < kMaxItems)
+    {
+        Group* currentGroup = &m_Groups[m_CurrentGroup];
+        Item** newSlot = &m_Items[m_ItemCount];
+
+        // first item for this group: remember where its items start
+        if (currentGroup->m_FirstItem == -1)
+        {
+            currentGroup->m_FirstItem = m_ItemCount;
+        }
+        m_ItemCount++;
+
+        if (newSlot != 0)
+        {
+            // allocate the item while the DAT_00824D10 allocator scope is active
+            AllocatorScope scope(DAT_00824D10);
+            *newSlot = new Item(arg);
+        }
+    }
+}
+
+// ============================================================================
+// [VERIFIED] sub_0053DAE0 (0x0053DAE0, 197 B)
+// By: RRutherrfordd (Founder) | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4 | 2 external relocation(s) unchecked
+// ============================================================================
+// sub_0053DAE0 (PC 0x0053DAE0, 197 bytes)
+// If enabled, a current entry is selected (> 0) and fewer than 60 slots are
+// in use: takes the next free slot, records it as the current entry's first
+// slot if that entry has none yet, then allocates a new 8-byte object into
+// the slot while a scope object built from DAT_00824D10 is alive.
+
+extern "C" int DAT_00824D10;
+
+// OperatorNew: name given for sub_0043CE00; takes a byte size, returns the block.
+extern "C" void* __cdecl OperatorNew(unsigned int size);
+
+// Scoped helper built around DAT_00824D10 (looks like an allocator/heap scope,
+// but only the enter/leave pairing is visible here).
+struct ScopeImpl
+{
+    void sub_0043C710(int handle);  // called on scope entry with DAT_00824D10
+    void sub_0043C730();            // called on scope exit
+
+    int m_Field00;
+};
+
+// RAII wrapper: the constructor/destructor pair matches the EH state changes
+// around the allocation in the disassembly.
+struct AllocScope
+{
+    ScopeImpl m_impl;
+
+    AllocScope(int handle) { m_impl.sub_0043C710(handle); }
+    ~AllocScope() { m_impl.sub_0043C730(); }
+};
+
+// 8-byte object created per slot (push 8 before OperatorNew); its constructor
+// is sub_00542BA0. Field meanings are not visible in this function.
+class SlotObject
+{
+public:
+    SlotObject();   // sub_00542BA0
+
+    static void* operator new(unsigned int size) { return OperatorNew(size); }
+    static void operator delete(void* ptr);
+
+    int m_Field00;
+    int m_Field04;
+};
+
+// 16-byte record (index is shifted left by 4); only the byte at +0x0C is used here.
+struct Entry
+{
+    int  m_Field00;
+    int  m_Field04;
+    int  m_Field08;
+    char m_firstSlot;     // -1 while no slot has been assigned; set to the slot index taken
+    char m_pad0D[3];
+};
+
+class Class_0053DAE0
+{
+public:
+    void sub_0053DAE0();
+
+    char        m_pad00[0x54];
+    Entry       m_entries[31];        // 0x54, indexed by m_currentEntry
+    SlotObject* m_slots[60];          // 0x244, indexed by m_slotCount (limit 60)
+    char        m_pad334[0x5C0 - 0x334];
+    char        m_currentEntry;       // 0x5C0, must be > 0 for the function to act
+    char        m_slotCount;          // 0x5C1, number of slots handed out so far
+    char        m_pad5C2[3];
+    bool        m_enabled;            // 0x5C5, function does nothing when false
+};
+
+void Class_0053DAE0::sub_0053DAE0()
+{
+    if (m_enabled && m_currentEntry > 0 && m_slotCount < 60)
+    {
+        Entry* entry = &m_entries[m_currentEntry];
+        SlotObject** slot = &m_slots[m_slotCount];
+
+        // First slot taken for this entry: remember its index.
+        if (entry->m_firstSlot == -1)
+        {
+            entry->m_firstSlot = m_slotCount;
+        }
+
+        m_slotCount++;
+
+        if (slot)
+        {
+            // Scope stays active for the allocation and construction.
+            AllocScope scope(DAT_00824D10);
+            *slot = new SlotObject;
+        }
+    }
+}
+
 // [TODO] 0x0053DBB0 sub_0053DBB0 (197 B)
 // [TODO] 0x0053DC80 sub_0053DC80 (204 B)
 // [TODO] 0x0053DD50 sub_0053DD50 (206 B)
@@ -172469,7 +173537,39 @@ BlendCamera* BlendCamera::vfunc_01(int a1)
 
 // [TODO] 0x0055DE10 sub_0055DE10 (158 B)
 // [TODO] 0x0055DEB0 BlendCamera::vfunc_09 (1317 B)
-// [TODO] 0x0055E3E0 sub_0055E3E0 (156 B)
+// ============================================================================
+// [VERIFIED] sub_0055E3E0 (0x0055E3E0, 156 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4 | 5 external relocation(s) unchecked
+// ============================================================================
+// sub_0055E3E0 (PC 0x0055E3E0, 156 bytes)
+// Looks up a float attribute on the object by a lazily-initialised key and
+// reports whether it differs from two sentinel values.
+
+struct Object
+{
+    float sub_0042C690(int key);
+};
+
+extern "C" float DAT_0072F994;
+extern "C" float DAT_00746D84;
+extern "C" char DAT_00746D88[];
+
+// C++ linkage on purpose: the call may throw, so the static-local guard gets an unwind state.
+int __cdecl sub_006DC190(const char* name, int seed);
+
+bool __cdecl sub_0055E3E0(Object* object)
+{
+    static int key = sub_006DC190(DAT_00746D88, 0);
+
+    float value = object->sub_0042C690(key);
+
+    if (value == DAT_00746D84)
+        return false;
+    if (value == DAT_0072F994)
+        return false;
+    return true;
+}
+
 // [TODO] 0x0055E480 sub_0055E480 (156 B)
 // [TODO] 0x0055E520 sub_0055E520 (156 B)
 // [TODO] 0x0055E5C0 sub_0055E5C0 (156 B)
@@ -176385,7 +177485,68 @@ void Class_0056B7C0::sub_0056B7C0()
     sub_00442C20();
 }
 
-// [TODO] 0x0056B7D0 ActionState::vfunc_04 (91 B)
+// ============================================================================
+// [VERIFIED] ActionState::vfunc_04 (0x0056B7D0, 91 B)
+// By: RRutherrfordd (Founder) | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 1 external relocation(s) unchecked
+// ============================================================================
+// ActionState::vfunc_04 (PC 0x0056B7D0, 91 bytes)
+//
+// What the code shows:
+//   1. A 4-byte local object is set up with the constant 10 (sub_0043C710).
+//   2. The single argument is forwarded unchanged to the non-virtual member
+//      sub_004444D0 on the same 'this'.
+//   3. The local object is torn down again (sub_0043C730). This also happens
+//      on unwind, which is why the function carries an EH frame.
+//
+// Nothing here shows what the constant 10, the scoped object or the forwarded
+// call mean, so those keep their stand-in names.
+
+// 4-byte helper object that lives on the stack for the duration of the call.
+// Stand-in name kept: only its size and its two calls are visible here.
+struct Object
+{
+    int m_Field00;              // only field; never read here, purpose unknown
+
+    void sub_0043C710(int);     // called first, with 10
+    void sub_0043C730();        // called last, and on unwind
+};
+
+// RAII wrapper: sub_0043C710 runs in the constructor and sub_0043C730 in the
+// destructor, so the pair brackets the body of the scope.
+struct ScopedObject
+{
+    Object m_Object;
+
+    ScopedObject(int value) { m_Object.sub_0043C710(value); }
+    ~ScopedObject() { m_Object.sub_0043C730(); }
+};
+
+class ActionState
+{
+public:
+    virtual void vfunc_00();
+    // The matched ActionState::vfunc_01 is the scalar deleting destructor
+    // (it frees 'this' when flags & 1). The stand-in name is kept so it stays
+    // the same as in the other matched functions of this class.
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04(int forwardedArg);
+
+    // Non-virtual member that does the real work; its purpose is not visible here.
+    void sub_004444D0(int);
+};
+
+// forwardedArg: named for what the code does with it, since it is only passed
+// straight through to sub_004444D0.
+void ActionState::vfunc_04(int forwardedArg)
+{
+    // Alive for the whole call; destroyed on normal exit and on unwind.
+    ScopedObject scope(10);
+
+    sub_004444D0(forwardedArg);
+}
+
 // ============================================================================
 // [VERIFIED] sub_0056B830 (0x0056B830, 42 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -208768,7 +209929,54 @@ int NISStatePropStateTrack::vfunc_08(int a1)
     return *(int*)(DAT_008273B0 + (a1 * 4));
 }
 
-// [TODO] 0x00597D70 sub_00597D70 (97 B)
+// ============================================================================
+// [VERIFIED] sub_00597D70 (0x00597D70, 97 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 4 external relocation(s) unchecked
+// ============================================================================
+// sub_00597D70 (PC 0x00597D70, 97 bytes)
+// Constructor: runs the base constructor (0x00435D50), installs the vtable
+// (0x0074B1FC), then constructs two 4-byte members from the same constant
+// (0x0072FC64) through the constructor at 0x00668440.
+
+extern "C" char DAT_0072FC64[];
+
+// Base class whose constructor lives at 0x00435D50 (vptr + 0x10 bytes of data).
+class Base_00435D50
+{
+public:
+    Base_00435D50();            // 0x00435D50
+    ~Base_00435D50();
+
+    virtual void VFunc00();
+
+    char m_pad04[0x10];         // +0x04
+};
+
+// 4-byte object constructed from a constant; constructor at 0x00668440.
+class Member_00668440
+{
+public:
+    Member_00668440(const char* text);   // 0x00668440
+    ~Member_00668440();
+
+    int m_Field00;              // +0x00
+};
+
+class sub_00597D70_Class : public Base_00435D50
+{
+public:
+    sub_00597D70_Class();       // 0x00597D70
+
+    Member_00668440 m_Field14;  // +0x14
+    Member_00668440 m_Field18;  // +0x18
+};
+
+sub_00597D70_Class::sub_00597D70_Class()
+    : m_Field14(DAT_0072FC64),
+      m_Field18(DAT_0072FC64)
+{
+}
+
 // ============================================================================
 // [VERIFIED] sub_00597DE0 (0x00597DE0, 95 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -213482,7 +214690,79 @@ FireObject* FireObject::vfunc_01(int a1)
     return this;
 }
 
-// [TODO] 0x0059C400 sub_0059C400 (95 B)
+// ============================================================================
+// [VERIFIED] sub_0059C400 (0x0059C400, 95 B)
+// By: RRutherrfordd (Founder) | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 3 external relocation(s) unchecked
+// ============================================================================
+// sub_0059C400 (PC 0x0059C400, 95 bytes)
+// Constructor of a class derived (through an intermediate class with an inline
+// constructor) from the base whose constructor is at 0x00444D00. The member at
+// +0x24 is constructed by 0x00436250. The vtable of this class is at 0x0074C79C.
+//
+// What the constructor does, in order:
+//   1. forwards both of its arguments unchanged to the base constructor
+//   2. (inlined intermediate constructor) stores 0xFFFF in the word at +0x20
+//      and false in the byte at +0x22
+//   3. installs this class's vtable and constructs the member object at +0x24
+
+// Base class, constructor at 0x00444D00
+class Base_sub_00444D00
+{
+public:
+    // Parameter names: the only thing known is that the derived constructor
+    // passes its two arguments straight through, in the same order.
+    Base_sub_00444D00(int baseArg0, int baseArg1);
+    ~Base_sub_00444D00();
+
+    virtual void VirtualSlot0();
+
+    char m_pad04[0x1C];                 // +0x04
+};
+
+// Member object type, constructor at 0x00436250
+struct Member_sub_00436250
+{
+    Member_sub_00436250();
+
+    // Never touched by this function, so nothing shows its purpose:
+    // left as an honest stand-in.
+    int m_Field00;
+};
+
+// Intermediate class whose constructor is inlined into the derived one
+class MidClass : public Base_sub_00444D00
+{
+public:
+    MidClass(int baseArg0, int baseArg1)
+        : Base_sub_00444D00(baseArg0, baseArg1)
+    {
+        m_wordInitFFFF = 0xFFFF;
+        m_flagInitFalse = false;
+    }
+
+    // Named only after the value the constructor stores (mov word [esi+0x20], 0xFFFF);
+    // the meaning of the value is not visible here.
+    unsigned short m_wordInitFFFF;      // +0x20
+    // Named only after the value the constructor stores (mov [esi+0x22], al with al = 0).
+    bool m_flagInitFalse;               // +0x22
+};
+
+class Class_sub_0059C400 : public MidClass
+{
+public:
+    Class_sub_0059C400(int baseArg0, int baseArg1);
+
+    // Member object default-constructed here through the constructor at
+    // 0x00436250 (lea ecx,[esi+0x24] / call); its role is not shown.
+    Member_sub_00436250 m_constructedMember;    // +0x24
+};
+
+// baseArg0 / baseArg1: both are only forwarded to the base constructor.
+Class_sub_0059C400::Class_sub_0059C400(int baseArg0, int baseArg1)
+    : MidClass(baseArg0, baseArg1)
+{
+}
+
 // ============================================================================
 // [VERIFIED] FireTemplate::vfunc_00 (0x0059C460, 6 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -214711,7 +215991,53 @@ void Class_0059EE70::sub_0059EE70()
 }
 
 // [TODO] 0x0059EE90 sub_0059EE90 (645 B)
-// [TODO] 0x0059F120 sub_0059F120 (106 B)
+// ============================================================================
+// [VERIFIED] sub_0059F120 (0x0059F120, 106 B)
+// By: RRutherrfordd (Founder) | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 2 external relocation(s) unchecked
+// ============================================================================
+// sub_0059F120 (PC 0x0059F120, 106 bytes)
+// Destructor of a class derived from a polymorphic base: tears down and frees
+// the owned object at +0x08, clears the pointer, then the compiler runs the
+// base destructor (sub_005C4910).
+
+struct OwnedObject
+{
+    // Called on the owned object right before its memory is freed, so it acts
+    // as that object's tear-down routine. Real name unknown, stand-in kept.
+    void sub_0055C110();
+};
+
+// Name given by the task (was sub_0043CE70): the memory free routine.
+extern "C" void __cdecl OperatorDelete(void* ptr);
+
+class Base_sub_005C4910
+{
+public:
+    ~Base_sub_005C4910();           // sub_005C4910, called at the end of the derived destructor
+    virtual void VirtualSlot0();    // only here to give the class a vtable pointer at +0x00
+    int m_Field04;                  // +0x04, not touched by this function; purpose unknown
+};
+
+class Class_sub_0059F120 : public Base_sub_005C4910
+{
+public:
+    ~Class_sub_0059F120();          // sub_0059F120
+    OwnedObject* m_pOwned;          // +0x08, torn down, freed and zeroed here, so this class owns it
+};
+
+Class_sub_0059F120::~Class_sub_0059F120()
+{
+    OwnedObject* owned = m_pOwned;
+    if (owned)
+    {
+        // Manual "delete": run the object's tear-down, then release its memory.
+        owned->sub_0055C110();
+        OperatorDelete(owned);
+        m_pOwned = 0;
+    }
+    // Base_sub_005C4910::~Base_sub_005C4910() runs implicitly here.
+}
+
 // [TODO] 0x0059F190 ExoticsHUD2::ExoticsHUDMenuItem::vfunc_02 (107 B)
 // ============================================================================
 // [VERIFIED] ExoticsHUD2::ExoticsHUDMenuItemData::vfunc_00 (0x0059F200, 30 B)
@@ -239580,8 +240906,103 @@ template <> void ConcreteClassRep<HitsHUD>::vfunc_02()
 }
 
 // [TODO] 0x005D0E80 sub_005D0E80 (46 B)
-// [TODO] 0x005D0EB0 sub_005D0EB0 (59 B)
-// [TODO] 0x005D0EF0 sub_005D0EF0 (59 B)
+// ============================================================================
+// [VERIFIED] sub_005D0EB0 (0x005D0EB0, 59 B)
+// By: RRutherrfordd (Founder) | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// sub_005D0EB0 (PC 0x005D0EB0, 59 bytes)
+//
+// Passes request->m_SelectorKey to the function pointer stored at 0x0072F1F0.
+// The result (0, 1 or 2) picks which of three no-argument member functions
+// is tail-called on `object`. Any other result does nothing.
+//
+// What the three member functions and the looked-up value actually mean is
+// not visible from this function, so their stand-in names are kept.
+
+struct Object
+{
+    // Stand-in names kept: nothing here shows what these three do.
+    void sub_005B1E70();   // called when the lookup returns 2
+    void sub_005B40A0();   // called when the lookup returns 0
+    void sub_005B4220();   // called when the lookup returns 1
+};
+
+struct Request
+{
+    int m_Field00;         // not used here
+    int m_Field04;         // not used here
+    int m_SelectorKey;     // +8: named for its only use here, as the argument of the
+                           //     lookup whose result selects the member to call
+};
+
+// Global function pointer (called indirectly through 0x0072F1F0).
+// Takes one int and returns an int; its real identity is unknown, so the name stays.
+extern "C" int (__cdecl *DAT_0072F1F0)(int);
+
+// `unused` is the second stack argument and is never read.
+void __cdecl sub_005D0EB0(Object* object, int unused, Request* request)
+{
+    // 0, 1 or 2 are the only values acted on.
+    int kind = DAT_0072F1F0(request->m_SelectorKey);
+
+    if (kind == 0) {
+        object->sub_005B40A0();
+        return;
+    }
+    if (kind == 1) {
+        object->sub_005B4220();
+        return;
+    }
+    if (kind == 2) {
+        object->sub_005B1E70();
+        return;
+    }
+}
+
+// ============================================================================
+// [VERIFIED] sub_005D0EF0 (0x005D0EF0, 59 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_005D0EB0 (PC 0x005D0EB0), which was matched first;
+// its addresses and names were swapped for this function's.
+// sub_005D0EF0 (PC 0x005D0EF0, 59 bytes)
+// Calls the function pointer at 0x0072F1F0 with the third argument's field at +8,
+// then tail-calls one of three no-argument member functions on the first argument.
+
+struct Object
+{
+    void sub_005B2500();
+    void sub_005B23E0();
+    void sub_005B24C0();
+};
+
+struct Request
+{
+    int m_Field00;
+    int m_Field04;
+    int m_Field08;
+};
+
+extern "C" int (__cdecl *DAT_0072F1F0)(int);
+
+void __cdecl sub_005D0EF0(Object* object, int unused, Request* request)
+{
+    int kind = DAT_0072F1F0(request->m_Field08);
+
+    if (kind == 0) {
+        object->sub_005B23E0();
+        return;
+    }
+    if (kind == 1) {
+        object->sub_005B24C0();
+        return;
+    }
+    if (kind == 2) {
+        object->sub_005B2500();
+        return;
+    }
+}
+
 // ============================================================================
 // [VERIFIED] sub_005D0F30 (0x005D0F30, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -240123,7 +241544,50 @@ template <> void ConcreteClassRep<DrugWarsHUD>::vfunc_02()
     DAT_00827FD8 = 22;
 }
 
-// [TODO] 0x005D1300 sub_005D1300 (59 B)
+// ============================================================================
+// [VERIFIED] sub_005D1300 (0x005D1300, 59 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_005D0EB0 (PC 0x005D0EB0), which was matched first;
+// its addresses and names were swapped for this function's.
+// sub_005D1300 (PC 0x005D1300, 59 bytes)
+// Calls the function pointer at 0x0072F1F0 with the third argument's field at +8,
+// then tail-calls one of three no-argument member functions on the first argument.
+
+struct Object
+{
+    void sub_005B6B10();
+    void sub_005B69B0();
+    void sub_005B6A90();
+};
+
+struct Request
+{
+    int m_Field00;
+    int m_Field04;
+    int m_Field08;
+};
+
+extern "C" int (__cdecl *DAT_0072F1F0)(int);
+
+void __cdecl sub_005D1300(Object* object, int unused, Request* request)
+{
+    int kind = DAT_0072F1F0(request->m_Field08);
+
+    if (kind == 0) {
+        object->sub_005B69B0();
+        return;
+    }
+    if (kind == 1) {
+        object->sub_005B6A90();
+        return;
+    }
+    if (kind == 2) {
+        object->sub_005B6B10();
+        return;
+    }
+}
+
 // ============================================================================
 // [VERIFIED] sub_005D1340 (0x005D1340, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -243504,7 +244968,50 @@ template <> void ConcreteClassRep<HUDMissionReadout>::vfunc_02()
     DAT_0082973C = 22;
 }
 
-// [TODO] 0x005D3280 sub_005D3280 (59 B)
+// ============================================================================
+// [VERIFIED] sub_005D3280 (0x005D3280, 59 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_005D0EB0 (PC 0x005D0EB0), which was matched first;
+// its addresses and names were swapped for this function's.
+// sub_005D3280 (PC 0x005D3280, 59 bytes)
+// Calls the function pointer at 0x0072F1F0 with the third argument's field at +8,
+// then tail-calls one of three no-argument member functions on the first argument.
+
+struct Object
+{
+    void sub_005B3F70();
+    void sub_005B1940();
+    void sub_005B1A00();
+};
+
+struct Request
+{
+    int m_Field00;
+    int m_Field04;
+    int m_Field08;
+};
+
+extern "C" int (__cdecl *DAT_0072F1F0)(int);
+
+void __cdecl sub_005D3280(Object* object, int unused, Request* request)
+{
+    int kind = DAT_0072F1F0(request->m_Field08);
+
+    if (kind == 0) {
+        object->sub_005B1940();
+        return;
+    }
+    if (kind == 1) {
+        object->sub_005B1A00();
+        return;
+    }
+    if (kind == 2) {
+        object->sub_005B3F70();
+        return;
+    }
+}
+
 // ============================================================================
 // [VERIFIED] sub_005D32C0 (0x005D32C0, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -244837,7 +246344,50 @@ template <> void ConcreteClassRep<TargetHUD>::vfunc_02()
     DAT_00827FD8 = 22;
 }
 
-// [TODO] 0x005D3D00 sub_005D3D00 (59 B)
+// ============================================================================
+// [VERIFIED] sub_005D3D00 (0x005D3D00, 59 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_005D0EB0 (PC 0x005D0EB0), which was matched first;
+// its addresses and names were swapped for this function's.
+// sub_005D3D00 (PC 0x005D3D00, 59 bytes)
+// Calls the function pointer at 0x0072F1F0 with the third argument's field at +8,
+// then tail-calls one of three no-argument member functions on the first argument.
+
+struct Object
+{
+    void sub_005B14C0();
+    void sub_005B12C0();
+    void sub_005B13F0();
+};
+
+struct Request
+{
+    int m_Field00;
+    int m_Field04;
+    int m_Field08;
+};
+
+extern "C" int (__cdecl *DAT_0072F1F0)(int);
+
+void __cdecl sub_005D3D00(Object* object, int unused, Request* request)
+{
+    int kind = DAT_0072F1F0(request->m_Field08);
+
+    if (kind == 0) {
+        object->sub_005B12C0();
+        return;
+    }
+    if (kind == 1) {
+        object->sub_005B13F0();
+        return;
+    }
+    if (kind == 2) {
+        object->sub_005B14C0();
+        return;
+    }
+}
+
 // ============================================================================
 // [VERIFIED] sub_005D3D40 (0x005D3D40, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -326047,8 +327597,58 @@ void __cdecl VehicleObject_ApplyDamage(Class_00217380_00216660* object, int argc
 
 }
 
-// [TODO] 0x006358D0 sub_006358D0 (35 B)
-// [TODO] 0x00635900 sub_00635900 (35 B)
+// ============================================================================
+// [VERIFIED] sub_006358D0 (0x006358D0, 35 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// sub_006358D0 (PC 0x006358D0, 35 bytes)
+// Null-checks the object returned by the owner's getter, then forwards to that object's bool query.
+
+struct Inner
+{
+    bool sub_00636FC0();
+};
+
+struct Object
+{
+    Inner* sub_00636650();
+};
+
+bool __cdecl sub_006358D0(Object* owner)
+{
+    if (owner->sub_00636650()) {
+        return owner->sub_00636650()->sub_00636FC0();
+    }
+    return false;
+}
+
+// ============================================================================
+// [VERIFIED] sub_00635900 (0x00635900, 35 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_006358D0 (PC 0x006358D0), which was matched first;
+// its addresses and names were swapped for this function's.
+// sub_00635900 (PC 0x00635900, 35 bytes)
+// Null-checks the object returned by the owner's getter, then forwards to that object's bool query.
+
+struct Inner
+{
+    bool sub_00636610();
+};
+
+struct Object
+{
+    Inner* sub_00636650();
+};
+
+bool __cdecl sub_00635900(Object* owner)
+{
+    if (owner->sub_00636650()) {
+        return owner->sub_00636650()->sub_00636610();
+    }
+    return false;
+}
+
 // ============================================================================
 // [VERIFIED] sub_00635930 (0x00635930, 40 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -336585,8 +338185,83 @@ Class_00643B90* Class_00643B90::sub_00643B90(int a1)
     return this;
 }
 
-// [TODO] 0x00643BB0 fight::ParamBranch<ExitConditionTrack>::vfunc_02 (34 B)
-// [TODO] 0x00643BE0 fight::ParamBranch<ExitConditionTrack>::vfunc_03 (34 B)
+// ============================================================================
+// [VERIFIED] fight::ParamBranch<ExitConditionTrack>::vfunc_02 (0x00643BB0, 34 B)
+// By: RRutherrfordd (Founder) | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// fight::ParamBranch<ExitConditionTrack>::vfunc_02 (PC 0x00643BB0, 34 bytes)
+//
+// Fetches this branch's ExitConditionTrack through vtable slot 5 and, if there
+// is one, forwards the second argument to it and returns its bool result.
+// With no track the answer is false.
+
+class ExitConditionTrack
+{
+public:
+    // Meaning unknown: only seen here as a bool-returning member taking one int.
+    bool sub_00644A30(int a1);
+};
+
+namespace fight { 
+template <class T0> class ParamBranch
+{
+public:
+    virtual void vfunc_00();
+    virtual int vfunc_01();                 // returns 9 for ExitConditionTrack (matched sibling)
+    virtual bool vfunc_02(int lookupArg, int trackArg);
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual T0* vfunc_05(int a1);           // slot 5 (call [eax+0x14]): yields a T0* or null
+};
+}
+
+// lookupArg: only ever handed to vfunc_05, the call that produces the track.
+// trackArg:  only ever handed to the track's sub_00644A30.
+template <> bool fight::ParamBranch<ExitConditionTrack>::vfunc_02(int lookupArg, int trackArg)
+{
+    ExitConditionTrack* track = vfunc_05(lookupArg);
+    if (!track) {
+        return false;
+    }
+    return track->sub_00644A30(trackArg);
+}
+
+// ============================================================================
+// [VERIFIED] fight::ParamBranch<ExitConditionTrack>::vfunc_03 (0x00643BE0, 34 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as fight::ParamBranch<ExitConditionTrack>::vfunc_02 (PC 0x00643BB0), which was matched first;
+// its addresses and names were swapped for this function's.
+// fight::ParamBranch<ExitConditionTrack>::vfunc_03 (PC 0x00643BE0, 34 bytes)
+
+class ExitConditionTrack
+{
+public:
+    bool sub_006449A0(int a1);
+};
+
+namespace fight { 
+template <class T0> class ParamBranch
+{
+public:
+    virtual void vfunc_00();
+    virtual int vfunc_01();
+    virtual bool vfunc_03(int a1, int a2);
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual T0* vfunc_05(int a1);
+};
+}
+
+template <> bool fight::ParamBranch<ExitConditionTrack>::vfunc_03(int a1, int a2)
+{
+    ExitConditionTrack* track = vfunc_05(a1);
+    if (!track) {
+        return false;
+    }
+    return track->sub_006449A0(a2);
+}
+
 // [TODO] 0x00643C10 fight::ParamBranch<ExitConditionTrack>::vfunc_04 (45 B)
 // ============================================================================
 // [VERIFIED] sub_00643C40 (0x00643C40, 18 B)
@@ -336615,8 +338290,78 @@ Class_00643C40* Class_00643C40::sub_00643C40(int a1)
     return this;
 }
 
-// [TODO] 0x00643C60 fight::ParamConditionGroup<ExitConditionTrack>::vfunc_02 (34 B)
-// [TODO] 0x00643C90 fight::ParamConditionGroup<ExitConditionTrack>::vfunc_03 (34 B)
+// ============================================================================
+// [VERIFIED] fight::ParamConditionGroup<ExitConditionTrack>::vfunc_02 (0x00643C60, 34 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as fight::ParamBranch<ExitConditionTrack>::vfunc_02 (PC 0x00643BB0), which was matched first;
+// its addresses and names were swapped for this function's.
+// fight::ParamConditionGroup<ExitConditionTrack>::vfunc_02 (PC 0x00643C60, 34 bytes)
+
+class ExitConditionTrack
+{
+public:
+    bool sub_006446B0(int a1);
+};
+
+namespace fight { 
+template <class T0> class ParamConditionGroup
+{
+public:
+    virtual void vfunc_00();
+    virtual int vfunc_01();
+    virtual bool vfunc_02(int a1, int a2);
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual T0* vfunc_05(int a1);
+};
+}
+
+template <> bool fight::ParamConditionGroup<ExitConditionTrack>::vfunc_02(int a1, int a2)
+{
+    ExitConditionTrack* track = vfunc_05(a1);
+    if (!track) {
+        return false;
+    }
+    return track->sub_006446B0(a2);
+}
+
+// ============================================================================
+// [VERIFIED] fight::ParamConditionGroup<ExitConditionTrack>::vfunc_03 (0x00643C90, 34 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as fight::ParamBranch<ExitConditionTrack>::vfunc_02 (PC 0x00643BB0), which was matched first;
+// its addresses and names were swapped for this function's.
+// fight::ParamConditionGroup<ExitConditionTrack>::vfunc_03 (PC 0x00643C90, 34 bytes)
+
+class ExitConditionTrack
+{
+public:
+    bool sub_006446E0(int a1);
+};
+
+namespace fight { 
+template <class T0> class ParamConditionGroup
+{
+public:
+    virtual void vfunc_00();
+    virtual int vfunc_01();
+    virtual bool vfunc_03(int a1, int a2);
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual T0* vfunc_05(int a1);
+};
+}
+
+template <> bool fight::ParamConditionGroup<ExitConditionTrack>::vfunc_03(int a1, int a2)
+{
+    ExitConditionTrack* track = vfunc_05(a1);
+    if (!track) {
+        return false;
+    }
+    return track->sub_006446E0(a2);
+}
+
 // [TODO] 0x00643CC0 fight::ParamConditionGroup<ExitConditionTrack>::vfunc_04 (45 B)
 // ============================================================================
 // [VERIFIED] fight::ParamValue::vfunc_00 (0x00643CF0, 31 B)
@@ -357649,7 +359394,53 @@ void Class_00659ED0::sub_00659ED0()
     sub_0043CE70(m_Field0C);
 }
 
-// [TODO] 0x00659EF0 pure3d::pddiStack<math::Matrix>::vfunc_00 (43 B)
+// ============================================================================
+// [VERIFIED] pure3d::pddiStack<math::Matrix>::vfunc_00 (0x00659EF0, 43 B)
+// By: RRutherrfordd (Founder) | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// pure3d::pddiStack<math::Matrix>::vfunc_00 (PC 0x00659EF0, 43 bytes)
+// Vtable slot 0: the compiler-style scalar deleting destructor of pddiStack<math::Matrix>.
+// The body is the destructor (restore own vtable, free the owned allocation), followed by
+// "if (flags & 1) delete this" and "return this".
+
+// Address of this class's vtable: it is the value stored into the object's first dword.
+// Keeps its DAT_ name because that name is how its address is checked.
+extern "C" char DAT_007683F4[];
+
+// Known name given by the task (was sub_0043CE70): the global deallocation function.
+extern "C" void __cdecl OperatorDelete(int);
+
+namespace math { class Matrix; }
+
+namespace pure3d { 
+template <class T0> class pddiStack
+{
+public:
+    // deleteFlags: bit 0 is tested to decide whether the object's own memory is freed.
+    virtual pddiStack<math::Matrix>* vfunc_00(int deleteFlags);
+    char m_pad04[0x8];
+    // +0x0C: passed straight to OperatorDelete during destruction, so it is a heap block
+    // owned by this object. What it stores is not visible in this function.
+    void* m_ownedAllocation; // +0x0C
+};
+}
+
+template <> pure3d::pddiStack<math::Matrix>* pure3d::pddiStack<math::Matrix>::vfunc_00(int deleteFlags)
+{
+    // Destructor part: put this class's vtable back into the hidden vptr at offset 0.
+    // The vptr is the compiler's implicit member, so it has no name to write through.
+    *(int*)this = (int)DAT_007683F4;
+
+    // Release the allocation the object owns.
+    OperatorDelete((int)m_ownedAllocation);
+
+    // Deleting part: free the object itself only when the caller asked for it (bit 0).
+    if (deleteFlags & 1) {
+        OperatorDelete((int)this);
+    }
+    return this;
+}
+
 // [TODO] 0x00659F20 sub_00659F20 (190 B)
 // ============================================================================
 // [VERIFIED] pure3d::d3dContext::vfunc_17 (0x00659FE0, 44 B)
@@ -358646,9 +360437,77 @@ int _pddiExtMemRegistration::vfunc_01(int a1)
 }
 
 // [TODO] 0x0065A650 sub_0065A650 (120 B)
-// [TODO] 0x0065A6D0 pure3d::pddiStack<pure3d::pddiViewState>::vfunc_00 (43 B)
+// ============================================================================
+// [VERIFIED] pure3d::pddiStack<pure3d::pddiViewState>::vfunc_00 (0x0065A6D0, 43 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as pure3d::pddiStack<math::Matrix>::vfunc_00 (PC 0x00659EF0), which was matched first;
+// its addresses and names were swapped for this function's.
+// pure3d::pddiStack<pure3d::pddiViewState>::vfunc_00 (PC 0x0065A6D0, 43 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+extern "C" char DAT_0076864C[];
+extern "C" void __cdecl sub_0043CE70(int);
+
+namespace pure3d { class pddiViewState; }
+
+namespace pure3d { 
+template <class T0> class pddiStack
+{
+public:
+    virtual pddiStack<pure3d::pddiViewState>* vfunc_00(int a1);
+    char m_pad04[0x8];
+    int m_Field0C; // +0x0C
+};
+}
+
+template <> pure3d::pddiStack<pure3d::pddiViewState>* pure3d::pddiStack<pure3d::pddiViewState>::vfunc_00(int a1)
+{
+    *(int*)this = (int)DAT_0076864C;
+    sub_0043CE70(m_Field0C);
+    if (a1 & 1) {
+        sub_0043CE70((int)this);
+    }
+    return this;
+}
+
 // [TODO] 0x0065A700 sub_0065A700 (108 B)
-// [TODO] 0x0065A770 pure3d::pddiStack<pure3d::pddiRenderState>::vfunc_00 (43 B)
+// ============================================================================
+// [VERIFIED] pure3d::pddiStack<pure3d::pddiRenderState>::vfunc_00 (0x0065A770, 43 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as pure3d::pddiStack<math::Matrix>::vfunc_00 (PC 0x00659EF0), which was matched first;
+// its addresses and names were swapped for this function's.
+// pure3d::pddiStack<pure3d::pddiRenderState>::vfunc_00 (PC 0x0065A770, 43 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+extern "C" char DAT_00768654[];
+extern "C" void __cdecl sub_0043CE70(int);
+
+namespace pure3d { class pddiRenderState; }
+
+namespace pure3d { 
+template <class T0> class pddiStack
+{
+public:
+    virtual pddiStack<pure3d::pddiRenderState>* vfunc_00(int a1);
+    char m_pad04[0x8];
+    int m_Field0C; // +0x0C
+};
+}
+
+template <> pure3d::pddiStack<pure3d::pddiRenderState>* pure3d::pddiStack<pure3d::pddiRenderState>::vfunc_00(int a1)
+{
+    *(int*)this = (int)DAT_00768654;
+    sub_0043CE70(m_Field0C);
+    if (a1 & 1) {
+        sub_0043CE70((int)this);
+    }
+    return this;
+}
+
 // ============================================================================
 // [VERIFIED] sub_0065A7A0 (0x0065A7A0, 84 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -358697,11 +360556,113 @@ template <class T> void pddiStack<T>::Push()
 template void pddiStack<pddiRenderState>::Push();
 
 // [TODO] 0x0065A800 sub_0065A800 (131 B)
-// [TODO] 0x0065A890 pure3d::pddiStack<pure3d::pddiLightingState>::vfunc_00 (43 B)
+// ============================================================================
+// [VERIFIED] pure3d::pddiStack<pure3d::pddiLightingState>::vfunc_00 (0x0065A890, 43 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as pure3d::pddiStack<math::Matrix>::vfunc_00 (PC 0x00659EF0), which was matched first;
+// its addresses and names were swapped for this function's.
+// pure3d::pddiStack<pure3d::pddiLightingState>::vfunc_00 (PC 0x0065A890, 43 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+extern "C" char DAT_0076865C[];
+extern "C" void __cdecl sub_0043CE70(int);
+
+namespace pure3d { class pddiLightingState; }
+
+namespace pure3d { 
+template <class T0> class pddiStack
+{
+public:
+    virtual pddiStack<pure3d::pddiLightingState>* vfunc_00(int a1);
+    char m_pad04[0x8];
+    int m_Field0C; // +0x0C
+};
+}
+
+template <> pure3d::pddiStack<pure3d::pddiLightingState>* pure3d::pddiStack<pure3d::pddiLightingState>::vfunc_00(int a1)
+{
+    *(int*)this = (int)DAT_0076865C;
+    sub_0043CE70(m_Field0C);
+    if (a1 & 1) {
+        sub_0043CE70((int)this);
+    }
+    return this;
+}
+
 // [TODO] 0x0065A8C0 sub_0065A8C0 (104 B)
-// [TODO] 0x0065A930 pure3d::pddiStack<pure3d::pddiFogState>::vfunc_00 (43 B)
+// ============================================================================
+// [VERIFIED] pure3d::pddiStack<pure3d::pddiFogState>::vfunc_00 (0x0065A930, 43 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as pure3d::pddiStack<math::Matrix>::vfunc_00 (PC 0x00659EF0), which was matched first;
+// its addresses and names were swapped for this function's.
+// pure3d::pddiStack<pure3d::pddiFogState>::vfunc_00 (PC 0x0065A930, 43 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+extern "C" char DAT_00768664[];
+extern "C" void __cdecl sub_0043CE70(int);
+
+namespace pure3d { class pddiFogState; }
+
+namespace pure3d { 
+template <class T0> class pddiStack
+{
+public:
+    virtual pddiStack<pure3d::pddiFogState>* vfunc_00(int a1);
+    char m_pad04[0x8];
+    int m_Field0C; // +0x0C
+};
+}
+
+template <> pure3d::pddiStack<pure3d::pddiFogState>* pure3d::pddiStack<pure3d::pddiFogState>::vfunc_00(int a1)
+{
+    *(int*)this = (int)DAT_00768664;
+    sub_0043CE70(m_Field0C);
+    if (a1 & 1) {
+        sub_0043CE70((int)this);
+    }
+    return this;
+}
+
 // [TODO] 0x0065A960 sub_0065A960 (104 B)
-// [TODO] 0x0065A9D0 pure3d::pddiStack<pure3d::pddiStencilState>::vfunc_00 (43 B)
+// ============================================================================
+// [VERIFIED] pure3d::pddiStack<pure3d::pddiStencilState>::vfunc_00 (0x0065A9D0, 43 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as pure3d::pddiStack<math::Matrix>::vfunc_00 (PC 0x00659EF0), which was matched first;
+// its addresses and names were swapped for this function's.
+// pure3d::pddiStack<pure3d::pddiStencilState>::vfunc_00 (PC 0x0065A9D0, 43 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+extern "C" char DAT_0076866C[];
+extern "C" void __cdecl sub_0043CE70(int);
+
+namespace pure3d { class pddiStencilState; }
+
+namespace pure3d { 
+template <class T0> class pddiStack
+{
+public:
+    virtual pddiStack<pure3d::pddiStencilState>* vfunc_00(int a1);
+    char m_pad04[0x8];
+    int m_Field0C; // +0x0C
+};
+}
+
+template <> pure3d::pddiStack<pure3d::pddiStencilState>* pure3d::pddiStack<pure3d::pddiStencilState>::vfunc_00(int a1)
+{
+    *(int*)this = (int)DAT_0076866C;
+    sub_0043CE70(m_Field0C);
+    if (a1 & 1) {
+        sub_0043CE70((int)this);
+    }
+    return this;
+}
+
 // [TODO] 0x0065AA00 pure3d::d3dContext::vfunc_122 (286 B)
 // [TODO] 0x0065AB20 pure3d::d3dContext::vfunc_98 (409 B)
 // [TODO] 0x0065ACC0 sub_0065ACC0 (298 B)
@@ -367891,7 +369852,63 @@ AnimationLoader::AnimationLoader()
 
 }
 
-// [TODO] 0x0066EFF0 pure3d::AnimationLoader::vfunc_03 (56 B)
+// ============================================================================
+// [VERIFIED] pure3d::AnimationLoader::vfunc_03 (0x0066EFF0, 56 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// pure3d::AnimationLoader::vfunc_03 (PC 0x0066EFF0, 56 bytes)
+// Scalar deleting destructor of the animation loader, written out by hand: drops the object
+// it holds at +0x14, resets it to the base part, frees its memory when asked (flag bit 0)
+// and returns it.
+
+extern "C" char DAT_0073523C[];   // base-class table
+extern "C" char DAT_007691F0[];   // AnimationLoader table
+extern "C" void __cdecl sub_006E9810(void* p);   // library operator delete
+
+namespace core {
+struct IRefCount
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();   // drops a reference
+};
+}
+
+// Drops the reference p holds and clears it.
+template <class T> inline void Release(T*& p)
+{
+    if (p)
+    {
+        p->vfunc_01();
+        p = 0;
+    }
+}
+
+namespace pure3d {
+
+class AnimationLoader
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual AnimationLoader* vfunc_03(int flags);
+    char m_pad04[0x10];
+    core::IRefCount* m_Field14;   // +0x14
+};
+
+AnimationLoader* AnimationLoader::vfunc_03(int flags)
+{
+    *(int*)this = (int)DAT_007691F0;
+    Release(m_Field14);
+    *(int*)this = (int)DAT_0073523C;
+    if (flags & 1) {
+        sub_006E9810(this);
+    }
+    return this;
+}
+
+}
+
 // ============================================================================
 // [VERIFIED] pure3d::AnimationGroup::vfunc_00 (0x0066F030, 44 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -368558,11 +370575,237 @@ Channel* Channel::vfunc_00(int a1)
 }
 
 // [TODO] 0x006706C0 sub_006706C0 (89 B)
-// [TODO] 0x00670720 sub_00670720 (128 B)
+// ============================================================================
+// [VERIFIED] sub_00670720 (0x00670720, 128 B)
+// By: RRutherrfordd (Founder) | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// sub_00670720 (PC 0x00670720, 128 bytes)
+// Destructor-like teardown. Three vtable pointers are stamped in sequence, with cleanup
+// between them:
+//   1. derived level (DAT_00769268): frees its own second buffer, then releases the storage
+//   2. middle level  (DAT_0076923C): releases the storage again (inlined)
+//   3. base level    (DAT_0076922C): only the vtable is written
+
+// Object reached through the pointer at +0x0C. Only vtable slot 1 (call [vtbl+4]) is used here.
+struct RefCounted
+{
+    virtual void VirtualSlot0(); // never called here; only pads the vtable so Release is slot 1
+    virtual void Release();      // slot 1: called once, right before the pointer is set to 0
+};
+
+extern "C" char DAT_0076922C[]; // vtable written last (base level)
+extern "C" char DAT_0076923C[]; // vtable written second (middle level)
+extern "C" char DAT_00769268[]; // vtable written first (most derived level)
+
+// Known name for the function at 0x0043CE70: free function, one pointer argument, __cdecl.
+extern "C" void __cdecl OperatorDelete(void* memory);
+
+// Calls slot 1 on a non-null pointer and clears it (the cmp / call [vtbl+4] / store 0 pattern).
+template <class T>
+inline void SafeRelease(T*& pointer)
+{
+    if (pointer)
+    {
+        pointer->Release();
+        pointer = 0;
+    }
+}
+
+class Class_00670720
+{
+public:
+    void sub_00670720();
+
+    // Either frees m_Data directly (no owner object) or releases the owner object instead.
+    // m_Data is cleared in both cases.
+    inline void ReleaseStorage()
+    {
+        if (m_Owner == 0)
+        {
+            OperatorDelete(m_Data);
+        }
+        else
+        {
+            SafeRelease(m_Owner);
+        }
+        m_Data = 0;
+    }
+
+    char* m_VTable;      // +0x00: receives the three vtable addresses
+    char m_pad04[0x8];   // +0x04: not touched here
+    RefCounted* m_Owner; // +0x0C: when non-null it is Released and the buffers are not deleted
+    char m_pad10[0x4];   // +0x10: not touched here
+    void* m_Data;        // +0x14: passed to OperatorDelete when there is no owner
+    void* m_ExtraData;   // +0x18: second buffer, freed only at the most derived level
+};
+
+void Class_00670720::sub_00670720()
+{
+    // Most derived level: free the extra buffer if we own the memory ourselves.
+    m_VTable = DAT_00769268;
+    if (m_Owner == 0)
+    {
+        OperatorDelete(m_ExtraData);
+    }
+    m_ExtraData = 0;
+    ReleaseStorage();
+
+    // Middle level: same storage release, inlined a second time (m_Data is already 0 here).
+    m_VTable = DAT_0076923C;
+    ReleaseStorage();
+
+    // Base level: nothing to clean up, only the vtable is restored.
+    m_VTable = DAT_0076922C;
+}
+
 // [TODO] 0x006707A0 sub_006707A0 (89 B)
-// [TODO] 0x00670800 sub_00670800 (128 B)
+// ============================================================================
+// [VERIFIED] sub_00670800 (0x00670800, 128 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_00670720 (PC 0x00670720), which was matched first;
+// its addresses and names were swapped for this function's.
+// sub_00670800 (PC 0x00670800, 128 bytes)
+// Destructor-like teardown: derived level frees its own buffer, releases the shared
+// storage, then the inlined middle level releases the storage again, then the base vtable.
+
+struct RefCounted
+{
+    virtual void AddRef();
+    virtual void Release();
+};
+
+extern "C" char DAT_0076922C[];
+extern "C" char DAT_0076923C[];
+extern "C" char DAT_00769278[];
+extern "C" void __cdecl sub_0043CE70(void* memory);
+
+template <class T>
+inline void SafeRelease(T*& pointer)
+{
+    if (pointer)
+    {
+        pointer->Release();
+        pointer = 0;
+    }
+}
+
+class Class_00670800
+{
+public:
+    void sub_00670800();
+
+    inline void ReleaseStorage()
+    {
+        if (m_Owner == 0)
+        {
+            sub_0043CE70(m_Data);
+        }
+        else
+        {
+            SafeRelease(m_Owner);
+        }
+        m_Data = 0;
+    }
+
+    char* m_VTable;      // +0x00
+    char m_pad04[0x8];
+    RefCounted* m_Owner; // +0x0C
+    char m_pad10[0x4];
+    void* m_Data;        // +0x14
+    void* m_ExtraData;   // +0x18
+};
+
+void Class_00670800::sub_00670800()
+{
+    m_VTable = DAT_00769278;
+    if (m_Owner == 0)
+    {
+        sub_0043CE70(m_ExtraData);
+    }
+    m_ExtraData = 0;
+    ReleaseStorage();
+
+    m_VTable = DAT_0076923C;
+    ReleaseStorage();
+
+    m_VTable = DAT_0076922C;
+}
+
 // [TODO] 0x00670880 sub_00670880 (131 B)
-// [TODO] 0x00670910 sub_00670910 (128 B)
+// ============================================================================
+// [VERIFIED] sub_00670910 (0x00670910, 128 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_00670720 (PC 0x00670720), which was matched first;
+// its addresses and names were swapped for this function's.
+// sub_00670910 (PC 0x00670910, 128 bytes)
+// Destructor-like teardown: derived level frees its own buffer, releases the shared
+// storage, then the inlined middle level releases the storage again, then the base vtable.
+
+struct RefCounted
+{
+    virtual void AddRef();
+    virtual void Release();
+};
+
+extern "C" char DAT_0076922C[];
+extern "C" char DAT_0076923C[];
+extern "C" char DAT_00769288[];
+extern "C" void __cdecl sub_0043CE70(void* memory);
+
+template <class T>
+inline void SafeRelease(T*& pointer)
+{
+    if (pointer)
+    {
+        pointer->Release();
+        pointer = 0;
+    }
+}
+
+class Class_00670910
+{
+public:
+    void sub_00670910();
+
+    inline void ReleaseStorage()
+    {
+        if (m_Owner == 0)
+        {
+            sub_0043CE70(m_Data);
+        }
+        else
+        {
+            SafeRelease(m_Owner);
+        }
+        m_Data = 0;
+    }
+
+    char* m_VTable;      // +0x00
+    char m_pad04[0x8];
+    RefCounted* m_Owner; // +0x0C
+    char m_pad10[0x4];
+    void* m_Data;        // +0x14
+    void* m_ExtraData;   // +0x18
+};
+
+void Class_00670910::sub_00670910()
+{
+    m_VTable = DAT_00769288;
+    if (m_Owner == 0)
+    {
+        sub_0043CE70(m_ExtraData);
+    }
+    m_ExtraData = 0;
+    ReleaseStorage();
+
+    m_VTable = DAT_0076923C;
+    ReleaseStorage();
+
+    m_VTable = DAT_0076922C;
+}
+
 // [TODO] 0x00670990 sub_00670990 (108 B)
 // [TODO] 0x00670A00 sub_00670A00 (99 B)
 // [TODO] 0x00670A70 sub_00670A70 (101 B)
@@ -368578,9 +370821,153 @@ Channel* Channel::vfunc_00(int a1)
 // [TODO] 0x00670F40 sub_00670F40 (110 B)
 // [TODO] 0x00670FB0 sub_00670FB0 (79 B)
 // [TODO] 0x00671000 sub_00671000 (110 B)
-// [TODO] 0x00671070 sub_00671070 (128 B)
+// ============================================================================
+// [VERIFIED] sub_00671070 (0x00671070, 128 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_00670720 (PC 0x00670720), which was matched first;
+// its addresses and names were swapped for this function's.
+// sub_00671070 (PC 0x00671070, 128 bytes)
+// Destructor-like teardown: derived level frees its own buffer, releases the shared
+// storage, then the inlined middle level releases the storage again, then the base vtable.
+
+struct RefCounted
+{
+    virtual void AddRef();
+    virtual void Release();
+};
+
+extern "C" char DAT_0076922C[];
+extern "C" char DAT_0076923C[];
+extern "C" char DAT_00769368[];
+extern "C" void __cdecl sub_0043CE70(void* memory);
+
+template <class T>
+inline void SafeRelease(T*& pointer)
+{
+    if (pointer)
+    {
+        pointer->Release();
+        pointer = 0;
+    }
+}
+
+class Class_00671070
+{
+public:
+    void sub_00671070();
+
+    inline void ReleaseStorage()
+    {
+        if (m_Owner == 0)
+        {
+            sub_0043CE70(m_Data);
+        }
+        else
+        {
+            SafeRelease(m_Owner);
+        }
+        m_Data = 0;
+    }
+
+    char* m_VTable;      // +0x00
+    char m_pad04[0x8];
+    RefCounted* m_Owner; // +0x0C
+    char m_pad10[0x4];
+    void* m_Data;        // +0x14
+    void* m_ExtraData;   // +0x18
+};
+
+void Class_00671070::sub_00671070()
+{
+    m_VTable = DAT_00769368;
+    if (m_Owner == 0)
+    {
+        sub_0043CE70(m_ExtraData);
+    }
+    m_ExtraData = 0;
+    ReleaseStorage();
+
+    m_VTable = DAT_0076923C;
+    ReleaseStorage();
+
+    m_VTable = DAT_0076922C;
+}
+
 // [TODO] 0x006710F0 sub_006710F0 (129 B)
-// [TODO] 0x00671180 sub_00671180 (128 B)
+// ============================================================================
+// [VERIFIED] sub_00671180 (0x00671180, 128 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_00670720 (PC 0x00670720), which was matched first;
+// its addresses and names were swapped for this function's.
+// sub_00671180 (PC 0x00671180, 128 bytes)
+// Destructor-like teardown: derived level frees its own buffer, releases the shared
+// storage, then the inlined middle level releases the storage again, then the base vtable.
+
+struct RefCounted
+{
+    virtual void AddRef();
+    virtual void Release();
+};
+
+extern "C" char DAT_0076922C[];
+extern "C" char DAT_0076923C[];
+extern "C" char DAT_00769378[];
+extern "C" void __cdecl sub_0043CE70(void* memory);
+
+template <class T>
+inline void SafeRelease(T*& pointer)
+{
+    if (pointer)
+    {
+        pointer->Release();
+        pointer = 0;
+    }
+}
+
+class Class_00671180
+{
+public:
+    void sub_00671180();
+
+    inline void ReleaseStorage()
+    {
+        if (m_Owner == 0)
+        {
+            sub_0043CE70(m_Data);
+        }
+        else
+        {
+            SafeRelease(m_Owner);
+        }
+        m_Data = 0;
+    }
+
+    char* m_VTable;      // +0x00
+    char m_pad04[0x8];
+    RefCounted* m_Owner; // +0x0C
+    char m_pad10[0x4];
+    void* m_Data;        // +0x14
+    void* m_ExtraData;   // +0x18
+};
+
+void Class_00671180::sub_00671180()
+{
+    m_VTable = DAT_00769378;
+    if (m_Owner == 0)
+    {
+        sub_0043CE70(m_ExtraData);
+    }
+    m_ExtraData = 0;
+    ReleaseStorage();
+
+    m_VTable = DAT_0076923C;
+    ReleaseStorage();
+
+    m_VTable = DAT_0076922C;
+}
+
 // [TODO] 0x00671200 sub_00671200 (300 B)
 // [TODO] 0x00671330 sub_00671330 (300 B)
 // [TODO] 0x00671460 sub_00671460 (300 B)
@@ -368768,10 +371155,148 @@ extern "C" void __fastcall sub_006722F0(char* value, int unused, int value2, int
 // [TODO] 0x00672530 pure3d::CompressedQuaternionChannel<math::CompressedQuaternion3>::vfunc_03 (46 B)
 // [TODO] 0x00672560 sub_00672560 (135 B)
 // [TODO] 0x006725F0 pure3d::CompressedQuaternionChannel<math::CompressedQuaternion3>::vfunc_05 (237 B)
-// [TODO] 0x006726E0 pure3d::CompressedQuaternionChannel<math::CompressedQuaternion8>::vfunc_00 (43 B)
-// [TODO] 0x00672710 pure3d::CompressedQuaternionChannel<math::CompressedQuaternion6>::vfunc_00 (43 B)
-// [TODO] 0x00672740 pure3d::CompressedQuaternionChannel<math::CompressedQuaternion4>::vfunc_00 (43 B)
-// [TODO] 0x00672770 pure3d::CompressedQuaternionChannel<math::CompressedQuaternion3>::vfunc_00 (43 B)
+// ============================================================================
+// [VERIFIED] pure3d::CompressedQuaternionChannel<math::CompressedQuaternion8>::vfunc_00 (0x006726E0, 43 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// pure3d::CompressedQuaternionChannel<math::CompressedQuaternion8>::vfunc_00 (PC 0x006726E0, 43 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+extern "C" char DAT_007693A8[];
+extern "C" void __cdecl sub_0043CE70(int);
+extern "C" void __cdecl sub_006705F0(void);
+
+namespace math { class CompressedQuaternion8; }
+
+namespace pure3d { 
+template <class T0> class CompressedQuaternionChannel
+{
+public:
+    virtual CompressedQuaternionChannel<math::CompressedQuaternion8>* vfunc_00(int a1);
+    void sub_00670CF0();
+};
+}
+
+template <> pure3d::CompressedQuaternionChannel<math::CompressedQuaternion8>* pure3d::CompressedQuaternionChannel<math::CompressedQuaternion8>::vfunc_00(int a1)
+{
+    *(int*)this = (int)DAT_007693A8;
+    sub_006705F0();
+    sub_00670CF0();
+    if (a1 & 1) {
+        sub_0043CE70((int)this);
+    }
+    return this;
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::CompressedQuaternionChannel<math::CompressedQuaternion6>::vfunc_00 (0x00672710, 43 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as pure3d::CompressedQuaternionChannel<math::CompressedQuaternion8>::vfunc_00 (PC 0x006726E0), which was matched first;
+// its addresses and names were swapped for this function's.
+// pure3d::CompressedQuaternionChannel<math::CompressedQuaternion6>::vfunc_00 (PC 0x00672710, 43 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+extern "C" char DAT_007693C8[];
+extern "C" void __cdecl sub_0043CE70(int);
+extern "C" void __cdecl sub_006705F0(void);
+
+namespace math { class CompressedQuaternion6; }
+
+namespace pure3d { 
+template <class T0> class CompressedQuaternionChannel
+{
+public:
+    virtual CompressedQuaternionChannel<math::CompressedQuaternion6>* vfunc_00(int a1);
+    void sub_00670CF0();
+};
+}
+
+template <> pure3d::CompressedQuaternionChannel<math::CompressedQuaternion6>* pure3d::CompressedQuaternionChannel<math::CompressedQuaternion6>::vfunc_00(int a1)
+{
+    *(int*)this = (int)DAT_007693C8;
+    sub_006705F0();
+    sub_00670CF0();
+    if (a1 & 1) {
+        sub_0043CE70((int)this);
+    }
+    return this;
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::CompressedQuaternionChannel<math::CompressedQuaternion4>::vfunc_00 (0x00672740, 43 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as pure3d::CompressedQuaternionChannel<math::CompressedQuaternion8>::vfunc_00 (PC 0x006726E0), which was matched first;
+// its addresses and names were swapped for this function's.
+// pure3d::CompressedQuaternionChannel<math::CompressedQuaternion4>::vfunc_00 (PC 0x00672740, 43 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+extern "C" char DAT_007693E8[];
+extern "C" void __cdecl sub_0043CE70(int);
+extern "C" void __cdecl sub_006705F0(void);
+
+namespace math { class CompressedQuaternion4; }
+
+namespace pure3d { 
+template <class T0> class CompressedQuaternionChannel
+{
+public:
+    virtual CompressedQuaternionChannel<math::CompressedQuaternion4>* vfunc_00(int a1);
+    void sub_00670CF0();
+};
+}
+
+template <> pure3d::CompressedQuaternionChannel<math::CompressedQuaternion4>* pure3d::CompressedQuaternionChannel<math::CompressedQuaternion4>::vfunc_00(int a1)
+{
+    *(int*)this = (int)DAT_007693E8;
+    sub_006705F0();
+    sub_00670CF0();
+    if (a1 & 1) {
+        sub_0043CE70((int)this);
+    }
+    return this;
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::CompressedQuaternionChannel<math::CompressedQuaternion3>::vfunc_00 (0x00672770, 43 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as pure3d::CompressedQuaternionChannel<math::CompressedQuaternion8>::vfunc_00 (PC 0x006726E0), which was matched first;
+// its addresses and names were swapped for this function's.
+// pure3d::CompressedQuaternionChannel<math::CompressedQuaternion3>::vfunc_00 (PC 0x00672770, 43 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+extern "C" char DAT_00769408[];
+extern "C" void __cdecl sub_0043CE70(int);
+extern "C" void __cdecl sub_006705F0(void);
+
+namespace math { class CompressedQuaternion3; }
+
+namespace pure3d { 
+template <class T0> class CompressedQuaternionChannel
+{
+public:
+    virtual CompressedQuaternionChannel<math::CompressedQuaternion3>* vfunc_00(int a1);
+    void sub_00670CF0();
+};
+}
+
+template <> pure3d::CompressedQuaternionChannel<math::CompressedQuaternion3>* pure3d::CompressedQuaternionChannel<math::CompressedQuaternion3>::vfunc_00(int a1)
+{
+    *(int*)this = (int)DAT_00769408;
+    sub_006705F0();
+    sub_00670CF0();
+    if (a1 & 1) {
+        sub_0043CE70((int)this);
+    }
+    return this;
+}
+
 // [TODO] 0x006727A0 pure3d::SimpleChannel::vfunc_00 (83 B)
 // ============================================================================
 // [VERIFIED] pure3d::IntChannel::vfunc_00 (0x00672800, 30 B)
@@ -372633,7 +375158,67 @@ int ShaderFloatBroadcast::vfunc_04(int a1)
 
 }
 
-// [TODO] 0x0067EB70 pure3d::Shader::vfunc_03 (57 B)
+// ============================================================================
+// [VERIFIED] pure3d::Shader::vfunc_03 (0x0067EB70, 57 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// pure3d::Shader::vfunc_03 (PC 0x0067EB70, 57 bytes)
+// what: Destroys a shader: drops the renderer's shader it kept, runs the reference-count
+//       teardown, and frees the shader's memory when asked (flag bit 0).
+
+extern "C" char DAT_00769BDC[];                    // pure3d::Shader vtable
+extern "C" void __cdecl sub_006E9810(void* p);     // operator delete
+
+namespace core {
+struct IRefCount
+{
+    virtual void vfunc_00();   // keeps a reference
+    virtual void vfunc_01();   // drops one
+};
+}
+
+// Drops the reference p holds and clears it.
+template <class T> inline void Release(T*& p)
+{
+    if (p)
+    {
+        p->vfunc_01();
+        p = 0;
+    }
+}
+
+namespace pure3d {
+
+class pddiShader : public core::IRefCount
+{
+};
+
+class Shader
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void* vfunc_03(unsigned int flags);
+    void sub_0043D6E0();         // base (reference count) teardown
+    char m_pad04[0x08];
+    pddiShader* m_Shader;        // +0x0C
+};
+
+void* Shader::vfunc_03(unsigned int flags)
+{
+    *(void**)this = DAT_00769BDC;
+    Release(m_Shader);
+    sub_0043D6E0();
+    if (flags & 1)
+    {
+        sub_006E9810(this);
+    }
+    return this;
+}
+
+}
+
 // [TODO] 0x0067EBB0 sub_0067EBB0 (27 B)
 // [TODO] 0x0067EBD0 pure3d::ShaderLoader::vfunc_06 (1352 B)
 // [TODO] 0x0067F120 sub_0067F120 (201 B)
@@ -383478,7 +386063,65 @@ BillboardObjectLoader::BillboardObjectLoader()
 
 }
 
-// [TODO] 0x006987F0 pure3d::BillboardObjectLoader::vfunc_03 (56 B)
+// ============================================================================
+// [VERIFIED] pure3d::BillboardObjectLoader::vfunc_03 (0x006987F0, 56 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as pure3d::AnimationLoader::vfunc_03 (PC 0x0066EFF0), which was matched first;
+// its addresses and names were swapped for this function's.
+// pure3d::BillboardObjectLoader::vfunc_03 (PC 0x006987F0, 56 bytes)
+// Scalar deleting destructor of the animation loader, written out by hand: drops the object
+// it holds at +0x14, resets it to the base part, frees its memory when asked (flag bit 0)
+// and returns it.
+
+extern "C" char DAT_0073523C[];   // base-class table
+extern "C" char DAT_0076AFBC[];   // BillboardObjectLoader table
+extern "C" void __cdecl sub_006E9810(void* p);   // library operator delete
+
+namespace core {
+struct IRefCount
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();   // drops a reference
+};
+}
+
+// Drops the reference p holds and clears it.
+template <class T> inline void Release(T*& p)
+{
+    if (p)
+    {
+        p->vfunc_01();
+        p = 0;
+    }
+}
+
+namespace pure3d {
+
+class BillboardObjectLoader
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual BillboardObjectLoader* vfunc_03(int flags);
+    char m_pad04[0x10];
+    core::IRefCount* m_Field14;   // +0x14
+};
+
+BillboardObjectLoader* BillboardObjectLoader::vfunc_03(int flags)
+{
+    *(int*)this = (int)DAT_0076AFBC;
+    Release(m_Field14);
+    *(int*)this = (int)DAT_0073523C;
+    if (flags & 1) {
+        sub_006E9810(this);
+    }
+    return this;
+}
+
+}
+
 // [TODO] 0x00698830 sub_00698830 (75 B)
 // [TODO] 0x00698880 pure3d::BillboardQuadGroup::vfunc_14 (24 B)
 // ============================================================================
@@ -384132,7 +386775,69 @@ Class_0069BC50* Class_0069BC50::sub_0069BC50()
 // [TODO] 0x0069BD90 sub_0069BD90 (527 B)
 // [TODO] 0x0069BFA0 sub_0069BFA0 (765 B)
 // [TODO] 0x0069C2A0 sub_0069C2A0 (506 B)
-// [TODO] 0x0069C4A0 pure3d::Texture::vfunc_03 (57 B)
+// ============================================================================
+// [VERIFIED] pure3d::Texture::vfunc_03 (0x0069C4A0, 57 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as pure3d::Shader::vfunc_03 (PC 0x0067EB70), which was matched first;
+// its addresses and names were swapped for this function's.
+// pure3d::Texture::vfunc_03 (PC 0x0069C4A0, 57 bytes)
+// what: Destroys a shader: drops the renderer's shader it kept, runs the reference-count
+//       teardown, and frees the shader's memory when asked (flag bit 0).
+
+extern "C" char DAT_0076B310[];                    // pure3d::Texture vtable
+extern "C" void __cdecl sub_006E9810(void* p);     // operator delete
+
+namespace core {
+struct IRefCount
+{
+    virtual void vfunc_00();   // keeps a reference
+    virtual void vfunc_01();   // drops one
+};
+}
+
+// Drops the reference p holds and clears it.
+template <class T> inline void Release(T*& p)
+{
+    if (p)
+    {
+        p->vfunc_01();
+        p = 0;
+    }
+}
+
+namespace pure3d {
+
+class pddiShader : public core::IRefCount
+{
+};
+
+class Texture
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void* vfunc_03(unsigned int flags);
+    void sub_0043D6E0();         // base (reference count) teardown
+    char m_pad04[0x08];
+    pddiShader* m_Shader;        // +0x0C
+};
+
+void* Texture::vfunc_03(unsigned int flags)
+{
+    *(void**)this = DAT_0076B310;
+    Release(m_Shader);
+    sub_0043D6E0();
+    if (flags & 1)
+    {
+        sub_006E9810(this);
+    }
+    return this;
+}
+
+}
+
 // ============================================================================
 // [VERIFIED] sub_0069C4E0 (0x0069C4E0, 105 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
@@ -384646,7 +387351,69 @@ DrawableHierarchy::~DrawableHierarchy()
 
 }
 
-// [TODO] 0x0069CF10 pure3d::DrawableHierarchy::vfunc_03 (57 B)
+// ============================================================================
+// [VERIFIED] pure3d::DrawableHierarchy::vfunc_03 (0x0069CF10, 57 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as pure3d::Shader::vfunc_03 (PC 0x0067EB70), which was matched first;
+// its addresses and names were swapped for this function's.
+// pure3d::DrawableHierarchy::vfunc_03 (PC 0x0069CF10, 57 bytes)
+// what: Destroys a shader: drops the renderer's shader it kept, runs the reference-count
+//       teardown, and frees the shader's memory when asked (flag bit 0).
+
+extern "C" char DAT_0076B434[];                    // pure3d::DrawableHierarchy vtable
+extern "C" void __cdecl sub_006E9810(void* p);     // operator delete
+
+namespace core {
+struct IRefCount
+{
+    virtual void vfunc_00();   // keeps a reference
+    virtual void vfunc_01();   // drops one
+};
+}
+
+// Drops the reference p holds and clears it.
+template <class T> inline void Release(T*& p)
+{
+    if (p)
+    {
+        p->vfunc_01();
+        p = 0;
+    }
+}
+
+namespace pure3d {
+
+class pddiShader : public core::IRefCount
+{
+};
+
+class DrawableHierarchy
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void* vfunc_03(unsigned int flags);
+    void sub_0043D6E0();         // base (reference count) teardown
+    char m_pad04[0x08];
+    pddiShader* m_Shader;        // +0x0C
+};
+
+void* DrawableHierarchy::vfunc_03(unsigned int flags)
+{
+    *(void**)this = DAT_0076B434;
+    Release(m_Shader);
+    sub_0043D6E0();
+    if (flags & 1)
+    {
+        sub_006E9810(this);
+    }
+    return this;
+}
+
+}
+
 // ============================================================================
 // [VERIFIED] pure3d::prop::StateProp::vfunc_13 (0x0069CF50, 23 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -387054,7 +389821,84 @@ int VertexAnimController::vfunc_05()
 }
 
 // [TODO] 0x006A1800 sub_006A1800 (41 B)
-// [TODO] 0x006A1830 pure3d::VertexAnimController::vfunc_03 (57 B)
+// ============================================================================
+// [VERIFIED] pure3d::VertexAnimController::vfunc_03 (0x006A1830, 57 B)
+// By: RRutherrfordd (Founder) | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// pure3d::VertexAnimController::vfunc_03 (PC 0x006A1830, 57 bytes)
+// Scalar deleting destructor: releases the ref-counted object at +0x34, runs the base
+// destructor, and frees the memory when bit 0 of the flags is set.
+
+// Interface of the object held at +0x34. Slot 0 is called when a second holder takes
+// the pointer (vfunc_05, vfunc_07) and slot 1 when a holder drops it (here), hence
+// AddRef / Release.
+struct RefCounted
+{
+    virtual void AddRef();
+    virtual void Release();
+};
+
+// Releases a ref-counted pointer and clears it.
+template <class T>
+inline void ReleaseAndClear(T*& ptr)
+{
+    if (ptr) {
+        ptr->Release();
+        ptr = 0;
+    }
+}
+
+// Vtable of VertexAnimController: stored into the object's first word here and in
+// vfunc_05 right after the new copy is constructed. Name kept (address-checked).
+extern "C" char DAT_0076B86C[];
+
+// Frees the object's memory; called only when the delete flag is set. Name kept
+// (address-checked).
+extern "C" void __cdecl sub_006E9810(int);
+
+namespace pure3d {
+
+class VertexAnimController
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual VertexAnimController* vfunc_03(int flags);
+
+    // Base-class teardown: called on this after the derived part is released.
+    // Name kept (address-checked).
+    void sub_0066A7C0();
+
+    char m_pad04[0x30];
+
+    // +0x34: ref-counted object this controller holds a reference to. Named for what
+    // the code does with it: Release()d and cleared here, AddRef()ed when copied in
+    // vfunc_05 and when replaced in vfunc_07. What kind of object it is isn't shown.
+    RefCounted* m_OwnedRef; // +0x34
+};
+
+VertexAnimController* VertexAnimController::vfunc_03(int flags)
+{
+    // Reset the vtable pointer to this class's vtable (the vptr is implicit, so it
+    // can only be written through the raw first word).
+    *(int*)this = (int)DAT_0076B86C;
+
+    // Drop our reference to the held object.
+    ReleaseAndClear(m_OwnedRef);
+
+    // Run the base-class destructor.
+    sub_0066A7C0();
+
+    // Bit 0 of the flags: the object was heap-allocated and must be freed.
+    if (flags & 1) {
+        sub_006E9810((int)this);
+    }
+    return this;
+}
+
+}
+
 // [TODO] 0x006A1870 pure3d::VertexAnimController::vfunc_07 (64 B)
 // [TODO] 0x006A18B0 pure3d::CompDrawVisibilityAnimationController::vfunc_28 (36 B)
 // [TODO] 0x006A18E0 pure3d::CompDrawVisibilityAnimationController::vfunc_09 (101 B)
@@ -387490,7 +390334,62 @@ void Class_006A29E0::sub_006A29E0(int a1)
     m_Field34 = a1;
 }
 
-// [TODO] 0x006A2A10 pure3d::ShaderAnimationController::vfunc_03 (57 B)
+// ============================================================================
+// [VERIFIED] pure3d::ShaderAnimationController::vfunc_03 (0x006A2A10, 57 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as pure3d::VertexAnimController::vfunc_03 (PC 0x006A1830), which was matched first;
+// its addresses and names were swapped for this function's.
+// pure3d::ShaderAnimationController::vfunc_03 (PC 0x006A2A10, 57 bytes)
+// Scalar deleting destructor: releases the ref-counted object at +0x34, runs the base
+// destructor, and frees the memory when bit 0 of the flags is set.
+
+struct RefCounted
+{
+    virtual void AddRef();
+    virtual void Release();
+};
+
+// Releases a ref-counted pointer and clears it.
+template <class T>
+inline void ReleaseAndClear(T*& ptr)
+{
+    if (ptr) {
+        ptr->Release();
+        ptr = 0;
+    }
+}
+
+extern "C" char DAT_0076BA44[];
+extern "C" void __cdecl sub_006E9810(int);
+
+namespace pure3d {
+
+class ShaderAnimationController
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual ShaderAnimationController* vfunc_03(int flags);
+    void sub_0066A7C0();
+    char m_pad04[0x30];
+    RefCounted* m_Field34; // +0x34
+};
+
+ShaderAnimationController* ShaderAnimationController::vfunc_03(int flags)
+{
+    *(int*)this = (int)DAT_0076BA44;
+    ReleaseAndClear(m_Field34);
+    sub_0066A7C0();
+    if (flags & 1) {
+        sub_006E9810((int)this);
+    }
+    return this;
+}
+
+}
+
 // ============================================================================
 // [VERIFIED] pure3d::ShaderAnimationController::vfunc_05 (0x006A2A50, 79 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -387582,7 +390481,62 @@ Class_006A2AA0* Class_006A2AA0::sub_006A2AA0()
 
 // [TODO] 0x006A2AC0 pure3d::TextureAnimationController::vfunc_28 (36 B)
 // [TODO] 0x006A2AF0 pure3d::TextureAnimationController::vfunc_09 (149 B)
-// [TODO] 0x006A2B90 pure3d::TextureAnimationController::vfunc_03 (57 B)
+// ============================================================================
+// [VERIFIED] pure3d::TextureAnimationController::vfunc_03 (0x006A2B90, 57 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as pure3d::VertexAnimController::vfunc_03 (PC 0x006A1830), which was matched first;
+// its addresses and names were swapped for this function's.
+// pure3d::TextureAnimationController::vfunc_03 (PC 0x006A2B90, 57 bytes)
+// Scalar deleting destructor: releases the ref-counted object at +0x34, runs the base
+// destructor, and frees the memory when bit 0 of the flags is set.
+
+struct RefCounted
+{
+    virtual void AddRef();
+    virtual void Release();
+};
+
+// Releases a ref-counted pointer and clears it.
+template <class T>
+inline void ReleaseAndClear(T*& ptr)
+{
+    if (ptr) {
+        ptr->Release();
+        ptr = 0;
+    }
+}
+
+extern "C" char DAT_0076BADC[];
+extern "C" void __cdecl sub_006E9810(int);
+
+namespace pure3d {
+
+class TextureAnimationController
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual TextureAnimationController* vfunc_03(int flags);
+    void sub_0066A7C0();
+    char m_pad04[0x30];
+    RefCounted* m_Field34; // +0x34
+};
+
+TextureAnimationController* TextureAnimationController::vfunc_03(int flags)
+{
+    *(int*)this = (int)DAT_0076BADC;
+    ReleaseAndClear(m_Field34);
+    sub_0066A7C0();
+    if (flags & 1) {
+        sub_006E9810((int)this);
+    }
+    return this;
+}
+
+}
+
 // ============================================================================
 // [VERIFIED] pure3d::TextureAnimationController::vfunc_05 (0x006A2BD0, 79 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -387675,7 +390629,62 @@ Class_006A2C90* Class_006A2C90::sub_006A2C90()
 
 // [TODO] 0x006A2CB0 pure3d::BillboardQuadGroupAnimationController::vfunc_28 (30 B)
 // [TODO] 0x006A2CD0 pure3d::BillboardQuadGroupAnimationController::vfunc_09 (601 B)
-// [TODO] 0x006A2F30 pure3d::BillboardQuadGroupAnimationController::vfunc_03 (57 B)
+// ============================================================================
+// [VERIFIED] pure3d::BillboardQuadGroupAnimationController::vfunc_03 (0x006A2F30, 57 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as pure3d::VertexAnimController::vfunc_03 (PC 0x006A1830), which was matched first;
+// its addresses and names were swapped for this function's.
+// pure3d::BillboardQuadGroupAnimationController::vfunc_03 (PC 0x006A2F30, 57 bytes)
+// Scalar deleting destructor: releases the ref-counted object at +0x34, runs the base
+// destructor, and frees the memory when bit 0 of the flags is set.
+
+struct RefCounted
+{
+    virtual void AddRef();
+    virtual void Release();
+};
+
+// Releases a ref-counted pointer and clears it.
+template <class T>
+inline void ReleaseAndClear(T*& ptr)
+{
+    if (ptr) {
+        ptr->Release();
+        ptr = 0;
+    }
+}
+
+extern "C" char DAT_0076BB74[];
+extern "C" void __cdecl sub_006E9810(int);
+
+namespace pure3d {
+
+class BillboardQuadGroupAnimationController
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual BillboardQuadGroupAnimationController* vfunc_03(int flags);
+    void sub_0066A7C0();
+    char m_pad04[0x30];
+    RefCounted* m_Field34; // +0x34
+};
+
+BillboardQuadGroupAnimationController* BillboardQuadGroupAnimationController::vfunc_03(int flags)
+{
+    *(int*)this = (int)DAT_0076BB74;
+    ReleaseAndClear(m_Field34);
+    sub_0066A7C0();
+    if (flags & 1) {
+        sub_006E9810((int)this);
+    }
+    return this;
+}
+
+}
+
 // ============================================================================
 // [VERIFIED] pure3d::BillboardQuadGroupAnimationController::vfunc_05 (0x006A2F70, 79 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
