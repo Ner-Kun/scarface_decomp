@@ -3187,9 +3187,10 @@ class Handler(BaseHTTPRequestHandler):
                     items.sort(key=lambda x: (readable_grade(task_key(x), REGISTRY["entries"][task_key(x)].get("code", ""))["left"],
                                               -x["size"]))
                 elif sort_by == "DEFAULT":
-                    # One function of each look-alike group first, biggest group first: matching it
-                    # also matches the rest of its group.
-                    items.sort(key=lambda x: -x.get("lookalikes", 0) if x.get("lookalike_rep") else 0)
+                    # The PC game, the main target, first. Within each game: one function of each
+                    # look-alike group first, biggest group first (matching it also matches the rest).
+                    items.sort(key=lambda x: (x["bin"] != "pc",
+                                              -x.get("lookalikes", 0) if x.get("lookalike_rep") else 0))
                 elif sort_by == "SIZE_ASC":
                     items.sort(key=lambda x: x["size"])
                 elif sort_by == "SIZE_DESC":
