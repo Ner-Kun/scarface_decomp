@@ -568,7 +568,7 @@ int Class_00401810::sub_00401810(float a1, int a2)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00401880 (0x00401880, 31 B)
+// [VERIFIED] sub_00401880 = math::Vector::MagnitudeSqr (0x00401880, 31 B)
 // By: lemiur | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00011910 (0x00011910), which was matched first;
@@ -4501,7 +4501,7 @@ int __cdecl sub_0040A740(int a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_0040A750 (0x0040A750, 229 B)
+// [VERIFIED] sub_0040A750 = MatchesAnyOfThreeCachedKeys (0x0040A750, 229 B)
 // By: RRutherrfordd (Founder) | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4 | 13 external relocation(s) unchecked
 // ============================================================================
 // sub_0040A750: checks whether the argument equals one of three values that
@@ -6077,7 +6077,7 @@ bool Class_0040F330::sub_0040F330(int a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_0040F340 (0x0040F340, 79 B)
+// [VERIFIED] sub_0040F340 = UpperBodyAnimStateCondition::UpperBodyAnimStateCondition (0x0040F340, 79 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 2 external relocation(s) unchecked
 // ============================================================================
 // sub_0040F340 (PC 0x0040F340, 79 bytes)
@@ -6154,7 +6154,7 @@ UpperBodyAnimStateCondition::~UpperBodyAnimStateCondition()
 }
 
 // ============================================================================
-// [VERIFIED] sub_0040F460 (0x0040F460, 18 B)
+// [VERIFIED] sub_0040F460 = AreFeetOnGround::AreFeetOnGround (0x0040F460, 18 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217D0 (0x000217D0), which was matched first;
@@ -6207,7 +6207,7 @@ void Class_0040F480::sub_0040F480()
 }
 
 // ============================================================================
-// [VERIFIED] sub_0040F490 (0x0040F490, 25 B)
+// [VERIFIED] sub_0040F490 = DirectionalGetHitCondition::DirectionalGetHitCondition (0x0040F490, 25 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000DD160 (0x000DD160), which was matched first;
@@ -6263,7 +6263,7 @@ void Class_0040F4B0::sub_0040F4B0()
 }
 
 // ============================================================================
-// [VERIFIED] sub_0040F4E0 (0x0040F4E0, 25 B)
+// [VERIFIED] sub_0040F4E0 = MeleeAttackDirectionCondition::MeleeAttackDirectionCondition (0x0040F4E0, 25 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000DD160 (0x000DD160), which was matched first;
@@ -6319,7 +6319,7 @@ void Class_0040F500::sub_0040F500()
 }
 
 // ============================================================================
-// [VERIFIED] sub_0040F530 (0x0040F530, 25 B)
+// [VERIFIED] sub_0040F530 = MeleeGetHitDirectionCondition::MeleeGetHitDirectionCondition (0x0040F530, 25 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000DD160 (0x000DD160), which was matched first;
@@ -6375,7 +6375,7 @@ void Class_0040F550::sub_0040F550()
 }
 
 // ============================================================================
-// [VERIFIED] sub_0040F580 (0x0040F580, 25 B)
+// [VERIFIED] sub_0040F580 = MeleeGetHitTypeCondition::MeleeGetHitTypeCondition (0x0040F580, 25 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000DD160 (0x000DD160), which was matched first;
@@ -6540,7 +6540,7 @@ void __cdecl sub_0040F690(void)
 }
 
 // ============================================================================
-// [VERIFIED] sub_0040F6C0 (0x0040F6C0, 25 B)
+// [VERIFIED] sub_0040F6C0 = WeaponGroupCondition::WeaponGroupCondition (0x0040F6C0, 25 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000DD160 (0x000DD160), which was matched first;
@@ -6812,7 +6812,7 @@ bool Class_0040FB60::sub_0040FB60(int a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_0040FB80 (0x0040FB80, 18 B)
+// [VERIFIED] sub_0040FB80 = IsInjuredCondition::IsInjuredCondition (0x0040FB80, 18 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217D0 (0x000217D0), which was matched first;
@@ -6865,7 +6865,7 @@ void Class_0040FBA0::sub_0040FBA0()
 }
 
 // ============================================================================
-// [VERIFIED] sub_0040FBB0 (0x0040FBB0, 18 B)
+// [VERIFIED] sub_0040FBB0 = IsWeaponRaised::IsWeaponRaised (0x0040FBB0, 18 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217D0 (0x000217D0), which was matched first;
@@ -6918,7 +6918,7 @@ void Class_0040FBD0::sub_0040FBD0()
 }
 
 // ============================================================================
-// [VERIFIED] sub_0040FBE0 (0x0040FBE0, 18 B)
+// [VERIFIED] sub_0040FBE0 = IsRageMode::IsRageMode (0x0040FBE0, 18 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217D0 (0x000217D0), which was matched first;
@@ -6971,7 +6971,7 @@ void Class_0040FC00::sub_0040FC00()
 }
 
 // ============================================================================
-// [VERIFIED] sub_0040FC40 (0x0040FC40, 18 B)
+// [VERIFIED] sub_0040FC40 = IsCrouchingCondition::IsCrouchingCondition (0x0040FC40, 18 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217D0 (0x000217D0), which was matched first;
@@ -7024,7 +7024,7 @@ void Class_0040FC60::sub_0040FC60()
 }
 
 // ============================================================================
-// [VERIFIED] sub_0040FC70 (0x0040FC70, 18 B)
+// [VERIFIED] sub_0040FC70 = IsCrouchRunCondition::IsCrouchRunCondition (0x0040FC70, 18 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217D0 (0x000217D0), which was matched first;
@@ -7077,7 +7077,7 @@ void Class_0040FC90::sub_0040FC90()
 }
 
 // ============================================================================
-// [VERIFIED] sub_0040FCA0 (0x0040FCA0, 25 B)
+// [VERIFIED] sub_0040FCA0 = ButtonEventCondition::ButtonEventCondition (0x0040FCA0, 25 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000DD160 (0x000DD160), which was matched first;
@@ -7597,7 +7597,7 @@ template <> fight::ParamEnumConstList<ButtonEventCondition >::ParamEnumConstList
 }
 
 // ============================================================================
-// [VERIFIED] sub_00410410 (0x00410410, 160 B)
+// [VERIFIED] sub_00410410 = InitParamValueEnumOnFirstUse (0x00410410, 160 B)
 // By: RRutherrfordd (Founder) | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4 | 1 external relocation(s) unchecked
 // ============================================================================
 // sub_00410410: first-use initialisation guarded by a use count.
@@ -11354,7 +11354,7 @@ template <> fight::TrackFactoryTemplate<DramaticCameraTrack>::~TrackFactoryTempl
 }
 
 // ============================================================================
-// [VERIFIED] sub_004146E0 (0x004146E0, 35 B)
+// [VERIFIED] sub_004146E0 = math::Vector::Sub (0x004146E0, 35 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // verify: python portal/verify.py reports/to_submit/pc_004146E0.cpp --va 0x004146E0 --bin pc --match 'sub_004146E0'
@@ -12569,7 +12569,7 @@ void __cdecl sub_0041B970(void)
 }
 
 // ============================================================================
-// [VERIFIED] sub_0041BA50 (0x0041BA50, 146 B)
+// [VERIFIED] sub_0041BA50 = RegisterCallbackOnFirstUse (0x0041BA50, 146 B)
 // By: RRutherrfordd (Founder) | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4 | 1 external relocation(s) unchecked
 // ============================================================================
 // sub_0041BA50 (PC 0x0041BA50, 146 bytes)
@@ -13625,7 +13625,7 @@ void __cdecl sub_0041C900(void)
 }
 
 // ============================================================================
-// [VERIFIED] sub_0041C9E0 (0x0041C9E0, 32 B)
+// [VERIFIED] sub_0041C9E0 = CameraShakeTrack::CameraShakeTrack (0x0041C9E0, 32 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // verify: python portal/verify.py reports/to_submit/pc_0041C9E0.cpp --va 0x0041C9E0 --bin pc --match 'sub_0041C9E0'
@@ -13774,7 +13774,7 @@ void __cdecl sub_0041CD70(void)
 }
 
 // ============================================================================
-// [VERIFIED] sub_0041CE60 (0x0041CE60, 288 B)
+// [VERIFIED] sub_0041CE60 = RegisterCallbackEntries (0x0041CE60, 288 B)
 // By: RRutherrfordd (Founder) | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4 | 4 external relocation(s) unchecked
 // ============================================================================
 // sub_0041CE60 (PC 0x0041CE60, 288 bytes)
@@ -15482,7 +15482,7 @@ void __cdecl sub_0041EB70(void)
 }
 
 // ============================================================================
-// [VERIFIED] sub_0041EC40 (0x0041EC40, 22 B)
+// [VERIFIED] sub_0041EC40 = ExecScriptFunctionTrack::ExecScriptFunctionTrack (0x0041EC40, 22 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // verify: python portal/verify.py reports/to_submit/pc_0041EC40.cpp --va 0x0041EC40 --bin pc --match 'sub_0041EC40'
@@ -15857,7 +15857,7 @@ bool Class_0041F040::sub_0041F040(bool a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_0041F410 (0x0041F410, 346 B)
+// [VERIFIED] sub_0041F410 = InitCallbackEntriesRefCounted (0x0041F410, 346 B)
 // By: RRutherrfordd (Founder) | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4 | 5 external relocation(s) unchecked
 // ============================================================================
 // sub_0041F410 (PC 0x0041F410, 346 bytes)
@@ -16029,7 +16029,7 @@ bool Class_0041F620::sub_0041F620(bool a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_0041F6A0 (0x0041F6A0, 24 B)
+// [VERIFIED] sub_0041F6A0 = Script::LOSSetBehaviourTypeGroup (0x0041F6A0, 24 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Script command LOSSetBehaviourTypeGroup: turns its text argument into a 64-bit value (0x13060) and hands it to 0x179A0.
 // ============================================================================
@@ -18847,7 +18847,7 @@ void Class_00427200::sub_00427200()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00427210 (0x00427210, 8 B)
+// [VERIFIED] sub_00427210 = Script::CCB_ClearBumped (0x00427210, 8 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00018EA0 (0x00018EA0), which was matched first;
@@ -19858,7 +19858,7 @@ bool Class_0042E380::sub_0042E380(int a1, bool a2)
 }
 
 // ============================================================================
-// [VERIFIED] sub_0042F660 (0x0042F660, 9 B)
+// [VERIFIED] sub_0042F660 = Script::ActionMap_Push (0x0042F660, 9 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000209E0 (0x000209E0), which was matched first;
@@ -19874,7 +19874,7 @@ void __cdecl sub_0042F660(Object* object)
 }
 
 // ============================================================================
-// [VERIFIED] sub_0042F670 (0x0042F670, 9 B)
+// [VERIFIED] sub_0042F670 = Script::ActionMap_Pop (0x0042F670, 9 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000209E0 (0x000209E0), which was matched first;
@@ -19890,7 +19890,7 @@ void __cdecl sub_0042F670(Object* object)
 }
 
 // ============================================================================
-// [VERIFIED] sub_0042F680 (0x0042F680, 8 B)
+// [VERIFIED] sub_0042F680 = Script::ActionMap_IsPushed (0x0042F680, 8 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // verify: python portal/verify.py reports/to_submit/pc_0042F680.cpp --va 0x0042F680 --bin pc --match 'sub_0042F680'
@@ -19973,7 +19973,7 @@ template <> ConcreteClassRep<ActionMap>::ConcreteClassRep(const char* name, int 
 }
 
 // ============================================================================
-// [VERIFIED] sub_0042F7A0 (0x0042F7A0, 23 B)
+// [VERIFIED] sub_0042F7A0 = Script::SetAnalogDeadZone (0x0042F7A0, 23 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00642300 (PC 0x00642300), which was matched first;
@@ -19999,7 +19999,7 @@ void __cdecl MGM_VisibilitySetTimeToEscapeCops(int a1, int argc, const char** ar
 }
 
 // ============================================================================
-// [VERIFIED] sub_0042F7C0 (0x0042F7C0, 24 B)
+// [VERIFIED] sub_0042F7C0 = Script::GetDisplayNameByInputPoint (0x0042F7C0, 24 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 1 external relocation(s) unchecked
 // What it does: Script command: turns its first argument into a number and hands it to 0x0042D960.
 // ============================================================================
@@ -20019,7 +20019,7 @@ void __cdecl sub_0042F7C0(void* object, int argc, const char** argv)
 }
 
 // ============================================================================
-// [VERIFIED] sub_0042F800 (0x0042F800, 5 B)
+// [VERIFIED] sub_0042F800 = Script::ClearPhysicalOverride (0x0042F800, 5 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00023D40 (0x00023D40), which was matched first;
@@ -20042,7 +20042,7 @@ void Class_0042F800::sub_0042F800()
 }
 
 // ============================================================================
-// [VERIFIED] sub_0042F810 (0x0042F810, 17 B)
+// [VERIFIED] sub_0042F810 = Script::GetPhysicalOverride (0x0042F810, 17 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_0011CF70 (0x0011CF70), which was matched first;
@@ -20064,7 +20064,7 @@ int __cdecl sub_0042F810(int a1, int a2, int a3)
 }
 
 // ============================================================================
-// [VERIFIED] sub_0042F8B0 (0x0042F8B0, 5 B)
+// [VERIFIED] sub_0042F8B0 = Script::GetMouseSensitivityLevel (0x0042F8B0, 5 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00023D40 (0x00023D40), which was matched first;
@@ -20087,7 +20087,7 @@ void Class_0042F8B0::sub_0042F8B0()
 }
 
 // ============================================================================
-// [VERIFIED] sub_0042F8C0 (0x0042F8C0, 5 B)
+// [VERIFIED] sub_0042F8C0 = Script::GetIsLeftHand (0x0042F8C0, 5 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00023D40 (0x00023D40), which was matched first;
@@ -20544,7 +20544,7 @@ int Class_00431370::sub_00431370(float a1, int a2)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00431380 (0x00431380, 12 B)
+// [VERIFIED] sub_00431380 = sim::BlockArray::RetrieveBlock (0x00431380, 12 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // verify: python portal/verify.py reports/to_submit/pc_00431380.cpp --va 0x00431380 --bin pc --match 'sub_00431380'
@@ -21671,7 +21671,7 @@ void Class_004329E0::sub_004329E0(int a1, int a2, int a3)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00433AF0 (0x00433AF0, 23 B)
+// [VERIFIED] sub_00433AF0 = Script::DBChangeBalls (0x00433AF0, 23 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00642300 (PC 0x00642300), which was matched first;
@@ -21697,7 +21697,7 @@ void __cdecl MGM_VisibilitySetTimeToEscapeCops(int a1, int argc, const char** ar
 }
 
 // ============================================================================
-// [VERIFIED] sub_00433B10 (0x00433B10, 29 B)
+// [VERIFIED] sub_00433B10 = Script::DBChangeCopHeat (0x00433B10, 29 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Script command DBChangeCopHeat: turns its text argument into a number and hands it to 0xEC4A0 with the codes 0x20 and 0x21.
 // ============================================================================
@@ -21722,7 +21722,7 @@ void __cdecl DBChangeCopHeat(int a1, int argc, const char** argv)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00433B30 (0x00433B30, 29 B)
+// [VERIFIED] sub_00433B30 = Script::DBChangeGangHeat (0x00433B30, 29 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Script command DBChangeGangHeat: turns its text argument into a number and hands it to 0xEC4A0 with the codes 0x22 and 0x23.
 // ============================================================================
@@ -21747,7 +21747,7 @@ void __cdecl DBChangeGangHeat(int a1, int argc, const char** argv)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00433C00 (0x00433C00, 5 B)
+// [VERIFIED] sub_00433C00 = Script::DBGetPointsToNextLevel (0x00433C00, 5 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00023D40 (0x00023D40), which was matched first;
@@ -21770,7 +21770,7 @@ void Class_00433C00::sub_00433C00()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00433C10 (0x00433C10, 5 B)
+// [VERIFIED] sub_00433C10 = Script::DBGetTotalSkilledPoints (0x00433C10, 5 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00023D40 (0x00023D40), which was matched first;
@@ -21793,7 +21793,7 @@ void Class_00433C10::sub_00433C10()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00433C20 (0x00433C20, 5 B)
+// [VERIFIED] sub_00433C20 = Script::DBGetTotalMissionPoints (0x00433C20, 5 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00023D40 (0x00023D40), which was matched first;
@@ -21816,7 +21816,7 @@ void Class_00433C20::sub_00433C20()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00433C30 (0x00433C30, 5 B)
+// [VERIFIED] sub_00433C30 = Script::DBGetTotalExoticsPoints (0x00433C30, 5 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00023D40 (0x00023D40), which was matched first;
@@ -21839,7 +21839,7 @@ void Class_00433C30::sub_00433C30()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00433C40 (0x00433C40, 24 B)
+// [VERIFIED] sub_00433C40 = Script::DBSetTotalSkilledPoints (0x00433C40, 24 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 1 external relocation(s) unchecked
 // What it does: Script command: turns its first argument into a number and hands it to 0x004316C0.
 // ============================================================================
@@ -21859,7 +21859,7 @@ void __cdecl sub_00433C40(void* object, int argc, const char** argv)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00433C60 (0x00433C60, 24 B)
+// [VERIFIED] sub_00433C60 = Script::DBSetTotalMissionPoints (0x00433C60, 24 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 1 external relocation(s) unchecked
 // What it does: Script command: turns its first argument into a number and hands it to 0x004316E0.
 // ============================================================================
@@ -21879,7 +21879,7 @@ void __cdecl sub_00433C60(void* object, int argc, const char** argv)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00433C80 (0x00433C80, 24 B)
+// [VERIFIED] sub_00433C80 = Script::DBSetTotalExoticsPoints (0x00433C80, 24 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 1 external relocation(s) unchecked
 // What it does: Script command: turns its first argument into a number and hands it to 0x00431700.
 // ============================================================================
@@ -21899,7 +21899,7 @@ void __cdecl sub_00433C80(void* object, int argc, const char** argv)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00433CA0 (0x00433CA0, 5 B)
+// [VERIFIED] sub_00433CA0 = Script::DBGetReputationPoints (0x00433CA0, 5 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00023D40 (0x00023D40), which was matched first;
@@ -21922,7 +21922,7 @@ void Class_00433CA0::sub_00433CA0()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00433CB0 (0x00433CB0, 5 B)
+// [VERIFIED] sub_00433CB0 = Script::DBGetReputationLevel (0x00433CB0, 5 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00023D40 (0x00023D40), which was matched first;
@@ -21945,7 +21945,7 @@ void Class_00433CB0::sub_00433CB0()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00433CC0 (0x00433CC0, 5 B)
+// [VERIFIED] sub_00433CC0 = Script::DBGetReputationLevel_Possible (0x00433CC0, 5 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00023D40 (0x00023D40), which was matched first;
@@ -21968,7 +21968,7 @@ void Class_00433CC0::sub_00433CC0()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00433CD0 (0x00433CD0, 24 B)
+// [VERIFIED] sub_00433CD0 = Script::DBSetReputationLevel (0x00433CD0, 24 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 1 external relocation(s) unchecked
 // What it does: Script command: turns its first argument into a number and hands it to 0x004317F0.
 // ============================================================================
@@ -22481,7 +22481,7 @@ void Class_00434860::sub_00434860()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00434950 (0x00434950, 18 B)
+// [VERIFIED] sub_00434950 = FightAction::FightAction (0x00434950, 18 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217D0 (0x000217D0), which was matched first;
@@ -23972,7 +23972,7 @@ int Class_00436700::sub_00436700(int a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00436790 (0x00436790, 12 B)
+// [VERIFIED] sub_00436790 = Script::Is_gPauseGame (0x00436790, 12 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // verify: python portal/verify.py reports/to_submit/pc_00436790.cpp --va 0x00436790 --bin pc --match 'sub_00436790'
@@ -24277,7 +24277,7 @@ Class_00437770* Class_00437770::sub_00437770(int a1, int a2)
 }
 
 // ============================================================================
-// [VERIFIED] sub_004377B0 (0x004377B0, 41 B)
+// [VERIFIED] sub_004377B0 = Script::ToggleSlowMotion (0x004377B0, 41 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // What it does: Script command ToggleSlowMotion: flips the flag at 0x488E7C and calls 0xEA3C0 with 0.5 (now set) or 0xEA3E0 of the object in 0x4879E8.
 // ============================================================================
@@ -24313,7 +24313,7 @@ void __cdecl ToggleSlowMotion(void* object, int argc, const char** argv)
 }
 
 // ============================================================================
-// [VERIFIED] sub_004377E0 (0x004377E0, 9 B)
+// [VERIFIED] sub_004377E0 = Script::GetEngineTime (0x004377E0, 9 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000EB5B0 (0x000EB5B0), which was matched first;
@@ -24330,7 +24330,7 @@ int __cdecl sub_004377E0(void)
 }
 
 // ============================================================================
-// [VERIFIED] sub_004377F0 (0x004377F0, 9 B)
+// [VERIFIED] sub_004377F0 = Script::GetGameTime (0x004377F0, 9 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000EB5C0 (0x000EB5C0), which was matched first;
@@ -24347,7 +24347,7 @@ int __cdecl sub_004377F0(void)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00437800 (0x00437800, 32 B)
+// [VERIFIED] sub_00437800 = Script::PushTimeScale (0x00437800, 32 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Script command PushTimeScale: turns its text argument into a number and hands it to 0xEA3C0 of the object at the global 0x4879E8.
 // ============================================================================
@@ -24380,7 +24380,7 @@ void __cdecl PushTimeScale(int a1, int argc, const char** argv)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00437820 (0x00437820, 11 B)
+// [VERIFIED] sub_00437820 = Script::PopTimeScale (0x00437820, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00047E50 (0x00047E50), which was matched first;
@@ -24402,7 +24402,7 @@ void __cdecl sub_00437820(void)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00437830 (0x00437830, 31 B)
+// [VERIFIED] sub_00437830 = Script::FreezeGame (0x00437830, 31 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Script command FreezeGame: freezes or unfreezes the game, by the true or false the script passes.
 // ============================================================================
@@ -24430,7 +24430,7 @@ void __cdecl sub_00437830(int a1, int a2, int a3)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00437850 (0x00437850, 22 B)
+// [VERIFIED] sub_00437850 = Script::ToggleFreezeGame (0x00437850, 22 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // What it does: Script command ToggleFreezeGame: switches the game's freeze flag on if it was off and off if it was on.
 // ============================================================================
@@ -24458,7 +24458,7 @@ int __cdecl sub_00437850(void)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00437870 (0x00437870, 11 B)
+// [VERIFIED] sub_00437870 = Script::UnFreezeForOneFrame (0x00437870, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00047E50 (0x00047E50), which was matched first;
@@ -24480,7 +24480,7 @@ void __cdecl sub_00437870(void)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00437880 (0x00437880, 33 B)
+// [VERIFIED] sub_00437880 = Script::SetSlowMotionUpdate (0x00437880, 33 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_004F4DE0 (PC 0x004F4DE0), which was matched first;
@@ -25503,7 +25503,7 @@ void __cdecl sub_00439B30(int a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00439B40 (0x00439B40, 76 B)
+// [VERIFIED] sub_00439B40 = Script::CreateScroobyProject (0x00439B40, 76 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Script command CreateScroobyProject: calls 0x24530 with arguments 1 to 3, 4 as a number and 5 as true / false (else false).
 // ============================================================================
@@ -25533,7 +25533,7 @@ void __cdecl CreateScroobyProject(void* object, int argc, const char** argv)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00439B90 (0x00439B90, 15 B)
+// [VERIFIED] sub_00439B90 = Script::SetLoaderAllocator (0x00439B90, 15 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00024AA0 (0x00024AA0), which was matched first;
@@ -25550,7 +25550,7 @@ void __cdecl sub_00439B90(int a1, int a2, int a3)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00439BA0 (0x00439BA0, 15 B)
+// [VERIFIED] sub_00439BA0 = Script::SetFontInventory (0x00439BA0, 15 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00024AA0 (0x00024AA0), which was matched first;
@@ -25567,7 +25567,7 @@ void __cdecl sub_00439BA0(int a1, int a2, int a3)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00439BB0 (0x00439BB0, 35 B)
+// [VERIFIED] sub_00439BB0 = Script::GenerateFormattedNumericString (0x00439BB0, 35 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Script command GenerateFormattedNumericString: turns a number from the script into text using the format the script gives.
 // ============================================================================
@@ -25592,7 +25592,7 @@ void __cdecl sub_00439BB0(int a1, int a2, int a3)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00439C60 (0x00439C60, 5 B)
+// [VERIFIED] sub_00439C60 = Script::IsMemoryAllocatedForPMGTextbibles (0x00439C60, 5 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00023D40 (0x00023D40), which was matched first;
@@ -25615,7 +25615,7 @@ void Class_00439C60::sub_00439C60()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00439C70 (0x00439C70, 21 B)
+// [VERIFIED] sub_00439C70 = Script::SetTextbibleToSpecialLoad (0x00439C70, 21 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Script command SetTextbibleToSpecialLoad: marks a text bank, named by the script, to be loaded the special way the script asks.
 // ============================================================================
@@ -25639,7 +25639,7 @@ void __cdecl sub_00439C70(int a1, int a2, int a3)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00439C90 (0x00439C90, 79 B)
+// [VERIFIED] sub_00439C90 = Script::AddTextbibleEntryToLoad (0x00439C90, 79 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Script command AddTextbibleEntryToLoad: copies argument 2 to 0x467C20; unless 0x24D980 knows it, registers it (0x23CF0) under argument 1 as a number.
 // ============================================================================
@@ -25671,7 +25671,7 @@ void __cdecl AddTextbibleEntryToLoad(void* object, int argc, const char** argv)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00439CE0 (0x00439CE0, 34 B)
+// [VERIFIED] sub_00439CE0 = Script::GetNumTextbibleEntriesToLoad (0x00439CE0, 34 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Script command GetNumTextbibleEntriesToLoad: returns how many text bank entries are waiting to load in the given slot, or 0 for a negative slot.
 // ============================================================================
@@ -25702,7 +25702,7 @@ int __cdecl sub_00439CE0(int a1, int a2, int a3)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00439D80 (0x00439D80, 23 B)
+// [VERIFIED] sub_00439D80 = Script::GetCurrentLanguage (0x00439D80, 23 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00024C30 (0x00024C30), which was matched first;
@@ -25723,7 +25723,7 @@ void* __cdecl sub_00439D80(void)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00439DA0 (0x00439DA0, 61 B)
+// [VERIFIED] sub_00439DA0 = Script::TBE_To_Text (0x00439DA0, 61 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Script command TBE_To_Text: reads argument 1 into a 1024-byte buffer (0x23D40), converts it into the 512-byte text at 0x467C20 (0x24B950) and returns that.
 // ============================================================================
@@ -25884,7 +25884,7 @@ void __cdecl sub_00439E20()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00439F10 (0x00439F10, 28 B)
+// [VERIFIED] sub_00439F10 = Script::FESpriteObject_SetCurrentItem (0x00439F10, 28 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 1 external relocation(s) unchecked
 // What it does: Script command: turns argument 2 into a number and calls the method at 0x00438190 on its object with it.
 // ============================================================================
@@ -25909,7 +25909,7 @@ void __cdecl sub_00439F10(Class_00439F10* object, int argc, const char** argv)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00439F30 (0x00439F30, 60 B)
+// [VERIFIED] sub_00439F30 = Script::FETextObject_SetText (0x00439F30, 60 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Script command FETextObject_SetText: hands argument 1, 0 and argument 2 as true / false (false when left out) to slot 39 of the object.
 // ============================================================================
@@ -25982,7 +25982,7 @@ void __cdecl FETextObject_SetText(Object_00439F30* object, int argc, const char*
 }
 
 // ============================================================================
-// [VERIFIED] sub_00439F70 (0x00439F70, 12 B)
+// [VERIFIED] sub_00439F70 = Script::FETextObject_ClearTextItems (0x00439F70, 12 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Script command FETextObject::ClearTextItems; calls virtual slot 43 on the text object.
 // ============================================================================
@@ -26048,7 +26048,7 @@ void __cdecl sub_00439F70(FETextObject* textObj)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00439F80 (0x00439F80, 15 B)
+// [VERIFIED] sub_00439F80 = Script::DestroyScroobyProject (0x00439F80, 15 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00024AA0 (0x00024AA0), which was matched first;
@@ -26525,7 +26525,7 @@ template <> ConcreteClassRep<FETextObject>::ConcreteClassRep(const char* name, i
 }
 
 // ============================================================================
-// [VERIFIED] sub_0043A660 (0x0043A660, 35 B)
+// [VERIFIED] sub_0043A660 = Constructor (0x0043A660, 35 B)
 // By: RRutherrfordd (Founder) | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // sub_0043A660 (PC 0x0043A660, 35 bytes)
@@ -27129,7 +27129,7 @@ int Class_0043BEC0::sub_0043BEC0(float a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_0043BFA0 (0x0043BFA0, 35 B)
+// [VERIFIED] sub_0043BFA0 = Script::Graph_AddKey (0x0043BFA0, 35 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Script command Graph_AddKey: turns its third text argument into a number and hands it to 0x26720 of the object.
 // ============================================================================
@@ -27160,7 +27160,7 @@ void __cdecl Graph_AddKey(Class_0043BEC0* object, int argc, const char** argv)
 }
 
 // ============================================================================
-// [VERIFIED] sub_0043BFD0 (0x0043BFD0, 28 B)
+// [VERIFIED] sub_0043BFD0 = Script::Graph_SetMaxNumKeys (0x0043BFD0, 28 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 1 external relocation(s) unchecked
 // What it does: Script command: turns argument 2 into a number and calls the method at 0x0043BF60 on its object with it.
 // ============================================================================
@@ -27680,7 +27680,7 @@ int __cdecl sub_0043CCA0(int a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_0043CE00 (0x0043CE00, 20 B)
+// [VERIFIED] sub_0043CE00 = OperatorNew (0x0043CE00, 20 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: The game's operator new: allocates memory from the current heap.
 // ============================================================================
@@ -27756,7 +27756,7 @@ void __cdecl sub_0043CE40(int a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_0043CE70 (0x0043CE70, 18 B)
+// [VERIFIED] sub_0043CE70 = OperatorDelete (0x0043CE70, 18 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // verify: python portal/verify.py reports/to_submit/pc_0043CE70.cpp --va 0x0043CE70 --bin pc --match 'sub_0043CE70'
@@ -29116,7 +29116,7 @@ extern "C" void __cdecl sub_004415B0(int obj)
 }
 
 // ============================================================================
-// [VERIFIED] sub_004415E0 (0x004415E0, 11 B)
+// [VERIFIED] sub_004415E0 = Script::CancelNIS (0x004415E0, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00047E50 (0x00047E50), which was matched first;
@@ -29138,7 +29138,7 @@ void __cdecl sub_004415E0(void)
 }
 
 // ============================================================================
-// [VERIFIED] sub_004415F0 (0x004415F0, 35 B)
+// [VERIFIED] sub_004415F0 = Script::DelayNISStart (0x004415F0, 35 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Script command DelayNISStart: turns its text argument into true or false and hands it, with 0, to 0xCBAB0 of the object at the global 0x4870D0.
 // ============================================================================
@@ -29171,7 +29171,7 @@ void __cdecl DelayNISStart(int a1, int argc, const char** argv)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00441620 (0x00441620, 18 B)
+// [VERIFIED] sub_00441620 = Script::NISIsPlaying (0x00441620, 18 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // What it does: Script command NISIsPlaying: returns whether an in-game cutscene (NIS) is playing right now.
 // ============================================================================
@@ -29195,7 +29195,7 @@ int __cdecl sub_00441620(void)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00441640 (0x00441640, 36 B)
+// [VERIFIED] sub_00441640 = Script::CallAnyNISActivate (0x00441640, 36 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Script command CallAnyNISActivate: calls 0xCC760 or 0xCBCC0 of the object in 0x4870D0 by argument 1 as true / false.
 // ============================================================================
@@ -29230,7 +29230,7 @@ void __cdecl CallAnyNISActivate(void* object, int argc, const char** argv)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00441670 (0x00441670, 38 B)
+// [VERIFIED] sub_00441670 = Script::CallAnyNISChangeCounter (0x00441670, 38 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Script command CallAnyNISChangeCounter: adds the number in its text argument to the counter at +0x278 of the object at 0x4870D0 and hands the sum to 0xCBCF0.
 // ============================================================================
@@ -29265,7 +29265,7 @@ void __cdecl CallAnyNISChangeCounter(int a1, int argc, const char** argv)
 }
 
 // ============================================================================
-// [VERIFIED] sub_004416A0 (0x004416A0, 11 B)
+// [VERIFIED] sub_004416A0 = Script::CallAnyNISGetCurrent (0x004416A0, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00047E50 (0x00047E50), which was matched first;
@@ -29287,7 +29287,7 @@ void __cdecl sub_004416A0(void)
 }
 
 // ============================================================================
-// [VERIFIED] sub_004416B0 (0x004416B0, 30 B)
+// [VERIFIED] sub_004416B0 = Script::SetNISEffectOverride (0x004416B0, 30 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Script command SetNISEffectOverride: turns argument 1 into true / false and hands it to 0x253130 of the object 0x253080 gives.
 // ============================================================================
@@ -30527,7 +30527,7 @@ void Class_00443E60::sub_00443E60()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00443E90 (0x00443E90, 139 B)
+// [VERIFIED] sub_00443E90 = Initialize (0x00443E90, 139 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // sub_00443E90: allocates a 16-byte object from pool/heap 3, initialises it,
@@ -31170,7 +31170,7 @@ template <> void ConcreteClassRep<GameGroup>::vfunc_02()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00446370 (0x00446370, 48 B)
+// [VERIFIED] sub_00446370 = Script::GameObject_SetDirection (0x00446370, 48 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Script command GameObject_SetDirection: with an object, turns argument 1 into a vector and hands it to its slot 30.
 // ============================================================================
@@ -31451,7 +31451,7 @@ template <> ConcreteClassRep<GameObject>::ConcreteClassRep(const char* name, int
 }
 
 // ============================================================================
-// [VERIFIED] sub_00446580 (0x00446580, 36 B)
+// [VERIFIED] sub_00446580 = Script::GameSet_Add (0x00446580, 36 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Script command GameSet::Add: looks up the object the script names and adds it to the set; returns false when there is no such object.
 // ============================================================================
@@ -31515,7 +31515,7 @@ bool __cdecl sub_00446580(int a1, int a2, int a3)
 }
 
 // ============================================================================
-// [VERIFIED] sub_004465B0 (0x004465B0, 68 B)
+// [VERIFIED] sub_004465B0 = Script::GameSet_Remove (0x004465B0, 68 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Script command GameSet_Remove: finds a member by number (0x29990) or by name (0x29910); hands it to slot 30 and returns true, else false.
 // ============================================================================
@@ -31590,7 +31590,7 @@ bool __cdecl GameSet_Remove(Class_004465B0* object, int argc, const char** argv)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00446600 (0x00446600, 9 B)
+// [VERIFIED] sub_00446600 = Script::GameSet_Clear (0x00446600, 9 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: A script command's body: calls slot 31 of the object it is given (a tail jump through its vtable).
 // ============================================================================
@@ -31644,7 +31644,7 @@ void __cdecl sub_00446600(Class_002D570* object)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00446610 (0x00446610, 33 B)
+// [VERIFIED] sub_00446610 = Script::GameSet_SetVisible (0x00446610, 33 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Script command GameSet_SetVisible: turns its third text argument into true or false (0x99BC0) and hands it to slot 17 of the object.
 // ============================================================================
@@ -31703,7 +31703,7 @@ extern "C" const void* __cdecl sub_00446640(void)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00446650 (0x00446650, 66 B)
+// [VERIFIED] sub_00446650 = Script::GameSet_Find (0x00446650, 66 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Script command GameSet_Find: finds a member by argument 1 as a number (0x29990) or by name (0x29910) and returns its +0x10, or 0.
 // ============================================================================
@@ -31748,7 +31748,7 @@ int __cdecl GameSet_Find(Class_00446650* object, int argc, const char** argv)
 }
 
 // ============================================================================
-// [VERIFIED] sub_004466A0 (0x004466A0, 9 B)
+// [VERIFIED] sub_004466A0 = Script::GameSet_Size (0x004466A0, 9 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // verify: python portal/verify.py reports/to_submit/pc_004466A0.cpp --va 0x004466A0 --bin pc --match 'sub_004466A0'
@@ -31831,7 +31831,7 @@ template <> ConcreteClassRep<GameSet>::ConcreteClassRep(const char* name, int a2
 }
 
 // ============================================================================
-// [VERIFIED] sub_00446770 (0x00446770, 54 B)
+// [VERIFIED] sub_00446770 = Script::GameSet_GetObject (0x00446770, 54 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Script command GameSet_GetObject: returns +0x10 of the member at the index in argument 1 (0 up to the count at +0x38), or 0.
 // ============================================================================
@@ -31873,7 +31873,7 @@ int __cdecl GameSet_GetObject(Class_00446770* object, int argc, const char** arg
 }
 
 // ============================================================================
-// [VERIFIED] sub_004467B0 (0x004467B0, 50 B)
+// [VERIFIED] sub_004467B0 = Script::GameSet_GetMemberUsingIndex (0x004467B0, 50 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Script command GameSet_GetMemberUsingIndex: returns +0x10 of the member at the index in argument 1 (below the count at +0x38, unsigned), or 0.
 // ============================================================================
@@ -32398,7 +32398,7 @@ void __cdecl sub_00446D20(void)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00446E90 (0x00446E90, 48 B)
+// [VERIFIED] sub_00446E90 = Script::GameObject_SetPosition (0x00446E90, 48 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Script command GameObject_SetPosition: with an object, turns argument 1 into a vector and hands it to its slot 29.
 // ============================================================================
@@ -32904,7 +32904,7 @@ void __cdecl sub_004473E0(int a1, int a2)
 }
 
 // ============================================================================
-// [VERIFIED] sub_004473F0 (0x004473F0, 9 B)
+// [VERIFIED] sub_004473F0 = Script::ScriptObject_Delete (0x004473F0, 9 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000209E0 (0x000209E0), which was matched first;
@@ -32920,7 +32920,7 @@ void __cdecl sub_004473F0(Object* object)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00447400 (0x00447400, 61 B)
+// [VERIFIED] sub_00447400 = Script::ScriptObject_ApplyChanges (0x00447400, 61 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Script command ScriptObject_ApplyChanges: hands argument 1 as true / false (false when left out) to slots 4 and 5 of the object.
 // ============================================================================
@@ -32959,7 +32959,7 @@ void __cdecl ScriptObject_ApplyChanges(Object_00447400* object, int argc, const 
 }
 
 // ============================================================================
-// [VERIFIED] sub_00447440 (0x00447440, 9 B)
+// [VERIFIED] sub_00447440 = Script::ScriptObject_RelinkNamespaces (0x00447440, 9 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000209E0 (0x000209E0), which was matched first;
@@ -32975,7 +32975,7 @@ void __cdecl sub_00447440(Object* object)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00447450 (0x00447450, 29 B)
+// [VERIFIED] sub_00447450 = Script::ScriptObject_IsA (0x00447450, 29 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Script command ScriptObject::IsA: looks the class named by the third argument up (0x767E0) and asks the object (0x2BAA0).
 // ============================================================================
@@ -33011,7 +33011,7 @@ bool __cdecl ScriptObject_IsA(Class_00447450* object, int argc, const char** arg
 }
 
 // ============================================================================
-// [VERIFIED] sub_00447470 (0x00447470, 77 B)
+// [VERIFIED] sub_00447470 = Script::ScriptObject_ExportAttribute (0x00447470, 77 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Script command ScriptObject_ExportAttribute: calls 0x2B570 with argument 1, argument 2 if not empty (else 0) and 3 as true / false (else true).
 // ============================================================================
@@ -33048,7 +33048,7 @@ void __cdecl ScriptObject_ExportAttribute(Class_00444340* object, int argc, cons
 }
 
 // ============================================================================
-// [VERIFIED] sub_004474C0 (0x004474C0, 18 B)
+// [VERIFIED] sub_004474C0 = Script::ScriptObject_SetSubZone (0x004474C0, 18 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Script command SetSubZone: tells the script object which subzone of the city it is in, passing the script's argument to the object's own setter.
 // ============================================================================
@@ -33087,7 +33087,7 @@ void __cdecl sub_004474C0(int a1, int a2, int a3)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00447760 (0x00447760, 35 B)
+// [VERIFIED] sub_00447760 = Script::ScriptObject_SetDataField (0x00447760, 35 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Script command ScriptObject::SetDataField: sets one of the object's named data fields (the name is turned into its key) to the script's value.
 // ============================================================================
@@ -33199,7 +33199,7 @@ void Class_004477B0::sub_004477B0()
 }
 
 // ============================================================================
-// [VERIFIED] sub_004477C0 (0x004477C0, 20 B)
+// [VERIFIED] sub_004477C0 = Script::ScriptObject_GetParentGroup (0x004477C0, 20 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_0002E0D0 (0x0002E0D0), which was matched first;
@@ -33225,7 +33225,7 @@ int __cdecl sub_004477C0(int a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_004477E0 (0x004477E0, 22 B)
+// [VERIFIED] sub_004477E0 = Script::ScriptObject_GetClass (0x004477E0, 22 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Script command GetClass: returns the name of the object's class, read from its class record.
 // ============================================================================
@@ -33706,7 +33706,7 @@ void Class_00447FB0::sub_00447FB0()
 }
 
 // ============================================================================
-// [VERIFIED] sub_004481C0 (0x004481C0, 175 B)
+// [VERIFIED] sub_004481C0 = SetIndexFromName (0x004481C0, 175 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // sub_004481C0: compares the incoming name against six known strings and
@@ -34128,7 +34128,7 @@ bool __cdecl sub_00448440(void)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00448470 (0x00448470, 15 B)
+// [VERIFIED] sub_00448470 = Script::OptionManager_ParseCommandLineInput (0x00448470, 15 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00024AA0 (0x00024AA0), which was matched first;
@@ -34145,7 +34145,7 @@ void __cdecl sub_00448470(int a1, int a2, int a3)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00448480 (0x00448480, 31 B)
+// [VERIFIED] sub_00448480 = Script::OptionManager_GetMemoryMode (0x00448480, 31 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Script command OptionManager_GetMemoryMode: returns one of three texts by the mode at the global 0x474738 (0, 1, anything else).
 // ============================================================================
@@ -34176,7 +34176,7 @@ const char* __cdecl OptionManager_GetMemoryMode()
 }
 
 // ============================================================================
-// [VERIFIED] sub_004484A0 (0x004484A0, 63 B)
+// [VERIFIED] sub_004484A0 = Script::OptionManager_GetInvertStatus (0x004484A0, 63 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Script command OptionManager_GetInvertStatus: returns the flag 0x47451A for "InvertY", the flag 0x47451B for "InvertX", else true.
 // ============================================================================
@@ -35736,7 +35736,7 @@ Class_00456160* Class_00456160::sub_00456160()
 }
 
 // ============================================================================
-// [VERIFIED] sub_004568B0 (0x004568B0, 152 B)
+// [VERIFIED] sub_004568B0 = Script::RoadGraph_ShowHintsToDestination (0x004568B0, 152 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // What it does: Script command RoadGraph ShowHintsToDestination: argument 1 as a vector, 2 as a float, 3 as a flag go to 0x453F50 of what 0x454250 gives.
 // ============================================================================
@@ -35777,7 +35777,7 @@ void __cdecl sub_004568B0(void* object, int argc, const char** argv)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00456950 (0x00456950, 12 B)
+// [VERIFIED] sub_00456950 = Script::RoadGraph_StopHints (0x00456950, 12 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_0003D770 (0x0003D770), which was matched first;
@@ -35799,7 +35799,7 @@ void __cdecl sub_00456950(void)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00456960 (0x00456960, 38 B)
+// [VERIFIED] sub_00456960 = Script::RoadGraph_ShowRaceHUD (0x00456960, 38 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Script command RoadGraph_ShowRaceHUD: turns two race display flags of the road graph manager on or off together, by the script's true or false.
 // ============================================================================
@@ -35830,7 +35830,7 @@ void __cdecl sub_00456960(int a1, int a2, int a3)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00456990 (0x00456990, 31 B)
+// [VERIFIED] sub_00456990 = Script::RoadGraph_SetArrivedAtDestinationCallback (0x00456990, 31 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Script command RoadGraph_SetArrivedAtDestinationCallback: remembers the script function to call when the destination is reached.
 // ============================================================================
@@ -35858,7 +35858,7 @@ void __cdecl sub_00456990(int a1, int a2, int a3)
 }
 
 // ============================================================================
-// [VERIFIED] sub_004569B0 (0x004569B0, 31 B)
+// [VERIFIED] sub_004569B0 = Script::RoadGraph_SetLapCompletedCallback (0x004569B0, 31 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Script command RoadGraph_SetLapCompletedCallback: remembers the script function to call when a lap is completed.
 // ============================================================================
@@ -35886,7 +35886,7 @@ void __cdecl sub_004569B0(int a1, int a2, int a3)
 }
 
 // ============================================================================
-// [VERIFIED] sub_004569D0 (0x004569D0, 78 B)
+// [VERIFIED] sub_004569D0 = Script::RoadGraph_ShowHintsWithPath (0x004569D0, 78 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Script command RoadGraph_ShowHintsWithPath: finds the PathGroup argument 1 names; when found, gives it, 0 and argument 2 as a number to 0x3CA20.
 // ============================================================================
@@ -36140,7 +36140,7 @@ void __cdecl sub_00457150()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00457380 (0x00457380, 5 B)
+// [VERIFIED] sub_00457380 = Script::GetDisplayWidth (0x00457380, 5 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00023D40 (0x00023D40), which was matched first;
@@ -36163,7 +36163,7 @@ void Class_00457380::sub_00457380()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00457390 (0x00457390, 5 B)
+// [VERIFIED] sub_00457390 = Script::GetDisplayHeight (0x00457390, 5 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00023D40 (0x00023D40), which was matched first;
@@ -36186,7 +36186,7 @@ void Class_00457390::sub_00457390()
 }
 
 // ============================================================================
-// [VERIFIED] sub_004573D0 (0x004573D0, 11 B)
+// [VERIFIED] sub_004573D0 = Script::GetMSAA (0x004573D0, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Calls virtual method 29 of the object the global at 0x00831680 points to.
 // ============================================================================
@@ -36240,7 +36240,7 @@ void __cdecl sub_004573D0()
 }
 
 // ============================================================================
-// [VERIFIED] sub_004573E0 (0x004573E0, 11 B)
+// [VERIFIED] sub_004573E0 = Script::GetMaxMSAACaps (0x004573E0, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00047E50 (0x00047E50), which was matched first;
@@ -36262,7 +36262,7 @@ void __cdecl sub_004573E0(void)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00457490 (0x00457490, 11 B)
+// [VERIFIED] sub_00457490 = Script::GetVideoCardLevel (0x00457490, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00047E50 (0x00047E50), which was matched first;
@@ -36284,7 +36284,7 @@ void __cdecl sub_00457490(void)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00457550 (0x00457550, 12 B)
+// [VERIFIED] sub_00457550 = Script::GetDrawDistance (0x00457550, 12 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Returns the draw distance setting (0, 1 or 2) kept at +0x540 of the drawing context.
 // ============================================================================
@@ -36314,7 +36314,7 @@ int __cdecl sub_00457550()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00457560 (0x00457560, 53 B)
+// [VERIFIED] sub_00457560 = Script::SetDrawDistance (0x00457560, 53 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 1 external relocation(s) unchecked
 // What it does: Script command: stores argument 1 as a number as the draw distance setting and writes it to the settings as "DrawDistance" (0x456FD0).
 // ============================================================================
@@ -36349,7 +36349,7 @@ void __cdecl sub_00457560(void* object, int argc, const char** argv)
 }
 
 // ============================================================================
-// [VERIFIED] sub_004575D0 (0x004575D0, 9 B)
+// [VERIFIED] sub_004575D0 = Script::SFXEnabled (0x004575D0, 9 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Returns the byte at +0x3C of the object the global at 0x0083168C points to.
 // ============================================================================
@@ -36376,7 +36376,7 @@ bool __cdecl sub_004575D0()
 }
 
 // ============================================================================
-// [VERIFIED] sub_004575E0 (0x004575E0, 23 B)
+// [VERIFIED] sub_004575E0 = Script::WorldFadeIn_Enable (0x004575E0, 23 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_0003D840 (0x0003D840), which was matched first;
@@ -36390,7 +36390,7 @@ void __cdecl sub_004575E0(int a1, int a2, int* a3)
 }
 
 // ============================================================================
-// [VERIFIED] sub_004576C0 (0x004576C0, 23 B)
+// [VERIFIED] sub_004576C0 = Script::DisplayExteriors_Enable (0x004576C0, 23 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_0003D840 (0x0003D840), which was matched first;
@@ -36404,7 +36404,7 @@ void __cdecl sub_004576C0(int a1, int a2, int* a3)
 }
 
 // ============================================================================
-// [VERIFIED] sub_004576E0 (0x004576E0, 23 B)
+// [VERIFIED] sub_004576E0 = Script::DisplayInteriors_Enable (0x004576E0, 23 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_0003D840 (0x0003D840), which was matched first;
@@ -36418,7 +36418,7 @@ void __cdecl sub_004576E0(int a1, int a2, int* a3)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00457700 (0x00457700, 23 B)
+// [VERIFIED] sub_00457700 = Script::TimeOfDay_Enable (0x00457700, 23 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_0003D840 (0x0003D840), which was matched first;
@@ -36432,7 +36432,7 @@ void __cdecl sub_00457700(int a1, int a2, int* a3)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00457720 (0x00457720, 23 B)
+// [VERIFIED] sub_00457720 = Script::Widescreen_Enable (0x00457720, 23 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_0003D840 (0x0003D840), which was matched first;
@@ -36446,7 +36446,7 @@ void __cdecl sub_00457720(int a1, int a2, int* a3)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00457740 (0x00457740, 5 B)
+// [VERIFIED] sub_00457740 = Script::Widescreen_IsEnabled (0x00457740, 5 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00023D40 (0x00023D40), which was matched first;
@@ -36469,7 +36469,7 @@ void Class_00457740::sub_00457740()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00457750 (0x00457750, 23 B)
+// [VERIFIED] sub_00457750 = Script::HDTV_Enable (0x00457750, 23 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_0003D840 (0x0003D840), which was matched first;
@@ -36483,7 +36483,7 @@ void __cdecl sub_00457750(int a1, int a2, int* a3)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00457770 (0x00457770, 5 B)
+// [VERIFIED] sub_00457770 = Script::HDTV_IsEnabled (0x00457770, 5 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00023D40 (0x00023D40), which was matched first;
@@ -37856,7 +37856,7 @@ void Class_0045B0C0::sub_0045B0C0()
 }
 
 // ============================================================================
-// [VERIFIED] sub_0045B590 (0x0045B590, 723 B)
+// [VERIFIED] sub_0045B590 = DrawRenderLists (0x0045B590, 723 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // sub_0045B590 (PC 0x0045B590)
@@ -41339,7 +41339,7 @@ L_14:
 }
 
 // ============================================================================
-// [VERIFIED] sub_0046B4F0 (0x0046B4F0, 179 B)
+// [VERIFIED] sub_0046B4F0 = MatchesEitherStaticId (0x0046B4F0, 179 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4 | 9 external relocation(s) unchecked
 // ============================================================================
 // sub_0046B4F0: checks whether the object's id (at +8) equals one of two
@@ -44349,7 +44349,7 @@ L_18:
 }
 
 // ============================================================================
-// [VERIFIED] sub_0047B680 (0x0047B680, 125 B)
+// [VERIFIED] sub_0047B680 = Script::LoadResource (0x0047B680, 125 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Script command LoadResource: like LoadScriptResource (default byte 0x8FD90): 0x63A60 gets 0x63A30 of argument 1, 0xCB9A0 of 2, 3, the byte, 0x100.
 // ============================================================================
@@ -44398,7 +44398,7 @@ void __cdecl LoadResource(void* object, int argc, const char** argv)
 }
 
 // ============================================================================
-// [VERIFIED] sub_0047B700 (0x0047B700, 108 B)
+// [VERIFIED] sub_0047B700 = Script::LoadScriptResource (0x0047B700, 108 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Script command LoadScriptResource: hands argument 1, 2 (else 1), 3 (else "default"), a byte from argument 4 (else 0x8FD70) and -1 to 0x64730.
 // ============================================================================
@@ -44443,7 +44443,7 @@ void __cdecl LoadScriptResource(void* object, int argc, const char** argv)
 }
 
 // ============================================================================
-// [VERIFIED] sub_0047B770 (0x0047B770, 57 B)
+// [VERIFIED] sub_0047B770 = Script::IsLoadingComplete (0x0047B770, 57 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Script command IsLoadingComplete: returns what 0x642B0 answers for argument 1 as a number 0..254 (255 when left out or out of range).
 // ============================================================================
@@ -44475,7 +44475,7 @@ bool __cdecl IsLoadingComplete(void* object, int argc, const char** argv)
 }
 
 // ============================================================================
-// [VERIFIED] sub_0047B7B0 (0x0047B7B0, 47 B)
+// [VERIFIED] sub_0047B7B0 = Script::ResourceListCreate (0x0047B7B0, 47 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Script command ResourceListCreate: calls 0x64560 with arguments 1 and 2 and argument 3 as a byte-size number; returns its 16-bit answer.
 // ============================================================================
@@ -44503,7 +44503,7 @@ int __cdecl ResourceListCreate(void* object, int argc, const char** argv)
 }
 
 // ============================================================================
-// [VERIFIED] sub_0047B930 (0x0047B930, 30 B)
+// [VERIFIED] sub_0047B930 = Script::ResourceListAddResource (0x0047B930, 30 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Script command ResourceListAddResource: turns its first text argument into a number and hands it, with the second text, to 0x64870.
 // ============================================================================
@@ -44529,7 +44529,7 @@ void __cdecl ResourceListAddResource(int a1, int argc, const char** argv)
 }
 
 // ============================================================================
-// [VERIFIED] sub_0047B950 (0x0047B950, 24 B)
+// [VERIFIED] sub_0047B950 = Script::ResourceListLoad (0x0047B950, 24 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 1 external relocation(s) unchecked
 // What it does: Script command: turns its first argument into a number and hands it to 0x004801D0.
 // ============================================================================
@@ -44549,7 +44549,7 @@ void __cdecl sub_0047B950(void* object, int argc, const char** argv)
 }
 
 // ============================================================================
-// [VERIFIED] sub_0047B970 (0x0047B970, 24 B)
+// [VERIFIED] sub_0047B970 = Script::ResourceListRemove (0x0047B970, 24 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 1 external relocation(s) unchecked
 // What it does: Script command: turns its first argument into a number and hands it to 0x0047EE40.
 // ============================================================================
@@ -44569,7 +44569,7 @@ void __cdecl sub_0047B970(void* object, int argc, const char** argv)
 }
 
 // ============================================================================
-// [VERIFIED] sub_0047B990 (0x0047B990, 46 B)
+// [VERIFIED] sub_0047B990 = Script::CreateInventory (0x0047B990, 46 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Script command CreateInventory: looks argument 1 up (0x63130) and calls 0x63A00 with it, argument 2 (or the text at 0x3A1808) and 0x100.
 // ============================================================================
@@ -44601,7 +44601,7 @@ void __cdecl CreateInventory(void* object, int argc, const char** argv)
 }
 
 // ============================================================================
-// [VERIFIED] sub_0047B9C0 (0x0047B9C0, 15 B)
+// [VERIFIED] sub_0047B9C0 = Script::DestroyInventory (0x0047B9C0, 15 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00024AA0 (0x00024AA0), which was matched first;
@@ -44618,7 +44618,7 @@ void __cdecl sub_0047B9C0(int a1, int a2, int a3)
 }
 
 // ============================================================================
-// [VERIFIED] sub_0047B9D0 (0x0047B9D0, 31 B)
+// [VERIFIED] sub_0047B9D0 = Script::SetMaximumProcessingTime (0x0047B9D0, 31 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Script command SetMaximumProcessingTime: turns its text argument into a number (0x99E50) and hands it to 0x63CD0.
 // ============================================================================
@@ -44644,7 +44644,7 @@ void __cdecl SetMaximumProcessingTime(int a1, int argc, const char** argv)
 }
 
 // ============================================================================
-// [VERIFIED] sub_0047B9F0 (0x0047B9F0, 31 B)
+// [VERIFIED] sub_0047B9F0 = Script::EnableStartGameLoad (0x0047B9F0, 31 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_006425C0 (PC 0x006425C0), which was matched first;
@@ -44671,7 +44671,7 @@ void __cdecl MGM_SetIgnoreNPCModifier(int a1, int argc, const char** argv)
 }
 
 // ============================================================================
-// [VERIFIED] sub_0047BA10 (0x0047BA10, 19 B)
+// [VERIFIED] sub_0047BA10 = Script::LoadDZoneInCode (0x0047BA10, 19 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00060820 (0x00060820), which was matched first;
@@ -44688,7 +44688,7 @@ void __cdecl sub_0047BA10(int a1, int a2, int a3)
 }
 
 // ============================================================================
-// [VERIFIED] sub_0047BA30 (0x0047BA30, 19 B)
+// [VERIFIED] sub_0047BA30 = Script::LoadAZoneInCode (0x0047BA30, 19 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00060820 (0x00060820), which was matched first;
@@ -44705,7 +44705,7 @@ void __cdecl sub_0047BA30(int a1, int a2, int a3)
 }
 
 // ============================================================================
-// [VERIFIED] sub_0047BA60 (0x0047BA60, 5 B)
+// [VERIFIED] sub_0047BA60 = Script::UnloadAZoneInCode (0x0047BA60, 5 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00023D40 (0x00023D40), which was matched first;
@@ -44728,7 +44728,7 @@ void Class_0047BA60::sub_0047BA60()
 }
 
 // ============================================================================
-// [VERIFIED] sub_0047BA70 (0x0047BA70, 30 B)
+// [VERIFIED] sub_0047BA70 = Script::GetResourceId (0x0047BA70, 30 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Script command GetResourceId: returns the id of the resource the script names, or -1 when there is no such resource.
 // ============================================================================
@@ -44762,7 +44762,7 @@ int __cdecl sub_0047BA70(int a1, int a2, int a3)
 }
 
 // ============================================================================
-// [VERIFIED] sub_0047BA90 (0x0047BA90, 30 B)
+// [VERIFIED] sub_0047BA90 = Script::GetInventoryId (0x0047BA90, 30 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Script command GetInventoryId: returns the id of the inventory item the script names, or -1 when there is no such item.
 // ============================================================================
@@ -47781,7 +47781,7 @@ template <> om::EntityType<SoundDialogueText >::EntityType(int a1, int a2, int a
 }
 
 // ============================================================================
-// [VERIFIED] sub_00482AD0 (0x00482AD0, 1173 B)
+// [VERIFIED] sub_00482AD0 = RegisterEntriesAndHandlers (0x00482AD0, 1173 B)
 // By: RRutherrfordd (Founder) | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 28 external relocation(s) unchecked
 // ============================================================================
 // sub_00482AD0 (PC 0x00482AD0, 1173 bytes)
@@ -50524,7 +50524,7 @@ int __cdecl sub_00487380(void)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00487C50 (0x00487C50, 62 B)
+// [VERIFIED] sub_00487C50 = Script::SaveGameController_EnforceReleaseAssert (0x00487C50, 62 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Script command SaveGameController::EnforceReleaseAssert: reports that the named save object's name is over 13 characters.
 // ============================================================================
@@ -50568,7 +50568,7 @@ void __cdecl SaveGameController_EnforceReleaseAssert(void* context, void* object
 }
 
 // ============================================================================
-// [VERIFIED] sub_00487C90 (0x00487C90, 14 B)
+// [VERIFIED] sub_00487C90 = Script::SaveGameController_ResetRegisteredHandlers (0x00487C90, 14 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // verify: python portal/verify.py reports/to_submit/pc_00487C90.cpp --va 0x00487C90 --bin pc --match 'sub_00487C90'
@@ -50592,7 +50592,7 @@ void __cdecl sub_00487C90(int a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00487CA0 (0x00487CA0, 28 B)
+// [VERIFIED] sub_00487CA0 = Script::SaveGameController_CanWeSave (0x00487CA0, 28 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 1 external relocation(s) unchecked
 // What it does: Script command: turns argument 2 into a number and calls the method at 0x00485140 on its object with it.
 // ============================================================================
@@ -50617,7 +50617,7 @@ void __cdecl sub_00487CA0(Class_00487CA0* object, int argc, const char** argv)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00487CC0 (0x00487CC0, 27 B)
+// [VERIFIED] sub_00487CC0 = Script::SaveGameController_SetMissionStatus (0x00487CC0, 27 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00024DC0 (0x00024DC0), which was matched first;
@@ -51265,7 +51265,7 @@ void __cdecl sub_004883E0(void)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00488400 (0x00488400, 5 B)
+// [VERIFIED] sub_00488400 = Script::GetFileLine (0x00488400, 5 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00023D40 (0x00023D40), which was matched first;
@@ -51753,7 +51753,7 @@ extern "C" Made* __cdecl sub_00489C30(void)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00489E80 (0x00489E80, 43 B)
+// [VERIFIED] sub_00489E80 = Script::RemoveCodeBlock (0x00489E80, 43 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000689A0 (0x000689A0), which was matched first;
@@ -51774,7 +51774,7 @@ void __cdecl sub_00489E80(int a1, int a2, int a3)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00489EB0 (0x00489EB0, 43 B)
+// [VERIFIED] sub_00489EB0 = Script::CodeBlockExists (0x00489EB0, 43 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000689A0 (0x000689A0), which was matched first;
@@ -51795,7 +51795,7 @@ void __cdecl sub_00489EB0(int a1, int a2, int a3)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00489EE0 (0x00489EE0, 38 B)
+// [VERIFIED] sub_00489EE0 = Script::ExecScript (0x00489EE0, 38 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // What it does: Script command ExecScript: runs a script file from the script's first two arguments, with an optional third when the script passes one.
 // ============================================================================
@@ -51827,7 +51827,7 @@ void __cdecl sub_00489EE0(int a1, int a2, int a3)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00489F10 (0x00489F10, 50 B)
+// [VERIFIED] sub_00489F10 = Script::ReExecScript (0x00489F10, 50 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // What it does: Script command ReExecScript: copies argument 1 into a 256-byte buffer and returns what 0x67550 answers for it.
 // ============================================================================
@@ -51856,7 +51856,7 @@ bool __cdecl ReExecScript(void* object, int argc, const char** argv)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00489FE0 (0x00489FE0, 15 B)
+// [VERIFIED] sub_00489FE0 = Script::DelayedEval (0x00489FE0, 15 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00024AA0 (0x00024AA0), which was matched first;
@@ -51873,7 +51873,7 @@ void __cdecl sub_00489FE0(int a1, int a2, int a3)
 }
 
 // ============================================================================
-// [VERIFIED] sub_0048A1F0 (0x0048A1F0, 24 B)
+// [VERIFIED] sub_0048A1F0 = Script::Cancel (0x0048A1F0, 24 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 1 external relocation(s) unchecked
 // What it does: Script command: turns its first argument into a number and hands it to 0x00489820.
 // ============================================================================
@@ -51893,7 +51893,7 @@ void __cdecl sub_0048A1F0(void* object, int argc, const char** argv)
 }
 
 // ============================================================================
-// [VERIFIED] sub_0048A210 (0x0048A210, 24 B)
+// [VERIFIED] sub_0048A210 = Script::IsEventPending (0x0048A210, 24 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 1 external relocation(s) unchecked
 // What it does: Script command: turns its first argument into a number and hands it to 0x004898A0.
 // ============================================================================
@@ -51913,7 +51913,7 @@ void __cdecl sub_0048A210(void* object, int argc, const char** argv)
 }
 
 // ============================================================================
-// [VERIFIED] sub_0048A230 (0x0048A230, 5 B)
+// [VERIFIED] sub_0048A230 = Script::StartMissionStringTable (0x0048A230, 5 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00023D40 (0x00023D40), which was matched first;
@@ -51936,7 +51936,7 @@ void Class_0048A230::sub_0048A230()
 }
 
 // ============================================================================
-// [VERIFIED] sub_0048A240 (0x0048A240, 5 B)
+// [VERIFIED] sub_0048A240 = Script::StopMissionStringTable (0x0048A240, 5 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00023D40 (0x00023D40), which was matched first;
@@ -51959,7 +51959,7 @@ void Class_0048A240::sub_0048A240()
 }
 
 // ============================================================================
-// [VERIFIED] sub_0048A250 (0x0048A250, 5 B)
+// [VERIFIED] sub_0048A250 = Script::ClearMissionStringTable (0x0048A250, 5 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00023D40 (0x00023D40), which was matched first;
@@ -51982,7 +51982,7 @@ void Class_0048A250::sub_0048A250()
 }
 
 // ============================================================================
-// [VERIFIED] sub_0048A260 (0x0048A260, 15 B)
+// [VERIFIED] sub_0048A260 = Script::StartScriptSection (0x0048A260, 15 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00024AA0 (0x00024AA0), which was matched first;
@@ -51999,7 +51999,7 @@ void __cdecl sub_0048A260(int a1, int a2, int a3)
 }
 
 // ============================================================================
-// [VERIFIED] sub_0048A270 (0x0048A270, 5 B)
+// [VERIFIED] sub_0048A270 = Script::StopScriptSection (0x0048A270, 5 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00023D40 (0x00023D40), which was matched first;
@@ -52022,7 +52022,7 @@ void Class_0048A270::sub_0048A270()
 }
 
 // ============================================================================
-// [VERIFIED] sub_0048A280 (0x0048A280, 15 B)
+// [VERIFIED] sub_0048A280 = Script::EndScriptSection (0x0048A280, 15 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00024AA0 (0x00024AA0), which was matched first;
@@ -54156,7 +54156,7 @@ template <> CScript::Function1<int, int >::Function1(void* function) : Registere
 }
 
 // ============================================================================
-// [VERIFIED] sub_00492DA0 (0x00492DA0, 30 B)
+// [VERIFIED] sub_00492DA0 = Script::ltrim (0x00492DA0, 30 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // What it does: Script command ltrim: returns the script's text with the spaces, tabs and line breaks at its start skipped.
 // ============================================================================
@@ -54214,7 +54214,7 @@ void __cdecl sub_00492E80(int a1, int a2, int a3)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00492EA0 (0x00492EA0, 25 B)
+// [VERIFIED] sub_00492EA0 = Script::eval (0x00492EA0, 25 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Script command eval: compiles and runs the script text it is given.
 // ============================================================================
@@ -54238,7 +54238,7 @@ void __cdecl sub_00492EA0(int a1, int a2, int a3)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00492EC0 (0x00492EC0, 23 B)
+// [VERIFIED] sub_00492EC0 = Script::deleteVariables (0x00492EC0, 23 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Script command deleteVariables: removes the global script variables whose names match the pattern the script gives.
 // ============================================================================
@@ -54267,7 +54267,7 @@ void __cdecl sub_00492EC0(int a1, int a2, int a3)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00492FC0 (0x00492FC0, 16 B)
+// [VERIFIED] sub_00492FC0 = Script::GetNewObjectParentGroup (0x00492FC0, 16 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00070E80 (0x00070E80), which was matched first;
@@ -54290,7 +54290,7 @@ int __cdecl sub_00492FC0(void)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00492FD0 (0x00492FD0, 16 B)
+// [VERIFIED] sub_00492FD0 = Script::GetLastRootObject (0x00492FD0, 16 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00070E80 (0x00070E80), which was matched first;
@@ -54313,7 +54313,7 @@ int __cdecl sub_00492FD0(void)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00492FE0 (0x00492FE0, 59 B)
+// [VERIFIED] sub_00492FE0 = Script::strcmp (0x00492FE0, 59 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // What it does: Script command strcmp: compares arguments 1 and 2 (the compiler's own in-line string compare).
 // ============================================================================
@@ -54338,7 +54338,7 @@ int __cdecl strcmp(void* object, int argc, const char** argv)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00493020 (0x00493020, 22 B)
+// [VERIFIED] sub_00493020 = Script::stricmp (0x00493020, 22 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Script command stricmp: compares its two text arguments without regard to case (0x2FDD41) and returns the result.
 // ============================================================================
@@ -54368,7 +54368,7 @@ int __cdecl stricmp(int a1, int argc, const char** argv)
 }
 
 // ============================================================================
-// [VERIFIED] sub_004930A0 (0x004930A0, 28 B)
+// [VERIFIED] sub_004930A0 = Script::strlen (0x004930A0, 28 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // What it does: Script command strlen: returns how many characters the script's text has.
 // ============================================================================
@@ -54401,7 +54401,7 @@ int __cdecl sub_004930A0(int a1, int a2, int a3)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00493C30 (0x00493C30, 57 B)
+// [VERIFIED] sub_00493C30 = Script::expandEscape (0x00493C30, 57 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // What it does: Script command expandEscape: takes a buffer of twice the length of argument 1 plus one (0x694E0), expands the text into it (0x75980), returns it.
 // ============================================================================
@@ -54431,7 +54431,7 @@ const char* __cdecl expandEscape(void* object, int argc, const char** argv)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00493C70 (0x00493C70, 76 B)
+// [VERIFIED] sub_00493C70 = Script::collapseEscape (0x00493C70, 76 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // What it does: Script command collapseEscape: copies argument 1 into a new buffer (0x694E0), collapses its escapes (0x75BB0) and returns it.
 // ============================================================================
@@ -54463,7 +54463,7 @@ const char* __cdecl collapseEscape(void* object, int argc, const char** argv)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00493CC0 (0x00493CC0, 62 B)
+// [VERIFIED] sub_00493CC0 = Script::trace (0x00493CC0, 62 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // What it does: Script command trace: stores argument 1 as true / false at +0x08 of the object in 0x47AAA8 and prints one of two texts (0x6F9C0) by it.
 // ============================================================================
@@ -54504,7 +54504,7 @@ void __cdecl trace(void* object, int argc, const char** argv)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00493D00 (0x00493D00, 24 B)
+// [VERIFIED] sub_00493D00 = Script::setLogMode (0x00493D00, 24 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Script command setLogMode: turns its text argument into a number (0x2FC43E) and hands it to 0x2A9290.
 // ============================================================================
@@ -54899,7 +54899,7 @@ int __cdecl sub_00494580(void)
 }
 
 // ============================================================================
-// [VERIFIED] sub_004947D0 (0x004947D0, 5 B)
+// [VERIFIED] sub_004947D0 = Script::DumpNamespaces (0x004947D0, 5 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00023D40 (0x00023D40), which was matched first;
@@ -54922,7 +54922,7 @@ void Class_004947D0::sub_004947D0()
 }
 
 // ============================================================================
-// [VERIFIED] sub_004949E0 (0x004949E0, 101 B)
+// [VERIFIED] sub_004949E0 = Script::backtrace (0x004949E0, 101 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // What it does: Script command backtrace: adds up the lengths of the names of the script functions now running and gets an empty text buffer that size; it prints nothing.
 // ============================================================================
@@ -56591,7 +56591,7 @@ template <> ConcreteClassRep<WeaponPickupContextProperties>::ConcreteClassRep(co
 }
 
 // ============================================================================
-// [VERIFIED] sub_0049A080 (0x0049A080, 15 B)
+// [VERIFIED] sub_0049A080 = Script::CompositionPlayerInitialize (0x0049A080, 15 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00024AA0 (0x00024AA0), which was matched first;
@@ -56608,7 +56608,7 @@ void __cdecl sub_0049A080(int a1, int a2, int a3)
 }
 
 // ============================================================================
-// [VERIFIED] sub_0049A090 (0x0049A090, 128 B)
+// [VERIFIED] sub_0049A090 = Script::SoundManagerSetOutputMode (0x0049A090, 128 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Script command SoundManagerSetOutputMode: hands 1 for "stereo", 2 for "surround" or 0 for "mono" (argument 1) to 0x2A9290; other text does nothing.
 // ============================================================================
@@ -56648,7 +56648,7 @@ void __cdecl SoundManagerSetOutputMode(void* object, int argc, const char** argv
 }
 
 // ============================================================================
-// [VERIFIED] sub_0049A110 (0x0049A110, 38 B)
+// [VERIFIED] sub_0049A110 = Script::SoundManagerGetOutputMode (0x0049A110, 38 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // What it does: Script command SoundManagerGetOutputMode: returns one of three texts by the mode 0x2D69F0 gives (0, 2, anything else).
 // ============================================================================
@@ -56683,7 +56683,7 @@ const char* __cdecl SoundManagerGetOutputMode(void* object, int argc, const char
 }
 
 // ============================================================================
-// [VERIFIED] sub_0049A140 (0x0049A140, 15 B)
+// [VERIFIED] sub_0049A140 = Script::FeHudRequestMenuSound (0x0049A140, 15 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00024AA0 (0x00024AA0), which was matched first;
@@ -56700,7 +56700,7 @@ void __cdecl sub_0049A140(int a1, int a2, int a3)
 }
 
 // ============================================================================
-// [VERIFIED] sub_0049A150 (0x0049A150, 15 B)
+// [VERIFIED] sub_0049A150 = Script::FeHudRequestHudSound (0x0049A150, 15 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00024AA0 (0x00024AA0), which was matched first;
@@ -56717,7 +56717,7 @@ void __cdecl sub_0049A150(int a1, int a2, int a3)
 }
 
 // ============================================================================
-// [VERIFIED] sub_0049A160 (0x0049A160, 82 B)
+// [VERIFIED] sub_0049A160 = Script::SoundSetFaderValue (0x0049A160, 82 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Script command SoundSetFaderValue: hands the first letter of argument 1 (m, s, d) as 1, 2 or 4 and argument 2 as a float to 0x77840.
 // ============================================================================
@@ -56758,7 +56758,7 @@ void __cdecl SoundSetFaderValue(void* object, int argc, const char** argv)
 }
 
 // ============================================================================
-// [VERIFIED] sub_0049A1C0 (0x0049A1C0, 78 B)
+// [VERIFIED] sub_0049A1C0 = Script::SoundGetFaderValue (0x0049A1C0, 78 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Script command SoundGetFaderValue: turns the first letter of argument 1 (m, s, d) into 1, 2 or 4 and returns what 0x77870 gives for it.
 // ============================================================================
@@ -56798,7 +56798,7 @@ float __cdecl SoundGetFaderValue(void* object, int argc, const char** argv)
 }
 
 // ============================================================================
-// [VERIFIED] sub_0049A210 (0x0049A210, 145 B)
+// [VERIFIED] sub_0049A210 = Script::SoundFadeinMix (0x0049A210, 145 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Script command SoundFadeinMix: hands 0x78800 of argument 1, 2 and 3 as numbers (else 500, 0), a mode from argument 4 (b.. 1, .e.. 2, else 3) and 0 to 0x788D0.
 // ============================================================================
@@ -56848,7 +56848,7 @@ void __cdecl SoundFadeinMix(void* object, int argc, const char** argv)
 }
 
 // ============================================================================
-// [VERIFIED] sub_0049A2B0 (0x0049A2B0, 120 B)
+// [VERIFIED] sub_0049A2B0 = Script::SoundFadeoutMix (0x0049A2B0, 120 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // sub_0049A2B0 (PC) - script command SoundFadeoutMix.
@@ -56883,7 +56883,7 @@ void __cdecl SoundFadeoutMix(void* object, int argc, const char** argv)
 }
 
 // ============================================================================
-// [VERIFIED] sub_0049A3A0 (0x0049A3A0, 42 B)
+// [VERIFIED] sub_0049A3A0 = Script::SoundSetPOIConversationCompleteStatus (0x0049A3A0, 42 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00642520 (PC 0x00642520), which was matched first;
@@ -56915,7 +56915,7 @@ void __cdecl sub_0049A3A0(int a1, int a2, int a3)
 }
 
 // ============================================================================
-// [VERIFIED] sub_0049A3D0 (0x0049A3D0, 24 B)
+// [VERIFIED] sub_0049A3D0 = Script::SoundGetPOIConversationCompleteStatus (0x0049A3D0, 24 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 1 external relocation(s) unchecked
 // What it does: Script command: turns its first argument into a number and hands it to 0x004A2DF0.
 // ============================================================================
@@ -56935,7 +56935,7 @@ void __cdecl sub_0049A3D0(void* object, int argc, const char** argv)
 }
 
 // ============================================================================
-// [VERIFIED] sub_0049A3F0 (0x0049A3F0, 5 B)
+// [VERIFIED] sub_0049A3F0 = Script::SoundGetnConversationsCompleted (0x0049A3F0, 5 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00023D40 (0x00023D40), which was matched first;
@@ -56958,7 +56958,7 @@ void Class_0049A3F0::sub_0049A3F0()
 }
 
 // ============================================================================
-// [VERIFIED] sub_0049A400 (0x0049A400, 5 B)
+// [VERIFIED] sub_0049A400 = Script::SoundTotalConversationsInGame (0x0049A400, 5 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00023D40 (0x00023D40), which was matched first;
@@ -56981,7 +56981,7 @@ void Class_0049A400::sub_0049A400()
 }
 
 // ============================================================================
-// [VERIFIED] sub_0049A410 (0x0049A410, 5 B)
+// [VERIFIED] sub_0049A410 = Script::GlobalSoundStop (0x0049A410, 5 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00023D40 (0x00023D40), which was matched first;
@@ -57004,7 +57004,7 @@ void Class_0049A410::sub_0049A410()
 }
 
 // ============================================================================
-// [VERIFIED] sub_0049A420 (0x0049A420, 5 B)
+// [VERIFIED] sub_0049A420 = Script::GlobalSoundGetCurrentMs (0x0049A420, 5 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00023D40 (0x00023D40), which was matched first;
@@ -57027,7 +57027,7 @@ void Class_0049A420::sub_0049A420()
 }
 
 // ============================================================================
-// [VERIFIED] sub_0049A430 (0x0049A430, 23 B)
+// [VERIFIED] sub_0049A430 = Script::SoundDisableMusic (0x0049A430, 23 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_0003D840 (0x0003D840), which was matched first;
@@ -57041,7 +57041,7 @@ void __cdecl sub_0049A430(int a1, int a2, int* a3)
 }
 
 // ============================================================================
-// [VERIFIED] sub_0049A450 (0x0049A450, 23 B)
+// [VERIFIED] sub_0049A450 = Script::SoundDisableAmbience (0x0049A450, 23 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_0003D840 (0x0003D840), which was matched first;
@@ -57055,7 +57055,7 @@ void __cdecl sub_0049A450(int a1, int a2, int* a3)
 }
 
 // ============================================================================
-// [VERIFIED] sub_0049A470 (0x0049A470, 23 B)
+// [VERIFIED] sub_0049A470 = Script::SoundDisableClips (0x0049A470, 23 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_0003D840 (0x0003D840), which was matched first;
@@ -57069,7 +57069,7 @@ void __cdecl sub_0049A470(int a1, int a2, int* a3)
 }
 
 // ============================================================================
-// [VERIFIED] sub_0049A490 (0x0049A490, 5 B)
+// [VERIFIED] sub_0049A490 = Script::GlobalSoundRequestMusicBase (0x0049A490, 5 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00023D40 (0x00023D40), which was matched first;
@@ -58807,7 +58807,7 @@ void Class_004A17B0::sub_004A17B0()
 }
 
 // ============================================================================
-// [VERIFIED] sub_004A1840 (0x004A1840, 66 B)
+// [VERIFIED] sub_004A1840 = ConstructCopyInPlace (0x004A1840, 66 B)
 // By: RRutherrfordd (Founder) | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 1 external relocation(s) unchecked
 // ============================================================================
 // sub_004A1840 (PC 0x004A1840, 66 bytes)
@@ -60606,7 +60606,7 @@ Class_004ABF60* Class_004ABF60::sub_004ABF60()
 }
 
 // ============================================================================
-// [VERIFIED] sub_004AC0A0 (0x004AC0A0, 16 B)
+// [VERIFIED] sub_004AC0A0 = BaseLookUp::BaseLookUp (0x004AC0A0, 16 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Sets up a look-up record with both of its values at 1.0.
 // ============================================================================
@@ -62950,7 +62950,7 @@ int Class_004B1110::sub_004B1110()
 }
 
 // ============================================================================
-// [VERIFIED] sub_004B1DC0 (0x004B1DC0, 12 B)
+// [VERIFIED] sub_004B1DC0 = Script::SPM_TargetVolumeClear (0x004B1DC0, 12 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_0003D770 (0x0003D770), which was matched first;
@@ -62998,7 +62998,7 @@ void Class_004B3F70::sub_004B3F70()
 }
 
 // ============================================================================
-// [VERIFIED] sub_004B4190 (0x004B4190, 24 B)
+// [VERIFIED] sub_004B4190 = Script::PushStreamerObjectOfInterest (0x004B4190, 24 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 1 external relocation(s) unchecked
 // What it does: Script command: turns its first argument into a number and hands it to 0x004B4FD0.
 // ============================================================================
@@ -63018,7 +63018,7 @@ void __cdecl sub_004B4190(void* object, int argc, const char** argv)
 }
 
 // ============================================================================
-// [VERIFIED] sub_004B41B0 (0x004B41B0, 24 B)
+// [VERIFIED] sub_004B41B0 = Script::PopStreamerObjectOfInterest (0x004B41B0, 24 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 1 external relocation(s) unchecked
 // What it does: Script command: turns its first argument into a number and hands it to 0x004B5040.
 // ============================================================================
@@ -63038,7 +63038,7 @@ void __cdecl sub_004B41B0(void* object, int argc, const char** argv)
 }
 
 // ============================================================================
-// [VERIFIED] sub_004B41D0 (0x004B41D0, 5 B)
+// [VERIFIED] sub_004B41D0 = Script::GetStreamerObjectOfInterest (0x004B41D0, 5 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00023D40 (0x00023D40), which was matched first;
@@ -63061,7 +63061,7 @@ void Class_004B41D0::sub_004B41D0()
 }
 
 // ============================================================================
-// [VERIFIED] sub_004B4240 (0x004B4240, 15 B)
+// [VERIFIED] sub_004B4240 = Script::Slot_Destroy (0x004B4240, 15 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00024AA0 (0x00024AA0), which was matched first;
@@ -63078,7 +63078,7 @@ void __cdecl sub_004B4240(int a1, int a2, int a3)
 }
 
 // ============================================================================
-// [VERIFIED] sub_004B4270 (0x004B4270, 9 B)
+// [VERIFIED] sub_004B4270 = Script::GetCodeOverlayPriority (0x004B4270, 9 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_0008FBF0 (0x0008FBF0), which was matched first;
@@ -63095,7 +63095,7 @@ int __cdecl sub_004B4270(void)
 }
 
 // ============================================================================
-// [VERIFIED] sub_004B4280 (0x004B4280, 9 B)
+// [VERIFIED] sub_004B4280 = Script::GetUIInteractionPriority (0x004B4280, 9 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_0008FBF0 (0x0008FBF0), which was matched first;
@@ -63112,7 +63112,7 @@ int __cdecl sub_004B4280(void)
 }
 
 // ============================================================================
-// [VERIFIED] sub_004B4290 (0x004B4290, 9 B)
+// [VERIFIED] sub_004B4290 = Script::GetMissionCriticalPriority (0x004B4290, 9 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_0008FBF0 (0x0008FBF0), which was matched first;
@@ -63129,7 +63129,7 @@ int __cdecl sub_004B4290(void)
 }
 
 // ============================================================================
-// [VERIFIED] sub_004B42A0 (0x004B42A0, 5 B)
+// [VERIFIED] sub_004B42A0 = Script::GetCurrentSubzone (0x004B42A0, 5 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00023D40 (0x00023D40), which was matched first;
@@ -63152,7 +63152,7 @@ void Class_004B42A0::sub_004B42A0()
 }
 
 // ============================================================================
-// [VERIFIED] sub_004B42C0 (0x004B42C0, 24 B)
+// [VERIFIED] sub_004B42C0 = Script::GetSubzoneName (0x004B42C0, 24 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 1 external relocation(s) unchecked
 // What it does: Script command: turns its first argument into a number and hands it to 0x004B4CC0.
 // ============================================================================
@@ -63172,7 +63172,7 @@ void __cdecl sub_004B42C0(void* object, int argc, const char** argv)
 }
 
 // ============================================================================
-// [VERIFIED] sub_004B42E0 (0x004B42E0, 44 B)
+// [VERIFIED] sub_004B42E0 = Script::AddMemoryHack (0x004B42E0, 44 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // What it does: Script command AddMemoryHack: sets aside one 256-byte block of memory, if it has not already.
 // ============================================================================
@@ -63206,7 +63206,7 @@ void __cdecl sub_004B42E0(void)
 }
 
 // ============================================================================
-// [VERIFIED] sub_004B4310 (0x004B4310, 17 B)
+// [VERIFIED] sub_004B4310 = Script::RemoveMemoryHack (0x004B4310, 17 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_0008FC90 (0x0008FC90), which was matched first;
@@ -64084,7 +64084,7 @@ extern "C" int __fastcall sub_004B68F0(char* value, int unused, int value2)
 }
 
 // ============================================================================
-// [VERIFIED] sub_004B6EE0 (0x004B6EE0, 152 B)
+// [VERIFIED] sub_004B6EE0 = FindEntryByName (0x004B6EE0, 152 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // sub_004B6EE0: looks up an entry by name in the global lists selected by the
@@ -64305,7 +64305,7 @@ int __cdecl sub_004B7E80(int a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_004B81A0 (0x004B81A0, 107 B)
+// [VERIFIED] sub_004B81A0 = CreateAndAppendToList (0x004B81A0, 107 B)
 // By: RRutherrfordd (Founder) | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // sub_004B81A0: allocates a 92-byte object (0x5C on PC; the Xbox build used 88),
@@ -65094,7 +65094,7 @@ void __cdecl sub_004BBC00()
 }
 
 // ============================================================================
-// [VERIFIED] sub_004BBC20 (0x004BBC20, 40 B)
+// [VERIFIED] sub_004BBC20 = Script::SubtitleManager_QueingFMVSubtitles (0x004BBC20, 40 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000CA670 (0x000CA670), which was matched first;
@@ -65116,7 +65116,7 @@ void __cdecl sub_004BBC20(int a1, int a2, int a3)
 }
 
 // ============================================================================
-// [VERIFIED] sub_004BBC50 (0x004BBC50, 224 B)
+// [VERIFIED] sub_004BBC50 = Script::SubtitleManager_LocalisedDialogueEvent (0x004BBC50, 224 B)
 // By: RRutherrfordd (Founder) | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // sub_004BBC50: Script command SubtitleManager_LocalisedDialogueEvent (PC build).
@@ -65204,7 +65204,7 @@ void __cdecl SubtitleManager_LocalisedDialogueEvent(void* object, int argc, cons
 }
 
 // ============================================================================
-// [VERIFIED] sub_004BBD80 (0x004BBD80, 23 B)
+// [VERIFIED] sub_004BBD80 = Script::SubtitleManager_SetIsSubtitleEnabled (0x004BBD80, 23 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_0003D840 (0x0003D840), which was matched first;
@@ -65218,7 +65218,7 @@ void __cdecl sub_004BBD80(int a1, int a2, int* a3)
 }
 
 // ============================================================================
-// [VERIFIED] sub_004BBDB0 (0x004BBDB0, 5 B)
+// [VERIFIED] sub_004BBDB0 = Script::SubtitleManager_ClearDialogueEvents (0x004BBDB0, 5 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00023D40 (0x00023D40), which was matched first;
@@ -66607,7 +66607,7 @@ Class_004BF5B0* Class_004BF5B0::sub_004BF5B0(int a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_004BF610 (0x004BF610, 50 B)
+// [VERIFIED] sub_004BF610 = Script::Floor (0x004BF610, 50 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // What it does: Script command Floor: turns its text argument into a number (0x99E50) and returns it cut down to a whole number.
 // ============================================================================
@@ -66631,7 +66631,7 @@ int __cdecl Floor(int a1, int argc, const char** argv)
 }
 
 // ============================================================================
-// [VERIFIED] sub_004BF6A0 (0x004BF6A0, 81 B)
+// [VERIFIED] sub_004BF6A0 = Script::VectorMultiply (0x004BF6A0, 81 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Script command VectorMultiply: multiplies argument 1 as a vector by argument 2 as a float and returns it as text.
 // ============================================================================
@@ -66668,7 +66668,7 @@ const char* __cdecl VectorMultiply(void* object, int argc, const char** argv)
 }
 
 // ============================================================================
-// [VERIFIED] sub_004BF7A0 (0x004BF7A0, 29 B)
+// [VERIFIED] sub_004BF7A0 = Script::VectorGetX (0x004BF7A0, 29 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Script command VectorGetX: turns its text argument into a vector (0x9A6D0) and returns its first number.
 // ============================================================================
@@ -66701,7 +66701,7 @@ float __cdecl VectorGetX(int a1, int argc, const char** argv)
 }
 
 // ============================================================================
-// [VERIFIED] sub_004BF7C0 (0x004BF7C0, 29 B)
+// [VERIFIED] sub_004BF7C0 = Script::VectorGetZ (0x004BF7C0, 29 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Script command VectorGetZ: turns its text argument into a vector (0x9A6D0) and returns its third number.
 // ============================================================================
@@ -66734,7 +66734,7 @@ float __cdecl VectorGetZ(int a1, int argc, const char** argv)
 }
 
 // ============================================================================
-// [VERIFIED] sub_004BF7E0 (0x004BF7E0, 53 B)
+// [VERIFIED] sub_004BF7E0 = Script::VectorSetX (0x004BF7E0, 53 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Script command VectorSetX: turns argument 1 into a vector, replaces its x with argument 2 as a float and returns it as text.
 // ============================================================================
@@ -66768,7 +66768,7 @@ const char* __cdecl VectorSetX(void* object, int argc, const char** argv)
 }
 
 // ============================================================================
-// [VERIFIED] sub_004BF820 (0x004BF820, 53 B)
+// [VERIFIED] sub_004BF820 = Script::VectorSetY (0x004BF820, 53 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Script command VectorSetY: turns argument 1 into a vector, replaces its y with argument 2 as a float and returns it as text.
 // ============================================================================
@@ -66802,7 +66802,7 @@ const char* __cdecl VectorSetY(void* object, int argc, const char** argv)
 }
 
 // ============================================================================
-// [VERIFIED] sub_004BF860 (0x004BF860, 53 B)
+// [VERIFIED] sub_004BF860 = Script::VectorSetZ (0x004BF860, 53 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Script command VectorSetZ: turns argument 1 into a vector, replaces its z with argument 2 as a float and returns it as text.
 // ============================================================================
@@ -66861,7 +66861,7 @@ float __cdecl VectorDot(Vector_004BF8A0 a, Vector_004BF8A0 b)
 }
 
 // ============================================================================
-// [VERIFIED] sub_004BF960 (0x004BF960, 63 B)
+// [VERIFIED] sub_004BF960 = Script::VectorIsEqual (0x004BF960, 63 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Script command VectorIsEqual: turns arguments 1 and 2 into vectors and returns whether they are equal within 0.00001 (0x2442A0).
 // ============================================================================
@@ -67381,7 +67381,7 @@ void Class_004C04D0::sub_004C04D0(int a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_004C05C0 (0x004C05C0, 80 B)
+// [VERIFIED] sub_004C05C0 = IsNonEmptyNonExcludedName (0x004C05C0, 80 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // sub_004C05C0: returns true when the given name is non-empty and is not equal to
@@ -67654,7 +67654,7 @@ Class_004C16D0* Class_004C16D0::sub_004C16D0()
 }
 
 // ============================================================================
-// [VERIFIED] sub_004C1700 (0x004C1700, 20 B)
+// [VERIFIED] sub_004C1700 = math::Sphere::Sphere (0x004C1700, 20 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Resets a four-number rotation to "no rotation" (0, 0, 0, 1).
 // ============================================================================
@@ -68879,7 +68879,7 @@ Class_004C4ED0* Class_004C4ED0::sub_004C4ED0()
 }
 
 // ============================================================================
-// [VERIFIED] sub_004C4EF0 (0x004C4EF0, 19 B)
+// [VERIFIED] sub_004C4EF0 = tVertexOffsetExpressionMixer::ExpressionCalcCash::ExpressionCalcCash (0x004C4EF0, 19 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_0009E820 (0x0009E820), which was matched first;
@@ -69494,7 +69494,7 @@ BoatLocomotion::~BoatLocomotion()
 }
 
 // ============================================================================
-// [VERIFIED] sub_004C8F10 (0x004C8F10, 14 B)
+// [VERIFIED] sub_004C8F10 = math::Vector2::Clear (0x004C8F10, 14 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Sets both components of a two-component vector to zero.
 // ============================================================================
@@ -76905,7 +76905,7 @@ void Class_004E4D50::sub_004E4D50()
 }
 
 // ============================================================================
-// [VERIFIED] sub_004E4FA0 (0x004E4FA0, 25 B)
+// [VERIFIED] sub_004E4FA0 = sim::SkeletonInfo::JointInfo::JointInfo (0x004E4FA0, 25 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000C0CF0 (0x000C0CF0), which was matched first;
@@ -79773,7 +79773,7 @@ PauseManager::~PauseManager()
 }
 
 // ============================================================================
-// [VERIFIED] sub_004F0780 (0x004F0780, 115 B)
+// [VERIFIED] sub_004F0780 = Class_sub_004F0780::Class_sub_004F0780 (0x004F0780, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 1 external relocation(s) unchecked
 // ============================================================================
 // sub_004F0780 - PC constructor (Xbox counterpart 0x0022C280).
@@ -80669,7 +80669,7 @@ void __cdecl sub_004F1DE0(void)
 }
 
 // ============================================================================
-// [VERIFIED] sub_004F1E60 (0x004F1E60, 35 B)
+// [VERIFIED] sub_004F1E60 = Script::OpeningSequenceMissionLoadComplete (0x004F1E60, 35 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Script command OpeningSequenceMissionLoadComplete: keeps a copy of argument 1 (0x99C30, kind 9) in 0x492008 and sets the flag at 0x492012.
 // ============================================================================
@@ -80702,7 +80702,7 @@ void __cdecl OpeningSequenceMissionLoadComplete(void* object, int argc, const ch
 }
 
 // ============================================================================
-// [VERIFIED] sub_004F1EC0 (0x004F1EC0, 13 B)
+// [VERIFIED] sub_004F1EC0 = Script::UnlockScriptEventMemory (0x004F1EC0, 13 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_001ECCB0 (Proto 0x001ECCB0), which was matched first;
@@ -80728,7 +80728,7 @@ int __cdecl sub_004F1EC0(void)
 }
 
 // ============================================================================
-// [VERIFIED] sub_004F1ED0 (0x004F1ED0, 16 B)
+// [VERIFIED] sub_004F1ED0 = Script::IsScriptedEventMemoryAvailable (0x004F1ED0, 16 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // verify: python portal/verify.py reports/to_submit/pc_004F1ED0.cpp --va 0x004F1ED0 --bin pc --match 'sub_004F1ED0' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
@@ -80935,7 +80935,7 @@ extern "C" void __fastcall sub_004F1F90(char* self, int edx_unused, int a4)
 }
 
 // ============================================================================
-// [VERIFIED] sub_004F26A0 (0x004F26A0, 50 B)
+// [VERIFIED] sub_004F26A0 = Script::LockMemoryForPEG (0x004F26A0, 50 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_001ED370 (Proto 0x001ED370), which was matched first;
@@ -80971,7 +80971,7 @@ L_30:
 }
 
 // ============================================================================
-// [VERIFIED] sub_004F26E0 (0x004F26E0, 50 B)
+// [VERIFIED] sub_004F26E0 = Script::LockMemoryForMiniNIS (0x004F26E0, 50 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_001ED3B0 (Proto 0x001ED3B0), which was matched first;
@@ -81097,7 +81097,7 @@ void __cdecl sub_004F3B80(bool a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_004F40B0 (0x004F40B0, 31 B)
+// [VERIFIED] sub_004F40B0 = Script::RestartOpeningSequence (0x004F40B0, 31 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_006425C0 (PC 0x006425C0), which was matched first;
@@ -81124,7 +81124,7 @@ void __cdecl MGM_SetIgnoreNPCModifier(int a1, int argc, const char** argv)
 }
 
 // ============================================================================
-// [VERIFIED] sub_004F40D0 (0x004F40D0, 93 B)
+// [VERIFIED] sub_004F40D0 = Script::OpeningSequenceTutorialComplete (0x004F40D0, 93 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // What it does: Script command OpeningSequenceTutorialComplete: tells 0x192020 of 0x48C1DC -1, sets three flags (one from argument 1) and may call 0x22F460.
 // ============================================================================
@@ -81308,7 +81308,7 @@ void __cdecl sub_004F4AF0(void)
 }
 
 // ============================================================================
-// [VERIFIED] sub_004F4B90 (0x004F4B90, 29 B)
+// [VERIFIED] sub_004F4B90 = Script::CVM_SetProceduralSpawnerEnabled (0x004F4B90, 29 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_002305E0 (0x002305E0), which was matched first;
@@ -81331,7 +81331,7 @@ void __cdecl sub_004F4B90(int a1, int a2, int a3)
 }
 
 // ============================================================================
-// [VERIFIED] sub_004F4BB0 (0x004F4BB0, 30 B)
+// [VERIFIED] sub_004F4BB0 = Script::CVM_KillAll (0x004F4BB0, 30 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00230600 (0x00230600), which was matched first;
@@ -81360,7 +81360,7 @@ void __cdecl sub_004F4BB0(void)
 }
 
 // ============================================================================
-// [VERIFIED] sub_004F4BD0 (0x004F4BD0, 11 B)
+// [VERIFIED] sub_004F4BD0 = Script::CVM_KillAllTraffic (0x004F4BD0, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00047E50 (0x00047E50), which was matched first;
@@ -81382,7 +81382,7 @@ void __cdecl sub_004F4BD0(void)
 }
 
 // ============================================================================
-// [VERIFIED] sub_004F4BE0 (0x004F4BE0, 53 B)
+// [VERIFIED] sub_004F4BE0 = Script::CVM_KillAllGangMembersAndVehicles (0x004F4BE0, 53 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00230630 (0x00230630), which was matched first;
@@ -81415,7 +81415,7 @@ void __cdecl sub_004F4BE0(void)
 }
 
 // ============================================================================
-// [VERIFIED] sub_004F4C20 (0x004F4C20, 23 B)
+// [VERIFIED] sub_004F4C20 = Script::CVM_SetPirateBoatsEnabled (0x004F4C20, 23 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_0003D840 (0x0003D840), which was matched first;
@@ -81429,7 +81429,7 @@ void __cdecl sub_004F4C20(int a1, int a2, int* a3)
 }
 
 // ============================================================================
-// [VERIFIED] sub_004F4C40 (0x004F4C40, 23 B)
+// [VERIFIED] sub_004F4C40 = Script::CVM_SetPirateHelicoptersEnabled (0x004F4C40, 23 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_0003D840 (0x0003D840), which was matched first;
@@ -81443,7 +81443,7 @@ void __cdecl sub_004F4C40(int a1, int a2, int* a3)
 }
 
 // ============================================================================
-// [VERIFIED] sub_004F4C60 (0x004F4C60, 40 B)
+// [VERIFIED] sub_004F4C60 = Script::CVM_SetPiratesEnabled (0x004F4C60, 40 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_002306B0 (0x002306B0), which was matched first;
@@ -81470,7 +81470,7 @@ void __cdecl sub_004F4C60(int a1, int a2, int a3)
 }
 
 // ============================================================================
-// [VERIFIED] sub_004F4C90 (0x004F4C90, 48 B)
+// [VERIFIED] sub_004F4C90 = Script::CVM_BlackoutWaitForSet (0x004F4C90, 48 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Script command: finds the object named by argument 1 and passes it with argument 2 as a number to the spawn manager.
 // ============================================================================
@@ -81504,7 +81504,7 @@ void __cdecl sub_004F4C90(int a1, int a2, int a3)
 }
 
 // ============================================================================
-// [VERIFIED] sub_004F4CC0 (0x004F4CC0, 14 B)
+// [VERIFIED] sub_004F4CC0 = Script::CVM_KillAllGangMembers (0x004F4CC0, 14 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_001EF190 (Proto 0x001EF190), which was matched first;
@@ -81531,7 +81531,7 @@ void __cdecl sub_004F4CC0(void)
 }
 
 // ============================================================================
-// [VERIFIED] sub_004F4CD0 (0x004F4CD0, 14 B)
+// [VERIFIED] sub_004F4CD0 = Script::CVM_KillAllAmbientCharacters (0x004F4CD0, 14 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00230720 (0x00230720), which was matched first;
@@ -81558,7 +81558,7 @@ void __cdecl sub_004F4CD0(void)
 }
 
 // ============================================================================
-// [VERIFIED] sub_004F4CE0 (0x004F4CE0, 66 B)
+// [VERIFIED] sub_004F4CE0 = Script::CVM_KillAllGangMembersInRange (0x004F4CE0, 66 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Script command CVM_KillAllGangMembersInRange: hands 0x10, argument 1 as a vector and argument 2 as a float to 0x226430 of the object in 0x491EF8.
 // ============================================================================
@@ -81597,7 +81597,7 @@ void __cdecl CVM_KillAllGangMembersInRange(void* object, int argc, const char** 
 }
 
 // ============================================================================
-// [VERIFIED] sub_004F4D30 (0x004F4D30, 14 B)
+// [VERIFIED] sub_004F4D30 = Script::CVM_KillAllDealers (0x004F4D30, 14 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_001EF1A0 (Proto 0x001EF1A0), which was matched first;
@@ -81624,7 +81624,7 @@ void __cdecl sub_004F4D30(void)
 }
 
 // ============================================================================
-// [VERIFIED] sub_004F4D40 (0x004F4D40, 22 B)
+// [VERIFIED] sub_004F4D40 = Script::CVM_SetMainCharacterPackage (0x004F4D40, 22 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00230790 (0x00230790), which was matched first;
@@ -81651,7 +81651,7 @@ void __cdecl sub_004F4D40(int a1, int a2, int a3)
 }
 
 // ============================================================================
-// [VERIFIED] sub_004F4D60 (0x004F4D60, 11 B)
+// [VERIFIED] sub_004F4D60 = Script::CVM_GetMainCharacterPackage (0x004F4D60, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00047E50 (0x00047E50), which was matched first;
@@ -81673,7 +81673,7 @@ void __cdecl sub_004F4D60(void)
 }
 
 // ============================================================================
-// [VERIFIED] sub_004F4D70 (0x004F4D70, 11 B)
+// [VERIFIED] sub_004F4D70 = Script::CVM_IsMainCharacterPackageLoaded (0x004F4D70, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00047E50 (0x00047E50), which was matched first;
@@ -81695,7 +81695,7 @@ void __cdecl sub_004F4D70(void)
 }
 
 // ============================================================================
-// [VERIFIED] sub_004F4DE0 (0x004F4DE0, 33 B)
+// [VERIFIED] sub_004F4DE0 = Script::CVM_SetWaitingForLoad (0x004F4DE0, 33 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Script command CVM_SetWaitingForLoad: turns its text argument into true or false and hands it to 0x1E82F0 of the object at the global 0x48F740.
 // ============================================================================
@@ -81728,7 +81728,7 @@ void __cdecl CVM_SetWaitingForLoad(int a1, int argc, const char** argv)
 }
 
 // ============================================================================
-// [VERIFIED] sub_004F4E10 (0x004F4E10, 35 B)
+// [VERIFIED] sub_004F4E10 = Script::CVM_SetAmbientSpawnObjectsEnabled (0x004F4E10, 35 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Script command CVM_SetAmbientSpawnObjectsEnabled: turns its text argument into true or false and hands 4 and that to 0x225A40 of the object at 0x491EF8.
 // ============================================================================
@@ -81761,7 +81761,7 @@ void __cdecl CVM_SetAmbientSpawnObjectsEnabled(int a1, int argc, const char** ar
 }
 
 // ============================================================================
-// [VERIFIED] sub_004F4E40 (0x004F4E40, 31 B)
+// [VERIFIED] sub_004F4E40 = Script::CVM_SetNISModeCharacterDeleteNotSuspend (0x004F4E40, 31 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00230890 (0x00230890), which was matched first;
@@ -81787,7 +81787,7 @@ void __cdecl sub_004F4E40(int a1, int a2, int a3)
 }
 
 // ============================================================================
-// [VERIFIED] sub_004F4E60 (0x004F4E60, 11 B)
+// [VERIFIED] sub_004F4E60 = Script::TonyEnteredDeathVolume (0x004F4E60, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00047E50 (0x00047E50), which was matched first;
@@ -81809,7 +81809,7 @@ void __cdecl sub_004F4E60(void)
 }
 
 // ============================================================================
-// [VERIFIED] sub_004F4E70 (0x004F4E70, 11 B)
+// [VERIFIED] sub_004F4E70 = Script::IsMainCharacterKilledOrFlaggedForOnKilled (0x004F4E70, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00047E50 (0x00047E50), which was matched first;
@@ -82056,7 +82056,7 @@ template <> CScript::Function0<const char* >::Function0(void* function) : Regist
 }
 
 // ============================================================================
-// [VERIFIED] sub_004F5560 (0x004F5560, 12 B)
+// [VERIFIED] sub_004F5560 = Script::GOM_GetPermanentDataGroup (0x004F5560, 12 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_001EF820 (Proto 0x001EF820), which was matched first;
@@ -82078,7 +82078,7 @@ int __cdecl sub_004F5560(void)
 }
 
 // ============================================================================
-// [VERIFIED] sub_004F5820 (0x004F5820, 13 B)
+// [VERIFIED] sub_004F5820 = Script::IsGameInNormalGameState (0x004F5820, 13 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // verify: python portal/verify.py reports/to_submit/pc_004F5820.cpp --va 0x004F5820 --bin pc --match 'sub_004F5820' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
@@ -82099,7 +82099,7 @@ int __cdecl sub_004F5820(void)
 }
 
 // ============================================================================
-// [VERIFIED] sub_004F5830 (0x004F5830, 20 B)
+// [VERIFIED] sub_004F5830 = Script::SetTonyTeleportCallback (0x004F5830, 20 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_0011CF50 (0x0011CF50), which was matched first;
@@ -82121,7 +82121,7 @@ void __cdecl sub_004F5830(int a1, int a2, int a3)
 }
 
 // ============================================================================
-// [VERIFIED] sub_004F5A90 (0x004F5A90, 12 B)
+// [VERIFIED] sub_004F5A90 = Script::IsTeleporting (0x004F5A90, 12 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00231150 (0x00231150), which was matched first;
@@ -82143,7 +82143,7 @@ bool __cdecl sub_004F5A90(void)
 }
 
 // ============================================================================
-// [VERIFIED] sub_004F5AA0 (0x004F5AA0, 41 B)
+// [VERIFIED] sub_004F5AA0 = Script::AreBoundaryTeleportsDisabled (0x004F5AA0, 41 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // verify: python portal/verify.py reports/to_submit/pc_004F5AA0.cpp --va 0x004F5AA0 --bin pc --match 'sub_004F5AA0' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
@@ -82172,7 +82172,7 @@ L_27:
 }
 
 // ============================================================================
-// [VERIFIED] sub_004F5AE0 (0x004F5AE0, 53 B)
+// [VERIFIED] sub_004F5AE0 = Script::TutorialAddSequence (0x004F5AE0, 53 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Script command TutorialAddSequence: gives argument 1 as a float, the key of argument 2 and argument 3 to 0x233080 of 0x492910.
 // ============================================================================
@@ -82204,7 +82204,7 @@ void __cdecl TutorialAddSequence(void* object, int argc, const char** argv)
 }
 
 // ============================================================================
-// [VERIFIED] sub_004F5B20 (0x004F5B20, 15 B)
+// [VERIFIED] sub_004F5B20 = Script::TutorialManager_IsActive (0x004F5B20, 15 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // verify: python portal/verify.py reports/to_submit/pc_004F5B20.cpp --va 0x004F5B20 --bin pc --match 'sub_004F5B20' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
@@ -87975,7 +87975,7 @@ bool __cdecl sub_00512B60(int a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00512D50 (0x00512D50, 168 B)
+// [VERIFIED] sub_00512D50 = Class_00512D50::ForwardCachedLookupPair (0x00512D50, 168 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4 | 9 external relocation(s) unchecked
 // ============================================================================
 // sub_00512D50: two function-local statics, each initialised once by a lookup
@@ -88957,7 +88957,7 @@ int Class_00517CC0::sub_00517CC0(int a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00517CD0 (0x00517CD0, 10 B)
+// [VERIFIED] sub_00517CD0 = pure3d::d3dShader::SetFilterMode (0x00517CD0, 10 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00191D50 (Proto 0x00191D50), which was matched first;
@@ -88981,7 +88981,7 @@ int Class_00517CD0::sub_00517CD0(int a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00517CE0 (0x00517CE0, 10 B)
+// [VERIFIED] sub_00517CE0 = pure3d::d3dShader::SetShadeMode (0x00517CE0, 10 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00296450 (Proto 0x00296450), which was matched first;
@@ -89852,7 +89852,7 @@ int Class_00518AA0::sub_00518AA0(int a1, int a2)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00518E30 (0x00518E30, 90 B)
+// [VERIFIED] sub_00518E30 = GetInstance (0x00518E30, 90 B)
 // By: RRutherrfordd (Founder) | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4 | 8 external relocation(s) unchecked
 // ============================================================================
 // sub_00518E30 (PC 0x00518E30, 90 bytes)
@@ -91380,7 +91380,7 @@ void Class_0051E390::sub_0051E390()
 }
 
 // ============================================================================
-// [VERIFIED] sub_0051E3A0 (0x0051E3A0, 9 B)
+// [VERIFIED] sub_0051E3A0 = Script::HenchmanManager_GetFollowTony (0x0051E3A0, 9 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_001152F0 (0x001152F0), which was matched first;
@@ -91397,7 +91397,7 @@ bool __cdecl sub_0051E3A0(void)
 }
 
 // ============================================================================
-// [VERIFIED] sub_0051E3B0 (0x0051E3B0, 28 B)
+// [VERIFIED] sub_0051E3B0 = Script::HenchmanManager_SetFollowTony (0x0051E3B0, 28 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00115300 (0x00115300), which was matched first;
@@ -91418,7 +91418,7 @@ void __cdecl sub_0051E3B0(int a1, int a2, int a3)
 }
 
 // ============================================================================
-// [VERIFIED] sub_0051E3D0 (0x0051E3D0, 9 B)
+// [VERIFIED] sub_0051E3D0 = Script::HenchmanManager_GetNumAttackingEnemiesNearby (0x0051E3D0, 9 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00115320 (0x00115320), which was matched first;
@@ -92109,7 +92109,7 @@ bool Class_00522A50::sub_00522A50(bool a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00522A60 (0x00522A60, 23 B)
+// [VERIFIED] sub_00522A60 = Script::SetAIAttacksEnabled (0x00522A60, 23 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_0003D840 (0x0003D840), which was matched first;
@@ -92123,7 +92123,7 @@ void __cdecl sub_00522A60(int a1, int a2, int* a3)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00522B10 (0x00522B10, 18 B)
+// [VERIFIED] sub_00522B10 = Script::AIStimulusTable_DefineDefaultOverrideTables (0x00522B10, 18 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_001199E0 (0x001199E0), which was matched first;
@@ -97077,7 +97077,7 @@ void __cdecl sub_00527D90(Object_00527D90* obj)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00527DB0 (0x00527DB0, 26 B)
+// [VERIFIED] sub_00527DB0 = Script::CoverObject_GetCharacterTargetPosition (0x00527DB0, 26 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_0018BA90 (Proto 0x0018BA90), which was matched first;
@@ -97206,7 +97206,7 @@ template <> ConcreteClassRep<CoverObject>::ConcreteClassRep(const char* name, in
 }
 
 // ============================================================================
-// [VERIFIED] sub_005281B0 (0x005281B0, 34 B)
+// [VERIFIED] sub_005281B0 = Script::NME_SetDefinedTunablesCount (0x005281B0, 34 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Script command NME_SetDefinedTunablesCount: sets how many tunable values the NME manager has, from the script's number.
 // ============================================================================
@@ -97239,7 +97239,7 @@ void __cdecl sub_005281B0(int a1, int a2, int a3)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005281E0 (0x005281E0, 24 B)
+// [VERIFIED] sub_005281E0 = Script::NME_AddDefinedTunables (0x005281E0, 24 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Script command NME_AddDefinedTunables: adds a tunable value to the NME manager, from the script's two arguments.
 // ============================================================================
@@ -97268,7 +97268,7 @@ void __cdecl sub_005281E0(int a1, int a2, int a3)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00528230 (0x00528230, 20 B)
+// [VERIFIED] sub_00528230 = Script::NME_SetWeaponPickerWeights (0x00528230, 20 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_0011CF50 (0x0011CF50), which was matched first;
@@ -97290,7 +97290,7 @@ void __cdecl sub_00528230(int a1, int a2, int a3)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00528250 (0x00528250, 17 B)
+// [VERIFIED] sub_00528250 = Script::PickElementFromWeightedStringList (0x00528250, 17 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_0011CF70 (0x0011CF70), which was matched first;
@@ -97312,7 +97312,7 @@ int __cdecl sub_00528250(int a1, int a2, int a3)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00528270 (0x00528270, 35 B)
+// [VERIFIED] sub_00528270 = Script::NME_SetTunables (0x00528270, 35 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_0011CF90 (0x0011CF90), which was matched first;
@@ -97340,7 +97340,7 @@ void __cdecl sub_00528270(int a1, int a2, int a3)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005282A0 (0x005282A0, 57 B)
+// [VERIFIED] sub_005282A0 = Script::NME_SetWeaponTunables (0x005282A0, 57 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Script command NME_SetWeaponTunables: finds the objects arguments 1 and 2 name and, with both, hands them to 0x113AC0 of the object in 0x489828.
 // ============================================================================
@@ -97379,7 +97379,7 @@ void __cdecl NME_SetWeaponTunables(void* object, int argc, const char** argv)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005282E0 (0x005282E0, 35 B)
+// [VERIFIED] sub_005282E0 = Script::NME_CreateInitialWeapon (0x005282E0, 35 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_0011CF90 (0x0011CF90), which was matched first;
@@ -97407,7 +97407,7 @@ void __cdecl sub_005282E0(int a1, int a2, int a3)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00528310 (0x00528310, 35 B)
+// [VERIFIED] sub_00528310 = Script::TSM_NewTargetSet (0x00528310, 35 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Script command TSM_NewTargetSet: starts a new target set in the target set manager, named by the script's text.
 // ============================================================================
@@ -100666,7 +100666,7 @@ void Class_0053D2A0::sub_0053D2A0()
 }
 
 // ============================================================================
-// [VERIFIED] sub_0053DA10 (0x0053DA10, 204 B)
+// [VERIFIED] sub_0053DA10 = AddItemToCurrentGroup (0x0053DA10, 204 B)
 // By: RRutherrfordd (Founder) | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4 | 4 external relocation(s) unchecked
 // ============================================================================
 // sub_0053DA10 (PC 0x0053DA10, 204 bytes)
@@ -100754,7 +100754,7 @@ void Class_0053DA10::sub_0053DA10(int arg)
 }
 
 // ============================================================================
-// [VERIFIED] sub_0053DAE0 (0x0053DAE0, 197 B)
+// [VERIFIED] sub_0053DAE0 = AllocateNextSlot (0x0053DAE0, 197 B)
 // By: RRutherrfordd (Founder) | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4 | 2 external relocation(s) unchecked
 // ============================================================================
 // sub_0053DAE0 (PC 0x0053DAE0, 197 bytes)
@@ -105180,7 +105180,7 @@ template <> ConcreteClassRep<BoatAIBehaviour>::ConcreteClassRep(const char* name
 }
 
 // ============================================================================
-// [VERIFIED] sub_005582C0 (0x005582C0, 59 B)
+// [VERIFIED] sub_005582C0 = Script::CanCallForBoat (0x005582C0, 59 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Script command CanCallForBoat: turns arguments 1 and 2 into vectors and returns what 0x13C320 answers for them and 1.
 // ============================================================================
@@ -107175,7 +107175,7 @@ extern "C" void __stdcall sub_0055DCE0(int obj, int obj2)
 }
 
 // ============================================================================
-// [VERIFIED] sub_0055E3E0 (0x0055E3E0, 156 B)
+// [VERIFIED] sub_0055E3E0 = LookedUpFloatDiffersFromBothReferences (0x0055E3E0, 156 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4 | 5 external relocation(s) unchecked
 // ============================================================================
 // sub_0055E3E0 (PC 0x0055E3E0, 156 bytes)
@@ -108139,7 +108139,7 @@ extern "C" void __cdecl sub_0056A520(int obj)
 }
 
 // ============================================================================
-// [VERIFIED] sub_0056A550 (0x0056A550, 43 B)
+// [VERIFIED] sub_0056A550 = Script::CameraManager_SetFinishedCallback (0x0056A550, 43 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_0015C550 (0x0015C550), which was matched first;
@@ -108264,7 +108264,7 @@ void __cdecl sub_0056A6E0(void)
 }
 
 // ============================================================================
-// [VERIFIED] sub_0056A750 (0x0056A750, 35 B)
+// [VERIFIED] sub_0056A750 = Script::CameraObject_SetFOVDegrees (0x0056A750, 35 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Script command CameraObject_SetFOVDegrees: turns its third text argument into a number and hands it to 0x1527A0 of the object.
 // ============================================================================
@@ -108295,7 +108295,7 @@ void __cdecl CameraObject_SetFOVDegrees(Class_005616E0* object, int argc, const 
 }
 
 // ============================================================================
-// [VERIFIED] sub_0056A780 (0x0056A780, 44 B)
+// [VERIFIED] sub_0056A780 = Script::CameraObject_SetFacingDirection (0x0056A780, 44 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Script command CameraObject_SetFacingDirection: turns argument 1 into a vector and hands it to slot 43 of the object.
 // ============================================================================
@@ -108374,7 +108374,7 @@ void __cdecl CameraObject_SetFacingDirection(Object_0056A780* object, int argc, 
 }
 
 // ============================================================================
-// [VERIFIED] sub_0056A800 (0x0056A800, 58 B)
+// [VERIFIED] sub_0056A800 = Script::CameraObject_SetActionMap (0x0056A800, 58 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Script command CameraObject::SetActionMap: gives the camera its action map, which the script passes as an object number or an object's name.
 // ============================================================================
@@ -108517,7 +108517,7 @@ template <> SemiConcreteClassRep<CameraObject>::SemiConcreteClassRep(const char*
 }
 
 // ============================================================================
-// [VERIFIED] sub_0056A940 (0x0056A940, 14 B)
+// [VERIFIED] sub_0056A940 = Script::GenericCharacterCamera_ReleaseTarget (0x0056A940, 14 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_0015C840 (0x0015C840), which was matched first;
@@ -108540,7 +108540,7 @@ void __cdecl sub_0056A940(GenericCharacterCamera* camera)
 }
 
 // ============================================================================
-// [VERIFIED] sub_0056A950 (0x0056A950, 14 B)
+// [VERIFIED] sub_0056A950 = Script::GenericCharacterCamera_RecenterCamera (0x0056A950, 14 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_0015C840 (0x0015C840), which was matched first;
@@ -108699,7 +108699,7 @@ void __cdecl sub_0056A960()
 }
 
 // ============================================================================
-// [VERIFIED] sub_0056AFE0 (0x0056AFE0, 54 B)
+// [VERIFIED] sub_0056AFE0 = Script::GenericCharacterCamera_SnapToObject (0x0056AFE0, 54 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_0015CEE0 (0x0015CEE0), which was matched first;
@@ -108769,7 +108769,7 @@ L_32:
 }
 
 // ============================================================================
-// [VERIFIED] sub_0056B020 (0x0056B020, 54 B)
+// [VERIFIED] sub_0056B020 = Script::GenericCharacterCamera_SetActionMap (0x0056B020, 54 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_0015CF20 (0x0015CF20), which was matched first;
@@ -108994,7 +108994,7 @@ template <> ConcreteClassRep<GenericVehicleCamera>::ConcreteClassRep(const char*
 }
 
 // ============================================================================
-// [VERIFIED] sub_0056B2C0 (0x0056B2C0, 9 B)
+// [VERIFIED] sub_0056B2C0 = Script::NISCamera_Clear (0x0056B2C0, 9 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000209E0 (0x000209E0), which was matched first;
@@ -109010,7 +109010,7 @@ void __cdecl sub_0056B2C0(Object* object)
 }
 
 // ============================================================================
-// [VERIFIED] sub_0056B2D0 (0x0056B2D0, 9 B)
+// [VERIFIED] sub_0056B2D0 = Script::NISCamera_Extend (0x0056B2D0, 9 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000209E0 (0x000209E0), which was matched first;
@@ -109026,7 +109026,7 @@ void __cdecl sub_0056B2D0(Object* object)
 }
 
 // ============================================================================
-// [VERIFIED] sub_0056B2E0 (0x0056B2E0, 41 B)
+// [VERIFIED] sub_0056B2E0 = Script::NISCamera_SetCameraPosition (0x0056B2E0, 41 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_001426E0 (Proto 0x001426E0), which was matched first;
@@ -109049,7 +109049,7 @@ extern "C" void __cdecl sub_0056B2E0(int obj, int unused, int obj2)
 }
 
 // ============================================================================
-// [VERIFIED] sub_0056B310 (0x0056B310, 41 B)
+// [VERIFIED] sub_0056B310 = Script::NISCamera_SetTargetPosition (0x0056B310, 41 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_001426E0 (Proto 0x001426E0), which was matched first;
@@ -109072,7 +109072,7 @@ extern "C" void __cdecl sub_0056B310(int obj, int unused, int obj2)
 }
 
 // ============================================================================
-// [VERIFIED] sub_0056B490 (0x0056B490, 79 B)
+// [VERIFIED] sub_0056B490 = Script::NISCamera_FrameTwoPositions (0x0056B490, 79 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Script command NISCamera_FrameTwoPositions: hands its three arguments as floats to 0x15BCE0 of the object.
 // ============================================================================
@@ -109104,7 +109104,7 @@ void __cdecl NISCamera_FrameTwoPositions(Class_00569E10* object, int argc, const
 }
 
 // ============================================================================
-// [VERIFIED] sub_0056B4E0 (0x0056B4E0, 57 B)
+// [VERIFIED] sub_0056B4E0 = Script::NISCamera_SetOrbit (0x0056B4E0, 57 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Script command NISCamera_SetOrbit: hands arguments 1 and 2 as floats to 0x15BE20 of the object.
 // ============================================================================
@@ -109135,7 +109135,7 @@ void __cdecl NISCamera_SetOrbit(Class_00569EE0* object, int argc, const char** a
 }
 
 // ============================================================================
-// [VERIFIED] sub_0056B520 (0x0056B520, 18 B)
+// [VERIFIED] sub_0056B520 = Script::NISCamera_SetCameraAnimation (0x0056B520, 18 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_001199E0 (0x001199E0), which was matched first;
@@ -109155,7 +109155,7 @@ void __cdecl sub_0056B520(int a1, int a2, int a3)
 }
 
 // ============================================================================
-// [VERIFIED] sub_0056B540 (0x0056B540, 115 B)
+// [VERIFIED] sub_0056B540 = Script::NISCamera_SetAnimationParams (0x0056B540, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Script command NISCamera_SetAnimationParams: hands arguments 1 to 4 as floats and 5 as true / false to 0x15A950 of the object.
 // ============================================================================
@@ -109190,7 +109190,7 @@ void __cdecl NISCamera_SetAnimationParams(Class_00568CD0* object, int argc, cons
 }
 
 // ============================================================================
-// [VERIFIED] sub_0056B5C0 (0x0056B5C0, 35 B)
+// [VERIFIED] sub_0056B5C0 = Script::NISCamera_SetCameraFOV (0x0056B5C0, 35 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_0043BFA0 (PC 0x0043BFA0), which was matched first;
@@ -109222,7 +109222,7 @@ void __cdecl Graph_AddKey(Class_005689B0* object, int argc, const char** argv)
 }
 
 // ============================================================================
-// [VERIFIED] sub_0056B5F0 (0x0056B5F0, 9 B)
+// [VERIFIED] sub_0056B5F0 = Script::NISCamera_SelectCamera2 (0x0056B5F0, 9 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000209E0 (0x000209E0), which was matched first;
@@ -109238,7 +109238,7 @@ void __cdecl sub_0056B5F0(Object* object)
 }
 
 // ============================================================================
-// [VERIFIED] sub_0056B600 (0x0056B600, 48 B)
+// [VERIFIED] sub_0056B600 = Script::NISCamera_SetBlend (0x0056B600, 48 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Script command NISCamera_SetBlend: hands argument 1 as a float and argument 2 as a number to 0x15A620 of the object.
 // ============================================================================
@@ -109269,7 +109269,7 @@ void __cdecl NISCamera_SetBlend(Class_00568A10* object, int argc, const char** a
 }
 
 // ============================================================================
-// [VERIFIED] sub_0056B630 (0x0056B630, 35 B)
+// [VERIFIED] sub_0056B630 = Script::NISCamera_SetCollision (0x0056B630, 35 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Script command NISCamera_SetCollision: turns its third text argument into true or false and hands it to 0x15A660 of the object.
 // ============================================================================
@@ -109300,7 +109300,7 @@ void __cdecl NISCamera_SetCollision(Class_00568A40* object, int argc, const char
 }
 
 // ============================================================================
-// [VERIFIED] sub_0056B660 (0x0056B660, 9 B)
+// [VERIFIED] sub_0056B660 = Script::NISCamera_Start (0x0056B660, 9 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000209E0 (0x000209E0), which was matched first;
@@ -110114,7 +110114,7 @@ void Class_0056DA10::sub_0056DA10()
 }
 
 // ============================================================================
-// [VERIFIED] sub_0056DA20 (0x0056DA20, 13 B)
+// [VERIFIED] sub_0056DA20 = Script::AnimationLoaderObject_IsLoaded (0x0056DA20, 13 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // verify: python portal/verify.py reports/to_submit/pc_0056DA20.cpp --va 0x0056DA20 --bin pc --match 'sub_0056DA20' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
@@ -110133,7 +110133,7 @@ int __cdecl sub_0056DA20(int a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_0056DAA0 (0x0056DAA0, 46 B)
+// [VERIFIED] sub_0056DAA0 = Script::PEG_AnimationResourceLoading (0x0056DAA0, 46 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // What it does: Script command PEG_AnimationResourceLoading: true when any entry of the pointer list in 0x48A8AC has a zero byte at +0x24; otherwise false.
 // ============================================================================
@@ -110982,7 +110982,7 @@ int __cdecl sub_0056F950(int a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_0056F970 (0x0056F970, 22 B)
+// [VERIFIED] sub_0056F970 = Script::SetCharacterContextsEnabled (0x0056F970, 22 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_001614C0 (0x001614C0), which was matched first;
@@ -111782,7 +111782,7 @@ int Class_00571640::sub_00571640()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00571650 (0x00571650, 13 B)
+// [VERIFIED] sub_00571650 = pure3d::Image8::SetUsedColours (0x00571650, 13 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00163330 (0x00163330), which was matched first;
@@ -117566,7 +117566,7 @@ Class_0057C640* Class_0057C640::sub_0057C640(int a1, int a2)
 }
 
 // ============================================================================
-// [VERIFIED] sub_0057C6A0 (0x0057C6A0, 22 B)
+// [VERIFIED] sub_0057C6A0 = Script::SetFitnessHenchmen (0x0057C6A0, 22 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_001614C0 (0x001614C0), which was matched first;
@@ -119534,7 +119534,7 @@ void Class_00586BD0::sub_00586BD0()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00586ED0 (0x00586ED0, 35 B)
+// [VERIFIED] sub_00586ED0 = Script::DanceState_EnterDanceVolume (0x00586ED0, 35 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Script command DanceState_EnterDanceVolume: turns its third text argument into true or false and hands it to 0x15FB10 of the object.
 // ============================================================================
@@ -119594,7 +119594,7 @@ void __cdecl sub_00586F00()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00586F70 (0x00586F70, 31 B)
+// [VERIFIED] sub_00586F70 = Script::LaunchTonyTauntFromScript (0x00586F70, 31 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Script command LaunchTonyTauntFromScript: with the player object (0x48A9D8) set, calls 0x15D810 of the object 0x15D970 gives with 0, its +0x1B0 and itself.
 // ============================================================================
@@ -119631,7 +119631,7 @@ void __cdecl LaunchTonyTauntFromScript(void* object, int argc, const char** argv
 }
 
 // ============================================================================
-// [VERIFIED] sub_00586F90 (0x00586F90, 5 B)
+// [VERIFIED] sub_00586F90 = Script::IsSafeToActivateDialog (0x00586F90, 5 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00023D40 (0x00023D40), which was matched first;
@@ -119826,7 +119826,7 @@ void Class_00587160::sub_00587160()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00587170 (0x00587170, 13 B)
+// [VERIFIED] sub_00587170 = sim::FlexJointModifier::SetRestMethod (0x00587170, 13 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Stores one number in an object.
 // ============================================================================
@@ -119856,7 +119856,7 @@ void Class_00587170::sub_00587170(float value)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005871D0 (0x005871D0, 15 B)
+// [VERIFIED] sub_005871D0 = Script::CharacterObject_ClearLastVehicle (0x005871D0, 15 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // verify: python portal/verify.py reports/to_submit/pc_005871D0.cpp --va 0x005871D0 --bin pc --match 'sub_005871D0'
@@ -119876,7 +119876,7 @@ int __cdecl sub_005871D0(int a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005871E0 (0x005871E0, 24 B)
+// [VERIFIED] sub_005871E0 = Script::CharacterObject_BeKickedOutOfCar (0x005871E0, 24 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Script command CharacterObject::BeKickedOutOfCar: asks the character's part at +744 to throw the character out of the car; does nothing without a character.
 // ============================================================================
@@ -119909,7 +119909,7 @@ int __cdecl sub_005871E0(int a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00587200 (0x00587200, 18 B)
+// [VERIFIED] sub_00587200 = Script::CharacterObject_CreateSplash (0x00587200, 18 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00178020 (0x00178020), which was matched first;
@@ -119930,7 +119930,7 @@ bool __cdecl sub_00587200(int a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00587220 (0x00587220, 26 B)
+// [VERIFIED] sub_00587220 = Script::CharacterObject_CreateBloodPool (0x00587220, 26 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00178040 (0x00178040), which was matched first;
@@ -119958,7 +119958,7 @@ bool __cdecl sub_00587220(int a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00587240 (0x00587240, 18 B)
+// [VERIFIED] sub_00587240 = Script::CharacterObject_InitializeOpenDoorTimer (0x00587240, 18 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00178020 (0x00178020), which was matched first;
@@ -119979,7 +119979,7 @@ bool __cdecl sub_00587240(int a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00587260 (0x00587260, 18 B)
+// [VERIFIED] sub_00587260 = Script::CharacterObject_InitializeCloseDoorTimer (0x00587260, 18 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00178020 (0x00178020), which was matched first;
@@ -120000,7 +120000,7 @@ bool __cdecl sub_00587260(int a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00587280 (0x00587280, 9 B)
+// [VERIFIED] sub_00587280 = Script::CharacterObject_GetRemainingVocalMs (0x00587280, 9 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000209E0 (0x000209E0), which was matched first;
@@ -120016,7 +120016,7 @@ void __cdecl sub_00587280(Object* object)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00587290 (0x00587290, 18 B)
+// [VERIFIED] sub_00587290 = Script::CharacterObject_HasSample (0x00587290, 18 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_001199E0 (0x001199E0), which was matched first;
@@ -120036,7 +120036,7 @@ void __cdecl sub_00587290(int a1, int a2, int a3)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00587360 (0x00587360, 35 B)
+// [VERIFIED] sub_00587360 = Script::CharacterObject_SetVisible (0x00587360, 35 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Script command CharacterObject_SetVisible: turns argument 1 into true / false and hands it to slot 17 of the object.
 // ============================================================================
@@ -120083,7 +120083,7 @@ void __cdecl CharacterObject_SetVisible(Object_00587360* object, int argc, const
 }
 
 // ============================================================================
-// [VERIFIED] sub_00587390 (0x00587390, 9 B)
+// [VERIFIED] sub_00587390 = Script::CharacterObject_GetVehicleID (0x00587390, 9 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000209E0 (0x000209E0), which was matched first;
@@ -120099,7 +120099,7 @@ void __cdecl sub_00587390(Object* object)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005873A0 (0x005873A0, 11 B)
+// [VERIFIED] sub_005873A0 = Script::CharacterObject_GetLastVehicleID (0x005873A0, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00178180 (0x00178180), which was matched first;
@@ -120114,7 +120114,7 @@ int __cdecl sub_005873A0(int a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005873B0 (0x005873B0, 11 B)
+// [VERIFIED] sub_005873B0 = Script::CharacterObject_GetOnKilledVehicleID (0x005873B0, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00178190 (0x00178190), which was matched first;
@@ -120129,7 +120129,7 @@ int __cdecl sub_005873B0(int a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005873C0 (0x005873C0, 28 B)
+// [VERIFIED] sub_005873C0 = Script::CharacterObject_EnterVehicleLowLevel (0x005873C0, 28 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 1 external relocation(s) unchecked
 // What it does: Script command: turns argument 2 into a number and calls the method at 0x00575120 on its object with it.
 // ============================================================================
@@ -120154,7 +120154,7 @@ void __cdecl sub_005873C0(Class_005873C0* object, int argc, const char** argv)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005873E0 (0x005873E0, 9 B)
+// [VERIFIED] sub_005873E0 = Script::CharacterObject_IsCharacterInCar (0x005873E0, 9 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000209E0 (0x000209E0), which was matched first;
@@ -120170,7 +120170,7 @@ void __cdecl sub_005873E0(Object* object)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005873F0 (0x005873F0, 9 B)
+// [VERIFIED] sub_005873F0 = Script::CharacterObject_IsCharacterSeatedInVehicle (0x005873F0, 9 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000209E0 (0x000209E0), which was matched first;
@@ -120186,7 +120186,7 @@ void __cdecl sub_005873F0(Object* object)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00587400 (0x00587400, 9 B)
+// [VERIFIED] sub_00587400 = Script::CharacterObject_IsCharacterInBoat (0x00587400, 9 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000209E0 (0x000209E0), which was matched first;
@@ -120202,7 +120202,7 @@ void __cdecl sub_00587400(Object* object)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00587410 (0x00587410, 15 B)
+// [VERIFIED] sub_00587410 = Script::CharacterObject_EndRailShooter (0x00587410, 15 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Script command CharacterObject_EndRailShooter: runs 0x1755C0 on the member at +0x2E8 of the object.
 // ============================================================================
@@ -120235,7 +120235,7 @@ void __cdecl CharacterObject_EndRailShooter(Object_00587410* object, int argc, c
 }
 
 // ============================================================================
-// [VERIFIED] sub_00587420 (0x00587420, 12 B)
+// [VERIFIED] sub_00587420 = Script::CharacterObject_SetWalkingOnLandContext (0x00587420, 12 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00178200 (0x00178200), which was matched first;
@@ -120255,7 +120255,7 @@ void __cdecl sub_00587420(int a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00587430 (0x00587430, 12 B)
+// [VERIFIED] sub_00587430 = Script::CharacterObject_ExitVehicle (0x00587430, 12 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Script command CharacterObject_ExitVehicle: hands the object to 0x161B70 (the count and argument list are not used).
 // ============================================================================
@@ -120279,7 +120279,7 @@ void __cdecl CharacterObject_ExitVehicle(void* character, int argc, const char**
 }
 
 // ============================================================================
-// [VERIFIED] sub_00587440 (0x00587440, 15 B)
+// [VERIFIED] sub_00587440 = Script::CharacterObject_MaxAmmoCode (0x00587440, 15 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Script command CharacterObject_MaxAmmoCode: runs 0x17DA60 on the member at +0x2AC of the object.
 // ============================================================================
@@ -120312,7 +120312,7 @@ void __cdecl CharacterObject_MaxAmmoCode(Object_00587440* object, int argc, cons
 }
 
 // ============================================================================
-// [VERIFIED] sub_00587450 (0x00587450, 27 B)
+// [VERIFIED] sub_00587450 = Script::CharacterObject_InfiniteAmmo (0x00587450, 27 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00178230 (0x00178230), which was matched first;
@@ -120329,7 +120329,7 @@ void __cdecl sub_00587450(int a1, int a2, int a3)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00587470 (0x00587470, 24 B)
+// [VERIFIED] sub_00587470 = Script::CharacterObject_IsMainCharacter (0x00587470, 24 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00178250 (0x00178250), which was matched first;
@@ -120354,7 +120354,7 @@ L_15:
 }
 
 // ============================================================================
-// [VERIFIED] sub_00587490 (0x00587490, 26 B)
+// [VERIFIED] sub_00587490 = Script::CharacterObject_IsCharacterInDangerousVehicleState (0x00587490, 26 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00178270 (0x00178270), which was matched first;
@@ -120379,7 +120379,7 @@ L_17:
 }
 
 // ============================================================================
-// [VERIFIED] sub_005874B0 (0x005874B0, 9 B)
+// [VERIFIED] sub_005874B0 = Script::CharacterObject_GetAnimationPriority (0x005874B0, 9 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000209E0 (0x000209E0), which was matched first;
@@ -120395,7 +120395,7 @@ void __cdecl sub_005874B0(Object* object)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005874C0 (0x005874C0, 9 B)
+// [VERIFIED] sub_005874C0 = Script::CharacterObject_GetAnimationRequestID (0x005874C0, 9 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000209E0 (0x000209E0), which was matched first;
@@ -120411,7 +120411,7 @@ void __cdecl sub_005874C0(Object* object)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00587570 (0x00587570, 93 B)
+// [VERIFIED] sub_00587570 = Script::CharacterObject_AddWeaponTemplateToInventory (0x00587570, 93 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // What it does: Script command CharacterObject_AddWeaponTemplateToInventory: finds argument 1 by name; hands its address, argument 2 as true / false and 0 to 0x164220.
 // ============================================================================
@@ -120452,7 +120452,7 @@ void __cdecl CharacterObject_AddWeaponTemplateToInventory(Class_00572760* object
 }
 
 // ============================================================================
-// [VERIFIED] sub_005875D0 (0x005875D0, 32 B)
+// [VERIFIED] sub_005875D0 = Script::CharacterObject_RemoveWeaponFromInventory (0x005875D0, 32 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Script command CharacterObject::RemoveWeaponFromInventory: takes the weapon whose number the script gives out of the character's inventory, if above 0.
 // ============================================================================
@@ -120486,7 +120486,7 @@ void __cdecl sub_005875D0(int a1, int a2, int a3)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005875F0 (0x005875F0, 9 B)
+// [VERIFIED] sub_005875F0 = Script::CharacterObject_IsInCombat (0x005875F0, 9 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_0008FBF0 (0x0008FBF0), which was matched first;
@@ -120503,7 +120503,7 @@ int __cdecl sub_005875F0(void)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00587600 (0x00587600, 9 B)
+// [VERIFIED] sub_00587600 = Script::CharacterObject_OnDyingFinished (0x00587600, 9 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000209E0 (0x000209E0), which was matched first;
@@ -120519,7 +120519,7 @@ void __cdecl sub_00587600(Object* object)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00587610 (0x00587610, 73 B)
+// [VERIFIED] sub_00587610 = Script::CharacterObject_SetAlertStatus (0x00587610, 73 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Script command CharacterObject_SetAlertStatus: gives argument 1 as a number and 2 as true / false (else false) to 0x168C00; returns alertStatus.
 // ============================================================================
@@ -120558,7 +120558,7 @@ int __cdecl CharacterObject_SetAlertStatus(CharacterObject* object, int argc, co
 }
 
 // ============================================================================
-// [VERIFIED] sub_00587660 (0x00587660, 27 B)
+// [VERIFIED] sub_00587660 = Script::CharacterObject_SetDisabled (0x00587660, 27 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00178440 (0x00178440), which was matched first;
@@ -120575,7 +120575,7 @@ void __cdecl sub_00587660(int a1, int a2, int a3)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00587680 (0x00587680, 35 B)
+// [VERIFIED] sub_00587680 = Script::CharacterObject_SetImmuneToExecution (0x00587680, 35 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Script command CharacterObject_SetImmuneToExecution: turns its third text argument into true or false and hands it to 0x164B90 of the object.
 // ============================================================================
@@ -120606,7 +120606,7 @@ void __cdecl CharacterObject_SetImmuneToExecution(Class_00573130* object, int ar
 }
 
 // ============================================================================
-// [VERIFIED] sub_005876B0 (0x005876B0, 11 B)
+// [VERIFIED] sub_005876B0 = Script::CharacterObject_GetAlertStatus (0x005876B0, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00178490 (0x00178490), which was matched first;
@@ -120621,7 +120621,7 @@ int __cdecl sub_005876B0(int a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005876C0 (0x005876C0, 28 B)
+// [VERIFIED] sub_005876C0 = Script::CharacterObject_AddHealth (0x005876C0, 28 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 1 external relocation(s) unchecked
 // What it does: Script command: turns argument 2 into a number and calls the method at 0x00577650 on its object with it.
 // ============================================================================
@@ -120646,7 +120646,7 @@ void __cdecl sub_005876C0(Class_005876C0* object, int argc, const char** argv)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005876E0 (0x005876E0, 58 B)
+// [VERIFIED] sub_005876E0 = Script::CharacterObject_FireWeapon (0x005876E0, 58 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Script command CharacterObject::FireWeapon: when the character has a weapon in hand, tells that weapon to fire.
 // ============================================================================
@@ -120754,7 +120754,7 @@ L_37:
 }
 
 // ============================================================================
-// [VERIFIED] sub_00587720 (0x00587720, 37 B)
+// [VERIFIED] sub_00587720 = Script::CharacterObject_SetKnockedDown (0x00587720, 37 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Script command CharacterObject_SetKnockedDown: stores whether argument 1 is a non-zero number at +0x165 of the object, when there is one.
 // ============================================================================
@@ -120786,7 +120786,7 @@ void __cdecl CharacterObject_SetKnockedDown(Class_00587720* object, int argc, co
 }
 
 // ============================================================================
-// [VERIFIED] sub_00587750 (0x00587750, 45 B)
+// [VERIFIED] sub_00587750 = Script::CharacterObject_SetCanCounterMeleeAttack (0x00587750, 45 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Script command CharacterObject_SetCanCounterMeleeAttack: hands whether argument 1 is a non-zero number to 0x164290 of the object, when there is one.
 // ============================================================================
@@ -120818,7 +120818,7 @@ void __cdecl CharacterObject_SetCanCounterMeleeAttack(Class_005727D0* object, in
 }
 
 // ============================================================================
-// [VERIFIED] sub_00587780 (0x00587780, 9 B)
+// [VERIFIED] sub_00587780 = Script::CharacterObject_HealthChanged (0x00587780, 9 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000209E0 (0x000209E0), which was matched first;
@@ -120834,7 +120834,7 @@ void __cdecl sub_00587780(Object* object)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00587790 (0x00587790, 112 B)
+// [VERIFIED] sub_00587790 = Script::CharacterObject_KillMe (0x00587790, 112 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 5 external relocation(s) unchecked
 // What it does: Script command CharacterObject KillMe: builds damage information (0x5745C0 with 0), sets its flag +0x30, hands it to 0x578DB0; true.
 // ============================================================================
@@ -120880,7 +120880,7 @@ bool __cdecl sub_00587790(Class_00578DB0* object, int argc, const char** argv)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00587800 (0x00587800, 35 B)
+// [VERIFIED] sub_00587800 = Script::CharacterObject_RequestCellPhoneRing (0x00587800, 35 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Script command CharacterObject_RequestCellPhoneRing: turns its third text argument into true or false and hands it to 0x1640F0 of the object.
 // ============================================================================
@@ -120911,7 +120911,7 @@ void __cdecl CharacterObject_RequestCellPhoneRing(Class_00572630* object, int ar
 }
 
 // ============================================================================
-// [VERIFIED] sub_00587830 (0x00587830, 9 B)
+// [VERIFIED] sub_00587830 = Script::CharacterObject_RequestCellPhoneEnd (0x00587830, 9 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000209E0 (0x000209E0), which was matched first;
@@ -120967,7 +120967,7 @@ void __cdecl sub_005878E0(int a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00587900 (0x00587900, 9 B)
+// [VERIFIED] sub_00587900 = Script::CharacterObject_IsSuppressingTonyDialogue (0x00587900, 9 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000209E0 (0x000209E0), which was matched first;
@@ -120983,7 +120983,7 @@ void __cdecl sub_00587900(Object* object)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00587910 (0x00587910, 9 B)
+// [VERIFIED] sub_00587910 = Script::CharacterObject_IsSniping (0x00587910, 9 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000209E0 (0x000209E0), which was matched first;
@@ -120999,7 +120999,7 @@ void __cdecl sub_00587910(Object* object)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00587920 (0x00587920, 22 B)
+// [VERIFIED] sub_00587920 = Script::CharacterObject_GetCharacterTemplateName (0x00587920, 22 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00178690 (0x00178690), which was matched first;
@@ -121029,7 +121029,7 @@ const char* __cdecl sub_00587920(CharacterObject_00587920* character)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00587940 (0x00587940, 38 B)
+// [VERIFIED] sub_00587940 = Script::CharacterObject_FadeAndDelete (0x00587940, 38 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_001786B0 (0x001786B0), which was matched first;
@@ -121101,7 +121101,7 @@ void __cdecl sub_00587940(int a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00587970 (0x00587970, 46 B)
+// [VERIFIED] sub_00587970 = Script::CharacterObject_UseTargetSet (0x00587970, 46 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: A script command: looks up its second text argument (0x244040) and hands that and the number in its third to 0x164BE0 of the object.
 // ============================================================================
@@ -121130,7 +121130,7 @@ void __cdecl sub_00587970(Class_00573180* object, int argc, int* argv)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005879A0 (0x005879A0, 9 B)
+// [VERIFIED] sub_005879A0 = Script::CharacterObject_RecognizesTony (0x005879A0, 9 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000209E0 (0x000209E0), which was matched first;
@@ -121146,7 +121146,7 @@ void __cdecl sub_005879A0(Object* object)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005879B0 (0x005879B0, 34 B)
+// [VERIFIED] sub_005879B0 = Script::CharacterObject_PlayCarjackCopRadio (0x005879B0, 34 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Script command CharacterObject_PlayCarjackCopRadio: hands argument 1 as a number and argument 2 as text to 0x16C2D0 of the object.
 // ============================================================================
@@ -121176,7 +121176,7 @@ void __cdecl CharacterObject_PlayCarjackCopRadio(Class_0057A940* object, int arg
 }
 
 // ============================================================================
-// [VERIFIED] sub_005879E0 (0x005879E0, 16 B)
+// [VERIFIED] sub_005879E0 = Script::CharacterObject_SetAmbientCollision (0x005879E0, 16 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00178750 (0x00178750), which was matched first;
@@ -121198,7 +121198,7 @@ void __cdecl sub_005879E0(int a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005879F0 (0x005879F0, 16 B)
+// [VERIFIED] sub_005879F0 = Script::CharacterObject_IsWallCoverAvailable (0x005879F0, 16 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00178760 (0x00178760), which was matched first;
@@ -121220,7 +121220,7 @@ int __cdecl sub_005879F0(void)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00587A00 (0x00587A00, 47 B)
+// [VERIFIED] sub_00587A00 = Script::CharacterObject_SetCharacterVisible (0x00587A00, 47 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Script command CharacterObject_SetCharacterVisible: turns argument 1 into true / false and, with an object at +0x1AC, calls its 0xCF520 with 13 and the value.
 // ============================================================================
@@ -121257,7 +121257,7 @@ void __cdecl CharacterObject_SetCharacterVisible(Class_00587A00* object, int arg
 }
 
 // ============================================================================
-// [VERIFIED] sub_00587A30 (0x00587A30, 37 B)
+// [VERIFIED] sub_00587A30 = Script::CharacterObject_SetSpawnUsage (0x00587A30, 37 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Script command CharacterObject::SetSpawnUsage: passes the script's number to the character's own spawn usage setter.
 // ============================================================================
@@ -121347,7 +121347,7 @@ void __cdecl sub_00587A30(int a1, int a2, int a3)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00587A60 (0x00587A60, 27 B)
+// [VERIFIED] sub_00587A60 = Script::CharacterObject_SetIsShoveable (0x00587A60, 27 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00024DC0 (0x00024DC0), which was matched first;
@@ -121369,7 +121369,7 @@ void __cdecl sub_00587A60(int a1, int a2, int a3)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00587A80 (0x00587A80, 26 B)
+// [VERIFIED] sub_00587A80 = Script::CharacterObject_SetOverrideCullDistance (0x00587A80, 26 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Script command CharacterObject_SetOverrideCullDistance: turns its third text argument into a number and hands it to 0x164B50 of the object.
 // ============================================================================
@@ -121399,7 +121399,7 @@ void __cdecl CharacterObject_SetOverrideCullDistance(Class_00573100* object, int
 }
 
 // ============================================================================
-// [VERIFIED] sub_00587AA0 (0x00587AA0, 28 B)
+// [VERIFIED] sub_00587AA0 = Script::CharacterObject_IsWithinTimeOfDayParameters (0x00587AA0, 28 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 1 external relocation(s) unchecked
 // What it does: Script command: turns argument 2 into a number and calls the method at 0x00573480 on its object with it.
 // ============================================================================
@@ -121424,7 +121424,7 @@ void __cdecl sub_00587AA0(Class_00587AA0* object, int argc, const char** argv)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00587AF0 (0x00587AF0, 9 B)
+// [VERIFIED] sub_00587AF0 = Script::CharacterObject_SyncInventoryToAllWeapons (0x00587AF0, 9 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000209E0 (0x000209E0), which was matched first;
@@ -121440,7 +121440,7 @@ void __cdecl sub_00587AF0(Object* object)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00587B00 (0x00587B00, 46 B)
+// [VERIFIED] sub_00587B00 = Script::CharacterObject_SyncAllWeaponsToInventory (0x00587B00, 46 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Script command CharacterObject_SyncAllWeaponsToInventory: calls 0x16C510 of the object with argument 1 as true / false (false when left out).
 // ============================================================================
@@ -122034,7 +122034,7 @@ void Class_00587C60::sub_00587C60()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00588060 (0x00588060, 73 B)
+// [VERIFIED] sub_00588060 = Script::CharacterObject_StartRailShooter (0x00588060, 73 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Script command CharacterObject_StartRailShooter: finds the VehicleObject argument 1 names; gives it and argument 2 as a number to 0x174860 of +0x2E8.
 // ============================================================================
@@ -122088,7 +122088,7 @@ void __cdecl CharacterObject_StartRailShooter(Class_00588060* object, int argc, 
 }
 
 // ============================================================================
-// [VERIFIED] sub_005881D0 (0x005881D0, 67 B)
+// [VERIFIED] sub_005881D0 = Script::CharacterObject_SetActionMap (0x005881D0, 67 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Script command CharacterObject::SetActionMap: gives the character its action map, which the script passes as an object number or an object's name.
 // ============================================================================
@@ -122128,7 +122128,7 @@ void __cdecl sub_005881D0(int a1, int a2, int a3)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00588220 (0x00588220, 117 B)
+// [VERIFIED] sub_00588220 = Script::CharacterObject_SwitchToWeaponType (0x00588220, 117 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4 | 1 external relocation(s) unchecked
 // What it does: Script command CharacterObject_SwitchToWeaponType: argument 1 cast to WeaponTemplate, 2 as true / false and 0 go to 0x166B70; no weapon: 0 to 0x164200.
 // ============================================================================
@@ -122187,7 +122187,7 @@ void __cdecl CharacterObject_SwitchToWeaponType(Class_00575420* object, int argc
 }
 
 // ============================================================================
-// [VERIFIED] sub_005882A0 (0x005882A0, 29 B)
+// [VERIFIED] sub_005882A0 = Script::CharacterObject_GetCurrentWeapon (0x005882A0, 29 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00178EE0 (0x00178EE0), which was matched first;
@@ -122213,7 +122213,7 @@ int __cdecl sub_005882A0(int a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005882C0 (0x005882C0, 20 B)
+// [VERIFIED] sub_005882C0 = Script::CharacterObject_GetCurrentDrawnWeapon (0x005882C0, 20 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_0002E0D0 (0x0002E0D0), which was matched first;
@@ -122239,7 +122239,7 @@ int __cdecl sub_005882C0(int a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005882E0 (0x005882E0, 131 B)
+// [VERIFIED] sub_005882E0 = Script::CharacterObject_ApplyDamage (0x005882E0, 131 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 6 external relocation(s) unchecked
 // What it does: Script command CharacterObject ApplyDamage: damage information (0x5745C0 with 0) with argument 1 as a number at +0x10 goes to 0x578DB0.
 // ============================================================================
@@ -122305,7 +122305,7 @@ int __cdecl sub_00588450(int a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00588470 (0x00588470, 21 B)
+// [VERIFIED] sub_00588470 = Script::CharacterObject_GetCharacterTemplate (0x00588470, 21 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00179050 (0x00179050), which was matched first;
@@ -122326,7 +122326,7 @@ int __cdecl sub_00588470(int a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00588490 (0x00588490, 110 B)
+// [VERIFIED] sub_00588490 = Script::CharacterObject_SpawnPickup (0x00588490, 110 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Script command CharacterObject_SpawnPickup: hands the key of argument 1, 2, 3, 4 as true / false, 5 as a number to 0x169640; returns +0x10 of the result or 0.
 // ============================================================================
@@ -122376,7 +122376,7 @@ int __cdecl CharacterObject_SpawnPickup(Class_00577CC0* object, int argc, const 
 }
 
 // ============================================================================
-// [VERIFIED] sub_00588500 (0x00588500, 57 B)
+// [VERIFIED] sub_00588500 = Script::CharacterObject_SyncWeaponToInventory (0x00588500, 57 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Script command CharacterObject_SyncWeaponToInventory: finds the object argument 1 names; when found, gives it and argument 2 as true / false to 0x164FC0.
 // ============================================================================
@@ -122874,7 +122874,7 @@ void Class_005895B0::sub_005895B0(float value)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005895C0 (0x005895C0, 27 B)
+// [VERIFIED] sub_005895C0 = Script::ScriptCharacter_SetNeedsMissionManagerHooks (0x005895C0, 27 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00179DE0 (0x00179DE0), which was matched first;
@@ -122891,7 +122891,7 @@ void __cdecl sub_005895C0(int a1, int a2, int a3)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005895E0 (0x005895E0, 11 B)
+// [VERIFIED] sub_005895E0 = Script::DWHenchman_IsAIOverriddenByScript (0x005895E0, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00179E00 (0x00179E00), which was matched first;
@@ -123512,7 +123512,7 @@ template <> CScript::Function3<void, ScriptObject*, unsigned int, bool >::Functi
 }
 
 // ============================================================================
-// [VERIFIED] sub_00589FB0 (0x00589FB0, 350 B)
+// [VERIFIED] sub_00589FB0 = RegisterScriptFields (0x00589FB0, 350 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // sub_00589FB0: script field registration (PC build).
@@ -123597,7 +123597,7 @@ void __cdecl sub_00589FB0()
 }
 
 // ============================================================================
-// [VERIFIED] sub_0058A110 (0x0058A110, 225 B)
+// [VERIFIED] sub_0058A110 = RegisterScriptCallbacksAndFields (0x0058A110, 225 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Registers two script callbacks and three script fields:
@@ -123745,7 +123745,7 @@ void __cdecl sub_0058A450(Object* object)
 }
 
 // ============================================================================
-// [VERIFIED] sub_0058A460 (0x0058A460, 28 B)
+// [VERIFIED] sub_0058A460 = Script::InventoryBox_GetCountOfType (0x0058A460, 28 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 1 external relocation(s) unchecked
 // What it does: Script command: turns argument 2 into a number and calls the method at 0x00580350 on its object with it.
 // ============================================================================
@@ -123770,7 +123770,7 @@ void __cdecl sub_0058A460(Class_0058A460* object, int argc, const char** argv)
 }
 
 // ============================================================================
-// [VERIFIED] sub_0058A480 (0x0058A480, 28 B)
+// [VERIFIED] sub_0058A480 = Script::InventoryBox_GetMaxCountOfType (0x0058A480, 28 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 1 external relocation(s) unchecked
 // What it does: Script command: turns argument 2 into a number and calls the method at 0x005801D0 on its object with it.
 // ============================================================================
@@ -123795,7 +123795,7 @@ void __cdecl sub_0058A480(Class_0058A480* object, int argc, const char** argv)
 }
 
 // ============================================================================
-// [VERIFIED] sub_0058A4D0 (0x0058A4D0, 28 B)
+// [VERIFIED] sub_0058A4D0 = Script::InventoryBox_GetWeightOfType (0x0058A4D0, 28 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 1 external relocation(s) unchecked
 // What it does: Script command: turns argument 2 into a number and calls the method at 0x005803A0 on its object with it.
 // ============================================================================
@@ -123820,7 +123820,7 @@ void __cdecl sub_0058A4D0(Class_0058A4D0* object, int argc, const char** argv)
 }
 
 // ============================================================================
-// [VERIFIED] sub_0058A4F0 (0x0058A4F0, 28 B)
+// [VERIFIED] sub_0058A4F0 = Script::InventoryBox_GetWeightCapacity (0x0058A4F0, 28 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 1 external relocation(s) unchecked
 // What it does: Script command: turns argument 2 into a number and calls the method at 0x005801B0 on its object with it.
 // ============================================================================
@@ -123845,7 +123845,7 @@ void __cdecl sub_0058A4F0(Class_0058A4F0* object, int argc, const char** argv)
 }
 
 // ============================================================================
-// [VERIFIED] sub_0058A510 (0x0058A510, 38 B)
+// [VERIFIED] sub_0058A510 = Script::InventoryBox_GetInventoryType (0x0058A510, 38 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Script command InventoryBox::GetInventoryType: returns the id of the inventory box's item type at the position the script gives, or 0 when there is none.
 // ============================================================================
@@ -124072,7 +124072,7 @@ template <> ConcreteClassRep<InventoryBox>::ConcreteClassRep(const char* name, i
 }
 
 // ============================================================================
-// [VERIFIED] sub_0058A950 (0x0058A950, 18 B)
+// [VERIFIED] sub_0058A950 = Script::InventoryOwner_GetCountInInventory (0x0058A950, 18 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_001199E0 (0x001199E0), which was matched first;
@@ -124197,7 +124197,7 @@ void __cdecl sub_0058AA60()
 }
 
 // ============================================================================
-// [VERIFIED] sub_0058ABB0 (0x0058ABB0, 5 B)
+// [VERIFIED] sub_0058ABB0 = Script::RageState_IsRageModeOn (0x0058ABB0, 5 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00023D40 (0x00023D40), which was matched first;
@@ -124220,7 +124220,7 @@ void Class_0058ABB0::sub_0058ABB0()
 }
 
 // ============================================================================
-// [VERIFIED] sub_0058ABC0 (0x0058ABC0, 16 B)
+// [VERIFIED] sub_0058ABC0 = Script::RageState_StartBlindRage (0x0058ABC0, 16 B)
 // By: lemiur | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_0017AC20 (0x0017AC20), which was matched first;
@@ -124248,7 +124248,7 @@ bool __cdecl sub_0058ABC0(Class_00586B40 *object)
 }
 
 // ============================================================================
-// [VERIFIED] sub_0058ABD0 (0x0058ABD0, 16 B)
+// [VERIFIED] sub_0058ABD0 = Script::RageState_EndBlindRage (0x0058ABD0, 16 B)
 // By: lemiur | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_0017AC20 (0x0017AC20), which was matched first;
@@ -126615,7 +126615,7 @@ NISSwapModelAction::~NISSwapModelAction()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00593340 (0x00593340, 25 B)
+// [VERIFIED] sub_00593340 = DamageJointCondition::DamageJointCondition (0x00593340, 25 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000DD160 (0x000DD160), which was matched first;
@@ -126671,7 +126671,7 @@ void Class_00593360::sub_00593360()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00593390 (0x00593390, 18 B)
+// [VERIFIED] sub_00593390 = IsMainCharacterCondition::IsMainCharacterCondition (0x00593390, 18 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217D0 (0x000217D0), which was matched first;
@@ -126724,7 +126724,7 @@ void Class_005933B0::sub_005933B0()
 }
 
 // ============================================================================
-// [VERIFIED] sub_005933C0 (0x005933C0, 18 B)
+// [VERIFIED] sub_005933C0 = IsFemaleCharacterCondition::IsFemaleCharacterCondition (0x005933C0, 18 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217D0 (0x000217D0), which was matched first;
@@ -126777,7 +126777,7 @@ void Class_005933E0::sub_005933E0()
 }
 
 // ============================================================================
-// [VERIFIED] sub_005933F0 (0x005933F0, 25 B)
+// [VERIFIED] sub_005933F0 = WeaponCondition::WeaponCondition (0x005933F0, 25 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000DD160 (0x000DD160), which was matched first;
@@ -126833,7 +126833,7 @@ void Class_00593410::sub_00593410()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00593440 (0x00593440, 25 B)
+// [VERIFIED] sub_00593440 = DamageWeaponCondition::DamageWeaponCondition (0x00593440, 25 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000DD160 (0x000DD160), which was matched first;
@@ -131102,7 +131102,7 @@ void __cdecl sub_00597D40(void)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00597D70 (0x00597D70, 97 B)
+// [VERIFIED] sub_00597D70 = NISStatePropStateTrack::NISStatePropStateTrack (0x00597D70, 97 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 4 external relocation(s) unchecked
 // ============================================================================
 // sub_00597D70 (PC 0x00597D70, 97 bytes)
@@ -132353,7 +132353,7 @@ NISSequenceCueTrack::~NISSequenceCueTrack()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00599280 (0x00599280, 18 B)
+// [VERIFIED] sub_00599280 = NISSequencePlayTrack::NISSequencePlayTrack (0x00599280, 18 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000217D0 (0x000217D0), which was matched first;
@@ -132481,7 +132481,7 @@ void __cdecl sub_005993A0(void)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005993D0 (0x005993D0, 22 B)
+// [VERIFIED] sub_005993D0 = NISDriveWorldStreamerTrack::NISDriveWorldStreamerTrack (0x005993D0, 22 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00185BE0 (0x00185BE0), which was matched first;
@@ -132756,7 +132756,7 @@ bool Class_00599520::sub_00599520(int a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_0059A1F0 (0x0059A1F0, 146 B)
+// [VERIFIED] sub_0059A1F0 = CreateCallbackOnZeroCount (0x0059A1F0, 146 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4 | 1 external relocation(s) unchecked
 // ============================================================================
 // Same machine code as sub_0041BA50 (PC 0x0041BA50), which was matched first;
@@ -132823,7 +132823,7 @@ void __cdecl sub_0059A1F0(void)
 }
 
 // ============================================================================
-// [VERIFIED] sub_0059B6F0 (0x0059B6F0, 146 B)
+// [VERIFIED] sub_0059B6F0 = CreateCallbackOnFirstCall (0x0059B6F0, 146 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4 | 1 external relocation(s) unchecked
 // ============================================================================
 // Same machine code as sub_0041BA50 (PC 0x0041BA50), which was matched first;
@@ -133057,7 +133057,7 @@ L_27:
 }
 
 // ============================================================================
-// [VERIFIED] sub_0059C400 (0x0059C400, 95 B)
+// [VERIFIED] sub_0059C400 = Class_sub_0059C400::Class_sub_0059C400 (0x0059C400, 95 B)
 // By: RRutherrfordd (Founder) | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 3 external relocation(s) unchecked
 // ============================================================================
 // sub_0059C400 (PC 0x0059C400, 95 bytes)
@@ -133426,7 +133426,7 @@ template <> ConcreteClassRep<FireTemplate>::ConcreteClassRep(const char* name, i
 }
 
 // ============================================================================
-// [VERIFIED] sub_0059CDD0 (0x0059CDD0, 95 B)
+// [VERIFIED] sub_0059CDD0 = CompareHandTotalsAndSetResult (0x0059CDD0, 95 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // sub_0059CDD0: compares two hand totals and stores the outcome:
@@ -137848,7 +137848,7 @@ SatPhoneWeaponHUD::~SatPhoneWeaponHUD()
 }
 
 // ============================================================================
-// [VERIFIED] sub_005BF5B0 (0x005BF5B0, 28 B)
+// [VERIFIED] sub_005BF5B0 = Script::BlackjackHUD_Input (0x005BF5B0, 28 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 1 external relocation(s) unchecked
 // What it does: Script command: turns argument 2 into a number and calls the method at 0x0059E230 on its object with it.
 // ============================================================================
@@ -137937,7 +137937,7 @@ template <> ConcreteClassRep<BlackjackHUD>::ConcreteClassRep(const char* name, i
 }
 
 // ============================================================================
-// [VERIFIED] sub_005BF6B0 (0x005BF6B0, 9 B)
+// [VERIFIED] sub_005BF6B0 = Script::ExoticsHUD2_RefreshCashAndDetails (0x005BF6B0, 9 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000209E0 (0x000209E0), which was matched first;
@@ -138017,7 +138017,7 @@ template <> ConcreteClassRep<ExoticsHUD2>::ConcreteClassRep(const char* name, in
 }
 
 // ============================================================================
-// [VERIFIED] sub_005BF8B0 (0x005BF8B0, 28 B)
+// [VERIFIED] sub_005BF8B0 = Script::FightBettingHUD_Input (0x005BF8B0, 28 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 1 external relocation(s) unchecked
 // What it does: Script command: turns argument 2 into a number and calls the method at 0x005A0C70 on its object with it.
 // ============================================================================
@@ -138042,7 +138042,7 @@ void __cdecl sub_005BF8B0(Class_005BF8B0* object, int argc, const char** argv)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005BF8D0 (0x005BF8D0, 28 B)
+// [VERIFIED] sub_005BF8D0 = Script::FightBettingHUD_Winner (0x005BF8D0, 28 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 1 external relocation(s) unchecked
 // What it does: Script command: turns argument 2 into a number and calls the method at 0x005A0AB0 on its object with it.
 // ============================================================================
@@ -138067,7 +138067,7 @@ void __cdecl sub_005BF8D0(Class_005BF8D0* object, int argc, const char** argv)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005BF8F0 (0x005BF8F0, 28 B)
+// [VERIFIED] sub_005BF8F0 = Script::FightBettingHUD_SetFightType (0x005BF8F0, 28 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 1 external relocation(s) unchecked
 // What it does: Script command: turns argument 2 into a number and calls the method at 0x005A13F0 on its object with it.
 // ============================================================================
@@ -138156,7 +138156,7 @@ template <> ConcreteClassRep<FightBettingHUD>::ConcreteClassRep(const char* name
 }
 
 // ============================================================================
-// [VERIFIED] sub_005BF9F0 (0x005BF9F0, 28 B)
+// [VERIFIED] sub_005BF9F0 = Script::GameOverHUD_Input (0x005BF9F0, 28 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 1 external relocation(s) unchecked
 // What it does: Script command: turns argument 2 into a number and calls the method at 0x005A1700 on its object with it.
 // ============================================================================
@@ -138245,7 +138245,7 @@ template <> ConcreteClassRep<GameOverHUD>::ConcreteClassRep(const char* name, in
 }
 
 // ============================================================================
-// [VERIFIED] sub_005BFAF0 (0x005BFAF0, 37 B)
+// [VERIFIED] sub_005BFAF0 = Script::StreetWeaponHUD_Input (0x005BFAF0, 37 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Script command: turns argument 2 into a number and passes it to its object's virtual slot 63.
 // ============================================================================
@@ -138593,7 +138593,7 @@ template <> ConcreteClassRep<SatPhoneWeaponHUD>::ConcreteClassRep(const char* na
 }
 
 // ============================================================================
-// [VERIFIED] sub_005BFEA0 (0x005BFEA0, 13 B)
+// [VERIFIED] sub_005BFEA0 = Script::HUDElement2_IsActive (0x005BFEA0, 13 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Script command HUDElement2::IsActive: returns bit 3 of the flags byte at +0x60 of the element it is given.
 // ============================================================================
@@ -138624,7 +138624,7 @@ bool __cdecl HUDElement2_IsActive(Class_005BFEA0* element)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005BFEB0 (0x005BFEB0, 90 B)
+// [VERIFIED] sub_005BFEB0 = Script::HUDElement2_SetActivated (0x005BFEB0, 90 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Script command HUDElement2_SetActivated: returns slot 36 of the object for argument 1 and argument 2 as true / false (2 is true when left out).
 // ============================================================================
@@ -138756,7 +138756,7 @@ template <> ConcreteClassRep<HUDElement2>::ConcreteClassRep(const char* name, in
 }
 
 // ============================================================================
-// [VERIFIED] sub_005C0020 (0x005C0020, 9 B)
+// [VERIFIED] sub_005C0020 = Script::LaunderCashHUD_Confirm (0x005C0020, 9 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000209E0 (0x000209E0), which was matched first;
@@ -138772,7 +138772,7 @@ void __cdecl sub_005C0020(Object* object)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005C0110 (0x005C0110, 11 B)
+// [VERIFIED] sub_005C0110 = Script::HUD_Create (0x005C0110, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00047E50 (0x00047E50), which was matched first;
@@ -138794,7 +138794,7 @@ void __cdecl sub_005C0110(void)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005C0120 (0x005C0120, 14 B)
+// [VERIFIED] sub_005C0120 = Script::HUD_Destroy (0x005C0120, 14 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_001BD460 (0x001BD460), which was matched first;
@@ -138821,7 +138821,7 @@ void __cdecl sub_005C0120(void)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005C0130 (0x005C0130, 11 B)
+// [VERIFIED] sub_005C0130 = Script::HUD_CreatePermanent (0x005C0130, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00047E50 (0x00047E50), which was matched first;
@@ -138843,7 +138843,7 @@ void __cdecl sub_005C0130(void)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005C0140 (0x005C0140, 11 B)
+// [VERIFIED] sub_005C0140 = Script::HUD_DestroyPermanent (0x005C0140, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00047E50 (0x00047E50), which was matched first;
@@ -138865,7 +138865,7 @@ void __cdecl sub_005C0140(void)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005C0150 (0x005C0150, 11 B)
+// [VERIFIED] sub_005C0150 = Script::HUDIsCreated (0x005C0150, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Script command HUDIsCreated: returns bit 0 of the flags byte at +0x58 of the HUD (global 0x48C23C).
 // ============================================================================
@@ -138895,7 +138895,7 @@ bool __cdecl HUDIsCreated()
 }
 
 // ============================================================================
-// [VERIFIED] sub_005C0230 (0x005C0230, 84 B)
+// [VERIFIED] sub_005C0230 = Script::HUD_Show (0x005C0230, 84 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Script command HUD_Show: calls 0x1967F0 of 0x48C23C: for "MissionOver" only if 0x195E90 agrees; for other text also 0x195B40(1, 0, 0, 0, 0).
 // ============================================================================
@@ -138938,7 +138938,7 @@ void __cdecl HUD_Show(void* object, int argc, const char** argv)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005C0290 (0x005C0290, 11 B)
+// [VERIFIED] sub_005C0290 = Script::HUD_Reset (0x005C0290, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00047E50 (0x00047E50), which was matched first;
@@ -138960,7 +138960,7 @@ void __cdecl sub_005C0290(void)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005C02A0 (0x005C02A0, 47 B)
+// [VERIFIED] sub_005C02A0 = Script::HUDSetElementEnabled (0x005C02A0, 47 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // verify: python portal/verify.py reports/to_submit/pc_005C02A0.cpp --va 0x005C02A0 --bin pc --match 'sub_005C02A0'
@@ -138994,7 +138994,7 @@ void __cdecl sub_005C02A0(int a1, int a2, int a3)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005C02D0 (0x005C02D0, 20 B)
+// [VERIFIED] sub_005C02D0 = Script::IsModalActive (0x005C02D0, 20 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Script command IsModalActive: 1 when either of the one-bit flags 6 and 7 in the byte at +0x58 of the HUD (global 0x48C23C) is set, otherwise 0.
 // ============================================================================
@@ -139029,7 +139029,7 @@ int __cdecl IsModalActive()
 }
 
 // ============================================================================
-// [VERIFIED] sub_005C02F0 (0x005C02F0, 11 B)
+// [VERIFIED] sub_005C02F0 = Script::HUD_IsGamePaused (0x005C02F0, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00047E50 (0x00047E50), which was matched first;
@@ -139051,7 +139051,7 @@ void __cdecl sub_005C02F0(void)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005C0300 (0x005C0300, 23 B)
+// [VERIFIED] sub_005C0300 = Script::HUD_ToggleHUD (0x005C0300, 23 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // What it does: Script command HUD_ToggleHUD: calls 0x1956C0 of the HUD (0x48C23C) with the opposite of its flag (bit 6 at +0x59).
 // ============================================================================
@@ -139083,7 +139083,7 @@ void __cdecl HUD_ToggleHUD(void* object, int argc, const char** argv)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005C0320 (0x005C0320, 14 B)
+// [VERIFIED] sub_005C0320 = Script::HUD_IsForcedDisabled (0x005C0320, 14 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Script command HUD::IsForcedDisabled: returns bit 6 of the flags byte at +0x59 of the object the global 0x48C23C points to.
 // ============================================================================
@@ -139119,7 +139119,7 @@ bool __cdecl HUD_IsForcedDisabled()
 }
 
 // ============================================================================
-// [VERIFIED] sub_005C0330 (0x005C0330, 74 B)
+// [VERIFIED] sub_005C0330 = Script::HUD_SetCurrentModalVisibility (0x005C0330, 74 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Script command HUD_SetCurrentModalVisibility: when bit 4 of +0x60 of what 0x195930 of 0x48C23C gives differs from argument 1 as true / false, tells slot 37.
 // ============================================================================
@@ -139202,7 +139202,7 @@ void __cdecl HUD_SetCurrentModalVisibility(void* object, int argc, const char** 
 }
 
 // ============================================================================
-// [VERIFIED] sub_005C0380 (0x005C0380, 11 B)
+// [VERIFIED] sub_005C0380 = Script::HUD_ClearRestoreData (0x005C0380, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00047E50 (0x00047E50), which was matched first;
@@ -139224,7 +139224,7 @@ void __cdecl sub_005C0380(void)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005C0390 (0x005C0390, 42 B)
+// [VERIFIED] sub_005C0390 = Script::HUD_SetGlobalSafeToActivate (0x005C0390, 42 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // verify: python portal/verify.py reports/to_submit/pc_005C0390.cpp --va 0x005C0390 --bin pc --match 'sub_005C0390' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
@@ -139250,7 +139250,7 @@ void __cdecl sub_005C0390(int a1, int a2, int a3)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005C03C0 (0x005C03C0, 31 B)
+// [VERIFIED] sub_005C03C0 = Script::HUD_SetNextToActivate (0x005C03C0, 31 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // What it does: Script command HUD_SetNextToActivate: looks its text argument up (0x195650 of the HUD at 0x48C23C), stores it at +0x50 and clears bit 1 of +0x5A.
 // ============================================================================
@@ -139287,7 +139287,7 @@ void __cdecl HUD_SetNextToActivate(int a1, int argc, const char** argv)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005C03E0 (0x005C03E0, 9 B)
+// [VERIFIED] sub_005C03E0 = Script::IntimidationHUD_StartWindUp (0x005C03E0, 9 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000209E0 (0x000209E0), which was matched first;
@@ -139303,7 +139303,7 @@ void __cdecl sub_005C03E0(Object* object)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005C03F0 (0x005C03F0, 9 B)
+// [VERIFIED] sub_005C03F0 = Script::IntimidationHUD_RequestStopWindUp (0x005C03F0, 9 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000209E0 (0x000209E0), which was matched first;
@@ -139319,7 +139319,7 @@ void __cdecl sub_005C03F0(Object* object)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005C0460 (0x005C0460, 29 B)
+// [VERIFIED] sub_005C0460 = Script::IntimidationHUD_SetIntimidatedNPC (0x005C0460, 29 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Script command IntimidationHUD::SetIntimidatedNPC: looks its text argument up (0x2B770) and hands the result to the object (0x1A4A00).
 // ============================================================================
@@ -139355,7 +139355,7 @@ void __cdecl IntimidationHUD_SetIntimidatedNPC(Class_005C0460* object, int argc,
 }
 
 // ============================================================================
-// [VERIFIED] sub_005C0480 (0x005C0480, 102 B)
+// [VERIFIED] sub_005C0480 = Script::SetIntimidationSequenceParams (0x005C0480, 102 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Script command: sets sequence 0x4A's intimidation parameters from eight text arguments.
 // ============================================================================
@@ -139525,7 +139525,7 @@ template <> ConcreteClassRep<MiniHUDElement>::ConcreteClassRep(const char* name,
 }
 
 // ============================================================================
-// [VERIFIED] sub_005C06F0 (0x005C06F0, 28 B)
+// [VERIFIED] sub_005C06F0 = Script::MissionFailHUD_Input (0x005C06F0, 28 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 1 external relocation(s) unchecked
 // What it does: Script command: turns argument 2 into a number and calls the method at 0x005AFEF0 on its object with it.
 // ============================================================================
@@ -139614,7 +139614,7 @@ template <> ConcreteClassRep<MissionFailHUD>::ConcreteClassRep(const char* name,
 }
 
 // ============================================================================
-// [VERIFIED] sub_005C07F0 (0x005C07F0, 35 B)
+// [VERIFIED] sub_005C07F0 = Script::MissionHUD_ActivateStartLayer (0x005C07F0, 35 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_0056B630 (PC 0x0056B630), which was matched first;
@@ -139646,7 +139646,7 @@ void __cdecl NISCamera_SetCollision(Class_005B06A0* object, int argc, const char
 }
 
 // ============================================================================
-// [VERIFIED] sub_005C0820 (0x005C0820, 9 B)
+// [VERIFIED] sub_005C0820 = Script::MissionHUD_FadeIn (0x005C0820, 9 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000209E0 (0x000209E0), which was matched first;
@@ -139726,7 +139726,7 @@ template <> ConcreteClassRep<MissionHUD>::ConcreteClassRep(const char* name, int
 }
 
 // ============================================================================
-// [VERIFIED] sub_005C0980 (0x005C0980, 28 B)
+// [VERIFIED] sub_005C0980 = Script::PimpYourMansionHUD_Input (0x005C0980, 28 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 1 external relocation(s) unchecked
 // What it does: Script command: turns argument 2 into a number and calls the method at 0x005B9540 on its object with it.
 // ============================================================================
@@ -139815,7 +139815,7 @@ template <> ConcreteClassRep<PimpYourMansionHUD>::ConcreteClassRep(const char* n
 }
 
 // ============================================================================
-// [VERIFIED] sub_005C0A80 (0x005C0A80, 28 B)
+// [VERIFIED] sub_005C0A80 = Script::PokerHUD_Input (0x005C0A80, 28 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 1 external relocation(s) unchecked
 // What it does: Script command: turns argument 2 into a number and calls the method at 0x005BF400 on its object with it.
 // ============================================================================
@@ -139904,7 +139904,7 @@ template <> ConcreteClassRep<PokerHUD>::ConcreteClassRep(const char* name, int a
 }
 
 // ============================================================================
-// [VERIFIED] sub_005C0B80 (0x005C0B80, 28 B)
+// [VERIFIED] sub_005C0B80 = Script::SlotMachineHUD_Input (0x005C0B80, 28 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 1 external relocation(s) unchecked
 // What it does: Script command: turns argument 2 into a number and calls the method at 0x005C1A70 on its object with it.
 // ============================================================================
@@ -139993,7 +139993,7 @@ template <> ConcreteClassRep<SlotMachineHUD>::ConcreteClassRep(const char* name,
 }
 
 // ============================================================================
-// [VERIFIED] sub_005C0C90 (0x005C0C90, 151 B)
+// [VERIFIED] sub_005C0C90 = Script::TeleportHUD_SetBlendDestination (0x005C0C90, 151 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // What it does: Script command TeleportHUD_SetBlendDestination: argument 1 as a vector (by value), 2 to 4 as floats, 5 as a flag go to 0x1AFA30 of the object.
 // ============================================================================
@@ -140040,7 +140040,7 @@ void __cdecl TeleportHUD_SetBlendDestination(Class_005B0860* object, int argc, c
 }
 
 // ============================================================================
-// [VERIFIED] sub_005C0D30 (0x005C0D30, 43 B)
+// [VERIFIED] sub_005C0D30 = Script::TeleportHUD_SetNextSelection (0x005C0D30, 43 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Script command TeleportHUD_SetNextSelection: returns, as text, the vector 0x1AFAD0 of the object gives for argument 1 as true / false.
 // ============================================================================
@@ -140076,7 +140076,7 @@ const char* __cdecl TeleportHUD_SetNextSelection(Class_005B28D0* object, int arg
 }
 
 // ============================================================================
-// [VERIFIED] sub_005C0D60 (0x005C0D60, 200 B)
+// [VERIFIED] sub_005C0D60 = Script::TeleportHUD_PushSelection (0x005C0D60, 200 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Script command TeleportHUD_PushSelection: hands argument 1 as a number, 2, 3 as text and 4 to 7 as vectors (by value) to 0x1B2510 of the object.
 // ============================================================================
@@ -140699,7 +140699,7 @@ void Class_005C3A00::sub_005C3A00(int a1, int a2)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005C44C0 (0x005C44C0, 25 B)
+// [VERIFIED] sub_005C44C0 = Script::ResetLookTutorial (0x005C44C0, 25 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00195610 (0x00195610), which was matched first;
@@ -140728,7 +140728,7 @@ void __cdecl sub_005C44C0(void)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005C44E0 (0x005C44E0, 25 B)
+// [VERIFIED] sub_005C44E0 = Script::AdvanceTutorialState (0x005C44E0, 25 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00195610 (0x00195610), which was matched first;
@@ -142486,7 +142486,7 @@ template <> ConcreteClassRep<HitsHUD>::ConcreteClassRep(const char* name, int a2
 }
 
 // ============================================================================
-// [VERIFIED] sub_005D0EB0 (0x005D0EB0, 59 B)
+// [VERIFIED] sub_005D0EB0 = Script::BusinessHUD_Action (0x005D0EB0, 59 B)
 // By: RRutherrfordd (Founder) | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // sub_005D0EB0 (PC 0x005D0EB0, 59 bytes)
@@ -142539,7 +142539,7 @@ void __cdecl sub_005D0EB0(Object* object, int unused, Request* request)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005D0EF0 (0x005D0EF0, 59 B)
+// [VERIFIED] sub_005D0EF0 = Script::BusinessDetailHUD_Action (0x005D0EF0, 59 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_005D0EB0 (PC 0x005D0EB0), which was matched first;
@@ -142839,7 +142839,7 @@ template <> ConcreteClassRep<DrugWarsHUD>::ConcreteClassRep(const char* name, in
 }
 
 // ============================================================================
-// [VERIFIED] sub_005D1300 (0x005D1300, 59 B)
+// [VERIFIED] sub_005D1300 = Script::EmpireHUD_Action (0x005D1300, 59 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_005D0EB0 (PC 0x005D0EB0), which was matched first;
@@ -143075,7 +143075,7 @@ template <> ConcreteClassRep<HUDImageDisplay>::ConcreteClassRep(const char* name
 }
 
 // ============================================================================
-// [VERIFIED] sub_005D15E0 (0x005D15E0, 28 B)
+// [VERIFIED] sub_005D15E0 = Script::LookTutorialHUD_Pressed (0x005D15E0, 28 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 1 external relocation(s) unchecked
 // What it does: Script command: turns argument 2 into a number and calls the method at 0x005B6360 on its object with it.
 // ============================================================================
@@ -143164,7 +143164,7 @@ template <> ConcreteClassRep<LookTutorialHUD>::ConcreteClassRep(const char* name
 }
 
 // ============================================================================
-// [VERIFIED] sub_005D16E0 (0x005D16E0, 25 B)
+// [VERIFIED] sub_005D16E0 = Script::FlashGangHeatMeter (0x005D16E0, 25 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_001BD720 (0x001BD720), which was matched first;
@@ -143198,7 +143198,7 @@ void __cdecl sub_005D16E0(void)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005D1700 (0x005D1700, 42 B)
+// [VERIFIED] sub_005D1700 = Script::GetFirstUnusedNPCMeterSlot (0x005D1700, 42 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Script command: with two arguments passes argument 1 as a number, else 0, to the selector.
 // ============================================================================
@@ -143785,7 +143785,7 @@ template <> ConcreteClassRep<HUDNPCHealthMeter>::ConcreteClassRep(const char* na
 }
 
 // ============================================================================
-// [VERIFIED] sub_005D2600 (0x005D2600, 14 B)
+// [VERIFIED] sub_005D2600 = Script::MissionCompleteHUD_Select (0x005D2600, 14 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_0015C840 (0x0015C840), which was matched first;
@@ -143872,7 +143872,7 @@ template <> ConcreteClassRep<MissionCompleteHUD>::ConcreteClassRep(const char* n
 }
 
 // ============================================================================
-// [VERIFIED] sub_005D26F0 (0x005D26F0, 9 B)
+// [VERIFIED] sub_005D26F0 = Script::RepGainHUD_Confirm (0x005D26F0, 9 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000209E0 (0x000209E0), which was matched first;
@@ -143952,7 +143952,7 @@ template <> ConcreteClassRep<RepGainHUD>::ConcreteClassRep(const char* name, int
 }
 
 // ============================================================================
-// [VERIFIED] sub_005D27E0 (0x005D27E0, 41 B)
+// [VERIFIED] sub_005D27E0 = Script::ScreenFxTransitionIsBlackedOut (0x005D27E0, 41 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Returns 1 when sequence 75 is in state 2 and its check with argument 2 passes, else 0.
 // ============================================================================
@@ -144054,7 +144054,7 @@ template <> ConcreteClassRep<HUDScreenFX>::ConcreteClassRep(const char* name, in
 }
 
 // ============================================================================
-// [VERIFIED] sub_005D29B0 (0x005D29B0, 117 B)
+// [VERIFIED] sub_005D29B0 = Script::HUDTapePlayer_Stop (0x005D29B0, 117 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Script command HUDTapePlayer_Stop: tells slot 61 of the object argument 1 as a number (else 500) and 2, 3 as true / false (else false, true).
 // ============================================================================
@@ -144157,7 +144157,7 @@ void __cdecl HUDTapePlayer_Stop(Class_005D29B0* object, int argc, const char** a
 }
 
 // ============================================================================
-// [VERIFIED] sub_005D2A30 (0x005D2A30, 12 B)
+// [VERIFIED] sub_005D2A30 = Script::HUDTapePlayer_IsCurrentlyPlaying (0x005D2A30, 12 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_001BE510 (0x001BE510), which was matched first;
@@ -144243,7 +144243,7 @@ void __cdecl sub_005D2A30(Class_01BE510* object)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005D2A40 (0x005D2A40, 12 B)
+// [VERIFIED] sub_005D2A40 = Script::HUDTapePlayer_GetCurrentlyPlayingMix (0x005D2A40, 12 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_001BE520 (0x001BE520), which was matched first;
@@ -144330,7 +144330,7 @@ void __cdecl sub_005D2A40(Class_01BE520* object)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005D2AC0 (0x005D2AC0, 24 B)
+// [VERIFIED] sub_005D2AC0 = Script::HUDTapePlayer_UnlockSong (0x005D2AC0, 24 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 1 external relocation(s) unchecked
 // What it does: Script command: turns its first argument into a number and hands it to 0x005CD9E0.
 // ============================================================================
@@ -144350,7 +144350,7 @@ void __cdecl sub_005D2AC0(void* object, int argc, const char** argv)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005D2AE0 (0x005D2AE0, 37 B)
+// [VERIFIED] sub_005D2AE0 = Script::HUDTapePlayer_SetShuffle (0x005D2AE0, 37 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Script command HUDTapePlayer_SetShuffle: hands whether argument 1 is a non-zero number to 0x1A1020.
 // ============================================================================
@@ -144376,7 +144376,7 @@ void __cdecl HUDTapePlayer_SetShuffle(void* object, int argc, const char** argv)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005D2B10 (0x005D2B10, 5 B)
+// [VERIFIED] sub_005D2B10 = Script::HUDTapePlayer_GetShuffle (0x005D2B10, 5 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00023D40 (0x00023D40), which was matched first;
@@ -144818,7 +144818,7 @@ template <> ConcreteClassRep<HUDMissionReadout>::ConcreteClassRep(const char* na
 }
 
 // ============================================================================
-// [VERIFIED] sub_005D3280 (0x005D3280, 59 B)
+// [VERIFIED] sub_005D3280 = Script::VehicleSelectionHUD_Action (0x005D3280, 59 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_005D0EB0 (PC 0x005D0EB0), which was matched first;
@@ -144926,7 +144926,7 @@ template <> ConcreteClassRep<VehicleSelectionHUD>::ConcreteClassRep(const char* 
 }
 
 // ============================================================================
-// [VERIFIED] sub_005D33A0 (0x005D33A0, 9 B)
+// [VERIFIED] sub_005D33A0 = Script::InvSelectionHUD_StartInventorySelect (0x005D33A0, 9 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000209E0 (0x000209E0), which was matched first;
@@ -144942,7 +144942,7 @@ void __cdecl sub_005D33A0(Object* object)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005D33B0 (0x005D33B0, 46 B)
+// [VERIFIED] sub_005D33B0 = Script::InvSelectionHUD_StopInventorySelect (0x005D33B0, 46 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Script command InvSelectionHUD_StopInventorySelect: calls 0x1A51E0 of the object with argument 1 as true / false (false when left out).
 // ============================================================================
@@ -144975,7 +144975,7 @@ void __cdecl InvSelectionHUD_StopInventorySelect(Class_005D0590* object, int arg
 }
 
 // ============================================================================
-// [VERIFIED] sub_005D33E0 (0x005D33E0, 35 B)
+// [VERIFIED] sub_005D33E0 = Script::InvSelectionHUD_IsToggleAllowed (0x005D33E0, 35 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Script command InvSelectionHUD_IsToggleAllowed: turns its third text argument into true or false and hands it to 0x1A5220 of the object.
 // ============================================================================
@@ -145006,7 +145006,7 @@ void __cdecl InvSelectionHUD_IsToggleAllowed(Class_005D05D0* object, int argc, c
 }
 
 // ============================================================================
-// [VERIFIED] sub_005D3410 (0x005D3410, 27 B)
+// [VERIFIED] sub_005D3410 = Script::InvSelectionHUD_SetToggleWait (0x005D3410, 27 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00024DC0 (0x00024DC0), which was matched first;
@@ -145028,7 +145028,7 @@ void __cdecl sub_005D3410(int a1, int a2, int a3)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005D3430 (0x005D3430, 9 B)
+// [VERIFIED] sub_005D3430 = Script::InvSelectionHUD_IncrementSelection (0x005D3430, 9 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000209E0 (0x000209E0), which was matched first;
@@ -145044,7 +145044,7 @@ void __cdecl sub_005D3430(Object* object)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005D3440 (0x005D3440, 9 B)
+// [VERIFIED] sub_005D3440 = Script::InvSelectionHUD_DecrementSelection (0x005D3440, 9 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000209E0 (0x000209E0), which was matched first;
@@ -145060,7 +145060,7 @@ void __cdecl sub_005D3440(Object* object)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005D3450 (0x005D3450, 38 B)
+// [VERIFIED] sub_005D3450 = Script::InvSelectionHUD_SetSelectionCallback (0x005D3450, 38 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Script command InvSelectionHUD_SetSelectionCallback: hands argument 1 as a number and arguments 2 and 3 as text to 0x1A5340 of the object.
 // ============================================================================
@@ -145090,7 +145090,7 @@ void __cdecl InvSelectionHUD_SetSelectionCallback(Class_005D06F0* object, int ar
 }
 
 // ============================================================================
-// [VERIFIED] sub_005D3480 (0x005D3480, 18 B)
+// [VERIFIED] sub_005D3480 = Script::InvSelectionHUD_SetMissionText (0x005D3480, 18 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_001199E0 (0x001199E0), which was matched first;
@@ -145174,7 +145174,7 @@ template <> ConcreteClassRep<InvSelectionHUD>::ConcreteClassRep(const char* name
 }
 
 // ============================================================================
-// [VERIFIED] sub_005D3600 (0x005D3600, 24 B)
+// [VERIFIED] sub_005D3600 = Script::MapRemoveByName (0x005D3600, 24 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 1 external relocation(s) unchecked
 // What it does: Script command: turns its first argument into a number and hands it to 0x005AF120.
 // ============================================================================
@@ -145194,7 +145194,7 @@ void __cdecl sub_005D3600(void* object, int argc, const char** argv)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005D3620 (0x005D3620, 17 B)
+// [VERIFIED] sub_005D3620 = Script::MapRemoveByGroup (0x005D3620, 17 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_0011CF70 (0x0011CF70), which was matched first;
@@ -145216,7 +145216,7 @@ int __cdecl sub_005D3620(int a1, int a2, int a3)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005D3640 (0x005D3640, 9 B)
+// [VERIFIED] sub_005D3640 = Script::MapHUD2_ActivateMaxiMap (0x005D3640, 9 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000209E0 (0x000209E0), which was matched first;
@@ -145232,7 +145232,7 @@ void __cdecl sub_005D3640(Object* object)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005D3650 (0x005D3650, 9 B)
+// [VERIFIED] sub_005D3650 = Script::MapHUD2_DeactivateMaxiMap (0x005D3650, 9 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000209E0 (0x000209E0), which was matched first;
@@ -145248,7 +145248,7 @@ void __cdecl sub_005D3650(Object* object)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005D3660 (0x005D3660, 9 B)
+// [VERIFIED] sub_005D3660 = Script::MapHUD2_ActivationAllowed (0x005D3660, 9 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000209E0 (0x000209E0), which was matched first;
@@ -145264,7 +145264,7 @@ void __cdecl sub_005D3660(Object* object)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005D3670 (0x005D3670, 9 B)
+// [VERIFIED] sub_005D3670 = Script::MapHUD2_ResetActionMap (0x005D3670, 9 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000209E0 (0x000209E0), which was matched first;
@@ -145280,7 +145280,7 @@ void __cdecl sub_005D3670(Object* object)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005D36B0 (0x005D36B0, 26 B)
+// [VERIFIED] sub_005D36B0 = Script::MapHUD2_GetCameraFocalPoint (0x005D36B0, 26 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_0018BA90 (Proto 0x0018BA90), which was matched first;
@@ -145302,7 +145302,7 @@ extern "C" void __cdecl sub_005D36B0(int obj)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005D36D0 (0x005D36D0, 180 B)
+// [VERIFIED] sub_005D36D0 = Script::MapHUD2_SetConstraintVecs (0x005D36D0, 180 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Script command MapHUD2_SetConstraintVecs: hands arguments 1 to 3 as vectors (by value) and 4 to 6 as floats to 0x1A6760 of the object.
 // ============================================================================
@@ -145340,7 +145340,7 @@ void __cdecl MapHUD2_SetConstraintVecs(Class_005A9000* object, int argc, const c
 }
 
 // ============================================================================
-// [VERIFIED] sub_005D3790 (0x005D3790, 27 B)
+// [VERIFIED] sub_005D3790 = Script::MapHUD2_TranslateToFocalPoint (0x005D3790, 27 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00024DC0 (0x00024DC0), which was matched first;
@@ -145362,7 +145362,7 @@ void __cdecl sub_005D3790(int a1, int a2, int a3)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005D37E0 (0x005D37E0, 31 B)
+// [VERIFIED] sub_005D37E0 = Script::UpdateMapPostSerialize (0x005D37E0, 31 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_006425C0 (PC 0x006425C0), which was matched first;
@@ -145389,7 +145389,7 @@ void __cdecl MGM_SetIgnoreNPCModifier(int a1, int argc, const char** argv)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005D3800 (0x005D3800, 141 B)
+// [VERIFIED] sub_005D3800 = Script::SetMapBlendDestination (0x005D3800, 141 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Script command SetMapBlendDestination: argument 1 as a vector with y from 2, 3 and 4 as floats, 5 as a flag go to 0x1A6E40 of 0x48C898.
 // ============================================================================
@@ -145437,7 +145437,7 @@ void __cdecl SetMapBlendDestination(void* object, int argc, const char** argv)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005D3890 (0x005D3890, 19 B)
+// [VERIFIED] sub_005D3890 = Script::IsMapModalMiniShown (0x005D3890, 19 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_001BF100 (0x001BF100), which was matched first;
@@ -145465,7 +145465,7 @@ bool __cdecl sub_005D3890(void)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005D38B0 (0x005D38B0, 35 B)
+// [VERIFIED] sub_005D38B0 = Script::SetMapLegendShown (0x005D38B0, 35 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Script command SetMapLegendShown: with the map object (0x48C898) set, stores argument 1 as true / false at its +0x163.
 // ============================================================================
@@ -145498,7 +145498,7 @@ void __cdecl SetMapLegendShown(void* object, int argc, const char** argv)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005D38E0 (0x005D38E0, 42 B)
+// [VERIFIED] sub_005D38E0 = Script::HideMapModalMini (0x005D38E0, 42 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // What it does: Script command HideMapModalMini: with the map object (0x48C898) set, calls its 0x1A6290 with the opposite of argument 1 as true / false.
 // ============================================================================
@@ -145531,7 +145531,7 @@ void __cdecl HideMapModalMini(void* object, int argc, const char** argv)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005D3910 (0x005D3910, 18 B)
+// [VERIFIED] sub_005D3910 = Script::CanLegendBeShown (0x005D3910, 18 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00080430 (0x00080430), which was matched first;
@@ -145559,7 +145559,7 @@ bool __cdecl sub_005D3910(void)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005D3930 (0x005D3930, 18 B)
+// [VERIFIED] sub_005D3930 = Script::CanLegendBeUnshown (0x005D3930, 18 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00080430 (0x00080430), which was matched first;
@@ -145818,7 +145818,7 @@ template <> ConcreteClassRep<TargetHUD>::ConcreteClassRep(const char* name, int 
 }
 
 // ============================================================================
-// [VERIFIED] sub_005D3D00 (0x005D3D00, 59 B)
+// [VERIFIED] sub_005D3D00 = Script::ViceCopHUD_Action (0x005D3D00, 59 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_005D0EB0 (PC 0x005D0EB0), which was matched first;
@@ -146797,7 +146797,7 @@ L_27:
 }
 
 // ============================================================================
-// [VERIFIED] sub_005D9490 (0x005D9490, 34 B)
+// [VERIFIED] sub_005D9490 = Script::HUDCallout2_ActivateCallout (0x005D9490, 34 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Script command HUDCallout2_ActivateCallout: hands argument 1 as a number and argument 2 as text to 0x1926A0 of the object.
 // ============================================================================
@@ -146827,7 +146827,7 @@ void __cdecl HUDCallout2_ActivateCallout(Class_005D8470* object, int argc, const
 }
 
 // ============================================================================
-// [VERIFIED] sub_005D9540 (0x005D9540, 46 B)
+// [VERIFIED] sub_005D9540 = Script::HUDSubtitle_DeactivateSubTitles (0x005D9540, 46 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_005D33B0 (PC 0x005D33B0), which was matched first;
@@ -146989,7 +146989,7 @@ template <> ConcreteClassRep<HUDSubtitle>::ConcreteClassRep(const char* name, in
 }
 
 // ============================================================================
-// [VERIFIED] sub_005D97C0 (0x005D97C0, 26 B)
+// [VERIFIED] sub_005D97C0 = Script::ContextualActionDialog_Exit (0x005D97C0, 26 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Script command ContextualActionDialog_Exit: turns its text argument into a number and hands it, with 1, to 0x1ACC10.
 // ============================================================================
@@ -147079,7 +147079,7 @@ template <> ConcreteClassRep<PromptHUD>::ConcreteClassRep(const char* name, int 
 }
 
 // ============================================================================
-// [VERIFIED] sub_005D9920 (0x005D9920, 46 B)
+// [VERIFIED] sub_005D9920 = Script::SystemDialogBox_CloseSystemDialog (0x005D9920, 46 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Script command SystemDialogBox_CloseSystemDialog: calls 0x1C3F30 of the object with argument 1 as true / false (true when left out).
 // ============================================================================
@@ -147112,7 +147112,7 @@ void __cdecl SystemDialogBox_CloseSystemDialog(Class_005DA7F0* object, int argc,
 }
 
 // ============================================================================
-// [VERIFIED] sub_005D9950 (0x005D9950, 30 B)
+// [VERIFIED] sub_005D9950 = Script::SystemDialogBox_SetScriptCallbacks (0x005D9950, 30 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_001C32E0 (0x001C32E0), which was matched first;
@@ -148508,7 +148508,7 @@ template <> ConcreteClassRep<LoadObject>::ConcreteClassRep(const char* name, int
 }
 
 // ============================================================================
-// [VERIFIED] sub_005DE220 (0x005DE220, 12 B)
+// [VERIFIED] sub_005DE220 = Script::LoadPackage_UnloadComplete (0x005DE220, 12 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00178200 (0x00178200), which was matched first;
@@ -148528,7 +148528,7 @@ void __cdecl sub_005DE220(int a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005DE230 (0x005DE230, 9 B)
+// [VERIFIED] sub_005DE230 = Script::LoadPackage_ReloadPackage (0x005DE230, 9 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000209E0 (0x000209E0), which was matched first;
@@ -148544,7 +148544,7 @@ void __cdecl sub_005DE230(Object* object)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005DE240 (0x005DE240, 9 B)
+// [VERIFIED] sub_005DE240 = Script::LoadPackage_Unload (0x005DE240, 9 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000209E0 (0x000209E0), which was matched first;
@@ -148560,7 +148560,7 @@ void __cdecl sub_005DE240(Object* object)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005DE250 (0x005DE250, 9 B)
+// [VERIFIED] sub_005DE250 = Script::LoadPackage_Reload (0x005DE250, 9 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000209E0 (0x000209E0), which was matched first;
@@ -148878,7 +148878,7 @@ void Class_005DF380::sub_005DF380()
 }
 
 // ============================================================================
-// [VERIFIED] sub_005DF600 (0x005DF600, 34 B)
+// [VERIFIED] sub_005DF600 = Script::MM_SetMissionDelivererCount (0x005DF600, 34 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_005281B0 (PC 0x005281B0), which was matched first;
@@ -148912,7 +148912,7 @@ void __cdecl sub_005DF600(int a1, int a2, int a3)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005DF630 (0x005DF630, 34 B)
+// [VERIFIED] sub_005DF630 = Script::MM_SetMissionCount (0x005DF630, 34 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_005281B0 (PC 0x005281B0), which was matched first;
@@ -148946,7 +148946,7 @@ void __cdecl sub_005DF630(int a1, int a2, int a3)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005DF660 (0x005DF660, 20 B)
+// [VERIFIED] sub_005DF660 = Script::MM_AddMissionDeliverer (0x005DF660, 20 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_0011CF50 (0x0011CF50), which was matched first;
@@ -148968,7 +148968,7 @@ void __cdecl sub_005DF660(int a1, int a2, int a3)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005DF6B0 (0x005DF6B0, 20 B)
+// [VERIFIED] sub_005DF6B0 = Script::MM_IsMissionDeliverer (0x005DF6B0, 20 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_0011CF50 (0x0011CF50), which was matched first;
@@ -148990,7 +148990,7 @@ void __cdecl sub_005DF6B0(int a1, int a2, int a3)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005DF6D0 (0x005DF6D0, 20 B)
+// [VERIFIED] sub_005DF6D0 = Script::MM_GetMissionIndex (0x005DF6D0, 20 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_0011CF50 (0x0011CF50), which was matched first;
@@ -149012,7 +149012,7 @@ void __cdecl sub_005DF6D0(int a1, int a2, int a3)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005DF6F0 (0x005DF6F0, 48 B)
+// [VERIFIED] sub_005DF6F0 = Script::PMG_CalculateStagePriority (0x005DF6F0, 48 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_004F4C90 (PC 0x004F4C90), which was matched first;
@@ -149047,7 +149047,7 @@ void __cdecl sub_005DF6F0(int a1, int a2, int a3)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005DF720 (0x005DF720, 31 B)
+// [VERIFIED] sub_005DF720 = Script::PMG_IsStageDefinitionValid (0x005DF720, 31 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: A script command: turns its text argument into a value (0x2B770) and hands it to the object the global 0x48E654 points to (0x1C76C0).
 // ============================================================================
@@ -149075,7 +149075,7 @@ int __cdecl sub_005DF720(int a1, int argc, int* argv)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005DF740 (0x005DF740, 11 B)
+// [VERIFIED] sub_005DF740 = Script::GNM_UpdateAllNests (0x005DF740, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00047E50 (0x00047E50), which was matched first;
@@ -149097,7 +149097,7 @@ void __cdecl sub_005DF740(void)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005DF750 (0x005DF750, 36 B)
+// [VERIFIED] sub_005DF750 = Script::GNM_UpdateAllNestsInTurf (0x005DF750, 36 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: A script command: turns its text argument into a number and hands it, with 1, to 0x1C7CA0 of the object the global 0x48E654 points to.
 // ============================================================================
@@ -149126,7 +149126,7 @@ void __cdecl sub_005DF750(int a1, int a2, int a3)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005DF780 (0x005DF780, 34 B)
+// [VERIFIED] sub_005DF780 = Script::TOM_GetTurfLetter (0x005DF780, 34 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_005281B0 (PC 0x005281B0), which was matched first;
@@ -149160,7 +149160,7 @@ void __cdecl sub_005DF780(int a1, int a2, int a3)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005DF890 (0x005DF890, 35 B)
+// [VERIFIED] sub_005DF890 = Script::GNM_UpdateNest (0x005DF890, 35 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_0011CF90 (0x0011CF90), which was matched first;
@@ -149188,7 +149188,7 @@ void __cdecl sub_005DF890(int a1, int a2, int a3)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005DF8C0 (0x005DF8C0, 35 B)
+// [VERIFIED] sub_005DF8C0 = Script::GNM_UpdateNestHealth (0x005DF8C0, 35 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_0011CF90 (0x0011CF90), which was matched first;
@@ -149216,7 +149216,7 @@ void __cdecl sub_005DF8C0(int a1, int a2, int a3)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005DF8F0 (0x005DF8F0, 38 B)
+// [VERIFIED] sub_005DF8F0 = Script::GNM_GetNestState (0x005DF8F0, 38 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_001C86F0 (0x001C86F0), which was matched first;
@@ -149250,7 +149250,7 @@ int __cdecl sub_005DF8F0(int a1, int a2, int a3)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005DF920 (0x005DF920, 59 B)
+// [VERIFIED] sub_005DF920 = Script::GNM_SetNestState (0x005DF920, 59 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Script command: finds the object named by argument 1 and, if found, passes it with argument 2 as a number to the global manager.
 // ============================================================================
@@ -149287,7 +149287,7 @@ void __cdecl sub_005DF920(int a1, int a2, int a3)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005DF960 (0x005DF960, 41 B)
+// [VERIFIED] sub_005DF960 = Script::GNM_GetNestHealth (0x005DF960, 41 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_001C8760 (0x001C8760), which was matched first;
@@ -149321,7 +149321,7 @@ int __cdecl sub_005DF960(int a1, int a2, int a3)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005DF990 (0x005DF990, 59 B)
+// [VERIFIED] sub_005DF990 = Script::GNM_SetNestHealth (0x005DF990, 59 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_005DF920 (PC 0x005DF920), which was matched first;
@@ -149359,7 +149359,7 @@ void __cdecl sub_005DF990(int a1, int a2, int a3)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005DF9D0 (0x005DF9D0, 38 B)
+// [VERIFIED] sub_005DF9D0 = Script::GNM_IsNestActive (0x005DF9D0, 38 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_001C87D0 (0x001C87D0), which was matched first;
@@ -149469,7 +149469,7 @@ int __cdecl sub_005DFA30(Class_005DFA30* object)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005DFA50 (0x005DFA50, 28 B)
+// [VERIFIED] sub_005DFA50 = Script::MissionStage_ActivateObjectGroup (0x005DFA50, 28 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 1 external relocation(s) unchecked
 // What it does: Script command: turns argument 2 into a number and calls the method at 0x005DF4F0 on its object with it.
 // ============================================================================
@@ -149494,7 +149494,7 @@ void __cdecl sub_005DFA50(Class_005DFA50* object, int argc, const char** argv)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005DFA70 (0x005DFA70, 28 B)
+// [VERIFIED] sub_005DFA70 = Script::MissionStage_DeactivateObjectGroup (0x005DFA70, 28 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 1 external relocation(s) unchecked
 // What it does: Script command: turns argument 2 into a number and calls the method at 0x005DF560 on its object with it.
 // ============================================================================
@@ -149692,7 +149692,7 @@ template <> CScript::Method0<char* >::Method0(void* function) : RegisteredFuncti
 }
 
 // ============================================================================
-// [VERIFIED] sub_005DFC60 (0x005DFC60, 309 B)
+// [VERIFIED] sub_005DFC60 = RegisterMissionScriptMembers (0x005DFC60, 309 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // sub_005DFC60: registers 5 script fields (state, title, description, musicSequence,
@@ -150260,7 +150260,7 @@ void __cdecl sub_005E0750(void)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005E1170 (0x005E1170, 36 B)
+// [VERIFIED] sub_005E1170 = Script::OceanObject_SetLOD (0x005E1170, 36 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Script command: when the object is set, passes argument 2 as a number to its method.
 // ============================================================================
@@ -150366,7 +150366,7 @@ void __cdecl sub_005E11B0()
 }
 
 // ============================================================================
-// [VERIFIED] sub_005E1370 (0x005E1370, 85 B)
+// [VERIFIED] sub_005E1370 = Script::OceanObject_SetTuningTemplate (0x005E1370, 85 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 1 external relocation(s) unchecked
 // What it does: Script command OceanObject_SetTuningTemplate: casts argument 1 by name to OceanTuningTemplate; hands it and argument 2 as a float to 0x1C8ED0.
 // ============================================================================
@@ -151346,7 +151346,7 @@ void Class_005E6300::sub_005E6300()
 }
 
 // ============================================================================
-// [VERIFIED] sub_005E6310 (0x005E6310, 85 B)
+// [VERIFIED] sub_005E6310 = Script::PauseMenuPage_Move (0x005E6310, 85 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Script command PauseMenuPage_Move: argument 1 as a number (0 to 3) picks slot 59, 60, 61 or 62 of the object.
 // ============================================================================
@@ -151446,7 +151446,7 @@ void __cdecl PauseMenuPage_Move(Class_005E6310* object, int argc, const char** a
 }
 
 // ============================================================================
-// [VERIFIED] sub_005E6370 (0x005E6370, 77 B)
+// [VERIFIED] sub_005E6370 = Script::PauseMenuPage_Action (0x005E6370, 77 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Script command PauseMenuPage_Action: unless 0x22C1D0 says so, argument 1 as a number picks slot 64 (2), 63 (1) or 65 (0) of the object.
 // ============================================================================
@@ -151550,7 +151550,7 @@ void __cdecl PauseMenuPage_Action(Class_005E6370* object, int argc, const char**
 }
 
 // ============================================================================
-// [VERIFIED] sub_005E63C0 (0x005E63C0, 12 B)
+// [VERIFIED] sub_005E63C0 = Script::PauseMenuPage_RefreshMenu (0x005E63C0, 12 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: A script command's body: calls slot 66 of the object it is given (a tail jump through its vtable).
 // ============================================================================
@@ -151639,7 +151639,7 @@ void __cdecl sub_005E63C0(Class_01CE090* object)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005E63D0 (0x005E63D0, 20 B)
+// [VERIFIED] sub_005E63D0 = Script::IsNTSCsku (0x005E63D0, 20 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // verify: python portal/verify.py reports/to_submit/pc_005E63D0.cpp --va 0x005E63D0 --bin pc --match 'sub_005E63D0' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
@@ -151660,7 +151660,7 @@ bool __cdecl sub_005E63D0(void)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005E63F0 (0x005E63F0, 35 B)
+// [VERIFIED] sub_005E63F0 = Script::PauseMenuPageOptions_SetProgressiveRequest (0x005E63F0, 35 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Script command PauseMenuPageOptions_SetProgressiveRequest: turns its third text argument into true or false and hands it to 0x1CC390 of the object.
 // ============================================================================
@@ -151691,7 +151691,7 @@ void __cdecl PauseMenuPageOptions_SetProgressiveRequest(Class_005E4310* object, 
 }
 
 // ============================================================================
-// [VERIFIED] sub_005E6420 (0x005E6420, 28 B)
+// [VERIFIED] sub_005E6420 = Script::PauseMenuPageControllerConfig_Input (0x005E6420, 28 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 1 external relocation(s) unchecked
 // What it does: Script command: turns argument 2 into a number and calls the method at 0x005E2690 on its object with it.
 // ============================================================================
@@ -152732,7 +152732,7 @@ void __cdecl sub_005E7C50()
 }
 
 // ============================================================================
-// [VERIFIED] sub_005E7CF0 (0x005E7CF0, 29 B)
+// [VERIFIED] sub_005E7CF0 = Script::PoiMarkerObject_SetStatePropState (0x005E7CF0, 29 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_001978D0 (Proto 0x001978D0), which was matched first;
@@ -153436,7 +153436,7 @@ void __cdecl sub_005EB180()
 }
 
 // ============================================================================
-// [VERIFIED] sub_005EB330 (0x005EB330, 9 B)
+// [VERIFIED] sub_005EB330 = Script::EffectsObject_ClearAll (0x005EB330, 9 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000209E0 (0x000209E0), which was matched first;
@@ -153516,7 +153516,7 @@ template <> ConcreteClassRep<EffectsObject>::ConcreteClassRep(const char* name, 
 }
 
 // ============================================================================
-// [VERIFIED] sub_005EB420 (0x005EB420, 46 B)
+// [VERIFIED] sub_005EB420 = Script::InstanceObject_SetStateByIndex (0x005EB420, 46 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Script command InstanceObject_SetStateByIndex: a number from its third text argument and a look-up of its fourth (0x244040) go to 0x1D05A0 of the object.
 // ============================================================================
@@ -153548,7 +153548,7 @@ void __cdecl InstanceObject_SetStateByIndex(Class_005E9270* object, int argc, co
 }
 
 // ============================================================================
-// [VERIFIED] sub_005EB450 (0x005EB450, 16 B)
+// [VERIFIED] sub_005EB450 = Script::InstanceObject_Count (0x005EB450, 16 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // verify: python portal/verify.py reports/to_submit/pc_005EB450.cpp --va 0x005EB450 --bin pc --match 'sub_005EB450'
@@ -153698,7 +153698,7 @@ template <> ConcreteClassRep<LightingObject>::ConcreteClassRep(const char* name,
 }
 
 // ============================================================================
-// [VERIFIED] sub_005EB7B0 (0x005EB7B0, 9 B)
+// [VERIFIED] sub_005EB7B0 = Script::ParticleEffectObject_Start (0x005EB7B0, 9 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000209E0 (0x000209E0), which was matched first;
@@ -153714,7 +153714,7 @@ void __cdecl sub_005EB7B0(Object* object)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005EB7C0 (0x005EB7C0, 9 B)
+// [VERIFIED] sub_005EB7C0 = Script::ParticleEffectObject_Stop (0x005EB7C0, 9 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000209E0 (0x000209E0), which was matched first;
@@ -153794,7 +153794,7 @@ template <> ConcreteClassRep<ParticleEffectObject>::ConcreteClassRep(const char*
 }
 
 // ============================================================================
-// [VERIFIED] sub_005EB8C0 (0x005EB8C0, 35 B)
+// [VERIFIED] sub_005EB8C0 = Script::RainObject_EnableRain (0x005EB8C0, 35 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Script command RainObject_EnableRain: when given an object, turns its third text argument into true or false and hands it to 0x1D23E0.
 // ============================================================================
@@ -154115,7 +154115,7 @@ void __cdecl sub_005EBD70()
 }
 
 // ============================================================================
-// [VERIFIED] sub_005EC1E0 (0x005EC1E0, 35 B)
+// [VERIFIED] sub_005EC1E0 = Script::TODObject_EnableRain (0x005EC1E0, 35 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Script command TODObject_EnableRain: when given an object, turns its third text argument into true or false and hands it to 0x1D38B0.
 // ============================================================================
@@ -154147,7 +154147,7 @@ void __cdecl TODObject_EnableRain(Class_005EC880* object, int argc, const char**
 }
 
 // ============================================================================
-// [VERIFIED] sub_005EC210 (0x005EC210, 35 B)
+// [VERIFIED] sub_005EC210 = Script::TODObject_EnableTODUpdate (0x005EC210, 35 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Script command TODObject_EnableTODUpdate: when given an object, turns its third text argument into true or false and hands it to 0x1D38C0.
 // ============================================================================
@@ -154179,7 +154179,7 @@ void __cdecl TODObject_EnableTODUpdate(Class_005EC890* object, int argc, const c
 }
 
 // ============================================================================
-// [VERIFIED] sub_005EC290 (0x005EC290, 16 B)
+// [VERIFIED] sub_005EC290 = Script::TODObject_IsUpdating (0x005EC290, 16 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Script command TODObject::IsUpdating: asks the object it is given (0x1D3940); false when there is none.
 // ============================================================================
@@ -154210,7 +154210,7 @@ bool __cdecl TODObject_IsUpdating(Class_005EC290* object)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005EC2A0 (0x005EC2A0, 44 B)
+// [VERIFIED] sub_005EC2A0 = Script::TODObject_GetTimeHour (0x005EC2A0, 44 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_0019B990 (Proto 0x0019B990), which was matched first;
@@ -154241,7 +154241,7 @@ int __cdecl sub_005EC2A0(int a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005EC2D0 (0x005EC2D0, 44 B)
+// [VERIFIED] sub_005EC2D0 = Script::TODObject_GetTimeMinute (0x005EC2D0, 44 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_0019B9C0 (Proto 0x0019B9C0), which was matched first;
@@ -154515,7 +154515,7 @@ void __stdcall sub_005EC890(int a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005EC8D0 (0x005EC8D0, 26 B)
+// [VERIFIED] sub_005EC8D0 = TODObject::SetTime (0x005EC8D0, 26 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_001D3900 (0x001D3900), which was matched first;
@@ -154549,7 +154549,7 @@ void __stdcall sub_005EC8F0(int a1, int a2, int a3)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005EC910 (0x005EC910, 5 B)
+// [VERIFIED] sub_005EC910 = Script::SoundIsRaining (0x005EC910, 5 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00023D40 (0x00023D40), which was matched first;
@@ -154737,7 +154737,7 @@ int Class_005ECED0::sub_005ECED0(int a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005ECFA0 (0x005ECFA0, 13 B)
+// [VERIFIED] sub_005ECFA0 = pure3d::BillboardQuad::SetColour (0x005ECFA0, 13 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Stores one number in an object.
 // ============================================================================
@@ -155390,7 +155390,7 @@ Class_005EFAD0* Class_005EFAD0::sub_005EFAD0(int a1, int a2)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005EFB70 (0x005EFB70, 5 B)
+// [VERIFIED] sub_005EFB70 = Script::SoundIsDaytime (0x005EFB70, 5 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00023D40 (0x00023D40), which was matched first;
@@ -155413,7 +155413,7 @@ void Class_005EFB70::sub_005EFB70()
 }
 
 // ============================================================================
-// [VERIFIED] sub_005EFB80 (0x005EFB80, 5 B)
+// [VERIFIED] sub_005EFB80 = Script::SoundIsLureVocalCondition (0x005EFB80, 5 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00023D40 (0x00023D40), which was matched first;
@@ -156040,7 +156040,7 @@ template <> ConcreteClassRep<SoundPoiTemplate>::ConcreteClassRep(const char* nam
 }
 
 // ============================================================================
-// [VERIFIED] sub_005F0350 (0x005F0350, 273 B)
+// [VERIFIED] sub_005F0350 = RegisterPoiScriptClass (0x005F0350, 273 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4 | 5 external relocation(s) unchecked
 // ============================================================================
 // sub_005F0350: registers a script class and its 6 script fields
@@ -156133,7 +156133,7 @@ void __cdecl sub_005F04A0()
 }
 
 // ============================================================================
-// [VERIFIED] sub_005F0530 (0x005F0530, 12 B)
+// [VERIFIED] sub_005F0530 = Script::TapeTrackLibrary_GetTrackCount (0x005F0530, 12 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Script command TapeTrackLibrary::GetTrackCount: calls slot 0 of the member object at +0x40 (a tail jump).
 // ============================================================================
@@ -156166,7 +156166,7 @@ int __cdecl TapeTrackLibrary_GetTrackCount(Class_005F0530* library)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005F0540 (0x005F0540, 28 B)
+// [VERIFIED] sub_005F0540 = Script::TapeTrackLibrary_FindRandomTrackInUnlockList (0x005F0540, 28 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 1 external relocation(s) unchecked
 // What it does: Script command: turns argument 2 into a number and calls the method at 0x005F1A80 on its object with it.
 // ============================================================================
@@ -156238,7 +156238,7 @@ void __cdecl sub_005F0560()
 }
 
 // ============================================================================
-// [VERIFIED] sub_005F06F0 (0x005F06F0, 12 B)
+// [VERIFIED] sub_005F06F0 = Script::TapeMixTape_GetTrackCount (0x005F06F0, 12 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Script command TapeMixTape::GetTrackCount: calls slot 0 of the member object at +0x20 (a tail jump).
 // ============================================================================
@@ -156271,7 +156271,7 @@ int __cdecl TapeMixTape_GetTrackCount(Class_005F06F0* tape)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005F0720 (0x005F0720, 24 B)
+// [VERIFIED] sub_005F0720 = Script::TapePlayer_SetCanPlayLocked (0x005F0720, 24 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_0019F5A0 (Proto 0x0019F5A0), which was matched first;
@@ -156293,7 +156293,7 @@ void __cdecl sub_005F0720(int a1, int a2, int a3)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005F0740 (0x005F0740, 19 B)
+// [VERIFIED] sub_005F0740 = Script::TapePlayer_GetCurrentPlaylist (0x005F0740, 19 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Script command TapePlayer_GetCurrentPlaylist: returns what slot 3 of the object at +0x38 answers; 0 when there is none.
 // ============================================================================
@@ -156334,7 +156334,7 @@ int __cdecl TapePlayer_GetCurrentPlaylist(Holder_005F0740* object)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005F0760 (0x005F0760, 24 B)
+// [VERIFIED] sub_005F0760 = Script::TapePlayer_SetIsRandom (0x005F0760, 24 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_0019F5E0 (Proto 0x0019F5E0), which was matched first;
@@ -156356,7 +156356,7 @@ void __cdecl sub_005F0760(int a1, int a2, int a3)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005F0780 (0x005F0780, 48 B)
+// [VERIFIED] sub_005F0780 = Script::TapeTrackLibrary_GetTrack (0x005F0780, 48 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Script command TapeTrackLibrary_GetTrack: asks slot 1 of the part at +0x40 of the object for argument 1 as a number; returns +0x10 of the answer, or 0.
 // ============================================================================
@@ -156400,7 +156400,7 @@ int __cdecl TapeTrackLibrary_GetTrack(Class_005F0780* object, int argc, const ch
 }
 
 // ============================================================================
-// [VERIFIED] sub_005F07B0 (0x005F07B0, 53 B)
+// [VERIFIED] sub_005F07B0 = Script::TapeTrackLibrary_GetTrackIndex (0x005F07B0, 53 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 1 external relocation(s) unchecked
 // What it does: Script command TapeTrackLibrary_GetTrackIndex: finds the TapeTrack argument 1 names and returns what slot 2 of the part at +0x40 of the object answers for it.
 // ============================================================================
@@ -156455,7 +156455,7 @@ int __cdecl TapeTrackLibrary_GetTrackIndex(Class_005F07B0* object, int argc, con
 }
 
 // ============================================================================
-// [VERIFIED] sub_005F07F0 (0x005F07F0, 48 B)
+// [VERIFIED] sub_005F07F0 = Script::TapeMixTape_GetTrack (0x005F07F0, 48 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Script command TapeMixTape_GetTrack: asks slot 1 of the part at +0x20 of the object for argument 1 as a number; returns +0x10 of the answer, or 0.
 // ============================================================================
@@ -156499,7 +156499,7 @@ int __cdecl TapeMixTape_GetTrack(Class_005F07F0* object, int argc, const char** 
 }
 
 // ============================================================================
-// [VERIFIED] sub_005F0820 (0x005F0820, 53 B)
+// [VERIFIED] sub_005F0820 = Script::TapeMixTape_GetTrackIndex (0x005F0820, 53 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 1 external relocation(s) unchecked
 // What it does: Script command TapeMixTape_GetTrackIndex: finds the TapeTrack argument 1 names and returns what slot 2 of the part at +0x20 of the object answers for it.
 // ============================================================================
@@ -156554,7 +156554,7 @@ int __cdecl TapeMixTape_GetTrackIndex(Class_005F0820* object, int argc, const ch
 }
 
 // ============================================================================
-// [VERIFIED] sub_005F08E0 (0x005F08E0, 18 B)
+// [VERIFIED] sub_005F08E0 = Script::TapePlayer_GetCurrentTrack (0x005F08E0, 18 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_0019F770 (Proto 0x0019F770), which was matched first;
@@ -158325,7 +158325,7 @@ void Class_005F8EC0::sub_005F8EC0()
 }
 
 // ============================================================================
-// [VERIFIED] sub_005F8F00 (0x005F8F00, 21 B)
+// [VERIFIED] sub_005F8F00 = sim::CollisionObject::SetManualUpdate (0x005F8F00, 21 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // What it does: Sets one flag bit (bit 3 of the byte at +0x60) from a bool.
 // ============================================================================
@@ -159457,7 +159457,7 @@ L_31:
 }
 
 // ============================================================================
-// [VERIFIED] sub_005FEC40 (0x005FEC40, 12 B)
+// [VERIFIED] sub_005FEC40 = Script::ClearPickups (0x005FEC40, 12 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_0003D770 (0x0003D770), which was matched first;
@@ -159699,7 +159699,7 @@ void __cdecl sub_005FEFA0(void)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005FF200 (0x005FF200, 92 B)
+// [VERIFIED] sub_005FF200 = Script::PopTrafficConfig (0x005FF200, 92 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_001AC7D0 (Proto 0x001AC7D0), which was matched first;
@@ -163788,7 +163788,7 @@ template <> ConcreteClassRep<StatePropBehaviourTemplate>::ConcreteClassRep(const
 }
 
 // ============================================================================
-// [VERIFIED] sub_006087D0 (0x006087D0, 9 B)
+// [VERIFIED] sub_006087D0 = Script::StatePropObject_GetStateIndex (0x006087D0, 9 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000209E0 (0x000209E0), which was matched first;
@@ -163804,7 +163804,7 @@ void __cdecl sub_006087D0(Object* object)
 }
 
 // ============================================================================
-// [VERIFIED] sub_006087E0 (0x006087E0, 28 B)
+// [VERIFIED] sub_006087E0 = Script::StatePropObject_SetStateIndex (0x006087E0, 28 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 1 external relocation(s) unchecked
 // What it does: Script command: turns argument 2 into a number and calls the method at 0x0060A740 on its object with it.
 // ============================================================================
@@ -163829,7 +163829,7 @@ void __cdecl sub_006087E0(Class_006087E0* object, int argc, const char** argv)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00608800 (0x00608800, 29 B)
+// [VERIFIED] sub_00608800 = Script::StatePropObject_IsState (0x00608800, 29 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_001978D0 (Proto 0x001978D0), which was matched first;
@@ -163856,7 +163856,7 @@ void __cdecl sub_00608800(int a1, int a2, int a3)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00608820 (0x00608820, 29 B)
+// [VERIFIED] sub_00608820 = Script::StatePropObject_SetState (0x00608820, 29 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_001978D0 (Proto 0x001978D0), which was matched first;
@@ -163883,7 +163883,7 @@ void __cdecl sub_00608820(int a1, int a2, int a3)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00608840 (0x00608840, 35 B)
+// [VERIFIED] sub_00608840 = Script::StatePropObject_AddHealth (0x00608840, 35 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_0043BFA0 (PC 0x0043BFA0), which was matched first;
@@ -163915,7 +163915,7 @@ void __cdecl Graph_AddKey(Class_0060A800* object, int argc, const char** argv)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00608870 (0x00608870, 37 B)
+// [VERIFIED] sub_00608870 = Script::StatePropObject_ApplyDamage (0x00608870, 37 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Script command StatePropObject_ApplyDamage: hands argument 1 as a float, and 0, to 0x1EFD80 of the object.
 // ============================================================================
@@ -163945,7 +163945,7 @@ void __cdecl StatePropObject_ApplyDamage(Class_0060A880* object, int argc, const
 }
 
 // ============================================================================
-// [VERIFIED] sub_006088A0 (0x006088A0, 9 B)
+// [VERIFIED] sub_006088A0 = Script::StatePropObject_ResetHealth (0x006088A0, 9 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000209E0 (0x000209E0), which was matched first;
@@ -163961,7 +163961,7 @@ void __cdecl sub_006088A0(Object* object)
 }
 
 // ============================================================================
-// [VERIFIED] sub_006088B0 (0x006088B0, 18 B)
+// [VERIFIED] sub_006088B0 = Script::StatePropObject_RequestStateSound (0x006088B0, 18 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_001199E0 (0x001199E0), which was matched first;
@@ -163981,7 +163981,7 @@ void __cdecl sub_006088B0(int a1, int a2, int a3)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00608900 (0x00608900, 38 B)
+// [VERIFIED] sub_00608900 = Script::StatePropObject_EnableCollision (0x00608900, 38 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Script command StatePropObject_EnableCollision: turns argument 1 into true / false and hands it to slot 42 of the object.
 // ============================================================================
@@ -164053,7 +164053,7 @@ void __cdecl StatePropObject_EnableCollision(Object_00608900* object, int argc, 
 }
 
 // ============================================================================
-// [VERIFIED] sub_00608930 (0x00608930, 35 B)
+// [VERIFIED] sub_00608930 = Script::StatePropObject_CarriedByPlayer (0x00608930, 35 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Script command StatePropObject_CarriedByPlayer: turns its third text argument into true or false and hands it to 0x1F0400 of the object.
 // ============================================================================
@@ -164084,7 +164084,7 @@ void __cdecl StatePropObject_CarriedByPlayer(Class_0060AF10* object, int argc, c
 }
 
 // ============================================================================
-// [VERIFIED] sub_00608960 (0x00608960, 37 B)
+// [VERIFIED] sub_00608960 = Script::StatePropObject_CarriedObjectSetRotationSpeed (0x00608960, 37 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Script command StatePropObject_CarriedObjectSetRotationSpeed: turns its third text argument into a number, divides by 360 and hands it to 0x1EF230.
 // ============================================================================
@@ -164110,7 +164110,7 @@ void __cdecl StatePropObject_CarriedObjectSetRotationSpeed(int a1, int argc, con
 }
 
 // ============================================================================
-// [VERIFIED] sub_00608990 (0x00608990, 35 B)
+// [VERIFIED] sub_00608990 = Script::StatePropObject_CarriedObjectSetOffset (0x00608990, 35 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Script command StatePropObject_CarriedObjectSetOffset: turns argument 1 into a vector and hands it to 0x1F0540.
 // ============================================================================
@@ -164142,7 +164142,7 @@ void __cdecl StatePropObject_CarriedObjectSetOffset(void* object, int argc, cons
 }
 
 // ============================================================================
-// [VERIFIED] sub_00608A50 (0x00608A50, 9 B)
+// [VERIFIED] sub_00608A50 = Script::StatePropObject_PlayPickupSound (0x00608A50, 9 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000209E0 (0x000209E0), which was matched first;
@@ -164158,7 +164158,7 @@ void __cdecl sub_00608A50(Object* object)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00608A60 (0x00608A60, 41 B)
+// [VERIFIED] sub_00608A60 = Script::StatePropObject_SetRemoveInNIS (0x00608A60, 41 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Script command StatePropObject_SetRemoveInNIS: stores argument 1 as true / false in bit 7 of +0x12A of the object.
 // ============================================================================
@@ -164219,7 +164219,7 @@ void __cdecl sub_00608B50()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00608C00 (0x00608C00, 98 B)
+// [VERIFIED] sub_00608C00 = Script::StatePropObject_GetWorldLocatorPosition (0x00608C00, 98 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Script command StatePropObject_GetWorldLocatorPosition: writes to 0x467E20 the point of the +0xC0 object (0x212240) moved by matrix +0x34 (0x2437A0).
 // ============================================================================
@@ -164692,7 +164692,7 @@ template <> ConcreteClassRep<VehicleWeaponStateProp>::ConcreteClassRep(const cha
 }
 
 // ============================================================================
-// [VERIFIED] sub_00609240 (0x00609240, 36 B)
+// [VERIFIED] sub_00609240 = Script::WeaponPickup_Pickup (0x00609240, 36 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Script command WeaponPickup_Pickup: with an argument, finds the object it names and hands it to 0x1F2830 of the object.
 // ============================================================================
@@ -164857,7 +164857,7 @@ void __cdecl sub_006093D0()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00609420 (0x00609420, 9 B)
+// [VERIFIED] sub_00609420 = Script::WeaponStateProp_GetTotalAmmoCount (0x00609420, 9 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000209E0 (0x000209E0), which was matched first;
@@ -164873,7 +164873,7 @@ void __cdecl sub_00609420(Object* object)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00609430 (0x00609430, 28 B)
+// [VERIFIED] sub_00609430 = Script::WeaponStateProp_SetTotalAmmoCount (0x00609430, 28 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 1 external relocation(s) unchecked
 // What it does: Script command: turns argument 2 into a number and calls the method at 0x0060DF20 on its object with it.
 // ============================================================================
@@ -164898,7 +164898,7 @@ void __cdecl sub_00609430(Class_00609430* object, int argc, const char** argv)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00609450 (0x00609450, 9 B)
+// [VERIFIED] sub_00609450 = Script::WeaponStateProp_GetAlternateTotalAmmoCount (0x00609450, 9 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000209E0 (0x000209E0), which was matched first;
@@ -164914,7 +164914,7 @@ void __cdecl sub_00609450(Object* object)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00609460 (0x00609460, 28 B)
+// [VERIFIED] sub_00609460 = Script::WeaponStateProp_SetAlternateTotalAmmoCount (0x00609460, 28 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 1 external relocation(s) unchecked
 // What it does: Script command: turns argument 2 into a number and calls the method at 0x0060E150 on its object with it.
 // ============================================================================
@@ -164939,7 +164939,7 @@ void __cdecl sub_00609460(Class_00609460* object, int argc, const char** argv)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00609480 (0x00609480, 9 B)
+// [VERIFIED] sub_00609480 = Script::WeaponStateProp_GetClipAmmoCount (0x00609480, 9 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000209E0 (0x000209E0), which was matched first;
@@ -164955,7 +164955,7 @@ void __cdecl sub_00609480(Object* object)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00609490 (0x00609490, 28 B)
+// [VERIFIED] sub_00609490 = Script::WeaponStateProp_SetClipAmmoCount (0x00609490, 28 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 1 external relocation(s) unchecked
 // What it does: Script command: turns argument 2 into a number and calls the method at 0x0060DEE0 on its object with it.
 // ============================================================================
@@ -164980,7 +164980,7 @@ void __cdecl sub_00609490(Class_00609490* object, int argc, const char** argv)
 }
 
 // ============================================================================
-// [VERIFIED] sub_006094B0 (0x006094B0, 9 B)
+// [VERIFIED] sub_006094B0 = Script::WeaponStateProp_GetAlternateClipAmmoCount (0x006094B0, 9 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000209E0 (0x000209E0), which was matched first;
@@ -164996,7 +164996,7 @@ void __cdecl sub_006094B0(Object* object)
 }
 
 // ============================================================================
-// [VERIFIED] sub_006094C0 (0x006094C0, 28 B)
+// [VERIFIED] sub_006094C0 = Script::WeaponStateProp_SetAlternateClipAmmoCount (0x006094C0, 28 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 1 external relocation(s) unchecked
 // What it does: Script command: turns argument 2 into a number and calls the method at 0x0060E110 on its object with it.
 // ============================================================================
@@ -165021,7 +165021,7 @@ void __cdecl sub_006094C0(Class_006094C0* object, int argc, const char** argv)
 }
 
 // ============================================================================
-// [VERIFIED] sub_006094E0 (0x006094E0, 27 B)
+// [VERIFIED] sub_006094E0 = Script::StatePropObject_SetPriorityScale (0x006094E0, 27 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Script command StatePropObject_SetPriorityScale: turns its third text argument into a number and stores it at +0xE0 of the object.
 // ============================================================================
@@ -165067,7 +165067,7 @@ void __cdecl sub_00609500(Object* object)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00609510 (0x00609510, 45 B)
+// [VERIFIED] sub_00609510 = Script::SetProjectileDamageEnabled (0x00609510, 45 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Script command SetProjectileDamageEnabled: turns argument 1 into true / false and hands it to 0x1D3CE0, 0x20B80 and 0x164CB0.
 // ============================================================================
@@ -165124,7 +165124,7 @@ void __cdecl sub_00609540()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00609590 (0x00609590, 22 B)
+// [VERIFIED] sub_00609590 = Script::MountedWeaponStateProp_GetVehicleID (0x00609590, 22 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Script command MountedWeaponStateProp_GetVehicleID: returns +0x10 of the object 0x1F3980 gives, or 0 when there is none.
 // ============================================================================
@@ -165542,7 +165542,7 @@ void Class_00609C20::sub_00609C20(int a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00609D10 (0x00609D10, 13 B)
+// [VERIFIED] sub_00609D10 = pure3d::BillboardQuad::SetCutOffMode (0x00609D10, 13 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_0017A8E0 (Proto 0x0017A8E0), which was matched first;
@@ -165614,7 +165614,7 @@ int __cdecl sub_00609D30(int a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00609D50 (0x00609D50, 13 B)
+// [VERIFIED] sub_00609D50 = pure3d::BillboardQuad::SetDistance (0x00609D50, 13 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_001EF240 (0x001EF240), which was matched first;
@@ -170412,7 +170412,7 @@ void __cdecl sub_00617B90()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00617D90 (0x00617D90, 77 B)
+// [VERIFIED] sub_00617D90 = Script::ExplosionTemplate_StartExplosion (0x00617D90, 77 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Script command ExplosionTemplate_StartExplosion: builds a matrix at argument 1 as a vector (0x242EB0, 0x243170); calls 0x1FBAE0 with scale 1.
 // ============================================================================
@@ -170458,7 +170458,7 @@ void __cdecl ExplosionTemplate_StartExplosion(Class_00616100* object, int argc, 
 }
 
 // ============================================================================
-// [VERIFIED] sub_00617DE0 (0x00617DE0, 96 B)
+// [VERIFIED] sub_00617DE0 = Script::ExplosionTemplate_StartScaledExplosion (0x00617DE0, 96 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Script command ExplosionTemplate_StartScaledExplosion: builds a matrix at argument 1 as a vector; calls 0x1FBAE0 with argument 2 as the scale.
 // ============================================================================
@@ -170506,7 +170506,7 @@ void __cdecl ExplosionTemplate_StartScaledExplosion(Class_00616100* object, int 
 }
 
 // ============================================================================
-// [VERIFIED] sub_00617E40 (0x00617E40, 73 B)
+// [VERIFIED] sub_00617E40 = Script::ExplosionTemplate_StartScaledExplosionAt (0x00617E40, 73 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Script command ExplosionTemplate_StartScaledExplosionAt: finds argument 1 by name; calls 0x1FBAE0 with its +0x34, argument 2 as the scale and its +0x10.
 // ============================================================================
@@ -171913,7 +171913,7 @@ void __cdecl sub_00619650()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00619D50 (0x00619D50, 13 B)
+// [VERIFIED] sub_00619D50 = Script::WeaponTemplate_GetRootTemplate (0x00619D50, 13 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_001FEC40 (0x001FEC40), which was matched first;
@@ -173762,7 +173762,7 @@ void __cdecl sub_0061F370()
 }
 
 // ============================================================================
-// [VERIFIED] sub_0061F420 (0x0061F420, 60 B)
+// [VERIFIED] sub_0061F420 = Script::BoatPhysicsTemplate_DoBuoyancyVibration (0x0061F420, 60 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Script command BoatPhysicsTemplate_DoBuoyancyVibration: with an object, hands argument 1 as a float to 0xA76D0 of +0x20 of the object behind its handle +0x46C.
 // ============================================================================
@@ -177935,7 +177935,7 @@ void __cdecl sub_00625680()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00625730 (0x00625730, 17 B)
+// [VERIFIED] sub_00625730 = Script::VehicleControllerTemplate_DoVibration (0x00625730, 17 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Script command VehicleControllerTemplate_DoVibration: when given an object, runs 0xA7570 on its member at +0x20.
 // ============================================================================
@@ -186384,7 +186384,7 @@ int Class_006351D0::sub_006351D0()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00635270 (0x00635270, 35 B)
+// [VERIFIED] sub_00635270 = Script::VehicleObject_SetNPCsCanSteal (0x00635270, 35 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_0056B630 (PC 0x0056B630), which was matched first;
@@ -186416,7 +186416,7 @@ void __cdecl NISCamera_SetCollision(Class_00636A30* object, int argc, const char
 }
 
 // ============================================================================
-// [VERIFIED] sub_006352F0 (0x006352F0, 22 B)
+// [VERIFIED] sub_006352F0 = Script::VehicleObject_FadeAndDelete (0x006352F0, 22 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00216010 (0x00216010), which was matched first;
@@ -186490,7 +186490,7 @@ void __cdecl sub_006352F0(int a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_006353F0 (0x006353F0, 46 B)
+// [VERIFIED] sub_006353F0 = Script::VehicleObject_SetSirenEnabled (0x006353F0, 46 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Script command VehicleObject_SetSirenEnabled: hands argument 1 as true / false to 0xAB570 of the part 0x217470 gives, when there is one.
 // ============================================================================
@@ -186528,7 +186528,7 @@ void __cdecl VehicleObject_SetSirenEnabled(Class_00217470_00216030* object, int 
 }
 
 // ============================================================================
-// [VERIFIED] sub_00635420 (0x00635420, 11 B)
+// [VERIFIED] sub_00635420 = Script::VehicleObject_GetVehicleType (0x00635420, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00216060 (0x00216060), which was matched first;
@@ -186548,7 +186548,7 @@ int __cdecl sub_00635420(int a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00635430 (0x00635430, 46 B)
+// [VERIFIED] sub_00635430 = Script::VehicleObject_SetHornEnabled (0x00635430, 46 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Script command VehicleObject_SetHornEnabled: hands argument 1 as true / false to 0xAE970 of the part 0x217470 gives, when there is one.
 // ============================================================================
@@ -186586,7 +186586,7 @@ void __cdecl VehicleObject_SetHornEnabled(Class_00217470_00216070* object, int a
 }
 
 // ============================================================================
-// [VERIFIED] sub_00635460 (0x00635460, 74 B)
+// [VERIFIED] sub_00635460 = Script::VehicleObject_SetHealthOnZone (0x00635460, 74 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Script command VehicleObject_SetHealthOnZone: argument 1 as a number, when not negative, and argument 2 as a float go to 0xAB750 of what 0x217470 gives.
 // ============================================================================
@@ -186628,7 +186628,7 @@ void __cdecl VehicleObject_SetHealthOnZone(Class_00217470_002160A0* object, int 
 }
 
 // ============================================================================
-// [VERIFIED] sub_006354B0 (0x006354B0, 16 B)
+// [VERIFIED] sub_006354B0 = Script::VehicleObject_IsInWater (0x006354B0, 16 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_002160F0 (0x002160F0), which was matched first;
@@ -186653,7 +186653,7 @@ bool __cdecl sub_006354B0(int a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_006354C0 (0x006354C0, 24 B)
+// [VERIFIED] sub_006354C0 = Script::VehicleObject_IsBurning (0x006354C0, 24 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // verify: python portal/verify.py reports/to_submit/pc_006354C0.cpp --va 0x006354C0 --bin pc --match 'sub_006354C0' --flags '/O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4'
@@ -186677,7 +186677,7 @@ bool __cdecl sub_006354C0(int a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_006354E0 (0x006354E0, 21 B)
+// [VERIFIED] sub_006354E0 = Script::VehicleObject_Explode (0x006354E0, 21 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Script command VehicleObject_Explode: gets the vehicle part from the object (0x217380) and, if there is one, calls its slot 7.
 // ============================================================================
@@ -186721,7 +186721,7 @@ void __cdecl VehicleObject_Explode(Class_00636650* object)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00635520 (0x00635520, 91 B)
+// [VERIFIED] sub_00635520 = Script::VehicleObject_SetZoneDamageScaler (0x00635520, 91 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 1 external relocation(s) unchecked
 // What it does: Script command VehicleObject_SetZoneDamageScaler: hands +0x20 of argument 1 cast to VehicleDamageTransmitProperties to 0xB8760 of part +0x504.
 // ============================================================================
@@ -186796,7 +186796,7 @@ void __cdecl VehicleObject_SetZoneDamageScaler(Class_00217470_00216160* object, 
 }
 
 // ============================================================================
-// [VERIFIED] sub_006356E0 (0x006356E0, 44 B)
+// [VERIFIED] sub_006356E0 = Script::VehicleObject_DetachObject (0x006356E0, 44 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00216340 (0x00216340), which was matched first;
@@ -186829,7 +186829,7 @@ void __cdecl sub_006356E0(int a1, int a2, int a3)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00635710 (0x00635710, 57 B)
+// [VERIFIED] sub_00635710 = Script::VehicleObject_GetAttachedObject (0x00635710, 57 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00216370 (0x00216370), which was matched first;
@@ -186863,7 +186863,7 @@ int __cdecl sub_00635710(int a1, int a2, int a3)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00635750 (0x00635750, 46 B)
+// [VERIFIED] sub_00635750 = Script::VehicleObject_SetFunctional (0x00635750, 46 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Script command VehicleObject_SetFunctional: hands argument 1 as true / false to 0x2172E0 of the part 0x217380 gives, when there is one.
 // ============================================================================
@@ -186901,7 +186901,7 @@ void __cdecl VehicleObject_SetFunctional(Class_00217380_002163B0* object, int ar
 }
 
 // ============================================================================
-// [VERIFIED] sub_00635780 (0x00635780, 21 B)
+// [VERIFIED] sub_00635780 = Script::VehicleObject_Reset (0x00635780, 21 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Script command VehicleObject_Reset: gets the vehicle part from the object (0x217380) and, if there is one, calls its slot 3.
 // ============================================================================
@@ -186941,7 +186941,7 @@ void __cdecl VehicleObject_Reset(Class_00636650* object)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00635870 (0x00635870, 50 B)
+// [VERIFIED] sub_00635870 = Script::VehicleObject_ApplyDamage (0x00635870, 50 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Script command VehicleObject_ApplyDamage: hands argument 1 as a float, 1 and 0 to 0x217BA0 of the part 0x217380 gives, when there is one.
 // ============================================================================
@@ -186979,7 +186979,7 @@ void __cdecl VehicleObject_ApplyDamage(Class_00217380_00216660* object, int argc
 }
 
 // ============================================================================
-// [VERIFIED] sub_006358D0 (0x006358D0, 35 B)
+// [VERIFIED] sub_006358D0 = InnerQueryOrFalse (0x006358D0, 35 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // sub_006358D0 (PC 0x006358D0, 35 bytes)
@@ -187004,7 +187004,7 @@ bool __cdecl sub_006358D0(Object* owner)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00635900 (0x00635900, 35 B)
+// [VERIFIED] sub_00635900 = Script::VehicleObject_IsPlayerControlled (0x00635900, 35 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_006358D0 (PC 0x006358D0), which was matched first;
@@ -187031,7 +187031,7 @@ bool __cdecl sub_00635900(Object* owner)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00635930 (0x00635930, 40 B)
+// [VERIFIED] sub_00635930 = Script::VehicleObject_SetPilotable (0x00635930, 40 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00216720 (0x00216720), which was matched first;
@@ -187065,7 +187065,7 @@ void __cdecl sub_00635930(int a1, int a2, int a3)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00635960 (0x00635960, 35 B)
+// [VERIFIED] sub_00635960 = Script::VehicleObject_IsLocked (0x00635960, 35 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00216750 (0x00216750), which was matched first;
@@ -187093,7 +187093,7 @@ bool __cdecl sub_00635960(int a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00635990 (0x00635990, 40 B)
+// [VERIFIED] sub_00635990 = Script::VehicleObject_SetLocked (0x00635990, 40 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00216780 (0x00216780), which was matched first;
@@ -191632,7 +191632,7 @@ template <> ConcreteClassRep<AddressObject>::ConcreteClassRep(const char* name, 
 }
 
 // ============================================================================
-// [VERIFIED] sub_00642070 (0x00642070, 5 B)
+// [VERIFIED] sub_00642070 = Script::MGM_GetCurrentTurfIndex (0x00642070, 5 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00023D40 (0x00023D40), which was matched first;
@@ -191655,7 +191655,7 @@ void Class_00642070::sub_00642070()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00642080 (0x00642080, 15 B)
+// [VERIFIED] sub_00642080 = Script::MGM_OnMissionStageStarted (0x00642080, 15 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00024AA0 (0x00024AA0), which was matched first;
@@ -191672,7 +191672,7 @@ void __cdecl sub_00642080(int a1, int a2, int a3)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00642090 (0x00642090, 15 B)
+// [VERIFIED] sub_00642090 = Script::MGM_OnMissionStageEnd (0x00642090, 15 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00024AA0 (0x00024AA0), which was matched first;
@@ -191689,7 +191689,7 @@ void __cdecl sub_00642090(int a1, int a2, int a3)
 }
 
 // ============================================================================
-// [VERIFIED] sub_006420A0 (0x006420A0, 5 B)
+// [VERIFIED] sub_006420A0 = Script::MGM_OnMissionFailed (0x006420A0, 5 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00023D40 (0x00023D40), which was matched first;
@@ -191712,7 +191712,7 @@ void Class_006420A0::sub_006420A0()
 }
 
 // ============================================================================
-// [VERIFIED] sub_006420B0 (0x006420B0, 5 B)
+// [VERIFIED] sub_006420B0 = Script::MGM_OnMissionDone (0x006420B0, 5 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00023D40 (0x00023D40), which was matched first;
@@ -191735,7 +191735,7 @@ void Class_006420B0::sub_006420B0()
 }
 
 // ============================================================================
-// [VERIFIED] sub_006420C0 (0x006420C0, 5 B)
+// [VERIFIED] sub_006420C0 = Script::MGM_GetMissionActive (0x006420C0, 5 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00023D40 (0x00023D40), which was matched first;
@@ -191758,7 +191758,7 @@ void Class_006420C0::sub_006420C0()
 }
 
 // ============================================================================
-// [VERIFIED] sub_006420D0 (0x006420D0, 17 B)
+// [VERIFIED] sub_006420D0 = Script::MGM_TriggerGetID (0x006420D0, 17 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_0011CF70 (0x0011CF70), which was matched first;
@@ -191780,7 +191780,7 @@ int __cdecl sub_006420D0(int a1, int a2, int a3)
 }
 
 // ============================================================================
-// [VERIFIED] sub_006421B0 (0x006421B0, 23 B)
+// [VERIFIED] sub_006421B0 = Script::MGM_SendMessage (0x006421B0, 23 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_0003D840 (0x0003D840), which was matched first;
@@ -191794,7 +191794,7 @@ void __cdecl sub_006421B0(int a1, int a2, int* a3)
 }
 
 // ============================================================================
-// [VERIFIED] sub_006421D0 (0x006421D0, 5 B)
+// [VERIFIED] sub_006421D0 = Script::MGM_VisibilityGetEnabled (0x006421D0, 5 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00023D40 (0x00023D40), which was matched first;
@@ -191817,7 +191817,7 @@ void Class_006421D0::sub_006421D0()
 }
 
 // ============================================================================
-// [VERIFIED] sub_006421E0 (0x006421E0, 23 B)
+// [VERIFIED] sub_006421E0 = Script::MGM_VisibilitySetEnabled (0x006421E0, 23 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_0003D840 (0x0003D840), which was matched first;
@@ -191831,7 +191831,7 @@ void __cdecl sub_006421E0(int a1, int a2, int* a3)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00642200 (0x00642200, 5 B)
+// [VERIFIED] sub_00642200 = Script::MGM_VisibilityGetScaleDuringMission (0x00642200, 5 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00023D40 (0x00023D40), which was matched first;
@@ -191854,7 +191854,7 @@ void Class_00642200::sub_00642200()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00642210 (0x00642210, 23 B)
+// [VERIFIED] sub_00642210 = Script::MGM_VisibilitySetScaleDuringMission (0x00642210, 23 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00642300 (PC 0x00642300), which was matched first;
@@ -191880,7 +191880,7 @@ void __cdecl MGM_VisibilitySetTimeToEscapeCops(int a1, int argc, const char** ar
 }
 
 // ============================================================================
-// [VERIFIED] sub_00642230 (0x00642230, 5 B)
+// [VERIFIED] sub_00642230 = Script::MGM_GetVisibilityPoints (0x00642230, 5 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00023D40 (0x00023D40), which was matched first;
@@ -191903,7 +191903,7 @@ void Class_00642230::sub_00642230()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00642240 (0x00642240, 24 B)
+// [VERIFIED] sub_00642240 = Script::MGM_SetVisibilityPoints (0x00642240, 24 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 1 external relocation(s) unchecked
 // What it does: Script command: turns its first argument into a number and hands it to 0x006406F0.
 // ============================================================================
@@ -191923,7 +191923,7 @@ void __cdecl sub_00642240(void* object, int argc, const char** argv)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00642260 (0x00642260, 5 B)
+// [VERIFIED] sub_00642260 = Script::MGM_VisibilityIsRed (0x00642260, 5 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00023D40 (0x00023D40), which was matched first;
@@ -191946,7 +191946,7 @@ void Class_00642260::sub_00642260()
 }
 
 // ============================================================================
-// [VERIFIED] sub_006422B0 (0x006422B0, 40 B)
+// [VERIFIED] sub_006422B0 = Script::MGM_KillAllCops (0x006422B0, 40 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00222B70 (0x00222B70), which was matched first;
@@ -191977,7 +191977,7 @@ void __cdecl sub_006422B0(void)
 }
 
 // ============================================================================
-// [VERIFIED] sub_006422E0 (0x006422E0, 23 B)
+// [VERIFIED] sub_006422E0 = Script::MGM_VisibilityMasterEnable (0x006422E0, 23 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_0003D840 (0x0003D840), which was matched first;
@@ -191991,7 +191991,7 @@ void __cdecl sub_006422E0(int a1, int a2, int* a3)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00642300 (0x00642300, 23 B)
+// [VERIFIED] sub_00642300 = Script::MGM_VisibilitySetTimeToEscapeCops (0x00642300, 23 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Script command MGM_VisibilitySetTimeToEscapeCops: turns its text argument into a number (0x99E50) and hands it to 0x21F9E0.
 // ============================================================================
@@ -192016,7 +192016,7 @@ void __cdecl MGM_VisibilitySetTimeToEscapeCops(int a1, int argc, const char** ar
 }
 
 // ============================================================================
-// [VERIFIED] sub_00642320 (0x00642320, 23 B)
+// [VERIFIED] sub_00642320 = Script::MGM_VisibilitySetEscapeRadiusScale (0x00642320, 23 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Script command MGM_VisibilitySetEscapeRadiusScale: turns its text argument into a number (0x99E50) and hands it to 0x21F9F0.
 // ============================================================================
@@ -192041,7 +192041,7 @@ void __cdecl MGM_VisibilitySetEscapeRadiusScale(int a1, int argc, const char** a
 }
 
 // ============================================================================
-// [VERIFIED] sub_00642340 (0x00642340, 5 B)
+// [VERIFIED] sub_00642340 = Script::MGM_VisibilityResetTimers (0x00642340, 5 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00023D40 (0x00023D40), which was matched first;
@@ -192064,7 +192064,7 @@ void Class_00642340::sub_00642340()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00642350 (0x00642350, 102 B)
+// [VERIFIED] sub_00642350 = Script::MGM_VisibilityAddSphere (0x00642350, 102 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Script command MGM_VisibilityAddSphere: returns 0x220060 of argument 1 as a number, 2 as a vector (by value) and 3, 4 as floats.
 // ============================================================================
@@ -192099,7 +192099,7 @@ bool __cdecl MGM_VisibilityAddSphere(void* object, int argc, const char** argv)
 }
 
 // ============================================================================
-// [VERIFIED] sub_006423C0 (0x006423C0, 41 B)
+// [VERIFIED] sub_006423C0 = Script::MGM_VisibilityChangeSphereValue (0x006423C0, 41 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Script command MGM_VisibilityChangeSphereValue: returns what 0x21FA40 answers for argument 1 as a number and argument 2 as a float.
 // ============================================================================
@@ -192125,7 +192125,7 @@ bool __cdecl MGM_VisibilityChangeSphereValue(void* object, int argc, const char*
 }
 
 // ============================================================================
-// [VERIFIED] sub_006423F0 (0x006423F0, 23 B)
+// [VERIFIED] sub_006423F0 = Script::MGM_VisibilityScaleModifierSetDistance (0x006423F0, 23 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Script command MGM_VisibilityScaleModifierSetDistance: turns its text argument into a number (0x99E50) and hands it to 0x21FAD0.
 // ============================================================================
@@ -192150,7 +192150,7 @@ void __cdecl MGM_VisibilityScaleModifierSetDistance(int a1, int argc, const char
 }
 
 // ============================================================================
-// [VERIFIED] sub_00642410 (0x00642410, 23 B)
+// [VERIFIED] sub_00642410 = Script::MGM_VisibilityScaleModifierSetCopValue (0x00642410, 23 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Script command MGM_VisibilityScaleModifierSetCopValue: turns its text argument into a number (0x99E50) and hands it to 0x21FAE0.
 // ============================================================================
@@ -192175,7 +192175,7 @@ void __cdecl MGM_VisibilityScaleModifierSetCopValue(int a1, int argc, const char
 }
 
 // ============================================================================
-// [VERIFIED] sub_00642430 (0x00642430, 23 B)
+// [VERIFIED] sub_00642430 = Script::MGM_VisibilityScaleModifierSetCivilianValue (0x00642430, 23 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Script command MGM_VisibilityScaleModifierSetCivilianValue: turns its text argument into a number (0x99E50) and hands it to 0x21FAF0.
 // ============================================================================
@@ -192200,7 +192200,7 @@ void __cdecl MGM_VisibilityScaleModifierSetCivilianValue(int a1, int argc, const
 }
 
 // ============================================================================
-// [VERIFIED] sub_00642450 (0x00642450, 5 B)
+// [VERIFIED] sub_00642450 = Script::MGM_GetAllowCopSpawningDuringMission (0x00642450, 5 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00023D40 (0x00023D40), which was matched first;
@@ -192223,7 +192223,7 @@ void Class_00642450::sub_00642450()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00642460 (0x00642460, 23 B)
+// [VERIFIED] sub_00642460 = Script::MGM_SetAllowCopSpawningDuringMission (0x00642460, 23 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_0003D840 (0x0003D840), which was matched first;
@@ -192237,7 +192237,7 @@ void __cdecl sub_00642460(int a1, int a2, int* a3)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00642480 (0x00642480, 15 B)
+// [VERIFIED] sub_00642480 = Script::MGM_SetGangNestSaveGameString (0x00642480, 15 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00024AA0 (0x00024AA0), which was matched first;
@@ -192254,7 +192254,7 @@ void __cdecl sub_00642480(int a1, int a2, int a3)
 }
 
 // ============================================================================
-// [VERIFIED] sub_006424E0 (0x006424E0, 24 B)
+// [VERIFIED] sub_006424E0 = Script::MGM_GetGangNestDestroyed (0x006424E0, 24 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 1 external relocation(s) unchecked
 // What it does: Script command: turns its first argument into a number and hands it to 0x0063F390.
 // ============================================================================
@@ -192274,7 +192274,7 @@ void __cdecl sub_006424E0(void* object, int argc, const char** argv)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00642500 (0x00642500, 23 B)
+// [VERIFIED] sub_00642500 = Script::MGM_SetMissionFailOnRedVisibility (0x00642500, 23 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_0003D840 (0x0003D840), which was matched first;
@@ -192288,7 +192288,7 @@ void __cdecl sub_00642500(int a1, int a2, int* a3)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00642520 (0x00642520, 42 B)
+// [VERIFIED] sub_00642520 = Script::MGM_SetGangNestDestroyed (0x00642520, 42 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Script command: passes argument 1 as a number and argument 2 as a flag to the setter.
 // ============================================================================
@@ -192319,7 +192319,7 @@ void __cdecl sub_00642520(int a1, int a2, int a3)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00642550 (0x00642550, 23 B)
+// [VERIFIED] sub_00642550 = Script::MGM_SetDontEscapeCops (0x00642550, 23 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_0003D840 (0x0003D840), which was matched first;
@@ -192333,7 +192333,7 @@ void __cdecl sub_00642550(int a1, int a2, int* a3)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00642570 (0x00642570, 5 B)
+// [VERIFIED] sub_00642570 = Script::MGM_EscapeCopsNow (0x00642570, 5 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00023D40 (0x00023D40), which was matched first;
@@ -192356,7 +192356,7 @@ void Class_00642570::sub_00642570()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00642580 (0x00642580, 39 B)
+// [VERIFIED] sub_00642580 = Script::MGM_SetMetaGameStuffEnabled (0x00642580, 39 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Script command MGM_SetMetaGameStuffEnabled: turns argument 1 into true / false and hands it to 0x21FD00 and 0x1DE9C0.
 // ============================================================================
@@ -192384,7 +192384,7 @@ void __cdecl MGM_SetMetaGameStuffEnabled(void* object, int argc, const char** ar
 }
 
 // ============================================================================
-// [VERIFIED] sub_006425B0 (0x006425B0, 5 B)
+// [VERIFIED] sub_006425B0 = Script::MGM_GetGangHeatReductionForRetaliation (0x006425B0, 5 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00023D40 (0x00023D40), which was matched first;
@@ -192407,7 +192407,7 @@ void Class_006425B0::sub_006425B0()
 }
 
 // ============================================================================
-// [VERIFIED] sub_006425C0 (0x006425C0, 31 B)
+// [VERIFIED] sub_006425C0 = Script::MGM_SetIgnoreNPCModifier (0x006425C0, 31 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Script command MGM_SetIgnoreNPCModifier: turns its text argument into true or false (0x99BC0) and hands it to 0x21FD80.
 // ============================================================================
@@ -192803,7 +192803,7 @@ void Class_00642F60::sub_00642F60()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00643240 (0x00643240, 29 B)
+// [VERIFIED] sub_00643240 = Script::EnableCollisionDebugDrawables (0x00643240, 29 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // What it does: Script command EnableCollisionDebugDrawables: calls 0x2A9290 with the opposite of what 0x272E0 answers, and 1.
 // ============================================================================
@@ -192829,7 +192829,7 @@ void __cdecl EnableCollisionDebugDrawables(void* object, int argc, const char** 
 }
 
 // ============================================================================
-// [VERIFIED] sub_00643260 (0x00643260, 49 B)
+// [VERIFIED] sub_00643260 = Script::SetGroundCollisionSurfaceVisible (0x00643260, 49 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // What it does: Script command SetGroundCollisionSurfaceVisible: calls 0x2A9290 with 2 and argument 1 as true / false (true when left out).
 // ============================================================================
@@ -192858,7 +192858,7 @@ void __cdecl SetGroundCollisionSurfaceVisible(void* object, int argc, const char
 }
 
 // ============================================================================
-// [VERIFIED] sub_006432A0 (0x006432A0, 49 B)
+// [VERIFIED] sub_006432A0 = Script::SetGroundCollisionWireframeVisible (0x006432A0, 49 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // What it does: Script command SetGroundCollisionWireframeVisible: calls 0x2A9290 with 4 and argument 1 as true / false (true when left out).
 // ============================================================================
@@ -192887,7 +192887,7 @@ void __cdecl SetGroundCollisionWireframeVisible(void* object, int argc, const ch
 }
 
 // ============================================================================
-// [VERIFIED] sub_006432E0 (0x006432E0, 46 B)
+// [VERIFIED] sub_006432E0 = Script::SetGroundVisible (0x006432E0, 46 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Script command SetGroundVisible: calls 0x2A9290 with 1 and argument 1 as true / false (true when left out).
 // ============================================================================
@@ -193159,7 +193159,7 @@ Class_006437E0* Class_006437E0::sub_006437E0(int a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00643850 (0x00643850, 18 B)
+// [VERIFIED] sub_00643850 = fight::ParamValueString::ParamValueString (0x00643850, 18 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_001FC360 (Proto 0x001FC360), which was matched first;
@@ -193213,7 +193213,7 @@ Class_006438E0* Class_006438E0::sub_006438E0(int a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00643930 (0x00643930, 18 B)
+// [VERIFIED] sub_00643930 = fight::ParamValueEnum::ParamValueEnum (0x00643930, 18 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_001FC360 (Proto 0x001FC360), which was matched first;
@@ -194444,7 +194444,7 @@ int __cdecl sub_00645D20(int a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00646530 (0x00646530, 39 B)
+// [VERIFIED] sub_00646530 = choreo::ScriptReader::NextToken (0x00646530, 39 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_001F9A80 (Proto 0x001F9A80), which was matched first;
@@ -194473,7 +194473,7 @@ void Class_00646530::sub_00646530()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00646560 (0x00646560, 49 B)
+// [VERIFIED] sub_00646560 = choreo::ScriptReader::SetErrorString (0x00646560, 49 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_001F9AB0 (Proto 0x001F9AB0), which was matched first;
@@ -194568,7 +194568,7 @@ void __cdecl sub_006465E0(int a1, int a2, int a3, int a4)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00646620 (0x00646620, 67 B)
+// [VERIFIED] sub_00646620 = choreo::ScriptReader::HandleError (0x00646620, 67 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_001F9B70 (Proto 0x001F9B70), which was matched first;
@@ -194998,7 +194998,7 @@ fight::SequenceTrack::~SequenceTrack()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00649490 (0x00649490, 43 B)
+// [VERIFIED] sub_00649490 = choreo::VStrPrintf (0x00649490, 43 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Formats text into a buffer from an argument list and always ends it with a zero.
 // ============================================================================
@@ -195030,7 +195030,7 @@ int VStrPrintf(char* buffer, int size, const char* format, va_list args)
 }
 
 // ============================================================================
-// [VERIFIED] sub_006494C0 (0x006494C0, 43 B)
+// [VERIFIED] sub_006494C0 = choreo::StrPrintf (0x006494C0, 43 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: printf into a buffer of a given size; always ends the text with a zero.
 // ============================================================================
@@ -195070,7 +195070,7 @@ int StrPrintf(char* buffer, int size, const char* format, ...)
 }
 
 // ============================================================================
-// [VERIFIED] sub_006494F0 (0x006494F0, 33 B)
+// [VERIFIED] sub_006494F0 = choreo::StrSet (0x006494F0, 33 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_001FCEA0 (Proto 0x001FCEA0), which was matched first;
@@ -195089,7 +195089,7 @@ int __cdecl sub_006494F0(int a1, int a2, int a3)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00649520 (0x00649520, 75 B)
+// [VERIFIED] sub_00649520 = choreo::StrCat (0x00649520, 75 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Appends a string to a buffer of the given size, stopping when it is full, and terminates it; returns the buffer.
 // ============================================================================
@@ -195289,7 +195289,7 @@ Class_0064D960* Class_0064D960::sub_0064D960()
 }
 
 // ============================================================================
-// [VERIFIED] sub_006524C0 (0x006524C0, 14 B)
+// [VERIFIED] sub_006524C0 = pure3d::d3dShader::EnableAlphaTest (0x006524C0, 14 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // What it does: Stores in the byte at +0x28 whether its argument differs from 0.
 // ============================================================================
@@ -195314,7 +195314,7 @@ void Class_006524C0::sub_006524C0(int value)
 }
 
 // ============================================================================
-// [VERIFIED] sub_006524E0 (0x006524E0, 14 B)
+// [VERIFIED] sub_006524E0 = pure3d::d3dShader::SetTwoSided (0x006524E0, 14 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // What it does: Stores in the byte at +0x7C whether its argument differs from 0.
 // ============================================================================
@@ -195339,7 +195339,7 @@ void Class_006524E0::sub_006524E0(int value)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00652650 (0x00652650, 15 B)
+// [VERIFIED] sub_00652650 = sim::PhysicsJoint::SetParentObject (0x00652650, 15 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_0025D8F0 (Proto 0x0025D8F0), which was matched first;
@@ -195365,7 +195365,7 @@ void Class_00652650::sub_00652650(int a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00652710 (0x00652710, 15 B)
+// [VERIFIED] sub_00652710 = pure3d::d3dShader::SetAmbient (0x00652710, 15 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Stores its argument at +0x6C, then calls 0x006525C0.
 // ============================================================================
@@ -195393,7 +195393,7 @@ void Class_00652710::sub_00652710(int value)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00652720 (0x00652720, 15 B)
+// [VERIFIED] sub_00652720 = pure3d::d3dShader::SetDiffuse (0x00652720, 15 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_0025D980 (Proto 0x0025D980), which was matched first;
@@ -195419,7 +195419,7 @@ void Class_00652720::sub_00652720(int a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00652730 (0x00652730, 15 B)
+// [VERIFIED] sub_00652730 = pure3d::d3dShader::SetSpecular (0x00652730, 15 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Stores its argument at +0x68, then calls 0x006525C0.
 // ============================================================================
@@ -195447,7 +195447,7 @@ void Class_00652730::sub_00652730(int value)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00652740 (0x00652740, 15 B)
+// [VERIFIED] sub_00652740 = pure3d::d3dShader::SetEmissive (0x00652740, 15 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_0025D9A0 (Proto 0x0025D9A0), which was matched first;
@@ -195505,7 +195505,7 @@ void Class_006527F0::sub_006527F0()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00652A60 (0x00652A60, 76 B)
+// [VERIFIED] sub_00652A60 = pure3d::pddiBaseShader::InstallShader (0x00652A60, 76 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // What it does: Adds a shader to the table of installable shaders: its name, the function that makes it, one more string.
 // ============================================================================
@@ -195647,7 +195647,7 @@ extern "C" void __cdecl sub_00652BC0()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00652BF0 (0x00652BF0, 33 B)
+// [VERIFIED] sub_00652BF0 = pure3d::pddiBaseShader::pddiBaseShader (0x00652BF0, 33 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // What it does: Shader base set-up: base object first, then a serial number taken from the global shader counter at +0x0C.
 // ============================================================================
@@ -195687,7 +195687,7 @@ pddiBaseShader::pddiBaseShader()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00655850 (0x00655850, 29 B)
+// [VERIFIED] sub_00655850 = BitCount (0x00655850, 29 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // What it does: Counts the bits set in a 32-bit mask.
 // ============================================================================
@@ -195729,7 +195729,7 @@ void CountChannelBits(unsigned int redMask, unsigned int greenMask, unsigned int
 }
 
 // ============================================================================
-// [VERIFIED] sub_00655B20 (0x00655B20, 39 B)
+// [VERIFIED] sub_00655B20 = pure3d::d3dTexture::ChangeForgedTexture (0x00655B20, 39 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Replaces the Direct3D texture held at +0x10: takes a reference on the new one (COM slot 1), releases the old one (slot 2), keeps the new one.
 // ============================================================================
@@ -195774,7 +195774,7 @@ void d3dTexture::ChangeForgedTexture(Class_00655B20_Texture* texture)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00656BE0 (0x00656BE0, 54 B)
+// [VERIFIED] sub_00656BE0 = Hash (0x00656BE0, 54 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // What it does: Hashes a vertex shader name: shift-and-add over its characters, folding the top four bits back in.
 // ============================================================================
@@ -195805,7 +195805,7 @@ unsigned long Hash(const char* text)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00659E50 (0x00659E50, 25 B)
+// [VERIFIED] sub_00659E50 = pddiMemRegAlloc (0x00659E50, 25 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00262500 (Proto 0x00262500), which was matched first;
@@ -195832,7 +195832,7 @@ void __cdecl sub_00659E50(int a1, int a2)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00659E70 (0x00659E70, 21 B)
+// [VERIFIED] sub_00659E70 = pddiMemRegFree (0x00659E70, 21 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00262520 (Proto 0x00262520), which was matched first;
@@ -195970,7 +195970,7 @@ template <class T> void pddiStack<T>::Push()
 template void pddiStack<pddiRenderState>::Push();
 
 // ============================================================================
-// [VERIFIED] sub_0065AE00 (0x0065AE00, 13 B)
+// [VERIFIED] sub_0065AE00 = choreo::Transition::SetMaxCurrentAcceleration (0x0065AE00, 13 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000B8760 (0x000B8760), which was matched first;
@@ -195994,7 +195994,7 @@ int Class_0065AE00::sub_0065AE00(int a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_0065AE10 (0x0065AE10, 13 B)
+// [VERIFIED] sub_0065AE10 = choreo::Transition::SetMinDesiredVelocity (0x0065AE10, 13 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_000F78E0 (Proto 0x000F78E0), which was matched first;
@@ -196097,7 +196097,7 @@ int __cdecl sub_0065B660(int a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_0065B670 (0x0065B670, 17 B)
+// [VERIFIED] sub_0065B670 = pure3d::d3dLayeredShader::SetTexBlendMode (0x0065B670, 17 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // What it does: Stores in the byte at +0x91 whether its argument differs from 0.
 // ============================================================================
@@ -196122,7 +196122,7 @@ void Class_0065B670::sub_0065B670(int value)
 }
 
 // ============================================================================
-// [VERIFIED] sub_0065B690 (0x0065B690, 17 B)
+// [VERIFIED] sub_0065B690 = pure3d::d3dLayeredShader::EnableCBV2Layers (0x0065B690, 17 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // What it does: Stores in the byte at +0x92 whether its argument differs from 0.
 // ============================================================================
@@ -196147,7 +196147,7 @@ void Class_0065B690::sub_0065B690(int value)
 }
 
 // ============================================================================
-// [VERIFIED] sub_0065C9B0 (0x0065C9B0, 23 B)
+// [VERIFIED] sub_0065C9B0 = pure3d::pddiObject::pddiObject (0x0065C9B0, 23 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00264470 (Proto 0x00264470), which was matched first;
@@ -196462,7 +196462,7 @@ void Class_00660640::sub_00660640()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00660680 (0x00660680, 65 B)
+// [VERIFIED] sub_00660680 = math::Vector::Normalize (0x00660680, 65 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_002441B0 (0x002441B0), which was matched first;
@@ -196732,7 +196732,7 @@ bool Vector3::sub_006607E0() const
 }
 
 // ============================================================================
-// [VERIFIED] sub_00660840 (0x00660840, 116 B)
+// [VERIFIED] sub_00660840 = math::Matrix::Matrix (0x00660840, 116 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00200340 (Proto 0x00200340), which was matched first;
@@ -196785,7 +196785,7 @@ Class_00660840* Class_00660840::sub_00660840(int a1, int a2, int a3, int a4, int
 }
 
 // ============================================================================
-// [VERIFIED] sub_006608C0 (0x006608C0, 55 B)
+// [VERIFIED] sub_006608C0 = math::Matrix::Identity (0x006608C0, 55 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_002003C0 (Proto 0x002003C0), which was matched first;
@@ -196879,7 +196879,7 @@ int Class_00660900::sub_00660900()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00660930 (0x00660930, 12 B)
+// [VERIFIED] sub_00660930 = math::Matrix::IdentityTranslation (0x00660930, 12 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00200430 (Proto 0x00200430), which was matched first;
@@ -196907,7 +196907,7 @@ int Class_00660930::sub_00660930()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00660940 (0x00660940, 19 B)
+// [VERIFIED] sub_00660940 = math::Matrix::IdentityProjection (0x00660940, 19 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00200440 (Proto 0x00200440), which was matched first;
@@ -196940,7 +196940,7 @@ int Class_00660940::sub_00660940()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00660960 (0x00660960, 13 B)
+// [VERIFIED] sub_00660960 = math::Matrix::FillRotation (0x00660960, 13 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00242F50 (0x00242F50), which was matched first;
@@ -196967,7 +196967,7 @@ void Class_00660960::sub_00660960(Target_00660960* target)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00660C90 (0x00660C90, 24 B)
+// [VERIFIED] sub_00660C90 = math::Matrix::FillTranslate (0x00660C90, 24 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00200680 (Proto 0x00200680), which was matched first;
@@ -197230,7 +197230,7 @@ void Matrix::TransformPoint(const Vector3& in, Vector3& out) const
 }
 
 // ============================================================================
-// [VERIFIED] sub_00661150 (0x00661150, 147 B)
+// [VERIFIED] sub_00661150 = math::Matrix::Transform (0x00661150, 147 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00243630 (0x00243630), which was matched first;
@@ -197323,7 +197323,7 @@ void Matrix::sub_006611F0(Vector4& in, Vector4& out) const
 }
 
 // ============================================================================
-// [VERIFIED] sub_00661260 (0x00661260, 83 B)
+// [VERIFIED] sub_00661260 = math::Matrix::RotateVector (0x00661260, 83 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00243740 (0x00243740), which was matched first;
@@ -197578,7 +197578,7 @@ void Matrix::SetRotationAboutXToward(const Vector3& direction)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00662400 (0x00662400, 78 B)
+// [VERIFIED] sub_00662400 = math::Quaternion::Normalize (0x00662400, 78 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Scales a quaternion to unit length: divides each of its four parts by the root of their sum of squares.
 // ============================================================================
@@ -197959,7 +197959,7 @@ int Class_00667060::sub_00667060(int a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_006672E0 (0x006672E0, 14 B)
+// [VERIFIED] sub_006672E0 = math::Plane::Transform (0x006672E0, 14 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00232AA0 (Proto 0x00232AA0), which was matched first;
@@ -197982,7 +197982,7 @@ void Class_006672E0::sub_006672E0(int a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00668090 (0x00668090, 55 B)
+// [VERIFIED] sub_00668090 = math::Vector4::Transform (0x00668090, 55 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Transforms a four-part vector in place by a matrix, through the matrix helper at 0x00661150 and a temporary.
 // ============================================================================
@@ -198150,7 +198150,7 @@ void __cdecl sub_006683B0(int a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_006683F0 (0x006683F0, 17 B)
+// [VERIFIED] sub_006683F0 = pure3d::Entity::Entity (0x006683F0, 17 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_002002C0 (Proto 0x002002C0), which was matched first;
@@ -198211,7 +198211,7 @@ Class_00668410* Class_00668410::sub_00668410(int a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_006684D0 (0x006684D0, 31 B)
+// [VERIFIED] sub_006684D0 = tAnimatedObjectFrameController::Clone (0x006684D0, 31 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // verify: python portal/verify.py reports/to_submit/pc_006684D0.cpp --va 0x006684D0 --bin pc --match 'sub_006684D0'
@@ -198586,7 +198586,7 @@ void Class_00669DC0::sub_00669DC0()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00669F30 (0x00669F30, 63 B)
+// [VERIFIED] sub_00669F30 = pure3d::SimpleFrameController::SimpleFrameController (0x00669F30, 63 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 1 external relocation(s) unchecked
 // What it does: Makes a simple frame controller: an entity with rate 1, no range, the frame at the largest float and the looping flag set.
 // ============================================================================
@@ -199499,7 +199499,7 @@ extern "C" void __fastcall sub_0066D6D0(char* value, int unused, float x)
 }
 
 // ============================================================================
-// [VERIFIED] sub_0066DF10 (0x0066DF10, 13 B)
+// [VERIFIED] sub_0066DF10 = pure3d::Expression::GetIndex (0x0066DF10, 13 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00226D40 (Proto 0x00226D40), which was matched first;
@@ -199831,7 +199831,7 @@ void Class_00670640::sub_00670640()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00670720 (0x00670720, 128 B)
+// [VERIFIED] sub_00670720 = Destructor (0x00670720, 128 B)
 // By: RRutherrfordd (Founder) | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // sub_00670720 (PC 0x00670720, 128 bytes)
@@ -201071,7 +201071,7 @@ L_37:
 }
 
 // ============================================================================
-// [VERIFIED] sub_006762E0 (0x006762E0, 27 B)
+// [VERIFIED] sub_006762E0 = p3d::UnicodeStrLen (0x006762E0, 27 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // What it does: Counts the 16-bit characters of a zero-terminated wide string; 0 for a null pointer.
 // ============================================================================
@@ -201101,7 +201101,7 @@ int UnicodeStrLen(const unsigned short* text)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00676300 (0x00676300, 65 B)
+// [VERIFIED] sub_00676300 = p3d::UnicodeStrCpy (0x00676300, 65 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // What it does: Copies a zero-terminated wide string, at most the given number of characters (no limit when negative); returns the destination.
 // ============================================================================
@@ -201134,7 +201134,7 @@ unsigned short* UnicodeStrCpy(const unsigned short* source, unsigned short* dest
 }
 
 // ============================================================================
-// [VERIFIED] sub_006763A0 (0x006763A0, 72 B)
+// [VERIFIED] sub_006763A0 = p3d::AsciiToUnicode (0x006763A0, 72 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // What it does: Widens an 8-bit string into a 16-bit one, at most one less than the given room, terminates it and returns the count.
 // ============================================================================
@@ -201231,7 +201231,7 @@ unsigned short __cdecl sub_00677DA0(void)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00677DB0 (0x00677DB0, 12 B)
+// [VERIFIED] sub_00677DB0 = radDebugWatchEnabled (0x00677DB0, 12 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // What it does: Returns 1 when the global at 0x00831B00 is not zero.
 // ============================================================================
@@ -201893,7 +201893,7 @@ int Class_0067E810::sub_0067E810()
 }
 
 // ============================================================================
-// [VERIFIED] sub_0067E920 (0x0067E920, 501 B)
+// [VERIFIED] sub_0067E920 = Class_0067E920::Class_0067E920 (0x0067E920, 501 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4 | 1 external relocation(s) unchecked
 // ============================================================================
 // sub_0067E920 (PC 0x0067E920, 501 bytes)
@@ -202077,7 +202077,7 @@ void Class_0067F1F0::sub_0067F1F0()
 }
 
 // ============================================================================
-// [VERIFIED] sub_0067F200 (0x0067F200, 129 B)
+// [VERIFIED] sub_0067F200 = ApplyDefaultDeviceStates (0x0067F200, 129 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // sub_0067F200: sets the graphics device to a fixed set of default states and
@@ -202598,7 +202598,7 @@ Class_00681630* Class_00681630::sub_00681630()
 }
 
 // ============================================================================
-// [VERIFIED] sub_006832F0 (0x006832F0, 16 B)
+// [VERIFIED] sub_006832F0 = pure3d::RenderObjectLoader::RenderObjectLoader (0x006832F0, 16 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00239CC0 (0x00239CC0), which was matched first;
@@ -203371,7 +203371,7 @@ void* Class_00688CB0::sub_00688CB0()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00688CC0 (0x00688CC0, 21 B)
+// [VERIFIED] sub_00688CC0 = pure3d::Light::SetDecayRotationY (0x00688CC0, 21 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Light: stores the sine and cosine of the given decay rotation angle about Y at +0x44 and +0x48.
 // ============================================================================
@@ -204269,7 +204269,7 @@ void Class_00689AD0::sub_00689AD0()
 }
 
 // ============================================================================
-// [VERIFIED] sub_0068A4D0 (0x0068A4D0, 88 B)
+// [VERIFIED] sub_0068A4D0 = pddiLockInfo::MakeColour (0x0068A4D0, 88 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Packs an 8-8-8-8 colour into the locked surface's pixel format with its per-channel shifts.
 // ============================================================================
@@ -204354,7 +204354,7 @@ void Class_0068AE90::sub_0068AE90()
 }
 
 // ============================================================================
-// [VERIFIED] sub_0068AED0 (0x0068AED0, 43 B)
+// [VERIFIED] sub_0068AED0 = tImageFactory::SetTextureHints (0x0068AED0, 43 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_0021B8E0 (Proto 0x0021B8E0), which was matched first;
@@ -204384,7 +204384,7 @@ int Class_0068AED0::sub_0068AED0(int a1, int a2, int a3, int a4)
 }
 
 // ============================================================================
-// [VERIFIED] sub_0068AF40 (0x0068AF40, 63 B)
+// [VERIFIED] sub_0068AF40 = tImageFactory::FindHandler (0x0068AF40, 63 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // What it does: Looks through the image handlers for the first one that accepts the format; none gives 0.
 // ============================================================================
@@ -204612,7 +204612,7 @@ Class_0068BF40* Class_0068BF40::sub_0068BF40()
 }
 
 // ============================================================================
-// [VERIFIED] sub_0068C960 (0x0068C960, 84 B)
+// [VERIFIED] sub_0068C960 = pure3d::ImageLoader::ImageLoader (0x0068C960, 84 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 1 external relocation(s) unchecked
 // What it does: Sets up an image loader: registered for chunk 0x19001, with +0x18 = 0x20 and a new 0xA4-byte helper object of its own.
 // ============================================================================
@@ -207838,7 +207838,7 @@ Class_006A50D0* Class_006A50D0::sub_006A50D0(int a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_006A5250 (0x006A5250, 38 B)
+// [VERIFIED] sub_006A5250 = pure3d::VertexList::SetOffsetList (0x006A5250, 38 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_0024FD60 (Proto 0x0024FD60), which was matched first;
@@ -208039,7 +208039,7 @@ extern "C" void __cdecl sub_006A84F0(int value)
 }
 
 // ============================================================================
-// [VERIFIED] sub_006A95B0 (0x006A95B0, 9 B)
+// [VERIFIED] sub_006A95B0 = pure3d::ImageConverter::ImageConverter (0x006A95B0, 9 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00087E60 (0x00087E60), which was matched first;
@@ -208458,7 +208458,7 @@ Class_006ADCF0* Class_006ADCF0::sub_006ADCF0()
 }
 
 // ============================================================================
-// [VERIFIED] sub_006AE5C0 (0x006AE5C0, 20 B)
+// [VERIFIED] sub_006AE5C0 = tColourOffset::tColourOffset (0x006AE5C0, 20 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // verify: python portal/verify.py reports/to_submit/pc_006AE5C0.cpp --va 0x006AE5C0 --bin pc --match 'sub_006AE5C0'
@@ -208720,7 +208720,7 @@ Class_006B7400* Class_006B7400::sub_006B7400(int a1, int a2, int a3)
 }
 
 // ============================================================================
-// [VERIFIED] sub_006B7640 (0x006B7640, 123 B)
+// [VERIFIED] sub_006B7640 = png_sig_cmp (0x006B7640, 123 B)
 // By: RRutherrfordd (Founder) | Flags: /TC /O2 /Ot /Oy /G6 /Gd /Zp4
 // What it does: Compares bytes with the 8-byte PNG signature; zero means they match (libpng png_sig_cmp).
 // ============================================================================
@@ -208736,7 +208736,7 @@ Class_006B7400* Class_006B7400::sub_006B7400(int a1, int a2, int a3)
 #include "libpng-1.2.8/png.c"
 
 // ============================================================================
-// [VERIFIED] sub_006B76C0 (0x006B76C0, 79 B)
+// [VERIFIED] sub_006B76C0 = png_zalloc (0x006B76C0, 79 B)
 // By: RRutherrfordd (Founder) | Flags: /TC /O2 /Ot /Oy /G6 /Gd /Zp4 | 2 external relocation(s) unchecked
 // What it does: The allocation function libpng gives zlib: allocates items times size bytes and clears them (libpng png_zalloc).
 // ============================================================================
@@ -208752,7 +208752,7 @@ Class_006B7400* Class_006B7400::sub_006B7400(int a1, int a2, int a3)
 #include "libpng-1.2.8/png.c"
 
 // ============================================================================
-// [VERIFIED] sub_006B7710 (0x006B7710, 5 B)
+// [VERIFIED] sub_006B7710 = png_zfree (0x006B7710, 5 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00023D40 (0x00023D40), which was matched first;
@@ -208775,7 +208775,7 @@ void Class_006B7710::sub_006B7710()
 }
 
 // ============================================================================
-// [VERIFIED] sub_006B7720 (0x006B7720, 25 B)
+// [VERIFIED] sub_006B7720 = png_reset_crc (0x006B7720, 25 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // verify: python portal/verify.py reports/to_submit/pc_006B7720.cpp --va 0x006B7720 --bin pc --match 'sub_006B7720'
@@ -208798,7 +208798,7 @@ void __cdecl sub_006B7720(int a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_006B7740 (0x006B7740, 72 B)
+// [VERIFIED] sub_006B7740 = png_calculate_crc (0x006B7740, 72 B)
 // By: RRutherrfordd (Founder) | Flags: /TC /O2 /Ot /Oy /G6 /Gd /Zp4 | 1 external relocation(s) unchecked
 // What it does: Adds a block of bytes to the running CRC of the chunk being read, unless the chunk's CRC is to be ignored (libpng png_calculate_crc).
 // ============================================================================
@@ -208814,7 +208814,7 @@ void __cdecl sub_006B7720(int a1)
 #include "libpng-1.2.8/png.c"
 
 // ============================================================================
-// [VERIFIED] sub_006B7790 (0x006B7790, 951 B)
+// [VERIFIED] sub_006B7790 = png_free_data (0x006B7790, 951 B)
 // By: RRutherrfordd (Founder) | Flags: /TC /O2 /Ot /Oy /G6 /Gd /Zp4 | 18 external relocation(s) unchecked
 // What it does: Frees the parts of an info structure the mask names (text, palette, profile, rows and so on) (libpng png_free_data).
 // ============================================================================
@@ -208830,7 +208830,7 @@ void __cdecl sub_006B7720(int a1)
 #include "libpng-1.2.8/png.c"
 
 // ============================================================================
-// [VERIFIED] sub_006B7B50 (0x006B7B50, 85 B)
+// [VERIFIED] sub_006B7B50 = png_info_destroy (0x006B7B50, 85 B)
 // By: RRutherrfordd (Founder) | Flags: /TC /O2 /Ot /Oy /G6 /Gd /Zp4 | 1 external relocation(s) unchecked
 // What it does: Frees everything an info structure owns and resets the structure (libpng png_info_destroy).
 // ============================================================================
@@ -208846,7 +208846,7 @@ void __cdecl sub_006B7720(int a1)
 #include "libpng-1.2.8/png.c"
 
 // ============================================================================
-// [VERIFIED] sub_006B7BB0 (0x006B7BB0, 8 B)
+// [VERIFIED] sub_006B7BB0 = png_get_io_ptr (0x006B7BB0, 8 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // verify: python portal/verify.py reports/to_submit/pc_006B7BB0.cpp --va 0x006B7BB0 --bin pc --match 'sub_006B7BB0'
@@ -208867,7 +208867,7 @@ int __cdecl sub_006B7BB0(int a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_006B7BC0 (0x006B7BC0, 77 B)
+// [VERIFIED] sub_006B7BC0 = png_handle_as_unknown (0x006B7BC0, 77 B)
 // By: RRutherrfordd (Founder) | Flags: /TC /O2 /Ot /Oy /G6 /Gd /Zp4
 // What it does: Says how a chunk name is to be treated according to the list of chunks the user asked to keep (libpng png_handle_as_unknown).
 // ============================================================================
@@ -208883,7 +208883,7 @@ int __cdecl sub_006B7BB0(int a1)
 #include "libpng-1.2.8/png.c"
 
 // ============================================================================
-// [VERIFIED] sub_006B7C10 (0x006B7C10, 25 B)
+// [VERIFIED] sub_006B7C10 = png_init_mmx_flags (0x006B7C10, 25 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_0027AAE0 (Proto 0x0027AAE0), which was matched first;
@@ -208901,7 +208901,7 @@ int __cdecl sub_006B7C10(int a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_006B7C30 (0x006B7C30, 55 B)
+// [VERIFIED] sub_006B7C30 = png_create_info_struct (0x006B7C30, 55 B)
 // By: RRutherrfordd (Founder) | Flags: /TC /O2 /Ot /Oy /G6 /Gd /Zp4 | 1 external relocation(s) unchecked
 // What it does: Allocates and clears the info structure that holds what is known about an image (libpng png_create_info_struct).
 // ============================================================================
@@ -208917,7 +208917,7 @@ int __cdecl sub_006B7C10(int a1)
 #include "libpng-1.2.8/png.c"
 
 // ============================================================================
-// [VERIFIED] sub_006B7C70 (0x006B7C70, 61 B)
+// [VERIFIED] sub_006B7C70 = png_destroy_info_struct (0x006B7C70, 61 B)
 // By: RRutherrfordd (Founder) | Flags: /TC /O2 /Ot /Oy /G6 /Gd /Zp4 | 1 external relocation(s) unchecked
 // What it does: Frees an info structure and everything it owns, and clears the caller's pointer (libpng png_destroy_info_struct).
 // ============================================================================
@@ -208933,7 +208933,7 @@ int __cdecl sub_006B7C10(int a1)
 #include "libpng-1.2.8/png.c"
 
 // ============================================================================
-// [VERIFIED] sub_006B7CB0 (0x006B7CB0, 536 B)
+// [VERIFIED] sub_006B7CB0 = png_create_read_struct_2 (0x006B7CB0, 536 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Creates the structure for reading a PNG: sets handlers, checks the library version, sets up zlib (libpng png_create_read_struct_2).
 // ============================================================================
@@ -208950,7 +208950,7 @@ int __cdecl sub_006B7C10(int a1)
 #include "libpng-1.2.8/pngread.c"
 
 // ============================================================================
-// [VERIFIED] sub_006B7ED0 (0x006B7ED0, 868 B)
+// [VERIFIED] sub_006B7ED0 = png_read_info (0x006B7ED0, 868 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 56 external relocation(s) unchecked
 // What it does: Reads the signature and every chunk before the image data, handing each to its reader (libpng png_read_info).
 // ============================================================================
@@ -208966,7 +208966,7 @@ int __cdecl sub_006B7C10(int a1)
 #include "libpng-1.2.8/pngread.c"
 
 // ============================================================================
-// [VERIFIED] sub_006B8240 (0x006B8240, 66 B)
+// [VERIFIED] sub_006B8240 = png_read_update_info (0x006B8240, 66 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 4 external relocation(s) unchecked
 // What it does: Starts row reading if needed and updates the info structure for the transformations asked for (libpng png_read_update_info).
 // ============================================================================
@@ -208982,7 +208982,7 @@ int __cdecl sub_006B7C10(int a1)
 #include "libpng-1.2.8/pngread.c"
 
 // ============================================================================
-// [VERIFIED] sub_006B8290 (0x006B8290, 1172 B)
+// [VERIFIED] sub_006B8290 = png_read_row (0x006B8290, 1172 B)
 // By: RRutherrfordd (Founder) | Flags: /TC /O2 /Ot /Oy /G6 /Gd /Zp4 | 36 external relocation(s) unchecked
 // What it does: Reads and decodes one row of the image: inflates it, undoes the filter, applies the transformations (libpng png_read_row).
 // ============================================================================
@@ -208998,7 +208998,7 @@ int __cdecl sub_006B7C10(int a1)
 #include "libpng-1.2.8/pngread.c"
 
 // ============================================================================
-// [VERIFIED] sub_006B8730 (0x006B8730, 654 B)
+// [VERIFIED] sub_006B8730 = png_read_destroy (0x006B8730, 654 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 23 external relocation(s) unchecked
 // What it does: Frees everything the read structure owns (buffers, tables, zlib state) and resets it, keeping its handlers (libpng png_read_destroy).
 // ============================================================================
@@ -209014,7 +209014,7 @@ int __cdecl sub_006B7C10(int a1)
 #include "libpng-1.2.8/pngread.c"
 
 // ============================================================================
-// [VERIFIED] sub_006B89C0 (0x006B89C0, 183 B)
+// [VERIFIED] sub_006B89C0 = png_destroy_read_struct (0x006B89C0, 183 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 5 external relocation(s) unchecked
 // What it does: Frees the read structure and both info structures, and clears the caller's pointers (libpng png_destroy_read_struct).
 // ============================================================================
@@ -209030,7 +209030,7 @@ int __cdecl sub_006B7C10(int a1)
 #include "libpng-1.2.8/pngread.c"
 
 // ============================================================================
-// [VERIFIED] sub_006B8A80 (0x006B8A80, 27 B)
+// [VERIFIED] sub_006B8A80 = png_get_valid (0x006B8A80, 27 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_0027B950 (Proto 0x0027B950), which was matched first;
@@ -209050,7 +209050,7 @@ L_18:
 }
 
 // ============================================================================
-// [VERIFIED] sub_006B8AA0 (0x006B8AA0, 23 B)
+// [VERIFIED] sub_006B8AA0 = png_get_rowbytes (0x006B8AA0, 23 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_0027B970 (Proto 0x0027B970), which was matched first;
@@ -209070,7 +209070,7 @@ L_14:
 }
 
 // ============================================================================
-// [VERIFIED] sub_006B8AC0 (0x006B8AC0, 22 B)
+// [VERIFIED] sub_006B8AC0 = png_get_image_width (0x006B8AC0, 22 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_0027B990 (Proto 0x0027B990), which was matched first;
@@ -209090,7 +209090,7 @@ L_13:
 }
 
 // ============================================================================
-// [VERIFIED] sub_006B8AE0 (0x006B8AE0, 23 B)
+// [VERIFIED] sub_006B8AE0 = png_get_image_height (0x006B8AE0, 23 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_0027B9B0 (Proto 0x0027B9B0), which was matched first;
@@ -209110,7 +209110,7 @@ L_14:
 }
 
 // ============================================================================
-// [VERIFIED] sub_006B8B00 (0x006B8B00, 23 B)
+// [VERIFIED] sub_006B8B00 = png_get_bit_depth (0x006B8B00, 23 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_0027B9D0 (Proto 0x0027B9D0), which was matched first;
@@ -209130,7 +209130,7 @@ L_14:
 }
 
 // ============================================================================
-// [VERIFIED] sub_006B8B20 (0x006B8B20, 23 B)
+// [VERIFIED] sub_006B8B20 = png_get_color_type (0x006B8B20, 23 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_0027B9F0 (Proto 0x0027B9F0), which was matched first;
@@ -209150,7 +209150,7 @@ L_14:
 }
 
 // ============================================================================
-// [VERIFIED] sub_006B8B40 (0x006B8B40, 23 B)
+// [VERIFIED] sub_006B8B40 = png_get_interlace_type (0x006B8B40, 23 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_0027BA10 (Proto 0x0027BA10), which was matched first;
@@ -209170,7 +209170,7 @@ L_14:
 }
 
 // ============================================================================
-// [VERIFIED] sub_006B8B60 (0x006B8B60, 54 B)
+// [VERIFIED] sub_006B8B60 = png_get_PLTE (0x006B8B60, 54 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_0027BA30 (Proto 0x0027BA30), which was matched first;
@@ -209194,7 +209194,7 @@ L_33:
 }
 
 // ============================================================================
-// [VERIFIED] sub_006B8BA0 (0x006B8BA0, 115 B)
+// [VERIFIED] sub_006B8BA0 = png_get_tRNS (0x006B8BA0, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_0027BA70 (Proto 0x0027BA70), which was matched first;
@@ -209247,7 +209247,7 @@ L_72:
 }
 
 // ============================================================================
-// [VERIFIED] sub_006B8C20 (0x006B8C20, 12 B)
+// [VERIFIED] sub_006B8C20 = png_set_strip_16 (0x006B8C20, 12 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_0027BAF0 (Proto 0x0027BAF0), which was matched first;
@@ -209263,7 +209263,7 @@ int __cdecl sub_006B8C20(int a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_006B8C30 (0x006B8C30, 12 B)
+// [VERIFIED] sub_006B8C30 = png_set_strip_alpha (0x006B8C30, 12 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // verify: python portal/verify.py reports/to_submit/pc_006B8C30.cpp --va 0x006B8C30 --bin pc --match 'sub_006B8C30'
@@ -209303,7 +209303,7 @@ int __cdecl sub_006B8C40(int a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_006B8C50 (0x006B8C50, 399 B)
+// [VERIFIED] sub_006B8C50 = png_read_transform_info (0x006B8C50, 399 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Updates the info structure's colour type, bit depth and row size for the transformations asked for (libpng png_read_transform_info).
 // ============================================================================
@@ -209319,7 +209319,7 @@ int __cdecl sub_006B8C40(int a1)
 #include "libpng-1.2.8/pngrtran.c"
 
 // ============================================================================
-// [VERIFIED] sub_006B8DE0 (0x006B8DE0, 290 B)
+// [VERIFIED] sub_006B8DE0 = png_do_unpack (0x006B8DE0, 290 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Row transformation: expands 1-, 2- and 4-bit pixels to one byte each (libpng png_do_unpack).
 // ============================================================================
@@ -209335,7 +209335,7 @@ int __cdecl sub_006B8C40(int a1)
 #include "libpng-1.2.8/pngrtran.c"
 
 // ============================================================================
-// [VERIFIED] sub_006B8F10 (0x006B8F10, 455 B)
+// [VERIFIED] sub_006B8F10 = png_do_unshift (0x006B8F10, 455 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Row transformation: shifts samples back down to their significant bits (libpng png_do_unshift).
 // ============================================================================
@@ -209351,7 +209351,7 @@ int __cdecl sub_006B8C40(int a1)
 #include "libpng-1.2.8/pngrtran.c"
 
 // ============================================================================
-// [VERIFIED] sub_006B90E0 (0x006B90E0, 70 B)
+// [VERIFIED] sub_006B90E0 = png_do_chop (0x006B90E0, 70 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Row transformation: reduces 16-bit samples to 8 bits (libpng png_do_chop).
 // ============================================================================
@@ -209367,7 +209367,7 @@ int __cdecl sub_006B8C40(int a1)
 #include "libpng-1.2.8/pngrtran.c"
 
 // ============================================================================
-// [VERIFIED] sub_006B9130 (0x006B9130, 265 B)
+// [VERIFIED] sub_006B9130 = png_do_read_swap_alpha (0x006B9130, 265 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Row transformation: moves alpha from after the colour to before it (libpng png_do_read_swap_alpha).
 // ============================================================================
@@ -209383,7 +209383,7 @@ int __cdecl sub_006B8C40(int a1)
 #include "libpng-1.2.8/pngrtran.c"
 
 // ============================================================================
-// [VERIFIED] sub_006B9240 (0x006B9240, 212 B)
+// [VERIFIED] sub_006B9240 = png_do_read_invert_alpha (0x006B9240, 212 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Row transformation: inverts the alpha channel (libpng png_do_read_invert_alpha).
 // ============================================================================
@@ -209399,7 +209399,7 @@ int __cdecl sub_006B8C40(int a1)
 #include "libpng-1.2.8/pngrtran.c"
 
 // ============================================================================
-// [VERIFIED] sub_006B9320 (0x006B9320, 654 B)
+// [VERIFIED] sub_006B9320 = png_do_read_filler (0x006B9320, 654 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Row transformation: adds a filler byte to each pixel, before or after the colour (libpng png_do_read_filler).
 // ============================================================================
@@ -209415,7 +209415,7 @@ int __cdecl sub_006B8C40(int a1)
 #include "libpng-1.2.8/pngrtran.c"
 
 // ============================================================================
-// [VERIFIED] sub_006B95B0 (0x006B95B0, 343 B)
+// [VERIFIED] sub_006B95B0 = png_do_gray_to_rgb (0x006B95B0, 343 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Row transformation: expands grey pixels to RGB, keeping alpha (libpng png_do_gray_to_rgb).
 // ============================================================================
@@ -209431,7 +209431,7 @@ int __cdecl sub_006B8C40(int a1)
 #include "libpng-1.2.8/pngrtran.c"
 
 // ============================================================================
-// [VERIFIED] sub_006B9710 (0x006B9710, 1685 B)
+// [VERIFIED] sub_006B9710 = png_do_rgb_to_gray (0x006B9710, 1685 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Row transformation: converts RGB pixels to grey by the weighted sum; returns whether any were not grey (libpng png_do_rgb_to_gray).
 // ============================================================================
@@ -209447,7 +209447,7 @@ int __cdecl sub_006B8C40(int a1)
 #include "libpng-1.2.8/pngrtran.c"
 
 // ============================================================================
-// [VERIFIED] sub_006B9DB0 (0x006B9DB0, 4012 B)
+// [VERIFIED] sub_006B9DB0 = png_do_background (0x006B9DB0, 4012 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Row transformation: replaces transparency with the background colour, with gamma correction (libpng png_do_background).
 // ============================================================================
@@ -209463,7 +209463,7 @@ int __cdecl sub_006B8C40(int a1)
 #include "libpng-1.2.8/pngrtran.c"
 
 // ============================================================================
-// [VERIFIED] sub_006BAD60 (0x006BAD60, 900 B)
+// [VERIFIED] sub_006BAD60 = png_do_gamma (0x006BAD60, 900 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Row transformation: gamma-corrects the samples through the lookup tables (libpng png_do_gamma).
 // ============================================================================
@@ -209479,7 +209479,7 @@ int __cdecl sub_006B8C40(int a1)
 #include "libpng-1.2.8/pngrtran.c"
 
 // ============================================================================
-// [VERIFIED] sub_006BB0F0 (0x006BB0F0, 539 B)
+// [VERIFIED] sub_006BB0F0 = png_do_expand_palette (0x006BB0F0, 539 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Row transformation: expands palette indices to RGB or RGBA pixels (libpng png_do_expand_palette).
 // ============================================================================
@@ -209495,7 +209495,7 @@ int __cdecl sub_006B8C40(int a1)
 #include "libpng-1.2.8/pngrtran.c"
 
 // ============================================================================
-// [VERIFIED] sub_006BB310 (0x006BB310, 911 B)
+// [VERIFIED] sub_006BB310 = png_do_expand (0x006BB310, 911 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Row transformation: expands grey to 8 bits and turns a transparent colour into an alpha channel (libpng png_do_expand).
 // ============================================================================
@@ -209511,7 +209511,7 @@ int __cdecl sub_006B8C40(int a1)
 #include "libpng-1.2.8/pngrtran.c"
 
 // ============================================================================
-// [VERIFIED] sub_006BB6A0 (0x006BB6A0, 338 B)
+// [VERIFIED] sub_006BB6A0 = png_do_dither (0x006BB6A0, 338 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Row transformation: reduces RGB pixels to palette indices by the dither lookup tables (libpng png_do_dither).
 // ============================================================================
@@ -209527,7 +209527,7 @@ int __cdecl sub_006B8C40(int a1)
 #include "libpng-1.2.8/pngrtran.c"
 
 // ============================================================================
-// [VERIFIED] sub_006BB800 (0x006BB800, 1615 B)
+// [VERIFIED] sub_006BB800 = png_build_gamma_table (0x006BB800, 1615 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the lookup tables for gamma correction, for 8-bit and for 16-bit samples (libpng png_build_gamma_table).
 // ============================================================================
@@ -209543,7 +209543,7 @@ int __cdecl sub_006B8C40(int a1)
 #include "libpng-1.2.8/pngrtran.c"
 
 // ============================================================================
-// [VERIFIED] sub_006BBE50 (0x006BBE50, 199 B)
+// [VERIFIED] sub_006BBE50 = png_do_read_intrapixel (0x006BBE50, 199 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Row transformation: undoes MNG's intrapixel differencing (adds green back to red and blue) (libpng png_do_read_intrapixel).
 // ============================================================================
@@ -209559,7 +209559,7 @@ int __cdecl sub_006B8C40(int a1)
 #include "libpng-1.2.8/pngrtran.c"
 
 // ============================================================================
-// [VERIFIED] sub_006BBF20 (0x006BBF20, 2624 B)
+// [VERIFIED] sub_006BBF20 = png_init_read_transformations (0x006BBF20, 2624 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Prepares libpng's read transformations before the first row: background colour, gamma tables, palette changes (png_init_read_transformations).
 // ============================================================================
@@ -209576,7 +209576,7 @@ int __cdecl sub_006B8C40(int a1)
 #include "libpng-1.2.8/pngrtran.c"
 
 // ============================================================================
-// [VERIFIED] sub_006BC960 (0x006BC960, 1117 B)
+// [VERIFIED] sub_006BC960 = png_do_read_transformations (0x006BC960, 1117 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Applies every enabled libpng transformation to one decoded row of pixels (png_do_read_transformations).
 // ============================================================================
@@ -209593,7 +209593,7 @@ int __cdecl sub_006B8C40(int a1)
 #include "libpng-1.2.8/pngrtran.c"
 
 // ============================================================================
-// [VERIFIED] sub_006BCDC0 (0x006BCDC0, 9 B)
+// [VERIFIED] sub_006BCDC0 = png_set_bgr (0x006BCDC0, 9 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_0027FC90 (Proto 0x0027FC90), which was matched first;
@@ -209609,7 +209609,7 @@ int __cdecl sub_006BCDC0(int a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_006BCDD0 (0x006BCDD0, 90 B)
+// [VERIFIED] sub_006BCDD0 = png_set_filler (0x006BCDD0, 90 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Asks for a filler byte to be added to each pixel on reading, before or after the colour (libpng png_set_filler).
 // ============================================================================
@@ -209625,7 +209625,7 @@ int __cdecl sub_006BCDC0(int a1)
 #include "libpng-1.2.8/pngtrans.c"
 
 // ============================================================================
-// [VERIFIED] sub_006BCE30 (0x006BCE30, 125 B)
+// [VERIFIED] sub_006BCE30 = png_do_invert (0x006BCE30, 125 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Row transformation: inverts grey samples (libpng png_do_invert).
 // ============================================================================
@@ -209641,7 +209641,7 @@ int __cdecl sub_006BCDC0(int a1)
 #include "libpng-1.2.8/pngtrans.c"
 
 // ============================================================================
-// [VERIFIED] sub_006BCEB0 (0x006BCEB0, 50 B)
+// [VERIFIED] sub_006BCEB0 = png_do_swap (0x006BCEB0, 50 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Row transformation: swaps the two bytes of each 16-bit sample (libpng png_do_swap).
 // ============================================================================
@@ -209657,7 +209657,7 @@ int __cdecl sub_006BCDC0(int a1)
 #include "libpng-1.2.8/pngtrans.c"
 
 // ============================================================================
-// [VERIFIED] sub_006BCEF0 (0x006BCEF0, 79 B)
+// [VERIFIED] sub_006BCEF0 = png_do_packswap (0x006BCEF0, 79 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Row transformation: reverses the order of the pixels packed in each byte (libpng png_do_packswap).
 // ============================================================================
@@ -209673,7 +209673,7 @@ int __cdecl sub_006BCDC0(int a1)
 #include "libpng-1.2.8/pngtrans.c"
 
 // ============================================================================
-// [VERIFIED] sub_006BCF40 (0x006BCF40, 547 B)
+// [VERIFIED] sub_006BCF40 = png_do_strip_filler (0x006BCF40, 547 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Row transformation: removes the filler or alpha byte from each pixel (libpng png_do_strip_filler).
 // ============================================================================
@@ -209689,7 +209689,7 @@ int __cdecl sub_006BCDC0(int a1)
 #include "libpng-1.2.8/pngtrans.c"
 
 // ============================================================================
-// [VERIFIED] sub_006BD170 (0x006BD170, 195 B)
+// [VERIFIED] sub_006BD170 = png_do_bgr (0x006BD170, 195 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Row transformation: swaps red and blue (libpng png_do_bgr).
 // ============================================================================
@@ -209705,7 +209705,7 @@ int __cdecl sub_006BCDC0(int a1)
 #include "libpng-1.2.8/pngtrans.c"
 
 // ============================================================================
-// [VERIFIED] sub_006BD240 (0x006BD240, 32 B)
+// [VERIFIED] sub_006BD240 = png_read_data (0x006BD240, 32 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 1 external relocation(s) unchecked
 // What it does: Reads bytes of the file through the read function the user set; none set is a fatal error (libpng png_read_data).
 // ============================================================================
@@ -209721,7 +209721,7 @@ int __cdecl sub_006BCDC0(int a1)
 #include "libpng-1.2.8/pngrio.c"
 
 // ============================================================================
-// [VERIFIED] sub_006BD260 (0x006BD260, 52 B)
+// [VERIFIED] sub_006BD260 = png_default_read_data (0x006BD260, 52 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Reads image bytes from the file with fread and reports a read error if too few arrive (libpng png_default_read_data).
 // ============================================================================
@@ -209738,7 +209738,7 @@ int __cdecl sub_006BCDC0(int a1)
 #include "libpng-1.2.8/pngrio.c"
 
 // ============================================================================
-// [VERIFIED] sub_006BD2A0 (0x006BD2A0, 83 B)
+// [VERIFIED] sub_006BD2A0 = png_set_read_fn (0x006BD2A0, 83 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 3 external relocation(s) unchecked
 // What it does: Sets the function and the pointer libpng reads the file with (libpng png_set_read_fn).
 // ============================================================================
@@ -209754,7 +209754,7 @@ int __cdecl sub_006BCDC0(int a1)
 #include "libpng-1.2.8/pngrio.c"
 
 // ============================================================================
-// [VERIFIED] sub_006BD300 (0x006BD300, 143 B)
+// [VERIFIED] sub_006BD300 = png_format_buffer (0x006BD300, 143 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds a libpng message: the four-letter chunk name, then the error text (png_format_buffer).
 // ============================================================================
@@ -209771,7 +209771,7 @@ int __cdecl sub_006BCDC0(int a1)
 #include "libpng-1.2.8/pngerror.c"
 
 // ============================================================================
-// [VERIFIED] sub_006BD390 (0x006BD390, 296 B)
+// [VERIFIED] sub_006BD390 = png_default_error (0x006BD390, 296 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: libpng's default error handler: prints the error text and jumps back to the caller's saved point (png_default_error).
 // ============================================================================
@@ -209788,7 +209788,7 @@ int __cdecl sub_006BCDC0(int a1)
 #include "libpng-1.2.8/pngerror.c"
 
 // ============================================================================
-// [VERIFIED] sub_006BD4C0 (0x006BD4C0, 293 B)
+// [VERIFIED] sub_006BD4C0 = png_default_warning (0x006BD4C0, 293 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: libpng's default warning handler: prints the warning text (png_default_warning).
 // ============================================================================
@@ -209805,7 +209805,7 @@ int __cdecl sub_006BCDC0(int a1)
 #include "libpng-1.2.8/pngerror.c"
 
 // ============================================================================
-// [VERIFIED] sub_006BD5F0 (0x006BD5F0, 26 B)
+// [VERIFIED] sub_006BD5F0 = png_set_error_fn (0x006BD5F0, 26 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00288AC0 (Proto 0x00288AC0), which was matched first;
@@ -209823,7 +209823,7 @@ int __cdecl sub_006BD5F0(int a1, int a2, int a3, int a4)
 }
 
 // ============================================================================
-// [VERIFIED] sub_006BD610 (0x006BD610, 156 B)
+// [VERIFIED] sub_006BD610 = png_error (0x006BD610, 156 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Reports a fatal error through the user's handler; if that returns, the default handler takes over (libpng png_error).
 // ============================================================================
@@ -209839,7 +209839,7 @@ int __cdecl sub_006BD5F0(int a1, int a2, int a3, int a4)
 #include "libpng-1.2.8/pngerror.c"
 
 // ============================================================================
-// [VERIFIED] sub_006BD6B0 (0x006BD6B0, 80 B)
+// [VERIFIED] sub_006BD6B0 = png_warning (0x006BD6B0, 80 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 1 external relocation(s) unchecked
 // What it does: Reports a warning through the user's handler, or the default one (libpng png_warning).
 // ============================================================================
@@ -209855,7 +209855,7 @@ int __cdecl sub_006BD5F0(int a1, int a2, int a3, int a4)
 #include "libpng-1.2.8/pngerror.c"
 
 // ============================================================================
-// [VERIFIED] sub_006BD700 (0x006BD700, 38 B)
+// [VERIFIED] sub_006BD700 = png_chunk_error (0x006BD700, 38 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Reports a fatal error with the current chunk's name put in front of the message (libpng png_chunk_error).
 // ============================================================================
@@ -209871,7 +209871,7 @@ int __cdecl sub_006BD5F0(int a1, int a2, int a3, int a4)
 #include "libpng-1.2.8/pngerror.c"
 
 // ============================================================================
-// [VERIFIED] sub_006BD730 (0x006BD730, 41 B)
+// [VERIFIED] sub_006BD730 = png_chunk_warning (0x006BD730, 41 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 1 external relocation(s) unchecked
 // What it does: Reports a warning with the current chunk's name put in front of the message (libpng png_chunk_warning).
 // ============================================================================
@@ -209887,7 +209887,7 @@ int __cdecl sub_006BD5F0(int a1, int a2, int a3, int a4)
 #include "libpng-1.2.8/pngerror.c"
 
 // ============================================================================
-// [VERIFIED] sub_006BD760 (0x006BD760, 126 B)
+// [VERIFIED] sub_006BD760 = png_create_struct_2 (0x006BD760, 126 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Allocates and clears a png or info structure by type, through the user's allocator if one is given (libpng png_create_struct_2).
 // ============================================================================
@@ -209904,7 +209904,7 @@ int __cdecl sub_006BD5F0(int a1, int a2, int a3, int a4)
 #include "libpng-1.2.8/pngmem.c"
 
 // ============================================================================
-// [VERIFIED] sub_006BD7E0 (0x006BD7E0, 73 B)
+// [VERIFIED] sub_006BD7E0 = png_destroy_struct_2 (0x006BD7E0, 73 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Frees a png or info structure, through the user's free function if one is given (libpng png_destroy_struct_2).
 // ============================================================================
@@ -209921,7 +209921,7 @@ int __cdecl sub_006BD5F0(int a1, int a2, int a3, int a4)
 #include "libpng-1.2.8/pngmem.c"
 
 // ============================================================================
-// [VERIFIED] sub_006BD830 (0x006BD830, 35 B)
+// [VERIFIED] sub_006BD830 = png_memcpy_check (0x006BD830, 35 B)
 // By: lemiur | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_002C6A20 (0x002C6A20), which was matched first;
@@ -209958,7 +209958,7 @@ extern "C" png_voidp __cdecl png_memcpy_check(png_structp png_ptr, png_voidp s1,
 }
 
 // ============================================================================
-// [VERIFIED] sub_006BD860 (0x006BD860, 49 B)
+// [VERIFIED] sub_006BD860 = png_memset_check (0x006BD860, 49 B)
 // By: lemiur | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_002C6A50 (0x002C6A50), which was matched first;
@@ -209995,7 +209995,7 @@ extern "C" png_voidp __cdecl png_memset_check(png_structp png_ptr, png_voidp s1,
 }
 
 // ============================================================================
-// [VERIFIED] sub_006BD8A0 (0x006BD8A0, 35 B)
+// [VERIFIED] sub_006BD8A0 = png_set_mem_fn (0x006BD8A0, 35 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00288D70 (Proto 0x00288D70), which was matched first;
@@ -210013,7 +210013,7 @@ int __cdecl sub_006BD8A0(int a1, int a2, int a3, int a4)
 }
 
 // ============================================================================
-// [VERIFIED] sub_006BD8D0 (0x006BD8D0, 84 B)
+// [VERIFIED] sub_006BD8D0 = png_malloc (0x006BD8D0, 84 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Allocates memory through the user's allocator or the default one; running out is a fatal error (libpng png_malloc).
 // ============================================================================
@@ -210030,7 +210030,7 @@ int __cdecl sub_006BD8A0(int a1, int a2, int a3, int a4)
 #include "libpng-1.2.8/pngmem.c"
 
 // ============================================================================
-// [VERIFIED] sub_006BD930 (0x006BD930, 45 B)
+// [VERIFIED] sub_006BD930 = png_free (0x006BD930, 45 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Frees memory through the user's free function or the default one; null is ignored (libpng png_free).
 // ============================================================================
@@ -210047,7 +210047,7 @@ int __cdecl sub_006BD8A0(int a1, int a2, int a3, int a4)
 #include "libpng-1.2.8/pngmem.c"
 
 // ============================================================================
-// [VERIFIED] sub_006BD960 (0x006BD960, 39 B)
+// [VERIFIED] sub_006BD960 = png_malloc_warn (0x006BD960, 39 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // verify: python portal/verify.py reports/to_submit/pc_006BD960.cpp --va 0x006BD960 --bin pc --match 'sub_006BD960'
@@ -210076,7 +210076,7 @@ void __cdecl sub_006BD960(int a1, int a2)
 }
 
 // ============================================================================
-// [VERIFIED] sub_006BD990 (0x006BD990, 722 B)
+// [VERIFIED] sub_006BD990 = crc32_little (0x006BD990, 722 B)
 // By: RRutherrfordd (Founder) | Flags: /TC /O2 /Ot /Oy /G6 /Gd /Zp4
 // What it does: Updates a CRC-32 over a block of bytes four at a time, for little-endian machines (zlib 1.2.1's crc32_little).
 // ============================================================================
@@ -210092,7 +210092,7 @@ void __cdecl sub_006BD960(int a1, int a2)
 #include "zlib-1.2.1/crc32.c"
 
 // ============================================================================
-// [VERIFIED] sub_006BDC70 (0x006BDC70, 24 B)
+// [VERIFIED] sub_006BDC70 = crc32 (0x006BDC70, 24 B)
 // By: RRutherrfordd (Founder) | Flags: /TC /O2 /Ot /Oy /G6 /Gd /Zp4
 // What it does: Updates a running CRC-32 checksum with a block of bytes (zlib 1.2.1's crc32); it hands the work to the little-endian routine.
 // ============================================================================
@@ -210108,7 +210108,7 @@ void __cdecl sub_006BD960(int a1, int a2)
 #include "zlib-1.2.1/crc32.c"
 
 // ============================================================================
-// [VERIFIED] sub_006BDC90 (0x006BDC90, 73 B)
+// [VERIFIED] sub_006BDC90 = inflateReset (0x006BDC90, 73 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00289160 (Proto 0x00289160), which was matched first;
@@ -210145,7 +210145,7 @@ L_43:
 }
 
 // ============================================================================
-// [VERIFIED] sub_006BDCE0 (0x006BDCE0, 199 B)
+// [VERIFIED] sub_006BDCE0 = inflateInit2_ (0x006BDCE0, 199 B)
 // By: RRutherrfordd (Founder) | Flags: /TC /O2 /Ot /Oy /G6 /Gd /Zp4 | 2 external relocation(s) unchecked
 // What it does: Sets up a stream for decompression with a chosen window size, after checking the caller's zlib version (zlib 1.2.1's inflateInit2_).
 // ============================================================================
@@ -210161,7 +210161,7 @@ L_43:
 #include "zlib-1.2.1/inflate.c"
 
 // ============================================================================
-// [VERIFIED] sub_006BDDB0 (0x006BDDB0, 26 B)
+// [VERIFIED] sub_006BDDB0 = inflateInit_ (0x006BDDB0, 26 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00289280 (Proto 0x00289280), which was matched first;
@@ -210178,7 +210178,7 @@ void __cdecl sub_006BDDB0(int a1, int a2, int a3)
 }
 
 // ============================================================================
-// [VERIFIED] sub_006BDDD0 (0x006BDDD0, 277 B)
+// [VERIFIED] sub_006BDDD0 = updatewindow (0x006BDDD0, 277 B)
 // By: RRutherrfordd (Founder) | Flags: /TC /O2 /Ot /Oy /G6 /Gd /Zp4
 // What it does: Copies the newest output into zlib's sliding window so later matches can reach back into it (zlib 1.2.1's updatewindow).
 // ============================================================================
@@ -210194,7 +210194,7 @@ void __cdecl sub_006BDDB0(int a1, int a2, int a3)
 #include "zlib-1.2.1/inflate.c"
 
 // ============================================================================
-// [VERIFIED] sub_006BDEF0 (0x006BDEF0, 5204 B)
+// [VERIFIED] sub_006BDEF0 = inflate (0x006BDEF0, 5204 B)
 // By: RRutherrfordd (Founder) | Flags: /TC /O2 /Ot /Oy /G6 /Gd /Zp4 | 20 external relocation(s) unchecked
 // What it does: Decompresses as much of a deflate, zlib or gzip stream as the buffers allow: the state machine at the heart of zlib 1.2.1 (inflate).
 // ============================================================================
@@ -210210,7 +210210,7 @@ void __cdecl sub_006BDDB0(int a1, int a2, int a3)
 #include "zlib-1.2.1/inflate.c"
 
 // ============================================================================
-// [VERIFIED] sub_006BF350 (0x006BF350, 72 B)
+// [VERIFIED] sub_006BF350 = inflateEnd (0x006BF350, 72 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_0028A820 (Proto 0x0028A820), which was matched first;
@@ -210256,7 +210256,7 @@ int __cdecl sub_006BF3A0(int a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_006BF3D0 (0x006BF3D0, 38 B)
+// [VERIFIED] sub_006BF3D0 = png_crc_read (0x006BF3D0, 38 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 2 external relocation(s) unchecked
 // What it does: Reads chunk data and adds it to the running CRC (libpng png_crc_read).
 // ============================================================================
@@ -210272,7 +210272,7 @@ int __cdecl sub_006BF3A0(int a1)
 #include "libpng-1.2.8/pngrutil.c"
 
 // ============================================================================
-// [VERIFIED] sub_006BF400 (0x006BF400, 124 B)
+// [VERIFIED] sub_006BF400 = png_crc_error (0x006BF400, 124 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 1 external relocation(s) unchecked
 // What it does: Reads the chunk's stored CRC and compares it with the one computed; nonzero means they differ (libpng png_crc_error).
 // ============================================================================
@@ -210288,7 +210288,7 @@ int __cdecl sub_006BF3A0(int a1)
 #include "libpng-1.2.8/pngrutil.c"
 
 // ============================================================================
-// [VERIFIED] sub_006BF480 (0x006BF480, 970 B)
+// [VERIFIED] sub_006BF480 = png_decompress_chunk (0x006BF480, 970 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Inflates the compressed part of a chunk into newly allocated memory (libpng png_decompress_chunk).
 // ============================================================================
@@ -210305,7 +210305,7 @@ int __cdecl sub_006BF3A0(int a1)
 #include "libpng-1.2.8/pngrutil.c"
 
 // ============================================================================
-// [VERIFIED] sub_006BF850 (0x006BF850, 93 B)
+// [VERIFIED] sub_006BF850 = png_check_chunk_name (0x006BF850, 93 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 1 external relocation(s) unchecked
 // What it does: Checks that a chunk's four name bytes are letters; anything else is a fatal error (libpng png_check_chunk_name).
 // ============================================================================
@@ -210321,7 +210321,7 @@ int __cdecl sub_006BF3A0(int a1)
 #include "libpng-1.2.8/pngrutil.c"
 
 // ============================================================================
-// [VERIFIED] sub_006BF8B0 (0x006BF8B0, 785 B)
+// [VERIFIED] sub_006BF8B0 = png_combine_row (0x006BF8B0, 785 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Copies the pixels of the row just read into the caller's row, all of them or those the mask selects (libpng png_combine_row).
 // ============================================================================
@@ -210337,7 +210337,7 @@ int __cdecl sub_006BF3A0(int a1)
 #include "libpng-1.2.8/pngrutil.c"
 
 // ============================================================================
-// [VERIFIED] sub_006BFBD0 (0x006BFBD0, 1106 B)
+// [VERIFIED] sub_006BFBD0 = png_do_read_interlace (0x006BFBD0, 1106 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 1 external relocation(s) unchecked
 // What it does: Spreads the pixels of an interlaced pass across the full row width (libpng png_do_read_interlace).
 // ============================================================================
@@ -210353,7 +210353,7 @@ int __cdecl sub_006BF3A0(int a1)
 #include "libpng-1.2.8/pngrutil.c"
 
 // ============================================================================
-// [VERIFIED] sub_006C0030 (0x006C0030, 468 B)
+// [VERIFIED] sub_006C0030 = png_read_filter_row (0x006C0030, 468 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 1 external relocation(s) unchecked
 // What it does: Undoes a row's filter (sub, up, average or Paeth) using the previous row (libpng png_read_filter_row).
 // ============================================================================
@@ -210369,7 +210369,7 @@ int __cdecl sub_006BF3A0(int a1)
 #include "libpng-1.2.8/pngrutil.c"
 
 // ============================================================================
-// [VERIFIED] sub_006C0210 (0x006C0210, 691 B)
+// [VERIFIED] sub_006C0210 = png_read_start_row (0x006C0210, 691 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 9 external relocation(s) unchecked
 // What it does: Sets up row reading: interlace pass sizes, the largest pixel depth needed, and the row buffers (libpng png_read_start_row).
 // ============================================================================
@@ -210385,7 +210385,7 @@ int __cdecl sub_006BF3A0(int a1)
 #include "libpng-1.2.8/pngrutil.c"
 
 // ============================================================================
-// [VERIFIED] sub_006C04D0 (0x006C04D0, 65 B)
+// [VERIFIED] sub_006C04D0 = png_get_uint_31 (0x006C04D0, 65 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_0028B9A0 (Proto 0x0028B9A0), which was matched first;
@@ -210419,7 +210419,7 @@ int __cdecl sub_006C04D0(int a1, int a2)
 }
 
 // ============================================================================
-// [VERIFIED] sub_006C0520 (0x006C0520, 198 B)
+// [VERIFIED] sub_006C0520 = png_crc_finish (0x006C0520, 198 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 6 external relocation(s) unchecked
 // What it does: Skips the rest of a chunk and checks its CRC, warning or failing as the chunk's kind requires (libpng png_crc_finish).
 // ============================================================================
@@ -210435,7 +210435,7 @@ int __cdecl sub_006C04D0(int a1, int a2)
 #include "libpng-1.2.8/pngrutil.c"
 
 // ============================================================================
-// [VERIFIED] sub_006C05F0 (0x006C05F0, 452 B)
+// [VERIFIED] sub_006C05F0 = png_handle_IHDR (0x006C05F0, 452 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 7 external relocation(s) unchecked
 // What it does: Reads a PNG file's IHDR chunk, the image header (size, bit depth, colour type, interlace), checks it and stores it (libpng png_handle_IHDR).
 // ============================================================================
@@ -210451,7 +210451,7 @@ int __cdecl sub_006C04D0(int a1, int a2)
 #include "libpng-1.2.8/pngrutil.c"
 
 // ============================================================================
-// [VERIFIED] sub_006C07C0 (0x006C07C0, 411 B)
+// [VERIFIED] sub_006C07C0 = png_handle_PLTE (0x006C07C0, 411 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 10 external relocation(s) unchecked
 // What it does: Reads a PNG file's PLTE chunk, the palette, checks it and stores it (libpng png_handle_PLTE).
 // ============================================================================
@@ -210467,7 +210467,7 @@ int __cdecl sub_006C04D0(int a1, int a2)
 #include "libpng-1.2.8/pngrutil.c"
 
 // ============================================================================
-// [VERIFIED] sub_006C0960 (0x006C0960, 75 B)
+// [VERIFIED] sub_006C0960 = png_handle_IEND (0x006C0960, 75 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 2 external relocation(s) unchecked
 // What it does: Reads a PNG file's IEND chunk, the end marker, checks it and stores it (libpng png_handle_IEND).
 // ============================================================================
@@ -210483,7 +210483,7 @@ int __cdecl sub_006C04D0(int a1, int a2)
 #include "libpng-1.2.8/pngrutil.c"
 
 // ============================================================================
-// [VERIFIED] sub_006C09B0 (0x006C09B0, 378 B)
+// [VERIFIED] sub_006C09B0 = png_handle_gAMA (0x006C09B0, 378 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Reads a PNG file's gAMA chunk, the gamma value, checks it and stores it (libpng png_handle_gAMA).
 // ============================================================================
@@ -210500,7 +210500,7 @@ int __cdecl sub_006C04D0(int a1, int a2)
 #include "libpng-1.2.8/pngrutil.c"
 
 // ============================================================================
-// [VERIFIED] sub_006C0B30 (0x006C0B30, 374 B)
+// [VERIFIED] sub_006C0B30 = png_handle_sBIT (0x006C0B30, 374 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 9 external relocation(s) unchecked
 // What it does: Reads a PNG file's sBIT chunk, the significant bits per channel, checks it and stores it (libpng png_handle_sBIT).
 // ============================================================================
@@ -210516,7 +210516,7 @@ int __cdecl sub_006C04D0(int a1, int a2)
 #include "libpng-1.2.8/pngrutil.c"
 
 // ============================================================================
-// [VERIFIED] sub_006C0CB0 (0x006C0CB0, 1311 B)
+// [VERIFIED] sub_006C0CB0 = png_handle_cHRM (0x006C0CB0, 1311 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Reads a PNG file's cHRM chunk: the white point and the primary colours, checked and stored (png_handle_cHRM).
 // ============================================================================
@@ -210533,7 +210533,7 @@ int __cdecl sub_006C04D0(int a1, int a2)
 #include "libpng-1.2.8/pngrutil.c"
 
 // ============================================================================
-// [VERIFIED] sub_006C11D0 (0x006C11D0, 502 B)
+// [VERIFIED] sub_006C11D0 = png_handle_sRGB (0x006C11D0, 502 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Reads a PNG file's sRGB chunk, the sRGB rendering intent, checks it and stores it (libpng png_handle_sRGB).
 // ============================================================================
@@ -210550,7 +210550,7 @@ int __cdecl sub_006C04D0(int a1, int a2)
 #include "libpng-1.2.8/pngrutil.c"
 
 // ============================================================================
-// [VERIFIED] sub_006C13D0 (0x006C13D0, 433 B)
+// [VERIFIED] sub_006C13D0 = png_handle_iCCP (0x006C13D0, 433 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 18 external relocation(s) unchecked
 // What it does: Reads a PNG file's iCCP chunk, the embedded colour profile, checks it and stores it (libpng png_handle_iCCP).
 // ============================================================================
@@ -210730,7 +210730,7 @@ png_handle_sPLT(png_structp png_ptr, png_infop info_ptr, png_uint_32 length)
 }
 
 // ============================================================================
-// [VERIFIED] sub_006C17E0 (0x006C17E0, 602 B)
+// [VERIFIED] sub_006C17E0 = png_handle_tRNS (0x006C17E0, 602 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 12 external relocation(s) unchecked
 // What it does: Reads a PNG file's tRNS chunk, the transparency data, checks it and stores it (libpng png_handle_tRNS).
 // ============================================================================
@@ -210746,7 +210746,7 @@ png_handle_sPLT(png_structp png_ptr, png_infop info_ptr, png_uint_32 length)
 #include "libpng-1.2.8/pngrutil.c"
 
 // ============================================================================
-// [VERIFIED] sub_006C1A40 (0x006C1A40, 536 B)
+// [VERIFIED] sub_006C1A40 = png_handle_bKGD (0x006C1A40, 536 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 9 external relocation(s) unchecked
 // What it does: Reads a PNG file's bKGD chunk, the background colour, checks it and stores it (libpng png_handle_bKGD).
 // ============================================================================
@@ -210762,7 +210762,7 @@ png_handle_sPLT(png_structp png_ptr, png_infop info_ptr, png_uint_32 length)
 #include "libpng-1.2.8/pngrutil.c"
 
 // ============================================================================
-// [VERIFIED] sub_006C1C60 (0x006C1C60, 367 B)
+// [VERIFIED] sub_006C1C60 = png_handle_hIST (0x006C1C60, 367 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 8 external relocation(s) unchecked
 // What it does: Reads a PNG file's hIST chunk, the palette histogram, checks it and stores it (libpng png_handle_hIST).
 // ============================================================================
@@ -210778,7 +210778,7 @@ png_handle_sPLT(png_structp png_ptr, png_infop info_ptr, png_uint_32 length)
 #include "libpng-1.2.8/pngrutil.c"
 
 // ============================================================================
-// [VERIFIED] sub_006C1DD0 (0x006C1DD0, 286 B)
+// [VERIFIED] sub_006C1DD0 = png_handle_pHYs (0x006C1DD0, 286 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 7 external relocation(s) unchecked
 // What it does: Reads a PNG file's pHYs chunk, the pixel size (resolution), checks it and stores it (libpng png_handle_pHYs).
 // ============================================================================
@@ -210794,7 +210794,7 @@ png_handle_sPLT(png_structp png_ptr, png_infop info_ptr, png_uint_32 length)
 #include "libpng-1.2.8/pngrutil.c"
 
 // ============================================================================
-// [VERIFIED] sub_006C1EF0 (0x006C1EF0, 287 B)
+// [VERIFIED] sub_006C1EF0 = png_handle_oFFs (0x006C1EF0, 287 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 7 external relocation(s) unchecked
 // What it does: Reads a PNG file's oFFs chunk, the image offset, checks it and stores it (libpng png_handle_oFFs).
 // ============================================================================
@@ -210810,7 +210810,7 @@ png_handle_sPLT(png_structp png_ptr, png_infop info_ptr, png_uint_32 length)
 #include "libpng-1.2.8/pngrutil.c"
 
 // ============================================================================
-// [VERIFIED] sub_006C2010 (0x006C2010, 693 B)
+// [VERIFIED] sub_006C2010 = png_handle_pCAL (0x006C2010, 693 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 22 external relocation(s) unchecked
 // What it does: Reads a PNG file's pCAL chunk, the pixel calibration, checks it and stores it (libpng png_handle_pCAL).
 // ============================================================================
@@ -210826,7 +210826,7 @@ png_handle_sPLT(png_structp png_ptr, png_infop info_ptr, png_uint_32 length)
 #include "libpng-1.2.8/pngrutil.c"
 
 // ============================================================================
-// [VERIFIED] sub_006C22D0 (0x006C22D0, 442 B)
+// [VERIFIED] sub_006C22D0 = png_handle_sCAL (0x006C22D0, 442 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Reads a PNG file's sCAL chunk, the physical scale, checks it and stores it (libpng png_handle_sCAL).
 // ============================================================================
@@ -210843,7 +210843,7 @@ png_handle_sPLT(png_structp png_ptr, png_infop info_ptr, png_uint_32 length)
 #include "libpng-1.2.8/pngrutil.c"
 
 // ============================================================================
-// [VERIFIED] sub_006C2490 (0x006C2490, 252 B)
+// [VERIFIED] sub_006C2490 = png_handle_tIME (0x006C2490, 252 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 6 external relocation(s) unchecked
 // What it does: Reads a PNG file's tIME chunk, the last-modified time, checks it and stores it (libpng png_handle_tIME).
 // ============================================================================
@@ -210859,7 +210859,7 @@ png_handle_sPLT(png_structp png_ptr, png_infop info_ptr, png_uint_32 length)
 #include "libpng-1.2.8/pngrutil.c"
 
 // ============================================================================
-// [VERIFIED] sub_006C2590 (0x006C2590, 292 B)
+// [VERIFIED] sub_006C2590 = png_handle_tEXt (0x006C2590, 292 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 13 external relocation(s) unchecked
 // What it does: Reads a PNG file's tEXt chunk, a text comment, checks it and stores it (libpng png_handle_tEXt).
 // ============================================================================
@@ -210875,7 +210875,7 @@ png_handle_sPLT(png_structp png_ptr, png_infop info_ptr, png_uint_32 length)
 #include "libpng-1.2.8/pngrutil.c"
 
 // ============================================================================
-// [VERIFIED] sub_006C26C0 (0x006C26C0, 349 B)
+// [VERIFIED] sub_006C26C0 = png_handle_zTXt (0x006C26C0, 349 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 16 external relocation(s) unchecked
 // What it does: Reads a PNG file's zTXt chunk, a compressed text comment, checks it and stores it (libpng png_handle_zTXt).
 // ============================================================================
@@ -210891,7 +210891,7 @@ png_handle_sPLT(png_structp png_ptr, png_infop info_ptr, png_uint_32 length)
 #include "libpng-1.2.8/pngrutil.c"
 
 // ============================================================================
-// [VERIFIED] sub_006C2820 (0x006C2820, 341 B)
+// [VERIFIED] sub_006C2820 = png_handle_unknown (0x006C2820, 341 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 11 external relocation(s) unchecked
 // What it does: Reads a chunk libpng does not know: keeps it or passes it to the user's function, or skips it (libpng png_handle_unknown).
 // ============================================================================
@@ -210907,7 +210907,7 @@ png_handle_sPLT(png_structp png_ptr, png_infop info_ptr, png_uint_32 length)
 #include "libpng-1.2.8/pngrutil.c"
 
 // ============================================================================
-// [VERIFIED] sub_006C2980 (0x006C2980, 762 B)
+// [VERIFIED] sub_006C2980 = png_read_finish_row (0x006C2980, 762 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 19 external relocation(s) unchecked
 // What it does: Moves to the next row or interlace pass; after the last row it reads to the end of the image data (libpng png_read_finish_row).
 // ============================================================================
@@ -210923,7 +210923,7 @@ png_handle_sPLT(png_structp png_ptr, png_infop info_ptr, png_uint_32 length)
 #include "libpng-1.2.8/pngrutil.c"
 
 // ============================================================================
-// [VERIFIED] sub_006C2C80 (0x006C2C80, 20 B)
+// [VERIFIED] sub_006C2C80 = zcalloc (0x006C2C80, 20 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Allocates count times size bytes with malloc (libpng zlib allocator callback).
 // ============================================================================
@@ -210947,7 +210947,7 @@ int __cdecl sub_006C2C80(int a1, int a2, int a3)
 }
 
 // ============================================================================
-// [VERIFIED] sub_006C2CA0 (0x006C2CA0, 13 B)
+// [VERIFIED] sub_006C2CA0 = zcfree (0x006C2CA0, 13 B)
 // By: RRutherrfordd (Founder) | Flags: /TC /O2 /Ot /Oy /G6 /Gd /Zp4
 // What it does: zlib's default free function: releases a block with free (zcfree).
 // ============================================================================
@@ -210964,7 +210964,7 @@ int __cdecl sub_006C2C80(int a1, int a2, int a3)
 #include "zlib-1.2.1/zutil.c"
 
 // ============================================================================
-// [VERIFIED] sub_006C2CB0 (0x006C2CB0, 1131 B)
+// [VERIFIED] sub_006C2CB0 = inflate_fast (0x006C2CB0, 1131 B)
 // By: RRutherrfordd (Founder) | Flags: /TC /O2 /Ot /Oy /G6 /Gd /Zp4
 // What it does: Decodes literals and matches quickly while there is plenty of input and output room (zlib 1.2.1's inflate_fast).
 // ============================================================================
@@ -210980,7 +210980,7 @@ int __cdecl sub_006C2C80(int a1, int a2, int a3)
 #include "zlib-1.2.1/inffast.c"
 
 // ============================================================================
-// [VERIFIED] sub_006C3120 (0x006C3120, 1210 B)
+// [VERIFIED] sub_006C3120 = inflate_table (0x006C3120, 1210 B)
 // By: RRutherrfordd (Founder) | Flags: /TC /O2 /Ot /Oy /G6 /Gd /Zp4
 // What it does: Builds a Huffman decoding table from a list of code lengths (zlib 1.2.1's inflate_table).
 // ============================================================================
@@ -210996,7 +210996,7 @@ int __cdecl sub_006C2C80(int a1, int a2, int a3)
 #include "zlib-1.2.1/inftrees.c"
 
 // ============================================================================
-// [VERIFIED] sub_006C35E0 (0x006C35E0, 297 B)
+// [VERIFIED] sub_006C35E0 = adler32 (0x006C35E0, 297 B)
 // By: lemiur | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_002CCCB0 (0x002CCCB0), which was matched first;
@@ -211054,7 +211054,7 @@ extern "C" uLong ZEXPORT adler32(uLong adler, const Bytef *buf, uInt len)
 }
 
 // ============================================================================
-// [VERIFIED] sub_006C3710 (0x006C3710, 48 B)
+// [VERIFIED] sub_006C3710 = png_set_bKGD (0x006C3710, 48 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Stores the background colour in the image's info structure (libpng png_set_bKGD).
 // ============================================================================
@@ -211070,7 +211070,7 @@ extern "C" uLong ZEXPORT adler32(uLong adler, const Bytef *buf, uInt len)
 #include "libpng-1.2.8/pngset.c"
 
 // ============================================================================
-// [VERIFIED] sub_006C3740 (0x006C3740, 695 B)
+// [VERIFIED] sub_006C3740 = png_set_cHRM (0x006C3740, 695 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 10 external relocation(s) unchecked
 // What it does: Stores the chromaticities (white point and primaries) in the image's info structure (libpng png_set_cHRM).
 // ============================================================================
@@ -211086,7 +211086,7 @@ extern "C" uLong ZEXPORT adler32(uLong adler, const Bytef *buf, uInt len)
 #include "libpng-1.2.8/pngset.c"
 
 // ============================================================================
-// [VERIFIED] sub_006C3A00 (0x006C3A00, 560 B)
+// [VERIFIED] sub_006C3A00 = png_set_cHRM_fixed (0x006C3A00, 560 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 2 external relocation(s) unchecked
 // What it does: Stores the chromaticities, as fixed-point numbers in the image's info structure (libpng png_set_cHRM_fixed).
 // ============================================================================
@@ -211102,7 +211102,7 @@ extern "C" uLong ZEXPORT adler32(uLong adler, const Bytef *buf, uInt len)
 #include "libpng-1.2.8/pngset.c"
 
 // ============================================================================
-// [VERIFIED] sub_006C3C30 (0x006C3C30, 132 B)
+// [VERIFIED] sub_006C3C30 = png_set_gAMA (0x006C3C30, 132 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 3 external relocation(s) unchecked
 // What it does: Stores the gamma value in the image's info structure (libpng png_set_gAMA).
 // ============================================================================
@@ -211118,7 +211118,7 @@ extern "C" uLong ZEXPORT adler32(uLong adler, const Bytef *buf, uInt len)
 #include "libpng-1.2.8/pngset.c"
 
 // ============================================================================
-// [VERIFIED] sub_006C3CC0 (0x006C3CC0, 123 B)
+// [VERIFIED] sub_006C3CC0 = png_set_gAMA_fixed (0x006C3CC0, 123 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 3 external relocation(s) unchecked
 // What it does: Stores the gamma value, as a fixed-point number in the image's info structure (libpng png_set_gAMA_fixed).
 // ============================================================================
@@ -211134,7 +211134,7 @@ extern "C" uLong ZEXPORT adler32(uLong adler, const Bytef *buf, uInt len)
 #include "libpng-1.2.8/pngset.c"
 
 // ============================================================================
-// [VERIFIED] sub_006C3D40 (0x006C3D40, 188 B)
+// [VERIFIED] sub_006C3D40 = png_set_hIST (0x006C3D40, 188 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 4 external relocation(s) unchecked
 // What it does: Stores the palette histogram in the image's info structure (libpng png_set_hIST).
 // ============================================================================
@@ -211150,7 +211150,7 @@ extern "C" uLong ZEXPORT adler32(uLong adler, const Bytef *buf, uInt len)
 #include "libpng-1.2.8/pngset.c"
 
 // ============================================================================
-// [VERIFIED] sub_006C3E00 (0x006C3E00, 553 B)
+// [VERIFIED] sub_006C3E00 = png_set_IHDR (0x006C3E00, 553 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 12 external relocation(s) unchecked
 // What it does: Stores the image header (size, bit depth, colour type, interlace) in the image's info structure (libpng png_set_IHDR).
 // ============================================================================
@@ -211166,7 +211166,7 @@ extern "C" uLong ZEXPORT adler32(uLong adler, const Bytef *buf, uInt len)
 #include "libpng-1.2.8/pngset.c"
 
 // ============================================================================
-// [VERIFIED] sub_006C4030 (0x006C4030, 50 B)
+// [VERIFIED] sub_006C4030 = png_set_oFFs (0x006C4030, 50 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Stores the image offset in the image's info structure (libpng png_set_oFFs).
 // ============================================================================
@@ -211182,7 +211182,7 @@ extern "C" uLong ZEXPORT adler32(uLong adler, const Bytef *buf, uInt len)
 #include "libpng-1.2.8/pngset.c"
 
 // ============================================================================
-// [VERIFIED] sub_006C4070 (0x006C4070, 455 B)
+// [VERIFIED] sub_006C4070 = png_set_pCAL (0x006C4070, 455 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 8 external relocation(s) unchecked
 // What it does: Stores the pixel calibration in the image's info structure (libpng png_set_pCAL).
 // ============================================================================
@@ -211198,7 +211198,7 @@ extern "C" uLong ZEXPORT adler32(uLong adler, const Bytef *buf, uInt len)
 #include "libpng-1.2.8/pngset.c"
 
 // ============================================================================
-// [VERIFIED] sub_006C4240 (0x006C4240, 59 B)
+// [VERIFIED] sub_006C4240 = png_set_sCAL (0x006C4240, 59 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Stores the physical scale in the image's info structure (libpng png_set_sCAL).
 // ============================================================================
@@ -211214,7 +211214,7 @@ extern "C" uLong ZEXPORT adler32(uLong adler, const Bytef *buf, uInt len)
 #include "libpng-1.2.8/pngset.c"
 
 // ============================================================================
-// [VERIFIED] sub_006C4280 (0x006C4280, 50 B)
+// [VERIFIED] sub_006C4280 = png_set_pHYs (0x006C4280, 50 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Stores the pixel size (resolution) in the image's info structure (libpng png_set_pHYs).
 // ============================================================================
@@ -211230,7 +211230,7 @@ extern "C" uLong ZEXPORT adler32(uLong adler, const Bytef *buf, uInt len)
 #include "libpng-1.2.8/pngset.c"
 
 // ============================================================================
-// [VERIFIED] sub_006C42C0 (0x006C42C0, 152 B)
+// [VERIFIED] sub_006C42C0 = png_set_PLTE (0x006C42C0, 152 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 2 external relocation(s) unchecked
 // What it does: Stores the palette in the image's info structure (libpng png_set_PLTE).
 // ============================================================================
@@ -211246,7 +211246,7 @@ extern "C" uLong ZEXPORT adler32(uLong adler, const Bytef *buf, uInt len)
 #include "libpng-1.2.8/pngset.c"
 
 // ============================================================================
-// [VERIFIED] sub_006C4360 (0x006C4360, 40 B)
+// [VERIFIED] sub_006C4360 = png_set_sBIT (0x006C4360, 40 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Stores the significant bits per channel in the image's info structure (libpng png_set_sBIT).
 // ============================================================================
@@ -211262,7 +211262,7 @@ extern "C" uLong ZEXPORT adler32(uLong adler, const Bytef *buf, uInt len)
 #include "libpng-1.2.8/pngset.c"
 
 // ============================================================================
-// [VERIFIED] sub_006C4390 (0x006C4390, 220 B)
+// [VERIFIED] sub_006C4390 = png_set_sRGB_gAMA_and_cHRM (0x006C4390, 220 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Stores the sRGB intent with the gamma and chromaticities that go with it in the image's info structure (libpng png_set_sRGB_gAMA_and_cHRM).
 // ============================================================================
@@ -211278,7 +211278,7 @@ extern "C" uLong ZEXPORT adler32(uLong adler, const Bytef *buf, uInt len)
 #include "libpng-1.2.8/pngset.c"
 
 // ============================================================================
-// [VERIFIED] sub_006C4470 (0x006C4470, 297 B)
+// [VERIFIED] sub_006C4470 = png_set_iCCP (0x006C4470, 297 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 6 external relocation(s) unchecked
 // What it does: Stores the embedded colour profile in the image's info structure (libpng png_set_iCCP).
 // ============================================================================
@@ -211294,7 +211294,7 @@ extern "C" uLong ZEXPORT adler32(uLong adler, const Bytef *buf, uInt len)
 #include "libpng-1.2.8/pngset.c"
 
 // ============================================================================
-// [VERIFIED] sub_006C45A0 (0x006C45A0, 561 B)
+// [VERIFIED] sub_006C45A0 = png_set_text_2 (0x006C45A0, 561 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 6 external relocation(s) unchecked
 // What it does: Stores text comments in the image's info structure (libpng png_set_text_2).
 // ============================================================================
@@ -211310,7 +211310,7 @@ extern "C" uLong ZEXPORT adler32(uLong adler, const Bytef *buf, uInt len)
 #include "libpng-1.2.8/pngset.c"
 
 // ============================================================================
-// [VERIFIED] sub_006C47E0 (0x006C47E0, 49 B)
+// [VERIFIED] sub_006C47E0 = png_set_tIME (0x006C47E0, 49 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00290890 (Proto 0x00290890), which was matched first;
@@ -211339,7 +211339,7 @@ L_30:
 }
 
 // ============================================================================
-// [VERIFIED] sub_006C4820 (0x006C4820, 169 B)
+// [VERIFIED] sub_006C4820 = png_set_tRNS (0x006C4820, 169 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 2 external relocation(s) unchecked
 // What it does: Stores the transparency data in the image's info structure (libpng png_set_tRNS).
 // ============================================================================
@@ -211355,7 +211355,7 @@ L_30:
 #include "libpng-1.2.8/pngset.c"
 
 // ============================================================================
-// [VERIFIED] sub_006C48D0 (0x006C48D0, 381 B)
+// [VERIFIED] sub_006C48D0 = png_set_sPLT (0x006C48D0, 381 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 5 external relocation(s) unchecked
 // What it does: Stores suggested palettes in the image's info structure (libpng png_set_sPLT).
 // ============================================================================
@@ -211371,7 +211371,7 @@ L_30:
 #include "libpng-1.2.8/pngset.c"
 
 // ============================================================================
-// [VERIFIED] sub_006C4A50 (0x006C4A50, 382 B)
+// [VERIFIED] sub_006C4A50 = png_set_unknown_chunks (0x006C4A50, 382 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Stores chunks libpng does not know in the image's info structure (libpng png_set_unknown_chunks).
 // ============================================================================
@@ -213984,7 +213984,7 @@ extern "C" void __cdecl sub_006DBEA0(void)
 }
 
 // ============================================================================
-// [VERIFIED] sub_006DBED0 (0x006DBED0, 54 B)
+// [VERIFIED] sub_006DBED0 = radTimeInitialize (0x006DBED0, 54 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // What it does: Counts one more user of the time system; the first one stores the performance-counter frequency.
 // ============================================================================
@@ -214015,7 +214015,7 @@ void radTimeInitialize()
 }
 
 // ============================================================================
-// [VERIFIED] sub_006DBF10 (0x006DBF10, 46 B)
+// [VERIFIED] sub_006DBF10 = radTimeGetSeconds (0x006DBF10, 46 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Time: returns the performance counter divided by the stored ticks-per-second, i.e. whole seconds since start-up.
 // ============================================================================
@@ -214038,7 +214038,7 @@ unsigned int radTimeGetSeconds(void)
 }
 
 // ============================================================================
-// [VERIFIED] sub_006DBF40 (0x006DBF40, 68 B)
+// [VERIFIED] sub_006DBF40 = radTimeGetDate (0x006DBF40, 68 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // What it does: Reads the local date and time (GetLocalTime) into the engine's date record: year, month, day, hour, minute, second.
 // ============================================================================
@@ -214326,7 +214326,7 @@ void Class_006DC230::sub_006DC230()
 }
 
 // ============================================================================
-// [VERIFIED] sub_006DC240 (0x006DC240, 171 B)
+// [VERIFIED] sub_006DC240 = radCRCInit (0x006DC240, 171 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // What it does: Fills the 256-entry CRC-32 table (polynomial 0x04C11DB7, most significant bit first) once.
 // ============================================================================
@@ -214480,7 +214480,7 @@ int __cdecl sub_006DC370(int a1, int a2)
 }
 
 // ============================================================================
-// [VERIFIED] sub_006DC390 (0x006DC390, 65 B)
+// [VERIFIED] sub_006DC390 = radMemoryAlloc (0x006DC390, 65 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_002018F0 (Proto 0x002018F0), which was matched first;
@@ -214614,7 +214614,7 @@ void __cdecl sub_006DC450(int a1, int a2)
 }
 
 // ============================================================================
-// [VERIFIED] sub_006DC470 (0x006DC470, 14 B)
+// [VERIFIED] sub_006DC470 = radMemoryGetAllocator (0x006DC470, 14 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_002019D0 (Proto 0x002019D0), which was matched first;
@@ -214799,7 +214799,7 @@ void __cdecl sub_006DC520(void* p)
 }
 
 // ============================================================================
-// [VERIFIED] sub_006DC570 (0x006DC570, 102 B)
+// [VERIFIED] sub_006DC570 = radMemoryUnregisterAllocator (0x006DC570, 102 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 1 external relocation(s) unchecked
 // What it does: Takes a heap id out of the tree of heaps, lets go of its allocator and gives it the default allocator again.
 // ============================================================================
@@ -214915,7 +214915,7 @@ void Class_006DCAC0::sub_006DCAC0()
 }
 
 // ============================================================================
-// [VERIFIED] sub_006DCAD0 (0x006DCAD0, 5 B)
+// [VERIFIED] sub_006DCAD0 = radFileService (0x006DCAD0, 5 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00023D40 (0x00023D40), which was matched first;
@@ -215183,7 +215183,7 @@ int __cdecl sub_006DEB30(int a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_006DEBB0 (0x006DEBB0, 35 B)
+// [VERIFIED] sub_006DEBB0 = radMemoryRoundUp (0x006DEBB0, 35 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00250E80 (0x00250E80), which was matched first;
@@ -215207,7 +215207,7 @@ unsigned int __cdecl sub_006DEBB0(unsigned int value, unsigned int step)
 }
 
 // ============================================================================
-// [VERIFIED] sub_006DEBE0 (0x006DEBE0, 20 B)
+// [VERIFIED] sub_006DEBE0 = radMemoryRoundDown (0x006DEBE0, 20 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00250E60 (0x00250E60), which was matched first;
@@ -215244,7 +215244,7 @@ void* __cdecl sub_006DEC00(void)
 }
 
 // ============================================================================
-// [VERIFIED] sub_006DEC10 (0x006DEC10, 26 B)
+// [VERIFIED] sub_006DEC10 = rAssertThreadProc (0x006DEC10, 26 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Assertion thread: shows the message in an "Internal Error" box (abort/retry/ignore, warning, topmost) and returns the button.
 // ============================================================================
@@ -215298,7 +215298,7 @@ void __cdecl sub_006DEDF0(void)
 }
 
 // ============================================================================
-// [VERIFIED] sub_006DEFA0 (0x006DEFA0, 12 B)
+// [VERIFIED] sub_006DEFA0 = radThreadSleep (0x006DEFA0, 12 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00283B60 (0x00283B60), which was matched first;
@@ -215315,7 +215315,7 @@ void __cdecl sub_006DEFA0(int a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_006DF050 (0x006DF050, 12 B)
+// [VERIFIED] sub_006DF050 = ods::project_destroy (0x006DF050, 12 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00283B60 (0x00283B60), which was matched first;
@@ -215828,7 +215828,7 @@ extern "C" int __cdecl sub_006DF6B0(int obj, int unused, int obj2, int unused2, 
 }
 
 // ============================================================================
-// [VERIFIED] sub_006DF6E0 (0x006DF6E0, 36 B)
+// [VERIFIED] sub_006DF6E0 = radMemorySpaceCopyAsync (0x006DF6E0, 36 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Copies memory at once on PC and returns the one shared, already finished copy request (0x007F5ADC).
 // ============================================================================
@@ -215919,7 +215919,7 @@ void Class_006E0570::sub_006E0570()
 }
 
 // ============================================================================
-// [VERIFIED] sub_006E05D0 (0x006E05D0, 47 B)
+// [VERIFIED] sub_006E05D0 = radStringCreate (0x006E05D0, 47 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Creates a string object: remembers the allocator, takes 0x18 bytes from it, builds the object there (0x006DFFC0) and hands it back, or null.
 // ============================================================================
@@ -216306,7 +216306,7 @@ void core::DriveLockRequest::sub_006E4330()
 }
 
 // ============================================================================
-// [VERIFIED] sub_006E43C0 (0x006E43C0, 59 B)
+// [VERIFIED] sub_006E43C0 = core::CompletionEventRequest::CompletionEventRequest (0x006E43C0, 59 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_0026CDD0 (Proto 0x0026CDD0), which was matched first;
@@ -217800,7 +217800,7 @@ int __cdecl sub_006E5480(void)
 }
 
 // ============================================================================
-// [VERIFIED] sub_006E5F60 (0x006E5F60, 66 B)
+// [VERIFIED] sub_006E5F60 = PlatformDrivesGetDefaultDrive (0x006E5F60, 66 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Gives the drive of the current directory as two upper-case characters, such as C:.
 // ============================================================================
@@ -219125,7 +219125,7 @@ bool Class_006E6360::sub_006E6360()
 }
 
 // ============================================================================
-// [VERIFIED] sub_006E6370 (0x006E6370, 11 B)
+// [VERIFIED] sub_006E6370 = core::Drive::QueueRequest (0x006E6370, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_006E6380 (PC 0x006E6380), which was matched first;
@@ -219158,7 +219158,7 @@ void Class_006E6370::sub_006E6370()
 }
 
 // ============================================================================
-// [VERIFIED] sub_006E6380 (0x006E6380, 11 B)
+// [VERIFIED] sub_006E6380 = core::Drive::CancelRequests (0x006E6380, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // bin: pc
@@ -219547,7 +219547,7 @@ Class_006E6E20* Class_006E6E20::sub_006E6E20()
 }
 
 // ============================================================================
-// [VERIFIED] sub_006E6F80 (0x006E6F80, 41 B)
+// [VERIFIED] sub_006E6F80 = core::CementLibrary::OpenFile (0x006E6F80, 41 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // bin: pc
@@ -221004,7 +221004,7 @@ Class_006E94D0* Class_006E94D0::sub_006E94D0(int a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_006E94F0 (0x006E94F0, 54 B)
+// [VERIFIED] sub_006E94F0 = PtrHashTable::RawIterator::PtrNext (0x006E94F0, 54 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // bin: pc
@@ -221123,7 +221123,7 @@ Class_006E9550* Class_006E9550::sub_006E9550(int a1, int a2, int a3)
 }
 
 // ============================================================================
-// [VERIFIED] sub_006E9650 (0x006E9650, 12 B)
+// [VERIFIED] sub_006E9650 = PtrHashTable::RawIterator::PtrFirst (0x006E9650, 12 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_001FFB50 (Proto 0x001FFB50), which was matched first;
@@ -221172,7 +221172,7 @@ void Class_006E97C0::sub_006E97C0()
 }
 
 // ============================================================================
-// [VERIFIED] sub_006E97D0 (0x006E97D0, 5 B)
+// [VERIFIED] sub_006E97D0 = OperatorNew_Lib (0x006E97D0, 5 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00023D40 (0x00023D40), which was matched first;
@@ -222608,7 +222608,7 @@ void Class_006EB4B0::sub_006EB4B0(int a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_006EB4E0 (0x006EB4E0, 38 B)
+// [VERIFIED] sub_006EB4E0 = radLoadUpdatableRequest::SetStream (0x006EB4E0, 38 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_001FEC90 (Proto 0x001FEC90), which was matched first;
@@ -223121,7 +223121,7 @@ Class_006EC650* Class_006EC650::sub_006EC650(int a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_006EC7A0 (0x006EC7A0, 13 B)
+// [VERIFIED] sub_006EC7A0 = om::MetaTypeBase::OperatorNew (0x006EC7A0, 13 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_0007F7F0 (0x0007F7F0), which was matched first;
@@ -223146,7 +223146,7 @@ void Class_006EC7A0::sub_006EC7A0(int a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_006EC7B0 (0x006EC7B0, 19 B)
+// [VERIFIED] sub_006EC7B0 = om::MetaTypeBase::OperatorDelete (0x006EC7B0, 19 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00081980 (0x00081980), which was matched first;
@@ -225117,7 +225117,7 @@ int __cdecl sub_006EF970(int a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_006EF980 (0x006EF980, 8 B)
+// [VERIFIED] sub_006EF980 = Script::ScriptObject_GetID (0x006EF980, 8 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_0002E0C0 (0x0002E0C0), which was matched first;
@@ -229863,7 +229863,7 @@ void Class_00702F2E::sub_00702F2E()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00703560 (0x00703560, 47 B)
+// [VERIFIED] sub_00703560 = pure3d::d3dDevice::d3dDevice (0x00703560, 47 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // bin: pc
@@ -229966,7 +229966,7 @@ Class_00703F80* Class_00703F80::sub_00703F80(int a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_007044D0 (0x007044D0, 33 B)
+// [VERIFIED] sub_007044D0 = AllocPointSpriteShader (0x007044D0, 33 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
 // What it does: Shader factory: allocates 0x80 bytes with operator new and builds the shader there with constructor 0x007048E0 for the context; null if out of memory.
 // ============================================================================
@@ -230071,7 +230071,7 @@ pure3d::pddiBaseShader* sub_00704530(pure3d::pddiRenderContext* context, const c
 }
 
 // ============================================================================
-// [VERIFIED] sub_00704560 (0x00704560, 33 B)
+// [VERIFIED] sub_00704560 = AllocProjectedTextureShader (0x00704560, 33 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
 // What it does: Shader factory: allocates 0xA4 bytes with operator new and builds the shader there with constructor 0x007050F0 for the context; null if out of memory.
 // ============================================================================
@@ -230456,7 +230456,7 @@ pure3d::pddiBaseShader* sub_00704740(pure3d::pddiRenderContext* context, const c
 }
 
 // ============================================================================
-// [VERIFIED] sub_007048E0 (0x007048E0, 50 B)
+// [VERIFIED] sub_007048E0 = pure3d::d3dPointSpriteShader::d3dPointSpriteShader (0x007048E0, 50 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_002856B0 (Proto 0x002856B0), which was matched first;
@@ -230626,7 +230626,7 @@ Class_00704BE0* Class_00704BE0::sub_00704BE0(int a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_007050D0 (0x007050D0, 13 B)
+// [VERIFIED] sub_007050D0 = DebugConsole::SetPointerInputCallback (0x007050D0, 13 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Stores its argument in the 4-byte member at +0x9C.
 // ============================================================================
@@ -230651,7 +230651,7 @@ void Class_007050D0::sub_007050D0(int value)
 }
 
 // ============================================================================
-// [VERIFIED] sub_007050E0 (0x007050E0, 13 B)
+// [VERIFIED] sub_007050E0 = DebugConsole::SetKeyboardInputCallback (0x007050E0, 13 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Stores its argument in the 4-byte member at +0xA0.
 // ============================================================================
@@ -230723,7 +230723,7 @@ extern "C" void __fastcall sub_00705440(char* value, int unused, int obj)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00705470 (0x00705470, 17 B)
+// [VERIFIED] sub_00705470 = pure3d::d3dSimpleShader::SetMultiCBVBlendMode (0x00705470, 17 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // What it does: Stores in the byte at +0x94 whether its argument differs from 0.
 // ============================================================================
@@ -230748,7 +230748,7 @@ void Class_00705470::sub_00705470(int value)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00705490 (0x00705490, 17 B)
+// [VERIFIED] sub_00705490 = pure3d::d3dSimpleShader::SetMultiCBVBlendSetA (0x00705490, 17 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // What it does: Stores in the byte at +0x95 whether its argument differs from 0.
 // ============================================================================
@@ -279951,7 +279951,7 @@ void Class_0072B280::sub_0072B280()
 }
 
 // ============================================================================
-// [VERIFIED] sub_0072B290 (0x0072B290, 24 B)
+// [VERIFIED] sub_0072B290 = ods::destroy_schema (0x0072B290, 24 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_002DFA90 (Proto 0x002DFA90), which was matched first;
@@ -291901,7 +291901,7 @@ void __cdecl sub_0072EAC0(void)
 }
 
 // ============================================================================
-// [VERIFIED] sub_0072EAD0 (0x0072EAD0, 12 B)
+// [VERIFIED] sub_0072EAD0 = ods::g_memory (0x0072EAD0, 12 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00700F20 (PC 0x00700F20), which was matched first;

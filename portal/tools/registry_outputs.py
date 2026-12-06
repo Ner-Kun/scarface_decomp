@@ -87,6 +87,17 @@ def entry_path(e: dict) -> str:
     return f"reconstructed_src/{info[1]}/{sub}/{cls}.cpp"
 
 
+# reports/names.json's names, set by write_outputs: the source files show a function's name next to an
+# address-only symbol (the code keeps the symbol it was matched with until someone re-checks it renamed).
+_NAMES: Dict[str, dict] = {}
+_ADDRESS_ONLY = re.compile(r"(sub|func|FUN|thunk)_[0-9A-Fa-f]+\Z")
+
+
+def _name_note(key: str, symbol: str) -> str:
+    name = (_NAMES.get(key) or {}).get("name") if _ADDRESS_ONLY.match(symbol or "") else None
+    return f" = {name}" if isinstance(name, str) and name and name != symbol else ""
+
+
 def _block(key: str, e: dict) -> str:
     by = e.get("verified_by") or "unattributed"
     if e.get("revised_by"):
@@ -99,7 +110,7 @@ def _block(key: str, e: dict) -> str:
     what = " ".join(str(e.get("what") or "").split())
     return (
         "// ============================================================================\n"
-        f"// [VERIFIED] {e['symbol']} ({e['va']}, {e['size']} B)\n"
+        f"// [VERIFIED] {e['symbol']}{_name_note(key, e['symbol'])} ({e['va']}, {e['size']} B)\n"
         f"// By: {by} | Flags: {e.get('flags', '')}{note}\n"
         + (f"// What it does: {what}\n" if what else "") +
         "// ============================================================================\n"
@@ -773,6 +784,11 @@ def write_outputs(registry: dict, recon_dir: Path, queue: Optional[list] = None,
     the list is read from the address-order files in `known_from` (default: recon_dir)."""
     entries: Dict[str, dict] = registry.get("entries", {})
     compiler = registry.get("compiler", "MSVC 7.10")
+    try:
+        _NAMES.clear()
+        _NAMES.update(json.loads((recon_dir.parent / "reports" / "names.json").read_text(encoding="utf-8")).get("names") or {})
+    except (OSError, ValueError):
+        pass
     queue = drop_excluded(queue, recon_dir.parent / "reports")
     written: List[str] = []
     places: Dict[str, tuple] = {}          # key -> (file, first line, last line), for the website
