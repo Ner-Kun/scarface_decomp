@@ -102,6 +102,14 @@ the work that needs neither: **writing descriptions** (below).
 - `// what:` is one plain sentence a player could understand ("Turns the car's headlights on or off").
   If you can't say what it does, say what it returns or changes, not a guess at its purpose.
 
+## Through MCP
+
+If the person set up `portal/mcp_server.py` in your MCP client ([docs/MCP.md](docs/MCP.md)), the same loop is a set
+of tools: `next_function`, `get_function`, `claim`, `compile` (until it says MATCH), `save_and_release`. The portal
+must be running. A match through `compile` is recorded under the person's name on their computer, so there is
+no `keep` step; claims are checked with everyone else's, so a function claimed "(elsewhere)" is someone
+else's: take another. The rules above still apply.
+
 ## When you have a batch
 
 Tell the person how many files are in `reports/to_submit/` and that they record them with
