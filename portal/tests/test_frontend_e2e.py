@@ -1755,3 +1755,13 @@ def test_ai_run_starts_from_a_matched_twins_code(page):
     assert synth == [] and compiled and compiled[0].strip() == twin.strip()
     assert "matched Xbox version of this function" in prompts[0] and "int twin() { return 7; }" in prompts[0]
     assert "int twin() { return 7; }" in page.input_value("#wb-editor")
+
+
+def test_a_tip_for_the_ai_goes_into_its_prompt_for_that_function(page):
+    """The person's tip for a function is sent with every try on it, and stays with that function."""
+    sign_in(page)
+    page.fill("#ai-tip", "It's one field registered per call, in order.")
+    prompt = page.evaluate("() => buildAiPrompt(currentTask, 'int f();', 0, [], '')")
+    assert "A TIP FROM THE PERSON WORKING ON THIS FUNCTION" in prompt and "one field registered per call" in prompt
+    other = page.evaluate("() => buildAiPrompt(Object.assign({}, currentTask, {id: 'pc_00000000'}), 'int f();', 0, [], '')")
+    assert "A TIP FROM THE PERSON" not in other

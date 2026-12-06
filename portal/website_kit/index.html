@@ -1122,6 +1122,13 @@
                   </div>
                   <span class="hint-small">Saved with your match and its commit</span>
                 </div>
+                <div class="ai-row attrib">
+                  <div class="grow">
+                    <label class="bar-label blue" for="ai-tip">Tip for the AI</label>
+                    <input id="ai-tip" type="text" class="input-box tool-input" placeholder="e.g. It's a long list of the same call: one field registered per call, in order" maxlength="600" oninput="saveAiTip()" />
+                  </div>
+                  <span class="hint-small">Sent with every try on this function</span>
+                </div>
               </div>
 
               <div class="wb-head">
@@ -2371,6 +2378,15 @@
     return m ? m[1].replace(/\*+$/, '').trim().slice(0, 200) : null;
   }
 
+  // A tip for the AI, kept per function in this browser and sent with every prompt for it.
+  function aiTipKey(t) { return 'sf_ai_tip_' + ((t || currentTask || {}).id || ''); }
+  function saveAiTip() { if (currentTask) LS.set(aiTipKey(), ($('ai-tip').value || '').trim()); }
+  function aiTip(t) { return String(LS.get(aiTipKey(t), '') || '').trim(); }
+  function showAiTip() { const el = $('ai-tip'); if (el) el.value = currentTask ? aiTip(currentTask) : ''; }
+  function aiTipLine(t) {
+    const tip = aiTip(t);
+    return tip ? 'A TIP FROM THE PERSON WORKING ON THIS FUNCTION (use it; the bytes still decide): ' + tip : '';
+  }
   function saveToolUsed() { LS.set('sf_tool_used', $('contrib-tool-used').value); }
 
   function getToolUsed() {
@@ -2791,6 +2807,7 @@
     currentTask = t;
     selectedId = t.id;
     LS.set('sf_last_task', t.id);
+    if (!same) showAiTip();
 
     $('wb-title').textContent = (t.known_name && t.known_name.name && /^(sub|func|FUN|thunk)_[0-9A-Fa-f]+$/.test(t.symbol) ? t.known_name.name : t.symbol) + ' (' + t.va + ', ' + t.size + ' B) — [' + t.status + ']';
     $('wb-meta').textContent = [t.tier_label, t.est_label ? 'Est: ' + t.est_label : '',
@@ -3323,6 +3340,7 @@
         'Compiler flags: ' + (t.flags || '-O3 -lang c++ -str readonly -Cpp_exceptions off'),
         'Name every called function and global after its address: extern "C" void func_XXXXXXXX(); extern int D_XXXXXXXX;',
         'Target disassembly:' + NL + disasmText,
+        aiTipLine(t),
         'Current best C++ (' + bestScore + '/' + t.size + ' bytes matched):' + NL + code,
         past.length ? 'Previous attempts:' + NL + past.join(NL) : '',
         feedback || '',
@@ -3338,6 +3356,7 @@
       aiGuideLine(t),
       aiNeighbours(t),
       'Target disassembly:' + NL + disasmText,
+      aiTipLine(t),
       'Current best C++ (' + bestScore + '/' + t.size + ' bytes matched):' + NL + code,
       past.length ? 'Previous attempts:' + NL + past.join(NL) : '',
       feedback || '',
