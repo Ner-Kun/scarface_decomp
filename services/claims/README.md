@@ -25,6 +25,10 @@ one name holds at most 60 functions at once.
 
 You need a Cloudflare account (the one that hosts the website) and Node.js.
 
+The easy way: double-click `SETUP_CLAIM_LIST.bat` in the repository folder (or run
+`node services/claims/deploy.mjs`). It signs you in, makes the database and its tables, deploys, and writes
+the address into `portal/claims_service.json`. By hand, the same steps are:
+
 ```
 cd services/claims
 npx wrangler login
