@@ -1211,10 +1211,20 @@ def decompme_prepare(t: dict) -> dict:
 
 
 def queue_item(t: dict, n: int) -> dict:
+    named = community_name(t)
     return {k: t.get(k) for k in ("id", "lane", "symbol", "va", "size", "tier", "tier_label", "est_label",
                                    "lease_minutes", "status", "claimed_by", "best_matched_bytes", "best_pct", "best_by",
                                    "lookalikes")} | {
-        "claim_remaining_sec": max(0, t.get("claim_expires_at", 0) - n) if t["status"] == "CLAIMED" else None}
+        "claim_remaining_sec": max(0, t.get("claim_expires_at", 0) - n) if t["status"] == "CLAIMED" else None,
+        "name": named["name"] if named and named["name"] != t.get("symbol") else ""}
+
+
+def queue_matches(t: dict, q: str) -> bool:
+    """The Workbench search: part of the function's symbol, its address, or its name in reports/names.json."""
+    if not q or q in t["symbol"].lower() or q in t["va"].lower():
+        return True
+    named = community_name(t)
+    return bool(named and q in named["name"].lower())
 
 
 # =========================================================================== #
@@ -3219,7 +3229,7 @@ class Handler(BaseHTTPRequestHandler):
                     picks = {p["id"]: p["why"] for p in GOOD.rank(ALL_TASKS)}
                     for t in ALL_TASKS:
                         if t["id"] in picks and (tier == "ALL" or t.get("tier") == tier) and (
-                                not q or q in t["symbol"].lower() or q in t["va"].lower()):
+                                queue_matches(t, q)):
                             items.append(dict(t, good_first=picks[t["id"]]))
                     order = list(picks)
                     items.sort(key=lambda x: order.index(x["id"]))
@@ -3253,7 +3263,7 @@ class Handler(BaseHTTPRequestHandler):
                         continue
                     if tier != "ALL" and t.get("tier") != tier:
                         continue
-                    if q and q not in t["symbol"].lower() and q not in t["va"].lower():
+                    if not queue_matches(t, q):
                         continue
                     if lane == "PROTO_IN_RETAIL":
                         if not t.get("in_retail"):

@@ -434,6 +434,8 @@ def test_naming_a_matched_function(portal):
     assert res["task"]["readable"]["left"] == before - 1
     names = json.loads((portal["work"] / "reports" / "names.json").read_text(encoding="utf-8"))["names"]
     assert names[KEY]["name"] == "PauseMenuPageStats::GetTable"
+    found = get(portal, "/api/queue?lane=VERIFIED&q=pausemenupagestats::gett")["items"]   # the list finds it by its name
+    assert [i["name"] for i in found if i["id"] == TID] == ["PauseMenuPageStats::GetTable"], found
     code, res = post(portal, "/api/name", {**ALICE, "id": TID, "name": "PauseMenuPageStats::Other", "why": "Someone else's idea of it."})
     assert code == 400 and "already named" in res["error"]
     prog = json.loads((portal["work"] / "reports" / "progress.json").read_text(encoding="utf-8"))
