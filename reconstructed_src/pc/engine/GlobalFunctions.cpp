@@ -16073,7 +16073,7 @@ extern "C" const void* __cdecl sub_0041F6C0(void)
 }
 
 // ============================================================================
-// [VERIFIED] sub_0041F6D0 (0x0041F6D0, 399 B)
+// [VERIFIED] sub_0041F6D0 = CollisionSurfaceType::initPersistFields (0x0041F6D0, 399 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Registers 14 script fields (0x73780): surfaceTypeName, soundMaterialName, decalSurfaceType, vehicleSlideEffectName, vehicleMediumImpactEffectName, ... .
 // ============================================================================
@@ -25856,7 +25856,7 @@ int __cdecl sub_00439E00(int a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00439E20 (0x00439E20, 123 B)
+// [VERIFIED] sub_00439E20 = FEBoxObject::initPersistFields (0x00439E20, 123 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Registers 4 script fields (0x73780): x, y, width, height.
 // ============================================================================
@@ -31357,7 +31357,7 @@ void __cdecl sub_004463C0(int a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00446430 (0x00446430, 100 B)
+// [VERIFIED] sub_00446430 = GameObject::initPersistFields (0x00446430, 100 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // verify: python portal/verify.py reports/to_submit/pc_00446430.cpp --va 0x00446430 --bin pc --match 'sub_00446430'
@@ -32330,7 +32330,7 @@ template <> CScript::Method1<void, float >::Method1(void* function) : Registered
 }
 
 // ============================================================================
-// [VERIFIED] sub_00446D20 (0x00446D20, 309 B)
+// [VERIFIED] sub_00446D20 = GameSimObject::initPersistFields (0x00446D20, 309 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Registers its fields, then builds a class record and registers it with the script class table.
 // ============================================================================
@@ -53871,7 +53871,7 @@ L_25:
 }
 
 // ============================================================================
-// [VERIFIED] sub_00491EB0 (0x00491EB0, 71 B)
+// [VERIFIED] sub_00491EB0 = Con::registerType (0x00491EB0, 71 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // verify: python portal/verify.py reports/to_submit/pc_00491EB0.cpp --va 0x00491EB0 --bin pc --match 'sub_00491EB0'
@@ -55180,7 +55180,7 @@ int Class_004957D0::sub_004957D0(int arg)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00495A70 (0x00495A70, 7 B)
+// [VERIFIED] sub_00495A70 = TypeString_getData (0x00495A70, 7 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // verify: python portal/verify.py reports/to_submit/pc_00495A70.cpp --va 0x00495A70 --bin pc --match 'sub_00495A70'
@@ -55199,7 +55199,7 @@ int __cdecl sub_00495A70(int a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00495A80 (0x00495A80, 43 B)
+// [VERIFIED] sub_00495A80 = TypeString_setData (0x00495A80, 43 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // verify: python portal/verify.py reports/to_submit/pc_00495A80.cpp --va 0x00495A80 --bin pc --match 'sub_00495A80'
@@ -55226,7 +55226,7 @@ void __cdecl sub_00495A80(int a1, int a2, int a3)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00495B00 (0x00495B00, 43 B)
+// [VERIFIED] sub_00495B00 = TypeSTE_setData (0x00495B00, 43 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // verify: python portal/verify.py reports/to_submit/pc_00495B00.cpp --va 0x00495B00 --bin pc --match 'sub_00495B00'
@@ -55255,7 +55255,7 @@ void __cdecl sub_00495B00(int a1, int a2, int a3)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00495B30 (0x00495B30, 34 B)
+// [VERIFIED] sub_00495B30 = TypeS8_getData (0x00495B30, 34 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Gets a 256-byte text buffer (0x694E0), has 0x9A270 fill it from the unsigned byte it is pointed at, and returns it.
 // ============================================================================
@@ -55278,7 +55278,7 @@ extern "C" void* __cdecl sub_00495B30(unsigned char* source)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00495B60 (0x00495B60, 34 B)
+// [VERIFIED] sub_00495B60 = TypeS16_getData (0x00495B60, 34 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Gets a 256-byte text buffer (0x694E0), has 0x9A270 fill it from the signed 16-bit value it is pointed at, and returns it.
 // ============================================================================
@@ -55301,7 +55301,7 @@ extern "C" void* __cdecl sub_00495B60(short* source)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00495B90 (0x00495B90, 33 B)
+// [VERIFIED] sub_00495B90 = TypeS32_getData (0x00495B90, 33 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // verify: python portal/verify.py reports/to_submit/pc_00495B90.cpp --va 0x00495B90 --bin pc --match 'sub_00495B90'
@@ -55322,7 +55322,7 @@ extern "C" void* __cdecl sub_00495B90(int* source)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00495BC0 (0x00495BC0, 33 B)
+// [VERIFIED] sub_00495BC0 = TypeF32_getData (0x00495BC0, 33 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // verify: python portal/verify.py reports/to_submit/pc_00495BC0.cpp --va 0x00495BC0 --bin pc --match 'sub_00495BC0'
@@ -55345,7 +55345,7 @@ extern "C" void* __cdecl sub_00495BC0(int* source)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00495BF0 (0x00495BF0, 20 B)
+// [VERIFIED] sub_00495BF0 = TypeBool_getData (0x00495BF0, 20 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Returns the text "1" when the byte it is given is non-zero and "0" when it is zero.
 // ============================================================================
@@ -55363,7 +55363,7 @@ const char* __cdecl sub_00495BF0(const char* value)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00495C10 (0x00495C10, 31 B)
+// [VERIFIED] sub_00495C10 = TypePoint2F_getData (0x00495C10, 31 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00073990 (0x00073990), which was matched first;
@@ -55386,7 +55386,7 @@ extern "C" void* __cdecl sub_00495C10(void* source)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00495C30 (0x00495C30, 31 B)
+// [VERIFIED] sub_00495C30 = TypePoint3F_getData (0x00495C30, 31 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_00073990 (0x00073990), which was matched first;
@@ -55409,7 +55409,7 @@ extern "C" void* __cdecl sub_00495C30(void* source)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00495C50 (0x00495C50, 43 B)
+// [VERIFIED] sub_00495C50 = TypeScriptObjectPtr_setData (0x00495C50, 43 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // verify: python portal/verify.py reports/to_submit/pc_00495C50.cpp --va 0x00495C50 --bin pc --match 'sub_00495C50'
@@ -55438,7 +55438,7 @@ void __cdecl sub_00495C50(int a1, int a2, int a3)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00495CA0 (0x00495CA0, 42 B)
+// [VERIFIED] sub_00495CA0 = TypeResourceId_setData (0x00495CA0, 42 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // verify: python portal/verify.py reports/to_submit/pc_00495CA0.cpp --va 0x00495CA0 --bin pc --match 'sub_00495CA0'
@@ -55465,7 +55465,7 @@ void __cdecl sub_00495CA0(int a1, int a2, int a3)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00495D70 (0x00495D70, 42 B)
+// [VERIFIED] sub_00495D70 = TypeS8_setData (0x00495D70, 42 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Reads one number argument into a byte; with the wrong argument count reports the usage text.
 // ============================================================================
@@ -55494,7 +55494,7 @@ extern "C" void __cdecl sub_00495D70(unsigned char* out, int argc, const char** 
 }
 
 // ============================================================================
-// [VERIFIED] sub_00495DA0 (0x00495DA0, 43 B)
+// [VERIFIED] sub_00495DA0 = TypeS16_setData (0x00495DA0, 43 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: A script type setter: with exactly one text argument, stores its number as a 16-bit value; otherwise reports the error text at 0x3A2E60.
 // ============================================================================
@@ -55526,7 +55526,7 @@ void __cdecl sub_00495DA0(unsigned short* out, int argc, const char** argv)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00495DD0 (0x00495DD0, 42 B)
+// [VERIFIED] sub_00495DD0 = TypeS32_setData (0x00495DD0, 42 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: A script type setter: with exactly one text argument, stores its number as a 32-bit value; otherwise reports the error text at 0x3A2E94.
 // ============================================================================
@@ -55558,7 +55558,7 @@ void __cdecl sub_00495DD0(int* out, int argc, const char** argv)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00495E00 (0x00495E00, 41 B)
+// [VERIFIED] sub_00495E00 = TypeF32_setData (0x00495E00, 41 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: A script type setter: with exactly one text argument, stores its number as a float; otherwise reports the error text at 0x3A2EC8.
 // ============================================================================
@@ -55590,7 +55590,7 @@ void __cdecl sub_00495E00(float* out, int argc, const char** argv)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00495E30 (0x00495E30, 41 B)
+// [VERIFIED] sub_00495E30 = TypeBool_setData (0x00495E30, 41 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // verify: python portal/verify.py reports/to_submit/pc_00495E30.cpp --va 0x00495E30 --bin pc --match 'sub_00495E30'
@@ -55616,7 +55616,7 @@ extern "C" void __cdecl sub_00495E30(unsigned char* out, int argc, const char** 
 }
 
 // ============================================================================
-// [VERIFIED] sub_00496070 (0x00496070, 34 B)
+// [VERIFIED] sub_00496070 = TypeScriptObjectPtr_getData (0x00496070, 34 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Gets a 256-byte text buffer (0x694E0), has 0x9A270 fill it from the fifth value of the record it is given, and returns it.
 // ============================================================================
@@ -56428,7 +56428,7 @@ typedef bool (*Class_000C4AC0Less)(Class_004998F0 *, Class_004998F0 *);
 template void std::_Sort<Class_004998F0 **, int, Class_000C4AC0Less>(Class_004998F0 **, Class_004998F0 **, int, Class_000C4AC0Less);
 
 // ============================================================================
-// [VERIFIED] sub_00499DF0 (0x00499DF0, 221 B)
+// [VERIFIED] sub_00499DF0 = ScriptContextProperties::initPersistFields (0x00499DF0, 221 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Registers 8 script fields (0x73780): GameSet, ProximityRadius, UseLOS, UseDialogCone, SuppressedByCirclePrompt, LOSHeight, Priority, Button.
 // ============================================================================
@@ -92543,7 +92543,7 @@ template <> CScript::Method2<void, int, unsigned int >::Method2(void* function) 
 }
 
 // ============================================================================
-// [VERIFIED] sub_00523AB0 (0x00523AB0, 140 B)
+// [VERIFIED] sub_00523AB0 = AITask_Patrol::initPersistFields (0x00523AB0, 140 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Registers 5 script fields (0x73780): speed, backwards, pingpong, repeat, path.
 // ============================================================================
@@ -92572,7 +92572,7 @@ void __cdecl sub_00523AB0()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00523B40 (0x00523B40, 85 B)
+// [VERIFIED] sub_00523B40 = AITask_FollowActor::initPersistFields (0x00523B40, 85 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Registers 3 fields of a class with the script system (sub_00073780 once per field, with the field's record, kind and offset).
 // ============================================================================
@@ -96744,7 +96744,7 @@ template <> CScript::Method3<void, int, int, int >::Method3(void* function) : Re
 }
 
 // ============================================================================
-// [VERIFIED] sub_00526C90 (0x00526C90, 355 B)
+// [VERIFIED] sub_00526C90 = AITask::initPersistFields (0x00526C90, 355 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Registers its fields, then builds a class record and registers it with the script class table.
 // ============================================================================
@@ -97099,7 +97099,7 @@ extern "C" void __cdecl sub_00527DB0(int obj)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00528000 (0x00528000, 202 B)
+// [VERIFIED] sub_00528000 = CoverObject::initPersistFields (0x00528000, 202 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Registers 6 script fields (0x73780): type, angleRange, minDist, propObject, instanceObject, instanceIndex.
 // ============================================================================
@@ -105489,7 +105489,7 @@ template <> ConcreteClassRep<CarAIBehavior>::ConcreteClassRep(const char* name, 
 }
 
 // ============================================================================
-// [VERIFIED] sub_00558660 (0x00558660, 85 B)
+// [VERIFIED] sub_00558660 = CarAITask_TrafficCop::initPersistFields (0x00558660, 85 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Registers 3 fields of a class with the script system (sub_00073780 once per field, with the field's record, kind and offset).
 // ============================================================================
@@ -106070,7 +106070,7 @@ template <> ConcreteClassRep<VehicleAI>::ConcreteClassRep(const char* name, int 
 }
 
 // ============================================================================
-// [VERIFIED] sub_00558DA0 (0x00558DA0, 92 B)
+// [VERIFIED] sub_00558DA0 = VehicleAI::initPersistFields (0x00558DA0, 92 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Class registration for VehicleAI: builds its class record and registers it with the script class table.
 // ============================================================================
@@ -106233,7 +106233,7 @@ template <> ConcreteClassRep<VehicleAITask>::ConcreteClassRep(const char* name, 
 }
 
 // ============================================================================
-// [VERIFIED] sub_00558EF0 (0x00558EF0, 121 B)
+// [VERIFIED] sub_00558EF0 = VehicleAITask::initPersistFields (0x00558EF0, 121 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Registers its fields, then builds a class record and registers it with the script class table.
 // ============================================================================
@@ -106500,7 +106500,7 @@ int __cdecl sub_0055A610(int a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_0055A620 (0x0055A620, 136 B)
+// [VERIFIED] sub_0055A620 = IntersectionObject::initPersistFields (0x0055A620, 136 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // What it does: Registers 3 script fields (0x73780): type, extents, lightTemplate; 1 table set up once.
 // ============================================================================
@@ -108563,7 +108563,7 @@ void __cdecl sub_0056A950(GenericCharacterCamera* camera)
 }
 
 // ============================================================================
-// [VERIFIED] sub_0056A960 (0x0056A960, 1661 B)
+// [VERIFIED] sub_0056A960 = GenericCharacterCamera::initPersistFields (0x0056A960, 1661 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // What it does: Registers 53 script fields (0x73780): FirstPerson, rotationAngleY_DefaultPitch, rotationAngleY_CombatPitch, rotationAngleY_RagePitch, ... .
 // ============================================================================
@@ -108901,7 +108901,7 @@ template <> ConcreteClassRep<GenericCharacterCamera>::ConcreteClassRep(const cha
 }
 
 // ============================================================================
-// [VERIFIED] sub_0056B140 (0x0056B140, 155 B)
+// [VERIFIED] sub_0056B140 = GenericVehicleCamera::initPersistFields (0x0056B140, 155 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Registers 5 script fields (0x73780): TargetModeLockForwardSpeed, FollowForwardButtonTime, FollowMinSpeed, MaxHeight, snapObject.
 // ============================================================================
@@ -119565,7 +119565,7 @@ void __cdecl DanceState_EnterDanceVolume(Class_0056DEA0* object, int argc, const
 }
 
 // ============================================================================
-// [VERIFIED] sub_00586F00 (0x00586F00, 102 B)
+// [VERIFIED] sub_00586F00 = Stamina::initPersistFields (0x00586F00, 102 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Registers 3 script fields (0x73780): MaxStaminaSec, StaminaRecoveryRate, MinimumStartSprintSec.
 // ============================================================================
@@ -123704,7 +123704,7 @@ template <> void ConcreteClassRep<CivilianInterior>::vfunc_02()
 }
 
 // ============================================================================
-// [VERIFIED] sub_0058A3F0 (0x0058A3F0, 85 B)
+// [VERIFIED] sub_0058A3F0 = InventoryObject::initPersistFields (0x0058A3F0, 85 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Registers 3 fields of a class with the script system (sub_00073780 once per field, with the field's record, kind and offset).
 // ============================================================================
@@ -124156,7 +124156,7 @@ template <> ConcreteClassRep<InventoryOwner>::ConcreteClassRep(const char* name,
 }
 
 // ============================================================================
-// [VERIFIED] sub_0058AA60 (0x0058AA60, 329 B)
+// [VERIFIED] sub_0058AA60 = RageState::initPersistFields (0x0058AA60, 329 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Registers 11 script fields (0x73780): EnemyKilledHealthBonus, PistolPosition, UziPosition, RiflePosition, SniperPosition, ShotgunPosition, ... .
 // ============================================================================
@@ -133329,7 +133329,7 @@ template <> CScript::Function2<ScriptObject*, const char*, unsigned int >::Funct
 }
 
 // ============================================================================
-// [VERIFIED] sub_0059C8B0 (0x0059C8B0, 195 B)
+// [VERIFIED] sub_0059C8B0 = FireTemplate::initPersistFields (0x0059C8B0, 195 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Registers 7 script fields (0x73780): InventoryOverride, DrawableName, Radius, CollidableName, CollisionObjectName, DamagePerSecondAtCentre, ... .
 // ============================================================================
@@ -143226,7 +143226,7 @@ int __cdecl sub_005D1700(int a1, int a2, int a3)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005D1DE0 (0x005D1DE0, 280 B)
+// [VERIFIED] sub_005D1DE0 = HUDMeterWithIcon::initPersistFields (0x005D1DE0, 280 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Registers 9 script fields (0x73780): MeterName, LayerName, IconName, DataValue, DataValueMax, MeterAlpha, MeterRed, MeterGreen, MeterBlue.
 // ============================================================================
@@ -143267,7 +143267,7 @@ void __cdecl sub_005D1DE0()
 }
 
 // ============================================================================
-// [VERIFIED] sub_005D1F00 (0x005D1F00, 132 B)
+// [VERIFIED] sub_005D1F00 = HUDNPCHealthMeter::initPersistFields (0x005D1F00, 132 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Registers 1 script field (0x73780): PrefixName.
 // ============================================================================
@@ -144527,7 +144527,7 @@ template <> ConcreteClassRep<HUDTimer>::ConcreteClassRep(const char* name, int a
 }
 
 // ============================================================================
-// [VERIFIED] sub_005D2E40 (0x005D2E40, 190 B)
+// [VERIFIED] sub_005D2E40 = HUDTrackable::initPersistFields (0x005D2E40, 190 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Registers 6 script fields (0x73780): text, position, icon, valueDBKey, valueMaxDBKey, textAlpha.
 // ============================================================================
@@ -145587,7 +145587,7 @@ bool __cdecl sub_005D3930(void)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005D3950 (0x005D3950, 257 B)
+// [VERIFIED] sub_005D3950 = MapHUD2::initPersistFields (0x005D3950, 257 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Registers 8 script fields (0x73780): plrZoomMin, plrZoomMax, minInteriorHeight, maxInteriorHeight, minVehicleHeight, maxVehicleHeight, minBoatHeight, ... .
 // ============================================================================
@@ -149756,7 +149756,7 @@ void __cdecl sub_005DFC60()
 }
 
 // ============================================================================
-// [VERIFIED] sub_005DFDA0 (0x005DFDA0, 289 B)
+// [VERIFIED] sub_005DFDA0 = MissionStage::initPersistFields (0x005DFDA0, 289 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Registers its fields, then builds a class record and registers it with the script class table.
 // ============================================================================
@@ -150058,7 +150058,7 @@ template <> ConcreteClassRep<EnvironmentObject>::ConcreteClassRep(const char* na
 }
 
 // ============================================================================
-// [VERIFIED] sub_005E0750 (0x005E0750, 2537 B)
+// [VERIFIED] sub_005E0750 = EnvironmentObject::initPersistFields (0x005E0750, 2537 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Registers its fields, then builds a class record and registers it with the script class table.
 // ============================================================================
@@ -150318,7 +150318,7 @@ void __cdecl sub_005E11A0(Object_005E11A0* object)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005E11B0 (0x005E11B0, 434 B)
+// [VERIFIED] sub_005E11B0 = OceanObject::initPersistFields (0x005E11B0, 434 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Registers 14 script fields (0x73780): oceanTemplate, tuningTemplate, DetailOpacity, DetailTextureScale, FoamMinHeight, FoamMaxHeight, FoamMaxOpacity, ... .
 // ============================================================================
@@ -152703,7 +152703,7 @@ void Class_005E7BF0::sub_005E7BF0()
 }
 
 // ============================================================================
-// [VERIFIED] sub_005E7C50 (0x005E7C50, 155 B)
+// [VERIFIED] sub_005E7C50 = PoiMarkerObject::initPersistFields (0x005E7C50, 155 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Registers 5 script fields (0x73780): StatePropId, PoiID, AttachOffset, PoiLocation, DefaultStateName.
 // ============================================================================
@@ -153389,7 +153389,7 @@ void Class_005EB040::sub_005EB040()
 }
 
 // ============================================================================
-// [VERIFIED] sub_005EB180 (0x005EB180, 428 B)
+// [VERIFIED] sub_005EB180 = EffectsObject::initPersistFields (0x005EB180, 428 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Registers 14 script fields (0x73780): TemplateName, FootPrintSize, BloodPoolMaxRadius, BloodPoolStepSize, BloodPoolAnimUpdateEveryNFrames, ... .
 // ============================================================================
@@ -153826,7 +153826,7 @@ void __cdecl RainObject_EnableRain(Class_005EAF30* object, int argc, const char*
 }
 
 // ============================================================================
-// [VERIFIED] sub_005EB8F0 (0x005EB8F0, 675 B)
+// [VERIFIED] sub_005EB8F0 = RainObject::initPersistFields (0x005EB8F0, 675 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Registers 22 script fields (0x73780): rainTemplate, soundPoiTemplate, streaksOffset, splashesOffset, splashStartFactor, animateRainBias, rainBias, ... .
 // ============================================================================
@@ -154018,7 +154018,7 @@ template <> ConcreteClassRep<ShadowObject>::ConcreteClassRep(const char* name, i
 }
 
 // ============================================================================
-// [VERIFIED] sub_005EBD70 (0x005EBD70, 1132 B)
+// [VERIFIED] sub_005EBD70 = TODObject::initPersistFields (0x005EBD70, 1132 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Registers 39 script fields (0x73780): ApplyEnvDataOnly, PauseTimeOfDay, TimeOfDaySpeed, SetTimeOfDayHour, SetTimeOfDayMinute, PrelitLuminanceTime_0, ... .
 // ============================================================================
@@ -155532,7 +155532,7 @@ template <> ConcreteClassRep<LocatableSoundObject>::ConcreteClassRep(const char*
 }
 
 // ============================================================================
-// [VERIFIED] sub_005EFC80 (0x005EFC80, 191 B)
+// [VERIFIED] sub_005EFC80 = LocatableSoundObject::initPersistFields (0x005EFC80, 191 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Registers its fields, then builds a class record and registers it with the script class table.
 // ============================================================================
@@ -155575,7 +155575,7 @@ void __cdecl sub_005EFC80(void)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005EFD70 (0x005EFD70, 111 B)
+// [VERIFIED] sub_005EFD70 = LocatableSoundTemplate::initPersistFields (0x005EFD70, 111 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Registers 4 script fields (0x73780): SoundName, PoiName, DayTrack, NightTrack.
 // ============================================================================
@@ -155753,7 +155753,7 @@ template <> ConcreteClassRep<SoundLocationObject>::ConcreteClassRep(const char* 
 }
 
 // ============================================================================
-// [VERIFIED] sub_005EFF80 (0x005EFF80, 177 B)
+// [VERIFIED] sub_005EFF80 = SoundLocationObject::initPersistFields (0x005EFF80, 177 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Registers its fields, then builds a class record and registers it with the script class table.
 // ============================================================================
@@ -155931,7 +155931,7 @@ template <> CScript::Function1<int, bool >::Function1(void* function) : Register
 }
 
 // ============================================================================
-// [VERIFIED] sub_005F01E0 (0x005F01E0, 90 B)
+// [VERIFIED] sub_005F01E0 = SoundPoiObject::initPersistFields (0x005F01E0, 90 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Class registration for SoundPoiObject: builds its class record and registers it with the script class table.
 // ============================================================================
@@ -156104,7 +156104,7 @@ void __cdecl sub_005F0350()
 }
 
 // ============================================================================
-// [VERIFIED] sub_005F04A0 (0x005F04A0, 140 B)
+// [VERIFIED] sub_005F04A0 = TapeTrack::initPersistFields (0x005F04A0, 140 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Registers 5 script fields (0x73780): WasPlayed, IsUnlocked, UnlockList, Title, LayerName.
 // ============================================================================
@@ -156191,7 +156191,7 @@ void __cdecl sub_005F0540(Class_005F0540* object, int argc, const char** argv)
 }
 
 // ============================================================================
-// [VERIFIED] sub_005F0560 (0x005F0560, 386 B)
+// [VERIFIED] sub_005F0560 = TapeMixTape::initPersistFields (0x005F0560, 386 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Registers 14 script fields (0x73780): Editable, Title, TrackIndex0, TrackIndex1, TrackIndex2, TrackIndex3, TrackIndex4, TrackIndex5, TrackIndex6, ... .
 // ============================================================================
@@ -159621,7 +159621,7 @@ template <> ConcreteClassRep<PropSpawnObject>::ConcreteClassRep(const char* name
 }
 
 // ============================================================================
-// [VERIFIED] sub_005FEFA0 (0x005FEFA0, 431 B)
+// [VERIFIED] sub_005FEFA0 = PropSpawnObject::initPersistFields (0x005FEFA0, 431 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Registers its fields, then builds a class record and registers it with the script class table.
 // ============================================================================
@@ -159742,7 +159742,7 @@ L_4C:
 }
 
 // ============================================================================
-// [VERIFIED] sub_005FF3A0 (0x005FF3A0, 2534 B)
+// [VERIFIED] sub_005FF3A0 = GenericSpawnObject::initPersistFields (0x005FF3A0, 2534 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Registers 83 script fields (0x73780): spawnPosition, spawnTemplate, characterTemplate, vehicleTemplate, spawnWeapon, timeOfDayMultiplier, ... .
 // ============================================================================
@@ -159936,7 +159936,7 @@ void __cdecl sub_005FF3A0()
 }
 
 // ============================================================================
-// [VERIFIED] sub_005FFD90 (0x005FFD90, 698 B)
+// [VERIFIED] sub_005FFD90 = WorldAmbienceSpawnObject::initPersistFields (0x005FFD90, 698 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Registers 23 script fields (0x73780): timeOfDayMultiplier, spawnTemplateGroup, spawnTriggerObject, spawnName, spawnTemplate, spawnScriptClass, ... .
 // ============================================================================
@@ -160014,7 +160014,7 @@ void __cdecl sub_005FFD90()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00600050 (0x00600050, 94 B)
+// [VERIFIED] sub_00600050 = RaceSpawner::initPersistFields (0x00600050, 94 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Registers 3 fields of a class with the script system (sub_00073780 once per field, with the field's record, kind and offset).
 // ============================================================================
@@ -160039,7 +160039,7 @@ void __cdecl sub_00600050(void)
 }
 
 // ============================================================================
-// [VERIFIED] sub_006000B0 (0x006000B0, 1154 B)
+// [VERIFIED] sub_006000B0 = CharacterInVehicleSpawnObject::initPersistFields (0x006000B0, 1154 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Registers 38 script fields (0x73780): spawnDistance, vehicleName, vehicleScriptClass, vehicleClass, vehicleTemplate, vehicleTeam, driverName, ... .
 // ============================================================================
@@ -160134,7 +160134,7 @@ void __cdecl sub_006000B0()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00600540 (0x00600540, 245 B)
+// [VERIFIED] sub_00600540 = PersistentSpawnObject::initPersistFields (0x00600540, 245 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Registers 8 script fields (0x73780): initialActivity, useNearestAttractPoint, isStaffMember, moveToAndUseNearestAttractPoint, isSticky, ... .
 // ============================================================================
@@ -160169,7 +160169,7 @@ void __cdecl sub_00600540()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00600640 (0x00600640, 361 B)
+// [VERIFIED] sub_00600640 = CallForVehicleSpawnObject::initPersistFields (0x00600640, 361 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Registers 12 script fields (0x73780): vehicleName, vehicleScriptClass, vehicleClass, vehicleTemplate, driverName, driverScriptClass, driverClass, ... .
 // ============================================================================
@@ -160212,7 +160212,7 @@ void __cdecl sub_00600640()
 }
 
 // ============================================================================
-// [VERIFIED] sub_006007B0 (0x006007B0, 94 B)
+// [VERIFIED] sub_006007B0 = VehicleSpawnObject::initPersistFields (0x006007B0, 94 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Registers 3 fields of a class with the script system (sub_00073780 once per field, with the field's record, kind and offset).
 // ============================================================================
@@ -161755,7 +161755,7 @@ template <> CScript::Method5<void, int, int, int, int, int >::Method5(void* func
 }
 
 // ============================================================================
-// [VERIFIED] sub_00601CA0 (0x00601CA0, 355 B)
+// [VERIFIED] sub_00601CA0 = SpawnObject::initPersistFields (0x00601CA0, 355 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Registers its fields, then builds a class record and registers it with the script class table.
 // ============================================================================
@@ -161827,7 +161827,7 @@ void __cdecl sub_00601CA0(void)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00601E10 (0x00601E10, 369 B)
+// [VERIFIED] sub_00601E10 = GangNestSpawnObject::initPersistFields (0x00601E10, 369 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Registers its fields, then builds a class record and registers it with the script class table.
 // ============================================================================
@@ -161901,7 +161901,7 @@ void __cdecl sub_00601E10(void)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00602010 (0x00602010, 432 B)
+// [VERIFIED] sub_00602010 = ScatteredEnemyCharacterGeneratorSpawnObject::initPersistFields (0x00602010, 432 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Registers its fields, then builds a class record and registers it with the script class table.
 // ============================================================================
@@ -163620,7 +163620,7 @@ template <> CScript::Method3<void, int, int, int >::Method3(void* function) : Re
 }
 
 // ============================================================================
-// [VERIFIED] sub_006084B0 (0x006084B0, 493 B)
+// [VERIFIED] sub_006084B0 = GameObjectMover::initPersistFields (0x006084B0, 493 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Registers its fields, then builds a class record and registers it with the script class table.
 // ============================================================================
@@ -164188,7 +164188,7 @@ void __cdecl StatePropObject_SetRemoveInNIS(Class_00608A60* object, int argc, co
 }
 
 // ============================================================================
-// [VERIFIED] sub_00608B50 (0x00608B50, 161 B)
+// [VERIFIED] sub_00608B50 = StatePropObject::initPersistFields (0x00608B50, 161 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Registers 5 script fields (0x73780): objectTemplate, initialState, RoomIndex, soundPoiTemplate, modelName.
 // ============================================================================
@@ -164409,7 +164409,7 @@ template <> ConcreteClassRep<StatePropObject>::ConcreteClassRep(const char* name
 }
 
 // ============================================================================
-// [VERIFIED] sub_00608E20 (0x00608E20, 111 B)
+// [VERIFIED] sub_00608E20 = StatePropWaterCollisionTemplate::initPersistFields (0x00608E20, 111 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Registers 4 script fields (0x73780): CollisionTestOffsetHeight, DestroyDelayAfterWaterCollision, WaterSnapOffsetHeight, SplashTemplate.
 // ============================================================================
@@ -164792,7 +164792,7 @@ template <> ConcreteClassRep<WeaponPickup>::ConcreteClassRep(const char* name, i
 }
 
 // ============================================================================
-// [VERIFIED] sub_00609320 (0x00609320, 127 B)
+// [VERIFIED] sub_00609320 = WeaponPickup::initPersistFields (0x00609320, 127 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Registers its fields, then builds a class record and registers it with the script class table.
 // ============================================================================
@@ -164830,7 +164830,7 @@ void __cdecl sub_00609320(void)
 }
 
 // ============================================================================
-// [VERIFIED] sub_006093D0 (0x006093D0, 79 B)
+// [VERIFIED] sub_006093D0 = WeaponStateProp::initPersistFields (0x006093D0, 79 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Registers 2 script fields (0x73780): WeaponTemplateName, disabled.
 // ============================================================================
@@ -167728,7 +167728,7 @@ extern "C" void __fastcall sub_0060FA60(char* value, int unused)
 }
 
 // ============================================================================
-// [VERIFIED] sub_006107F0 (0x006107F0, 236 B)
+// [VERIFIED] sub_006107F0 = Targeting::initPersistFields (0x006107F0, 236 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
 // Same machine code as sub_001F5FD0 (0x001F5FD0), which was matched first;
@@ -167763,7 +167763,7 @@ void __cdecl sub_006107F0()
 }
 
 // ============================================================================
-// [VERIFIED] sub_006108E0 (0x006108E0, 184 B)
+// [VERIFIED] sub_006108E0 = TargetingHUDUpdater::initPersistFields (0x006108E0, 184 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Registers 6 script fields (0x73780): ReticleOffsetX, ReticleOffsetY, ReticleOffsetX_Vehicle, ReticleOffsetY_Vehicle, SecondaryReticleSpeed_NPC, ... .
 // ============================================================================
@@ -169705,7 +169705,7 @@ Class_00616970* Class_00616970::sub_00616970(int a1, int a2)
 }
 
 // ============================================================================
-// [VERIFIED] sub_006169C0 (0x006169C0, 787 B)
+// [VERIFIED] sub_006169C0 = CharacterTemplate::initPersistFields (0x006169C0, 787 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Registers 27 script fields (0x73780): ModelInventory, ModelName, ShadowInventory, ShadowModelName, BloodPoolDecalName, SkeletonInventory, ... .
 // ============================================================================
@@ -169778,7 +169778,7 @@ void __cdecl sub_006169C0()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00616CE0 (0x00616CE0, 111 B)
+// [VERIFIED] sub_00616CE0 = CharacterFightTreeTemplate::initPersistFields (0x00616CE0, 111 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Registers 4 script fields (0x73780): FightTreeInventory, FightTreeBranchName1, FightTreeBranchName2, TargetAnimationBranchName.
 // ============================================================================
@@ -169805,7 +169805,7 @@ void __cdecl sub_00616CE0()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00616D50 (0x00616D50, 496 B)
+// [VERIFIED] sub_00616D50 = CharacterTunablesObject::initPersistFields (0x00616D50, 496 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Registers 18 script fields (0x73780): LocomotionRotationMaxSpeed, LocomotionRotationMaxSpeedOverflowRatio, LocomotionPositionDeacceleration, ... .
 // ============================================================================
@@ -170244,7 +170244,7 @@ template <> ConcreteClassRep<CharacterSpeedsObject>::ConcreteClassRep(const char
 }
 
 // ============================================================================
-// [VERIFIED] sub_00617910 (0x00617910, 415 B)
+// [VERIFIED] sub_00617910 = EffectsTemplate::initPersistFields (0x00617910, 415 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Registers 15 script fields (0x73780): GoreBloodExplosionParticleEffectName, GrenadeExplosionParticleEffectName, HeadShotParticleEffectName, ... .
 // ============================================================================
@@ -170357,7 +170357,7 @@ template <> ConcreteClassRep<EffectsTemplate>::ConcreteClassRep(const char* name
 }
 
 // ============================================================================
-// [VERIFIED] sub_00617B90 (0x00617B90, 502 B)
+// [VERIFIED] sub_00617B90 = ExplosionTemplate::initPersistFields (0x00617B90, 502 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Registers 18 script fields (0x73780): StatePropData, EffectName, CollidableBehaviourType, SoundName, StartingRadius, MaxRadius, ExpansionRate, ... .
 // ============================================================================
@@ -170617,7 +170617,7 @@ template <> ConcreteClassRep<ExplosionTemplate>::ConcreteClassRep(const char* na
 }
 
 // ============================================================================
-// [VERIFIED] sub_00617F70 (0x00617F70, 85 B)
+// [VERIFIED] sub_00617F70 = LightingTemplate::initPersistFields (0x00617F70, 85 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Registers 3 fields of a class with the script system (sub_00073780 once per field, with the field's record, kind and offset).
 // ============================================================================
@@ -170706,7 +170706,7 @@ template <> ConcreteClassRep<LightingTemplate>::ConcreteClassRep(const char* nam
 }
 
 // ============================================================================
-// [VERIFIED] sub_006180B0 (0x006180B0, 306 B)
+// [VERIFIED] sub_006180B0 = MortarTemplate::initPersistFields (0x006180B0, 306 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Registers 10 script fields (0x73780): modelName, WeaponSoundName, ExplosionTemplateName, FireTemplateName, MortarSpeed, MortarUpForce, ... .
 // ============================================================================
@@ -170809,7 +170809,7 @@ template <> ConcreteClassRep<MortarTemplate>::ConcreteClassRep(const char* name,
 }
 
 // ============================================================================
-// [VERIFIED] sub_006182D0 (0x006182D0, 85 B)
+// [VERIFIED] sub_006182D0 = ParticleEffectTemplate::initPersistFields (0x006182D0, 85 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Registers 3 fields of a class with the script system (sub_00073780 once per field, with the field's record, kind and offset).
 // ============================================================================
@@ -170962,7 +170962,7 @@ template <> ConcreteClassRep<SkidmarkTemplate>::ConcreteClassRep(const char* nam
 }
 
 // ============================================================================
-// [VERIFIED] sub_00618500 (0x00618500, 111 B)
+// [VERIFIED] sub_00618500 = RainTemplate::initPersistFields (0x00618500, 111 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Registers 4 script fields (0x73780): ModelInventory, ModelName, StreaksParticleSystem, SplashesParticleSystem.
 // ============================================================================
@@ -171117,7 +171117,7 @@ template <> ConcreteClassRep<SkyTemplate>::ConcreteClassRep(const char* name, in
 }
 
 // ============================================================================
-// [VERIFIED] sub_00618760 (0x00618760, 305 B)
+// [VERIFIED] sub_00618760 = SpeedDataTemplate::initPersistFields (0x00618760, 305 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Registers 11 script fields (0x73780): AllowRun, AllowSprint, WalkForwardSpeedScale, RunForwardSpeedScale, SprintForwardSpeedScale, ... .
 // ============================================================================
@@ -171222,7 +171222,7 @@ template <> ConcreteClassRep<SpeedDataTemplate>::ConcreteClassRep(const char* na
 }
 
 // ============================================================================
-// [VERIFIED] sub_00618980 (0x00618980, 85 B)
+// [VERIFIED] sub_00618980 = TraceFireTemplate::initPersistFields (0x00618980, 85 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Registers 3 fields of a class with the script system (sub_00073780 once per field, with the field's record, kind and offset).
 // ============================================================================
@@ -171311,7 +171311,7 @@ template <> ConcreteClassRep<TraceFireTemplate>::ConcreteClassRep(const char* na
 }
 
 // ============================================================================
-// [VERIFIED] sub_00618AC0 (0x00618AC0, 111 B)
+// [VERIFIED] sub_00618AC0 = TrapezoidTemplate::initPersistFields (0x00618AC0, 111 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Registers 4 script fields (0x73780): Width_Base, Width_Top, Height_Base, Height_Top.
 // ============================================================================
@@ -171402,7 +171402,7 @@ template <> ConcreteClassRep<TrapezoidTemplate>::ConcreteClassRep(const char* na
 }
 
 // ============================================================================
-// [VERIFIED] sub_00618C10 (0x00618C10, 221 B)
+// [VERIFIED] sub_00618C10 = VibeTemplate::initPersistFields (0x00618C10, 221 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Registers 8 script fields (0x73780): Priority, Pulse1TimeMS, Pulse1Gain1, Pulse1Gain2, Pulse2TimeMS, Pulse2Gain1, Pulse2Gain2, Loop.
 // ============================================================================
@@ -171565,7 +171565,7 @@ template <> ConcreteClassRep<WakeTemplate>::ConcreteClassRep(const char* name, i
 }
 
 // ============================================================================
-// [VERIFIED] sub_00618EC0 (0x00618EC0, 1703 B)
+// [VERIFIED] sub_00618EC0 = WeaponDecalTemplate::initPersistFields (0x00618EC0, 1703 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // What it does: Registers 56 script fields (0x73780): DirtShaderName1, DirtShaderName2, ConcreteShaderName1, ConcreteShaderName2, WoodShaderName1, WoodShaderName2, ... .
 // ============================================================================
@@ -171771,7 +171771,7 @@ template <> ConcreteClassRep<WeaponDecalTemplate>::ConcreteClassRep(const char* 
 }
 
 // ============================================================================
-// [VERIFIED] sub_00619650 (0x00619650, 1782 B)
+// [VERIFIED] sub_00619650 = WeaponTemplate::initPersistFields (0x00619650, 1782 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Registers 61 script fields (0x73780): weaponType, WeaponSoundName, VibeName, TrapezoidName_LockedTarget, TrapezoidName_LockedVehicleTarget, ... .
 // ============================================================================
@@ -172325,7 +172325,7 @@ Class_0061B110* Class_0061B110::sub_0061B110(int a1, int a2)
 }
 
 // ============================================================================
-// [VERIFIED] sub_0061B190 (0x0061B190, 140 B)
+// [VERIFIED] sub_0061B190 = OceanTemplate::initPersistFields (0x0061B190, 140 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Registers 5 script fields (0x73780): ModelInventory, OceanModelName, ReflectionTextureName, DetailTextureName, FoamTextureName.
 // ============================================================================
@@ -172418,7 +172418,7 @@ template <> ConcreteClassRep<OceanTemplate>::ConcreteClassRep(const char* name, 
 }
 
 // ============================================================================
-// [VERIFIED] sub_0061B300 (0x0061B300, 331 B)
+// [VERIFIED] sub_0061B300 = OceanTuningTemplate::initPersistFields (0x0061B300, 331 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Registers 12 script fields (0x73780): MinWaveLength, MaxWaveLength, AmplitudeRatio, WindDirectionMean, WindDirectionVariance, SpeedScaleFactor, ... .
 // ============================================================================
@@ -173085,7 +173085,7 @@ template <> ConcreteClassRep<AirplaneArtTemplate>::ConcreteClassRep(const char* 
 }
 
 // ============================================================================
-// [VERIFIED] sub_0061CE30 (0x0061CE30, 1924 B)
+// [VERIFIED] sub_0061CE30 = AirplanePhysicsTemplate::initPersistFields (0x0061CE30, 1924 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Registers 63 script fields (0x73780): AirLinearDragConstant, AirAngularDragConstant, AirLinearDampingConstant, AirAngularDampingConstant, ... .
 // ============================================================================
@@ -173294,7 +173294,7 @@ template <> ConcreteClassRep<AirplanePhysicsTemplate>::ConcreteClassRep(const ch
 }
 
 // ============================================================================
-// [VERIFIED] sub_0061D6A0 (0x0061D6A0, 111 B)
+// [VERIFIED] sub_0061D6A0 = VehicleDropObjectProperties::initPersistFields (0x0061D6A0, 111 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Registers 4 script fields (0x73780): DropOffset, AddedLinearVelocity, AddedAngularVelocity, DropCeilingHeightFeet.
 // ============================================================================
@@ -173449,7 +173449,7 @@ template <> ConcreteClassRep<VehicleDropObjectProperties>::ConcreteClassRep(cons
 }
 
 // ============================================================================
-// [VERIFIED] sub_0061D8E0 (0x0061D8E0, 221 B)
+// [VERIFIED] sub_0061D8E0 = BoatAITuneablesTemplate::initPersistFields (0x0061D8E0, 221 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Registers 8 script fields (0x73780): noticeDistance, patrolEngageDistance, defendEngageDistance, defendWithdrawDistance, attackDistanceClose, ... .
 // ============================================================================
@@ -173548,7 +173548,7 @@ template <> ConcreteClassRep<BoatAITuneablesTemplate>::ConcreteClassRep(const ch
 }
 
 // ============================================================================
-// [VERIFIED] sub_0061DAA0 (0x0061DAA0, 505 B)
+// [VERIFIED] sub_0061DAA0 = RandomWaterObjectTemplate::initPersistFields (0x0061DAA0, 505 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Registers 18 script fields (0x73780): DecalShader1, LowScale1, HighScale1, Probability1, DecalShader2, LowScale2, HighScale2, Probability2, ... .
 // ============================================================================
@@ -173731,7 +173731,7 @@ template <> ConcreteClassRep<RandomWaterObjectTemplate>::ConcreteClassRep(const 
 }
 
 // ============================================================================
-// [VERIFIED] sub_0061F370 (0x0061F370, 166 B)
+// [VERIFIED] sub_0061F370 = BoatPitchClampProperties::initPersistFields (0x0061F370, 166 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Registers 6 script fields (0x73780): MaxPitchUpAngle, MaxPitchDownAngle, PitchClampHardSpringConstant, PitchClampHardDampingConstant, ... .
 // ============================================================================
@@ -173939,7 +173939,7 @@ template <> ConcreteClassRep<BoatPitchClampProperties>::ConcreteClassRep(const c
 }
 
 // ============================================================================
-// [VERIFIED] sub_0061F620 (0x0061F620, 276 B)
+// [VERIFIED] sub_0061F620 = BoatEnginePivotProperties::initPersistFields (0x0061F620, 276 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Registers 10 script fields (0x73780): PivotJointAppendedName11, PivotJointAppendedName12, PivotJointAppendedName21, PivotJointAppendedName22, ... .
 // ============================================================================
@@ -174426,7 +174426,7 @@ template <> ConcreteClassRep<VehicleAITuneablesTemplate>::ConcreteClassRep(const
 }
 
 // ============================================================================
-// [VERIFIED] sub_00620370 (0x00620370, 445 B)
+// [VERIFIED] sub_00620370 = VehicleArtTemplate::initPersistFields (0x00620370, 445 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Registers 15 script fields (0x73780): VehicleModel1, ShadowModelName, CollidableName, CollidableBehaviourType, CollisionObjectName, ... .
 // ============================================================================
@@ -174475,7 +174475,7 @@ void __cdecl sub_00620370()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00620530 (0x00620530, 221 B)
+// [VERIFIED] sub_00620530 = VehicleTargetingLocatorProperties::initPersistFields (0x00620530, 221 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Registers 8 script fields (0x73780): Locator1, Locator2, Locator3, Locator4, Locator5, Locator6, Locator7, Locator8.
 // ============================================================================
@@ -174702,7 +174702,7 @@ template <> ConcreteClassRep<VehicleTargetingLocatorProperties>::ConcreteClassRe
 }
 
 // ============================================================================
-// [VERIFIED] sub_006208B0 (0x006208B0, 815 B)
+// [VERIFIED] sub_006208B0 = VehicleDamageTransmitProperties::initPersistFields (0x006208B0, 815 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Registers 29 script fields (0x73780): GenericADamageFactor, GenericBDamageFactor, GenericCDamageFactor, GenericDDamageFactor, GenericEDamageFactor, ... .
 // ============================================================================
@@ -174779,7 +174779,7 @@ void __cdecl sub_006208B0()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00620BE0 (0x00620BE0, 2745 B)
+// [VERIFIED] sub_00620BE0 = VehicleDamagePropagationProperties::initPersistFields (0x00620BE0, 2745 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Registers 88 script fields (0x73780): FDQuarterNeighbourType1, FDQuarterNeighbourDamage1, FDQuarterNeighbourType2, FDQuarterNeighbourDamage2, ... .
 // ============================================================================
@@ -174975,7 +174975,7 @@ void __cdecl sub_00620BE0()
 }
 
 // ============================================================================
-// [VERIFIED] sub_006216A0 (0x006216A0, 724 B)
+// [VERIFIED] sub_006216A0 = VehicleCharacterEntryTemplate::initPersistFields (0x006216A0, 724 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
 // What it does: Registers 24 script fields (0x73780): useGravityForCharacter, entryDistanceFromHull, AnimationType1, jointName1, attachToJoint1, ... .
 // ============================================================================
@@ -175309,7 +175309,7 @@ template <> ConcreteClassRep<VehicleDamagePropagationProperties>::ConcreteClassR
 }
 
 // ============================================================================
-// [VERIFIED] sub_00621CF0 (0x00621CF0, 250 B)
+// [VERIFIED] sub_00621CF0 = VehiclePhysicsTemplate::initPersistFields (0x00621CF0, 250 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Registers 9 script fields (0x73780): Mass, CancelNonDiagonalInertia, InertiaScale, MaterialProperties, SimpleThrustProperties, ... .
 // ============================================================================
@@ -175346,7 +175346,7 @@ void __cdecl sub_00621CF0()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00621DF0 (0x00621DF0, 140 B)
+// [VERIFIED] sub_00621DF0 = VehicleMaterialProperties::initPersistFields (0x00621DF0, 140 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Registers 5 script fields (0x73780): FrictionCoefficient, RestitutionCoefficient, TangentialRestitutionCoefficient, LinearRestDetectionThreshold, ... .
 // ============================================================================
@@ -175375,7 +175375,7 @@ void __cdecl sub_00621DF0()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00621E80 (0x00621E80, 195 B)
+// [VERIFIED] sub_00621E80 = VehicleSimpleThrustProperties::initPersistFields (0x00621E80, 195 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Registers 7 script fields (0x73780): MaxForwardSpeedKmh, MaxReverseSpeedKmh, MaxForwardThrustScale, MaxReverseThrustScale, MaxBrakeScale, ... .
 // ============================================================================
@@ -175408,7 +175408,7 @@ void __cdecl sub_00621E80()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00621F50 (0x00621F50, 221 B)
+// [VERIFIED] sub_00621F50 = VehicleDestroyPhysicsProperties::initPersistFields (0x00621F50, 221 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Registers 8 script fields (0x73780): UpwardImpulseScale, ForwardImpulseScale, PitchImpulseScale, MinRollImpulseScale, MaxRollImpulseScale, ... .
 // ============================================================================
@@ -175443,7 +175443,7 @@ void __cdecl sub_00621F50()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00622030 (0x00622030, 360 B)
+// [VERIFIED] sub_00622030 = VehicleSuspensionProperties::initPersistFields (0x00622030, 360 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Registers 13 script fields (0x73780): SuspensionLimit, SuspensionYOffset, MaxCompressedSpringScale, CompressPoint, StretchPoint, ... .
 // ============================================================================
@@ -175488,7 +175488,7 @@ void __cdecl sub_00622030()
 }
 
 // ============================================================================
-// [VERIFIED] sub_006221A0 (0x006221A0, 166 B)
+// [VERIFIED] sub_006221A0 = VehicleSinkingProperties::initPersistFields (0x006221A0, 166 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Registers 6 script fields (0x73780): MaxDepth, TimeDelayBeforeSinking, TimeToReachMaxDepth, MaxPitchAngleDegrees, MaxRollAngleDegrees, ... .
 // ============================================================================
@@ -175519,7 +175519,7 @@ void __cdecl sub_006221A0()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00622250 (0x00622250, 111 B)
+// [VERIFIED] sub_00622250 = VehicleInWaterProperties::initPersistFields (0x00622250, 111 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Registers 4 script fields (0x73780): BuoyancySuspensionProperties, BuoyancyFeedbackProperties, MaxHorizontalDragScale, MaxHorizontalSpeed.
 // ============================================================================
@@ -176058,7 +176058,7 @@ template <> ConcreteClassRep<VehicleInWaterProperties>::ConcreteClassRep(const c
 }
 
 // ============================================================================
-// [VERIFIED] sub_00622990 (0x00622990, 176 B)
+// [VERIFIED] sub_00622990 = VehicleInterpolatedFeedbackProperties::initPersistFields (0x00622990, 176 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Registers its fields, then builds a class record and registers it with the script class table.
 // ============================================================================
@@ -176100,7 +176100,7 @@ void __cdecl sub_00622990(void)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00622A70 (0x00622A70, 146 B)
+// [VERIFIED] sub_00622A70 = VehiclePropellerTemplate::initPersistFields (0x00622A70, 146 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Registers 5 script fields (0x73780): statePropName, lowLODStatePropName, attachJoint, locatorJoint, speedScaleFactor.
 // ============================================================================
@@ -176129,7 +176129,7 @@ void __cdecl sub_00622A70()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00622B10 (0x00622B10, 221 B)
+// [VERIFIED] sub_00622B10 = AirplaneControlFeedbackTemplate::initPersistFields (0x00622B10, 221 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Registers 8 script fields (0x73780): leftFlapJoint, rightFlapJoint, tailFlapJoint, rudderJoint1, rudderJoint2, maxWingFlapAngle, maxTailFlapAngle, ... .
 // ============================================================================
@@ -176164,7 +176164,7 @@ void __cdecl sub_00622B10()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00622BF0 (0x00622BF0, 166 B)
+// [VERIFIED] sub_00622BF0 = VehicleFlappingPhysicsProperties::initPersistFields (0x00622BF0, 166 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Registers 6 script fields (0x73780): flappingOffsetAngle, minFlappingAngle, maxFlappingAngle, momentOfInertia, springConstant, dampingConstant.
 // ============================================================================
@@ -176195,7 +176195,7 @@ void __cdecl sub_00622BF0()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00622CA0 (0x00622CA0, 195 B)
+// [VERIFIED] sub_00622CA0 = VehicleFlappingCategoryProperties::initPersistFields (0x00622CA0, 195 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Registers 7 script fields (0x73780): physicsPropertiesName, localFlappingAxis, localInertialPoint, minHealthPercentage, maxHealthPercentage, ... .
 // ============================================================================
@@ -176228,7 +176228,7 @@ void __cdecl sub_00622CA0()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00622D70 (0x00622D70, 85 B)
+// [VERIFIED] sub_00622D70 = VehicleMountedWeaponTemplate::initPersistFields (0x00622D70, 85 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Registers 3 fields of a class with the script system (sub_00073780 once per field, with the field's record, kind and offset).
 // ============================================================================
@@ -176253,7 +176253,7 @@ void __cdecl sub_00622D70(void)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00622DD0 (0x00622DD0, 276 B)
+// [VERIFIED] sub_00622DD0 = VehicleZoneDamageProperties::initPersistFields (0x00622DD0, 276 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Registers 10 script fields (0x73780): maxDamageValue, percentDamageInterval, HeadOnDamageMinSpeed, HeadOnMinDamage, HeadOnDamageMaxSpeed, ... .
 // ============================================================================
@@ -176292,7 +176292,7 @@ void __cdecl sub_00622DD0()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00622EF0 (0x00622EF0, 851 B)
+// [VERIFIED] sub_00622EF0 = VehicleZoneDamagePropertiesCollection::initPersistFields (0x00622EF0, 851 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Registers 29 script fields (0x73780): GenericADamageProperties, GenericBDamageProperties, GenericCDamageProperties, GenericDDamageProperties, ... .
 // ============================================================================
@@ -176369,7 +176369,7 @@ void __cdecl sub_00622EF0()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00623250 (0x00623250, 166 B)
+// [VERIFIED] sub_00623250 = VehicleZonePhysicsProperties::initPersistFields (0x00623250, 166 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Registers 6 script fields (0x73780): mass, severeAtHealth, verticalImpulseOnSevere, horizontalImpulseOnSevere, angularImpulseOnSevere, physicsTemplate.
 // ============================================================================
@@ -176400,7 +176400,7 @@ void __cdecl sub_00623250()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00623300 (0x00623300, 111 B)
+// [VERIFIED] sub_00623300 = VehicleZoneProperties::initPersistFields (0x00623300, 111 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Registers 4 script fields (0x73780): collisionObjectName, physicsProperties, attachJoint, flappingProperties.
 // ============================================================================
@@ -176427,7 +176427,7 @@ void __cdecl sub_00623300()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00623370 (0x00623370, 1793 B)
+// [VERIFIED] sub_00623370 = VehicleZoneMeshProperties::initPersistFields (0x00623370, 1793 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Registers 59 script fields (0x73780): MeshCollisionObject, GenericAProperties, GenericBProperties, GenericCProperties, GenericDProperties, ... .
 // ============================================================================
@@ -176564,7 +176564,7 @@ void __cdecl sub_00623370()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00623A80 (0x00623A80, 2632 B)
+// [VERIFIED] sub_00623A80 = VehicleZoneEffectProperties::initPersistFields (0x00623A80, 2632 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Registers 87 script fields (0x73780): GenericADestroyEffect, GenericBDestroyEffect, GenericCDestroyEffect, GenericDDestroyEffect, ... .
 // ============================================================================
@@ -177845,7 +177845,7 @@ template <> ConcreteClassRep<VehicleZoneEffectProperties>::ConcreteClassRep(cons
 }
 
 // ============================================================================
-// [VERIFIED] sub_00625450 (0x00625450, 551 B)
+// [VERIFIED] sub_00625450 = VehicleLightsTemplate::initPersistFields (0x00625450, 551 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Registers 20 script fields (0x73780): HeadLightDrawable, HeadLight1Locator, HeadLight2Locator, RedRunningLightDrawable, RedRunningLightLocator, ... .
 // ============================================================================
@@ -177904,7 +177904,7 @@ void __cdecl sub_00625450()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00625680 (0x00625680, 166 B)
+// [VERIFIED] sub_00625680 = VehicleControllerTemplate::initPersistFields (0x00625680, 166 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Registers 6 script fields (0x73780): pulse1DurationMS, pulse1SmallMotorGain, pulse1LargeMotorGain, pulse2DurationMS, pulse2SmallMotorGain, pulse2LargeMotorGain.
 // ============================================================================
@@ -177970,7 +177970,7 @@ void __cdecl VehicleControllerTemplate_DoVibration(Object_00625730* object)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00625750 (0x00625750, 549 B)
+// [VERIFIED] sub_00625750 = VehicleTemplate::initPersistFields (0x00625750, 549 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Registers 19 script fields (0x73780): ArtTemplate, PlayerPhysicsTemplate, AIPhysicsTemplate, DamageProperties, CharacterEntryTemplate, ... .
 // ============================================================================
@@ -178028,7 +178028,7 @@ void __cdecl sub_00625750()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00625980 (0x00625980, 468 B)
+// [VERIFIED] sub_00625980 = VehicleDamageProperties::initPersistFields (0x00625980, 468 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Registers 16 script fields (0x73780): ExplosionRenderScale, ExplosionTemplate, WaterExplosionTemplate, DamageScaleProperties, ... .
 // ============================================================================
@@ -178079,7 +178079,7 @@ void __cdecl sub_00625980()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00625B60 (0x00625B60, 140 B)
+// [VERIFIED] sub_00625B60 = VehicleParticleTriggerProperties::initPersistFields (0x00625B60, 140 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Registers 5 script fields (0x73780): MinimumParticleTriggerSpeedKmh, MediumParticleTriggerSpeedKmh, HighParticleTriggerSpeedKmh, ... .
 // ============================================================================
@@ -178108,7 +178108,7 @@ void __cdecl sub_00625B60()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00625BF0 (0x00625BF0, 334 B)
+// [VERIFIED] sub_00625BF0 = VehicleDamageEffectProperties::initPersistFields (0x00625BF0, 334 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Registers 12 script fields (0x73780): LowDamageTriggerHealth, LowDamageEffect, MediumDamageTriggerHealth, MediumDamageEffect, AfterDestroyEffect, ... .
 // ============================================================================
@@ -178152,7 +178152,7 @@ void __cdecl sub_00625BF0()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00625D40 (0x00625D40, 85 B)
+// [VERIFIED] sub_00625D40 = VehicleKamikazeProperties::initPersistFields (0x00625D40, 85 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Registers 3 fields of a class with the script system (sub_00073780 once per field, with the field's record, kind and offset).
 // ============================================================================
@@ -178177,7 +178177,7 @@ void __cdecl sub_00625D40(void)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00625DA0 (0x00625DA0, 195 B)
+// [VERIFIED] sub_00625DA0 = VehicleDamageScaleProperties::initPersistFields (0x00625DA0, 195 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Registers 7 script fields (0x73780): PlayerBulletDamageScale, NPCBulletDamageScale, BulletShootThroughDamageScale, ExplosionDamageScale, ... .
 // ============================================================================
@@ -178210,7 +178210,7 @@ void __cdecl sub_00625DA0()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00625E70 (0x00625E70, 331 B)
+// [VERIFIED] sub_00625E70 = VehicleCollisionImpulseScaleProperties::initPersistFields (0x00625E70, 331 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Registers 12 script fields (0x73780): MinImpactSpeedKmh, MaxImpactSpeedKmh, CMToCollisionPointVerticalScale, CMToCollisionPointHorizontalScale, ... .
 // ============================================================================
@@ -178253,7 +178253,7 @@ void __cdecl sub_00625E70()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00625FC0 (0x00625FC0, 854 B)
+// [VERIFIED] sub_00625FC0 = VehicleCollisionResponseProperties::initPersistFields (0x00625FC0, 854 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Registers 29 script fields (0x73780): MinSlopeForWall, WallWorldImpulseProperties, NonWallWorldImpulseProperties, NonWallSoftWorldImpulseProperties, ... .
 // ============================================================================
@@ -178330,7 +178330,7 @@ void __cdecl sub_00625FC0()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00626320 (0x00626320, 1368 B)
+// [VERIFIED] sub_00626320 = VehicleWaterSprayProperties::initPersistFields (0x00626320, 1368 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Registers 46 script fields (0x73780): PropSprayEffectName, PropSprayStartThrottle, PropSprayMaxThrottle, PropSpraySpeedScaleAtStart, ... .
 // ============================================================================
@@ -178441,7 +178441,7 @@ void __cdecl sub_00626320()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00626880 (0x00626880, 221 B)
+// [VERIFIED] sub_00626880 = VehicleExhaustProperties::initPersistFields (0x00626880, 221 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Registers 8 script fields (0x73780): NormalExhaustEffectName, FireExhaustEffectName, ZeroThrustNormalExhaustSpeedScale, ... .
 // ============================================================================
@@ -178476,7 +178476,7 @@ void __cdecl sub_00626880()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00626960 (0x00626960, 111 B)
+// [VERIFIED] sub_00626960 = VehicleSeveredPartEffectProperties::initPersistFields (0x00626960, 111 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Registers 4 script fields (0x73780): EffectName1, EffectName2, EffectName3, EffectDuration.
 // ============================================================================
@@ -178503,7 +178503,7 @@ void __cdecl sub_00626960()
 }
 
 // ============================================================================
-// [VERIFIED] sub_006269D0 (0x006269D0, 85 B)
+// [VERIFIED] sub_006269D0 = VehicleDirtAccumulationProperties::initPersistFields (0x006269D0, 85 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Registers 3 fields of a class with the script system (sub_00073780 once per field, with the field's record, kind and offset).
 // ============================================================================
@@ -178528,7 +178528,7 @@ void __cdecl sub_006269D0(void)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00626A30 (0x00626A30, 195 B)
+// [VERIFIED] sub_00626A30 = VehicleCameraProperties::initPersistFields (0x00626A30, 195 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Registers 7 script fields (0x73780): cameraDistanceScale, cameraYOffsetScale, cameraFOVScale, cameraPitchAdjust, cameraPivotShift, cameraRollFactor, ... .
 // ============================================================================
@@ -178561,7 +178561,7 @@ void __cdecl sub_00626A30()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00626B00 (0x00626B00, 876 B)
+// [VERIFIED] sub_00626B00 = VehicleCameraCategoryProperties::initPersistFields (0x00626B00, 876 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Registers 31 script fields (0x73780): rotationSmoothTime, rotationSmoothTime_Lock, slideMinSpeed, slideFullSpeed, slideOutTurnDirectionFactor, FOVmin, ... .
 // ============================================================================
@@ -179666,7 +179666,7 @@ template <> ConcreteClassRep<VehicleCameraProperties>::ConcreteClassRep(const ch
 }
 
 // ============================================================================
-// [VERIFIED] sub_00627C70 (0x00627C70, 94 B)
+// [VERIFIED] sub_00627C70 = WheeledVehicleArtTemplate::initPersistFields (0x00627C70, 94 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Registers 3 fields of a class with the script system (sub_00073780 once per field, with the field's record, kind and offset).
 // ============================================================================
@@ -179755,7 +179755,7 @@ template <> ConcreteClassRep<WheeledVehicleArtTemplate>::ConcreteClassRep(const 
 }
 
 // ============================================================================
-// [VERIFIED] sub_00627DB0 (0x00627DB0, 4233 B)
+// [VERIFIED] sub_00627DB0 = WheeledVehiclePhysicsTemplate::initPersistFields (0x00627DB0, 4233 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Registers 139 script fields (0x73780): reverseSpeed, reverseMaxAccel, reverseMinAccel, gear1Speed, gear2Speed, gear3Speed, gear4Speed, gear1MaxAccel, ... .
 // ============================================================================
@@ -180052,7 +180052,7 @@ void __cdecl sub_00627DB0()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00628E40 (0x00628E40, 245 B)
+// [VERIFIED] sub_00628E40 = FourWheelerPhysicsTemplate::initPersistFields (0x00628E40, 245 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Registers 8 script fields (0x73780): DriveWheel1, DriveWheel2, DriveWheel3, DriveWheel4, SteerWheel1, SteerWheel2, SteerWheel3, SteerWheel4.
 // ============================================================================
@@ -180087,7 +180087,7 @@ void __cdecl sub_00628E40()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00628F40 (0x00628F40, 305 B)
+// [VERIFIED] sub_00628F40 = WheelDamageProperties::initPersistFields (0x00628F40, 305 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Registers 11 script fields (0x73780): MaxDamageValue, BulletDamageScale, ExplosionDamageScale, DamagedWheelRadius, DamagedWheelDrag, ... .
 // ============================================================================
@@ -180128,7 +180128,7 @@ void __cdecl sub_00628F40()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00629080 (0x00629080, 166 B)
+// [VERIFIED] sub_00629080 = WheelPlayerControlProperties::initPersistFields (0x00629080, 166 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Registers 6 script fields (0x73780): AutoBrakeForwardSpeed, AutoBrakeForwardFactorLowSpeed, AutoBrakeForwardFactorHighSpeed, AutoBrakeReverseSpeedKmh, ... .
 // ============================================================================
@@ -180159,7 +180159,7 @@ void __cdecl sub_00629080()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00629130 (0x00629130, 140 B)
+// [VERIFIED] sub_00629130 = WheeledVehicleCrashedPhysicsProperties::initPersistFields (0x00629130, 140 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Registers 5 script fields (0x73780): InertialFrictionScale, InertialFrictionTorqueScale, SteeringYawScale, FrictionRollScale, SuspensionRollScale.
 // ============================================================================
@@ -180508,7 +180508,7 @@ template <> ConcreteClassRep<WheeledVehicleCrashedPhysicsProperties>::ConcreteCl
 }
 
 // ============================================================================
-// [VERIFIED] sub_00629760 (0x00629760, 195 B)
+// [VERIFIED] sub_00629760 = WheeledVehicleLightsTemplate::initPersistFields (0x00629760, 195 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Registers 7 script fields (0x73780): BrakeLightDrawable, ReverseLightDrawable, TailLightDrawable, BrakeLight1Locator, BrakeLight2Locator, ... .
 // ============================================================================
@@ -180541,7 +180541,7 @@ void __cdecl sub_00629760()
 }
 
 // ============================================================================
-// [VERIFIED] sub_00629830 (0x00629830, 123 B)
+// [VERIFIED] sub_00629830 = WheeledVehicleDamageProperties::initPersistFields (0x00629830, 123 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Registers 4 script fields (0x73780): flippedOverDamageRate, SkidEffectTriggerProperties, WheeledLightsTemplate, SuspensionFeedbackProperties.
 // ============================================================================
@@ -180568,7 +180568,7 @@ void __cdecl sub_00629830()
 }
 
 // ============================================================================
-// [VERIFIED] sub_006298B0 (0x006298B0, 227 B)
+// [VERIFIED] sub_006298B0 = WheeledVehicleCoverProperties::initPersistFields (0x006298B0, 227 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Registers 8 script fields (0x73780): coverFrontType, coverRearType, coverDistFromFront, coverDistFromRear, coverFrontAngleMin, coverFrontAngleMax, ... .
 // ============================================================================
@@ -184355,7 +184355,7 @@ bool __cdecl sub_00630120(const char* name, Holder* holder, void** out)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00630340 (0x00630340, 166 B)
+// [VERIFIED] sub_00630340 = StatePropPhysicsTemplate::initPersistFields (0x00630340, 166 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Registers 6 script fields (0x73780): FrictionCoefficient, RestitutionCoefficient, TangentialRestitutionCoefficient, Density, ... .
 // ============================================================================
@@ -184494,7 +184494,7 @@ extern "C" int __cdecl sub_006304D0(int obj)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00630560 (0x00630560, 509 B)
+// [VERIFIED] sub_00630560 = StatePropTemplate::initPersistFields (0x00630560, 509 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Registers 17 script fields (0x73780): WeaponTemplateName, ModelStateProp, VisibilityStart, VisibilityEnd, SoundName, CollisionBehaviourType, ... .
 // ============================================================================
@@ -184823,7 +184823,7 @@ Class_00630BC0* Class_00630BC0::sub_00630BC0(int a1, int a2)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00630FC0 (0x00630FC0, 140 B)
+// [VERIFIED] sub_00630FC0 = TimerObject::initPersistFields (0x00630FC0, 140 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Registers 5 script fields (0x73780): countDownOnce, resetOnActivate, countDownTime, functionName, object.
 // ============================================================================
@@ -185146,7 +185146,7 @@ template <> ConcreteClassRep<RoomTriggerObject>::ConcreteClassRep(const char* na
 }
 
 // ============================================================================
-// [VERIFIED] sub_00631580 (0x00631580, 121 B)
+// [VERIFIED] sub_00631580 = RoomTriggerObject::initPersistFields (0x00631580, 121 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Registers its fields, then builds a class record and registers it with the script class table.
 // ============================================================================
@@ -185184,7 +185184,7 @@ void __cdecl sub_00631580(void)
 }
 
 // ============================================================================
-// [VERIFIED] sub_00631630 (0x00631630, 184 B)
+// [VERIFIED] sub_00631630 = LOSTriggerVolumeObject::initPersistFields (0x00631630, 184 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Registers 6 script fields (0x73780): lineOfSightTarget, lineOfSightAngleDegrees, lineOfSightTargetOffset, lineOfSightEnterOnce, ... .
 // ============================================================================
@@ -187286,7 +187286,7 @@ template <> CScript::Method5<ScriptObject*, math::Vector, const char*, const cha
 }
 
 // ============================================================================
-// [VERIFIED] sub_00635C50 (0x00635C50, 1186 B)
+// [VERIFIED] sub_00635C50 = VehicleObject::initPersistFields (0x00635C50, 1186 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Registers its fields, then builds a class record and registers it with the script class table.
 // ============================================================================
@@ -189631,7 +189631,7 @@ void __cdecl sub_0063BBB0(int a1)
 }
 
 // ============================================================================
-// [VERIFIED] sub_0063BF00 (0x0063BF00, 887 B)
+// [VERIFIED] sub_0063BF00 = DrivingRewardsObject::initPersistFields (0x0063BF00, 887 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Registers 29 script fields (0x73780): MaxSpeedStartHUDName, MaxSpeedContinueHUDName, MaxSpeedMinFractionOfSpeed, MaxSpeedStartPoints, ... .
 // ============================================================================
@@ -189708,7 +189708,7 @@ void __cdecl sub_0063BF00()
 }
 
 // ============================================================================
-// [VERIFIED] sub_0063C280 (0x0063C280, 245 B)
+// [VERIFIED] sub_0063C280 = BoatDrivingRewardsObject::initPersistFields (0x0063C280, 245 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Registers 8 script fields (0x73780): StartNearWipeoutHUDName, ContinueNearWipeoutHUDName, MinWipeoutLateralSpeedFraction, ... .
 // ============================================================================
@@ -189743,7 +189743,7 @@ void __cdecl sub_0063C280()
 }
 
 // ============================================================================
-// [VERIFIED] sub_0063C380 (0x0063C380, 550 B)
+// [VERIFIED] sub_0063C380 = CarDrivingRewardsObject::initPersistFields (0x0063C380, 550 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Registers 18 script fields (0x73780): StartSlidingHUDName, ContinueSlidingHUDName, SlidingMinAngleOfIncidence, SlidingStartSpeed, ... .
 // ============================================================================
@@ -191542,7 +191542,7 @@ template <> CScript::Method1<int, const char* >::Method1(void* function) : Regis
 }
 
 // ============================================================================
-// [VERIFIED] sub_00641F30 (0x00641F30, 88 B)
+// [VERIFIED] sub_00641F30 = AddressObject::initPersistFields (0x00641F30, 88 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Registers 3 fields of a class with the script system (sub_00073780 once per field, with the field's record, kind and offset).
 // ============================================================================
@@ -192561,7 +192561,7 @@ template <> ConcreteClassRep<VisibilityTriggerObject>::ConcreteClassRep(const ch
 }
 
 // ============================================================================
-// [VERIFIED] sub_006427F0 (0x006427F0, 121 B)
+// [VERIFIED] sub_006427F0 = VisibilityTriggerObject::initPersistFields (0x006427F0, 121 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Registers its fields, then builds a class record and registers it with the script class table.
 // ============================================================================

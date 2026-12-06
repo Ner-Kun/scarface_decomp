@@ -32,6 +32,12 @@ the address-order files in [`reconstructed_src/`](../reconstructed_src).)
   796 on the PC, read from its 853 registrations through the accepted protection-removed copy of the exe.
   That these commands exist was known from the modding scene first: ScarfaceHook and ScarfaceEX call
   them by name ([CREDITS.md](CREDITS.md)).
+* **The game's own registrations.** The game tells its script console and its sound system the name and the
+  offset of every setting of its classes when it starts. Read out of the PC code (December 2026): 2,341 member
+  names for 206 classes from the 2,389 `ConsoleObject::addField` calls (WeaponTemplate, VehiclePhysicsTemplate,
+  MissionGroup...), with each class's `initPersistFields`; 93 for the sound types from `RegisterSoundMetaAttribs`
+  ([SOUNDS.md](SOUNDS.md)); the console's types (`Con::registerType`: TypeS8 to TypePoint3F, with their get and set
+  functions), the 47 collision groups and the named memory blocks.
 * **Published research.** A name another project worked out and published under a licence that allows
   it, with the project named in `by`, and checked against the code: so far the PC's
   `core::CementLibrary::OpenFileByHash`, from RCFRedirect; seven from ScarfaceHook and four from Fusion Fix
