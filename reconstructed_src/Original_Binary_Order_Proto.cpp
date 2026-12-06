@@ -1,8 +1,8 @@
 // ============================================================================
 // SCARFACE: THE WORLD IS YOURS — April 2006 prototype game.xbe, every function in address order
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 12,763 of 21,776 functions matched (58.61%). NOT COMPLETE YET.
-// The 9,013 still to do are listed in their place below as "// [TODO] address name (size)"
+// PROGRESS: 12,763 of 21,764 functions matched (58.64%). NOT COMPLETE YET.
+// The 9,001 still to do are listed in their place below as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -287574,7 +287574,6 @@ int __cdecl sub_001F4558(void)
 // [TODO] 0x001F457B sub_001F457B (30 B)
 // [TODO] 0x001F5A53 sub_001F5A53 (1887 B)
 // [TODO] 0x001F63C2 sub_001F63C2 (1816 B)
-// [TODO] 0x001F6ADA sub_001F6ADA (22 B)
 // [TODO] 0x001F6AF0 sub_001F6AF0 (27 B)
 // ============================================================================
 // [VERIFIED] sub_001F6C8B (0x001F6C8B, 5 B)
@@ -384003,7 +384002,6 @@ extern "C" void __cdecl sub_0028A8A0(int value, int value2, int value3)
 // [TODO] 0x0028AD80 sub_0028AD80 (785 B)
 // [TODO] 0x0028B0A0 sub_0028B0A0 (1106 B)
 // [TODO] 0x0028B500 sub_0028B500 (468 B)
-// [TODO] 0x0028B640 sub_0028B640 (95 B)
 // [TODO] 0x0028B6E0 sub_0028B6E0 (691 B)
 // ============================================================================
 // [VERIFIED] sub_0028B9A0 (0x0028B9A0, 65 B)
@@ -408909,7 +408907,6 @@ void __cdecl sub_002CA3F6(void)
 // [TODO] 0x002CA3FF sub_002CA3FF (180 B)
 // [TODO] 0x002CA4C3 sub_002CA4C3 (12 B)
 // [TODO] 0x002CA4CF sub_002CA4CF (12 B)
-// [TODO] 0x002CA52F sub_002CA52F (10 B)
 // [TODO] 0x002CA539 sub_002CA539 (77 B)
 // [TODO] 0x002CA64E sub_002CA64E (47 B)
 // [TODO] 0x002CA67D sub_002CA67D (35 B)
@@ -409168,7 +409165,6 @@ void Class_002CCFC2::sub_002CCFC2()
     sub_002CCF02();
 }
 
-// [TODO] 0x002CD169 sub_002CD169 (5 B)
 // [TODO] 0x002CD228 sub_002CD228 (83 B)
 // [TODO] 0x002CD27C sub_002CD27C (21 B)
 // [TODO] 0x002CD291 sub_002CD291 (23 B)
@@ -409327,16 +409323,12 @@ void __cdecl sub_002D2ED7(void)
     sub_002CCC48(5);
 }
 
-// [TODO] 0x002D35D5 sub_002D35D5 (16 B)
 // [TODO] 0x002D35F2 sub_002D35F2 (67 B)
 // [TODO] 0x002D3635 sub_002D3635 (52 B)
 // [TODO] 0x002D3917 sub_002D3917 (334 B)
 // [TODO] 0x002D3B9E sub_002D3B9E (37 B)
 // [TODO] 0x002D3BC3 sub_002D3BC3 (37 B)
 // [TODO] 0x002D3BE8 sub_002D3BE8 (61 B)
-// [TODO] 0x002D44D8 sub_002D44D8 (49 B)
-// [TODO] 0x002D4509 sub_002D4509 (18 B)
-// [TODO] 0x002D451B sub_002D451B (17 B)
 // [TODO] 0x002D452C sub_002D452C (27 B)
 // [TODO] 0x002D4547 sub_002D4547 (46 B)
 // [TODO] 0x002D471A sub_002D471A (34 B)
@@ -409403,7 +409395,6 @@ int __cdecl sub_002D5D8D(void)
     return 0;
 }
 
-// [TODO] 0x002D6348 sub_002D6348 (8 B)
 // ============================================================================
 // [VERIFIED] sub_002D65C0 (0x002D65C0, 9 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -409587,12 +409578,9 @@ void __stdcall sub_002D8A80(int a1)
 // [TODO] 0x002DD980 sub_002DD980 (289 B)
 // [TODO] 0x002DDAB0 sub_002DDAB0 (289 B)
 // [TODO] 0x002DDF20 sub_002DDF20 (35 B)
-// [TODO] 0x002DE081 sub_002DE081 (7 B)
 // [TODO] 0x002DE366 sub_002DE366 (33 B)
 // [TODO] 0x002DE387 sub_002DE387 (76 B)
 // [TODO] 0x002DE44B sub_002DE44B (62 B)
-// [TODO] 0x002DE4FD sub_002DE4FD (24 B)
-// [TODO] 0x002DE5BB sub_002DE5BB (24 B)
 // [TODO] 0x002DE732 sub_002DE732 (114 B)
 // [TODO] 0x002DE7A4 sub_002DE7A4 (30 B)
 // [TODO] 0x002DE7C2 sub_002DE7C2 (173 B)
