@@ -1,14 +1,14 @@
 {
   "schema": "scarface_progress_v1",
-  "updated_at": "2026-12-06 02:19:26",
+  "updated_at": "2026-12-06 05:28:33",
   "compiler": "Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86",
   "verified": {
-    "pc": 13263,
+    "pc": 13270,
     "xb": 13793,
     "proto": 12763,
     "ps2": 3793,
-    "total": 27056,
-    "bytes": 1296020,
+    "total": 27063,
+    "bytes": 1296239,
     "ps2_bytes": 36032,
     "stubs": 2229
   },
@@ -21,10 +21,10 @@
   },
   "source": {
     "member_functions": {
-      "pc": 4698,
+      "pc": 4700,
       "xb": 4993,
       "proto": 4794,
-      "total": 9691
+      "total": 9693
     },
     "shared_class": {
       "pc": 159,
@@ -33,10 +33,10 @@
       "total": 3032
     },
     "named": {
-      "pc": 2981,
+      "pc": 2982,
       "xb": 2927,
       "proto": 2390,
-      "total": 5908
+      "total": 5909
     }
   },
   "described": {
@@ -54,32 +54,32 @@
     }
   },
   "size_buckets": {
-    "1-9 B": 3635,
-    "10-19 B": 4178,
+    "1-9 B": 3636,
+    "10-19 B": 4179,
     "20-39 B": 9889,
-    "40-79 B": 5997,
+    "40-79 B": 6002,
     "80+ B": 3357
   },
   "contributors": {
-    "RRutherrfordd (Founder)": 37271,
+    "RRutherrfordd (Founder)": 37278,
     "NoahBPeterson": 6198,
     "lemiur": 122,
     "RRutherrford (Founder)": 21
   },
   "unattributed": 0,
   "queue": {
-    "pc": 10594,
+    "pc": 10587,
     "xb": 8462,
     "proto": 9062,
     "ps2": 20504,
-    "total": 19056,
+    "total": 19049,
     "tiers": {
-      "TIER_1_QUICK": 178,
+      "TIER_1_QUICK": 176,
       "TIER_2_SMALL": 1078,
-      "TIER_3_MEDIUM": 3603,
+      "TIER_3_MEDIUM": 3598,
       "TIER_4_LARGE": 14197
     },
-    "bytes": 4793663,
+    "bytes": 4793444,
     "stubs": 79
   },
   "good_first": [
@@ -175,9 +175,9 @@
     }
   ],
   "pc_game": {
-    "verified": 13263,
+    "verified": 13270,
     "functions": 23857,
-    "verified_bytes": 601363,
+    "verified_bytes": 601582,
     "bytes": 3105984,
     "described": 2435,
     "readable": 185

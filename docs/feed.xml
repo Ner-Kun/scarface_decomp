@@ -5,8 +5,57 @@
   <link href="https://scarface-decomp.pages.dev/feed.xml" rel="self"/>
   <link href="https://scarface-decomp.pages.dev/"/>
   <id>tag:scarface-decomp.pages.dev,2026:matches</id>
-  <updated>2026-12-06T02:19:26Z</updated>
+  <updated>2026-12-06T05:28:33Z</updated>
   <author><name>Scarface decomp contributors</name></author>
+  <entry>
+    <title>sub_0042F590 (PC, 40 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x0042F590"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x0042F590</id>
+    <updated>2026-12-06T05:28:33Z</updated>
+    <summary>0x0042F590 in the PC version, matched byte for byte with its original.</summary>
+  </entry>
+  <entry>
+    <title>sub_0042EB20 (PC, 40 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x0042EB20"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x0042EB20</id>
+    <updated>2026-12-06T05:24:32Z</updated>
+    <summary>0x0042EB20 in the PC version, matched byte for byte with its original.</summary>
+  </entry>
+  <entry>
+    <title>sub_004260C0 (PC, 40 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x004260C0"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x004260C0</id>
+    <updated>2026-12-06T05:22:02Z</updated>
+    <summary>0x004260C0 in the PC version, matched byte for byte with its original.</summary>
+  </entry>
+  <entry>
+    <title>sub_0041E4D0 (PC, 40 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x0041E4D0"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x0041E4D0</id>
+    <updated>2026-12-06T05:19:09Z</updated>
+    <summary>0x0041E4D0 in the PC version, matched byte for byte with its original.</summary>
+  </entry>
+  <entry>
+    <title>sub_0040E850 (PC, 40 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x0040E850"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x0040E850</id>
+    <updated>2026-12-06T05:15:12Z</updated>
+    <summary>0x0040E850 in the PC version, matched byte for byte with its original.</summary>
+  </entry>
+  <entry>
+    <title>pure3d::d3dDisplay::vfunc_23 (PC, 7 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00653520"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00653520</id>
+    <updated>2026-12-06T05:10:59Z</updated>
+    <summary>0x00653520 in the PC version, matched byte for byte with its original.</summary>
+  </entry>
+  <entry>
+    <title>StatePropWaterCollisionBehaviour::vfunc_02 (PC, 12 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x0060CAF0"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x0060CAF0</id>
+    <updated>2026-12-06T05:02:57Z</updated>
+    <summary>0x0060CAF0 in the PC version, matched byte for byte with its original.</summary>
+  </entry>
   <entry>
     <title>audio::HalRsdFileStream::vfunc_05 (Xbox, 65 bytes) by RRutherrfordd (Founder)</title>
     <link href="https://scarface-decomp.pages.dev/function.html?f=xb%3A0x002D6400"/>
@@ -307,54 +356,5 @@
     <id>tag:scarface-decomp.pages.dev,2026:xb:0x00317440</id>
     <updated>2026-12-06T02:18:54Z</updated>
     <summary>0x00317440 in the Xbox version, matched byte for byte with its original.</summary>
-  </entry>
-  <entry>
-    <title>sub_0004A510 (Xbox, 97 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=xb%3A0x0004A510"/>
-    <id>tag:scarface-decomp.pages.dev,2026:xb:0x0004A510</id>
-    <updated>2026-12-06T02:18:54Z</updated>
-    <summary>Packs three byte values into one colour value, passes it on, and stores it with a byte and a number in a global object. 0x0004A510 in the Xbox version, matched byte for byte with its original.</summary>
-  </entry>
-  <entry>
-    <title>sub_00314EE0 (Xbox, 32 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=xb%3A0x00314EE0"/>
-    <id>tag:scarface-decomp.pages.dev,2026:xb:0x00314EE0</id>
-    <updated>2026-12-06T02:18:53Z</updated>
-    <summary>0x00314EE0 in the Xbox version, matched byte for byte with its original.</summary>
-  </entry>
-  <entry>
-    <title>sub_003122A0 (Xbox, 32 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=xb%3A0x003122A0"/>
-    <id>tag:scarface-decomp.pages.dev,2026:xb:0x003122A0</id>
-    <updated>2026-12-06T02:18:53Z</updated>
-    <summary>0x003122A0 in the Xbox version, matched byte for byte with its original.</summary>
-  </entry>
-  <entry>
-    <title>sub_00311880 (Xbox, 32 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=xb%3A0x00311880"/>
-    <id>tag:scarface-decomp.pages.dev,2026:xb:0x00311880</id>
-    <updated>2026-12-06T02:18:53Z</updated>
-    <summary>0x00311880 in the Xbox version, matched byte for byte with its original.</summary>
-  </entry>
-  <entry>
-    <title>sub_00728BE0 (PC, 32 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00728BE0"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00728BE0</id>
-    <updated>2026-12-06T02:18:52Z</updated>
-    <summary>0x00728BE0 in the PC version, matched byte for byte with its original.</summary>
-  </entry>
-  <entry>
-    <title>sub_00726120 (PC, 32 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00726120"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00726120</id>
-    <updated>2026-12-06T02:18:52Z</updated>
-    <summary>0x00726120 in the PC version, matched byte for byte with its original.</summary>
-  </entry>
-  <entry>
-    <title>sub_007229A0 (PC, 32 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x007229A0"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x007229A0</id>
-    <updated>2026-12-06T02:18:51Z</updated>
-    <summary>0x007229A0 in the PC version, matched byte for byte with its original.</summary>
   </entry>
 </feed>
