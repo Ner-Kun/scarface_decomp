@@ -852,23 +852,26 @@
             <span class="side-btn-left"><span class="n" aria-hidden="true">02</span>Workbench</span>
             <span class="side-badge" id="total-rem-count" title="Functions left to match">—</span>
           </button>
+          <button type="button" id="nav-versions" class="side-btn view-nav" onclick="switchView('versions')" title="The Xbox game, the April 2006 prototype and the PS2 game">
+            <span class="side-btn-left"><span class="n" aria-hidden="true">03</span>Other versions</span>
+          </button>
           <button type="button" id="nav-scripts" class="side-btn view-nav" onclick="switchView('scripts')">
-            <span class="side-btn-left"><span class="n" aria-hidden="true">03</span>Game scripts</span>
+            <span class="side-btn-left"><span class="n" aria-hidden="true">04</span>Game scripts</span>
             <span class="side-badge" id="side-scripts-count" title="Script files">—</span>
           </button>
           <button type="button" id="nav-sources" class="side-btn view-nav" onclick="switchView('sources')">
-            <span class="side-btn-left"><span class="n" aria-hidden="true">04</span>Source files</span>
+            <span class="side-btn-left"><span class="n" aria-hidden="true">05</span>Source files</span>
             <span class="side-badge" id="side-files-count" title="C++ files">—</span>
           </button>
           <button type="button" id="nav-gamefiles" class="side-btn view-nav" onclick="switchView('gamefiles')">
-            <span class="side-btn-left"><span class="n" aria-hidden="true">05</span>Game files</span>
+            <span class="side-btn-left"><span class="n" aria-hidden="true">06</span>Game files</span>
             <span class="side-badge" id="side-gamefiles-badge" title="Versions of the game found" hidden></span>
           </button>
           <button type="button" id="nav-leaderboard" class="side-btn view-nav" onclick="switchView('leaderboard')">
-            <span class="side-btn-left"><span class="n" aria-hidden="true">06</span>Leaderboard</span>
+            <span class="side-btn-left"><span class="n" aria-hidden="true">07</span>Leaderboard</span>
           </button>
           <button type="button" id="nav-how" class="side-btn view-nav" onclick="switchView('how')">
-            <span class="side-btn-left"><span class="n" aria-hidden="true">07</span>How it works</span>
+            <span class="side-btn-left"><span class="n" aria-hidden="true">08</span>How it works</span>
           </button>
         </nav>
       </div>
@@ -1036,24 +1039,7 @@
 
               <div class="filter-row">
                 <label class="sr-only" for="lane-filter">Category</label>
-                <select id="lane-filter" class="input-box" onchange="resetPageAndLoadQueue(true)">
-                  <option value="ALL">Everything</option>
-                  <option value="PC Scarface.exe" title="The PC game, version 1.00.2: the project's main target">PC game (the main target)</option>
-                  <option value="XB_TWIN_DONE" title="PC functions whose Xbox version is already matched: they open with that code, Xbox addresses already renamed to the PC's">PC: Xbox version already matched (head start)</option>
-                  <option value="GOOD_FIRST" title="Small Xbox and PC functions with a head start: a matched look-alike, matched before, or named">Good first functions</option>
-                  <option value="IN_GUIDE" title="Functions the project's specs describe: what each one does is already written down, with a link to the spec">Described by the specs</option>
-                  <option value="NEEDS_NAMES" title="Functions that already match byte for byte but still use stand-in names (sub_..., DAT_..., m_Field08) or raw addresses: work out what things are and name them. No assembly needed. Nearest to finished first.">Matched, names still to work out</option>
-                  <option value="Shared Engine">Xbox game</option>
-                  <option value="PS2 SLUS_211.11">PS2 game (its own compiler, checked through decomp.me)</option>
-                  <option value="PS2 overlay" title="Code the PS2 game loads when it needs it: the pause menu, the exotics shop, the business, empire and weapon screens, and the gambling mini-games">PS2 menus (overlays loaded when needed)</option>
-                  <option value="Xbox Prototype">Prototype: code not in the released game</option>
-                  <option value="class not in retail">Prototype: classes cut from the game</option>
-                  <option value="PROTO_IN_RETAIL" title="Left out of the other lists: the same code is matched along with retail, and the rest are older versions of retail functions">Prototype: also in the released game</option>
-                  <option value="PARTIAL">Partly done (resume)</option>
-                  <option value="UNCLAIMED">Not claimed</option>
-                  <option value="CLAIMED">Claimed</option>
-                  <option value="VERIFIED">Verified</option>
-                </select>
+                <select id="lane-filter" class="input-box" onchange="resetPageAndLoadQueue(true)"></select>
                 <label class="sr-only" for="tier-filter">Size tier</label>
                 <select id="tier-filter" class="input-box" onchange="syncTierCards(); resetPageAndLoadQueue(true)">
                   <option value="ALL">Any size</option>
@@ -1067,11 +1053,9 @@
               <div class="filter-row">
                 <label class="sr-only" for="sort-filter">Sort</label>
                 <select id="sort-filter" class="input-box" onchange="resetPageAndLoadQueue(true)">
-                  <option value="DEFAULT" title="The PC game first; within each game, one function of each look-alike group, biggest group first">PC first, most look-alikes first</option>
-                  <option value="PARTIAL_FIRST">Partly done first</option>
+                  <option value="DEFAULT" title="One function of each look-alike group first, biggest group first: matching it also matches the rest">Most look-alikes first</option>
                   <option value="SIZE_ASC">Smallest first</option>
                   <option value="SIZE_DESC">Largest first</option>
-                  <option value="VERIFIED_FIRST">Verified first</option>
                 </select>
                 <label class="sr-only" for="search-filter">Search</label>
                 <input id="search-filter" type="search" class="input-box" placeholder="Search name or address" autocomplete="off" oninput="syncSubFilterButtons(); resetPageAndLoadQueue()" />
@@ -1629,7 +1613,47 @@
    * =================================================================== */
   const NL = '\n';
   const FENCE = String.fromCharCode(96).repeat(3);
-  const VIEWS = ['dashboard', 'workbench', 'scripts', 'sources', 'gamefiles', 'leaderboard', 'how'];
+  const VIEWS = ['dashboard', 'workbench', 'versions', 'scripts', 'sources', 'gamefiles', 'leaderboard', 'how'];
+  // The Workbench lists the PC game, the main target; "Other versions" is the same page for the Xbox game,
+  // the prototype and the PS2 game. Each has its own list of views.
+  let WB_GAME = 'pc';
+  const LANES = {
+    pc: [
+      ['ALL', 'All PC functions', 'Every PC function still to match'],
+      ['XB_TWIN_DONE', 'Head start: Xbox version matched', "PC functions whose Xbox version is already matched: they open with that code, Xbox addresses already renamed to the PC's"],
+      ['GOOD_FIRST', 'Good first functions', 'Small functions with a head start: a matched look-alike, matched before, or named'],
+      ['IN_GUIDE', 'Described by the specs', "What each one does is already written down, with a link to the spec"],
+      ['PARTIAL', 'Partly done (resume)', 'Functions with a saved best attempt'],
+      ['NEEDS_NAMES', 'Matched, names still to work out', 'Functions that already match byte for byte but still use stand-in names (sub_..., DAT_..., m_Field08) or raw addresses: name them. No assembly needed. Nearest to finished first.'],
+      ['VERIFIED', 'Already matched', 'Matched functions, to read, tidy or try on their look-alikes'],
+    ],
+    other: [
+      ['ALL', 'Everything', 'Every function of the Xbox game, the prototype and the PS2 game still to match'],
+      ['Shared Engine', 'Xbox game', 'The released Xbox game'],
+      ['Xbox Prototype', 'Prototype: code not in the released game', 'The April 2006 prototype, including the classes cut from the game'],
+      ['PROTO_IN_RETAIL', 'Prototype: also in the released game', 'Left out of the other lists: the same code is matched along with retail, and the rest are older versions of retail functions'],
+      ['PS2', 'PS2 game (its own compiler, checked through decomp.me)', 'The PS2 game and the code it loads when needed (menus, shops, mini-games)'],
+      ['GOOD_FIRST', 'Good first functions', 'Small functions with a head start: a matched look-alike, matched before, or named'],
+      ['IN_GUIDE', 'Described by the specs', "What each one does is already written down, with a link to the spec"],
+      ['PARTIAL', 'Partly done (resume)', 'Functions with a saved best attempt'],
+      ['NEEDS_NAMES', 'Matched, names still to work out', 'Functions that already match byte for byte but still use stand-in names: name them. No assembly needed.'],
+      ['VERIFIED', 'Already matched', 'Matched functions, to read, tidy or try on their look-alikes'],
+    ],
+  };
+  function fillLaneMenu() {
+    const sel = $('lane-filter');
+    if (!sel) return;
+    const keep = sel.value;
+    sel.innerHTML = '';
+    LANES[WB_GAME].forEach(([v, label, tip]) => {
+      const o = document.createElement('option');
+      o.value = v; o.textContent = label; if (tip) o.title = tip;
+      sel.appendChild(o);
+    });
+    sel.value = LANES[WB_GAME].some((l) => l[0] === keep) ? keep : 'ALL';
+    const title = document.querySelector('#view-workbench .card-title');
+    if (title) title.textContent = WB_GAME === 'pc' ? 'PC functions' : 'Other versions';
+  }
   const STATUS_CLASSES = new Set(['UNCLAIMED', 'CLAIMED', 'PARTIAL', 'VERIFIED']);
   const DIFF_CLASSES = new Set(['match', 'linked', 'reloc', 'diff']);
   const MAX_SCRIPT_BYTES = 32 * 1024 * 1024;
@@ -1890,7 +1914,17 @@
   function switchView(viewName, opts) {
     opts = opts || {};
     if (!VIEWS.includes(viewName)) viewName = 'dashboard';
-    document.querySelectorAll('.view-pane').forEach((el) => el.classList.toggle('active', el.id === 'view-' + viewName));
+    const pane = viewName === 'versions' ? 'workbench' : viewName;
+    if (pane === 'workbench') {
+      const game = viewName === 'versions' ? 'other' : 'pc';
+      const changed = game !== WB_GAME || !$('lane-filter').options.length;
+      WB_GAME = game;
+      if (changed) {
+        fillLaneMenu();
+        if (queueLoadedOnce && !opts.keepQueue) resetPageAndLoadQueue(true);
+      }
+    }
+    document.querySelectorAll('.view-pane').forEach((el) => el.classList.toggle('active', el.id === 'view-' + pane));
     document.querySelectorAll('.side-btn.view-nav').forEach((el) => {
       const on = el.id === 'nav-' + viewName;
       el.classList.toggle('active', on);
@@ -1952,7 +1986,7 @@
 
   function quickFilterTier(tierVal) {
     switchView('workbench');
-    $('lane-filter').value = 'UNCLAIMED';
+    $('lane-filter').value = 'ALL';
     $('search-filter').value = '';
     syncSubFilterButtons();
     $('tier-filter').value = tierVal;
@@ -2609,7 +2643,8 @@
     list.setAttribute('aria-busy', 'true');
     const url = '/api/queue?page=' + currentPage +
       '&limit=' + pageSize +
-      '&lane=' + encodeURIComponent($('lane-filter').value) +
+      '&game=' + WB_GAME +
+      '&lane=' + encodeURIComponent($('lane-filter').value || 'ALL') +
       '&tier=' + encodeURIComponent($('tier-filter').value) +
       '&sort=' + encodeURIComponent($('sort-filter').value) +
       '&q=' + encodeURIComponent($('search-filter').value || '');
@@ -6534,6 +6569,7 @@
     loadSession();
     loadAiSettings();
     selectedId = LS.get('sf_last_task', '') || null;
+    fillLaneMenu();
     switchView(viewFromHash(), { fromHash: true, noScroll: true, skipLoad: true });
     syncWorkflowButtons();
     renderLeaderboard();

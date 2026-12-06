@@ -1765,3 +1765,24 @@ def test_a_tip_for_the_ai_goes_into_its_prompt_for_that_function(page):
     assert "A TIP FROM THE PERSON WORKING ON THIS FUNCTION" in prompt and "one field registered per call" in prompt
     other = page.evaluate("() => buildAiPrompt(Object.assign({}, currentTask, {id: 'pc_00000000'}), 'int f();', 0, [], '')")
     assert "A TIP FROM THE PERSON" not in other
+
+
+def test_workbench_is_the_pc_game_and_other_versions_have_their_own_page(page):
+    """The Workbench asks for the PC game's functions; "Other versions" is the same page for the rest, with its own
+    list of views."""
+    page.wait_for_function("document.getElementById('wb-title').textContent.includes('Func')")
+    page.evaluate("switchView('workbench')")
+    page.wait_for_function("document.querySelector('#view-workbench .card-title').textContent === 'PC functions'")
+    pc_lanes = page.eval_on_selector_all("#lane-filter option", "els => els.map(e => e.value)")
+    assert "XB_TWIN_DONE" in pc_lanes and "PS2" not in pc_lanes and "Shared Engine" not in pc_lanes
+    page.select_option("#lane-filter", "ALL")
+    page.wait_for_function("() => true")
+    assert calls("/api/queue")[-1][1]["game"] == "pc"
+    page.click("#nav-versions")
+    page.wait_for_function("document.querySelector('#view-workbench .card-title').textContent === 'Other versions'")
+    other = page.eval_on_selector_all("#lane-filter option", "els => els.map(e => e.value)")
+    assert "Shared Engine" in other and "PS2" in other and "XB_TWIN_DONE" not in other
+    page.wait_for_function("() => true")
+    page.wait_for_timeout(500)
+    assert calls("/api/queue")[-1][1]["game"] == "other"
+    assert page.get_attribute("#nav-versions", "aria-current") == "page"
