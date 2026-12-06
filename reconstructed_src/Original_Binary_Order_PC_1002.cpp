@@ -1,8 +1,8 @@
 // ============================================================================
 // SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, every function in address order
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 13,270 of 23,857 functions matched (55.62%). NOT COMPLETE YET.
-// The 10,587 still to do are listed in their place below as "// [TODO] address name (size)"
+// PROGRESS: 13,270 of 23,812 functions matched (55.73%). NOT COMPLETE YET.
+// The 10,542 still to do are listed in their place below as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -3174,7 +3174,6 @@ L_3E:
 
 // [TODO] 0x004041A0 sub_004041A0 (146 B)
 // [TODO] 0x00404240 sub_00404240 (379 B)
-// [TODO] 0x00404320 sub_00404320 (148 B)
 // [TODO] 0x004043C0 sub_004043C0 (249 B)
 // [TODO] 0x004044C0 sub_004044C0 (349 B)
 // ============================================================================
@@ -4111,7 +4110,6 @@ int Class_00409CF0::sub_00409CF0(int a1)
 // [TODO] 0x00409D00 sub_00409D00 (203 B)
 // [TODO] 0x00409DD0 sub_00409DD0 (203 B)
 // [TODO] 0x00409EA0 sub_00409EA0 (129 B)
-// [TODO] 0x00409EBC sub_00409EBC (101 B)
 // [TODO] 0x00409F30 sub_00409F30 (160 B)
 // [TODO] 0x00409FD0 sub_00409FD0 (51 B)
 // [TODO] 0x0040A010 sub_0040A010 (262 B)
@@ -6003,7 +6001,6 @@ L_24:
 // [TODO] 0x0040D2B0 sub_0040D2B0 (297 B)
 // [TODO] 0x0040D3E0 sub_0040D3E0 (21 B)
 // [TODO] 0x0040D400 sub_0040D400 (619 B)
-// [TODO] 0x0040D427 sub_0040D427 (580 B)
 // [TODO] 0x0040D670 sub_0040D670 (624 B)
 // [TODO] 0x0040D8E0 sub_0040D8E0 (292 B)
 // [TODO] 0x0040DA10 sub_0040DA10 (466 B)
@@ -8665,7 +8662,6 @@ AreFeetOnGround* AreFeetOnGround::vfunc_03(int a1)
 }
 
 // [TODO] 0x0040FF10 AreFeetOnGround::vfunc_15 (74 B)
-// [TODO] 0x0040FF34 sub_0040FF34 (6 B)
 // ============================================================================
 // [VERIFIED] DirectionalGetHitCondition::vfunc_03 (0x0040FF60, 30 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -17507,7 +17503,6 @@ SubAction* SubAction::vfunc_03(int a1)
 // [TODO] 0x00415340 AnimationAction::vfunc_10 (108 B)
 // [TODO] 0x004153B0 AnimationAction::vfunc_04 (195 B)
 // [TODO] 0x00415480 sub_00415480 (978 B)
-// [TODO] 0x00415682 sub_00415682 (464 B)
 // [TODO] 0x00415860 sub_00415860 (78 B)
 // [TODO] 0x004158B0 sub_004158B0 (281 B)
 // [TODO] 0x004159D0 AnimationAction::vfunc_08 (478 B)
@@ -18630,7 +18625,6 @@ LocomotionAction* LocomotionAction::vfunc_03(int a1)
 
 // [TODO] 0x00419770 sub_00419770 (133 B)
 // [TODO] 0x00419800 sub_00419800 (829 B)
-// [TODO] 0x0041995F sub_0041995F (478 B)
 // [TODO] 0x00419B40 sub_00419B40 (302 B)
 // [TODO] 0x00419C70 sub_00419C70 (207 B)
 // [TODO] 0x00419D40 LocomotionAction::vfunc_07 (444 B)
@@ -19089,7 +19083,6 @@ void TargetAnimationAction::vfunc_06()
 // [TODO] 0x0041AC60 sub_0041AC60 (140 B)
 // [TODO] 0x0041ACF0 sub_0041ACF0 (119 B)
 // [TODO] 0x0041AD70 TargetAnimationAction::vfunc_12 (906 B)
-// [TODO] 0x0041AF4B sub_0041AF4B (431 B)
 // ============================================================================
 // [VERIFIED] TargetAnimationAction::vfunc_03 (0x0041B100, 30 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -27410,7 +27403,6 @@ L_17:
 }
 
 // [TODO] 0x00420230 sub_00420230 (69 B)
-// [TODO] 0x0042023E sub_0042023E (55 B)
 // [TODO] 0x00420280 sub_00420280 (74 B)
 // [TODO] 0x004202D0 sub_004202D0 (217 B)
 // [TODO] 0x004203B0 sub_004203B0 (202 B)
@@ -58411,7 +58403,6 @@ int Class_0044DF10::sub_0044DF10(int a1, int a2)
 }
 
 // [TODO] 0x0044DF40 sub_0044DF40 (673 B)
-// [TODO] 0x0044DF59 sub_0044DF59 (648 B)
 // [TODO] 0x0044E1F0 sub_0044E1F0 (58 B)
 // [TODO] 0x0044E230 sub_0044E230 (86 B)
 // [TODO] 0x0044E290 sub_0044E290 (79 B)
@@ -58486,7 +58477,6 @@ float __cdecl sub_0044E7C0(void)
 // [TODO] 0x0044E910 sub_0044E910 (136 B)
 // [TODO] 0x0044E9A0 sub_0044E9A0 (43 B)
 // [TODO] 0x0044E9D0 sub_0044E9D0 (284 B)
-// [TODO] 0x0044EA8E sub_0044EA8E (94 B)
 // [TODO] 0x0044EAF0 sub_0044EAF0 (646 B)
 // ============================================================================
 // [VERIFIED] sub_0044ED80 (0x0044ED80, 51 B)
@@ -66136,7 +66126,6 @@ L_18:
 // [TODO] 0x0046C0C0 sub_0046C0C0 (86 B)
 // [TODO] 0x0046C120 sub_0046C120 (161 B)
 // [TODO] 0x0046C1D0 sub_0046C1D0 (591 B)
-// [TODO] 0x0046C1E1 sub_0046C1E1 (574 B)
 // ============================================================================
 // [VERIFIED] sub_0046C420 (0x0046C420, 17 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -73608,7 +73597,6 @@ void __cdecl sub_0047DB10(void)
 // [TODO] 0x0047DFB0 sub_0047DFB0 (254 B)
 // [TODO] 0x0047E0B0 sub_0047E0B0 (116 B)
 // [TODO] 0x0047E130 sub_0047E130 (169 B)
-// [TODO] 0x0047E1AB sub_0047E1AB (46 B)
 // [TODO] 0x0047E1E0 sub_0047E1E0 (445 B)
 // [TODO] 0x0047E3A0 sub_0047E3A0 (422 B)
 // [TODO] 0x0047E550 sub_0047E550 (311 B)
@@ -80304,7 +80292,6 @@ SaveGameController* SaveGameController::vfunc_01(int a1)
 // [TODO] 0x004860F0 sub_004860F0 (277 B)
 // [TODO] 0x00486210 sub_00486210 (160 B)
 // [TODO] 0x004862B0 sub_004862B0 (156 B)
-// [TODO] 0x00486319 sub_00486319 (51 B)
 // [TODO] 0x00486350 sub_00486350 (162 B)
 // ============================================================================
 // [VERIFIED] sub_00486400 (0x00486400, 72 B)
@@ -98094,8 +98081,6 @@ extern "C" int __cdecl sub_004B81A0(int value, int value2, int value3, int value
 // [TODO] 0x004B8A80 sub_004B8A80 (133 B)
 // [TODO] 0x004B8B10 sub_004B8B10 (94 B)
 // [TODO] 0x004B8B70 sub_004B8B70 (1035 B)
-// [TODO] 0x004B8C1F sub_004B8C1F (860 B)
-// [TODO] 0x004B8C3A sub_004B8C3A (833 B)
 // [TODO] 0x004B8F80 sub_004B8F80 (1027 B)
 // [TODO] 0x004B9390 sub_004B9390 (165 B)
 // ============================================================================
@@ -100070,7 +100055,6 @@ void Class_004BBDB0::sub_004BBDB0()
 
 // [TODO] 0x004BBDC0 sub_004BBDC0 (169 B)
 // [TODO] 0x004BBE70 sub_004BBE70 (229 B)
-// [TODO] 0x004BBEA6 sub_004BBEA6 (175 B)
 // ============================================================================
 // [VERIFIED] om::Stream::vfunc_00 (0x004BBF60, 31 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -112965,7 +112949,6 @@ extern "C" bool __fastcall sub_004DED60(char* value, int unused, float x, int va
 // [TODO] 0x004DEFF0 sub_004DEFF0 (92 B)
 // [TODO] 0x004DF050 sub_004DF050 (503 B)
 // [TODO] 0x004DF250 sub_004DF250 (693 B)
-// [TODO] 0x004DF3D9 sub_004DF3D9 (300 B)
 // ============================================================================
 // [VERIFIED] sub_004DF510 (0x004DF510, 25 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -121300,7 +121283,6 @@ void __cdecl sub_004F6620(int a1, int a2)
 
 // [TODO] 0x004F6640 sub_004F6640 (50 B)
 // [TODO] 0x004F6680 StateManager::vfunc_02 (216 B)
-// [TODO] 0x004F6748 sub_004F6748 (16 B)
 // ============================================================================
 // [VERIFIED] sub_004F6760 (0x004F6760, 105 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -125598,7 +125580,6 @@ L_31:
 // [TODO] 0x004FF030 sub_004FF030 (320 B)
 // [TODO] 0x004FF170 sub_004FF170 (61 B)
 // [TODO] 0x004FF1B0 sub_004FF1B0 (543 B)
-// [TODO] 0x004FF29B sub_004FF29B (275 B)
 // [TODO] 0x004FF3D0 sub_004FF3D0 (163 B)
 // [TODO] 0x004FF480 sub_004FF480 (568 B)
 // [TODO] 0x004FF6C0 sub_004FF6C0 (408 B)
@@ -149498,7 +149479,6 @@ void Class_0052B340::sub_0052B340()
 // [TODO] 0x0052B350 AIActionDoBoth::vfunc_05 (44 B)
 // [TODO] 0x0052B380 AIActionDoBoth::vfunc_01 (481 B)
 // [TODO] 0x0052B570 AIActionDoBoth::vfunc_03 (477 B)
-// [TODO] 0x0052B6EF sub_0052B6EF (94 B)
 // ============================================================================
 // [VERIFIED] AIActionOrConditional::vfunc_05 (0x0052B750, 5 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -174972,7 +174952,6 @@ void Class_0055C110::sub_0055C110()
 // [TODO] 0x0055C4A0 sub_0055C4A0 (2073 B)
 // [TODO] 0x0055CCC0 WaterDataObstacleLoader::vfunc_06 (393 B)
 // [TODO] 0x0055CE50 sub_0055CE50 (1102 B)
-// [TODO] 0x0055CEA5 sub_0055CEA5 (1017 B)
 // [TODO] 0x0055D2A0 sub_0055D2A0 (1436 B)
 // [TODO] 0x0055D840 sub_0055D840 (393 B)
 // [TODO] 0x0055D9D0 sub_0055D9D0 (181 B)
@@ -176847,7 +176826,6 @@ int Class_00564F10::sub_00564F10()
 }
 
 // [TODO] 0x00564F30 sub_00564F30 (32 B)
-// [TODO] 0x00564F50 ControllerManager::ControllerConnectionChange::vfunc_01 (45 B)
 // ============================================================================
 // [VERIFIED] sub_00564F80 (0x00564F80, 17 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -179915,7 +179893,6 @@ void Class_0056C970::sub_0056C970()
 // [TODO] 0x0056CF20 sub_0056CF20 (1173 B)
 // [TODO] 0x0056D3C0 ActionState::vfunc_08 (528 B)
 // [TODO] 0x0056D5D0 WallCover::vfunc_08 (1024 B)
-// [TODO] 0x0056D9D0 sub_0056D9D0 (44 B)
 // ============================================================================
 // [VERIFIED] AnimationLoaderObject::vfunc_00 (0x0056DA00, 6 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -180428,7 +180405,6 @@ bool Class_0056DEE0::sub_0056DEE0()
 }
 
 // [TODO] 0x0056DEF0 sub_0056DEF0 (147 B)
-// [TODO] 0x0056DF43 sub_0056DF43 (64 B)
 // ============================================================================
 // [VERIFIED] sub_0056DF90 (0x0056DF90, 23 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -189116,7 +189092,6 @@ CharacterObject* CharacterObject::vfunc_01(int a1)
 
 // [TODO] 0x00577F20 CharacterObject::vfunc_13 (575 B)
 // [TODO] 0x00578160 CharacterObject::vfunc_14 (675 B)
-// [TODO] 0x005783A1 sub_005783A1 (98 B)
 // [TODO] 0x00578410 sub_00578410 (576 B)
 // [TODO] 0x00578650 sub_00578650 (958 B)
 // [TODO] 0x00578A10 sub_00578A10 (678 B)
@@ -222114,7 +222089,6 @@ void Class_005A5430::sub_005A5430()
 }
 
 // [TODO] 0x005A5480 HUDManager2::vfunc_01 (177 B)
-// [TODO] 0x005A5495 sub_005A5495 (156 B)
 // [TODO] 0x005A5540 sub_005A5540 (109 B)
 // [TODO] 0x005A55B0 sub_005A55B0 (49 B)
 // [TODO] 0x005A55F0 sub_005A55F0 (49 B)
@@ -229470,7 +229444,6 @@ void Class_005BE640::sub_005BE640()
 // [TODO] 0x005BE6D0 sub_005BE6D0 (763 B)
 // [TODO] 0x005BE9D0 sub_005BE9D0 (274 B)
 // [TODO] 0x005BEAF0 sub_005BEAF0 (290 B)
-// [TODO] 0x005BEB3A sub_005BEB3A (46 B)
 // ============================================================================
 // [VERIFIED] sub_005BEC20 (0x005BEC20, 146 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -239583,7 +239556,6 @@ void* HUDHealth::vfunc_00()
 
 // [TODO] 0x005C7980 sub_005C7980 (187 B)
 // [TODO] 0x005C7A40 HUDHealth::vfunc_00 (799 B)
-// [TODO] 0x005C7D60 HUDHealth::vfunc_54 (395 B)
 // [TODO] 0x005C7EF0 sub_005C7EF0 (367 B)
 // ============================================================================
 // [VERIFIED] HUDBalls::vfunc_01 (0x005C8060, 30 B)
@@ -251200,7 +251172,6 @@ HUDSubtitle* HUDSubtitle::vfunc_01(int a1)
 
 // [TODO] 0x005D7EA0 sub_005D7EA0 (718 B)
 // [TODO] 0x005D8170 sub_005D8170 (167 B)
-// [TODO] 0x005D81D5 sub_005D81D5 (66 B)
 // ============================================================================
 // [VERIFIED] HUDCallout2::vfunc_00 (0x005D8220, 6 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -264149,7 +264120,6 @@ void __cdecl sub_005E8350(void)
 // [TODO] 0x005E8B90 sub_005E8B90 (197 B)
 // [TODO] 0x005E8C60 EffectsObject::vfunc_04 (285 B)
 // [TODO] 0x005E8D80 EffectsObject::vfunc_09 (962 B)
-// [TODO] 0x005E8E01 sub_005E8E01 (833 B)
 // [TODO] 0x005E9150 sub_005E9150 (135 B)
 // ============================================================================
 // [VERIFIED] InstanceObject::vfunc_00 (0x005E91E0, 6 B)
@@ -273875,7 +273845,6 @@ EnemyVehicleGenerator* EnemyVehicleGenerator::vfunc_01(int a1)
 // [TODO] 0x005F8760 sub_005F8760 (1462 B)
 // [TODO] 0x005F8D20 EnemyVehicleGenerator::vfunc_53 (120 B)
 // [TODO] 0x005F8DA0 EnemyVehicleGenerator::vfunc_49 (198 B)
-// [TODO] 0x005F8DC4 sub_005F8DC4 (162 B)
 // ============================================================================
 // [VERIFIED] sub_005F8E70 (0x005F8E70, 64 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -275041,7 +275010,6 @@ void AddressSpawnObject::vfunc_13()
 // [TODO] 0x005FA0E0 AddressSpawnObject::vfunc_40 (168 B)
 // [TODO] 0x005FA190 AddressSpawnObject::vfunc_41 (200 B)
 // [TODO] 0x005FA260 AddressSpawnObject::vfunc_42 (359 B)
-// [TODO] 0x005FA26E sub_005FA26E (345 B)
 // [TODO] 0x005FA3D0 sub_005FA3D0 (24 B)
 // [TODO] 0x005FA3F0 sub_005FA3F0 (98 B)
 // [TODO] 0x005FA460 sub_005FA460 (129 B)
@@ -333292,7 +333260,6 @@ void AirplaneObject::vfunc_14()
 // [TODO] 0x00637500 AirplaneObject::vfunc_34 (34 B)
 // [TODO] 0x00637530 AirplaneObject::vfunc_63 (62 B)
 // [TODO] 0x00637570 sub_00637570 (91 B)
-// [TODO] 0x00637581 sub_00637581 (74 B)
 // [TODO] 0x006375D0 AirplaneObject::vfunc_19 (122 B)
 // [TODO] 0x00637650 sub_00637650 (143 B)
 // [TODO] 0x006376E0 AirplaneObject::vfunc_17 (71 B)
@@ -340647,7 +340614,6 @@ void __cdecl SetGroundVisible(void* object, int argc, const char** argv)
 }
 
 // [TODO] 0x00643310 sub_00643310 (96 B)
-// [TODO] 0x00643370 renderer::RenderManager::vfunc_01 (19 B)
 // ============================================================================
 // [VERIFIED] ConcreteClassRep<GroundObject>::vfunc_01 (0x00643390, 45 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -351206,7 +351172,6 @@ void pure3d::d3dContext::sub_0064F9E0(int which)
 // [TODO] 0x006503A0 pure3d::d3dContext::vfunc_62 (114 B)
 // [TODO] 0x00650420 sub_00650420 (1005 B)
 // [TODO] 0x00650810 pure3d::d3dExtInstancing::vfunc_04 (863 B)
-// [TODO] 0x00650874 sub_00650874 (6 B)
 // [TODO] 0x00650B70 pure3d::pddiExtInstancing::MatrixPacketList::vfunc_00 (44 B)
 // [TODO] 0x00650BA0 sub_00650BA0 (624 B)
 // [TODO] 0x00650E10 pure3d::d3dExtHardwareSkinning::vfunc_06 (134 B)
@@ -378280,9 +378245,7 @@ int AnimationRetargetingAction::vfunc_15(int a1)
 // [TODO] 0x0067DF00 sub_0067DF00 (55 B)
 // [TODO] 0x0067DF40 sub_0067DF40 (32 B)
 // [TODO] 0x0067DF60 sub_0067DF60 (181 B)
-// [TODO] 0x0067DF7E sub_0067DF7E (151 B)
 // [TODO] 0x0067E020 sub_0067E020 (188 B)
-// [TODO] 0x0067E037 sub_0067E037 (165 B)
 // [TODO] 0x0067E0E0 sub_0067E0E0 (67 B)
 // [TODO] 0x0067E130 sub_0067E130 (70 B)
 // [TODO] 0x0067E180 sub_0067E180 (106 B)
@@ -385875,7 +385838,6 @@ Class_0068F1F0* Class_0068F1F0::sub_0068F1F0(int a1, int a2, int a3, int a4)
 }
 
 // [TODO] 0x0068F290 pure3d::prop::StatePropDataLoader::vfunc_06 (2888 B)
-// [TODO] 0x0068F2E5 sub_0068F2E5 (2803 B)
 // [TODO] 0x0068FDE0 pure3d::ExpressionLoader::vfunc_06 (357 B)
 // [TODO] 0x0068FF50 pure3d::Expression::vfunc_03 (59 B)
 // [TODO] 0x0068FF90 sub_0068FF90 (76 B)
@@ -390059,8 +390021,6 @@ BillboardCutOffQuadGroup* BillboardCutOffQuadGroup::vfunc_03(int a1)
 }
 
 // [TODO] 0x00698CE0 sub_00698CE0 (1772 B)
-// [TODO] 0x006990E4 sub_006990E4 (744 B)
-// [TODO] 0x00699217 sub_00699217 (437 B)
 // [TODO] 0x006993D0 pure3d::BillboardObjectLoader::vfunc_06 (119 B)
 // ============================================================================
 // [VERIFIED] pure3d::ImageFont::vfunc_15 (0x00699450, 18 B)
@@ -399216,7 +399176,6 @@ Class_006AF480* Class_006AF480::sub_006AF480(int a1)
 // [TODO] 0x006B1CAD sub_006B1CAD (141 B)
 // [TODO] 0x006B2110 sub_006B2110 (6881 B)
 // [TODO] 0x006B3C00 sub_006B3C00 (6905 B)
-// [TODO] 0x006B401C sub_006B401C (68 B)
 // [TODO] 0x006B5700 sub_006B5700 (6873 B)
 // [TODO] 0x006B71E0 sub_006B71E0 (432 B)
 // [TODO] 0x006B7390 sub_006B7390 (103 B)
@@ -403424,9 +403383,7 @@ extern "C" void __fastcall sub_006C7AE0(char* value, int unused, int obj)
 // [TODO] 0x006C7B30 sub_006C7B30 (75 B)
 // [TODO] 0x006C7B80 sub_006C7B80 (110 B)
 // [TODO] 0x006C7BF0 sub_006C7BF0 (115 B)
-// [TODO] 0x006C7C33 sub_006C7C33 (48 B)
 // [TODO] 0x006C7C70 sub_006C7C70 (125 B)
-// [TODO] 0x006C7C77 sub_006C7C77 (118 B)
 // ============================================================================
 // [VERIFIED] sub_006C7CF0 (0x006C7CF0, 47 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -426475,7 +426432,6 @@ CementLibrary::CementLibrary() {}                  // building one is what makes
 }
 
 // [TODO] 0x006E6BE0 core::CementLibrary::vfunc_04 (419 B)
-// [TODO] 0x006E6C82 sub_006E6C82 (257 B)
 // [TODO] 0x006E6D90 sub_006E6D90 (137 B)
 // ============================================================================
 // [VERIFIED] sub_006E6E20 (0x006E6E20, 54 B)
@@ -427280,7 +427236,6 @@ L_43:
 }
 
 // [TODO] 0x006E7930 core::Win32Drive::vfunc_10 (265 B)
-// [TODO] 0x006E7938 sub_006E7938 (257 B)
 // ============================================================================
 // [VERIFIED] core::Win32Drive::vfunc_14 (0x006E7A40, 111 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4

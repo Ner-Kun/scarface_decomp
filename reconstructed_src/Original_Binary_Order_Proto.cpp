@@ -1,8 +1,8 @@
 // ============================================================================
 // SCARFACE: THE WORLD IS YOURS — April 2006 prototype game.xbe, every function in address order
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 12,763 of 21,825 functions matched (58.48%). NOT COMPLETE YET.
-// The 9,062 still to do are listed in their place below as "// [TODO] address name (size)"
+// PROGRESS: 12,763 of 21,776 functions matched (58.61%). NOT COMPLETE YET.
+// The 9,013 still to do are listed in their place below as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -3595,7 +3595,6 @@ int VehiclePickupCollisionBroker::vfunc_01(int a1)
 // [TODO] 0x0001B7C0 sub_0001B7C0 (661 B)
 // [TODO] 0x0001BA60 StatePropBulletCollisionBroker::vfunc_00 (65 B)
 // [TODO] 0x0001BAB0 StatePropFightVolumeCollisionBroker::vfunc_00 (336 B)
-// [TODO] 0x0001BC00 MemorySectionLoader::vfunc_07 (235 B)
 // [TODO] 0x0001BD00 SimulatingPropObjectBroker::vfunc_00 (709 B)
 // [TODO] 0x0001BFD0 PickupCollisionBroker::vfunc_00 (268 B)
 // [TODO] 0x0001C0E0 SimulatingPropWorldBroker::vfunc_00 (298 B)
@@ -3815,7 +3814,6 @@ L_32:
 }
 
 // [TODO] 0x0001C5A0 VehicleVehicleCollisionBroker::vfunc_00 (280 B)
-// [TODO] 0x0001C61D sub_0001C61D (155 B)
 // [TODO] 0x0001C6C0 sub_0001C6C0 (496 B)
 // [TODO] 0x0001C8B0 VehicleBulletCollisionBroker::vfunc_00 (70 B)
 // ============================================================================
@@ -21311,7 +21309,6 @@ bool __cdecl OptionManager_GetInvertStatus(void* object, int argc, const char** 
 // [TODO] 0x0002C160 sub_0002C160 (105 B)
 // [TODO] 0x0002C1D0 sub_0002C1D0 (53 B)
 // [TODO] 0x0002C210 sub_0002C210 (98 B)
-// [TODO] 0x0002C21C sub_0002C21C (86 B)
 // ============================================================================
 // [VERIFIED] sub_0002C280 (0x0002C280, 89 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -25566,7 +25563,6 @@ extern "C" int __fastcall sub_000400F0(char* value, int unused, int value2, int 
 }
 
 // [TODO] 0x00040110 sub_00040110 (432 B)
-// [TODO] 0x000402C0 sub_000402C0 (646 B)
 // [TODO] 0x00040550 sub_00040550 (336 B)
 // ============================================================================
 // [VERIFIED] sub_000406A0 (0x000406A0, 252 B)
@@ -33225,7 +33221,6 @@ int Class_0004C990::sub_0004C990(int a1, int a2, int a3)
 
 // [TODO] 0x0004C9F0 sub_0004C9F0 (132 B)
 // [TODO] 0x0004CA80 renderer::OceanRenderable::vfunc_03 (63 B)
-// [TODO] 0x0004CAAE sub_0004CAAE (17 B)
 // ============================================================================
 // [VERIFIED] sub_0004CAC0 (0x0004CAC0, 26 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -33606,7 +33601,6 @@ Class_0004D600* Class_0004D600::sub_0004D600()
 }
 
 // [TODO] 0x0004D620 sub_0004D620 (107 B)
-// [TODO] 0x0004D621 sub_0004D621 (106 B)
 // ============================================================================
 // [VERIFIED] sub_0004D690 (0x0004D690, 27 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -35285,7 +35279,6 @@ Class_00052760* Class_00052760::sub_00052760()
 }
 
 // [TODO] 0x00052780 renderer::SFStatePropLoader::vfunc_06 (494 B)
-// [TODO] 0x000528D1 sub_000528D1 (157 B)
 // [TODO] 0x00052970 sub_00052970 (86 B)
 // [TODO] 0x000529D0 sub_000529D0 (499 B)
 // [TODO] 0x00052BD0 sub_00052BD0 (178 B)
@@ -42485,8 +42478,6 @@ int __cdecl sub_0005F110(void)
 // [TODO] 0x0005F190 sub_0005F190 (91 B)
 // [TODO] 0x0005F1F0 sub_0005F1F0 (297 B)
 // [TODO] 0x0005F320 sub_0005F320 (9384 B)
-// [TODO] 0x0005FEDD sub_0005FEDD (39 B)
-// [TODO] 0x00060799 sub_00060799 (71 B)
 // ============================================================================
 // [VERIFIED] sub_000617D0 (0x000617D0, 5 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -48778,7 +48769,6 @@ void __cdecl sub_0006F550(int a1, int a2, int a3)
 }
 
 // [TODO] 0x0006F580 sub_0006F580 (529 B)
-// [TODO] 0x0006F658 sub_0006F658 (313 B)
 // ============================================================================
 // [VERIFIED] sub_0006F7A0 (0x0006F7A0, 13 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -49040,7 +49030,6 @@ int Class_00070C60::sub_00070C60()
 // [TODO] 0x00070E60 sub_00070E60 (119 B)
 // [TODO] 0x00070EE0 sub_00070EE0 (747 B)
 // [TODO] 0x000711D0 sub_000711D0 (719 B)
-// [TODO] 0x00071377 sub_00071377 (296 B)
 // [TODO] 0x000714A0 sub_000714A0 (667 B)
 // [TODO] 0x00071740 sub_00071740 (546 B)
 // [TODO] 0x00071970 sub_00071970 (285 B)
@@ -70080,7 +70069,6 @@ extern "C" int __fastcall sub_0009DB90(char* value, int unused)
 // [TODO] 0x0009E680 sub_0009E680 (91 B)
 // [TODO] 0x0009E6E0 sub_0009E6E0 (224 B)
 // [TODO] 0x0009E7C0 sub_0009E7C0 (418 B)
-// [TODO] 0x0009E94A sub_0009E94A (24 B)
 // [TODO] 0x0009E970 sub_0009E970 (95 B)
 // ============================================================================
 // [VERIFIED] sub_0009E9D0 (0x0009E9D0, 41 B)
@@ -109893,7 +109881,6 @@ L_39:
 // [TODO] 0x000E2550 sub_000E2550 (139 B)
 // [TODO] 0x000E25E0 sub_000E25E0 (757 B)
 // [TODO] 0x000E28E0 sub_000E28E0 (1399 B)
-// [TODO] 0x000E2920 sub_000E2920 (1335 B)
 // [TODO] 0x000E2E60 sub_000E2E60 (354 B)
 // [TODO] 0x000E2FD0 sub_000E2FD0 (2243 B)
 // [TODO] 0x000E38A0 sub_000E38A0 (1102 B)
@@ -165458,7 +165445,6 @@ void Class_0014CE50::sub_0014CE50(int a1, int a2)
 // [TODO] 0x0014CE80 sub_0014CE80 (60 B)
 // [TODO] 0x0014CEC0 sub_0014CEC0 (102 B)
 // [TODO] 0x0014CF30 CharacterObject::vfunc_15 (743 B)
-// [TODO] 0x0014D1B0 sub_0014D1B0 (103 B)
 // ============================================================================
 // [VERIFIED] CharacterObject::vfunc_46 (0x0014D220, 68 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -168588,7 +168574,6 @@ void Class_00157920::sub_00157920()
 }
 
 // [TODO] 0x00157930 RageState::vfunc_09 (560 B)
-// [TODO] 0x00157A66 sub_00157A66 (13 B)
 // ============================================================================
 // [VERIFIED] sub_00157BE0 = Script::WallCover_IsWallCoverAvailable (0x00157BE0, 13 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -246318,7 +246303,6 @@ int Class_001BB8D0::sub_001BB8D0()
 // [TODO] 0x001BBEC0 sub_001BBEC0 (53 B)
 // [TODO] 0x001BBF00 sub_001BBF00 (1220 B)
 // [TODO] 0x001BC3D0 sub_001BC3D0 (108 B)
-// [TODO] 0x001BC3F8 sub_001BC3F8 (68 B)
 // [TODO] 0x001BC440 sub_001BC440 (50 B)
 // [TODO] 0x001BC480 sub_001BC480 (501 B)
 // [TODO] 0x001BC680 sub_001BC680 (412 B)
@@ -251305,7 +251289,6 @@ void WeaponDecalTemplate::vfunc_12()
 
 // [TODO] 0x001C4030 sub_001C4030 (181 B)
 // [TODO] 0x001C40F0 sub_001C40F0 (633 B)
-// [TODO] 0x001C420C sub_001C420C (349 B)
 // ============================================================================
 // [VERIFIED] sub_001C4370 (0x001C4370, 86 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -287590,8 +287573,6 @@ int __cdecl sub_001F4558(void)
 // [TODO] 0x001F455E sub_001F455E (29 B)
 // [TODO] 0x001F457B sub_001F457B (30 B)
 // [TODO] 0x001F5A53 sub_001F5A53 (1887 B)
-// [TODO] 0x001F61BB sub_001F61BB (19 B)
-// [TODO] 0x001F63AF sub_001F63AF (19 B)
 // [TODO] 0x001F63C2 sub_001F63C2 (1816 B)
 // [TODO] 0x001F6ADA sub_001F6ADA (22 B)
 // [TODO] 0x001F6AF0 sub_001F6AF0 (27 B)
@@ -287622,7 +287603,6 @@ void Class_001F6C8B::sub_001F6C8B()
 // [TODO] 0x001F6EA9 sub_001F6EA9 (42 B)
 // [TODO] 0x001F6F14 sub_001F6F14 (20 B)
 // [TODO] 0x001F705B sub_001F705B (26 B)
-// [TODO] 0x001F72E0 sub_001F72E0 (15 B)
 // [TODO] 0x001F7680 sub_001F7680 (4 B)
 // ============================================================================
 // [VERIFIED] sub_001F76F4 (0x001F76F4, 6 B)
@@ -312627,7 +312607,6 @@ void ParticleSystemLoader::sub_002221C0()
 }
 
 // [TODO] 0x00222210 pure3d::ParticleSystemLoader::vfunc_06 (1094 B)
-// [TODO] 0x00222297 sub_00222297 (959 B)
 // ============================================================================
 // [VERIFIED] pure3d::OptimizedSpriteParticleEmitterHandler::vfunc_03 (0x00222660, 30 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -343179,7 +343158,6 @@ VertexAnimKeyFrame* VertexAnimKeyFrame::vfunc_03(int a1)
 
 // [TODO] 0x0025D420 sub_0025D420 (208 B)
 // [TODO] 0x0025D4F0 sub_0025D4F0 (518 B)
-// [TODO] 0x0025D6B4 sub_0025D6B4 (48 B)
 // ============================================================================
 // [VERIFIED] pure3d::VertexAnimKeyFrameList::vfunc_03 (0x0025D700, 30 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -344542,7 +344520,6 @@ extern "C" int __fastcall sub_0025E180(char* value, int unused, int obj, int obj
 }
 
 // [TODO] 0x0025E1B0 sub_0025E1B0 (364 B)
-// [TODO] 0x0025E1BC sub_0025E1BC (352 B)
 // [TODO] 0x0025E320 sub_0025E320 (202 B)
 // ============================================================================
 // [VERIFIED] pure3d::d3dDisplay::vfunc_17 (0x0025E3F0, 7 B)
@@ -354535,7 +354512,6 @@ template <> pure3d::pddiStack<pure3d::pddiStencilState>* pure3d::pddiStack<pure3
 }
 
 // [TODO] 0x00262FC0 pure3d::d3dContext::vfunc_119 (248 B)
-// [TODO] 0x00263089 sub_00263089 (25 B)
 // [TODO] 0x002630C0 pure3d::d3dContext::vfunc_99 (373 B)
 // [TODO] 0x00263240 sub_00263240 (292 B)
 // ============================================================================
@@ -374826,7 +374802,6 @@ Class_00271880* Class_00271880::sub_00271880(int a1)
 // [TODO] 0x00271E20 sub_00271E20 (2146 B)
 // [TODO] 0x00272690 sub_00272690 (1000 B)
 // [TODO] 0x00272A80 sub_00272A80 (7109 B)
-// [TODO] 0x00273F59 sub_00273F59 (127 B)
 // [TODO] 0x00274650 sub_00274650 (7793 B)
 // [TODO] 0x002764D0 sub_002764D0 (6877 B)
 // [TODO] 0x00277FB0 sub_00277FB0 (7145 B)
@@ -384027,7 +384002,6 @@ extern "C" void __cdecl sub_0028A8A0(int value, int value2, int value3)
 // [TODO] 0x0028AD20 sub_0028AD20 (93 B)
 // [TODO] 0x0028AD80 sub_0028AD80 (785 B)
 // [TODO] 0x0028B0A0 sub_0028B0A0 (1106 B)
-// [TODO] 0x0028B384 sub_0028B384 (78 B)
 // [TODO] 0x0028B500 sub_0028B500 (468 B)
 // [TODO] 0x0028B640 sub_0028B640 (95 B)
 // [TODO] 0x0028B6E0 sub_0028B6E0 (691 B)
@@ -388290,7 +388264,6 @@ template <> int om::EntityType<audio::Sequence>::vfunc_01(int a1)
 }
 
 // [TODO] 0x00294F50 sub_00294F50 (1002 B)
-// [TODO] 0x00294FAD sub_00294FAD (909 B)
 // [TODO] 0x00295340 sub_00295340 (112 B)
 // [TODO] 0x002953B0 sub_002953B0 (59 B)
 // ============================================================================
@@ -391275,7 +391248,6 @@ int Class_0029BA50::sub_0029BA50(int a1)
 // [TODO] 0x0029BC50 sub_0029BC50 (56 B)
 // [TODO] 0x0029BC90 sub_0029BC90 (58 B)
 // [TODO] 0x0029BCD0 sub_0029BCD0 (138 B)
-// [TODO] 0x0029BD26 sub_0029BD26 (52 B)
 // [TODO] 0x0029BD60 sub_0029BD60 (103 B)
 // [TODO] 0x0029BDD0 sub_0029BDD0 (132 B)
 // [TODO] 0x0029BE60 sub_0029BE60 (102 B)
@@ -405811,7 +405783,6 @@ extern "C" int __stdcall sub_002B1700(int obj, int value)
 }
 
 // [TODO] 0x002B1790 sub_002B1790 (768 B)
-// [TODO] 0x002B1A90 sub_002B1A90 (132 B)
 // [TODO] 0x002B1B20 sub_002B1B20 (78 B)
 // [TODO] 0x002B1B70 sub_002B1B70 (203 B)
 // ============================================================================
@@ -406002,7 +405973,6 @@ extern "C" bool __fastcall sub_002B2990(char* value, int unused, int obj)
 // [TODO] 0x002B37A0 sub_002B37A0 (3207 B)
 // [TODO] 0x002B4430 sub_002B4430 (1992 B)
 // [TODO] 0x002B4C00 sub_002B4C00 (3434 B)
-// [TODO] 0x002B566D sub_002B566D (765 B)
 // ============================================================================
 // [VERIFIED] sub_002B6620 (0x002B6620, 35 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -408756,7 +408726,6 @@ Class_002C5300* Class_002C5300::sub_002C5300()
 // [TODO] 0x002C60C0 sub_002C60C0 (368 B)
 // [TODO] 0x002C68F0 sub_002C68F0 (492 B)
 // [TODO] 0x002C6BC0 sub_002C6BC0 (384 B)
-// [TODO] 0x002C6D40 sub_002C6D40 (192 B)
 // [TODO] 0x002C6E00 sub_002C6E00 (124 B)
 // [TODO] 0x002C6E80 sub_002C6E80 (1236 B)
 // [TODO] 0x002C7360 sub_002C7360 (1240 B)
@@ -408872,7 +408841,6 @@ void __cdecl sub_002C8DAE(void)
 // [TODO] 0x002C915C sub_002C915C (412 B)
 // [TODO] 0x002C92F8 sub_002C92F8 (221 B)
 // [TODO] 0x002C9400 sub_002C9400 (20 B)
-// [TODO] 0x002C941D sub_002C941D (174 B)
 // [TODO] 0x002C9560 sub_002C9560 (190 B)
 // ============================================================================
 // [VERIFIED] sub_002C96FE (0x002C96FE, 5 B)
@@ -408939,12 +408907,10 @@ void __cdecl sub_002CA3F6(void)
 }
 
 // [TODO] 0x002CA3FF sub_002CA3FF (180 B)
-// [TODO] 0x002CA4B5 sub_002CA4B5 (14 B)
 // [TODO] 0x002CA4C3 sub_002CA4C3 (12 B)
 // [TODO] 0x002CA4CF sub_002CA4CF (12 B)
 // [TODO] 0x002CA52F sub_002CA52F (10 B)
 // [TODO] 0x002CA539 sub_002CA539 (77 B)
-// [TODO] 0x002CA589 sub_002CA589 (8 B)
 // [TODO] 0x002CA64E sub_002CA64E (47 B)
 // [TODO] 0x002CA67D sub_002CA67D (35 B)
 // [TODO] 0x002CA6A0 sub_002CA6A0 (47 B)
@@ -408968,14 +408934,12 @@ void __cdecl sub_002CA7A1(void)
 }
 
 // [TODO] 0x002CA7B0 sub_002CA7B0 (27 B)
-// [TODO] 0x002CA7D4 sub_002CA7D4 (453 B)
 // [TODO] 0x002CA999 sub_002CA999 (40 B)
 // [TODO] 0x002CA9FA sub_002CA9FA (10 B)
 // [TODO] 0x002CAA12 sub_002CAA12 (211 B)
 // [TODO] 0x002CAC25 sub_002CAC25 (49 B)
 // [TODO] 0x002CAC56 sub_002CAC56 (49 B)
 // [TODO] 0x002CAC88 sub_002CAC88 (20 B)
-// [TODO] 0x002CACA5 sub_002CACA5 (174 B)
 // [TODO] 0x002CAE1D sub_002CAE1D (46 B)
 // [TODO] 0x002CAE4B sub_002CAE4B (41 B)
 // [TODO] 0x002CAE74 sub_002CAE74 (41 B)
@@ -409010,7 +408974,6 @@ void __cdecl sub_002CB479(void)
 // [TODO] 0x002CB651 sub_002CB651 (10 B)
 // [TODO] 0x002CB89B sub_002CB89B (66 B)
 // [TODO] 0x002CB8DD sub_002CB8DD (10 B)
-// [TODO] 0x002CB97C sub_002CB97C (8 B)
 // [TODO] 0x002CBA52 sub_002CBA52 (10 B)
 // [TODO] 0x002CBBF5 sub_002CBBF5 (10 B)
 // [TODO] 0x002CBC51 sub_002CBC51 (10 B)
@@ -409206,7 +409169,6 @@ void Class_002CCFC2::sub_002CCFC2()
 }
 
 // [TODO] 0x002CD169 sub_002CD169 (5 B)
-// [TODO] 0x002CD215 sub_002CD215 (10 B)
 // [TODO] 0x002CD228 sub_002CD228 (83 B)
 // [TODO] 0x002CD27C sub_002CD27C (21 B)
 // [TODO] 0x002CD291 sub_002CD291 (23 B)
@@ -409297,7 +409259,6 @@ void __cdecl sub_002CEB59(void)
 }
 
 // [TODO] 0x002CEBED sub_002CEBED (204 B)
-// [TODO] 0x002CEC8D sub_002CEC8D (17 B)
 // ============================================================================
 // [VERIFIED] sub_002CECB9 (0x002CECB9, 9 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -409370,7 +409331,6 @@ void __cdecl sub_002D2ED7(void)
 // [TODO] 0x002D35F2 sub_002D35F2 (67 B)
 // [TODO] 0x002D3635 sub_002D3635 (52 B)
 // [TODO] 0x002D3917 sub_002D3917 (334 B)
-// [TODO] 0x002D391E sub_002D391E (327 B)
 // [TODO] 0x002D3B9E sub_002D3B9E (37 B)
 // [TODO] 0x002D3BC3 sub_002D3BC3 (37 B)
 // [TODO] 0x002D3BE8 sub_002D3BE8 (61 B)
@@ -409379,15 +409339,10 @@ void __cdecl sub_002D2ED7(void)
 // [TODO] 0x002D451B sub_002D451B (17 B)
 // [TODO] 0x002D452C sub_002D452C (27 B)
 // [TODO] 0x002D4547 sub_002D4547 (46 B)
-// [TODO] 0x002D46B0 sub_002D46B0 (13 B)
 // [TODO] 0x002D471A sub_002D471A (34 B)
 // [TODO] 0x002D49F4 sub_002D49F4 (171 B)
-// [TODO] 0x002D4A7B sub_002D4A7B (8 B)
 // [TODO] 0x002D4C6F sub_002D4C6F (171 B)
-// [TODO] 0x002D4CF6 sub_002D4CF6 (8 B)
-// [TODO] 0x002D4E12 sub_002D4E12 (8 B)
 // [TODO] 0x002D4ED3 sub_002D4ED3 (171 B)
-// [TODO] 0x002D4F5A sub_002D4F5A (8 B)
 // ============================================================================
 // [VERIFIED] sub_002D51FF (0x002D51FF, 9 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -409518,9 +409473,7 @@ void __cdecl sub_002D675E(void)
 // [TODO] 0x002D7838 sub_002D7838 (552 B)
 // [TODO] 0x002D7A60 sub_002D7A60 (144 B)
 // [TODO] 0x002D7D26 sub_002D7D26 (142 B)
-// [TODO] 0x002D7DA5 sub_002D7DA5 (15 B)
 // [TODO] 0x002D7DB4 sub_002D7DB4 (20 B)
-// [TODO] 0x002D8205 sub_002D8205 (608 B)
 // [TODO] 0x002D87AA sub_002D87AA (14 B)
 // ============================================================================
 // [VERIFIED] sub_002D87B8 (0x002D87B8, 8 B)
@@ -409643,10 +409596,8 @@ void __stdcall sub_002D8A80(int a1)
 // [TODO] 0x002DE732 sub_002DE732 (114 B)
 // [TODO] 0x002DE7A4 sub_002DE7A4 (30 B)
 // [TODO] 0x002DE7C2 sub_002DE7C2 (173 B)
-// [TODO] 0x002DE875 sub_002DE875 (27 B)
 // [TODO] 0x002DE8D5 sub_002DE8D5 (31 B)
 // [TODO] 0x002DE8F4 sub_002DE8F4 (314 B)
-// [TODO] 0x002DEA37 sub_002DEA37 (100 B)
 // [TODO] 0x002DEA9B sub_002DEA9B (368 B)
 // [TODO] 0x002DEC17 sub_002DEC17 (103 B)
 // [TODO] 0x002DEC7E sub_002DEC7E (190 B)

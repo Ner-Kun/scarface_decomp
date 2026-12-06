@@ -1722,6 +1722,201 @@
     "va": "0x002CAB1D",
     "kind": "nonstart",
     "why": "Inside the matched function at 0x002CA9C0, whose exact match covers these bytes."
+   },
+   {
+    "va": "0x00055B50",
+    "kind": "nonstart",
+    "why": "Inside the function at 0x00055A10: its code runs straight on into this address after `push 9`."
+   },
+   {
+    "va": "0x0006C14F",
+    "kind": "nonstart",
+    "why": "Inside the function at 0x0006C130: its code runs straight on into this address after `lea eax, [ecx + ecx]` (and the address is not 16-byte aligned, as the game's function starts are)."
+   },
+   {
+    "va": "0x00072480",
+    "kind": "nonstart",
+    "why": "Inside the function at 0x00072420: its code runs straight on into this address after `lea esp, [esp]`."
+   },
+   {
+    "va": "0x0007A253",
+    "kind": "nonstart",
+    "why": "Inside the function at 0x0007A190: its code runs straight on into this address after `shl cl, 1` (and the address is not 16-byte aligned, as the game's function starts are)."
+   },
+   {
+    "va": "0x0007A2C8",
+    "kind": "nonstart",
+    "why": "Inside the function at 0x0007A29D: its code runs straight on into this address after `movss xmm1, dword ptr [esp + 0x28]` (and the address is not 16-byte aligned, as the game's function starts are)."
+   },
+   {
+    "va": "0x0007A33F",
+    "kind": "nonstart",
+    "why": "Inside the function at 0x0007A2C8: its code runs straight on into this address after `fmul st(1)` (and the address is not 16-byte aligned, as the game's function starts are)."
+   },
+   {
+    "va": "0x00093D4F",
+    "kind": "nonstart",
+    "why": "Inside the function at 0x00093C70: its code runs straight on into this address after `mov ecx, esi` (and the address is not 16-byte aligned, as the game's function starts are)."
+   },
+   {
+    "va": "0x000B0780",
+    "kind": "nonstart",
+    "why": "Inside the function at 0x000B0180: its code runs straight on into this address after `je 0xb0bed`."
+   },
+   {
+    "va": "0x0011DA89",
+    "kind": "nonstart",
+    "why": "Inside the function at 0x0011D9F0: its code runs straight on into this address after `sub eax, edx` (and the address is not 16-byte aligned, as the game's function starts are)."
+   },
+   {
+    "va": "0x00169C55",
+    "kind": "nonstart",
+    "why": "Inside the function at 0x00169A20: its code runs straight on into this address after `mov dword ptr [ebx - 0x18], 0` (and the address is not 16-byte aligned, as the game's function starts are)."
+   },
+   {
+    "va": "0x001797A4",
+    "kind": "nonstart",
+    "why": "Inside the function at 0x00179620: its code runs straight on into this address after `push 0xf4` (and the address is not 16-byte aligned, as the game's function starts are)."
+   },
+   {
+    "va": "0x0019BC5F",
+    "kind": "nonstart",
+    "why": "Inside the function at 0x0019BC50: its code runs straight on into this address after `jne 0x19bc64` (and the address is not 16-byte aligned, as the game's function starts are)."
+   },
+   {
+    "va": "0x001B11C3",
+    "kind": "nonstart",
+    "why": "Inside the function at 0x001B11B0: its code runs straight on into this address after `je 0x1b1210` (and the address is not 16-byte aligned, as the game's function starts are)."
+   },
+   {
+    "va": "0x0023F557",
+    "kind": "nonstart",
+    "why": "Inside the function at 0x0023F530: its code runs straight on into this address after `test cl, cl` (and the address is not 16-byte aligned, as the game's function starts are)."
+   },
+   {
+    "va": "0x0024E000",
+    "kind": "nonstart",
+    "why": "Inside the function at 0x0024DF70: its code runs straight on into this address after `mov dword ptr [ebp - 0x18], 0`."
+   },
+   {
+    "va": "0x00257DBC",
+    "kind": "nonstart",
+    "why": "Inside the function at 0x00257D60: its code runs straight on into this address after `mov dword ptr [ebp - 0x18], 0` (and the address is not 16-byte aligned, as the game's function starts are)."
+   },
+   {
+    "va": "0x0025886D",
+    "kind": "nonstart",
+    "why": "Inside the function at 0x002584DF: its code runs straight on into this address after `fsub dword ptr [ecx + 8]` (and the address is not 16-byte aligned, as the game's function starts are)."
+   },
+   {
+    "va": "0x0025EABE",
+    "kind": "nonstart",
+    "why": "Inside the function at 0x0025E910: its code runs straight on into this address after `mov ecx, dword ptr [ebx + 0x28]` (and the address is not 16-byte aligned, as the game's function starts are)."
+   },
+   {
+    "va": "0x002605C3",
+    "kind": "nonstart",
+    "why": "Inside the function at 0x00260560: its code runs straight on into this address after `mov dword ptr [ebp - 0x18], 0` (and the address is not 16-byte aligned, as the game's function starts are)."
+   },
+   {
+    "va": "0x002667FD",
+    "kind": "nonstart",
+    "why": "Inside the function at 0x002667F0: its code runs straight on into this address after `mov ebx, dword ptr [ebp + 8]` (and the address is not 16-byte aligned, as the game's function starts are)."
+   },
+   {
+    "va": "0x00267798",
+    "kind": "nonstart",
+    "why": "Inside the function at 0x00267740: its code runs straight on into this address after `mov dword ptr [ebp - 0x18], 0` (and the address is not 16-byte aligned, as the game's function starts are)."
+   },
+   {
+    "va": "0x0026C497",
+    "kind": "nonstart",
+    "why": "Inside the function at 0x0026C430: its code runs straight on into this address after `mov dword ptr [ebp - 0x18], 0` (and the address is not 16-byte aligned, as the game's function starts are)."
+   },
+   {
+    "va": "0x002797AF",
+    "kind": "nonstart",
+    "why": "Inside the function at 0x002796F0: its code runs straight on into this address after `mov dword ptr [ebp - 0x18], 0` (and the address is not 16-byte aligned, as the game's function starts are)."
+   },
+   {
+    "va": "0x00279E27",
+    "kind": "nonstart",
+    "why": "Inside the function at 0x00279DE0: its code runs straight on into this address after `mov dword ptr [ebp - 0x18], 0` (and the address is not 16-byte aligned, as the game's function starts are)."
+   },
+   {
+    "va": "0x002831BB",
+    "kind": "nonstart",
+    "why": "Inside the function at 0x00282E30: its code runs straight on into this address after `mov dword ptr [ebp - 0x18], 0` (and the address is not 16-byte aligned, as the game's function starts are)."
+   },
+   {
+    "va": "0x002859BE",
+    "kind": "nonstart",
+    "why": "Inside the function at 0x00285920: its code runs straight on into this address after `mov dword ptr [ebp - 0x18], 0` (and the address is not 16-byte aligned, as the game's function starts are)."
+   },
+   {
+    "va": "0x0028C647",
+    "kind": "nonstart",
+    "why": "Inside the function at 0x0028C600: its code runs straight on into this address after `mov dword ptr [ebp - 0x18], 0` (and the address is not 16-byte aligned, as the game's function starts are)."
+   },
+   {
+    "va": "0x0029FB53",
+    "kind": "nonstart",
+    "why": "Inside the function at 0x0029F810: its code runs straight on into this address after `mov dword ptr [ebp - 0x18], 0` (and the address is not 16-byte aligned, as the game's function starts are)."
+   },
+   {
+    "va": "0x002A3E9D",
+    "kind": "nonstart",
+    "why": "Inside the function at 0x002A3B60: its code runs straight on into this address after `push ebx` (and the address is not 16-byte aligned, as the game's function starts are)."
+   },
+   {
+    "va": "0x002B0D17",
+    "kind": "nonstart",
+    "why": "Inside the function at 0x002B0707: its code runs straight on into this address after `fadd dword ptr [eax + edx]` (and the address is not 16-byte aligned, as the game's function starts are)."
+   },
+   {
+    "va": "0x002B0EB9",
+    "kind": "nonstart",
+    "why": "Inside the function at 0x002B0D17: its code runs straight on into this address after `fadd dword ptr [eax + edx]` (and the address is not 16-byte aligned, as the game's function starts are)."
+   },
+   {
+    "va": "0x002B1126",
+    "kind": "nonstart",
+    "why": "Inside the function at 0x002B0EB9: its code runs straight on into this address after `movzx eax, word ptr [edi + ecx*2]` (and the address is not 16-byte aligned, as the game's function starts are)."
+   },
+   {
+    "va": "0x002B12B9",
+    "kind": "nonstart",
+    "why": "Inside the function at 0x002B1126: its code runs straight on into this address after `movzx eax, word ptr [edi + ecx*2]` (and the address is not 16-byte aligned, as the game's function starts are)."
+   },
+   {
+    "va": "0x002B3F37",
+    "kind": "nonstart",
+    "why": "Inside the function at 0x002B3D3A: its code runs straight on into this address after `mov ecx, esi` (and the address is not 16-byte aligned, as the game's function starts are)."
+   },
+   {
+    "va": "0x002C3738",
+    "kind": "nonstart",
+    "why": "Inside the function at 0x002C3530: its code runs straight on into this address after `mov dword ptr [eax + 0x110], ecx` (and the address is not 16-byte aligned, as the game's function starts are)."
+   },
+   {
+    "va": "0x002C4CC8",
+    "kind": "nonstart",
+    "why": "Inside the function at 0x002C49B0: its code runs straight on into this address after `mov dword ptr [ebp - 0x18], 0` (and the address is not 16-byte aligned, as the game's function starts are)."
+   },
+   {
+    "va": "0x002D2FE4",
+    "kind": "nonstart",
+    "why": "Inside the function at 0x002D2F90: its code runs straight on into this address after `mov ecx, dword ptr [eax + 0x14]` (and the address is not 16-byte aligned, as the game's function starts are)."
+   },
+   {
+    "va": "0x002FD289",
+    "kind": "nonstart",
+    "why": "Inside the function at 0x002FD1CF: its code runs straight on into this address after `mov esi, dword ptr [ebp + 0xc]` (and the address is not 16-byte aligned, as the game's function starts are)."
+   },
+   {
+    "va": "0x0007A29D",
+    "kind": "nonstart",
+    "why": "Inside the function at 0x0007A253: its code runs straight on into this address after `call 0x78110` (and the address is not 16-byte aligned, as the game's function starts are)."
    }
   ],
   "proto": [
@@ -2674,6 +2869,251 @@
     "va": "0x002E878A",
     "kind": "nonstart",
     "why": "Inside the matched function at 0x002E8770, whose exact match covers these bytes."
+   },
+   {
+    "va": "0x0001BC00",
+    "kind": "nonstart",
+    "why": "Inside the function at 0x0001BAB0: its code runs straight on into this address after `mov dword ptr [esp + 0x18], eax`."
+   },
+   {
+    "va": "0x0001C61D",
+    "kind": "nonstart",
+    "why": "Inside the function at 0x0001C5A0: its code runs straight on into this address after `je 0x1c6a5` (and the address is not 16-byte aligned, as the game's function starts are)."
+   },
+   {
+    "va": "0x0002C21C",
+    "kind": "nonstart",
+    "why": "Inside the function at 0x0002C210: its code runs straight on into this address after `mov dword ptr [esi + 0x48], 0` (and the address is not 16-byte aligned, as the game's function starts are)."
+   },
+   {
+    "va": "0x000402C0",
+    "kind": "nonstart",
+    "why": "Inside the function at 0x00040110: its code runs straight on into this address after `add dword ptr [eax + eax], eax`."
+   },
+   {
+    "va": "0x0004CAAE",
+    "kind": "nonstart",
+    "why": "Inside the function at 0x0004CA80: its code runs straight on into this address after `test byte ptr [esp + 8], 1` (and the address is not 16-byte aligned, as the game's function starts are)."
+   },
+   {
+    "va": "0x0004D621",
+    "kind": "nonstart",
+    "why": "Inside the function at 0x0004D620: its code runs straight on into this address after `push ebx` (and the address is not 16-byte aligned, as the game's function starts are)."
+   },
+   {
+    "va": "0x000528D1",
+    "kind": "nonstart",
+    "why": "Inside the function at 0x00052780: its code runs straight on into this address after `push 0` (and the address is not 16-byte aligned, as the game's function starts are)."
+   },
+   {
+    "va": "0x0005FEDD",
+    "kind": "nonstart",
+    "why": "Inside the function at 0x0005F320: its code runs straight on into this address after `mov ecx, esi` (and the address is not 16-byte aligned, as the game's function starts are)."
+   },
+   {
+    "va": "0x00060799",
+    "kind": "nonstart",
+    "why": "Inside the function at 0x0005FEDD: its code runs straight on into this address after `push 7` (and the address is not 16-byte aligned, as the game's function starts are)."
+   },
+   {
+    "va": "0x0006F658",
+    "kind": "nonstart",
+    "why": "Inside the function at 0x0006F580: its code runs straight on into this address after `lea ecx, [esp + 0x34]` (and the address is not 16-byte aligned, as the game's function starts are)."
+   },
+   {
+    "va": "0x00071377",
+    "kind": "nonstart",
+    "why": "Inside the function at 0x000711D0: its code runs straight on into this address after `mov eax, 1` (and the address is not 16-byte aligned, as the game's function starts are)."
+   },
+   {
+    "va": "0x0009E94A",
+    "kind": "nonstart",
+    "why": "Inside the function at 0x0009E7C0: its code runs straight on into this address after `mulss xmm1, xmm0` (and the address is not 16-byte aligned, as the game's function starts are)."
+   },
+   {
+    "va": "0x000E2920",
+    "kind": "nonstart",
+    "why": "Inside the function at 0x000E28E0: its code runs straight on into this address after `mov byte ptr [esi + 0xe8], 0`."
+   },
+   {
+    "va": "0x0014D1B0",
+    "kind": "nonstart",
+    "why": "Inside the function at 0x0014CF30: its code runs straight on into this address after `mov dword ptr [ebx - 0x18], 0`."
+   },
+   {
+    "va": "0x00157A66",
+    "kind": "nonstart",
+    "why": "Inside the function at 0x00157930: its code runs straight on into this address after `mov byte ptr [esi + 0xe8], 0` (and the address is not 16-byte aligned, as the game's function starts are)."
+   },
+   {
+    "va": "0x001BC3F8",
+    "kind": "nonstart",
+    "why": "Inside the function at 0x001BC3D0: its code runs straight on into this address after `mov dword ptr [esp + 8], eax` (and the address is not 16-byte aligned, as the game's function starts are)."
+   },
+   {
+    "va": "0x001C420C",
+    "kind": "nonstart",
+    "why": "Inside the function at 0x001C40F0: its code runs straight on into this address after `movss xmm1, dword ptr [esp + 0x18]` (and the address is not 16-byte aligned, as the game's function starts are)."
+   },
+   {
+    "va": "0x001F61BB",
+    "kind": "nonstart",
+    "why": "Inside the function at 0x001F5A53: its code runs straight on into this address after `mov esi, dword ptr [ebp - 0x3c]` (and the address is not 16-byte aligned, as the game's function starts are)."
+   },
+   {
+    "va": "0x001F63AF",
+    "kind": "nonstart",
+    "why": "Inside the function at 0x001F61BB: its code runs straight on into this address after `mov ebx, dword ptr [ebp - 0x24]` (and the address is not 16-byte aligned, as the game's function starts are)."
+   },
+   {
+    "va": "0x001F72E0",
+    "kind": "nonstart",
+    "why": "Inside the function at 0x001F705B: its code runs straight on into this address after `inc eax`."
+   },
+   {
+    "va": "0x00222297",
+    "kind": "nonstart",
+    "why": "Inside the function at 0x00222210: its code runs straight on into this address after `mov ecx, dword ptr [esi + 0x284]` (and the address is not 16-byte aligned, as the game's function starts are)."
+   },
+   {
+    "va": "0x0025D6B4",
+    "kind": "nonstart",
+    "why": "Inside the function at 0x0025D4F0: its code runs straight on into this address after `je 0x25d6b9` (and the address is not 16-byte aligned, as the game's function starts are)."
+   },
+   {
+    "va": "0x0025E1BC",
+    "kind": "nonstart",
+    "why": "Inside the function at 0x0025E1B0: its code runs straight on into this address after `sub esp, 0x32c` (and the address is not 16-byte aligned, as the game's function starts are)."
+   },
+   {
+    "va": "0x00263089",
+    "kind": "nonstart",
+    "why": "Inside the function at 0x00262FC0: its code runs straight on into this address after `mov ecx, eax` (and the address is not 16-byte aligned, as the game's function starts are)."
+   },
+   {
+    "va": "0x00273F59",
+    "kind": "nonstart",
+    "why": "Inside the function at 0x00272A80: its code runs straight on into this address after `fadd dword ptr [eax + edx + 8]` (and the address is not 16-byte aligned, as the game's function starts are)."
+   },
+   {
+    "va": "0x0028B384",
+    "kind": "nonstart",
+    "why": "Inside the function at 0x0028B0A0: its code runs straight on into this address after `shl al, cl` (and the address is not 16-byte aligned, as the game's function starts are)."
+   },
+   {
+    "va": "0x00294FAD",
+    "kind": "nonstart",
+    "why": "Inside the function at 0x00294F50: its code runs straight on into this address after `push 0x68` (and the address is not 16-byte aligned, as the game's function starts are)."
+   },
+   {
+    "va": "0x0029BD26",
+    "kind": "nonstart",
+    "why": "Inside the function at 0x0029BCD0: its code runs straight on into this address after `lea ecx, [esp + 0x14]` (and the address is not 16-byte aligned, as the game's function starts are)."
+   },
+   {
+    "va": "0x002B1A90",
+    "kind": "nonstart",
+    "why": "Inside the function at 0x002B1790: its code runs straight on into this address after `sub eax, dword ptr [eax]`."
+   },
+   {
+    "va": "0x002B566D",
+    "kind": "nonstart",
+    "why": "Inside the function at 0x002B4C00: its code runs straight on into this address after `fld dword ptr [esp + 0x1c]` (and the address is not 16-byte aligned, as the game's function starts are)."
+   },
+   {
+    "va": "0x002C6D40",
+    "kind": "nonstart",
+    "why": "Inside the function at 0x002C6BC0: its code runs straight on into this address after `sbb ch, byte ptr [esp + ebp]`."
+   },
+   {
+    "va": "0x002CA4B5",
+    "kind": "nonstart",
+    "why": "Inside the function at 0x002CA3FF: its code runs straight on into this address after `xor esi, esi` (and the address is not 16-byte aligned, as the game's function starts are)."
+   },
+   {
+    "va": "0x002CA589",
+    "kind": "nonstart",
+    "why": "Inside the function at 0x002CA539: its code runs straight on into this address after `mov esi, dword ptr [ebp + 0xc]` (and the address is not 16-byte aligned, as the game's function starts are)."
+   },
+   {
+    "va": "0x002CB97C",
+    "kind": "nonstart",
+    "why": "Inside the function at 0x002CB8DD: its code runs straight on into this address after `mov esi, dword ptr [ebp + 8]` (and the address is not 16-byte aligned, as the game's function starts are)."
+   },
+   {
+    "va": "0x002CD215",
+    "kind": "nonstart",
+    "why": "Inside the function at 0x002CD169: its code runs straight on into this address after `jg 0x2cd21c` (and the address is not 16-byte aligned, as the game's function starts are)."
+   },
+   {
+    "va": "0x002CEC8D",
+    "kind": "nonstart",
+    "why": "Inside the function at 0x002CEBED: its code runs straight on into this address after `mov esi, dword ptr [ebp - 0x20]` (and the address is not 16-byte aligned, as the game's function starts are)."
+   },
+   {
+    "va": "0x002D391E",
+    "kind": "nonstart",
+    "why": "Inside the function at 0x002D3917: its code runs straight on into this address after `and byte ptr [ebp - 0x2c8], 0xfe` (and the address is not 16-byte aligned, as the game's function starts are)."
+   },
+   {
+    "va": "0x002D46B0",
+    "kind": "nonstart",
+    "why": "Inside the function at 0x002D4547: its code runs straight on into this address after `xor ecx, ecx`."
+   },
+   {
+    "va": "0x002D4A7B",
+    "kind": "nonstart",
+    "why": "Inside the function at 0x002D49F4: its code runs straight on into this address after `mov ebx, dword ptr [ebp + 8]` (and the address is not 16-byte aligned, as the game's function starts are)."
+   },
+   {
+    "va": "0x002D4CF6",
+    "kind": "nonstart",
+    "why": "Inside the function at 0x002D4C6F: its code runs straight on into this address after `mov ebx, dword ptr [ebp + 8]` (and the address is not 16-byte aligned, as the game's function starts are)."
+   },
+   {
+    "va": "0x002D4E12",
+    "kind": "nonstart",
+    "why": "Inside the function at 0x002D4CF6: its code runs straight on into this address after `mov ebx, dword ptr [ebp + 8]` (and the address is not 16-byte aligned, as the game's function starts are)."
+   },
+   {
+    "va": "0x002D4F5A",
+    "kind": "nonstart",
+    "why": "Inside the function at 0x002D4ED3: its code runs straight on into this address after `mov ebx, dword ptr [ebp + 8]` (and the address is not 16-byte aligned, as the game's function starts are)."
+   },
+   {
+    "va": "0x002D7DA5",
+    "kind": "nonstart",
+    "why": "Inside the function at 0x002D7D26: its code runs straight on into this address after `inc eax` (and the address is not 16-byte aligned, as the game's function starts are)."
+   },
+   {
+    "va": "0x002D8205",
+    "kind": "nonstart",
+    "why": "Inside the function at 0x002D7DB4: its code runs straight on into this address after `mov ebp, esp` (and the address is not 16-byte aligned, as the game's function starts are)."
+   },
+   {
+    "va": "0x002DE875",
+    "kind": "nonstart",
+    "why": "Inside the function at 0x002DE7C2: its code runs straight on into this address after `mov esi, dword ptr [ebp - 0x1c]` (and the address is not 16-byte aligned, as the game's function starts are)."
+   },
+   {
+    "va": "0x002DEA37",
+    "kind": "nonstart",
+    "why": "Inside the function at 0x002DE8F4: its code runs straight on into this address after `mov esi, dword ptr [ebp + 8]` (and the address is not 16-byte aligned, as the game's function starts are)."
+   },
+   {
+    "va": "0x002C941D",
+    "kind": "nonstart",
+    "why": "Inside the function at 0x002C9400: its code runs straight on into this address after `call 0x2cd2c1` (and the address is not 16-byte aligned, as the game's function starts are)."
+   },
+   {
+    "va": "0x002CA7D4",
+    "kind": "nonstart",
+    "why": "Inside the function at 0x002CA7B0: its code runs straight on into this address after `call 0x2cd2c1` (and the address is not 16-byte aligned, as the game's function starts are)."
+   },
+   {
+    "va": "0x002CACA5",
+    "kind": "nonstart",
+    "why": "Inside the function at 0x002CAC88: its code runs straight on into this address after `call 0x2cd2c1` (and the address is not 16-byte aligned, as the game's function starts are)."
    }
   ],
   "pc": [
@@ -2876,6 +3316,231 @@
     "va": "0x006C0170",
     "kind": "nonstart",
     "why": "Inside the matched function at 0x006C0030, whose exact match covers these bytes."
+   },
+   {
+    "va": "0x00404320",
+    "kind": "nonstart",
+    "why": "Inside the function at 0x00404240: its code runs straight on into this address after `fld dword ptr [esp + 0x20]`."
+   },
+   {
+    "va": "0x00409EBC",
+    "kind": "nonstart",
+    "why": "Inside the function at 0x00409EA0: its code runs straight on into this address after `mov eax, dword ptr [eax]` (and the address is not 16-byte aligned, as the game's function starts are)."
+   },
+   {
+    "va": "0x0040D427",
+    "kind": "nonstart",
+    "why": "Inside the function at 0x0040D400: its code runs straight on into this address after `push esi` (and the address is not 16-byte aligned, as the game's function starts are)."
+   },
+   {
+    "va": "0x0040FF34",
+    "kind": "nonstart",
+    "why": "Inside the function at 0x0040FF10: its code runs straight on into this address after `je 0x40ff3a` (and the address is not 16-byte aligned, as the game's function starts are)."
+   },
+   {
+    "va": "0x00415682",
+    "kind": "nonstart",
+    "why": "Inside the function at 0x00415480: its code runs straight on into this address after `je 0x41569d` (and the address is not 16-byte aligned, as the game's function starts are)."
+   },
+   {
+    "va": "0x0041995F",
+    "kind": "nonstart",
+    "why": "Inside the function at 0x00419800: its code runs straight on into this address after `je 0x419967` (and the address is not 16-byte aligned, as the game's function starts are)."
+   },
+   {
+    "va": "0x0041AF4B",
+    "kind": "nonstart",
+    "why": "Inside the function at 0x0041AD70: its code runs straight on into this address after `je 0x41af5b` (and the address is not 16-byte aligned, as the game's function starts are)."
+   },
+   {
+    "va": "0x0042023E",
+    "kind": "nonstart",
+    "why": "Inside the function at 0x00420230: its code runs straight on into this address after `mov eax, dword ptr [ecx + 0x18]` (and the address is not 16-byte aligned, as the game's function starts are)."
+   },
+   {
+    "va": "0x0044DF59",
+    "kind": "nonstart",
+    "why": "Inside the function at 0x0044DF40: its code runs straight on into this address after `push edx` (and the address is not 16-byte aligned, as the game's function starts are)."
+   },
+   {
+    "va": "0x0044EA8E",
+    "kind": "nonstart",
+    "why": "Inside the function at 0x0044E9D0: its code runs straight on into this address after `fild dword ptr [esp + 4]` (and the address is not 16-byte aligned, as the game's function starts are)."
+   },
+   {
+    "va": "0x0046C1E1",
+    "kind": "nonstart",
+    "why": "Inside the function at 0x0046C1D0: its code runs straight on into this address after `push esi` (and the address is not 16-byte aligned, as the game's function starts are)."
+   },
+   {
+    "va": "0x0047E1AB",
+    "kind": "nonstart",
+    "why": "Inside the function at 0x0047E130: its code runs straight on into this address after `mov edx, dword ptr [esi]` (and the address is not 16-byte aligned, as the game's function starts are)."
+   },
+   {
+    "va": "0x004B8C1F",
+    "kind": "nonstart",
+    "why": "Inside the function at 0x004B8B70: its code runs straight on into this address after `mov dword ptr [esi + 0x1c], edx` (and the address is not 16-byte aligned, as the game's function starts are)."
+   },
+   {
+    "va": "0x004B8C3A",
+    "kind": "nonstart",
+    "why": "Inside the function at 0x004B8C1F: its code runs straight on into this address after `add ecx, 0xc` (and the address is not 16-byte aligned, as the game's function starts are)."
+   },
+   {
+    "va": "0x004BBEA6",
+    "kind": "nonstart",
+    "why": "Inside the function at 0x004BBE70: its code runs straight on into this address after `push edx` (and the address is not 16-byte aligned, as the game's function starts are)."
+   },
+   {
+    "va": "0x004DF3D9",
+    "kind": "nonstart",
+    "why": "Inside the function at 0x004DF250: its code runs straight on into this address after `cmp byte ptr [esp + 0xe8], 0` (and the address is not 16-byte aligned, as the game's function starts are)."
+   },
+   {
+    "va": "0x004F6748",
+    "kind": "nonstart",
+    "why": "Inside the function at 0x004F6680: its code runs straight on into this address after `jne 0x4f6755` (and the address is not 16-byte aligned, as the game's function starts are)."
+   },
+   {
+    "va": "0x004FF29B",
+    "kind": "nonstart",
+    "why": "Inside the function at 0x004FF1B0: its code runs straight on into this address after `fld st(0)` (and the address is not 16-byte aligned, as the game's function starts are)."
+   },
+   {
+    "va": "0x0052B6EF",
+    "kind": "nonstart",
+    "why": "Inside the function at 0x0052B570: its code runs straight on into this address after `cmp edx, 1` (and the address is not 16-byte aligned, as the game's function starts are)."
+   },
+   {
+    "va": "0x0055CEA5",
+    "kind": "nonstart",
+    "why": "Inside the function at 0x0055CE50: its code runs straight on into this address after `cmp dword ptr [esp + 0xe8], 0` (and the address is not 16-byte aligned, as the game's function starts are)."
+   },
+   {
+    "va": "0x00564F50",
+    "kind": "nonstart",
+    "why": "Inside the function at 0x00564F30: its code runs straight on into this address after `mov dword ptr [ecx + 0xc4], eax`."
+   },
+   {
+    "va": "0x0056D9D0",
+    "kind": "nonstart",
+    "why": "Inside the function at 0x0056D5D0: its code runs straight on into this address after `fst dword ptr [esi]`."
+   },
+   {
+    "va": "0x0056DF43",
+    "kind": "nonstart",
+    "why": "Inside the function at 0x0056DEF0: its code runs straight on into this address after `jne 0x56df4e` (and the address is not 16-byte aligned, as the game's function starts are)."
+   },
+   {
+    "va": "0x005783A1",
+    "kind": "nonstart",
+    "why": "Inside the function at 0x00578160: its code runs straight on into this address after `mov dword ptr [ebp - 0x18], 0` (and the address is not 16-byte aligned, as the game's function starts are)."
+   },
+   {
+    "va": "0x005A5495",
+    "kind": "nonstart",
+    "why": "Inside the function at 0x005A5480: its code runs straight on into this address after `mov dword ptr fs:[0], esp` (and the address is not 16-byte aligned, as the game's function starts are)."
+   },
+   {
+    "va": "0x005BEB3A",
+    "kind": "nonstart",
+    "why": "Inside the function at 0x005BEAF0: its code runs straight on into this address after `mov ecx, dword ptr [esi + 0xec]` (and the address is not 16-byte aligned, as the game's function starts are)."
+   },
+   {
+    "va": "0x005C7D60",
+    "kind": "nonstart",
+    "why": "Inside the function at 0x005C7A40: its code runs straight on into this address after `add eax, 0xcc040505`."
+   },
+   {
+    "va": "0x005D81D5",
+    "kind": "nonstart",
+    "why": "Inside the function at 0x005D8170: its code runs straight on into this address after `mov dword ptr [esi + 0x6c], ebx` (and the address is not 16-byte aligned, as the game's function starts are)."
+   },
+   {
+    "va": "0x005E8E01",
+    "kind": "nonstart",
+    "why": "Inside the function at 0x005E8D80: its code runs straight on into this address after `cmp dword ptr [ebp + 0xe8], 0` (and the address is not 16-byte aligned, as the game's function starts are)."
+   },
+   {
+    "va": "0x005F8DC4",
+    "kind": "nonstart",
+    "why": "Inside the function at 0x005F8DA0: its code runs straight on into this address after `cmp byte ptr [esi + 0xe8], 0` (and the address is not 16-byte aligned, as the game's function starts are)."
+   },
+   {
+    "va": "0x005FA26E",
+    "kind": "nonstart",
+    "why": "Inside the function at 0x005FA260: its code runs straight on into this address after `cmp byte ptr [edx + 0xe8], 0` (and the address is not 16-byte aligned, as the game's function starts are)."
+   },
+   {
+    "va": "0x00637581",
+    "kind": "nonstart",
+    "why": "Inside the function at 0x00637570: its code runs straight on into this address after `mov byte ptr [edi + 0xe8], 0` (and the address is not 16-byte aligned, as the game's function starts are)."
+   },
+   {
+    "va": "0x00643370",
+    "kind": "nonstart",
+    "why": "Inside the function at 0x00643310: its code runs straight on into this address after `mov ecx, dword ptr [esp + 0xc]`."
+   },
+   {
+    "va": "0x0067DF7E",
+    "kind": "nonstart",
+    "why": "Inside the function at 0x0067DF60: its code runs straight on into this address after `fucompp ` (and the address is not 16-byte aligned, as the game's function starts are)."
+   },
+   {
+    "va": "0x0067E037",
+    "kind": "nonstart",
+    "why": "Inside the function at 0x0067E020: its code runs straight on into this address after `lea edx, [esp + 0x14]` (and the address is not 16-byte aligned, as the game's function starts are)."
+   },
+   {
+    "va": "0x0068F2E5",
+    "kind": "nonstart",
+    "why": "Inside the function at 0x0068F290: its code runs straight on into this address after `push edx` (and the address is not 16-byte aligned, as the game's function starts are)."
+   },
+   {
+    "va": "0x006990E4",
+    "kind": "nonstart",
+    "why": "Inside the function at 0x00698CE0: its code runs straight on into this address after `je 0x6990f8` (and the address is not 16-byte aligned, as the game's function starts are)."
+   },
+   {
+    "va": "0x00699217",
+    "kind": "nonstart",
+    "why": "Inside the function at 0x006990E4: its code runs straight on into this address after `push eax` (and the address is not 16-byte aligned, as the game's function starts are)."
+   },
+   {
+    "va": "0x006B401C",
+    "kind": "nonstart",
+    "why": "Inside the function at 0x006B3C00: its code runs straight on into this address after `push 0` (and the address is not 16-byte aligned, as the game's function starts are)."
+   },
+   {
+    "va": "0x006C7C33",
+    "kind": "nonstart",
+    "why": "Inside the function at 0x006C7BF0: its code runs straight on into this address after `mov ecx, dword ptr [edx + 8]` (and the address is not 16-byte aligned, as the game's function starts are)."
+   },
+   {
+    "va": "0x006C7C77",
+    "kind": "nonstart",
+    "why": "Inside the function at 0x006C7C70: its code runs straight on into this address after `fld dword ptr [eax]` (and the address is not 16-byte aligned, as the game's function starts are)."
+   },
+   {
+    "va": "0x006E6C82",
+    "kind": "nonstart",
+    "why": "Inside the function at 0x006E6BE0: its code runs straight on into this address after `jne 0x6e6cec` (and the address is not 16-byte aligned, as the game's function starts are)."
+   },
+   {
+    "va": "0x006E7938",
+    "kind": "nonstart",
+    "why": "Inside the function at 0x006E7930: its code runs straight on into this address after `push edi` (and the address is not 16-byte aligned, as the game's function starts are)."
+   },
+   {
+    "va": "0x00486319",
+    "kind": "nonstart",
+    "why": "Inside the function at 0x004862B0: its code runs straight on into this address after `call 0x4f0820` (and the address is not 16-byte aligned, as the game's function starts are)."
+   },
+   {
+    "va": "0x00650874",
+    "kind": "nonstart",
+    "why": "Inside the function at 0x00650810: its code runs straight on into this address after `call 0x64c8c0` (and the address is not 16-byte aligned, as the game's function starts are)."
    }
   ]
  }
