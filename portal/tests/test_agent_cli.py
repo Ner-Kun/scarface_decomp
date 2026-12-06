@@ -53,6 +53,7 @@ def test_keep_wants_an_exact_match_a_description_and_who_wrote_it(monkeypatch, t
             "compiled_sym": "?f@@YAXXZ", "compiled_size": 6, "flags": "/O2", "diff_details": []}
     f = tmp_path / "xb_00011000.cpp"
     monkeypatch.setattr(A, "TO_SUBMIT", tmp_path / "to_submit")
+    monkeypatch.setattr(A, "TO_REVISE", tmp_path / "to_revise")
     monkeypatch.setattr(A, "ROOT", tmp_path)
     monkeypatch.setattr(A, "registry", lambda: {})
     state = {"ok": False}
@@ -67,7 +68,8 @@ def test_keep_wants_an_exact_match_a_description_and_who_wrote_it(monkeypatch, t
     f.write_text("// bin: xb\n// va: 0x00011000\n// what: Returns straight away.\n// tool: some-model\nvoid f() {}", encoding="utf-8")
     assert A.main(["keep", str(f)]) == 0 and (tmp_path / "to_submit" / "xb_00011000.cpp").exists()
     monkeypatch.setattr(A, "registry", lambda: {"xb:0x00011000": {}})
-    assert A.main(["keep", str(f)]) == 1 and "already matched" in capsys.readouterr().out
+    assert A.main(["keep", str(f)]) == 0 and "Already matched, so kept as a clearer text" in capsys.readouterr().out
+    assert (tmp_path / "to_revise" / "xb_00011000.cpp").exists()                    # better text, not a second match
 
 
 def test_check_picks_the_target_among_several_functions(monkeypatch):

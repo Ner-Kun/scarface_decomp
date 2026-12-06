@@ -138,7 +138,10 @@ code, or is for a function that is already described. The person posts the kept 
 A matched function can be improved without changing its bytes: better member names, parameters, types.
 `python portal/agent.py packet` on a matched function writes its current text to `work/`; `check` tells
 you it still matches and what is left to name. Keeping a better version of a function that is already
-recorded is done in the portal (open the function, paste, **Compile & Verify**), by the person.
+recorded is done in the portal (open the function, paste, **Compile & Verify**), by the person, or
+in a batch: `agent.py keep` on a function that is already matched puts it in `reports/to_revise/`, and
+`submit_matches.py` sends those after the new matches. The portal keeps a revision only when it still
+matches and leaves fewer things to name.
 
 ## Other work
 

@@ -83,3 +83,11 @@ def test_a_proposal_for_an_already_verified_function_is_refused(tmp_path, monkey
     problems = []
     check_repo.check_pending({"entries": {"pc:0x0040F480": {}}}, problems)
     assert len(problems) == 1 and "pc_0040F480.cpp: already verified" in problems[0]
+    (tmp_path / "reports" / "to_revise").mkdir()
+    (tmp_path / "reports" / "to_revise" / "pc_0040F480.cpp").write_text("// better names\n", encoding="utf-8")
+    (tmp_path / "reports" / "to_revise" / "pc_0040F4B0.cpp").write_text("// not matched yet\n", encoding="utf-8")
+    problems = []
+    check_repo.check_pending({"entries": {"pc:0x0040F480": {}}}, problems)
+    assert sorted(problems) == [
+        "reports/to_revise/pc_0040F4B0.cpp: not matched yet; send it as a new match in reports/to_submit/",
+        "reports/to_submit/pc_0040F480.cpp: already verified in the registry (not open); better text for it goes in reports/to_revise/"]
