@@ -1,8 +1,8 @@
 // ============================================================================
 // SCARFACE: THE WORLD IS YOURS — April 2006 prototype game.xbe, every function in address order
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 12,763 of 21,756 functions matched (58.66%). NOT COMPLETE YET.
-// The 8,993 still to do are listed in their place below as "// [TODO] address name (size)"
+// PROGRESS: 12,763 of 21,755 functions matched (58.67%). NOT COMPLETE YET.
+// The 8,992 still to do are listed in their place below as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -409291,7 +409291,6 @@ void __cdecl sub_002CECC2(void)
 // [TODO] 0x002CF51C sub_002CF51C (20 B)
 // [TODO] 0x002CF739 sub_002CF739 (70 B)
 // [TODO] 0x002CFA54 sub_002CFA54 (37 B)
-// [TODO] 0x002CFB67 sub_002CFB67 (72 B)
 // [TODO] 0x002CFC16 sub_002CFC16 (60 B)
 // [TODO] 0x002CFCB6 sub_002CFCB6 (25 B)
 // [TODO] 0x002CFFEF sub_002CFFEF (34 B)

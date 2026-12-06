@@ -188,6 +188,7 @@ def test_what_it_does(page):
     page.click("#btn-step1-claim")
     page.wait_for_function("document.getElementById('btn-step1-claim').textContent.includes('Claimed by You')")
     assert page.is_hidden("#wb-what-save") and "when it verifies" in page.text_content("#wb-what-note")
+    page.click("#wb-what-open")                                         # optional until the function matches
     page.fill("#wb-what", "  Turns the   headlights on ")
     page.fill("#wb-editor", "void f() { /* MATCH_ALL */ }")
     page.click("#btn-step3-verify")
@@ -601,6 +602,7 @@ def test_ai_run_stops_at_the_persons_limit(page):
     page.route("**/api/verify", lambda r: r.fulfill(json={"ok": True, "is_exact": False, "matched_bytes": 2, "total_bytes": 12,
                                                            "match_percent": 16.7, "diff_details": [], "compiled_hex": "90"}))
     page.fill("#ai-key", "test-key")
+    page.evaluate("document.getElementById('ai-fold').open = true")    # folded away once a key is in
     page.fill("#ai-max-tries", "2")
     page.click("#btn-step2-ai")
     page.wait_for_function("document.getElementById('verify-status').textContent.includes('your limit')", timeout=30000)
@@ -608,6 +610,7 @@ def test_ai_run_stops_at_the_persons_limit(page):
     assert "Best after 2 tries (your limit)" in status(page)
     page.reload()
     assert page.input_value("#ai-max-tries") == "2"            # kept for next time
+    page.evaluate("document.getElementById('ai-fold').open = true")
     page.fill("#ai-max-tries", "")
 
 
@@ -1786,3 +1789,38 @@ def test_workbench_is_the_pc_game_and_other_versions_have_their_own_page(page):
     page.wait_for_timeout(500)
     assert calls("/api/queue")[-1][1]["game"] == "other"
     assert page.get_attribute("#nav-versions", "aria-current") == "page"
+
+
+def test_someone_new_starts_on_the_smallest_pc_functions_and_a_returning_list_is_kept(page):
+    """No saved list: the PC page starts on the smallest first. Change it, and it is what comes back next time."""
+    page.evaluate("Object.keys(localStorage).filter(k => k.startsWith('sf_wb_prefs_')).forEach(k => localStorage.removeItem(k))")
+    page.evaluate("fillLaneMenu()")
+    assert page.input_value("#sort-filter") == "SIZE_ASC"
+    page.select_option("#sort-filter", "SIZE_DESC")
+    page.evaluate("fillLaneMenu()")
+    assert page.input_value("#sort-filter") == "SIZE_DESC"
+
+
+def test_the_ai_settings_fold_into_one_line_once_a_key_is_in(page):
+    page.evaluate("document.getElementById('ai-key').value = ''; updateAiFold(true)")
+    assert page.evaluate("document.getElementById('ai-fold').open") is True
+    assert "no key yet" in page.text_content("#ai-fold-status")
+    page.evaluate("document.getElementById('ai-key').value = 'k-123'; saveAiSettings(); updateAiFold(true)")
+    assert page.evaluate("document.getElementById('ai-fold').open") is False
+    assert "key ready" in page.text_content("#ai-fold-status")
+
+
+def test_the_dashboard_says_how_to_start_or_where_you_left_off(page):
+    page.evaluate("signOutContributor && signOutContributor()")
+    page.evaluate("renderYouCard()")
+    page.wait_for_function("document.getElementById('you-title').textContent === 'New here?'")
+    assert "Start with a quick one" in page.text_content("#you-body")
+    sign_in(page)
+    page.evaluate("renderYouCard()")
+    page.wait_for_function("document.getElementById('you-title').textContent === 'Your work'")
+
+
+def test_the_buttons_that_work_through_a_list_sit_with_the_list(page):
+    assert page.evaluate("!!document.querySelector('.run-many #btn-autopilot') && !!document.querySelector('.run-many #btn-easy')"
+                         " && !!document.querySelector('.run-many #btn-names-batch')")
+    assert page.evaluate("!document.querySelector('.step-bar #btn-autopilot')")
