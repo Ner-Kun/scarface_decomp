@@ -2680,7 +2680,9 @@
       const pill = formatItemPill(item);
       div.innerHTML =
         '<div class="q-top-row">' +
-          '<div class="q-sym-text" title="' + escHtml(item.symbol) + '">' + escHtml(item.symbol) + '</div>' +
+          // A name from reports/names.json shows in place of an address-only symbol (sub_00616100).
+          '<div class="q-sym-text" title="' + escHtml(item.name ? item.name + ' (' + item.symbol + ')' : item.symbol) + '">' +
+            escHtml(item.name || item.symbol) + '</div>' +
           '<span class="status-pill st-' + pill.stClass + '">' + escHtml(pill.pillLabel) + '</span>' +
         '</div>' +
         '<div class="q-meta">' + escHtml(item.va) + ' • <strong>' + escHtml(item.size) + ' B</strong>' +
@@ -2790,7 +2792,7 @@
     selectedId = t.id;
     LS.set('sf_last_task', t.id);
 
-    $('wb-title').textContent = t.symbol + ' (' + t.va + ', ' + t.size + ' B) — [' + t.status + ']';
+    $('wb-title').textContent = (t.known_name && t.known_name.name && /^(sub|func|FUN|thunk)_[0-9A-Fa-f]+$/.test(t.symbol) ? t.known_name.name : t.symbol) + ' (' + t.va + ', ' + t.size + ' B) — [' + t.status + ']';
     $('wb-meta').textContent = [t.tier_label, t.est_label ? 'Est: ' + t.est_label : '',
       t.compiler_label ? 'Compiler: ' + t.compiler_label : (t.flags ? 'Compiler Flags: ' + t.flags : '')]
       .filter(Boolean).join(' • ');
