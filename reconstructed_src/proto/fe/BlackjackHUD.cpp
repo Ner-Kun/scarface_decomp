@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — April 2006 prototype game.xbe, fe/BlackjackHUD.cpp (4 verified)
+// SCARFACE: THE WORLD IS YOURS — April 2006 prototype game.xbe, fe/BlackjackHUD.cpp (6 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 4 of 8 functions matched (50.00%). NOT COMPLETE YET.
-// The 4 still to do are listed in their place in Original_Binary_Order_Proto.cpp as "// [TODO] address name (size)"
+// PROGRESS: 6 of 8 functions matched (75.00%). NOT COMPLETE YET.
+// The 2 still to do are listed in their place in Original_Binary_Order_Proto.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -87,6 +87,64 @@ void BlackjackHUD::vfunc_00(int a1, int a2)
     if (a1 == 31) {
         ((Object*)(int)this + -52)->sub_00167780();
     }
+}
+
+// ============================================================================
+// [VERIFIED] BlackjackHUD::vfunc_02 (0x001679D0, 42 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: Lowers the blackjack bet by one step when allowed and refreshes the betting display.
+// ============================================================================
+// bin: proto
+// va: 0x001679D0
+// what: Lowers the blackjack bet by one step when allowed and refreshes the betting display.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+struct C_00167940 { void sub_00167940(); };
+
+extern "C" void __fastcall sub_001679D0(char* value, int unused)
+{
+    int value2;
+    int value3;
+    if (*(int*)((char*)(int)value + 0x80) == 0) {
+        value2 = *(int*)((char*)(int)value + 0x88);
+        value3 = *(int*)((char*)(int)value + 0x8c);
+        if (value2 > value3) {
+            *(int*)((char*)(int)value + 0x88) = value2 - value3;
+        }
+    }
+    ((C_00167940*)((int)value + -56))->sub_00167940();
+    return;
+}
+
+// ============================================================================
+// [VERIFIED] BlackjackHUD::vfunc_03 (0x00167A00, 63 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: Raises the blackjack bet by one step when it stays within the limits and refreshes the betting display.
+// ============================================================================
+// bin: proto
+// va: 0x00167A00
+// what: Raises the blackjack bet by one step when it stays within the limits and refreshes the betting display.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+struct C_00167940 { void sub_00167940(); };
+
+extern "C" void __fastcall sub_00167A00(char* value, int unused)
+{
+    int value2;
+    int value3;
+    if (*(int*)((char*)(int)value + 0x80) == 0) {
+        value2 = *(int*)((char*)(int)value + 0x8c);
+        value3 = *(int*)((char*)(int)value + 0x88);
+        if (value3 <= *(int*)((char*)(int)value + 0x84) - value2) {
+            if (value3 <= (value2 << 2)) {
+                *(int*)((char*)(int)value + 0x88) = value3 + value2;
+            }
+        }
+    }
+    ((C_00167940*)((int)value + -56))->sub_00167940();
+    return;
 }
 
 // ============================================================================

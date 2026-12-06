@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail Xbox default.xbe, engine/AddressSpawnObject.cpp (7 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail Xbox default.xbe, engine/AddressSpawnObject.cpp (8 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 7 of 18 functions matched (38.89%). NOT COMPLETE YET.
-// The 11 still to do are listed in their place in Original_Binary_Order_Xbox.cpp as "// [TODO] address name (size)"
+// PROGRESS: 8 of 18 functions matched (44.44%). NOT COMPLETE YET.
+// The 10 still to do are listed in their place in Original_Binary_Order_Xbox.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -130,6 +130,31 @@ AddressSpawnObject* AddressSpawnObject::vfunc_01(int a1)
         sub_00027600((int)this);
     }
     return this;
+}
+
+// ============================================================================
+// [VERIFIED] AddressSpawnObject::vfunc_52 (0x001D8960, 55 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4 /arch:SSE
+// What it does: Returns true when the spawn point's range is negative, its square exceeds a stored distance value, or its count is above zero.
+// ============================================================================
+// bin: xb
+// va: 0x001D8960
+// what: Returns true when the spawn point's range is negative, its square exceeds a stored distance value, or its count is above zero.
+// how: lifted from the Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+extern "C" int __fastcall sub_001D8960(char* value, int unused)
+{
+    float f;
+    if (!((float)0 > *(float*)((char*)(int)value + 0xdc))) {
+        f = *(float*)((char*)(int)value + 0xdc);
+        if (!(f * f > *(float*)((char*)(int)value + 0x218))) {
+            if (*(int*)((char*)(int)value + 0xf4) <= 0) {
+                return 0;
+            }
+        }
+    }
+    return 1;
 }
 
 // ============================================================================

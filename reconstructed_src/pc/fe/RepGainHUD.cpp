@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/RepGainHUD.cpp (3 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/RepGainHUD.cpp (4 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 3 of 10 functions matched (30.00%). NOT COMPLETE YET.
-// The 7 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 4 of 10 functions matched (40.00%). NOT COMPLETE YET.
+// The 6 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -137,5 +137,126 @@ RepGainHUD* RepGainHUD::vfunc_01(int a1)
         sub_0043CE70((int)this);
     }
     return this;
+}
+
+// ============================================================================
+// [VERIFIED] RepGainHUD::vfunc_35 (0x005CBC10, 403 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as RepGainHUD::vfunc_35 (0x0019E110), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: xb
+// va: 0x005CBC10
+// what: Creates or destroys the reputation-gain HUD's two text helpers and their fade animations, depending on the flag, after the base handler.
+// how: lifted from the Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+struct VObject {
+    virtual int Unk_00(int);
+};
+struct VObject2 {
+    virtual int Unk_00(int);
+};
+
+extern "C" int __cdecl sub_0043CE20(...);
+extern "C" int __cdecl sub_0043CE70(...);
+struct C_005a3af0 { int sub_005A3AF0(unsigned int, unsigned int, unsigned int); };
+struct C_005dadb0 { void sub_005DADB0(unsigned int, unsigned int); };
+struct C_005db220 { int sub_005DB220(unsigned int, unsigned int, unsigned int, unsigned int); };
+struct C_005db270 { int sub_005DB270(); };
+struct C_0055c110 { void sub_0055C110(); };
+struct C_004c0380 { void sub_004C0380(unsigned int); };
+struct C_004ACC00 { int sub_004ACC00(); };
+
+extern "C" bool __fastcall sub_005CBC10(char* value, int unused, int value2, int unused2, int unused3)
+{
+    int ptr;
+    int ptr2;
+    int value4;
+    int ptr3;
+    int ptr4;
+    int ptr5;
+    int value5;
+    int ptr6;
+    int ptr7;
+    int ptr8;
+    int value6;
+    int ptr9;
+    int ptr10;
+    int ptr11;
+    int value7;
+    int ptr12;
+    int value3 = (int)((C_005a3af0*)(int)value)->sub_005A3AF0((unsigned int)value2, (unsigned int)0, (unsigned int)0);
+    if ((unsigned char)value3 != 0) {
+        return (bool)true;
+    }
+    if ((unsigned char)value2 != 0) {
+        ptr = (int)sub_0043CE20((unsigned int)24, (unsigned int)22);
+        if (ptr != 0) {
+            ptr2 = (int)((C_004ACC00*)ptr)->sub_004ACC00();
+        } else {
+            ptr2 = 0;
+        }
+        value4 = *(int*)((char*)(int)value + 0xcc);
+        ptr3 = ptr2;
+        *(int*)((char*)(int)value + 0x10c) = ptr2;
+        ((C_005dadb0*)ptr3)->sub_005DADB0((unsigned int)value4, (unsigned int)8);
+        ptr4 = (int)sub_0043CE20((unsigned int)36, (unsigned int)22);
+        if (ptr4 != 0) {
+            ptr5 = (int)((C_005db270*)ptr4)->sub_005DB270();
+        } else {
+            ptr5 = 0;
+        }
+        value5 = *(int*)((char*)(int)value + 0x10c);
+        ptr6 = ptr5;
+        *(int*)((char*)(int)value + 0x114) = ptr5;
+        ((C_004c0380*)ptr6)->sub_004C0380((unsigned int)value5);
+        ((C_005db220*)*(int*)((char*)(int)value + 0x114))->sub_005DB220((unsigned int)0, (unsigned int)1132396544, (unsigned int)1128792064, (unsigned int)0);
+        ptr7 = (int)sub_0043CE20((unsigned int)24, (unsigned int)22);
+        if (ptr7 != 0) {
+            ptr8 = (int)((C_004ACC00*)ptr7)->sub_004ACC00();
+        } else {
+            ptr8 = 0;
+        }
+        value6 = *(int*)((char*)(int)value + 0xc8);
+        ptr9 = ptr8;
+        *(int*)((char*)(int)value + 0x110) = ptr8;
+        ((C_005dadb0*)ptr9)->sub_005DADB0((unsigned int)value6, (unsigned int)8);
+        ptr10 = (int)sub_0043CE20((unsigned int)36, (unsigned int)22);
+        if (ptr10 != 0) {
+            ptr11 = (int)((C_005db270*)ptr10)->sub_005DB270();
+        } else {
+            ptr11 = 0;
+        }
+        value7 = *(int*)((char*)(int)value + 0x110);
+        ptr12 = ptr11;
+        *(int*)((char*)(int)value + 0x118) = ptr11;
+        ((C_004c0380*)ptr12)->sub_004C0380((unsigned int)value7);
+        ((C_005db220*)*(int*)((char*)(int)value + 0x118))->sub_005DB220((unsigned int)0, (unsigned int)1132396544, (unsigned int)1128792064, (unsigned int)0);
+        return (bool)false;
+    }
+    int ptr13 = *(int*)((char*)(int)value + 0x10c);
+    if (ptr13 != 0) {
+        ((C_0055c110*)ptr13)->sub_0055C110();
+        value3 = (int)sub_0043CE70((unsigned int)ptr13);
+        *(int*)((char*)(int)value + 0x10c) = 0;
+    }
+    int ptr14 = *(int*)((char*)(int)value + 0x114);
+    if (ptr14 != 0) {
+        value3 = ((VObject*)ptr14)->Unk_00(1);
+        *(int*)((char*)(int)value + 0x114) = 0;
+    }
+    int ptr15 = *(int*)((char*)(int)value + 0x110);
+    if (ptr15 != 0) {
+        ((C_0055c110*)ptr15)->sub_0055C110();
+        value3 = (int)sub_0043CE70((unsigned int)ptr15);
+        *(int*)((char*)(int)value + 0x110) = 0;
+    }
+    int ptr16 = *(int*)((char*)(int)value + 0x118);
+    if (ptr16 != 0) {
+        value3 = ((VObject2*)ptr16)->Unk_00(1);
+        *(int*)((char*)(int)value + 0x118) = 0;
+    }
+    return (bool)false;
 }
 

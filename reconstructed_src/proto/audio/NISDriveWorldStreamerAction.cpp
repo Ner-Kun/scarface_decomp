@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — April 2006 prototype game.xbe, audio/NISDriveWorldStreamerAction.cpp (1 verified)
+// SCARFACE: THE WORLD IS YOURS — April 2006 prototype game.xbe, audio/NISDriveWorldStreamerAction.cpp (2 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 1 of 2 functions matched (50.00%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_Proto.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 2 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -55,5 +53,32 @@ NISDriveWorldStreamerAction* NISDriveWorldStreamerAction::vfunc_03(int a1)
         sub_00025160((int)this);
     }
     return this;
+}
+
+// ============================================================================
+// [VERIFIED] NISDriveWorldStreamerAction::vfunc_06 (0x0015F9C0, 60 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: Starts or stops the world streamer driving for the cutscene, depending on a flag in its settings; returns false.
+// ============================================================================
+// bin: proto
+// va: 0x0015F9C0
+// what: Starts or stops the world streamer driving for the cutscene, depending on a flag in its settings; returns false.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+extern "C" int __cdecl sub_00085630(...);
+extern "C" int __cdecl sub_00085E90(...);
+struct C_00133750 { int sub_00133750(); };
+struct C_00133790 { int sub_00133790(); };
+
+extern "C" bool __fastcall sub_0015F9C0(char* value, int unused, int unused2)
+{
+    int ptr = (int)((C_00133790*)(int)((C_00133750*)(int)value)->sub_00133750())->sub_00133790();
+    if (*(unsigned char*)((char*)*(int*)((char*)(int)value + 8) + 0x14) != 0) {
+        sub_00085E90((unsigned int)*(int*)((char*)ptr + 0x10));
+        return (bool)false;
+    }
+    sub_00085630((unsigned int)*(int*)((char*)ptr + 0x10));
+    return (bool)false;
 }
 

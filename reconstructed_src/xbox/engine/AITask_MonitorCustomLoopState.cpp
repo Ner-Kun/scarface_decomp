@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail Xbox default.xbe, engine/AITask_MonitorCustomLoopState.cpp (4 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail Xbox default.xbe, engine/AITask_MonitorCustomLoopState.cpp (5 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 4 of 9 functions matched (44.44%). NOT COMPLETE YET.
-// The 5 still to do are listed in their place in Original_Binary_Order_Xbox.cpp as "// [TODO] address name (size)"
+// PROGRESS: 5 of 9 functions matched (55.56%). NOT COMPLETE YET.
+// The 4 still to do are listed in their place in Original_Binary_Order_Xbox.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -100,6 +100,33 @@ public:
 int AITask_MonitorCustomLoopState::vfunc_47()
 {
     return 10000;
+}
+
+// ============================================================================
+// [VERIFIED] AITask_MonitorCustomLoopState::vfunc_38 (0x001270F0, 77 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: Monitor-custom-loop task: saves the character's current position and another three-number vector of it.
+// ============================================================================
+// bin: xb
+// va: 0x001270F0
+// what: Monitor-custom-loop task: saves the character's current position and another three-number vector of it.
+// how: lifted from the Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+struct C_00104fc0 { int sub_00104FC0(); };
+
+extern "C" int __fastcall sub_001270F0(char* value, int unused)
+{
+    int ptr = (int)((C_00104fc0*)(int)value)->sub_00104FC0() + 100;
+    *(int*)((char*)(int)value + 0x164) = *(int*)ptr;
+    *(int*)((char*)(int)value + 0x168) = *(int*)((char*)ptr + 4);
+    *(int*)((char*)(int)value + 0x16c) = *(int*)((char*)ptr + 8);
+    int ptr2 = (int)((C_00104fc0*)(int)value)->sub_00104FC0() + 84;
+    *(int*)((char*)(int)value + 0x170) = *(int*)ptr2;
+    *(int*)((char*)(int)value + 0x174) = *(int*)((char*)ptr2 + 4);
+    int result = *(int*)((char*)ptr2 + 8);
+    *(int*)((char*)(int)value + 0x178) = result;
+    return result;
 }
 
 // ============================================================================

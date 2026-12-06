@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail Xbox default.xbe, fe/HitsHUD.cpp (3 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail Xbox default.xbe, fe/HitsHUD.cpp (5 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 3 of 8 functions matched (37.50%). NOT COMPLETE YET.
-// The 5 still to do are listed in their place in Original_Binary_Order_Xbox.cpp as "// [TODO] address name (size)"
+// PROGRESS: 5 of 8 functions matched (62.50%). NOT COMPLETE YET.
+// The 3 still to do are listed in their place in Original_Binary_Order_Xbox.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -94,6 +94,129 @@ void HitsHUD::vfunc_04(int a1)
     vfunc_29();
     vfunc_37(1, 0);
     m_Field60 |= 1;
+}
+
+// ============================================================================
+// [VERIFIED] HitsHUD::vfunc_54 (0x00190490, 108 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4 /arch:SSE
+// What it does: Hits HUD: counts down the display time of up to eight hit markers, hiding the expired ones and noting whether any remain shown.
+// ============================================================================
+// bin: xb
+// va: 0x00190490
+// what: Hits HUD: counts down the display time of up to eight hit markers, hiding the expired ones and noting whether any remain shown.
+// how: lifted from the Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+struct VObject {
+    virtual void Unk_00();
+    virtual void Unk_01();
+    virtual void Unk_02();
+    virtual void Unk_03();
+    virtual void Unk_04();
+    virtual void Unk_05();
+    virtual void Unk_06();
+    virtual void Unk_07();
+    virtual void Unk_08();
+    virtual void Unk_09();
+    virtual void Unk_0A();
+    virtual void Unk_0B();
+    virtual void Unk_0C();
+    virtual void Unk_0D();
+    virtual void Unk_0E();
+    virtual void Unk_0F();
+    virtual void Unk_10();
+    virtual int Unk_11(int);
+};
+struct VObject2 {
+    virtual void Unk_00();
+    virtual void Unk_01();
+    virtual void Unk_02();
+    virtual void Unk_03();
+    virtual void Unk_04();
+    virtual void Unk_05();
+    virtual void Unk_06();
+    virtual void Unk_07();
+    virtual void Unk_08();
+    virtual void Unk_09();
+    virtual void Unk_0A();
+    virtual void Unk_0B();
+    virtual void Unk_0C();
+    virtual void Unk_0D();
+    virtual void Unk_0E();
+    virtual void Unk_0F();
+    virtual void Unk_10();
+    virtual int Unk_11(int);
+};
+
+extern "C" void __fastcall sub_00190490(char* value, int unused, int obj)
+{
+    unsigned char flag;
+    int cursor;
+    int count;
+    int ptr;
+    int value2;
+    float f;
+    float f2;
+    unsigned char flag2;
+    unsigned char flag3;
+    if ((*(unsigned char*)((char*)(int)value + 0x60) & 1) != 0) {
+        flag = 0;
+        cursor = (int)value + 108;
+        count = 8;
+        do {
+            ptr = *(int*)cursor;
+            if (ptr != 0) {
+                value2 = ((VObject*)ptr)->Unk_11(0);
+                f = *(float*)((char*)cursor - 4);
+                ptr = obj;
+                f2 = f - *(float*)((char*)ptr + 8);
+                *(float*)((char*)cursor - 4) = f2;
+                if ((float)0 >= f2) {
+                    *(float*)((char*)cursor - 4) = (float)0;
+                } else {
+                    value2 = ((VObject2*)*(int*)cursor)->Unk_11(1);
+                    flag = 1;
+                }
+            }
+            cursor += 8;
+            --count;
+        } while (count != 0);
+        flag2 = *(unsigned char*)((char*)(int)value + 0x60);
+        flag3 = *(unsigned char*)((char*)(int)value + 0x60);
+        *(unsigned char*)&value2 = (unsigned char)((unsigned char)(flag2 ^ flag) & 1);
+        *(unsigned char*)((char*)(int)value + 0x60) = (unsigned char)(flag3 ^ (unsigned char)value2);
+    }
+    return;
+}
+
+// ============================================================================
+// [VERIFIED] HitsHUD::vfunc_45 (0x00190560, 58 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: Hits HUD: tries to hide the element and, if it cannot, resets a stored game value for it; returns whether it was hidden.
+// ============================================================================
+// bin: xb
+// va: 0x00190560
+// what: Hits HUD: tries to hide the element and, if it cannot, resets a stored game value for it; returns whether it was hidden.
+// how: lifted from the Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+extern "C" int __stdcall sub_000EB680(unsigned int, unsigned int);
+struct C_000eba00 { int sub_000EBA00(); };
+struct C_00193d50 { int sub_00193D50(unsigned int); };
+
+extern "C" bool __fastcall sub_00190560(char* value, int unused, int value2)
+{
+    int value3;
+    if ((unsigned char)(int)((C_00193d50*)(int)value)->sub_00193D50((unsigned int)value2) != 0) {
+        return (bool)true;
+    }
+    if ((int)value != 0) {
+        value3 = (int)value + 100;
+    } else {
+        value3 = 0;
+    }
+    ((C_000eba00*)(int)sub_000EB680(194, value3))->sub_000EBA00();
+    return (bool)false;
 }
 
 // ============================================================================

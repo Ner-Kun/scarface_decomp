@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail Xbox default.xbe, engine/AITask_TauntTony.cpp (2 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail Xbox default.xbe, engine/AITask_TauntTony.cpp (3 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 2 of 6 functions matched (33.33%). NOT COMPLETE YET.
-// The 4 still to do are listed in their place in Original_Binary_Order_Xbox.cpp as "// [TODO] address name (size)"
+// PROGRESS: 3 of 6 functions matched (50.00%). NOT COMPLETE YET.
+// The 3 still to do are listed in their place in Original_Binary_Order_Xbox.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -81,6 +81,39 @@ int AITask_TauntTony::vfunc_47()
         return t1;
     }
     return DAT_00489F9C;
+}
+
+// ============================================================================
+// [VERIFIED] AITask_TauntTony::vfunc_49 (0x00129CB0, 53 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as AITask_TauntTony::vfunc_46 (Proto 0x0010E080), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: proto
+// va: 0x00129CB0
+// what: Pushes back the global next-taunt time to 15 seconds from now, and starts the taunt timer if it is not already running.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+extern "C" int DAT_004879E8;
+extern "C" int DAT_00489F98;
+struct C_00103c00 { int sub_00103C00(); };
+struct C_00026990 { void sub_00026990(); };
+
+extern "C" void __fastcall sub_00129CB0(char* value, int unused)
+{
+    int value2 = *(int*)((char*)DAT_004879E8 + 0x2c);
+    int value3 = DAT_00489F98;
+    int value4 = value2 + 15000;
+    if (value4 >= value3) {
+        DAT_00489F98 = value4;
+    }
+    int ptr = (int)value + 92;
+    if ((unsigned char)(int)((C_00103c00*)ptr)->sub_00103C00() == 0) {
+        ((C_00026990*)ptr)->sub_00026990();
+        return;
+    }
+    return;
 }
 
 // ============================================================================

@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail Xbox default.xbe, engine/MountedWeaponStateProp.cpp (3 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail Xbox default.xbe, engine/MountedWeaponStateProp.cpp (4 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 3 of 9 functions matched (33.33%). NOT COMPLETE YET.
-// The 6 still to do are listed in their place in Original_Binary_Order_Xbox.cpp as "// [TODO] address name (size)"
+// PROGRESS: 4 of 9 functions matched (44.44%). NOT COMPLETE YET.
+// The 5 still to do are listed in their place in Original_Binary_Order_Xbox.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -90,5 +90,36 @@ MountedWeaponStateProp* MountedWeaponStateProp::vfunc_01(int a1)
         sub_00027600((int)this);
     }
     return this;
+}
+
+// ============================================================================
+// [VERIFIED] MountedWeaponStateProp::vfunc_72 (0x001F5C10, 64 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: When it has a link, passes its owner and that link to a helper; otherwise runs its default handler with the given value.
+// ============================================================================
+// bin: xb
+// va: 0x001F5C10
+// what: When it has a link, passes its owner and that link to a helper; otherwise runs its default handler with the given value.
+// how: lifted from the Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+extern "C" int __cdecl sub_0002AC90(...);
+struct C_001f4f90 { int sub_001F4F90(unsigned int, unsigned int); };
+extern "C" int __cdecl sub_001F5370(...);
+
+extern "C" void __fastcall sub_001F5C10(char* value, int unused, int value2)
+{
+    int value3;
+    int value4;
+    int value5;
+    if (*(int*)((char*)(int)value + 0x184) != 0) {
+        value3 = *(int*)((char*)(int)value + 0x154);
+        value4 = (int)sub_0002AC90((unsigned int)value3);
+        value5 = *(int*)((char*)(int)value + 0x184);
+        sub_001F5370((unsigned int)value4, (unsigned int)(int)value, (unsigned int)value5);
+        return;
+    }
+    ((C_001f4f90*)(int)value)->sub_001F4F90((unsigned int)value2, (unsigned int)0);
+    return;
 }
 

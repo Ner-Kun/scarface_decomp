@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — April 2006 prototype game.xbe, audio/HalRadicalAdpcmDecodeStream.cpp (6 verified)
+// SCARFACE: THE WORLD IS YOURS — April 2006 prototype game.xbe, audio/HalRadicalAdpcmDecodeStream.cpp (7 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 6 of 13 functions matched (46.15%). NOT COMPLETE YET.
-// The 7 still to do are listed in their place in Original_Binary_Order_Proto.cpp as "// [TODO] address name (size)"
+// PROGRESS: 7 of 13 functions matched (53.85%). NOT COMPLETE YET.
+// The 6 still to do are listed in their place in Original_Binary_Order_Proto.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -185,6 +185,32 @@ void HalRadicalAdpcmDecodeStream::vfunc_00()
     }
 }
 
+}
+
+// ============================================================================
+// [VERIFIED] audio::HalRadicalAdpcmDecodeStream::vfunc_01 (0x002AD370, 56 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: Reports the ADPCM decode stream's status as 0, 1, 2 or 3 from its internal state.
+// ============================================================================
+// bin: proto
+// va: 0x002AD370
+// what: Reports the ADPCM decode stream's status as 0, 1, 2 or 3 from its internal state.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+extern "C" int __fastcall sub_002AD370(char* value, int unused)
+{
+    switch ((unsigned int)*(int*)((char*)(int)value + 0x1c)) {
+      case 0:
+        return 0;
+      case 1:
+        return 1;
+      case 2:
+      case 3:
+      case 4:
+        return 2;
+    }
+    return 3;
 }
 
 // ============================================================================

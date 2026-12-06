@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/MissionFailHUD.cpp (5 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/MissionFailHUD.cpp (6 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 5 of 11 functions matched (45.45%). NOT COMPLETE YET.
-// The 6 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 6 of 11 functions matched (54.55%). NOT COMPLETE YET.
+// The 5 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -76,6 +76,45 @@ public:
 void MissionFailHUD::vfunc_46()
 {
     sub_005A4400();
+}
+
+// ============================================================================
+// [VERIFIED] MissionFailHUD::vfunc_47 (0x005AF780, 53 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as MissionFailHUD::vfunc_47 (0x001ACE80), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: xb
+// va: 0x005AF780
+// what: Destroys the mission-failed HUD's two child objects and then runs the base cleanup.
+// how: lifted from the Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+struct VObject {
+    virtual void Unk_00();
+    virtual void Unk_01(int);
+};
+struct VObject2 {
+    virtual void Unk_00();
+    virtual void Unk_01(int);
+};
+
+struct C_005A3C00 { void sub_005A3C00(); };
+
+extern "C" void __fastcall sub_005AF780(char* value, int unused)
+{
+    int ptr = *(int*)((char*)(int)value + 0x78);
+    if (ptr != 0) {
+        ((VObject*)ptr)->Unk_01(1);
+        *(int*)((char*)(int)value + 0x78) = 0;
+    }
+    int ptr2 = *(int*)((char*)(int)value + 0x7c);
+    if (ptr2 != 0) {
+        ((VObject2*)ptr2)->Unk_01(1);
+        *(int*)((char*)(int)value + 0x7c) = 0;
+    }
+    ((C_005A3C00*)(int)value)->sub_005A3C00();
+    return;
 }
 
 // ============================================================================

@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, audio/HalRadicalAdpcmDecodeStream.cpp (3 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, audio/HalRadicalAdpcmDecodeStream.cpp (4 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 3 of 10 functions matched (30.00%). NOT COMPLETE YET.
-// The 7 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 4 of 10 functions matched (40.00%). NOT COMPLETE YET.
+// The 6 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -82,6 +82,33 @@ void HalRadicalAdpcmDecodeStream::vfunc_00()
     }
 }
 
+}
+
+// ============================================================================
+// [VERIFIED] audio::HalRadicalAdpcmDecodeStream::vfunc_01 (0x006F54E0, 56 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as audio::HalRadicalAdpcmDecodeStream::vfunc_01 (Proto 0x002AD370), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: proto
+// va: 0x006F54E0
+// what: Reports the ADPCM decode stream's status as 0, 1, 2 or 3 from its internal state.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+extern "C" int __fastcall sub_006F54E0(char* value, int unused)
+{
+    switch ((unsigned int)*(int*)((char*)(int)value + 0x1c)) {
+      case 0:
+        return 0;
+      case 1:
+        return 1;
+      case 2:
+      case 3:
+      case 4:
+        return 2;
+    }
+    return 3;
 }
 
 // ============================================================================

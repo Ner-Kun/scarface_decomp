@@ -1,13 +1,62 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — April 2006 prototype game.xbe, engine/PlayerBink.cpp (9 verified)
+// SCARFACE: THE WORLD IS YOURS — April 2006 prototype game.xbe, engine/PlayerBink.cpp (10 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 9 of 13 functions matched (69.23%). NOT COMPLETE YET.
-// The 4 still to do are listed in their place in Original_Binary_Order_Proto.cpp as "// [TODO] address name (size)"
+// PROGRESS: 10 of 13 functions matched (76.92%). NOT COMPLETE YET.
+// The 3 still to do are listed in their place in Original_Binary_Order_Proto.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
 // ============================================================================
+
+// ============================================================================
+// [VERIFIED] movie::PlayerBink::vfunc_11 (0x002AFE10, 84 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: Sets the Bink movie's volume and applies it, scaled by its square, to each of the movie's sound tracks.
+// ============================================================================
+// bin: proto
+// va: 0x002AFE10
+// what: Sets the Bink movie's volume and applies it, scaled by its square, to each of the movie's sound tracks.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052); calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+extern "C" unsigned char DAT_003BB534[];
+struct C_00361950 { void sub_00361950(unsigned int, unsigned int, unsigned int); };
+
+extern "C" int __fastcall sub_002AFE10(char* self, int edx_unused, float a4)
+{
+    int t1000;
+    int t1003;
+    int t1004;
+    int t1007;
+    int t1010;
+    int t1011;
+    int t1013;
+    int t1014;
+    int t1015;
+    t1000 = (int)((int)(*(int*)&a4));
+    t1003 = (int)((int)(self));
+    *(int*)((char*)(t1003) + 32) = (int)(t1000);
+    t1004 = (int)(*(int*)((char*)(t1003) + 28));
+    if (t1004 != (int)0) {
+        t1007 = (int)((((float)(a4) * (float)(a4)) * (float)(*(float*)DAT_003BB534)));
+        t1010 = (int)(t1007);
+        t1004 = (int)(*(int*)((char*)(t1003) + 40));
+        t1011 = (int)((int)0);
+        if ((unsigned int)(t1004) > (unsigned int)0) {
+            t1013 = (int)(t1003 + (int)44);
+            do {
+                t1014 = (int)(*(int*)((char*)(t1013)));
+                t1015 = (int)(*(int*)((char*)(t1003) + 28));
+                ((C_00361950*)(t1014))->sub_00361950((unsigned int)(t1015), (unsigned int)(t1014), (unsigned int)(t1010));
+                t1004 = (int)(*(int*)((char*)(t1003) + 40));
+                t1011 = (int)(t1011 + (int)1);
+                t1013 = (int)(t1013 + (int)4);
+            } while ((unsigned int)(t1011) < (unsigned int)(t1004));
+        }
+    }
+    return (int)(t1004);
+}
 
 // ============================================================================
 // [VERIFIED] movie::PlayerBink::vfunc_14 (0x002AFE70, 34 B)

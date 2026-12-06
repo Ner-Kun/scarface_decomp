@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — April 2006 prototype game.xbe, fe/InvSelectionHUD.cpp (7 verified)
+// SCARFACE: THE WORLD IS YOURS — April 2006 prototype game.xbe, fe/InvSelectionHUD.cpp (9 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 7 of 9 functions matched (77.78%). NOT COMPLETE YET.
-// The 2 still to do are listed in their place in Original_Binary_Order_Proto.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 9 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -392,6 +390,59 @@ void InvSelectionHUD::vfunc_30(int a1)
     if (m_Field3C & 4) {
         sub_0017C4A0();
     }
+}
+
+// ============================================================================
+// [VERIFIED] InvSelectionHUD::vfunc_31 (0x0017C6D0, 39 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: Shows or hides the inventory selection HUD, clearing its contents first when hiding; returns the result.
+// ============================================================================
+// bin: proto
+// va: 0x0017C6D0
+// what: Shows or hides the inventory selection HUD, clearing its contents first when hiding; returns the result.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+struct C_0016e360 { int sub_0016E360(unsigned int, unsigned int, unsigned int); };
+struct C_0017c600 { void sub_0017C600(); };
+
+extern "C" bool __fastcall sub_0017C6D0(char* value, int unused, int value2, int unused2, int unused3)
+{
+    if ((unsigned char)value2 == 0) {
+        ((C_0017c600*)(int)value)->sub_0017C600();
+    }
+    int value3 = (int)((C_0016e360*)(int)value)->sub_0016E360((unsigned int)value2, (unsigned int)0, (unsigned int)0);
+    bool result = (unsigned char)value3 != 0;
+    return result;
+}
+
+// ============================================================================
+// [VERIFIED] InvSelectionHUD::vfunc_29 (0x0017C700, 48 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: Clears the inventory selection HUD, frees its helper object and then runs the base HUD's cleanup.
+// ============================================================================
+// bin: proto
+// va: 0x0017C700
+// what: Clears the inventory selection HUD, frees its helper object and then runs the base HUD's cleanup.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+extern "C" void __cdecl sub_00025160(...);
+struct C_0016e260 { void sub_0016E260(); };
+struct C_0017c600 { void sub_0017C600(); };
+struct C_001902e0 { void sub_001902E0(); };
+
+extern "C" void __fastcall sub_0017C700(char* value, int unused)
+{
+    ((C_0017c600*)(int)value)->sub_0017C600();
+    int ptr = *(int*)((char*)(int)value + 0x4c);
+    if (ptr != 0) {
+        ((C_001902e0*)ptr)->sub_001902E0();
+        sub_00025160((unsigned int)ptr);
+        *(int*)((char*)(int)value + 0x4c) = 0;
+    }
+    ((C_0016e260*)(int)value)->sub_0016E260();
+    return;
 }
 
 // ============================================================================

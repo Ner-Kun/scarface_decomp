@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail Xbox default.xbe, engine/LocomotionTrack.cpp (2 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail Xbox default.xbe, engine/LocomotionTrack.cpp (3 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 2 of 3 functions matched (66.67%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_Xbox.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 3 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -46,6 +44,39 @@ int LocomotionTrack::vfunc_08(int a1)
     }
 L_16:
     return r_eax;
+}
+
+// ============================================================================
+// [VERIFIED] LocomotionTrack::vfunc_20 (0x000E9970, 50 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as LocomotionTrack::vfunc_20 (Proto 0x000D72E0), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: proto
+// va: 0x000E9970
+// what: Gets the given character's linked controller and passes it this track and the character, returning the controller.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+struct C_000d89c0 { int sub_000D89C0(); };
+struct C_000e5490 { void sub_000E5490(unsigned int, unsigned int); };
+
+extern "C" int __fastcall sub_000E9970(char* value, int unused, int obj)
+{
+    int ptr;
+    int ptr2;
+    int result = 0;
+    if (obj != 0) {
+        ptr = *(int*)((char*)obj + 0x10);
+        if (ptr != 0) {
+            ptr2 = (int)((C_000d89c0*)ptr)->sub_000D89C0();
+            if (ptr2 != 0) {
+                ((C_000e5490*)ptr2)->sub_000E5490((unsigned int)(int)value, (unsigned int)obj);
+            }
+            result = ptr2;
+        }
+    }
+    return result;
 }
 
 // ============================================================================

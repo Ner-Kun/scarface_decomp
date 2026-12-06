@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/DecalContainer.cpp (6 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/DecalContainer.cpp (7 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 6 of 13 functions matched (46.15%). NOT COMPLETE YET.
-// The 7 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 7 of 13 functions matched (53.85%). NOT COMPLETE YET.
+// The 6 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -238,6 +238,32 @@ void Class_0067BFD0::sub_0067BFD0(int a1)
         ((Object*)t2)->vfunc_01();
     }
     m_Field0C = a1;
+}
+
+// ============================================================================
+// [VERIFIED] renderer::DecalContainer::vfunc_23 (0x006832D0, 28 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as renderer::DecalContainer::vfunc_21 (Proto 0x002167A0), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: proto
+// va: 0x006832D0
+// what: When the given object is set and a flag on the decal container is on, passes the container to it.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+struct C_00438400 { int sub_00438400(unsigned int); };
+
+extern "C" int __fastcall sub_006832D0(char* value, int unused, int obj)
+{
+    int ptr = obj;
+    if (ptr != 0) {
+        if ((*(unsigned char*)((char*)(int)value + 0x38) & 1) != 0) {
+            obj = (int)value;
+            return (int)((C_00438400*)ptr)->sub_00438400((unsigned int)obj);
+        }
+    }
+    return (int)value;
 }
 
 // ============================================================================

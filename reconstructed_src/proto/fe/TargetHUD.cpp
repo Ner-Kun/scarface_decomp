@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — April 2006 prototype game.xbe, fe/TargetHUD.cpp (4 verified)
+// SCARFACE: THE WORLD IS YOURS — April 2006 prototype game.xbe, fe/TargetHUD.cpp (5 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 4 of 10 functions matched (40.00%). NOT COMPLETE YET.
-// The 6 still to do are listed in their place in Original_Binary_Order_Proto.cpp as "// [TODO] address name (size)"
+// PROGRESS: 5 of 10 functions matched (50.00%). NOT COMPLETE YET.
+// The 5 still to do are listed in their place in Original_Binary_Order_Proto.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -266,6 +266,29 @@ void TargetHUD::vfunc_05(int a1)
     m_Field50->vfunc_18(0);
     m_Field5C->vfunc_27(140);
     sub_0018D980(0);
+}
+
+// ============================================================================
+// [VERIFIED] TargetHUD::vfunc_28 (0x0018DA50, 39 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: Sets up the target HUD from the given message's type, then runs the base HUD's version of this method.
+// ============================================================================
+// bin: proto
+// va: 0x0018DA50
+// what: Sets up the target HUD from the given message's type, then runs the base HUD's version of this method.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+struct C_0016e200 { int sub_0016E200(unsigned int); };
+struct C_0018d980 { void sub_0018D980(unsigned int); };
+
+extern "C" void __fastcall sub_0018DA50(char* value, int unused, int obj)
+{
+    int value2 = *(int*)((char*)*(int*)((char*)obj + 4) + 8);
+    *(int*)((char*)(int)value + 0x90) = value2;
+    ((C_0018d980*)(int)value)->sub_0018D980((unsigned int)value2);
+    ((C_0016e200*)(int)value)->sub_0016E200((unsigned int)obj);
+    return;
 }
 
 // ============================================================================

@@ -1,13 +1,93 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/Node.cpp (3 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/Node.cpp (6 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 3 of 8 functions matched (37.50%). NOT COMPLETE YET.
-// The 5 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 6 of 8 functions matched (75.00%). NOT COMPLETE YET.
+// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
 // ============================================================================
+
+// ============================================================================
+// [VERIFIED] fight::Node::vfunc_07 (0x00643EF0, 42 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as fight::Node::vfunc_07 (Proto 0x001F8B90), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: proto
+// va: 0x00643EF0
+// what: Calls a method on each of the fight node's children, then runs the branch's base version.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+struct VObject {
+    virtual void Unk_00();
+    virtual void Unk_01();
+    virtual void Unk_02();
+    virtual void Unk_03();
+    virtual void Unk_04();
+    virtual void Unk_05();
+    virtual void Unk_06();
+    virtual void Unk_07();
+    virtual void Unk_08();
+    virtual void Unk_09();
+    virtual void Unk_0A();
+    virtual void Unk_0B();
+    virtual void Unk_0C();
+    virtual void Unk_0D();
+    virtual void Unk_0E();
+    virtual void Unk_0F();
+};
+
+struct C_006454f0 { void sub_006454F0(); };
+
+extern "C" void __fastcall sub_00643EF0(char* value, int unused)
+{
+    int value2 = *(int*)((char*)(int)value + 0x2c);
+    int index = 0;
+    if (value2 > 0) {
+        do {
+            ((VObject*)*(int*)((char*)*(int*)((char*)(int)value + 0x30) + index * 4))->Unk_0F();
+            ++index;
+        } while (index < value2);
+    }
+    ((C_006454f0*)(int)value)->sub_006454F0();
+    return;
+}
+
+// ============================================================================
+// [VERIFIED] fight::Node::vfunc_10 (0x00643F20, 46 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as fight::Node::vfunc_10 (Proto 0x001F8BC0), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: proto
+// va: 0x00643F20
+// what: Releases each of the fight node's children in reverse order, empties the list, then runs the branch's base version.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+struct VObject {
+    virtual void Unk_00();
+    virtual void Unk_01();
+};
+
+struct C_00645520 { void sub_00645520(); };
+
+extern "C" void __fastcall sub_00643F20(char* value, int unused)
+{
+    int count = *(int*)((char*)(int)value + 0x2c) - 1;
+    if (count >= 0) {
+        do {
+            ((VObject*)*(int*)((char*)*(int*)((char*)(int)value + 0x30) + count * 4))->Unk_01();
+            --count;
+        } while (count >= 0);
+    }
+    *(int*)((char*)(int)value + 0x2c) = 0;
+    ((C_00645520*)(int)value)->sub_00645520();
+    return;
+}
 
 // ============================================================================
 // [VERIFIED] fight::Node::vfunc_08 (0x00643F50, 58 B)
@@ -157,6 +237,92 @@ bool Node::vfunc_09()
     return true;
 }
 
+}
+
+// ============================================================================
+// [VERIFIED] fight::Node::vfunc_12 (0x00644020, 95 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as fight::Node::vfunc_12 (Proto 0x001F8CC0), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: proto
+// va: 0x00644020
+// what: Checks the given value against the fight node and each of its children, setting an output flag to false when a child fails.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052); calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+struct il2c_vc0 {
+    virtual void s0();
+    virtual void s1();
+    virtual void s2();
+    virtual void s3();
+    virtual void s4();
+    virtual void s5();
+    virtual void s6();
+    virtual void s7();
+    virtual void s8();
+    virtual void s9();
+    virtual void s10();
+    virtual void s11();
+    virtual void s12();
+    virtual void s13();
+    virtual void s14();
+    virtual void s15();
+    virtual void s16();
+    virtual void s17();
+    virtual void s18();
+    virtual void s19();
+    virtual void s20();
+    virtual void s21();
+    virtual int s22(int);
+};
+
+struct C_006454d0 { int sub_006454D0(unsigned int); };
+
+extern "C" bool __fastcall sub_00644020(char* self, int edx_unused, int a4, int a8)
+{
+    int t1001;
+    int t1003;
+    int t1006;
+    int t1007;
+    int t1010;
+    int t1012;
+    int t1013;
+    int t1014;
+    int t1018;
+    bool t1022;
+    bool t1027;
+    bool t1031;
+    t1001 = (int)((int)(a4));
+    t1003 = (int)((int)(a8));
+    t1006 = (int)((int)(self));
+    *(unsigned char*)((char*)(t1003)) = (unsigned char)((int)1);
+    t1007 = (int)((C_006454d0*)((int)(self)))->sub_006454D0((unsigned int)(t1001));
+    if ((unsigned char)(t1007) != (unsigned char)0) {
+        t1010 = (int)(*(int*)((char*)(t1006) + 44));
+        t1012 = (int)((int)0);
+        if (t1010 > (int)0) {
+            for (;;) {
+                t1013 = (int)(*(int*)((char*)(t1006) + 48));
+                t1014 = (int)(*(int*)((char*)(t1013) + (t1012)*4));
+                if (t1014 != (int)0 && (t1010 = (int)((il2c_vc0*)(t1014))->s22((int)(t1001)), (unsigned char)(t1010) == (unsigned char)0)) {
+                    break;
+                }
+                t1018 = (int)(*(int*)((char*)(t1006) + 44));
+                t1012 = (int)(t1012 + (int)1);
+                if (t1012 >= t1018) {
+                    t1022 = true;
+                    return (bool)(t1022);
+                    break;
+                }
+            }
+            *(unsigned char*)((char*)(t1003)) = (unsigned char)((int)0);
+        }
+        t1027 = true;
+        return (bool)(t1027);
+    }
+    t1031 = false;
+    return (bool)(t1031);
 }
 
 // ============================================================================

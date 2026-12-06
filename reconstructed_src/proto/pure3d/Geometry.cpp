@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — April 2006 prototype game.xbe, pure3d/Geometry.cpp (2 verified)
+// SCARFACE: THE WORLD IS YOURS — April 2006 prototype game.xbe, pure3d/Geometry.cpp (4 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 2 of 9 functions matched (22.22%). NOT COMPLETE YET.
-// The 7 still to do are listed in their place in Original_Binary_Order_Proto.cpp as "// [TODO] address name (size)"
+// PROGRESS: 4 of 9 functions matched (44.44%). NOT COMPLETE YET.
+// The 5 still to do are listed in their place in Original_Binary_Order_Proto.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -65,6 +65,61 @@ int Geometry::vfunc_25()
     return r_eax;
 }
 
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::Geometry::vfunc_26 (0x00231F70, 28 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: Returns the geometry's own stored item when its id matches, otherwise looks it up by id in the base container.
+// ============================================================================
+// bin: proto
+// va: 0x00231F70
+// what: Returns the geometry's own stored item when its id matches, otherwise looks it up by id in the base container.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+struct C_00216b00 { int sub_00216B00(unsigned int); };
+
+extern "C" int __fastcall sub_00231F70(char* value, int unused, int value2)
+{
+    int result = *(int*)((char*)(int)value + 0x60);
+    int value3 = value2;
+    if (result != 0) {
+        if (*(int*)((char*)result + 8) == value3) {
+            return result;
+        }
+    }
+    value2 = value3;
+    return (int)((C_00216b00*)(int)value)->sub_00216B00((unsigned int)value2);
+    return result;
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::Geometry::vfunc_27 (0x00231F90, 28 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: Returns the geometry's own stored item for index zero, otherwise looks the item up by index in the base container.
+// ============================================================================
+// bin: proto
+// va: 0x00231F90
+// what: Returns the geometry's own stored item for index zero, otherwise looks the item up by index in the base container.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+struct C_00216b60 { int sub_00216B60(unsigned int); };
+
+extern "C" int __fastcall sub_00231F90(char* value, int unused, int value2)
+{
+    int result = *(int*)((char*)(int)value + 0x60);
+    int count = value2;
+    if (result != 0) {
+        if (count == 0) {
+            return result;
+        }
+        --count;
+    }
+    value2 = count;
+    return (int)((C_00216b60*)(int)value)->sub_00216B60((unsigned int)value2);
+    return result;
 }
 
 // ============================================================================

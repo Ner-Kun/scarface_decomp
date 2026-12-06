@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail Xbox default.xbe, engine/LoadPackage.cpp (3 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail Xbox default.xbe, engine/LoadPackage.cpp (4 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 3 of 6 functions matched (50.00%). NOT COMPLETE YET.
-// The 3 still to do are listed in their place in Original_Binary_Order_Xbox.cpp as "// [TODO] address name (size)"
+// PROGRESS: 4 of 6 functions matched (66.67%). NOT COMPLETE YET.
+// The 2 still to do are listed in their place in Original_Binary_Order_Xbox.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -31,6 +31,58 @@ public:
 void* LoadPackage::vfunc_00()
 {
     return DAT_0043883C;
+}
+
+// ============================================================================
+// [VERIFIED] LoadPackage::vfunc_01 (0x001C6360, 140 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: Runs the load package's handler for the given message number, ignoring numbers it has no handler for.
+// ============================================================================
+// bin: xb
+// va: 0x001C6360
+// what: Runs the load package's handler for the given message number, ignoring numbers it has no handler for.
+// how: lifted from the Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+struct VObject {
+    virtual void Unk_00();
+    virtual int Unk_01(int);
+};
+
+struct C_001c5bd0 { int sub_001C5BD0(); };
+struct C_001c5c00 { int sub_001C5C00(); };
+struct C_001c5f00 { int sub_001C5F00(); };
+struct C_001c5fa0 { int sub_001C5FA0(unsigned int); };
+
+extern "C" int __fastcall sub_001C6360(char* value, int unused, int value2, int unused2)
+{
+    int ptr;
+    int result = value2 + -3;
+    switch ((unsigned int)result) {
+      case 2:
+      case 3:
+      case 5:
+      case 9:
+        return result;
+      case 0:
+      case 1:
+        return (int)((C_001c5f00*)((int)value + -64))->sub_001C5F00();
+      case 4:
+        return (int)((C_001c5bd0*)((int)value + -64))->sub_001C5BD0();
+      case 6:
+        return (int)((C_001c5fa0*)((int)value + -64))->sub_001C5FA0((unsigned int)0);
+      case 7:
+        return (int)((C_001c5c00*)((int)value + -64))->sub_001C5C00();
+      case 8:
+        return (int)((C_001c5fa0*)((int)value + -64))->sub_001C5FA0((unsigned int)1);
+      case 10:
+        ptr = (int)value + -64;
+        if (ptr != 0) {
+            result = ((VObject*)ptr)->Unk_01(1);
+        }
+      default:
+        return result;
+    }
 }
 
 // ============================================================================

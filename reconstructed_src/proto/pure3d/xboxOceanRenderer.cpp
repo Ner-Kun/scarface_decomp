@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — April 2006 prototype game.xbe, pure3d/xboxOceanRenderer.cpp (7 verified)
+// SCARFACE: THE WORLD IS YOURS — April 2006 prototype game.xbe, pure3d/xboxOceanRenderer.cpp (8 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 7 of 11 functions matched (63.64%). NOT COMPLETE YET.
-// The 4 still to do are listed in their place in Original_Binary_Order_Proto.cpp as "// [TODO] address name (size)"
+// PROGRESS: 8 of 11 functions matched (72.73%). NOT COMPLETE YET.
+// The 3 still to do are listed in their place in Original_Binary_Order_Proto.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -247,6 +247,37 @@ void xboxOceanRenderer::vfunc_01()
     sub_00252C80();
 }
 
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::xboxOceanRenderer::vfunc_05 (0x00253CC0, 80 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: Updates the ocean renderer with the two given objects and advances its two animation frame counters, wrapping at 30.
+// ============================================================================
+// bin: proto
+// va: 0x00253CC0
+// what: Updates the ocean renderer with the two given objects and advances its two animation frame counters, wrapping at 30.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+struct C_00253670 { void sub_00253670(unsigned int, unsigned int); };
+struct C_002537a0 { void sub_002537A0(unsigned int, unsigned int); };
+
+extern "C" void __fastcall sub_00253CC0(char* value, int unused, int value2, int value3, int unused2)
+{
+    int value4;
+    int value5;
+    if (value2 != 0) {
+        if (value3 != 0) {
+            ((C_00253670*)(int)value)->sub_00253670((unsigned int)value2, (unsigned int)value3);
+            ((C_002537a0*)(int)value)->sub_002537A0((unsigned int)value2, (unsigned int)value3);
+            value4 = (*(int*)((char*)(int)value + 0x218) + 1) % 30;
+            value5 = *(int*)((char*)(int)value + 0x21c) + 1;
+            *(int*)((char*)(int)value + 0x218) = value4;
+            *(int*)((char*)(int)value + 0x21c) = value5 % 30;
+        }
+    }
+    return;
 }
 
 // ============================================================================

@@ -1,13 +1,93 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail Xbox default.xbe, engine/Node.cpp (2 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail Xbox default.xbe, engine/Node.cpp (4 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 2 of 8 functions matched (25.00%). NOT COMPLETE YET.
-// The 6 still to do are listed in their place in Original_Binary_Order_Xbox.cpp as "// [TODO] address name (size)"
+// PROGRESS: 4 of 8 functions matched (50.00%). NOT COMPLETE YET.
+// The 4 still to do are listed in their place in Original_Binary_Order_Xbox.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
 // ============================================================================
+
+// ============================================================================
+// [VERIFIED] fight::Node::vfunc_07 (0x0023B190, 42 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as fight::Node::vfunc_07 (Proto 0x001F8B90), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: proto
+// va: 0x0023B190
+// what: Calls a method on each of the fight node's children, then runs the branch's base version.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+struct VObject {
+    virtual void Unk_00();
+    virtual void Unk_01();
+    virtual void Unk_02();
+    virtual void Unk_03();
+    virtual void Unk_04();
+    virtual void Unk_05();
+    virtual void Unk_06();
+    virtual void Unk_07();
+    virtual void Unk_08();
+    virtual void Unk_09();
+    virtual void Unk_0A();
+    virtual void Unk_0B();
+    virtual void Unk_0C();
+    virtual void Unk_0D();
+    virtual void Unk_0E();
+    virtual void Unk_0F();
+};
+
+struct C_0023a990 { void sub_0023A990(); };
+
+extern "C" void __fastcall sub_0023B190(char* value, int unused)
+{
+    int value2 = *(int*)((char*)(int)value + 0x2c);
+    int index = 0;
+    if (value2 > 0) {
+        do {
+            ((VObject*)*(int*)((char*)*(int*)((char*)(int)value + 0x30) + index * 4))->Unk_0F();
+            ++index;
+        } while (index < value2);
+    }
+    ((C_0023a990*)(int)value)->sub_0023A990();
+    return;
+}
+
+// ============================================================================
+// [VERIFIED] fight::Node::vfunc_10 (0x0023B1C0, 46 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as fight::Node::vfunc_10 (Proto 0x001F8BC0), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: proto
+// va: 0x0023B1C0
+// what: Releases each of the fight node's children in reverse order, empties the list, then runs the branch's base version.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+struct VObject {
+    virtual void Unk_00();
+    virtual void Unk_01();
+};
+
+struct C_0023a9c0 { void sub_0023A9C0(); };
+
+extern "C" void __fastcall sub_0023B1C0(char* value, int unused)
+{
+    int count = *(int*)((char*)(int)value + 0x2c) - 1;
+    if (count >= 0) {
+        do {
+            ((VObject*)*(int*)((char*)*(int*)((char*)(int)value + 0x30) + count * 4))->Unk_01();
+            --count;
+        } while (count >= 0);
+    }
+    *(int*)((char*)(int)value + 0x2c) = 0;
+    ((C_0023a9c0*)(int)value)->sub_0023A9C0();
+    return;
+}
 
 // ============================================================================
 // [VERIFIED] fight::Node::vfunc_09 (0x0023B240, 43 B)

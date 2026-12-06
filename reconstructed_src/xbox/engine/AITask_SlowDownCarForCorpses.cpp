@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail Xbox default.xbe, engine/AITask_SlowDownCarForCorpses.cpp (8 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail Xbox default.xbe, engine/AITask_SlowDownCarForCorpses.cpp (10 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 8 of 12 functions matched (66.67%). NOT COMPLETE YET.
-// The 4 still to do are listed in their place in Original_Binary_Order_Xbox.cpp as "// [TODO] address name (size)"
+// PROGRESS: 10 of 12 functions matched (83.33%). NOT COMPLETE YET.
+// The 2 still to do are listed in their place in Original_Binary_Order_Xbox.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -156,6 +156,40 @@ int AITask_SlowDownCarForCorpses::vfunc_47()
         return t1;
     }
     return DAT_004896C0;
+}
+
+// ============================================================================
+// [VERIFIED] AITask_SlowDownCarForCorpses::vfunc_45 (0x0010D160, 73 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: Slow-down-for-corpses task: finds the vehicle the character is in and, when there is one, stores it and flags the character; returns whether found.
+// ============================================================================
+// bin: xb
+// va: 0x0010D160
+// what: Slow-down-for-corpses task: finds the vehicle the character is in and, when there is one, stores it and flags the character; returns whether found.
+// how: lifted from the Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+extern "C" int __cdecl sub_0002AC90(...);
+struct C_00104fd0 { int sub_00104FD0(); };
+struct C_00124dc0 { int sub_00124DC0(); };
+extern "C" int __stdcall sub_00125220(unsigned int);
+struct C_00166ce0 { int sub_00166CE0(); };
+
+extern "C" bool __fastcall sub_0010D160(char* value, int unused)
+{
+    int value2 = *(int*)((char*)(int)value + 0x20);
+    bool result = false;
+    int ptr = (int)((C_00166ce0*)(int)sub_0002AC90((unsigned int)value2))->sub_00166CE0();
+    if (ptr != 0) {
+        ptr = (int)((C_00124dc0*)(int)sub_00125220(ptr))->sub_00124DC0();
+        result = ptr != 0;
+        *(int*)((char*)(int)value + 0x58) = ptr;
+        if (result != 0) {
+            ptr = (int)((C_00104fd0*)(int)value)->sub_00104FD0();
+            *(unsigned char*)((char*)ptr + 0x572) = 1;
+        }
+    }
+    return result;
 }
 
 // ============================================================================
@@ -389,6 +423,149 @@ public:
 void AITask_SlowDownCarForCorpses::vfunc_41()
 {
     m_Field51 = m_Field4C->sub_0011E1B0() != 1;
+}
+
+// ============================================================================
+// [VERIFIED] AITask_SlowDownCarForCorpses::vfunc_37 (0x00129670, 86 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: Slow-down-for-corpses task: creates its driving action under a chosen heap, keeps a reference to it and starts it.
+// ============================================================================
+// bin: xb
+// va: 0x00129670
+// what: Slow-down-for-corpses task: creates its driving action under a chosen heap, keeps a reference to it and starts it.
+// how: lifted from the Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+struct VObject {
+    virtual void Unk_00();
+    virtual void Unk_01();
+    virtual void Unk_02();
+    virtual void Unk_03();
+    virtual void Unk_04();
+    virtual void Unk_05();
+    virtual void Unk_06();
+    virtual void Unk_07();
+    virtual void Unk_08();
+    virtual void Unk_09();
+    virtual void Unk_0A();
+    virtual void Unk_0B();
+    virtual void Unk_0C();
+    virtual void Unk_0D();
+    virtual void Unk_0E();
+    virtual void Unk_0F();
+    virtual void Unk_10();
+    virtual void Unk_11();
+    virtual void Unk_12();
+    virtual void Unk_13();
+    virtual void Unk_14();
+    virtual void Unk_15();
+    virtual void Unk_16();
+    virtual void Unk_17();
+    virtual void Unk_18();
+    virtual void Unk_19();
+    virtual void Unk_1A();
+    virtual void Unk_1B();
+    virtual void Unk_1C();
+    virtual void Unk_1D();
+    virtual void Unk_1E();
+    virtual void Unk_1F();
+    virtual void Unk_20();
+    virtual void Unk_21();
+    virtual void Unk_22();
+    virtual void Unk_23();
+    virtual void Unk_24();
+    virtual void Unk_25();
+    virtual void Unk_26();
+    virtual void Unk_27();
+    virtual void Unk_28();
+    virtual void Unk_29();
+    virtual void Unk_2A();
+    virtual void Unk_2B();
+    virtual void Unk_2C();
+    virtual void Unk_2D();
+    virtual void Unk_2E();
+    virtual void Unk_2F();
+    virtual int Unk_30(int);
+};
+struct VObject2 {
+    virtual void Unk_00();
+    virtual void Unk_01();
+};
+struct VObject3 {
+    virtual void Unk_00();
+    virtual void Unk_01();
+    virtual void Unk_02();
+    virtual void Unk_03();
+    virtual void Unk_04();
+    virtual void Unk_05();
+    virtual void Unk_06();
+    virtual void Unk_07();
+    virtual void Unk_08();
+    virtual void Unk_09();
+    virtual void Unk_0A();
+    virtual void Unk_0B();
+    virtual void Unk_0C();
+    virtual void Unk_0D();
+    virtual void Unk_0E();
+    virtual void Unk_0F();
+    virtual void Unk_10();
+    virtual void Unk_11();
+    virtual void Unk_12();
+    virtual void Unk_13();
+    virtual void Unk_14();
+    virtual void Unk_15();
+    virtual void Unk_16();
+    virtual void Unk_17();
+    virtual void Unk_18();
+    virtual void Unk_19();
+    virtual void Unk_1A();
+    virtual void Unk_1B();
+    virtual void Unk_1C();
+    virtual void Unk_1D();
+    virtual void Unk_1E();
+    virtual void Unk_1F();
+    virtual void Unk_20();
+    virtual void Unk_21();
+    virtual void Unk_22();
+    virtual void Unk_23();
+    virtual void Unk_24();
+    virtual void Unk_25();
+    virtual void Unk_26();
+    virtual void Unk_27();
+    virtual void Unk_28();
+    virtual void Unk_29();
+    virtual void Unk_2A();
+    virtual void Unk_2B();
+    virtual void Unk_2C();
+    virtual void Unk_2D();
+    virtual void Unk_2E();
+    virtual void Unk_2F();
+    virtual void Unk_30();
+    virtual int Unk_31();
+};
+
+extern "C" int DAT_0042B304;
+struct C_00026ec0 { void sub_00026EC0(unsigned int); };
+struct C_00026ee0 { void sub_00026EE0(); };
+struct C_00104fd0 { int sub_00104FD0(); };
+struct C_00106610 { void sub_00106610(); };
+
+extern "C" void __fastcall sub_00129670(char* value, int unused)
+{
+    int value3;
+    int value2 = DAT_0042B304;
+    ((C_00026ec0*)(int)&value3)->sub_00026EC0((unsigned int)value2);
+    int value4 = (int)((C_00104fd0*)(int)value)->sub_00104FD0() + 1304;
+    int value5 = ((VObject*)(int)value)->Unk_30(value4);
+    int ptr = (int)&value3;
+    *(int*)((char*)(int)value + 0x4c) = value5;
+    ((C_00026ee0*)ptr)->sub_00026EE0();
+    int ptr2 = *(int*)((char*)(int)value + 0x4c);
+    ((VObject2*)ptr2)->Unk_01();
+    ((C_00106610*)(int)value)->sub_00106610();
+    ((VObject3*)(int)value)->Unk_31();
+    *(unsigned char*)((char*)(int)value + 0x50) = 1;
+    return;
 }
 
 // ============================================================================

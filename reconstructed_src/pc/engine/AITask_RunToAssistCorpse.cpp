@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AITask_RunToAssistCorpse.cpp (4 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AITask_RunToAssistCorpse.cpp (5 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 4 of 9 functions matched (44.44%). NOT COMPLETE YET.
-// The 5 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 5 of 9 functions matched (55.56%). NOT COMPLETE YET.
+// The 4 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -155,6 +155,29 @@ bool AITask_RunToAssistCorpse::vfunc_44()
     t2 = sub_00530D60(sub_0050D6C0());
     m_Field60 = t2;
     return t2;
+}
+
+// ============================================================================
+// [VERIFIED] AITask_RunToAssistCorpse::vfunc_02 (0x00531410, 42 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as AITask_RunToAssistCorpse::vfunc_02 (Proto 0x00108F80), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: proto
+// va: 0x00531410
+// what: Copies the task's 20-byte target record into the given object and returns it.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+extern "C" int __fastcall sub_00531410(char* value, int unused, int obj)
+{
+    int ptr = *(int*)((char*)(int)value + 4) + 4;
+    *(int*)obj = *(int*)ptr;
+    *(int*)((char*)obj + 4) = *(int*)((char*)ptr + 4);
+    *(int*)((char*)obj + 8) = *(int*)((char*)ptr + 8);
+    *(int*)((char*)obj + 0xc) = *(int*)((char*)ptr + 0xc);
+    *(int*)((char*)obj + 0x10) = *(int*)((char*)ptr + 0x10);
+    return obj;
 }
 
 // ============================================================================

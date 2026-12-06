@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AITask_WatchDangerSource.cpp (7 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AITask_WatchDangerSource.cpp (9 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 7 of 11 functions matched (63.64%). NOT COMPLETE YET.
-// The 4 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 9 of 11 functions matched (81.82%). NOT COMPLETE YET.
+// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -164,6 +164,36 @@ int AITask_WatchDangerSource::vfunc_47()
 }
 
 // ============================================================================
+// [VERIFIED] AITask_WatchDangerSource::vfunc_48 (0x005349B0, 77 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as AITask_WatchDangerSource::vfunc_48 (0x001277D0), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: xb
+// va: 0x005349B0
+// what: Watch-danger-source task: builds the AI actions that make the character watch the danger and adds them to the given list.
+// how: lifted from the Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+extern "C" int __cdecl sub_00511610(...);
+struct C_005296a0 { int sub_005296A0(unsigned int, unsigned int, unsigned int); };
+struct C_00529710 { int sub_00529710(unsigned int); };
+struct C_00529be0 { int sub_00529BE0(unsigned int); };
+struct C_00529dd0 { int sub_00529DD0(unsigned int, unsigned int); };
+
+extern "C" void __fastcall sub_005349B0(char* value, int unused, int obj)
+{
+    int value2 = *(int*)((char*)(int)value + 0xe8);
+    int value3 = (int)((C_00529be0*)obj)->sub_00529BE0((unsigned int)(int)sub_00511610((unsigned int)value2, (unsigned int)1056964608));
+    int value4 = (int)value + 88;
+    int value5 = value3;
+    int value6 = (int)((C_00529dd0*)obj)->sub_00529DD0((unsigned int)value4, (unsigned int)0);
+    int value7 = (int)((C_00529710*)obj)->sub_00529710((unsigned int)value6);
+    ((C_005296a0*)obj)->sub_005296A0((unsigned int)value5, (unsigned int)value7, (unsigned int)2);
+    return;
+}
+
+// ============================================================================
 // [VERIFIED] AITask_WatchDangerSource::vfunc_00 (0x00534A00, 23 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -274,6 +304,50 @@ int AITask_WatchDangerSource::vfunc_50()
     r_eax = DAT_0080AC04;
     m_FieldCC = *(int*)(r_eax + 44);
     return r_eax;
+}
+
+// ============================================================================
+// [VERIFIED] AITask_WatchDangerSource::vfunc_49 (0x00535110, 129 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as AITask_WatchDangerSource::vfunc_49 (0x00127DC0), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: xb
+// va: 0x00535110
+// what: Watch-danger-source task: starts the task, records the danger source, the current time and details of the danger.
+// how: lifted from the Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+extern "C" int DAT_0080AC04;
+struct C_0050C1F0 { int sub_0050C1F0(); };
+struct C_0050c430 { int sub_0050C430(unsigned int); };
+extern "C" void __cdecl sub_00511EC0(...);
+
+extern "C" int __fastcall sub_00535110(char* value, int unused)
+{
+    int v_l20[5];
+    int value2;
+    if ((int)value != 0) {
+        value2 = (int)value + 84;
+    } else {
+        value2 = 0;
+    }
+    sub_00511EC0((unsigned int)value2);
+    int ptr = (int)value + 100;
+    *(int*)((char*)(int)value + 0xec) = (int)((C_0050C1F0*)ptr)->sub_0050C1F0();
+    int value3 = *(int*)((char*)DAT_0080AC04 + 0x2c);
+    int value4 = (int)&v_l20;
+    *(int*)((char*)(int)value + 0xc8) = value3;
+    int ptr2 = ptr;
+    *(int*)((char*)(int)value + 0xe4) = 0;
+    int ptr3 = (int)((C_0050c430*)ptr2)->sub_0050C430((unsigned int)value4);
+    *(int*)((char*)(int)value + 0xd0) = *(int*)ptr3;
+    *(int*)((char*)(int)value + 0xd4) = *(int*)((char*)ptr3 + 4);
+    *(int*)((char*)(int)value + 0xd8) = *(int*)((char*)ptr3 + 8);
+    *(int*)((char*)(int)value + 0xdc) = *(int*)((char*)ptr3 + 0xc);
+    int result = *(int*)((char*)ptr3 + 0x10);
+    *(int*)((char*)(int)value + 0xe0) = result;
+    return result;
 }
 
 // ============================================================================

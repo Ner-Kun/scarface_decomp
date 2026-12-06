@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — April 2006 prototype game.xbe, pure3d/SpriteMenuItem.cpp (3 verified)
+// SCARFACE: THE WORLD IS YOURS — April 2006 prototype game.xbe, pure3d/SpriteMenuItem.cpp (6 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 3 of 7 functions matched (42.86%). NOT COMPLETE YET.
-// The 4 still to do are listed in their place in Original_Binary_Order_Proto.cpp as "// [TODO] address name (size)"
+// PROGRESS: 6 of 7 functions matched (85.71%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_Proto.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -94,6 +94,97 @@ int SpriteMenuItem::vfunc_16()
 }
 
 } }
+
+// ============================================================================
+// [VERIFIED] pure3d::frontend::SpriteMenuItem::vfunc_20 (0x00249910, 63 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: Moves a sprite menu item to its next picture, wrapping around when that option is on.
+// ============================================================================
+// bin: proto
+// va: 0x00249910
+// what: Moves a sprite menu item to its next picture, wrapping around when that option is on.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+struct C_00208910 { int sub_00208910(unsigned int); };
+
+extern "C" void __fastcall sub_00249910(char* value, int unused)
+{
+    unsigned short value2;
+    unsigned char flag;
+    int value3;
+    int ptr = *(int*)((char*)(int)value + 0x34);
+    if (ptr != 0) {
+        value2 = *(unsigned short*)((char*)ptr + 0x88);
+        flag = *(unsigned char*)((char*)(int)value + 0x2d);
+        value3 = ((int)(short)(unsigned short)(value2 << 3) >> 3) + 1;
+        if ((flag & 4) != 0) {
+            value3 = value3 % *((char*)(int)value + 0x2c);
+        }
+        if (value3 < *((char*)(int)value + 0x2c)) {
+            value3 = (int)((C_00208910*)ptr)->sub_00208910((unsigned int)value3);
+        }
+    }
+    return;
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::frontend::SpriteMenuItem::vfunc_21 (0x00249950, 57 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: Moves a sprite menu item to its previous picture, wrapping around when that option is on.
+// ============================================================================
+// bin: proto
+// va: 0x00249950
+// what: Moves a sprite menu item to its previous picture, wrapping around when that option is on.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+struct C_00208910 { int sub_00208910(unsigned int); };
+
+extern "C" void __fastcall sub_00249950(char* value, int unused)
+{
+    unsigned short value2;
+    unsigned char flag;
+    int value3;
+    int ptr = *(int*)((char*)(int)value + 0x34);
+    if (ptr != 0) {
+        value2 = *(unsigned short*)((char*)ptr + 0x88);
+        flag = *(unsigned char*)((char*)(int)value + 0x2d);
+        value3 = ((int)(short)(unsigned short)(value2 << 3) >> 3) - 1;
+        if ((flag & 4) != 0) {
+            value3 = value3 % *((char*)(int)value + 0x2c);
+        }
+        if (value3 > 0) {
+            value3 = (int)((C_00208910*)ptr)->sub_00208910((unsigned int)value3);
+        }
+    }
+    return;
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::frontend::SpriteMenuItem::vfunc_14 (0x00249D40, 42 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: Stores the given index, or the entry count when the index is out of range, as the sprite menu item's current index; returns the entry count.
+// ============================================================================
+// bin: proto
+// va: 0x00249D40
+// what: Stores the given index, or the entry count when the index is out of range, as the sprite menu item's current index; returns the entry count.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+extern "C" int __fastcall sub_00249D40(char* value, int unused, int value2)
+{
+    int ptr = *(int*)((char*)(int)value + 0x34) + 52;
+    int result = (*(int*)((char*)ptr + 4) - *(int*)ptr) >> 2;
+    if (value2 > 0) {
+        if (value2 < result) {
+            *(unsigned char*)((char*)(int)value + 0x2c) = (unsigned char)value2;
+            return result;
+        }
+    }
+    *(unsigned char*)((char*)(int)value + 0x2c) = (unsigned char)result;
+    return result;
+}
 
 // ============================================================================
 // [VERIFIED] pure3d::frontend::SpriteMenuItem::vfunc_03 (0x00249DE0, 30 B)

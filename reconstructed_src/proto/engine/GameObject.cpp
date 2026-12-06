@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — April 2006 prototype game.xbe, engine/GameObject.cpp (8 verified)
+// SCARFACE: THE WORLD IS YOURS — April 2006 prototype game.xbe, engine/GameObject.cpp (9 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 8 of 11 functions matched (72.73%). NOT COMPLETE YET.
-// The 3 still to do are listed in their place in Original_Binary_Order_Proto.cpp as "// [TODO] address name (size)"
+// PROGRESS: 9 of 11 functions matched (81.82%). NOT COMPLETE YET.
+// The 2 still to do are listed in their place in Original_Binary_Order_Proto.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -233,6 +233,27 @@ int GameObject::vfunc_27(int a1)
     t1 = *(int*)(a1 + 8);
     m_Field68 = *(int*)(a1 + 8);
     return t1;
+}
+
+// ============================================================================
+// [VERIFIED] GameObject::vfunc_30 (0x00026F40, 36 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: Sets the game object's 4x4 transform and stores its heading angle worked out from the matrix.
+// ============================================================================
+// bin: proto
+// va: 0x00026F40
+// what: Sets the game object's 4x4 transform and stores its heading angle worked out from the matrix.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+#include <string.h>
+#include <math.h>
+
+extern "C" int __fastcall sub_00026F40(char* value, int unused, int obj)
+{
+    memcpy((void*)((int)value + 48), (void*)obj, (unsigned int)64);
+    *(float*)((char*)(int)value + 0x70) = (float)(double)atan2((double)*(float*)((char*)obj + 4), (double)*(float*)((char*)obj + 0x14));
+    return (int)value;
 }
 
 // ============================================================================

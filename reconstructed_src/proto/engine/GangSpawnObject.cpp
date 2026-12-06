@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — April 2006 prototype game.xbe, engine/GangSpawnObject.cpp (6 verified)
+// SCARFACE: THE WORLD IS YOURS — April 2006 prototype game.xbe, engine/GangSpawnObject.cpp (7 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 6 of 8 functions matched (75.00%). NOT COMPLETE YET.
-// The 2 still to do are listed in their place in Original_Binary_Order_Proto.cpp as "// [TODO] address name (size)"
+// PROGRESS: 7 of 8 functions matched (87.50%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_Proto.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -247,6 +247,56 @@ int GangSpawnObject::vfunc_39(int a1, int a2)
         r_eax = ((Object*)r_ecx)->sub_0023E120(0);
     }
     return r_eax;
+}
+
+// ============================================================================
+// [VERIFIED] GangSpawnObject::vfunc_40 (0x001A7CE0, 101 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: Returns true when any enabled entry in the gang spawn's two lists points to an object whose ready flag is set.
+// ============================================================================
+// bin: proto
+// va: 0x001A7CE0
+// what: Returns true when any enabled entry in the gang spawn's two lists points to an object whose ready flag is set.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+extern "C" bool __fastcall sub_001A7CE0(char* value, int unused)
+{
+    unsigned char flag;
+    int index2;
+    int cursor2;
+    bool result = false;
+    int index = 0;
+    int cursor = (int)value + 124;
+    do {
+        flag = *(unsigned char*)((char*)(int)value + index + 133);
+        if (flag != 0) {
+            flag = *(unsigned char*)((char*)*(int*)cursor + 0x14);
+            result = flag != 0;
+            if (result != 0) {
+                return result;
+            }
+        }
+        ++index;
+        cursor += 4;
+    } while (index < 2);
+    if (result == 0) {
+        index2 = 0;
+        cursor2 = (int)value + 144;
+        do {
+            flag = *(unsigned char*)((char*)(int)value + index2 + 148);
+            if (flag != 0) {
+                flag = *(unsigned char*)((char*)*(int*)cursor2 + 0x14);
+                result = flag != 0;
+                if (result != 0) {
+                    break;
+                }
+            }
+            ++index2;
+            cursor2 += 4;
+        } while (index2 < 1);
+    }
+    return result;
 }
 
 // ============================================================================

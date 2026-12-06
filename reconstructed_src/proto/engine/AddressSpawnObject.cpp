@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — April 2006 prototype game.xbe, engine/AddressSpawnObject.cpp (6 verified)
+// SCARFACE: THE WORLD IS YOURS — April 2006 prototype game.xbe, engine/AddressSpawnObject.cpp (7 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 6 of 17 functions matched (35.29%). NOT COMPLETE YET.
-// The 11 still to do are listed in their place in Original_Binary_Order_Proto.cpp as "// [TODO] address name (size)"
+// PROGRESS: 7 of 17 functions matched (41.18%). NOT COMPLETE YET.
+// The 10 still to do are listed in their place in Original_Binary_Order_Proto.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -61,6 +61,31 @@ AddressSpawnObject* AddressSpawnObject::vfunc_01(int a1)
         sub_00025160((int)this);
     }
     return this;
+}
+
+// ============================================================================
+// [VERIFIED] AddressSpawnObject::vfunc_47 (0x001A0B70, 55 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4 /arch:SSE
+// What it does: Returns true when the spawn point's distance value is negative or beyond its squared range, or when its count is above zero.
+// ============================================================================
+// bin: proto
+// va: 0x001A0B70
+// what: Returns true when the spawn point's distance value is negative or beyond its squared range, or when its count is above zero.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+extern "C" int __fastcall sub_001A0B70(char* value, int unused)
+{
+    float f;
+    if (!((float)0 > *(float*)((char*)(int)value + 0xd0))) {
+        f = *(float*)((char*)(int)value + 0xd0);
+        if (!(f * f > *(float*)((char*)(int)value + 0x20c))) {
+            if (*(int*)((char*)(int)value + 0xe8) <= 0) {
+                return 0;
+            }
+        }
+    }
+    return 1;
 }
 
 // ============================================================================

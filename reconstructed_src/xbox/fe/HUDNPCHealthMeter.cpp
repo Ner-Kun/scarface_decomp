@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail Xbox default.xbe, fe/HUDNPCHealthMeter.cpp (2 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail Xbox default.xbe, fe/HUDNPCHealthMeter.cpp (4 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 2 of 8 functions matched (25.00%). NOT COMPLETE YET.
-// The 6 still to do are listed in their place in Original_Binary_Order_Xbox.cpp as "// [TODO] address name (size)"
+// PROGRESS: 4 of 8 functions matched (50.00%). NOT COMPLETE YET.
+// The 4 still to do are listed in their place in Original_Binary_Order_Xbox.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -164,6 +164,59 @@ void HUDNPCHealthMeter::vfunc_59()
     ((Object*)r_edi)->vfunc_11(m_Field8C, m_Field90, m_Field94);
     ((Object*)r_edi)->vfunc_10(m_Field88);
     m_Field68 = r_edi;
+}
+
+// ============================================================================
+// [VERIFIED] HUDNPCHealthMeter::vfunc_52 (0x00199C60, 53 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4 /arch:SSE
+// ============================================================================
+// Same machine code as HUDNPCHealthMeter::vfunc_42 (0x00199CA0), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: xb
+// va: 0x00199C60
+// what: Returns true when the base HUD check passes and the value read from its linked object is not below a set threshold.
+// how: lifted from the Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+extern "C" float DAT_0039D584;
+extern "C" int __stdcall sub_000EB680(unsigned int, unsigned int);
+struct C_000eb6a0 { double sub_000EB6A0(); };
+struct C_001934b0 { int sub_001934B0(); };
+
+extern "C" bool __fastcall sub_00199C60(char* value, int unused)
+{
+    if ((unsigned char)(int)((C_001934b0*)(int)value)->sub_001934B0() != 0) {
+        if (!(DAT_0039D584 > (float)(double)((C_000eb6a0*)(int)sub_000EB680(*(int*)((char*)(int)value + 0x84), 0))->sub_000EB6A0())) {
+            return (bool)true;
+        }
+    }
+    return (bool)false;
+}
+
+// ============================================================================
+// [VERIFIED] HUDNPCHealthMeter::vfunc_42 (0x00199CA0, 53 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4 /arch:SSE
+// What it does: Returns true when the base HUD check passes and the value read from its linked object is not below a set threshold.
+// ============================================================================
+// bin: xb
+// va: 0x00199CA0
+// what: Returns true when the base HUD check passes and the value read from its linked object is not below a set threshold.
+// how: lifted from the Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+extern "C" float DAT_0039D584;
+extern "C" int __stdcall sub_000EB680(unsigned int, unsigned int);
+struct C_000eb6a0 { double sub_000EB6A0(); };
+struct C_00193a30 { int sub_00193A30(); };
+
+extern "C" bool __fastcall sub_00199CA0(char* value, int unused)
+{
+    if ((unsigned char)(int)((C_00193a30*)(int)value)->sub_00193A30() != 0) {
+        if (!(DAT_0039D584 > (float)(double)((C_000eb6a0*)(int)sub_000EB680(*(int*)((char*)(int)value + 0x84), 0))->sub_000EB6A0())) {
+            return (bool)true;
+        }
+    }
+    return (bool)false;
 }
 
 // ============================================================================

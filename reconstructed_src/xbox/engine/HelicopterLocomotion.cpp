@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail Xbox default.xbe, engine/HelicopterLocomotion.cpp (4 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail Xbox default.xbe, engine/HelicopterLocomotion.cpp (5 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 4 of 5 functions matched (80.00%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_Xbox.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 5 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -136,5 +134,44 @@ HelicopterLocomotion* HelicopterLocomotion::vfunc_00(int a1)
         sub_00027600((int)this);
     }
     return this;
+}
+
+// ============================================================================
+// [VERIFIED] HelicopterLocomotion::vfunc_01 (0x000A5620, 80 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4 /arch:SSE
+// ============================================================================
+// Same machine code as HelicopterLocomotion::vfunc_01 (Proto 0x000997E0), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: proto
+// va: 0x000A5620
+// what: Updates the helicopter's movement each frame when it has what it needs and is not stopped, then runs the general vehicle update.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+extern "C" float DAT_003A48F0;
+struct C_000a4e20 { void sub_000A4E20(unsigned int); };
+struct C_000A4F50 { void sub_000A4F50(unsigned int, unsigned int); };
+struct C_000b1cb0 { int sub_000B1CB0(unsigned int); };
+
+extern "C" void __fastcall sub_000A5620(char* value, int unused, int obj)
+{
+    int ptr;
+    int value2;
+    if (!(DAT_003A48F0 > *(float*)((char*)obj + 0xc))) {
+        ptr = *(int*)((char*)(int)value + 4);
+        if (ptr != 0) {
+            if (*(int*)((char*)(int)value + 8) != 0) {
+                value2 = *(int*)((char*)ptr + 0x28);
+                if (value2 != 0) {
+                    if (*(unsigned char*)((char*)ptr + 0x30) == 0) {
+                        ((C_000A4F50*)(int)value)->sub_000A4F50((unsigned int)obj, (unsigned int)value2);
+                        ((C_000a4e20*)(int)value)->sub_000A4E20((unsigned int)obj);
+                        ptr = (int)((C_000b1cb0*)(int)value)->sub_000B1CB0((unsigned int)obj);
+                    }
+                }
+            }
+        }
+    }
+    return;
 }
 

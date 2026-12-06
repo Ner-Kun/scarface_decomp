@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AITask_SharkInteractWithSwimmer.cpp (8 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AITask_SharkInteractWithSwimmer.cpp (9 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 8 of 11 functions matched (72.73%). NOT COMPLETE YET.
-// The 3 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 9 of 11 functions matched (81.82%). NOT COMPLETE YET.
+// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -233,6 +233,32 @@ void Class_00512AD0::sub_00512AD0(int* first, int* second)
 {
     *first = 0x41200000;
     *second = 0x40A00000;
+}
+
+// ============================================================================
+// [VERIFIED] AITask_SharkInteractWithSwimmer::vfunc_48 (0x005131F0, 28 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as AITask_SharkInteractWithSwimmer::vfunc_48 (0x0010A750), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: xb
+// va: 0x005131F0
+// what: Shark task: runs one of two steps depending on whether its timer at +0x64 says it is done.
+// how: lifted from the Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+struct C_00401220 { int sub_00401220(); };
+struct C_00512ef0 { void sub_00512EF0(); };
+struct C_00513000 { void sub_00513000(); };
+
+extern "C" void __fastcall sub_005131F0(char* value, int unused)
+{
+    if ((unsigned char)(int)((C_00401220*)((int)value + 100))->sub_00401220() != 0) {
+        ((C_00513000*)(int)value)->sub_00513000();
+        return;
+    }
+    ((C_00512ef0*)(int)value)->sub_00512EF0();
+    return;
 }
 
 // ============================================================================

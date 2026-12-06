@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/UpperBodyAnimStateCondition.cpp (11 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/UpperBodyAnimStateCondition.cpp (13 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 11 of 15 functions matched (73.33%). NOT COMPLETE YET.
-// The 4 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 13 of 15 functions matched (86.67%). NOT COMPLETE YET.
+// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -237,6 +237,66 @@ int Condition::vfunc_07()
 }
 
 // ============================================================================
+// [VERIFIED] UpperBodyAnimStateCondition::vfunc_09 (0x00643410, 51 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as Condition::vfunc_09 (Proto 0x001F7770), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: proto
+// va: 0x00643410
+// what: Passes the condition and a value to each of its child objects in turn; always returns true.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052); calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+struct il2c_gm0 { int m(unsigned int); };
+typedef int (il2c_gm0::*il2c_gp0)(unsigned int);
+struct il2c_vc1 {
+    virtual void s0();
+    virtual void s1();
+    virtual void s2(int, int);
+};
+struct il2c_vc2 {
+    virtual void s0();
+    virtual void s1();
+    virtual void s2();
+    virtual void s3();
+    virtual void s4();
+    virtual void s5();
+    virtual void s6();
+    virtual void s7();
+    virtual int s8(int);
+};
+
+
+extern "C" bool __fastcall sub_00643410(char* self, int edx_unused, int a4)
+{
+    int t1003;
+    int t1004;
+    int t1005;
+    int t1006;
+    int t1010;
+    int t1012;
+    int t1017;
+    bool t1022;
+    t1003 = (int)((int)(self));
+    t1004 = (int)(*(int*)((char*)(t1003)));
+    t1005 = (int)((int)0);
+    t1006 = (int)(((il2c_gm0*)((int)(self)))->*(*(il2c_gp0*)&(*(int*)((char*)(t1004) + 32))))((unsigned int)(t1005));
+    if (t1006 != (int)0) {
+        t1010 = (int)((int)(a4));
+        do {
+            t1012 = (int)(t1006);
+            ((il2c_vc1*)(t1012))->s2((int)(t1003), (int)(t1010));
+            t1005 = (int)(t1005 + (int)1);
+            t1017 = (int)(t1003);
+            t1006 = (int)((il2c_vc2*)(t1017))->s8((int)(t1005));
+        } while (t1006 != (int)0);
+    }
+    t1022 = true;
+    return (bool)(t1022);
+}
+
+// ============================================================================
 // [VERIFIED] UpperBodyAnimStateCondition::vfunc_10 (0x00643450, 65 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -289,6 +349,107 @@ bool UpperBodyAnimStateCondition::vfunc_10(int a1)
         } while (r_edi >= 0);
     }
     return true;
+}
+
+// ============================================================================
+// [VERIFIED] UpperBodyAnimStateCondition::vfunc_12 (0x00643550, 79 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as Condition::vfunc_12 (Proto 0x001F78B0), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: proto
+// va: 0x00643550
+// what: Runs a setup call, passes the value to each child condition and runs a finishing call, bracketed by two calls on the given object.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052); calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+struct il2c_gm0 { void m(unsigned int); };
+typedef void (il2c_gm0::*il2c_gp0)(unsigned int);
+struct il2c_vc1 {
+    virtual void s0();
+    virtual void s1();
+    virtual void s2();
+    virtual void s3();
+    virtual void s4();
+    virtual void s5();
+    virtual void s6();
+    virtual void s7();
+    virtual int s8(int);
+};
+struct il2c_vc2 {
+    virtual void s0();
+    virtual void s1();
+    virtual void s2();
+    virtual void s3();
+    virtual void s4(int, int);
+};
+struct il2c_vc3 {
+    virtual void s0();
+    virtual void s1();
+    virtual void s2();
+    virtual void s3();
+    virtual void s4();
+    virtual void s5();
+    virtual void s6();
+    virtual void s7();
+    virtual int s8(int);
+};
+struct il2c_vc4 {
+    virtual void s0();
+    virtual void s1();
+    virtual void s2();
+    virtual void s3();
+    virtual void s4();
+    virtual void s5();
+    virtual void s6();
+    virtual void s7();
+    virtual void s8();
+    virtual void s9();
+    virtual void s10();
+    virtual void s11();
+    virtual void s12();
+    virtual void s13();
+    virtual void s14(int);
+};
+
+struct C_00646620 { int sub_00646620(); };
+
+extern "C" void __fastcall sub_00643550(char* self, int edx_unused, int a4)
+{
+    int t1001;
+    int t1005;
+    int t1006;
+    int t1010;
+    int t1015;
+    int t1016;
+    int t1017;
+    int t1021;
+    int t1026;
+    int t1030;
+    int t1034;
+    t1001 = (int)((int)(a4));
+    t1005 = (int)((int)(self));
+    t1006 = (int)(*(int*)((char*)(t1005)));
+    (((il2c_gm0*)((int)(self)))->*(*(il2c_gp0*)&(*(int*)((char*)(t1006) + 52))))((unsigned int)(t1001));
+    t1010 = (int)(t1001);
+    ((C_00646620*)(t1010))->sub_00646620();
+    t1015 = (int)((int)0);
+    t1016 = (int)(t1005);
+    t1017 = (int)((il2c_vc1*)(t1016))->s8((int)(t1015));
+    if (t1017 != (int)0) {
+        do {
+            t1021 = (int)(t1017);
+            ((il2c_vc2*)(t1021))->s4((int)(t1005), (int)(t1001));
+            t1015 = (int)(t1015 + (int)1);
+            t1026 = (int)(t1005);
+            t1017 = (int)((il2c_vc3*)(t1026))->s8((int)(t1015));
+        } while (t1017 != (int)0);
+    }
+    t1030 = (int)(t1005);
+    ((il2c_vc4*)(t1030))->s14((int)(t1001));
+    t1034 = (int)(t1001);
+    ((C_00646620*)(t1034))->sub_00646620();
+    return;
 }
 
 // ============================================================================

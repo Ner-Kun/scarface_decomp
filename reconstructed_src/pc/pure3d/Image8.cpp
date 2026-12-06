@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/Image8.cpp (8 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/Image8.cpp (9 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 8 of 13 functions matched (61.54%). NOT COMPLETE YET.
-// The 5 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 9 of 13 functions matched (69.23%). NOT COMPLETE YET.
+// The 4 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -142,6 +142,31 @@ void Image8::SetImage(int width, int height, unsigned char* pixels)
     memcpy(m_Field20, pixels, width * height);
 }
 
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::Image8::vfunc_07 (0x0068BD80, 49 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as pure3d::Image8::vfunc_07 (Proto 0x0021C780), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: proto
+// va: 0x0068BD80
+// what: Sets an 8-bit image's width and height and replaces its pixel buffer with a new one of one byte per pixel.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+extern "C" int __cdecl sub_0043CE00(...);
+extern "C" void __cdecl sub_0043CE70(...);
+
+extern "C" void __fastcall sub_0068BD80(char* value, int unused, int value2, int value3)
+{
+    int value4 = *(int*)((char*)(int)value + 0x20);
+    *(int*)((char*)(int)value + 0xc) = value2;
+    *(int*)((char*)(int)value + 0x10) = value3;
+    sub_0043CE70((unsigned int)value4);
+    *(int*)((char*)(int)value + 0x20) = (int)sub_0043CE00((unsigned int)(*(int*)((char*)(int)value + 0x10) * *(int*)((char*)(int)value + 0xc)));
+    return;
 }
 
 // ============================================================================

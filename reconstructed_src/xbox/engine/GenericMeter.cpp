@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail Xbox default.xbe, engine/GenericMeter.cpp (3 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail Xbox default.xbe, engine/GenericMeter.cpp (4 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 3 of 5 functions matched (60.00%). NOT COMPLETE YET.
-// The 2 still to do are listed in their place in Original_Binary_Order_Xbox.cpp as "// [TODO] address name (size)"
+// PROGRESS: 4 of 5 functions matched (80.00%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_Xbox.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -32,6 +32,31 @@ public:
 float GenericMeter::vfunc_03()
 {
     return m_Field04;
+}
+
+// ============================================================================
+// [VERIFIED] GenericMeter::vfunc_04 (0x0018EEA0, 31 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4 /arch:SSE
+// ============================================================================
+// Same machine code as GenericMeter::vfunc_04 (Proto 0x0016B500), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: proto
+// va: 0x0018EEA0
+// what: Sets the meter's value, replacing anything below zero with a default value.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+extern "C" float DAT_0039D584;
+extern "C" float DAT_0039D664;
+
+extern "C" void __fastcall sub_0018EEA0(char* value, int unused, float x)
+{
+    float f = x;
+    if (!(f >= DAT_0039D584)) {
+        f = DAT_0039D664;
+    }
+    *(float*)((char*)(int)value + 8) = f;
+    return;
 }
 
 // ============================================================================

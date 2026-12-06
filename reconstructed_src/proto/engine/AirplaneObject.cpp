@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — April 2006 prototype game.xbe, engine/AirplaneObject.cpp (13 verified)
+// SCARFACE: THE WORLD IS YOURS — April 2006 prototype game.xbe, engine/AirplaneObject.cpp (16 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 13 of 30 functions matched (43.33%). NOT COMPLETE YET.
-// The 17 still to do are listed in their place in Original_Binary_Order_Proto.cpp as "// [TODO] address name (size)"
+// PROGRESS: 16 of 30 functions matched (53.33%). NOT COMPLETE YET.
+// The 14 still to do are listed in their place in Original_Binary_Order_Proto.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -280,6 +280,60 @@ void AirplaneObject::vfunc_05(int a1)
 }
 
 // ============================================================================
+// [VERIFIED] AirplaneObject::vfunc_35 (0x001DBA70, 32 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: Returns a value from the airplane's linked object, or zero when there is none.
+// ============================================================================
+// bin: proto
+// va: 0x001DBA70
+// what: Returns a value from the airplane's linked object, or zero when there is none.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+extern "C" int __fastcall sub_001DBA70(char* value, int unused)
+{
+    int ptr;
+    int ptr2;
+    if (*(int*)((char*)(int)value + 0xa4) != 0) {
+        ptr = *(int*)((char*)(int)value + 0xbc);
+        if (ptr != 0) {
+            ptr2 = ptr + 72;
+            if (ptr2 != 0) {
+                return *(int*)((char*)ptr2 + 0x14);
+            }
+        }
+    }
+    return 0;
+}
+
+// ============================================================================
+// [VERIFIED] AirplaneObject::vfunc_36 (0x001DBA90, 32 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: Returns another value from the airplane's linked object, or zero when there is none.
+// ============================================================================
+// bin: proto
+// va: 0x001DBA90
+// what: Returns another value from the airplane's linked object, or zero when there is none.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+extern "C" int __fastcall sub_001DBA90(char* value, int unused)
+{
+    int ptr;
+    int ptr2;
+    if (*(int*)((char*)(int)value + 0xa4) != 0) {
+        ptr = *(int*)((char*)(int)value + 0xbc);
+        if (ptr != 0) {
+            ptr2 = ptr + 72;
+            if (ptr2 != 0) {
+                return *(int*)((char*)ptr2 + 0x20);
+            }
+        }
+    }
+    return 0;
+}
+
+// ============================================================================
 // [VERIFIED] AirplaneObject::vfunc_15 (0x001DC9E0, 54 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -378,6 +432,38 @@ void AirplaneObject::vfunc_15()
         ((Object*)sub_00027990())->vfunc_38((int)this, *(int*)(m_FieldBC + 1564));
     }
     vfunc_31(0);
+}
+
+// ============================================================================
+// [VERIFIED] AirplaneObject::vfunc_43 (0x001DCB90, 52 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: Passes the first value of the given object to a method of the airplane's linked object.
+// ============================================================================
+// bin: proto
+// va: 0x001DCB90
+// what: Passes the first value of the given object to a method of the airplane's linked object.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+struct C_000a1e30 { void sub_000A1E30(unsigned int); };
+
+extern "C" void __fastcall sub_001DCB90(char* value, int unused, int obj)
+{
+    int ptr2;
+    int ptr3;
+    int ptr = *(int*)*(int*)((char*)obj + 0x24);
+    if (*(int*)((char*)(int)value + 0xa4) != 0) {
+        ptr2 = *(int*)((char*)(int)value + 0xbc);
+        if (ptr2 != 0) {
+            ptr3 = ptr2 + 72;
+            obj = ptr;
+            ((C_000a1e30*)ptr3)->sub_000A1E30((unsigned int)obj);
+            return;
+        }
+    }
+    obj = ptr;
+    ((C_000a1e30*)0)->sub_000A1E30((unsigned int)obj);
+    return;
 }
 
 // ============================================================================

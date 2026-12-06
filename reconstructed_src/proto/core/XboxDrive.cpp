@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — April 2006 prototype game.xbe, core/XboxDrive.cpp (13 verified)
+// SCARFACE: THE WORLD IS YOURS — April 2006 prototype game.xbe, core/XboxDrive.cpp (16 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 13 of 20 functions matched (65.00%). NOT COMPLETE YET.
-// The 7 still to do are listed in their place in Original_Binary_Order_Proto.cpp as "// [TODO] address name (size)"
+// PROGRESS: 16 of 20 functions matched (80.00%). NOT COMPLETE YET.
+// The 4 still to do are listed in their place in Original_Binary_Order_Proto.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -449,6 +449,90 @@ L_50:
     return 0;
 }
 
+}
+
+// ============================================================================
+// [VERIFIED] core::XboxDrive::vfunc_17 (0x00283140, 106 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: Creates the given directory on the Xbox drive; returns 1 on success, otherwise records the error and returns 0.
+// ============================================================================
+// bin: proto
+// va: 0x00283140
+// what: Creates the given directory on the Xbox drive; returns 1 on success, otherwise records the error and returns 0.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+extern "C" int __cdecl sub_001F23D4(...);
+struct C_00282910 { void sub_00282910(unsigned int, unsigned int, unsigned int); };
+struct C_002829b0 { int sub_002829B0(unsigned int); };
+extern "C" int __stdcall sub_002D7CBA(unsigned int, unsigned int);
+
+extern "C" int __fastcall sub_00283140(char* value, int unused, int value2)
+{
+    int v_l260[65];
+    ((C_00282910*)(int)value)->sub_00282910((unsigned int)value2, (unsigned int)(int)&v_l260, (unsigned int)257);
+    if ((int)sub_002D7CBA((int)&v_l260, 0) != 0) {
+        *(int*)((char*)(int)value + 0xd0) = 0;
+        return 1;
+    }
+    *(int*)((char*)(int)value + 0xd0) = (int)((C_002829b0*)(int)value)->sub_002829B0((unsigned int)(int)sub_001F23D4());
+    return 0;
+}
+
+// ============================================================================
+// [VERIFIED] core::XboxDrive::vfunc_18 (0x002831B0, 104 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: Runs a system file operation on the given path after converting it to an Xbox path; returns 1 on success or records the error and returns 0.
+// ============================================================================
+// bin: proto
+// va: 0x002831B0
+// what: Runs a system file operation on the given path after converting it to an Xbox path; returns 1 on success or records the error and returns 0.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+extern "C" int __cdecl sub_001F23D4(...);
+struct C_00282910 { void sub_00282910(unsigned int, unsigned int, unsigned int); };
+struct C_002829b0 { int sub_002829B0(unsigned int); };
+extern "C" int __stdcall sub_002D7D26(unsigned int);
+
+extern "C" int __fastcall sub_002831B0(char* value, int unused, int value2)
+{
+    int v_l260[65];
+    ((C_00282910*)(int)value)->sub_00282910((unsigned int)value2, (unsigned int)(int)&v_l260, (unsigned int)257);
+    if ((int)sub_002D7D26((int)&v_l260) != 0) {
+        *(int*)((char*)(int)value + 0xd0) = 0;
+        return 1;
+    }
+    *(int*)((char*)(int)value + 0xd0) = (int)((C_002829b0*)(int)value)->sub_002829B0((unsigned int)(int)sub_001F23D4());
+    return 0;
+}
+
+// ============================================================================
+// [VERIFIED] core::XboxDrive::vfunc_19 (0x00283220, 104 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: Deletes the given file on the Xbox drive; returns 1 on success, otherwise records the error and returns 0.
+// ============================================================================
+// bin: proto
+// va: 0x00283220
+// what: Deletes the given file on the Xbox drive; returns 1 on success, otherwise records the error and returns 0.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+extern "C" int __cdecl sub_001F23D4(...);
+extern "C" int __stdcall sub_001F7261(unsigned int);
+struct C_00282910 { void sub_00282910(unsigned int, unsigned int, unsigned int); };
+struct C_002829b0 { int sub_002829B0(unsigned int); };
+
+extern "C" int __fastcall sub_00283220(char* value, int unused, int value2)
+{
+    int v_l260[65];
+    ((C_00282910*)(int)value)->sub_00282910((unsigned int)value2, (unsigned int)(int)&v_l260, (unsigned int)257);
+    if ((int)sub_001F7261((int)&v_l260) != 0) {
+        *(int*)((char*)(int)value + 0xd0) = 0;
+        return 1;
+    }
+    *(int*)((char*)(int)value + 0xd0) = (int)((C_002829b0*)(int)value)->sub_002829B0((unsigned int)(int)sub_001F23D4());
+    return 0;
 }
 
 // ============================================================================

@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — April 2006 prototype game.xbe, core/MultiController.cpp (12 verified)
+// SCARFACE: THE WORLD IS YOURS — April 2006 prototype game.xbe, core/MultiController.cpp (13 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 12 of 17 functions matched (70.59%). NOT COMPLETE YET.
-// The 5 still to do are listed in their place in Original_Binary_Order_Proto.cpp as "// [TODO] address name (size)"
+// PROGRESS: 13 of 17 functions matched (76.47%). NOT COMPLETE YET.
+// The 4 still to do are listed in their place in Original_Binary_Order_Proto.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -184,6 +184,63 @@ int MultiController::vfunc_17(int a1, int a2)
     return a1;
 }
 
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::MultiController::vfunc_20 (0x002240C0, 59 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: Sets the animation controller's mode and, when it changes, refreshes its frame and whether it is playing.
+// ============================================================================
+// bin: proto
+// va: 0x002240C0
+// what: Sets the animation controller's mode and, when it changes, refreshes its frame and whether it is playing.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+struct VObject {
+    virtual void Unk_00();
+    virtual void Unk_01();
+    virtual void Unk_02();
+    virtual void Unk_03();
+    virtual void Unk_04();
+    virtual void Unk_05();
+    virtual void Unk_06();
+    virtual void Unk_07();
+    virtual void Unk_08();
+    virtual void Unk_09();
+    virtual void Unk_0A();
+    virtual void Unk_0B();
+    virtual void Unk_0C();
+    virtual void Unk_0D();
+    virtual void Unk_0E();
+    virtual void Unk_0F();
+    virtual void Unk_10();
+    virtual void Unk_11();
+    virtual void Unk_12();
+    virtual void Unk_13();
+    virtual void Unk_14();
+    virtual void Unk_15();
+    virtual double Unk_16();
+};
+
+extern "C" int __fastcall sub_002240C0(char* value, int unused, int value2)
+{
+    int value3;
+    int result = value2;
+    if (*(int*)((char*)(int)value + 0x30) != result) {
+        *(int*)((char*)(int)value + 0x30) = result;
+        *(float*)((char*)(int)value + 0x2c) = (float)((VObject*)(int)value)->Unk_16();
+        value3 = *(int*)((char*)(int)value + 0x34);
+        if (value3 != 3) {
+            if (value3 != 5) {
+                *(unsigned char*)((char*)(int)value + 0x38) = 1;
+                return 1;
+            }
+        }
+        result = 0;
+        *(unsigned char*)((char*)(int)value + 0x38) = (unsigned char)result;
+    }
+    return result;
 }
 
 // ============================================================================

@@ -1,8 +1,8 @@
 // ============================================================================
 // SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, every function in address order
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 12,843 of 23,866 functions matched (53.81%). NOT COMPLETE YET.
-// The 11,023 still to do are listed in their place below as "// [TODO] address name (size)"
+// PROGRESS: 13,149 of 23,866 functions matched (55.10%). NOT COMPLETE YET.
+// The 10,717 still to do are listed in their place below as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -2721,8 +2721,89 @@ int Class_00402E40::sub_00402E40(int a1)
 // [TODO] 0x00402F30 sub_00402F30 (67 B)
 // [TODO] 0x00402F80 sub_00402F80 (238 B)
 // [TODO] 0x00403070 sub_00403070 (150 B)
-// [TODO] 0x00403110 sub_00403110 (132 B)
-// [TODO] 0x004031A0 sub_004031A0 (74 B)
+// ============================================================================
+// [VERIFIED] sub_00403110 (0x00403110, 132 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_000D0230 (0x000D0230), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: xb
+// va: 0x00403110
+// what: When the object has an active id, releases its linked items and parts, clears the id, and sets it to -1.
+// how: lifted from the Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+extern "C" void __cdecl sub_00462170(...);
+extern "C" void __cdecl sub_004621A0(...);
+struct C_00401eb0 { int sub_00401EB0(unsigned int, unsigned int); };
+struct C_00409090 { void sub_00409090(unsigned int); };
+
+extern "C" void __fastcall sub_00403110(char* value, int unused)
+{
+    int value2;
+    int value3;
+    int value4;
+    int ptr;
+    if (*(int*)((char*)(int)value + 0xa0) != -1) {
+        value2 = *(int*)((char*)(int)value + 0xac);
+        if (value2 != 0) {
+            sub_004621A0((unsigned int)value2);
+            sub_00462170((unsigned int)*(int*)((char*)(int)value + 0xac), (unsigned int)0);
+        }
+        value3 = *(int*)((char*)(int)value + 0xb4);
+        if (value3 != 0) {
+            sub_00462170((unsigned int)value3, (unsigned int)0);
+        }
+        value4 = *(int*)((char*)(int)value + 0xb0);
+        if (value4 != 0) {
+            sub_00462170((unsigned int)value4, (unsigned int)0);
+        }
+        ptr = *(int*)((char*)(int)value + 0x180);
+        if (ptr != 0) {
+            ((C_00409090*)ptr)->sub_00409090((unsigned int)0);
+        }
+        ((C_00401eb0*)(int)value)->sub_00401EB0((unsigned int)*(int*)((char*)(int)value + 0xa0), (unsigned int)1);
+        *(int*)((char*)(int)value + 0xa0) = -1;
+    }
+    return;
+}
+
+// ============================================================================
+// [VERIFIED] sub_004031A0 (0x004031A0, 74 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_000D0300 (0x000D0300), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: xb
+// va: 0x004031A0
+// what: When its linked object reports at least a set threshold (1000 when none), stops the object at +0x17C and passes the value on; returns whether it did.
+// how: lifted from the Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+extern "C" int DAT_007CF5B0;
+struct C_00435340 { void sub_00435340(); };
+struct C_0040b1d0 { int sub_0040B1D0(); };
+struct C_0040b7e0 { int sub_0040B7E0(unsigned int); };
+
+extern "C" bool __fastcall sub_004031A0(char* value, int unused, int value2)
+{
+    int ptr2;
+    int ptr = *(int*)((char*)(int)value + 0x178);
+    int value3 = 1000;
+    if (ptr != 0) {
+        value3 = (int)((C_0040b1d0*)ptr)->sub_0040B1D0();
+    }
+    if (value3 >= DAT_007CF5B0) {
+        ptr2 = *(int*)((char*)(int)value + 0x17c);
+        if (ptr2 != 0) {
+            ((C_00435340*)ptr2)->sub_00435340();
+        }
+        ((C_0040b7e0*)*(int*)((char*)(int)value + 0x178))->sub_0040B7E0((unsigned int)value2);
+        return (bool)true;
+    }
+    return (bool)false;
+}
+
 // [TODO] 0x004031F0 sub_004031F0 (168 B)
 // ============================================================================
 // [VERIFIED] sub_004032A0 (0x004032A0, 31 B)
@@ -2885,7 +2966,36 @@ L_56:
 // [TODO] 0x004034D0 sub_004034D0 (95 B)
 // [TODO] 0x00403530 sub_00403530 (161 B)
 // [TODO] 0x004035E0 sub_004035E0 (594 B)
-// [TODO] 0x00403840 sub_00403840 (79 B)
+// ============================================================================
+// [VERIFIED] sub_00403840 (0x00403840, 79 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_000D09D0 (0x000D09D0), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: xb
+// va: 0x00403840
+// what: Builds a copy of the object's matrix moved to its stored position and hands it to the linked object at +0x180; returns 0 when there is nothing linked at +0x178.
+// how: lifted from the Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+#include <string.h>
+struct C_00408f20 { int sub_00408F20(unsigned int, unsigned int); };
+struct C_00660C90 { void sub_00660C90(unsigned int); };
+
+extern "C" int __fastcall sub_00403840(char* value, int unused)
+{
+    int v_l64[16];
+    int value2;
+    int result = *(int*)((char*)(int)value + 0x178);
+    if (result != 0) {
+        value2 = *(int*)*(int*)((char*)result + 0xc);
+        memcpy((void*)(int)&v_l64, (void*)((int)value + 96), (unsigned int)64);
+        ((C_00660C90*)(int)&v_l64)->sub_00660C90((unsigned int)((int)value + 144));
+        result = (int)((C_00408f20*)*(int*)((char*)(int)value + 0x180))->sub_00408F20((unsigned int)value2, (unsigned int)(int)&v_l64);
+    }
+    return result;
+}
+
 // [TODO] 0x00403890 sub_00403890 (305 B)
 // [TODO] 0x004039D0 sub_004039D0 (218 B)
 // [TODO] 0x00403AB0 sub_00403AB0 (227 B)
@@ -3461,7 +3571,27 @@ void Class_00408D70::sub_00408D70()
 // [TODO] 0x00408F20 sub_00408F20 (364 B)
 // [TODO] 0x00409090 sub_00409090 (91 B)
 // [TODO] 0x004090F0 sub_004090F0 (64 B)
-// [TODO] 0x00409130 sub_00409130 (27 B)
+// ============================================================================
+// [VERIFIED] sub_00409130 (0x00409130, 27 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_000C51F0 (Proto 0x000C51F0), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: proto
+// va: 0x00409130
+// what: Copies the given 4x4 matrix into the object and marks it as set.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+#include <string.h>
+
+extern "C" int __fastcall sub_00409130(char* value, int unused, int obj)
+{
+    memcpy((void*)((int)value + 8), (void*)obj, (unsigned int)64);
+    *(unsigned char*)((char*)(int)value + 0x48) = 1;
+    return (int)value;
+}
+
 // ============================================================================
 // [VERIFIED] sub_00409150 (0x00409150, 4 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -3735,7 +3865,191 @@ L_06:
 // [TODO] 0x004096A0 sub_004096A0 (39 B)
 // [TODO] 0x004096D0 sub_004096D0 (389 B)
 // [TODO] 0x00409860 sub_00409860 (553 B)
-// [TODO] 0x00409A90 sub_00409A90 (592 B)
+// ============================================================================
+// [VERIFIED] sub_00409A90 (0x00409A90, 592 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_000C5B10 (Proto 0x000C5B10), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: proto
+// va: 0x00409A90
+// what: Fills a shared global list, created on first use, with a fixed set of ids chosen by the given category (0 to 7), and returns it.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+extern "C" int DAT_007FD214;
+extern "C" int __cdecl sub_0043CE20(...);
+struct C_00448670 { void sub_00448670(unsigned int); };
+extern "C" int __cdecl sub_006DC390(...);
+
+extern "C" int __cdecl sub_00409A90(int value)
+{
+    int value2;
+    int value3;
+    int ptr;
+    int value4;
+    int ptr2;
+    int value5;
+    int ptr3;
+    int value6;
+    int ptr4;
+    int value7;
+    int ptr5;
+    int value8;
+    int ptr6;
+    int value9;
+    int ptr7;
+    int value10;
+    int ptr8;
+    int value11;
+    int ptr9;
+    int value12;
+    int ptr10;
+    int value13;
+    int ptr11;
+    int value14;
+    int ptr12;
+    int value15;
+    int ptr13;
+    int value16;
+    int ptr14;
+    int value17;
+    int ptr15;
+    int value18;
+    int ptr16;
+    int value19;
+    int ptr17;
+    int value20;
+    int ptr18;
+    int value21;
+    int ptr19;
+    int value22;
+    int ptr20;
+    int value23;
+    int ptr21;
+    int result = DAT_007FD214;
+    if (result == 0) {
+        result = (int)sub_0043CE20((unsigned int)16, (unsigned int)10);
+        if (result != 0) {
+            value2 = (int)sub_006DC390((unsigned int)10, (unsigned int)16);
+            *(int*)result = value2;
+            if (value2 != 0) {
+                *(int*)((char*)result + 4) = value2;
+                *(int*)((char*)result + 8) = value2 + 16;
+            } else {
+                *(int*)((char*)result + 4) = 0;
+                *(int*)((char*)result + 8) = 0;
+            }
+        } else {
+            result = 0;
+        }
+        DAT_007FD214 = result;
+    }
+    *(int*)((char*)result + 4) = *(int*)result;
+    switch ((unsigned int)value) {
+      case 0:
+        value3 = (int)&value;
+        ptr = result;
+        value = 13;
+        ((C_00448670*)ptr)->sub_00448670((unsigned int)value3);
+        return result;
+      case 1:
+        value4 = (int)&value;
+        ptr2 = result;
+        value = 12;
+        ((C_00448670*)ptr2)->sub_00448670((unsigned int)value4);
+        return result;
+      case 2:
+        value5 = (int)&value;
+        ptr3 = result;
+        value = 15;
+        ((C_00448670*)ptr3)->sub_00448670((unsigned int)value5);
+        value6 = (int)&value;
+        ptr4 = result;
+        value = 16;
+        ((C_00448670*)ptr4)->sub_00448670((unsigned int)value6);
+        value7 = (int)&value;
+        ptr5 = result;
+        value = 17;
+        ((C_00448670*)ptr5)->sub_00448670((unsigned int)value7);
+        value8 = (int)&value;
+        ptr6 = result;
+        value = 18;
+        ((C_00448670*)ptr6)->sub_00448670((unsigned int)value8);
+        return result;
+      case 3:
+        value9 = (int)&value;
+        ptr7 = result;
+        value = 21;
+        ((C_00448670*)ptr7)->sub_00448670((unsigned int)value9);
+        value10 = (int)&value;
+        ptr8 = result;
+        value = 22;
+        ((C_00448670*)ptr8)->sub_00448670((unsigned int)value10);
+        value11 = (int)&value;
+        ptr9 = result;
+        value = 23;
+        ((C_00448670*)ptr9)->sub_00448670((unsigned int)value11);
+        value12 = (int)&value;
+        ptr10 = result;
+        value = 24;
+        ((C_00448670*)ptr10)->sub_00448670((unsigned int)value12);
+        return result;
+      case 4:
+        value13 = (int)&value;
+        ptr11 = result;
+        value = 11;
+        ((C_00448670*)ptr11)->sub_00448670((unsigned int)value13);
+        value14 = (int)&value;
+        ptr12 = result;
+        value = 10;
+        ((C_00448670*)ptr12)->sub_00448670((unsigned int)value14);
+        value15 = (int)&value;
+        ptr13 = result;
+        value = 14;
+        ((C_00448670*)ptr13)->sub_00448670((unsigned int)value15);
+        value16 = (int)&value;
+        ptr14 = result;
+        value = 20;
+        ((C_00448670*)ptr14)->sub_00448670((unsigned int)value16);
+        return result;
+      case 5:
+        value17 = (int)&value;
+        ptr15 = result;
+        value = 3;
+        ((C_00448670*)ptr15)->sub_00448670((unsigned int)value17);
+        return result;
+      case 6:
+        value18 = (int)&value;
+        ptr16 = result;
+        value = 7;
+        ((C_00448670*)ptr16)->sub_00448670((unsigned int)value18);
+        value19 = (int)&value;
+        ptr17 = result;
+        value = 8;
+        ((C_00448670*)ptr17)->sub_00448670((unsigned int)value19);
+        value20 = (int)&value;
+        ptr18 = result;
+        value = 9;
+        ((C_00448670*)ptr18)->sub_00448670((unsigned int)value20);
+        return result;
+      case 7:
+        value21 = (int)&value;
+        ptr19 = result;
+        value = 4;
+        ((C_00448670*)ptr19)->sub_00448670((unsigned int)value21);
+        value22 = (int)&value;
+        ptr20 = result;
+        value = 5;
+        ((C_00448670*)ptr20)->sub_00448670((unsigned int)value22);
+        value23 = (int)&value;
+        ptr21 = result;
+        value = 6;
+        ((C_00448670*)ptr21)->sub_00448670((unsigned int)value23);
+    }
+    return result;
+}
+
 // ============================================================================
 // [VERIFIED] sub_00409CE0 (0x00409CE0, 9 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -3801,7 +4115,42 @@ int Class_00409CF0::sub_00409CF0(int a1)
 // [TODO] 0x00409F30 sub_00409F30 (160 B)
 // [TODO] 0x00409FD0 sub_00409FD0 (51 B)
 // [TODO] 0x0040A010 sub_0040A010 (262 B)
-// [TODO] 0x0040A120 sub_0040A120 (116 B)
+// ============================================================================
+// [VERIFIED] sub_0040A120 (0x0040A120, 116 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_000D7C80 (0x000D7C80), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: xb
+// va: 0x0040A120
+// what: Looks up a joint by the given value and, when found, runs a fixed chain of five matrix steps on that joint's transform.
+// how: lifted from the Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+struct il2c_bv64 { int d[16]; };
+
+struct C_00402d30 { int sub_00402D30(unsigned int); };
+struct C_00409d00 { void sub_00409D00(unsigned int, unsigned int); };
+struct C_00409dd0 { void sub_00409DD0(unsigned int, unsigned int); };
+struct C_00409ea0 { void sub_00409EA0(unsigned int, unsigned int); };
+struct C_00409f30 { int sub_00409F30(unsigned int, il2c_bv64); };
+struct C_0040a010 { void sub_0040A010(unsigned int); };
+
+extern "C" void __fastcall sub_0040A120(char* value, int unused, int value2)
+{
+    int v_l64[16];
+    int value3 = (int)((C_00402d30*)*(int*)(int)value)->sub_00402D30((unsigned int)value2);
+    int value4 = value3;
+    if (value4 != 65535) {
+        ((C_00409ea0*)(int)value)->sub_00409EA0((unsigned int)value4, (unsigned int)(int)&v_l64);
+        ((C_00409dd0*)(int)value)->sub_00409DD0((unsigned int)value4, (unsigned int)(int)&v_l64);
+        ((C_0040a010*)(int)value)->sub_0040A010((unsigned int)(int)&v_l64);
+        ((C_00409d00*)(int)value)->sub_00409D00((unsigned int)value4, (unsigned int)(int)&v_l64);
+        value3 = (int)((C_00409f30*)(int)value)->sub_00409F30((unsigned int)value4, *(il2c_bv64*)(int)&v_l64);
+    }
+    return;
+}
+
 // [TODO] 0x0040A1A0 sub_0040A1A0 (244 B)
 // ============================================================================
 // [VERIFIED] sub_0040A2A0 (0x0040A2A0, 30 B)
@@ -4377,7 +4726,39 @@ int Class_0040A910::sub_0040A910(int a1)
     return t2;
 }
 
-// [TODO] 0x0040A950 sub_0040A950 (89 B)
+// ============================================================================
+// [VERIFIED] sub_0040A950 (0x0040A950, 89 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_000D8420 (0x000D8420), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: xb
+// va: 0x0040A950
+// what: When a flag in byte +0x22D is set and a target exists, resets a timer-like helper, then updates it with the given values and writes its current value out.
+// how: lifted from the Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+struct C_0040e960 { int sub_0040E960(); };
+struct C_0040e970 { double sub_0040E970(); };
+struct C_0066a130 { double sub_0066A130(); };
+struct C_0040eb00 { void sub_0040EB00(unsigned int, unsigned int, unsigned int); };
+struct C_0040efa0 { void sub_0040EFA0(unsigned int, unsigned int); };
+
+extern "C" int __fastcall sub_0040A950(char* value, int unused, int value2, float x, int value3, int obj)
+{
+    unsigned char flag = (unsigned char)(*(unsigned char*)((char*)(int)value + 0x22d) & 16);
+    int ptr = *(int*)&x;
+    if (flag != 0) {
+        if ((unsigned char)(int)((C_0040e960*)ptr)->sub_0040E960() != 0) {
+            x = (float)(double)((C_0040e970*)ptr)->sub_0040E970();
+            ((C_0040eb00*)ptr)->sub_0040EB00((unsigned int)1, (unsigned int)*(int*)&x, (unsigned int)-1082130432);
+        }
+    }
+    ((C_0040efa0*)ptr)->sub_0040EFA0((unsigned int)value2, (unsigned int)value3);
+    *(float*)obj = (float)(double)((C_0066a130*)ptr)->sub_0066A130();
+    return obj;
+}
+
 // [TODO] 0x0040A9B0 sub_0040A9B0 (60 B)
 // ============================================================================
 // [VERIFIED] sub_0040A9F0 (0x0040A9F0, 13 B)
@@ -5869,8 +6250,47 @@ float Class_0040E970::sub_0040E970()
 
 // [TODO] 0x0040E980 sub_0040E980 (67 B)
 // [TODO] 0x0040E9D0 sub_0040E9D0 (152 B)
-// [TODO] 0x0040EA70 sub_0040EA70 (40 B)
-// [TODO] 0x0040EAA0 sub_0040EAA0 (32 B)
+// ============================================================================
+// [VERIFIED] sub_0040EA70 (0x0040EA70, 40 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_000CA830 (Proto 0x000CA830), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: proto
+// va: 0x0040EA70
+// what: Stores the given byte and the given angle wrapped into the range from minus pi to pi.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+extern "C" double __cdecl sub_0040B330(...);
+
+extern "C" void __fastcall sub_0040EA70(char* value, int unused, int value2, int value3)
+{
+    *(unsigned char*)((char*)(int)value + 0xc) = (unsigned char)value2;
+    *(float*)((char*)(int)value + 0x10) = (float)(double)sub_0040B330((unsigned int)-1068953637, (unsigned int)1078530011, (unsigned int)value3);
+    return;
+}
+
+// ============================================================================
+// [VERIFIED] sub_0040EAA0 (0x0040EAA0, 32 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_000CA860 (Proto 0x000CA860), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: proto
+// va: 0x0040EAA0
+// what: Stores the given angle wrapped into the range from minus pi to pi.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+extern "C" double __cdecl sub_0040B330(...);
+
+extern "C" void __fastcall sub_0040EAA0(char* value, int unused, int value2)
+{
+    *(float*)(int)value = (float)(double)sub_0040B330((unsigned int)-1068953637, (unsigned int)1078530011, (unsigned int)value2);
+    return;
+}
+
 // [TODO] 0x0040EAC0 sub_0040EAC0 (52 B)
 // [TODO] 0x0040EB00 sub_0040EB00 (102 B)
 // [TODO] 0x0040EB70 sub_0040EB70 (47 B)
@@ -8255,7 +8675,35 @@ MeleeGetHitTypeCondition* MeleeGetHitTypeCondition::vfunc_03(int a1)
     return this;
 }
 
-// [TODO] 0x00410110 MeleeGetHitTypeCondition::vfunc_15 (52 B)
+// ============================================================================
+// [VERIFIED] MeleeGetHitTypeCondition::vfunc_15 (0x00410110, 52 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as MeleeGetHitTypeCondition::vfunc_15 (0x000DD8F0), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: xb
+// va: 0x00410110
+// what: Melee condition: true when the hit type of the character the handle points to equals the type this condition checks for (type 11 counted as 1).
+// how: lifted from the Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+extern "C" int __cdecl sub_00443A00(...);
+struct C_0060d880 { int sub_0060D880(); };
+
+extern "C" bool __fastcall sub_00410110(char* value, int unused, int obj, int unused2)
+{
+    int value2;
+    bool result = false;
+    if (obj != 0) {
+        value2 = (int)((C_0060d880*)(int)sub_00443A00((unsigned int)*(int*)((char*)obj + 0x1c)))->sub_0060D880();
+        if (value2 == 11) {
+            value2 = 1;
+        }
+        result = *(int*)((char*)(int)value + 0x10) == value2;
+    }
+    return result;
+}
+
 // ============================================================================
 // [VERIFIED] SpeedCondition::vfunc_03 (0x00410150, 30 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -16645,7 +17093,122 @@ float Class_004151A0::sub_004151A0()
     return m_Field34;
 }
 
-// [TODO] 0x004151B0 sub_004151B0 (90 B)
+// ============================================================================
+// [VERIFIED] sub_004151B0 (0x004151B0, 90 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_000E11D0 (0x000E11D0), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: xb
+// va: 0x004151B0
+// what: Depending on the mode at +0xCC, sets a value of 1.0 on both animation players (mode 0) or only the one at +0x20 (mode 1).
+// how: lifted from the Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+struct VObject {
+    virtual void Unk_00();
+    virtual void Unk_01();
+    virtual void Unk_02();
+    virtual void Unk_03();
+    virtual void Unk_04();
+    virtual void Unk_05();
+    virtual void Unk_06();
+    virtual void Unk_07();
+    virtual void Unk_08();
+    virtual void Unk_09();
+    virtual void Unk_0A();
+    virtual void Unk_0B();
+    virtual int Unk_0C();
+};
+struct VObject2 {
+    virtual void Unk_00();
+    virtual void Unk_01();
+    virtual void Unk_02();
+    virtual void Unk_03();
+    virtual void Unk_04();
+    virtual void Unk_05();
+    virtual void Unk_06();
+    virtual void Unk_07();
+    virtual void Unk_08();
+    virtual void Unk_09();
+    virtual void Unk_0A(int);
+};
+struct VObject3 {
+    virtual void Unk_00();
+    virtual void Unk_01();
+    virtual void Unk_02();
+    virtual void Unk_03();
+    virtual void Unk_04();
+    virtual void Unk_05();
+    virtual void Unk_06();
+    virtual void Unk_07();
+    virtual void Unk_08();
+    virtual void Unk_09();
+    virtual void Unk_0A();
+    virtual void Unk_0B();
+    virtual int Unk_0C();
+};
+struct VObject4 {
+    virtual void Unk_00();
+    virtual void Unk_01();
+    virtual void Unk_02();
+    virtual void Unk_03();
+    virtual void Unk_04();
+    virtual void Unk_05();
+    virtual void Unk_06();
+    virtual void Unk_07();
+    virtual void Unk_08();
+    virtual void Unk_09();
+    virtual int Unk_0A(int);
+};
+struct VObject5 {
+    virtual void Unk_00();
+    virtual void Unk_01();
+    virtual void Unk_02();
+    virtual void Unk_03();
+    virtual void Unk_04();
+    virtual void Unk_05();
+    virtual void Unk_06();
+    virtual void Unk_07();
+    virtual void Unk_08();
+    virtual void Unk_09();
+    virtual void Unk_0A();
+    virtual void Unk_0B();
+    virtual int Unk_0C();
+};
+struct VObject6 {
+    virtual void Unk_00();
+    virtual void Unk_01();
+    virtual void Unk_02();
+    virtual void Unk_03();
+    virtual void Unk_04();
+    virtual void Unk_05();
+    virtual void Unk_06();
+    virtual void Unk_07();
+    virtual void Unk_08();
+    virtual void Unk_09();
+    virtual int Unk_0A(int);
+};
+
+extern "C" int __fastcall sub_004151B0(char* value, int unused, int value2)
+{
+    int ptr;
+    int ptr2;
+    int result = *(int*)((char*)(int)value + 0xcc);
+    if (result == 0) {
+        ((VObject2*)((VObject*)*(int*)((char*)(int)value + 0x24))->Unk_0C())->Unk_0A(1065353216);
+        ptr = ((VObject3*)*(int*)((char*)(int)value + 0x20))->Unk_0C();
+        value2 = 1065353216;
+        return ((VObject4*)ptr)->Unk_0A(value2);
+    }
+    if (result == 1) {
+        ptr2 = ((VObject5*)*(int*)((char*)(int)value + 0x20))->Unk_0C();
+        value2 = 1065353216;
+        return ((VObject6*)ptr2)->Unk_0A(value2);
+    }
+    return result;
+}
+
 // [TODO] 0x00415210 sub_00415210 (30 B)
 // ============================================================================
 // [VERIFIED] AnimationAction::vfunc_11 (0x00415230, 4 B)
@@ -17125,7 +17688,47 @@ CameraShakeAction* CameraShakeAction::vfunc_03(int a1)
 }
 
 // [TODO] 0x00417F70 JointCollisionAction::vfunc_07 (314 B)
-// [TODO] 0x004180B0 JointCollisionAction::vfunc_12 (69 B)
+// ============================================================================
+// [VERIFIED] JointCollisionAction::vfunc_12 (0x004180B0, 69 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as JointCollisionAction::vfunc_11 (Proto 0x000D2150), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: proto
+// va: 0x004180B0
+// what: Applies the given joint's matrix from the linked skeleton to the action's drawable, or resets the drawable without a skeleton; returns true.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+extern "C" int __cdecl sub_00420760(...);
+extern "C" int __cdecl sub_00420870(...);
+struct C_00402d80 { int sub_00402D80(unsigned int); };
+
+extern "C" bool __fastcall sub_004180B0(char* value, int unused, int unused2)
+{
+    int ptr2;
+    int value2;
+    int value3;
+    int value4;
+    int ptr = *(int*)((char*)(int)value + 0xc);
+    if (ptr != 0) {
+        ptr2 = *(int*)((char*)ptr + 8);
+        value2 = *(int*)((char*)(int)value + 0x14);
+        ptr = (int)((C_00402d80*)ptr2)->sub_00402D80((unsigned int)value2);
+        value3 = *(int*)((char*)(int)value + 0x18);
+        if (value3 != 0) {
+            sub_00420870((unsigned int)value3, (unsigned int)ptr);
+            return (bool)true;
+        }
+    } else {
+        value4 = *(int*)((char*)(int)value + 0x18);
+        if (value4 != 0) {
+            ptr = (int)sub_00420760((unsigned int)value4, (unsigned int)0);
+        }
+    }
+    return (bool)true;
+}
+
 // [TODO] 0x00418100 sub_00418100 (163 B)
 // [TODO] 0x004181B0 sub_004181B0 (109 B)
 // ============================================================================
@@ -17736,7 +18339,42 @@ LayeredAnimationAction* LayeredAnimationAction::vfunc_03(int a1)
 }
 
 // [TODO] 0x00419570 sub_00419570 (57 B)
-// [TODO] 0x004195B0 LocomotionAction::vfunc_08 (70 B)
+// ============================================================================
+// [VERIFIED] LocomotionAction::vfunc_08 (0x004195B0, 70 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as LocomotionAction::vfunc_08 (0x000E53E0), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: xb
+// va: 0x004195B0
+// what: Locomotion action: stops the character's movement, clears its animation state and resets several locomotion settings to zero.
+// how: lifted from the Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+struct C_0040a9b0 { void sub_0040A9B0(); };
+struct C_0040aa40 { void sub_0040AA40(); };
+struct C_0040aae0 { int sub_0040AAE0(unsigned int); };
+struct C_0040ab40 { void sub_0040AB40(unsigned int); };
+struct C_0066BEE0 { void sub_0066BEE0(unsigned int, unsigned int); };
+
+extern "C" void __fastcall sub_004195B0(char* value, int unused)
+{
+    int ptr = *(int*)((char*)(int)value + 0x10);
+    int ptr2 = *(int*)((char*)ptr + 0xc);
+    int ptr3 = 0;
+    if (ptr2 != 0) {
+        ptr3 = *(int*)((char*)ptr2 + 0x10);
+    }
+    ((C_0040a9b0*)ptr)->sub_0040A9B0();
+    if (ptr3 != 0) {
+        ((C_0066BEE0*)ptr3)->sub_0066BEE0((unsigned int)0, (unsigned int)0);
+    }
+    ((C_0040ab40*)*(int*)((char*)(int)value + 0x10))->sub_0040AB40((unsigned int)0);
+    ((C_0040aa40*)*(int*)((char*)(int)value + 0x10))->sub_0040AA40();
+    ((C_0040aae0*)*(int*)((char*)(int)value + 0x10))->sub_0040AAE0((unsigned int)0);
+    return;
+}
+
 // [TODO] 0x00419600 LocomotionAction::vfunc_04 (70 B)
 // ============================================================================
 // [VERIFIED] LocomotionAction::vfunc_06 (0x00419650, 8 B)
@@ -18470,7 +19108,44 @@ TargetAnimationSet* TargetAnimationSet::vfunc_03(int a1)
 
 // [TODO] 0x0041B4A0 sub_0041B4A0 (136 B)
 // [TODO] 0x0041B530 sub_0041B530 (317 B)
-// [TODO] 0x0041B670 sub_0041B670 (67 B)
+// ============================================================================
+// [VERIFIED] sub_0041B670 (0x0041B670, 67 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_000E70D0 (0x000E70D0), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: xb
+// va: 0x0041B670
+// what: Replaces the held object (taking a reference on the new one and releasing the old), stores two values and computes a stored float from it.
+// how: lifted from the Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+struct VObject {
+    virtual void Unk_00();
+};
+struct VObject2 {
+    virtual void Unk_00();
+    virtual void Unk_01();
+};
+
+extern "C" double __cdecl sub_0041B530(...);
+
+extern "C" void __fastcall sub_0041B670(char* value, int unused, int obj, int value2, int value3, int value4)
+{
+    if (obj != 0) {
+        ((VObject*)obj)->Unk_00();
+    }
+    int ptr = *(int*)(int)value;
+    if (ptr != 0) {
+        ((VObject2*)ptr)->Unk_01();
+    }
+    *(int*)(int)value = obj;
+    *(float*)((char*)(int)value + 0xc) = (float)(double)sub_0041B530((unsigned int)obj, (unsigned int)value4);
+    *(int*)((char*)(int)value + 4) = value2;
+    *(int*)((char*)(int)value + 8) = value3;
+    return;
+}
+
 // ============================================================================
 // [VERIFIED] sub_0041B6C0 (0x0041B6C0, 74 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -22182,8 +22857,54 @@ Entry_0041D580* Class_0041D580::sub_0041D580(int index)
     return &m_Field34[index];
 }
 
-// [TODO] 0x0041D5A0 sub_0041D5A0 (32 B)
-// [TODO] 0x0041D5C0 sub_0041D5C0 (32 B)
+// ============================================================================
+// [VERIFIED] sub_0041D5A0 (0x0041D5A0, 32 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_000D6420 (Proto 0x000D6420), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: proto
+// va: 0x0041D5A0
+// what: Returns the first float of the given entry (0 to 3) of the object's 16-byte entries, or a default value.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+extern "C" float DAT_0072F994;
+
+extern "C" float __fastcall sub_0041D5A0(char* value, int unused, int value2)
+{
+    if (value2 >= 0) {
+        if (value2 < 4) {
+            return *(float*)((char*)(value2 << 4) + (int)value + 56);
+        }
+    }
+    return DAT_0072F994;
+}
+
+// ============================================================================
+// [VERIFIED] sub_0041D5C0 (0x0041D5C0, 32 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_000D6440 (Proto 0x000D6440), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: proto
+// va: 0x0041D5C0
+// what: Returns the second float of the given entry (0 to 3) of the object's 16-byte entries, or a default value.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+extern "C" float DAT_0072F994;
+
+extern "C" float __fastcall sub_0041D5C0(char* value, int unused, int value2)
+{
+    if (value2 >= 0) {
+        if (value2 < 4) {
+            return *(float*)((char*)(value2 << 4) + (int)value + 60);
+        }
+    }
+    return DAT_0072F994;
+}
+
 // ============================================================================
 // [VERIFIED] sub_0041D5E0 (0x0041D5E0, 30 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -23318,7 +24039,39 @@ L_16:
     return r_eax;
 }
 
-// [TODO] 0x0041E950 LocomotionTrack::vfunc_20 (50 B)
+// ============================================================================
+// [VERIFIED] LocomotionTrack::vfunc_20 (0x0041E950, 50 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as LocomotionTrack::vfunc_20 (Proto 0x000D72E0), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: proto
+// va: 0x0041E950
+// what: Gets the given character's linked controller and passes it this track and the character, returning the controller.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+struct C_0040b070 { int sub_0040B070(); };
+struct C_00419660 { void sub_00419660(unsigned int, unsigned int); };
+
+extern "C" int __fastcall sub_0041E950(char* value, int unused, int obj)
+{
+    int ptr;
+    int ptr2;
+    int result = 0;
+    if (obj != 0) {
+        ptr = *(int*)((char*)obj + 0x10);
+        if (ptr != 0) {
+            ptr2 = (int)((C_0040b070*)ptr)->sub_0040B070();
+            if (ptr2 != 0) {
+                ((C_00419660*)ptr2)->sub_00419660((unsigned int)(int)value, (unsigned int)obj);
+            }
+            result = ptr2;
+        }
+    }
+    return result;
+}
+
 // ============================================================================
 // [VERIFIED] sub_0041E990 (0x0041E990, 6 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -25876,7 +26629,37 @@ L_1C:
     ;
 }
 
-// [TODO] 0x0041FEF0 sub_0041FEF0 (52 B)
+// ============================================================================
+// [VERIFIED] sub_0041FEF0 (0x0041FEF0, 52 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_00011D30 (Proto 0x00011D30), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: proto
+// va: 0x0041FEF0
+// what: Writes the object's 4x4 matrix into the output: a linked transform's matrix in mode 1 (if any), otherwise the identity matrix.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+#include <string.h>
+struct C_006608c0 { int sub_006608C0(); };
+struct C_006c5390 { int sub_006C5390(unsigned int); };
+
+extern "C" void __fastcall sub_0041FEF0(char* value, int unused, int obj)
+{
+    int ptr;
+    if (*(int*)((char*)(int)value + 0x1c) == 1) {
+        ptr = *(int*)((char*)(int)value + 0x18);
+        if (ptr == 0) {
+            return;
+        }
+        memcpy((void*)obj, (void*)(int)((C_006c5390*)ptr)->sub_006C5390((unsigned int)0), (unsigned int)64);
+        return;
+    }
+    ((C_006608c0*)obj)->sub_006608C0();
+    return;
+}
+
 // ============================================================================
 // [VERIFIED] sub_0041FF30 (0x0041FF30, 35 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -27506,7 +28289,27 @@ inline bool operator<(const Class_00012450 &left, const Class_00012450 &right)
 // std::sort_heap, instantiated for Class_00012450.
 template void std::sort_heap<Class_00012450 *>(Class_00012450 *, Class_00012450 *);
 
-// [TODO] 0x004251E0 sub_004251E0 (37 B)
+// ============================================================================
+// [VERIFIED] sub_004251E0 (0x004251E0, 37 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_000169A0 (0x000169A0), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: xb
+// va: 0x004251E0
+// what: Calls a helper with the given arguments plus a temporary 48-byte scratch buffer on the stack.
+// how: lifted from the Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+extern "C" int __cdecl sub_00424FC0(...);
+
+extern "C" void __cdecl sub_004251E0(int value, int value2, int value3, int value4)
+{
+    int v_l48[12];
+    sub_00424FC0((unsigned int)value, (unsigned int)value2, (unsigned int)(int)&v_l48, (unsigned int)value3, (unsigned int)value4);
+    return;
+}
+
 // ============================================================================
 // [VERIFIED] sub_00425210 (0x00425210, 202 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -27887,7 +28690,36 @@ Class_00425E30* Class_00425E30::sub_00425E30(int a1, int a2, int a3)
 }
 
 // [TODO] 0x00425E50 sub_00425E50 (145 B)
-// [TODO] 0x00425EF0 sub_00425EF0 (58 B)
+// ============================================================================
+// [VERIFIED] sub_00425EF0 (0x00425EF0, 58 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_000174C0 (Proto 0x000174C0), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: proto
+// va: 0x00425EF0
+// what: Writes the given value into the object's list at its stored index when that index is in range, returning true on success.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+extern "C" int __cdecl sub_004497E0(...);
+extern "C" int __cdecl sub_00449800(...);
+
+extern "C" bool __fastcall sub_00425EF0(char* value, int unused, int value2)
+{
+    int value4;
+    int value3 = *(int*)(int)value;
+    if (value3 != 0) {
+        value4 = *(unsigned short*)((char*)(int)value + 8);
+        value3 = (int)sub_004497E0((unsigned int)value3);
+        if ((unsigned int)value4 < (unsigned int)value3) {
+            sub_00449800((unsigned int)*(int*)(int)value, (unsigned int)value4, (unsigned int)value2);
+            return (bool)true;
+        }
+    }
+    return (bool)false;
+}
+
 // [TODO] 0x00425F30 sub_00425F30 (158 B)
 // [TODO] 0x00425FD0 sub_00425FD0 (79 B)
 // [TODO] 0x00426020 sub_00426020 (47 B)
@@ -28760,7 +29592,35 @@ L_2D:
 }
 
 // [TODO] 0x0042AF50 sub_0042AF50 (139 B)
-// [TODO] 0x0042AFE0 WheelBulletCollisionBroker::vfunc_00 (73 B)
+// ============================================================================
+// [VERIFIED] WheelBulletCollisionBroker::vfunc_00 (0x0042AFE0, 73 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as WheelBulletCollisionBroker::vfunc_00 (Proto 0x0001CA00), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: proto
+// va: 0x0042AFE0
+// what: Handles a bullet hitting a wheel: passes the owners of the two colliding objects and the contact details on to the handler.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+struct C_00426BA0 { int sub_00426BA0(unsigned int); };
+struct C_00426c40 { int sub_00426C40(unsigned int); };
+struct C_0042af50 { int sub_0042AF50(unsigned int, unsigned int, unsigned int); };
+struct C_004979a0 { int sub_004979A0(); };
+struct C_00673C00 { int sub_00673C00(); };
+
+extern "C" void __fastcall sub_0042AFE0(char* value, int unused, int obj)
+{
+    int v_l12[3];
+    int value2 = *(int*)((char*)(int)((C_00673C00*)obj)->sub_00673C00() + 0x14);
+    int value3 = *(int*)((char*)(int)((C_004979a0*)obj)->sub_004979A0() + 0x14);
+    int value4 = (int)((C_00426c40*)obj)->sub_00426C40((unsigned int)(int)&v_l12);
+    int value5 = (int)((C_00426BA0*)obj)->sub_00426BA0((unsigned int)value4);
+    ((C_0042af50*)(int)value)->sub_0042AF50((unsigned int)value2, (unsigned int)value3, (unsigned int)value5);
+    return;
+}
+
 // ============================================================================
 // [VERIFIED] WheelExplosionCollisionBroker::vfunc_00 (0x0042B030, 49 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -29494,7 +30354,46 @@ float __cdecl sub_0042D810(unsigned char index)
     return DAT_0080A2A0->m_Entries[index]->m_Field24;
 }
 
-// [TODO] 0x0042D830 sub_0042D830 (44 B)
+// ============================================================================
+// [VERIFIED] sub_0042D830 (0x0042D830, 44 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0001ED60 (0x0001ED60), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: xb
+// va: 0x0042D830
+// what: Looks up an entry by a byte index in a global table and, when it has a handler, calls it with two values and returns true; otherwise false.
+// how: lifted from the Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+struct VObject {
+    virtual void Unk_00();
+    virtual void Unk_01();
+    virtual void Unk_02();
+    virtual void Unk_03();
+    virtual void Unk_04();
+    virtual void Unk_05();
+    virtual void Unk_06();
+    virtual void Unk_07();
+    virtual void Unk_08();
+    virtual void Unk_09();
+    virtual void Unk_0A();
+    virtual void Unk_0B();
+    virtual int Unk_0C(int, int);
+};
+
+extern "C" unsigned char DAT_0080A2A0[];
+
+extern "C" bool __cdecl sub_0042D830(int value, int value2, int value3)
+{
+    int ptr = *(int*)((char*)*(int*)((char*)*(int*)*(int*)DAT_0080A2A0 + (unsigned char)value * 4) + 0x14);
+    if (ptr == 0) {
+        return (bool)false;
+    }
+    ((VObject*)ptr)->Unk_0C(value2, value3);
+    return (bool)true;
+}
+
 // ============================================================================
 // [VERIFIED] sub_0042D860 (0x0042D860, 20 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -30575,7 +31474,40 @@ void Class_00430C00::sub_00430C00()
     ((Object*)r_edi)->sub_006E8960();
 }
 
-// [TODO] 0x00430C50 sub_00430C50 (65 B)
+// ============================================================================
+// [VERIFIED] sub_00430C50 (0x00430C50, 65 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_000D95E0 (Proto 0x000D95E0), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: proto
+// va: 0x00430C50
+// what: Destructor that frees every node of the object's chain, runs the base cleanup and frees the object when asked.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+extern "C" void __cdecl sub_0043CE70(...);
+struct C_006e8960 { void sub_006E8960(); };
+extern "C" void __cdecl sub_006DC430(...);
+
+extern "C" int __fastcall sub_00430C50(char* value, int unused, int value2)
+{
+    int value3;
+    int ptr = *(int*)(int)value;
+    if (ptr != 0) {
+        do {
+            value3 = ptr;
+            ptr = *(int*)ptr;
+            sub_006DC430((unsigned int)7, (unsigned int)value3);
+        } while (ptr != 0);
+    }
+    ((C_006e8960*)(int)value)->sub_006E8960();
+    if (((unsigned char)value2 & 1) != 0) {
+        sub_0043CE70((unsigned int)(int)value);
+    }
+    return (int)value;
+}
+
 // ============================================================================
 // [VERIFIED] sub_00430CA0 (0x00430CA0, 89 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -32292,7 +33224,37 @@ int __cdecl sub_00433D60(void)
     return DAT_007BD43C;
 }
 
-// [TODO] 0x00433D70 sub_00433D70 (63 B)
+// ============================================================================
+// [VERIFIED] sub_00433D70 (0x00433D70, 63 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0001EA10 (Proto 0x0001EA10), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: proto
+// va: 0x00433D70
+// what: Sets the object's 4x4 matrix and passes it on to its two linked objects when they exist.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+#include <string.h>
+extern "C" int __cdecl sub_00420870(...);
+extern "C" int __cdecl sub_00462370(...);
+
+extern "C" int __fastcall sub_00433D70(char* value, int unused, int obj)
+{
+    int result = *(int*)((char*)(int)value + 0x44);
+    int ptr = (int)value + 4;
+    memcpy((void*)ptr, (void*)obj, (unsigned int)64);
+    if (result != 0) {
+        result = (int)sub_00462370((unsigned int)result, (unsigned int)ptr);
+    }
+    int value2 = *(int*)((char*)(int)value + 0x48);
+    if (value2 != 0) {
+        result = (int)sub_00420870((unsigned int)value2, (unsigned int)ptr);
+    }
+    return result;
+}
+
 // ============================================================================
 // [VERIFIED] sub_00433DB0 (0x00433DB0, 10 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -32580,7 +33542,33 @@ Class_004347A0::~Class_004347A0()
 {
 }
 
-// [TODO] 0x004347F0 sub_004347F0 (33 B)
+// ============================================================================
+// [VERIFIED] sub_004347F0 (0x004347F0, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_00021640 (0x00021640), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: xb
+// va: 0x004347F0
+// what: Returns 1 when either of the object's two text fields is set and not empty, otherwise 0.
+// how: lifted from the Xbox machine code by c2scope's il2c_lift (cl 13.10.3052); calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+extern "C" int __fastcall sub_004347F0(char* self, int edx_unused)
+{
+    int t1001;
+    int t1002;
+    int t1003;
+    int t1004;
+    t1001 = (int)(*(int*)((char*)((int)(self)) + 60));
+    if (!(t1001 == (int)0 || (unsigned char)*(unsigned char*)((char*)(t1001)) == (unsigned char)0) || (t1002 = (int)(*(int*)((char*)((int)(self)) + 96)), !(t1002 == (int)0 || (unsigned char)*(unsigned char*)((char*)(t1002)) == (unsigned char)0))) {
+        t1003 = (int)((int)1);
+        return (int)(t1003);
+    }
+    t1004 = (int)((int)0);
+    return (int)(t1004);
+}
+
 // ============================================================================
 // [VERIFIED] sub_00434820 (0x00434820, 55 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -33129,7 +34117,31 @@ void __cdecl sub_00434D90(int a1)
 }
 
 // [TODO] 0x00434DA0 sub_00434DA0 (105 B)
-// [TODO] 0x00434E10 sub_00434E10 (35 B)
+// ============================================================================
+// [VERIFIED] sub_00434E10 (0x00434E10, 35 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0001FA80 (Proto 0x0001FA80), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: proto
+// va: 0x00434E10
+// what: Passes the two given values to a global manager and returns true on success, or false when there is no manager.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+extern "C" int DAT_0080AB80;
+struct C_00645930 { int sub_00645930(unsigned int, unsigned int, unsigned int); };
+
+extern "C" bool __cdecl sub_00434E10(int value, int value2)
+{
+    int ptr = DAT_0080AB80;
+    bool result = false;
+    if (ptr != 0) {
+        result = (int)((C_00645930*)ptr)->sub_00645930((unsigned int)value, (unsigned int)value2, (unsigned int)0) >= 0;
+    }
+    return result;
+}
+
 // ============================================================================
 // [VERIFIED] sub_00434E40 (0x00434E40, 34 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -34204,7 +35216,34 @@ void Class_00435F00::sub_00435F00()
     return;
 }
 
-// [TODO] 0x00435F30 sub_00435F30 (66 B)
+// ============================================================================
+// [VERIFIED] sub_00435F30 (0x00435F30, 66 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_000B76E0 (Proto 0x000B76E0), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: proto
+// va: 0x00435F30
+// what: Passes a copy of the given 4x4 matrix to the linked item and also to the part at +8.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+#include <string.h>
+extern "C" void __cdecl sub_00462370(...);
+struct C_004de420 { int sub_004DE420(unsigned int); };
+
+extern "C" void __fastcall sub_00435F30(char* value, int unused, int obj)
+{
+    int v_l64[16];
+    int value2 = *(int*)((char*)(int)value + 4);
+    if (value2 != 0) {
+        memcpy((void*)(int)&v_l64, (void*)obj, (unsigned int)64);
+        sub_00462370((unsigned int)value2, (unsigned int)(int)&v_l64);
+    }
+    ((C_004de420*)((int)value + 8))->sub_004DE420((unsigned int)obj);
+    return;
+}
+
 // [TODO] 0x00435F80 sub_00435F80 (109 B)
 // ============================================================================
 // [VERIFIED] sub_00435FF0 (0x00435FF0, 13 B)
@@ -34266,7 +35305,32 @@ void Class_00436000::sub_00436000()
     ((Object*)(int)this + 20)->sub_004BF5B0();
 }
 
-// [TODO] 0x00436010 sub_00436010 (40 B)
+// ============================================================================
+// [VERIFIED] sub_00436010 (0x00436010, 40 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_000B77C0 (Proto 0x000B77C0), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: proto
+// va: 0x00436010
+// what: Reads the 4x4 matrix from the part at +8 and, when there is one, applies it back.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+struct C_004de3e0 { int sub_004DE3E0(unsigned int); };
+struct C_004de420 { int sub_004DE420(unsigned int); };
+
+extern "C" void __fastcall sub_00436010(char* value, int unused)
+{
+    int v_l64[16];
+    int ptr = (int)value + 8;
+    int value2 = (int)((C_004de3e0*)ptr)->sub_004DE3E0((unsigned int)(int)&v_l64);
+    if ((unsigned char)value2 != 0) {
+        value2 = (int)((C_004de420*)ptr)->sub_004DE420((unsigned int)(int)&v_l64);
+    }
+    return;
+}
+
 // ============================================================================
 // [VERIFIED] sub_00436040 (0x00436040, 39 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -35605,7 +36669,39 @@ void* FETextObject::vfunc_00()
     return DAT_0080C3DC;
 }
 
-// [TODO] 0x00437BE0 FETextObject::vfunc_33 (35 B)
+// ============================================================================
+// [VERIFIED] FETextObject::vfunc_33 (0x00437BE0, 35 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as FEObject::vfunc_31 (Proto 0x000209E0), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: proto
+// va: 0x00437BE0
+// what: Sets a pair of coordinates on the menu object's drawable and refreshes it.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+struct VObject {
+    virtual void Unk_00();
+    virtual void Unk_01();
+    virtual void Unk_02();
+    virtual void Unk_03();
+    virtual void Unk_04();
+    virtual void Unk_05();
+    virtual void Unk_06();
+    virtual void Unk_07();
+    virtual int Unk_08();
+};
+
+struct C_00673720 { void sub_00673720(unsigned int, unsigned int); };
+
+extern "C" void __fastcall sub_00437BE0(char* value, int unused, int value2, int value3)
+{
+    ((C_00673720*)*(int*)((char*)(int)value + 0x20))->sub_00673720((unsigned int)(int)(short)value2, (unsigned int)(int)(short)value3);
+    ((VObject*)*(int*)((char*)(int)value + 0x20))->Unk_08();
+    return;
+}
+
 // ============================================================================
 // [VERIFIED] FETextObject::vfunc_45 (0x00437C10, 8 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -35683,7 +36779,39 @@ void FETextObject::vfunc_45()
     m_Field28->sub_006735F0();
 }
 
-// [TODO] 0x00437C20 FETextObject::vfunc_35 (35 B)
+// ============================================================================
+// [VERIFIED] FETextObject::vfunc_35 (0x00437C20, 35 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as FETextObject::vfunc_35 (0x00022D90), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: xb
+// va: 0x00437C20
+// what: Sets two values (such as a size) on the menu text object's second child element and refreshes that element.
+// how: lifted from the Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+struct VObject {
+    virtual void Unk_00();
+    virtual void Unk_01();
+    virtual void Unk_02();
+    virtual void Unk_03();
+    virtual void Unk_04();
+    virtual void Unk_05();
+    virtual void Unk_06();
+    virtual void Unk_07();
+    virtual int Unk_08();
+};
+
+struct C_006736a0 { void sub_006736A0(unsigned int, unsigned int); };
+
+extern "C" void __fastcall sub_00437C20(char* value, int unused, int value2, int value3)
+{
+    ((C_006736a0*)*(int*)((char*)(int)value + 0x28))->sub_006736A0((unsigned int)(int)(short)value2, (unsigned int)(int)(short)value3);
+    ((VObject*)*(int*)((char*)(int)value + 0x28))->Unk_08();
+    return;
+}
+
 // ============================================================================
 // [VERIFIED] FETextObject::vfunc_42 (0x00437C50, 15 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -37867,7 +38995,40 @@ void Class_00438C80::sub_00438C80()
     sub_00441B90();
 }
 
-// [TODO] 0x00438C90 sub_00438C90 (63 B)
+// ============================================================================
+// [VERIFIED] sub_00438C90 (0x00438C90, 63 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_00023C40 (0x00023C40), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: xb
+// va: 0x00438C90
+// what: Sets a global setting from a lookup of the given value, falling back to 7 when the lookup fails.
+// how: lifted from the Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+extern "C" int DAT_007BDA00;
+extern "C" int __cdecl sub_0043D4F0(...);
+
+extern "C" void __cdecl sub_00438C90(int value)
+{
+    int value2;
+    if (value == 0) {
+        value2 = (int)sub_0043D4F0((unsigned int)value);
+        if (value2 == -1) {
+            return;
+        }
+        DAT_007BDA00 = 7;
+        return;
+    }
+    value2 = (int)sub_0043D4F0((unsigned int)value);
+    DAT_007BDA00 = value2;
+    if (value2 == -1) {
+        DAT_007BDA00 = 7;
+    }
+    return;
+}
+
 // ============================================================================
 // [VERIFIED] sub_00438CD0 (0x00438CD0, 6 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -44033,7 +45194,47 @@ int Class_004408D0::sub_004408D0(int a1)
     return r_eax;
 }
 
-// [TODO] 0x004409A0 sub_004409A0 (129 B)
+// ============================================================================
+// [VERIFIED] sub_004409A0 (0x004409A0, 129 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_000CE210 (0x000CE210), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: xb
+// va: 0x004409A0
+// what: Stores a looked-up id, passes a value to every item in the object's list and starts each one, then sets its state to 2.
+// how: lifted from the Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+extern "C" int __cdecl sub_0047E6C0(...);
+struct C_004408d0 { int sub_004408D0(unsigned int); };
+struct C_00440ae0 { void sub_00440AE0(); };
+struct C_00437770 { int sub_00437770(unsigned int, unsigned int); };
+
+extern "C" void __fastcall sub_004409A0(char* value, int unused, int value2)
+{
+    int v_l40[10];
+    int value3 = *(int*)((char*)(int)value + 0xa0);
+    if (value3 != 0) {
+        *(unsigned short*)((char*)(int)value + 0xa4) = (unsigned short)(int)sub_0047E6C0((unsigned int)value3);
+    } else {
+        *(unsigned short*)((char*)(int)value + 0xa4) = 65535;
+    }
+    int cursor = *(int*)((char*)(int)value + 0xa8);
+    int value4 = *(int*)((char*)(int)value + 0xac);
+    if (cursor != value4) {
+        do {
+            *(int*)((char*)*(int*)cursor + 0x28) = value2;
+            ((C_00440ae0*)*(int*)cursor)->sub_00440AE0();
+            cursor += 4;
+        } while (cursor != value4);
+    }
+    int ptr = (int)&v_l40;
+    *(int*)((char*)(int)value + 0x98) = 2;
+    ((C_004408d0*)(int)value)->sub_004408D0((unsigned int)(int)((C_00437770*)ptr)->sub_00437770((unsigned int)0, (unsigned int)1065353216));
+    return;
+}
+
 // [TODO] 0x00440A30 sub_00440A30 (137 B)
 // [TODO] 0x00440AC0 sub_00440AC0 (14 B)
 // ============================================================================
@@ -44402,9 +45603,58 @@ NISStreamData* NISStreamData::vfunc_03(int a1)
 }
 
 // [TODO] 0x00441360 sub_00441360 (80 B)
-// [TODO] 0x004413B0 sub_004413B0 (46 B)
+// ============================================================================
+// [VERIFIED] sub_004413B0 (0x004413B0, 46 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_000BE4F0 (Proto 0x000BE4F0), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: proto
+// va: 0x004413B0
+// what: Sets the object's state to 3 when it is active and applies default settings.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+struct C_004411d0 { int sub_004411D0(unsigned int); };
+struct C_00437770 { int sub_00437770(unsigned int, unsigned int); };
+
+extern "C" void __fastcall sub_004413B0(char* value, int unused)
+{
+    int v_l40[10];
+    if (*(int*)(int)value != 0) {
+        *(int*)(int)value = 3;
+    }
+    ((C_004411d0*)(int)value)->sub_004411D0((unsigned int)(int)((C_00437770*)(int)&v_l40)->sub_00437770((unsigned int)0, (unsigned int)1065353216));
+    return;
+}
+
 // [TODO] 0x004413E0 NISStreamDataLoader::vfunc_06 (460 B)
-// [TODO] 0x004415B0 sub_004415B0 (33 B)
+// ============================================================================
+// [VERIFIED] sub_004415B0 (0x004415B0, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0006C7D0 (Proto 0x0006C7D0), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: proto
+// va: 0x004415B0
+// what: Releases the given text through a helper and frees it, when the text is not empty.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+extern "C" int __cdecl sub_0043CE70(...);
+extern "C" void __cdecl sub_00491BF0(...);
+
+extern "C" void __cdecl sub_004415B0(int obj)
+{
+    if (obj != 0) {
+        if (*(unsigned char*)obj != 0) {
+            sub_00491BF0((unsigned int)1, (unsigned int)obj);
+            sub_0043CE70((unsigned int)obj);
+        }
+    }
+    return;
+}
+
 // ============================================================================
 // [VERIFIED] sub_004415E0 (0x004415E0, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -45796,7 +47046,33 @@ typedef bool (*Class_00029D30Less)(Class_00029D30 *, Class_00029D30 *);
 // std::_Make_heap with a predicate, instantiated for an array of Class_00029D30 pointers.
 template void std::_Make_heap<Class_00029D30 **, int, Class_00029D30 *, Class_00029D30Less>(Class_00029D30 **, Class_00029D30 **, Class_00029D30Less, int *, Class_00029D30 **);
 
-// [TODO] 0x004426C0 GameSetBasicIterator::vfunc_00 (30 B)
+// ============================================================================
+// [VERIFIED] GameSetBasicIterator::vfunc_00 (0x004426C0, 30 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as GameSetBasicIterator::vfunc_00 (0x00029A90), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: xb
+// va: 0x004426C0
+// what: Returns the next item of the set being walked, or 0 when the end is reached.
+// how: lifted from the Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+extern "C" int __fastcall sub_004426C0(char* value, int unused)
+{
+    int value2 = *(int*)((char*)(int)value + 0xc);
+    if (value2 == *(int*)((char*)(int)value + 8)) {
+        return 0;
+    }
+    int value3 = value2 + 1;
+    *(int*)((char*)(int)value + 0xc) = value3;
+    int ptr = *(int*)((char*)(int)value + 4);
+    int ptr2 = *(int*)((char*)ptr + 0x30);
+    int value4 = (short)value2;
+    int result = *(int*)((char*)ptr2 + value4 * 4);
+    return result;
+}
+
 // [TODO] 0x004426E0 sub_004426E0 (138 B)
 // [TODO] 0x00442770 GameSet::vfunc_29 (105 B)
 // [TODO] 0x004427E0 FEProjectObject::vfunc_17 (113 B)
@@ -55086,7 +56362,35 @@ Vector operator/(const Vector& a, float b)
 }
 
 // [TODO] 0x00449720 sub_00449720 (65 B)
-// [TODO] 0x00449770 sub_00449770 (47 B)
+// ============================================================================
+// [VERIFIED] sub_00449770 (0x00449770, 47 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0002D450 (Proto 0x0002D450), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: proto
+// va: 0x00449770
+// what: Returns the distance between two 3D points.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052); calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+#include <math.h>
+
+extern "C" float __fastcall sub_00449770(char* self, int edx_unused, int a4)
+{
+    int t1000;
+    float t1;
+    float t2;
+    float t3;
+    double t9;
+    t1000 = (int)((int)(a4));
+    t1 = (float)((float)*(float*)((char*)((int)(self))) - (float)*(float*)((char*)(t1000)));
+    t2 = (float)((float)*(float*)((char*)((int)(self)) + 4) - (float)*(float*)((char*)(t1000) + 4));
+    t3 = (float)((float)*(float*)((char*)((int)(self)) + 8) - (float)*(float*)((char*)(t1000) + 8));
+    t9 = (double)sqrt((double)((((t3 * t3) + (t1 * t1)) + (t2 * t2))));
+    return (float)(t9);
+}
+
 // [TODO] 0x004497A0 sub_004497A0 (60 B)
 // ============================================================================
 // [VERIFIED] sub_004497E0 (0x004497E0, 17 B)
@@ -55112,7 +56416,26 @@ int __cdecl sub_004497E0(int a1)
 // [TODO] 0x004498E0 sub_004498E0 (206 B)
 // [TODO] 0x004499B0 sub_004499B0 (346 B)
 // [TODO] 0x00449B10 sub_00449B10 (192 B)
-// [TODO] 0x00449BD0 sub_00449BD0 (33 B)
+// ============================================================================
+// [VERIFIED] sub_00449BD0 (0x00449BD0, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_00030090 (0x00030090), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: xb
+// va: 0x00449BD0
+// what: Looks up a 16-bit id from the object's table by index and passes it, with a value, to a helper on the object's list.
+// how: lifted from the Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+extern "C" int __cdecl sub_00449800(...);
+
+extern "C" void __fastcall sub_00449BD0(char* value, int unused, int value2, int value3)
+{
+    sub_00449800((unsigned int)*(int*)((char*)(int)value + 0xc), (unsigned int)(int)*(unsigned short*)((char*)*(int*)((char*)(int)value + 0x1c) + (unsigned short)value2 * 4), (unsigned int)value3);
+    return;
+}
+
 // [TODO] 0x00449C00 sub_00449C00 (122 B)
 // [TODO] 0x00449C80 sub_00449C80 (391 B)
 // [TODO] 0x00449E10 sub_00449E10 (84 B)
@@ -58028,7 +59351,44 @@ int Class_00458A10::sub_00458A10(int a1)
     return a1;
 }
 
-// [TODO] 0x00458A20 sub_00458A20 (84 B)
+// ============================================================================
+// [VERIFIED] sub_00458A20 (0x00458A20, 84 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0003FF40 (0x0003FF40), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: xb
+// va: 0x00458A20
+// what: Walks a linked list, removing each entry and its item from their lists and clearing the item's back-pointer.
+// how: lifted from the Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+struct C_006E8970 { void sub_006E8970(unsigned int); };
+struct C_006e89e0 { int sub_006E89E0(unsigned int); };
+
+extern "C" void __fastcall sub_00458A20(char* value, int unused, int obj)
+{
+    int ptr3;
+    int ptr4;
+    int ptr5;
+    int ptr = obj + 16;
+    int ptr2 = *(int*)ptr;
+    if (ptr2 != 0) {
+        obj = (int)value + 144;
+        do {
+            ptr3 = *(int*)((char*)ptr2 + 8);
+            ptr4 = *(int*)((char*)ptr3 + 0x60);
+            ptr5 = *(int*)ptr2;
+            ((C_006e89e0*)ptr4)->sub_006E89E0((unsigned int)ptr3);
+            ((C_006E8970*)obj)->sub_006E8970((unsigned int)ptr3);
+            ((C_006e89e0*)ptr)->sub_006E89E0((unsigned int)ptr2);
+            *(int*)((char*)ptr3 + 0x5c) = 0;
+            ptr2 = ptr5;
+        } while (ptr5 != 0);
+    }
+    return;
+}
+
 // ============================================================================
 // [VERIFIED] sub_00458A80 (0x00458A80, 7 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -58914,7 +60274,141 @@ void Class_0045CCD0::sub_0045CCD0()
 
 // [TODO] 0x0045CE00 sub_0045CE00 (424 B)
 // [TODO] 0x0045CFB0 sub_0045CFB0 (392 B)
-// [TODO] 0x0045D140 sub_0045D140 (164 B)
+// ============================================================================
+// [VERIFIED] sub_0045D140 (0x0045D140, 164 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_00043110 (0x00043110), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: xb
+// va: 0x0045D140
+// what: Draws each render item in one of the object's lists that passes a check, applying an optional extra transform first.
+// how: lifted from the Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+struct VObject {
+    virtual void Unk_00();
+    virtual void Unk_01();
+    virtual void Unk_02();
+    virtual void Unk_03();
+    virtual void Unk_04();
+    virtual void Unk_05();
+    virtual void Unk_06();
+    virtual void Unk_07();
+    virtual void Unk_08();
+    virtual void Unk_09();
+    virtual void Unk_0A();
+    virtual void Unk_0B();
+    virtual void Unk_0C();
+    virtual void Unk_0D();
+    virtual void Unk_0E();
+    virtual void Unk_0F();
+    virtual void Unk_10();
+    virtual void Unk_11(int);
+};
+struct VObject2 {
+    virtual void Unk_00();
+    virtual void Unk_01();
+    virtual void Unk_02();
+    virtual void Unk_03();
+    virtual void Unk_04();
+    virtual void Unk_05();
+    virtual void Unk_06();
+    virtual void Unk_07();
+    virtual void Unk_08();
+    virtual void Unk_09();
+    virtual void Unk_0A();
+    virtual void Unk_0B();
+    virtual void Unk_0C();
+    virtual void Unk_0D();
+    virtual void Unk_0E();
+    virtual void Unk_0F();
+    virtual void Unk_10();
+    virtual void Unk_11();
+    virtual void Unk_12();
+    virtual void Unk_13(int, int);
+};
+struct VObject3 {
+    virtual void Unk_00();
+    virtual void Unk_01();
+    virtual void Unk_02();
+    virtual void Unk_03();
+    virtual void Unk_04();
+    virtual void Unk_05();
+    virtual void Unk_06();
+    virtual void Unk_07();
+    virtual void Unk_08();
+    virtual void Unk_09();
+    virtual void Unk_0A();
+    virtual void Unk_0B();
+    virtual void Unk_0C();
+    virtual void Unk_0D();
+    virtual void Unk_0E();
+    virtual void Unk_0F();
+    virtual void Unk_10();
+    virtual void Unk_11();
+    virtual void Unk_12();
+    virtual void Unk_13(int, int);
+};
+struct VObject4 {
+    virtual void Unk_00();
+    virtual void Unk_01();
+    virtual void Unk_02();
+    virtual void Unk_03();
+    virtual void Unk_04();
+    virtual void Unk_05();
+    virtual void Unk_06();
+    virtual void Unk_07();
+    virtual void Unk_08();
+    virtual void Unk_09();
+    virtual void Unk_0A();
+    virtual void Unk_0B();
+    virtual void Unk_0C();
+    virtual void Unk_0D();
+    virtual void Unk_0E();
+    virtual void Unk_0F();
+    virtual void Unk_10();
+    virtual void Unk_11();
+    virtual int Unk_12(int);
+};
+
+extern "C" unsigned char DAT_008111D0[];
+extern "C" unsigned char DAT_00831688[];
+struct C_0045b110 { int sub_0045B110(unsigned int, unsigned int, unsigned int); };
+extern "C" int __cdecl sub_00461AD0(...);
+struct C_0046B930 { void sub_0046B930(unsigned int); };
+struct C_00683340 { void sub_00683340(); };
+
+extern "C" void __fastcall sub_0045D140(char* value, int unused, int obj)
+{
+    int ptr2;
+    int value4;
+    int value5;
+    ((C_0046B930*)*(int*)((char*)*(int*)DAT_008111D0 + 0x1c))->sub_0046B930((unsigned int)1);
+    int value2 = (int)sub_00461AD0();
+    int ptr = *(int*)((char*)*(int*)((char*)(int)value + 0x30) + 0x2c4);
+    int value3 = value2;
+    if (ptr != 0) {
+        do {
+            ptr2 = *(int*)((char*)ptr + 0x50);
+            value4 = value3;
+            value5 = ptr + 8;
+            value2 = (int)((C_0045b110*)(int)value)->sub_0045B110((unsigned int)value4, (unsigned int)ptr2, (unsigned int)value5);
+            if ((unsigned char)value2 != 0) {
+                ((VObject*)*(int*)*(int*)DAT_00831688)->Unk_11(0);
+                if (*(unsigned char*)obj != 0) {
+                    ((VObject2*)*(int*)*(int*)DAT_00831688)->Unk_13(0, obj + 4);
+                }
+                ((VObject3*)*(int*)*(int*)DAT_00831688)->Unk_13(0, value5);
+                ((C_00683340*)ptr2)->sub_00683340();
+                value2 = ((VObject4*)*(int*)*(int*)DAT_00831688)->Unk_12(0);
+            }
+            ptr = *(int*)ptr;
+        } while (ptr != 0);
+    }
+    return;
+}
+
 // [TODO] 0x0045D1F0 sub_0045D1F0 (364 B)
 // [TODO] 0x0045D360 renderer::Display_List::vfunc_07 (65 B)
 // [TODO] 0x0045D3B0 renderer::Display_List::vfunc_08 (1504 B)
@@ -59138,7 +60632,27 @@ int Class_0045FC30::sub_0045FC30(int a1)
     return t1;
 }
 
-// [TODO] 0x0045FC50 sub_0045FC50 (28 B)
+// ============================================================================
+// [VERIFIED] sub_0045FC50 (0x0045FC50, 28 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_000400F0 (Proto 0x000400F0), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: proto
+// va: 0x0045FC50
+// what: Copies a 4x4 matrix into the object's matrix slot with the given index.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+#include <string.h>
+
+extern "C" int __fastcall sub_0045FC50(char* value, int unused, int value2, int value3, int unused2, int unused3, int unused4, int unused5, int unused6, int unused7, int unused8, int unused9, int unused10, int unused11, int unused12, int unused13, int unused14, int unused15, int unused16)
+{
+    int result = *(int*)((char*)(int)value + 0x38);
+    memcpy((void*)*(int*)((char*)result + value2 * 4), (void*)(int)&value3, (unsigned int)64);
+    return result;
+}
+
 // [TODO] 0x0045FC70 sub_0045FC70 (405 B)
 // [TODO] 0x0045FE10 sub_0045FE10 (372 B)
 // [TODO] 0x0045FF90 sub_0045FF90 (412 B)
@@ -60023,7 +61537,29 @@ int __cdecl sub_00461E40(int a1)
 // [TODO] 0x00461F50 sub_00461F50 (32 B)
 // [TODO] 0x00461F70 sub_00461F70 (58 B)
 // [TODO] 0x00461FB0 sub_00461FB0 (31 B)
-// [TODO] 0x00461FD0 sub_00461FD0 (34 B)
+// ============================================================================
+// [VERIFIED] sub_00461FD0 (0x00461FD0, 34 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_00041110 (Proto 0x00041110), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: proto
+// va: 0x00461FD0
+// what: Passes a 52-byte block of settings to the global manager's first linked object.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+struct il2c_bv52 { int d[13]; };
+
+extern "C" int DAT_008111D0;
+struct C_00458110 { int sub_00458110(il2c_bv52); };
+
+extern "C" void __cdecl sub_00461FD0(int value)
+{
+    ((C_00458110*)*(int*)((char*)DAT_008111D0 + 0x10))->sub_00458110(*(il2c_bv52*)(int)&value);
+    return;
+}
+
 // ============================================================================
 // [VERIFIED] sub_00462000 (0x00462000, 34 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -60142,7 +61678,29 @@ void __cdecl sub_00462100(int a1)
     ((Object*)*(int*)(DAT_008111D0 + 16))->sub_004581D0(a1);
 }
 
-// [TODO] 0x00462120 sub_00462120 (34 B)
+// ============================================================================
+// [VERIFIED] sub_00462120 (0x00462120, 34 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_00041270 (Proto 0x00041270), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: proto
+// va: 0x00462120
+// what: Passes a 48-byte block of settings to the global manager's first linked object.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+struct il2c_bv48 { int d[12]; };
+
+extern "C" int DAT_008111D0;
+struct C_004585a0 { int sub_004585A0(il2c_bv48); };
+
+extern "C" void __cdecl sub_00462120(int value)
+{
+    ((C_004585a0*)*(int*)((char*)DAT_008111D0 + 0x10))->sub_004585A0(*(il2c_bv48*)(int)&value);
+    return;
+}
+
 // ============================================================================
 // [VERIFIED] sub_00462150 (0x00462150, 17 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -64605,7 +66163,28 @@ void __cdecl sub_0046FBA0(void)
 
 // [TODO] 0x0046FBC0 sub_0046FBC0 (44 B)
 // [TODO] 0x0046FBF0 sub_0046FBF0 (35 B)
-// [TODO] 0x0046FC20 sub_0046FC20 (32 B)
+// ============================================================================
+// [VERIFIED] sub_0046FC20 (0x0046FC20, 32 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_00054710 (0x00054710), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: xb
+// va: 0x0046FC20
+// what: Copies a 4x4 matrix out of the given object into another.
+// how: lifted from the Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+#include <string.h>
+extern "C" int __stdcall sub_00473FC0(unsigned int);
+
+extern "C" void __stdcall sub_0046FC20(int obj, int obj2)
+{
+    sub_00473FC0(0);
+    memcpy((void*)obj2, (void*)(obj + 8), (unsigned int)64);
+    return;
+}
+
 // ============================================================================
 // [VERIFIED] renderer::InstanceRenderable::vfunc_09 (0x0046FC40, 25 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -67135,7 +68714,33 @@ L_4E:
 }
 
 // [TODO] 0x00476290 sub_00476290 (83 B)
-// [TODO] 0x004762F0 sub_004762F0 (45 B)
+// ============================================================================
+// [VERIFIED] sub_004762F0 (0x004762F0, 45 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_00050570 (Proto 0x00050570), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: proto
+// va: 0x004762F0
+// what: Shuts down and frees the item in the given slot of the object's slot table, then clears the slot.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+struct C_00475e10 { void sub_00475E10(); };
+extern "C" int __cdecl sub_00476010(...);
+
+extern "C" void __fastcall sub_004762F0(char* value, int unused, int value2)
+{
+    int ptr = (value2 << 5) + (int)value;
+    int ptr2 = *(int*)((char*)ptr + 4);
+    if (ptr2 != 0) {
+        ((C_00475e10*)ptr2)->sub_00475E10();
+        sub_00476010((unsigned int)*(int*)((char*)ptr + 4));
+        *(int*)((char*)ptr + 4) = 0;
+    }
+    return;
+}
+
 // ============================================================================
 // [VERIFIED] renderer::SkidmarkPrimitive::vfunc_03 (0x00476320, 30 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -67213,7 +68818,40 @@ SkidmarkContainer* SkidmarkContainer::vfunc_03(int a1)
 // [TODO] 0x004765F0 sub_004765F0 (331 B)
 // [TODO] 0x00476740 sub_00476740 (322 B)
 // [TODO] 0x00476890 sub_00476890 (340 B)
-// [TODO] 0x004769F0 sub_004769F0 (55 B)
+// ============================================================================
+// [VERIFIED] sub_004769F0 (0x004769F0, 55 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_00050F30 (Proto 0x00050F30), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: proto
+// va: 0x004769F0
+// what: Shuts down and frees the item in one of the object's eight slots, when the slot number is valid, and clears the slot's flag.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+struct C_00475e10 { void sub_00475E10(); };
+extern "C" int __cdecl sub_00476010(...);
+
+extern "C" int __fastcall sub_004769F0(char* value, int unused, int value2)
+{
+    int ptr;
+    int ptr2;
+    int result = value2;
+    if ((unsigned int)result < 8) {
+        result <<= 5;
+        ptr = result + (int)value;
+        ptr2 = *(int*)((char*)ptr + 4);
+        if (ptr2 != 0) {
+            ((C_00475e10*)ptr2)->sub_00475E10();
+            result = (int)sub_00476010((unsigned int)*(int*)((char*)ptr + 4));
+            *(int*)((char*)ptr + 4) = 0;
+        }
+        *(unsigned char*)((char*)ptr + 0x19) = 0;
+    }
+    return result;
+}
+
 // [TODO] 0x00476A30 sub_00476A30 (147 B)
 // [TODO] 0x00476AD0 sub_00476AD0 (161 B)
 // ============================================================================
@@ -70185,8 +71823,105 @@ int Class_0047D250::sub_0047D250(int a1, int a2, int a3)
 }
 
 // [TODO] 0x0047D270 LoadSet::vfunc_03 (35 B)
-// [TODO] 0x0047D2A0 sub_0047D2A0 (43 B)
-// [TODO] 0x0047D2D0 sub_0047D2D0 (125 B)
+// ============================================================================
+// [VERIFIED] sub_0047D2A0 (0x0047D2A0, 43 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_00061D60 (0x00061D60), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: xb
+// va: 0x0047D2A0
+// what: Removes the object from a global list, calls its first virtual method, and sets its state to 1.
+// how: lifted from the Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+struct VObject {
+    virtual void Unk_00();
+};
+
+extern "C" int DAT_00811CE0;
+struct C_0047CEF0 { int sub_0047CEF0(unsigned int); };
+struct C_006e89a0 { void sub_006E89A0(unsigned int); };
+
+extern "C" void __fastcall sub_0047D2A0(char* value, int unused)
+{
+    int value2;
+    if ((int)value != 0) {
+        value2 = (int)value + 4;
+    } else {
+        value2 = 0;
+    }
+    ((C_006e89a0*)DAT_00811CE0)->sub_006E89A0((unsigned int)value2);
+    ((VObject*)(int)value)->Unk_00();
+    ((C_0047CEF0*)(int)value)->sub_0047CEF0((unsigned int)1);
+    return;
+}
+
+// ============================================================================
+// [VERIFIED] sub_0047D2D0 (0x0047D2D0, 125 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_00061D90 (0x00061D90), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: xb
+// va: 0x0047D2D0
+// what: Removes the object from whichever global list its mode uses, releases its two linked objects, sets its state to 5, and finishes it.
+// how: lifted from the Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+struct VObject {
+    virtual void Unk_00();
+    virtual void Unk_01();
+};
+struct VObject2 {
+    virtual void Unk_00();
+    virtual void Unk_01();
+};
+struct VObject3 {
+    virtual void Unk_00();
+    virtual void Unk_01();
+};
+
+extern "C" int DAT_00811CE0;
+extern "C" int DAT_0085CE58;
+struct C_0047CEF0 { int sub_0047CEF0(unsigned int); };
+struct C_006ea0d0 { void sub_006EA0D0(); };
+struct C_006e89e0 { void sub_006E89E0(unsigned int); };
+
+extern "C" void __fastcall sub_0047D2D0(char* value, int unused)
+{
+    int value2 = *(int*)((char*)(int)value + 0x18);
+    unsigned char flag = 0;
+    do {
+        if (value2 == 1) {
+            ((C_006e89e0*)DAT_00811CE0)->sub_006E89E0((unsigned int)((int)value + 4));
+        } else {
+            if (value2 != 2) {
+                break;
+            }
+            *(int*)((char*)DAT_00811CE0 + 0xc) = 0;
+            ((C_006ea0d0*)DAT_0085CE58)->sub_006EA0D0();
+        }
+        flag = 1;
+    } while (0);
+    int ptr = *(int*)((char*)(int)value + 0x30);
+    if (ptr != 0) {
+        ((VObject*)ptr)->Unk_01();
+        *(int*)((char*)(int)value + 0x30) = 0;
+    }
+    int ptr2 = *(int*)((char*)(int)value + 0x2c);
+    if (ptr2 != 0) {
+        ((VObject2*)ptr2)->Unk_01();
+        *(int*)((char*)(int)value + 0x2c) = 0;
+    }
+    ((C_0047CEF0*)(int)value)->sub_0047CEF0((unsigned int)5);
+    if (flag != 0) {
+        ((VObject3*)(int)value)->Unk_01();
+        return;
+    }
+    return;
+}
+
 // [TODO] 0x0047D350 sub_0047D350 (1121 B)
 // [TODO] 0x0047D7C0 sub_0047D7C0 (240 B)
 // [TODO] 0x0047D8B0 sub_0047D8B0 (324 B)
@@ -70900,7 +72635,30 @@ void __cdecl sub_0047F830(int a1, int a2)
     }
 }
 
-// [TODO] 0x0047F860 sub_0047F860 (23 B)
+// ============================================================================
+// [VERIFIED] sub_0047F860 (0x0047F860, 23 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_00064170 (0x00064170), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: xb
+// va: 0x0047F860
+// what: When slot 0 passes a state check, runs a follow-up step on it.
+// how: lifted from the Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+extern "C" int __cdecl sub_0047EBA0(...);
+extern "C" int __cdecl sub_0047EC10(...);
+
+extern "C" void __cdecl sub_0047F860(void)
+{
+    int value = (int)sub_0047EBA0((unsigned int)0);
+    if ((unsigned char)value != 0) {
+        value = (int)sub_0047EC10((unsigned int)0);
+    }
+    return;
+}
+
 // ============================================================================
 // [VERIFIED] sub_0047F880 (0x0047F880, 23 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -74394,7 +76152,41 @@ void __cdecl sub_004832E0(void* block)
 }
 
 // [TODO] 0x00483310 sub_00483310 (101 B)
-// [TODO] 0x00483380 sub_00483380 (74 B)
+// ============================================================================
+// [VERIFIED] sub_00483380 (0x00483380, 74 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0005CA50 (Proto 0x0005CA50), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: proto
+// va: 0x00483380
+// what: Allocates the list's array of 16-byte entries for the given count, returning false with the list cleared when the count is zero or memory runs out.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+extern "C" int __cdecl sub_0043CE00(...);
+
+extern "C" bool __fastcall sub_00483380(char* value, int unused, int value2)
+{
+    int value4;
+    int value3 = value2;
+    if (value3 != 0) {
+        value4 = value3 << 4;
+        value3 = (int)sub_0043CE00((unsigned int)value4);
+        *(int*)(int)value = value3;
+        if (value3 != 0) {
+            *(int*)((char*)(int)value + 8) = value4 + value3;
+            *(int*)((char*)(int)value + 4) = value3;
+            return (bool)true;
+        }
+    } else {
+        *(int*)(int)value = 0;
+    }
+    *(int*)((char*)(int)value + 4) = 0;
+    *(int*)((char*)(int)value + 8) = 0;
+    return (bool)false;
+}
+
 // ============================================================================
 // [VERIFIED] CollisionSound::vfunc_12 (0x004833D0, 6 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -75673,7 +77465,30 @@ L_38:
 
 // [TODO] 0x00484BC0 sub_00484BC0 (66 B)
 // [TODO] 0x00484C10 sub_00484C10 (104 B)
-// [TODO] 0x00484C80 sub_00484C80 (34 B)
+// ============================================================================
+// [VERIFIED] sub_00484C80 (0x00484C80, 34 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_000C6E30 (0x000C6E30), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: xb
+// va: 0x00484C80
+// what: Clears a 48-byte block and a few fields of the object, setting one field to 1.
+// how: lifted from the Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+#include <string.h>
+
+extern "C" int __fastcall sub_00484C80(char* value, int unused)
+{
+    *(int*)((char*)(int)value + 0x34) = 0;
+    *(unsigned char*)((char*)(int)value + 0x38) = 0;
+    *(unsigned char*)((char*)(int)value + 0x39) = 0;
+    *(int*)((char*)(int)value + 0x30) = 1;
+    memset((void*)(int)value, 0, (unsigned int)48);
+    return (int)value;
+}
+
 // ============================================================================
 // [VERIFIED] sub_00484CB0 (0x00484CB0, 44 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -75903,7 +77718,26 @@ bool Class_00484D10::sub_00484D10(int a1, int a2, bool a3)
     return a3;
 }
 
-// [TODO] 0x00484D30 sub_00484D30 (26 B)
+// ============================================================================
+// [VERIFIED] sub_00484D30 (0x00484D30, 26 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_000C6EE0 (0x000C6EE0), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: xb
+// va: 0x00484D30
+// what: Stores two values in the given 12-byte slot of the object's table.
+// how: lifted from the Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+extern "C" int __fastcall sub_00484D30(char* value, int unused, int value2, int value3, int value4)
+{
+    int result = value2 + (value2 << 1);
+    *(int*)((char*)(int)value + result * 4 + 4) = value3;
+    *(int*)((char*)(int)value + result * 4 + 8) = value4;
+    return result;
+}
+
 // ============================================================================
 // [VERIFIED] sub_00484D50 (0x00484D50, 8 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -77689,7 +79523,61 @@ template <> void ConcreteClassRep<SaveGameController>::vfunc_02()
 
 // [TODO] 0x00487ED0 sub_00487ED0 (36 B)
 // [TODO] 0x00487F00 sub_00487F00 (60 B)
-// [TODO] 0x00487F40 sub_00487F40 (83 B)
+// ============================================================================
+// [VERIFIED] sub_00487F40 (0x00487F40, 83 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0005CBB0 (Proto 0x0005CBB0), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: proto
+// va: 0x00487F40
+// what: Finds the named entry in the given namespace (or the current one) and returns its data when the entry is of kind 6, otherwise null.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052); calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+extern "C" int __cdecl sub_00491E50(...);
+extern "C" int __cdecl sub_00494580(...);
+struct C_00494740 { int sub_00494740(unsigned int); };
+extern "C" int __cdecl sub_00498B10(...);
+
+extern "C" int __cdecl sub_00487F40(int a4, int a8)
+{
+    int t1000;
+    int t1003;
+    int t1006;
+    int t1007;
+    int t1009;
+    int t1012;
+    int t1013;
+    int t1016;
+    int t1017;
+    unsigned char t1020;
+    unsigned char t1021;
+    int t1022;
+    t1000 = (int)((int)(a4));
+    if (!(t1000 == (int)0 || (unsigned char)*(unsigned char*)((char*)(t1000)) == (unsigned char)0)) {
+        t1003 = (int)sub_00491E50((unsigned int)(t1000));
+        t1006 = (int)(t1003);
+        if (t1006 == (int)0) {
+            t1007 = (int)((int)0);
+            return (int)(t1007);
+        }
+    } else {
+        t1009 = (int)sub_00494580();
+        t1006 = (int)(t1009);
+    }
+    t1012 = (int)((int)(a8));
+    t1013 = (int)sub_00498B10((unsigned int)(t1012), (unsigned int)((int)0));
+    t1016 = (int)(t1006);
+    t1017 = (int)((C_00494740*)(t1016))->sub_00494740((unsigned int)(t1013));
+    if (t1017 == (int)0 || (t1020 = (unsigned char)(*(unsigned char*)((char*)(t1017) + 26)), t1021 = (unsigned char)(t1020 & (unsigned char)31), t1021 != (unsigned char)6)) {
+        t1007 = (int)((int)0);
+        return (int)(t1007);
+    }
+    t1022 = (int)(*(int*)((char*)(t1017) + 4));
+    return (int)(t1022);
+}
+
 // [TODO] 0x00487FA0 sub_00487FA0 (47 B)
 // ============================================================================
 // [VERIFIED] sub_00487FD0 (0x00487FD0, 6 B)
@@ -83946,7 +85834,31 @@ void Class_00498B40::sub_00498B40()
     m_Field02 = 65535;
 }
 
-// [TODO] 0x00498B50 sub_00498B50 (40 B)
+// ============================================================================
+// [VERIFIED] sub_00498B50 (0x00498B50, 40 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_00076820 (0x00076820), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: xb
+// va: 0x00498B50
+// what: Turns a pointer into a 16-bit index into one pool of fixed-size items, or 65535 when the pointer is empty.
+// how: lifted from the Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+extern "C" unsigned int DAT_0081C6B8;
+extern "C" int DAT_0081C6BC;
+
+extern "C" int __fastcall sub_00498B50(char* value, int unused, int value2)
+{
+    if (value2 == 0) {
+        *(unsigned short*)(int)value = 65535;
+        return (int)value;
+    }
+    *(unsigned short*)(int)value = (unsigned short)((value2 - DAT_0081C6BC) / DAT_0081C6B8);
+    return (int)value;
+}
+
 // ============================================================================
 // [VERIFIED] sub_00498B80 (0x00498B80, 29 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -83979,8 +85891,56 @@ int Class_00498B80::sub_00498B80()
     return DAT_0081C6BC + index * DAT_0081C6B8;
 }
 
-// [TODO] 0x00498BA0 sub_00498BA0 (40 B)
-// [TODO] 0x00498BD0 sub_00498BD0 (40 B)
+// ============================================================================
+// [VERIFIED] sub_00498BA0 (0x00498BA0, 40 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_00076820 (0x00076820), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: xb
+// va: 0x00498BA0
+// what: Turns a pointer into a 16-bit index into one pool of fixed-size items, or 65535 when the pointer is empty.
+// how: lifted from the Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+extern "C" unsigned int DAT_0081C6C4;
+extern "C" int DAT_0081C6CC;
+
+extern "C" int __fastcall sub_00498BA0(char* value, int unused, int value2)
+{
+    if (value2 == 0) {
+        *(unsigned short*)(int)value = 65535;
+        return (int)value;
+    }
+    *(unsigned short*)(int)value = (unsigned short)((value2 - DAT_0081C6CC) / DAT_0081C6C4);
+    return (int)value;
+}
+
+// ============================================================================
+// [VERIFIED] sub_00498BD0 (0x00498BD0, 40 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_00076820 (0x00076820), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: xb
+// va: 0x00498BD0
+// what: Turns a pointer into a 16-bit index into one pool of fixed-size items, or 65535 when the pointer is empty.
+// how: lifted from the Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+extern "C" unsigned int DAT_0081C6D0;
+extern "C" int DAT_0081C6D8;
+
+extern "C" int __fastcall sub_00498BD0(char* value, int unused, int value2)
+{
+    if (value2 == 0) {
+        *(unsigned short*)(int)value = 65535;
+        return (int)value;
+    }
+    *(unsigned short*)(int)value = (unsigned short)((value2 - DAT_0081C6D8) / DAT_0081C6D0);
+    return (int)value;
+}
+
 // [TODO] 0x00498C00 sub_00498C00 (112 B)
 // [TODO] 0x00498C70 sub_00498C70 (172 B)
 // [TODO] 0x00498D20 sub_00498D20 (111 B)
@@ -86520,7 +88480,28 @@ void Class_0049C470::sub_0049C470()
     sub_00481130();
 }
 
-// [TODO] 0x0049C480 sub_0049C480 (27 B)
+// ============================================================================
+// [VERIFIED] sub_0049C480 (0x0049C480, 27 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_00078E00 (0x00078E00), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: xb
+// va: 0x0049C480
+// what: Builds a temporary value from the given one and passes it to a helper.
+// how: lifted from the Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+extern "C" int __cdecl sub_00481130(...);
+struct C_0043fee0 { int sub_0043FEE0(unsigned int); };
+
+extern "C" void __cdecl sub_0049C480(int value)
+{
+    int v_l8[2];
+    sub_00481130((unsigned int)(int)((C_0043fee0*)(int)&v_l8)->sub_0043FEE0((unsigned int)value));
+    return;
+}
+
 // [TODO] 0x0049C4A0 sub_0049C4A0 (37 B)
 // ============================================================================
 // [VERIFIED] SoundManager::SoundFlowClient::vfunc_00 (0x0049C4D0, 30 B)
@@ -87463,7 +89444,34 @@ void __cdecl sub_004A2B40(int a1, int a2)
     ((Object*)a1)->sub_004A2780(a2);
 }
 
-// [TODO] 0x004A2B50 sub_004A2B50 (33 B)
+// ============================================================================
+// [VERIFIED] sub_004A2B50 (0x004A2B50, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0007E8B0 (0x0007E8B0), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: xb
+// va: 0x004A2B50
+// what: Returns true when the object's linked part finds the given value, false when there is no linked part.
+// how: lifted from the Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+struct C_004a2250 { int sub_004A2250(unsigned int); };
+
+extern "C" bool __cdecl sub_004A2B50(int obj, int value)
+{
+    bool result;
+    int ptr = *(int*)((char*)obj + 0x18);
+    if (ptr == 0) {
+        result = false;
+        return result;
+    }
+    int ptr2 = ptr + 40;
+    int value2 = (int)((C_004a2250*)ptr2)->sub_004A2250((unsigned int)value);
+    bool result2 = value2 != 0;
+    return result2;
+}
+
 // [TODO] 0x004A2B80 sub_004A2B80 (159 B)
 // [TODO] 0x004A2C20 sub_004A2C20 (77 B)
 // [TODO] 0x004A2C70 sub_004A2C70 (143 B)
@@ -87692,7 +89700,42 @@ bool __cdecl sub_004A35E0(int a1, int a2)
 // [TODO] 0x004A4130 sub_004A4130 (126 B)
 // [TODO] 0x004A41B0 sub_004A41B0 (84 B)
 // [TODO] 0x004A4210 sub_004A4210 (538 B)
-// [TODO] 0x004A4430 sub_004A4430 (73 B)
+// ============================================================================
+// [VERIFIED] sub_004A4430 (0x004A4430, 73 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_00080290 (0x00080290), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: xb
+// va: 0x004A4430
+// what: Clears a flag, resets a linked part, and runs and clears a stored callback when one is set; always returns true.
+// how: lifted from the Xbox machine code by c2scope's il2c_lift (cl 13.10.3052); calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+struct C_004A5CC0 { void sub_004A5CC0(unsigned int, unsigned int, unsigned int); };
+
+extern "C" bool __fastcall sub_004A4430(char* self, int edx_unused)
+{
+    int t1002;
+    int t1003;
+    int t1007;
+    int t1008;
+    bool t1011;
+    t1002 = (int)((int)(self));
+    t1003 = (int)(*(int*)((char*)(t1002) + 380));
+    *(unsigned char*)((char*)(t1002) + 524) = (unsigned char)((int)0);
+    ((C_004A5CC0*)(t1003))->sub_004A5CC0((unsigned int)((int)0), (unsigned int)((int)0), (unsigned int)((int)0));
+    t1007 = (int)(*(int*)((char*)(t1002) + 512));
+    if (t1007 != (int)0) {
+        t1008 = (int)(*(int*)((char*)(t1002) + 516));
+        *(int*)((char*)(t1002) + 512) = (int)((int)0);
+        *(int*)((char*)(t1002) + 516) = (int)((int)0);
+        t1007 = (int)((int (__cdecl*)(int))(t1007))((int)(t1008));
+    }
+    t1011 = true;
+    return (bool)(t1011);
+}
+
 // ============================================================================
 // [VERIFIED] sub_004A4480 (0x004A4480, 76 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -90513,7 +92556,32 @@ Class_004ACC00* Class_004ACC00::sub_004ACC00()
     return this;
 }
 
-// [TODO] 0x004ACC10 sub_004ACC10 (49 B)
+// ============================================================================
+// [VERIFIED] sub_004ACC10 (0x004ACC10, 49 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0007DC20 (Proto 0x0007DC20), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: proto
+// va: 0x004ACC10
+// what: Passes a copy of the given 4x4 matrix to the object's linked item, when it has one.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+#include <string.h>
+extern "C" int __cdecl sub_00462370(...);
+
+extern "C" int __fastcall sub_004ACC10(char* value, int unused, int obj)
+{
+    int v_l64[16];
+    int result = *(int*)((char*)(int)value + 4);
+    if (result != 0) {
+        memcpy((void*)(int)&v_l64, (void*)obj, (unsigned int)64);
+        result = (int)sub_00462370((unsigned int)result, (unsigned int)(int)&v_l64);
+    }
+    return result;
+}
+
 // ============================================================================
 // [VERIFIED] sub_004ACC50 (0x004ACC50, 24 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -91639,10 +93707,84 @@ L_40:
 // [TODO] 0x004ADB50 sub_004ADB50 (238 B)
 // [TODO] 0x004ADC40 sub_004ADC40 (232 B)
 // [TODO] 0x004ADD30 sub_004ADD30 (400 B)
-// [TODO] 0x004ADEC0 sub_004ADEC0 (91 B)
+// ============================================================================
+// [VERIFIED] sub_004ADEC0 (0x004ADEC0, 91 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_00089050 (0x00089050), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: xb
+// va: 0x004ADEC0
+// what: Sets the object's 4x4 matrix, passes a copy to its linked part, updates a second part with it, and refreshes the object.
+// how: lifted from the Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+#include <string.h>
+extern "C" void __cdecl sub_00462370(...);
+struct C_004ad900 { int sub_004AD900(); };
+struct C_004de420 { void sub_004DE420(unsigned int); };
+
+extern "C" void __fastcall sub_004ADEC0(char* value, int unused, int obj)
+{
+    int v_l64[16];
+    int ptr2;
+    int value3;
+    int ptr = (int)value + 84;
+    memcpy((void*)ptr, (void*)obj, (unsigned int)64);
+    int value2 = *(int*)((char*)(int)value + 0xc8);
+    if (value2 != 0) {
+        ptr2 = (int)&v_l64;
+        memcpy((void*)ptr2, (void*)obj, (unsigned int)64);
+        value3 = (int)&v_l64;
+        sub_00462370((unsigned int)value2, (unsigned int)value3);
+    }
+    int ptr3 = (int)value + 208;
+    ((C_004de420*)ptr3)->sub_004DE420((unsigned int)obj);
+    ((C_004ad900*)(int)value)->sub_004AD900();
+    return;
+}
+
 // [TODO] 0x004ADF20 sub_004ADF20 (229 B)
 // [TODO] 0x004AE010 sub_004AE010 (205 B)
-// [TODO] 0x004AE0E0 sub_004AE0E0 (65 B)
+// ============================================================================
+// [VERIFIED] sub_004AE0E0 (0x004AE0E0, 65 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_000892B0 (0x000892B0), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: xb
+// va: 0x004AE0E0
+// what: Returns true when the type id of the object's linked part matches the given value.
+// how: lifted from the Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+extern "C" int __cdecl sub_004625D0(...);
+
+extern "C" bool __fastcall sub_004AE0E0(char* value, int unused, int value2)
+{
+    int ptr;
+    bool flag;
+    int value4;
+    int value3 = *(int*)((char*)(int)value + 0xc8);
+    bool result = false;
+    if (value3 != 0) {
+        ptr = (int)sub_004625D0((unsigned int)value3);
+        flag = false;
+        if (ptr != 0) {
+            value4 = *(int*)((char*)ptr + 0x3c);
+            if (value4 >= 0) {
+                ptr = *(int*)((char*)ptr + 0x94);
+                if (ptr != 0) {
+                    ptr = *(int*)((char*)ptr + 0x14);
+                    flag = *(int*)((char*)*(int*)((char*)ptr + value4 * 4) + 8) == value2;
+                }
+            }
+        }
+        result = flag;
+    }
+    return result;
+}
+
 // [TODO] 0x004AE130 sub_004AE130 (118 B)
 // [TODO] 0x004AE1B0 sub_004AE1B0 (83 B)
 // ============================================================================
@@ -92940,7 +95082,48 @@ L_35:
 }
 
 // [TODO] 0x004B4820 sub_004B4820 (152 B)
-// [TODO] 0x004B48C0 sub_004B48C0 (77 B)
+// ============================================================================
+// [VERIFIED] sub_004B48C0 (0x004B48C0, 77 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_00085110 (Proto 0x00085110), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: proto
+// va: 0x004B48C0
+// what: Allocates and builds a new 16-byte object from the given values, appends it to a global list and returns it.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+extern "C" int __cdecl sub_0043CE20(...);
+struct C_004b4820 { int sub_004B4820(unsigned int, unsigned int); };
+extern "C" int __cdecl sub_004B4A50(...);
+extern "C" int __cdecl sub_004B4AD0(...);
+
+extern "C" int __cdecl sub_004B48C0(int value, int value2)
+{
+    int value3;
+    int result;
+    int ptr = (int)sub_0043CE20((unsigned int)16, (unsigned int)(int)sub_004B4AD0());
+    if (ptr != 0) {
+        value3 = (int)((C_004b4820*)ptr)->sub_004B4820((unsigned int)value, (unsigned int)value2);
+    } else {
+        value3 = 0;
+    }
+    int ptr2 = (int)sub_004B4A50();
+    int ptr3 = *(int*)((char*)ptr2 + 4);
+    if ((unsigned int)ptr3 < (unsigned int)*(int*)((char*)ptr2 + 8)) {
+        *(int*)((char*)ptr2 + 4) = ptr3 + 4;
+        result = value3;
+        if (ptr3 == 0) {
+            return result;
+        }
+        *(int*)ptr3 = value3;
+        return result;
+    }
+    result = value3;
+    return result;
+}
+
 // [TODO] 0x004B4910 sub_004B4910 (136 B)
 // ============================================================================
 // [VERIFIED] sub_004B49A0 (0x004B49A0, 27 B)
@@ -92985,7 +95168,38 @@ int __cdecl sub_004B4A50(void)
     return DAT_0081D5F0;
 }
 
-// [TODO] 0x004B4A60 sub_004B4A60 (36 B)
+// ============================================================================
+// [VERIFIED] sub_004B4A60 (0x004B4A60, 36 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_000852C0 (Proto 0x000852C0), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: proto
+// va: 0x004B4A60
+// what: Returns one of three global lists chosen by the given type (1, 2 or 4).
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+extern "C" int DAT_0081D5F4;
+extern "C" int DAT_0081D5F8;
+extern "C" int DAT_0081D5FC;
+
+extern "C" int __cdecl sub_004B4A60(int value)
+{
+    int result;
+    if (value != 1) {
+        if (value == 2) {
+            return DAT_0081D5F8;
+        }
+        result = DAT_0081D5FC;
+        if (value == 4) {
+            return result;
+        }
+    }
+    result = DAT_0081D5F4;
+    return result;
+}
+
 // ============================================================================
 // [VERIFIED] sub_004B4A90 (0x004B4A90, 6 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -93468,8 +95682,66 @@ int Class_004B66B0::sub_004B66B0()
     return 0;
 }
 
-// [TODO] 0x004B66E0 sub_004B66E0 (45 B)
-// [TODO] 0x004B6710 sub_004B6710 (47 B)
+// ============================================================================
+// [VERIFIED] sub_004B66E0 (0x004B66E0, 45 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_000867B0 (Proto 0x000867B0), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: proto
+// va: 0x004B66E0
+// what: Unless a flag is set, adds a bit mask looked up through the given object to the object's 16-bit flag field.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+struct C_004b7ab0 { int sub_004B7AB0(unsigned int); };
+
+extern "C" void __fastcall sub_004B66E0(char* value, int unused, int obj)
+{
+    int ptr;
+    int ptr2;
+    if ((*(unsigned char*)((char*)(int)value + 0x24) & 1) == 0) {
+        ptr = obj;
+        ptr2 = *(int*)((char*)ptr + 0xc);
+        if (ptr2 != 0) {
+            *(unsigned char*)&obj = *(unsigned char*)((char*)ptr + 0x25);
+            ptr = (int)((C_004b7ab0*)ptr2)->sub_004B7AB0((unsigned int)obj);
+            *(unsigned short*)((char*)(int)value + 0x1e) |= (unsigned short)ptr;
+        }
+    }
+    return;
+}
+
+// ============================================================================
+// [VERIFIED] sub_004B6710 (0x004B6710, 47 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_000867E0 (Proto 0x000867E0), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: proto
+// va: 0x004B6710
+// what: Unless a flag is set, removes a bit mask looked up through the given object from the object's 16-bit flag field.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+struct C_004b7ab0 { int sub_004B7AB0(unsigned int); };
+
+extern "C" void __fastcall sub_004B6710(char* value, int unused, int obj)
+{
+    int ptr;
+    int ptr2;
+    if ((*(unsigned char*)((char*)(int)value + 0x24) & 1) == 0) {
+        ptr = obj;
+        ptr2 = *(int*)((char*)ptr + 0xc);
+        if (ptr2 != 0) {
+            *(unsigned char*)&obj = *(unsigned char*)((char*)ptr + 0x25);
+            ptr = ~(int)((C_004b7ab0*)ptr2)->sub_004B7AB0((unsigned int)obj);
+            *(unsigned short*)((char*)(int)value + 0x1e) &= (unsigned short)ptr;
+        }
+    }
+    return;
+}
+
 // [TODO] 0x004B6740 sub_004B6740 (231 B)
 // [TODO] 0x004B6830 sub_004B6830 (98 B)
 // [TODO] 0x004B68A0 sub_004B68A0 (42 B)
@@ -93511,7 +95783,35 @@ L_17:
     ;
 }
 
-// [TODO] 0x004B68F0 sub_004B68F0 (33 B)
+// ============================================================================
+// [VERIFIED] sub_004B68F0 (0x004B68F0, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_000869B0 (Proto 0x000869B0), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: proto
+// va: 0x004B68F0
+// what: Sets a byte setting and, when it changed, notifies the object's owner.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+struct C_004B49A0 { int sub_004B49A0(unsigned int); };
+
+extern "C" int __fastcall sub_004B68F0(char* value, int unused, int value2)
+{
+    int ptr;
+    unsigned char flag = (unsigned char)value2;
+    if (*(unsigned char*)((char*)(int)value + 0x27) != flag) {
+        *(unsigned char*)((char*)(int)value + 0x27) = flag;
+        ptr = *(int*)((char*)(int)value + 0x10);
+        if (ptr != 0) {
+            value2 = (int)value;
+            return (int)((C_004B49A0*)ptr)->sub_004B49A0((unsigned int)value2);
+        }
+    }
+    return (int)value;
+}
+
 // [TODO] 0x004B6920 sub_004B6920 (94 B)
 // [TODO] 0x004B6980 sub_004B6980 (436 B)
 // [TODO] 0x004B6B40 sub_004B6B40 (127 B)
@@ -94223,7 +96523,34 @@ VarietyFile* VarietyFile::vfunc_01(int a1)
     return this;
 }
 
-// [TODO] 0x004BA050 sub_004BA050 (39 B)
+// ============================================================================
+// [VERIFIED] sub_004BA050 (0x004BA050, 39 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0016F000 (Proto 0x0016F000), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: proto
+// va: 0x004BA050
+// what: Removes the entry at the given position from a list of pointers by moving the later ones down one place.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+extern "C" int __fastcall sub_004BA050(char* value, int unused, int obj)
+{
+    int ptr;
+    int value2 = *(int*)((char*)(int)value + 4);
+    int result = obj + 4;
+    if (result != value2) {
+        ptr = obj - result;
+        do {
+            *(int*)((char*)ptr + result) = *(int*)result;
+            result += 4;
+        } while (result != value2);
+    }
+    *(int*)((char*)(int)value + 4) += -4;
+    return result;
+}
+
 // [TODO] 0x004BA080 sub_004BA080 (165 B)
 // [TODO] 0x004BA130 sub_004BA130 (234 B)
 // [TODO] 0x004BA220 sub_004BA220 (220 B)
@@ -96096,7 +98423,53 @@ int Class_004BD6E0::sub_004BD6E0()
     return 0;
 }
 
-// [TODO] 0x004BD710 sub_004BD710 (88 B)
+// ============================================================================
+// [VERIFIED] sub_004BD710 (0x004BD710, 88 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_00096D80 (0x00096D80), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: xb
+// va: 0x004BD710
+// what: Switches the object between on and off states when a check changes, calling its stored callback on each change.
+// how: lifted from the Xbox machine code by c2scope's il2c_lift (cl 13.10.3052); calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+struct C_004bd240 { int sub_004BD240(unsigned int); };
+
+extern "C" int __fastcall sub_004BD710(char* self, int edx_unused, int a4)
+{
+    int t1000;
+    int t1003;
+    int t1004;
+    int t1007;
+    int t1008;
+    t1000 = (int)((int)(a4));
+    t1003 = (int)((int)(self));
+    t1004 = (int)((C_004bd240*)((int)(self)))->sub_004BD240((unsigned int)(t1000));
+    t1007 = (int)(*(int*)((char*)(t1003) + 36));
+    if (t1007 == (int)0) {
+        if ((unsigned char)(t1004) != (unsigned char)0) {
+            t1008 = (int)(*(int*)((char*)(t1003) + 4));
+            if (t1008 != (int)0) {
+                t1008 = (int)((int (__cdecl*)(int, int, int))(t1008))((int)(t1003), (int)((int)1), (int)(t1007));
+            }
+            *(int*)((char*)(t1003) + 36) = (int)((int)1);
+            return (int)(t1008);
+        }
+    }
+    if (t1007 == (int)1) {
+        if ((unsigned char)(t1004) == (unsigned char)0) {
+            t1004 = (int)(*(int*)((char*)(t1003) + 4));
+            if (t1004 != (int)0) {
+                t1004 = (int)((int (__cdecl*)(int, int, int))(t1004))((int)(t1003), (int)((int)0), (int)((int)0));
+            }
+            *(int*)((char*)(t1003) + 36) = (int)((int)0);
+        }
+    }
+    return (int)(t1004);
+}
+
 // [TODO] 0x004BD770 sub_004BD770 (169 B)
 // [TODO] 0x004BD820 sub_004BD820 (454 B)
 // [TODO] 0x004BD9F0 sub_004BD9F0 (96 B)
@@ -96915,7 +99288,33 @@ void Class_004BE8D0::sub_004BE8D0()
 // [TODO] 0x004BE9F0 sub_004BE9F0 (112 B)
 // [TODO] 0x004BEA60 sub_004BEA60 (38 B)
 // [TODO] 0x004BEA90 sub_004BEA90 (108 B)
-// [TODO] 0x004BEB00 sub_004BEB00 (34 B)
+// ============================================================================
+// [VERIFIED] sub_004BEB00 (0x004BEB00, 34 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0008C800 (Proto 0x0008C800), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: proto
+// va: 0x004BEB00
+// what: Copies a three-float vector into the object at +0x20 and passes it on to another of its methods.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+struct C_004be9f0 { void sub_004BE9F0(unsigned int); };
+
+extern "C" void __fastcall sub_004BEB00(char* value, int unused, int obj)
+{
+    int ptr = obj;
+    int value2 = *(int*)ptr;
+    int ptr2 = (int)value + 32;
+    *(int*)ptr2 = value2;
+    *(int*)((char*)ptr2 + 4) = *(int*)((char*)ptr + 4);
+    *(int*)((char*)ptr2 + 8) = *(int*)((char*)ptr + 8);
+    obj = ptr2;
+    ((C_004be9f0*)(int)value)->sub_004BE9F0((unsigned int)obj);
+    return;
+}
+
 // [TODO] 0x004BEB30 sub_004BEB30 (248 B)
 // ============================================================================
 // [VERIFIED] sub_004BEC30 (0x004BEC30, 95 B)
@@ -98089,7 +100488,33 @@ const char* __cdecl sub_004C0610(bool value)
 // [TODO] 0x004C0A00 sub_004C0A00 (198 B)
 // [TODO] 0x004C0AD0 sub_004C0AD0 (520 B)
 // [TODO] 0x004C0CE0 sub_004C0CE0 (71 B)
-// [TODO] 0x004C0D30 sub_004C0D30 (57 B)
+// ============================================================================
+// [VERIFIED] sub_004C0D30 (0x004C0D30, 57 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0008ECB0 (Proto 0x0008ECB0), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: proto
+// va: 0x004C0D30
+// what: Calls one helper when the first argument is null, otherwise passes both arguments to another helper and returns the first.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+extern "C" void __cdecl sub_004C0A00(...);
+extern "C" int __cdecl sub_004C0CE0(...);
+
+extern "C" int __cdecl sub_004C0D30(int value, int value2)
+{
+    int result = value;
+    if (result == 0) {
+        return (int)sub_004C0CE0((unsigned int)value2);
+    }
+    int value3 = (int)&value;
+    value = 0;
+    sub_004C0A00((unsigned int)result, (unsigned int)value2, (unsigned int)value3, (unsigned int)0);
+    return result;
+}
+
 // [TODO] 0x004C0D70 sub_004C0D70 (60 B)
 // [TODO] 0x004C0DB0 sub_004C0DB0 (127 B)
 // ============================================================================
@@ -100510,7 +102935,75 @@ L_2D:
     return r_eax;
 }
 
-// [TODO] 0x004C6C80 sub_004C6C80 (158 B)
+// ============================================================================
+// [VERIFIED] sub_004C6C80 (0x004C6C80, 158 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_00095040 (Proto 0x00095040), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: proto
+// va: 0x004C6C80
+// what: Refreshes the object's sub-parts from its main linked object, including memory segments and two parts given indices from a second linked object.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+struct C_006e9820 { int sub_006E9820(); };
+struct C_004c4f10 { int sub_004C4F10(); };
+struct C_004d0880 { int sub_004D0880(); };
+struct C_004d09e0 { int sub_004D09E0(); };
+struct C_004da200 { int sub_004DA200(unsigned int, unsigned int, unsigned int); };
+struct C_004dd460 { void sub_004DD460(unsigned int); };
+struct C_004dd4f0 { void sub_004DD4F0(unsigned int); };
+struct C_00409cf0 { void sub_00409CF0(unsigned int); };
+
+extern "C" void __fastcall sub_004C6C80(char* value, int unused)
+{
+    int ptr2;
+    int ptr3;
+    int ptr4;
+    int value2;
+    int ptr5;
+    int value3;
+    int value4;
+    int value5;
+    int value6;
+    int ptr6;
+    int value7;
+    int ptr7;
+    int ptr = *(int*)(int)value;
+    if (ptr != 0) {
+        ptr2 = (int)((C_004d09e0*)ptr)->sub_004D09E0();
+        if (ptr2 != 0) {
+            ((C_00409cf0*)((int)value + 180))->sub_00409CF0((unsigned int)*(int*)((char*)ptr2 + 0x18));
+        }
+        ptr3 = *(int*)(int)value;
+        ptr4 = (int)value + 92;
+        ((C_004dd460*)ptr4)->sub_004DD460((unsigned int)(int)((C_006e9820*)ptr3)->sub_006E9820());
+        ((C_004dd4f0*)ptr4)->sub_004DD4F0((unsigned int)1);
+        value2 = (int)((C_004d0880*)*(int*)(int)value)->sub_004D0880();
+        ptr5 = *(int*)((char*)(int)value + 4);
+        value3 = -1;
+        value4 = 0;
+        value5 = value2;
+        value6 = value3;
+        if (ptr5 != 0) {
+            ptr6 = *(int*)ptr5;
+            if (ptr6 != 0) {
+                value7 = *(int*)((char*)ptr6 + 4);
+                value3 = *(int*)ptr6;
+                value6 = value7;
+            }
+            ptr7 = (int)((C_004c4f10*)ptr5)->sub_004C4F10();
+            if (ptr7 != 0) {
+                value4 = *(int*)((char*)ptr7 + 0x18);
+            }
+        }
+        ((C_004da200*)((int)value + 188))->sub_004DA200((unsigned int)value4, (unsigned int)value5, (unsigned int)value3);
+        ((C_004da200*)((int)value + 240))->sub_004DA200((unsigned int)value4, (unsigned int)value5, (unsigned int)value6);
+    }
+    return;
+}
+
 // [TODO] 0x004C6D20 sub_004C6D20 (63 B)
 // [TODO] 0x004C6D60 sub_004C6D60 (63 B)
 // ============================================================================
@@ -102202,7 +104695,29 @@ Class_004CCB30* Class_004CCB30::sub_004CCB30()
     return this;
 }
 
-// [TODO] 0x004CCB50 sub_004CCB50 (59 B)
+// ============================================================================
+// [VERIFIED] sub_004CCB50 (0x004CCB50, 59 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0009B240 (Proto 0x0009B240), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: proto
+// va: 0x004CCB50
+// what: Returns true when the given value lies inside the object's range shrunk at each end by the given percentage of a margin.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+extern "C" bool __fastcall sub_004CCB50(char* value, int unused, int value2, int value3)
+{
+    int value4 = *(int*)((char*)(int)value + 0x4c) * value3 / 100;
+    if (value2 >= *(int*)((char*)(int)value + 0x3c) + value4) {
+        if (value2 <= *(int*)((char*)(int)value + 0x48) - value4) {
+            return (bool)true;
+        }
+    }
+    return (bool)false;
+}
+
 // ============================================================================
 // [VERIFIED] sub_004CCB90 (0x004CCB90, 46 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -102409,7 +104924,47 @@ Class_004CCD70* Class_004CCD70::sub_004CCD70()
 // [TODO] 0x004CCDB0 sub_004CCDB0 (23 B)
 // [TODO] 0x004CCDD0 sub_004CCDD0 (57 B)
 // [TODO] 0x004CCE10 sub_004CCE10 (71 B)
-// [TODO] 0x004CCE60 sub_004CCE60 (93 B)
+// ============================================================================
+// [VERIFIED] sub_004CCE60 (0x004CCE60, 93 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_000A7310 (0x000A7310), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: xb
+// va: 0x004CCE60
+// what: Looks up the index of the given name in the object's linked table, returning -1 when it is missing or out of range.
+// how: lifted from the Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+extern "C" int __cdecl sub_004660F0(...);
+struct C_006684a0 { int sub_006684A0(unsigned int); };
+
+extern "C" int __fastcall sub_004CCE60(char* value, int unused, int value2, int unused2)
+{
+    int value3;
+    int ptr2;
+    int result = -1;
+    if (value2 == 0) {
+        return -1;
+    }
+    int ptr = *(int*)((char*)(int)value + 0x80);
+    if (ptr != 0) {
+        if (*(unsigned char*)ptr != 0) {
+            value3 = *(int*)((char*)(int)value + 0x84);
+            if (value3 != 0) {
+                ptr2 = (int)sub_004660F0((unsigned int)ptr, (unsigned int)value3);
+                if (ptr2 != 0) {
+                    result = (int)((C_006684a0*)ptr2)->sub_006684A0((unsigned int)value2);
+                    if (result < 0 || (unsigned int)result >= (unsigned int)*(int*)((char*)ptr2 + 0xc)) {
+                        result |= -1;
+                    }
+                }
+            }
+        }
+    }
+    return result;
+}
+
 // [TODO] 0x004CCEC0 sub_004CCEC0 (69 B)
 // [TODO] 0x004CCF10 sub_004CCF10 (135 B)
 // [TODO] 0x004CCFA0 sub_004CCFA0 (109 B)
@@ -102969,7 +105524,51 @@ void Class_004D03F0::sub_004D03F0(int a1)
 }
 
 // [TODO] 0x004D0420 sub_004D0420 (33 B)
-// [TODO] 0x004D0450 sub_004D0450 (70 B)
+// ============================================================================
+// [VERIFIED] sub_004D0450 (0x004D0450, 70 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0009ED40 (Proto 0x0009ED40), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: proto
+// va: 0x004D0450
+// what: Destroys every object in the list and then empties the list.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+struct VObject {
+    virtual void Unk_00(int);
+};
+
+extern "C" int __fastcall sub_004D0450(char* value, int unused)
+{
+    int ptr3;
+    int ptr = *(int*)(int)value;
+    int ptr2 = *(int*)((char*)(int)value + 4);
+    int cursor = ptr;
+    if (ptr != ptr2) {
+        do {
+            ptr3 = *(int*)cursor;
+            if (ptr3 != 0) {
+                ((VObject*)ptr3)->Unk_00(1);
+            }
+            cursor += 4;
+        } while (cursor != ptr2);
+    }
+    int value2 = *(int*)((char*)(int)value + 4);
+    int cursor2 = ptr;
+    int result = ptr2;
+    if (ptr2 != value2) {
+        do {
+            *(int*)cursor2 = *(int*)result;
+            result += 4;
+            cursor2 += 4;
+        } while (result != value2);
+    }
+    *(int*)((char*)(int)value + 4) = cursor2;
+    return result;
+}
+
 // ============================================================================
 // [VERIFIED] sub_004D04A0 (0x004D04A0, 44 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -103111,7 +105710,39 @@ bool Class_004D0800::sub_004D0800()
     return m_Field11;
 }
 
-// [TODO] 0x004D0810 sub_004D0810 (66 B)
+// ============================================================================
+// [VERIFIED] sub_004D0810 (0x004D0810, 66 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0009F030 (Proto 0x0009F030), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: proto
+// va: 0x004D0810
+// what: Passes the given setting to the object's two linked items and records it in a byte flag.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+extern "C" int __cdecl sub_00462170(...);
+
+extern "C" int __fastcall sub_004D0810(char* value, int unused, int value2)
+{
+    unsigned char flag;
+    int value3 = *(int*)((char*)(int)value + 0x14);
+    if (value3 != 0) {
+        sub_00462170((unsigned int)value3, (unsigned int)value2);
+        flag = (unsigned char)value2;
+    } else {
+        flag = 0;
+        *(unsigned char*)&value2 = flag;
+    }
+    int result = *(int*)((char*)(int)value + 0x18);
+    if (result != 0) {
+        result = (int)sub_00462170((unsigned int)result, (unsigned int)value2);
+    }
+    *(unsigned char*)((char*)(int)value + 0x11) = flag;
+    return result;
+}
+
 // ============================================================================
 // [VERIFIED] sub_004D0860 (0x004D0860, 27 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -104687,7 +107318,69 @@ Class_004D14A0* Class_004D14A0::sub_004D14A0(int a1)
     return this;
 }
 
-// [TODO] 0x004D14C0 sub_004D14C0 (295 B)
+// ============================================================================
+// [VERIFIED] sub_004D14C0 (0x004D14C0, 295 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_000ABAA0 (0x000ABAA0), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: xb
+// va: 0x004D14C0
+// what: Creates several global memory pools of fixed-size blocks and finishes with a further setup step.
+// how: lifted from the Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+extern "C" int DAT_007C7758;
+extern "C" int DAT_007C775C;
+extern "C" int DAT_007C7760;
+extern "C" int DAT_007C7764;
+extern "C" int DAT_007C7770;
+extern "C" int DAT_007C7774;
+struct C_0050C220 { void sub_0050C220(); };
+struct C_0043c1a0 { void sub_0043C1A0(unsigned int); };
+struct C_0043c1c0 { void sub_0043C1C0(unsigned int, unsigned int); };
+struct C_0043c510 { void sub_0043C510(); };
+extern "C" int __cdecl sub_0043D650(...);
+extern "C" int __cdecl sub_0043D6A0(...);
+extern "C" int __cdecl sub_004E0AF0(...);
+struct C_00673c00 { int sub_00673C00(); };
+struct C_00409cf0 { void sub_00409CF0(unsigned int); };
+
+extern "C" void __cdecl sub_004D14C0(void)
+{
+    int v_l12[2];
+    int value = DAT_007C775C;
+    int value2 = (int)sub_0043D650((unsigned int)value, (unsigned int)57344, (unsigned int)12, (unsigned int)16);
+    int ptr = (int)&v_l12;
+    DAT_007C7758 = value2;
+    ((C_0043c510*)ptr)->sub_0043C510();
+    ((C_00409cf0*)(int)&v_l12)->sub_00409CF0((unsigned int)16);
+    ((C_0043c1c0*)(int)&v_l12)->sub_0043C1C0((unsigned int)1, (unsigned int)36);
+    ((C_0043c1c0*)(int)&v_l12)->sub_0043C1C0((unsigned int)1, (unsigned int)8);
+    ((C_0043c1c0*)(int)&v_l12)->sub_0043C1C0((unsigned int)1, (unsigned int)96);
+    ((C_0043c1c0*)(int)&v_l12)->sub_0043C1C0((unsigned int)4, (unsigned int)124);
+    ((C_0043c1a0*)(int)&v_l12)->sub_0043C1A0((unsigned int)300);
+    ((C_0043c1a0*)(int)&v_l12)->sub_0043C1A0((unsigned int)16);
+    ((C_0043c1a0*)(int)&v_l12)->sub_0043C1A0((unsigned int)8);
+    int value3 = (int)((C_00673c00*)(int)&v_l12)->sub_00673C00();
+    int value4 = DAT_007C7758;
+    int value5 = DAT_007C7764;
+    int value6 = (int)sub_0043D6A0((unsigned int)value5, (unsigned int)10, (unsigned int)(value3 + 32), (unsigned int)value4, (unsigned int)16);
+    int ptr2 = (int)&v_l12;
+    DAT_007C7760 = value6;
+    ((C_0050C220*)ptr2)->sub_0050C220();
+    ((C_0043c1c0*)(int)&v_l12)->sub_0043C1C0((unsigned int)1, (unsigned int)96);
+    ((C_0043c1c0*)(int)&v_l12)->sub_0043C1C0((unsigned int)1, (unsigned int)124);
+    ((C_0043c1a0*)(int)&v_l12)->sub_0043C1A0((unsigned int)4);
+    ((C_0043c1a0*)(int)&v_l12)->sub_0043C1A0((unsigned int)2);
+    int value7 = (int)((C_00673c00*)(int)&v_l12)->sub_00673C00();
+    int value8 = DAT_007C7758;
+    int value9 = DAT_007C7774;
+    DAT_007C7770 = (int)sub_0043D6A0((unsigned int)value9, (unsigned int)10, (unsigned int)(value7 + 32), (unsigned int)value8, (unsigned int)16);
+    sub_004E0AF0();
+    return;
+}
+
 // ============================================================================
 // [VERIFIED] sub_004D15F0 (0x004D15F0, 143 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -105162,7 +107855,38 @@ L_25:
 // [TODO] 0x004D2750 sub_004D2750 (1409 B)
 // [TODO] 0x004D2CE0 sub_004D2CE0 (238 B)
 // [TODO] 0x004D2DD0 sub_004D2DD0 (220 B)
-// [TODO] 0x004D2EB0 sub_004D2EB0 (79 B)
+// ============================================================================
+// [VERIFIED] sub_004D2EB0 (0x004D2EB0, 79 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_000AD800 (0x000AD800), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: xb
+// va: 0x004D2EB0
+// what: Gets a matrix from the object and sets up one of its parts with it, using scales of 1.
+// how: lifted from the Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+struct C_004d1710 { void sub_004D1710(unsigned int); };
+struct C_004dd040 { void sub_004DD040(unsigned int); };
+struct C_004dd0b0 { void sub_004DD0B0(); };
+struct C_004dd0c0 { void sub_004DD0C0(unsigned int); };
+struct C_004dd0e0 { void sub_004DD0E0(unsigned int); };
+struct C_004dd100 { int sub_004DD100(unsigned int); };
+
+extern "C" void __fastcall sub_004D2EB0(char* value, int unused)
+{
+    int v_l64[16];
+    ((C_004d1710*)(int)value)->sub_004D1710((unsigned int)(int)&v_l64);
+    int ptr = (int)value + 1244;
+    ((C_004dd040*)ptr)->sub_004DD040((unsigned int)1);
+    ((C_004dd0b0*)ptr)->sub_004DD0B0();
+    ((C_004dd0c0*)ptr)->sub_004DD0C0((unsigned int)(int)&v_l64);
+    ((C_004dd0e0*)ptr)->sub_004DD0E0((unsigned int)1065353216);
+    ((C_004dd100*)ptr)->sub_004DD100((unsigned int)1065353216);
+    return;
+}
+
 // ============================================================================
 // [VERIFIED] sub_004D2F00 (0x004D2F00, 101 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -107805,7 +110529,35 @@ L_3C:
 }
 
 // [TODO] 0x004DE240 sub_004DE240 (406 B)
-// [TODO] 0x004DE3E0 sub_004DE3E0 (53 B)
+// ============================================================================
+// [VERIFIED] sub_004DE3E0 (0x004DE3E0, 53 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_000ABEC0 (Proto 0x000ABEC0), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: proto
+// va: 0x004DE3E0
+// what: Copies the 4x4 matrix of the object's linked item into the given buffer, returning true when there is one.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+#include <string.h>
+struct C_0041fe50 { int sub_0041FE50(); };
+struct C_006c5390 { int sub_006C5390(unsigned int); };
+
+extern "C" bool __fastcall sub_004DE3E0(char* value, int unused, int obj)
+{
+    int ptr = *(int*)(int)value;
+    if (ptr != 0) {
+        ptr = (int)((C_0041fe50*)*(int*)ptr)->sub_0041FE50();
+        if (ptr != 0) {
+            memcpy((void*)obj, (void*)(int)((C_006c5390*)ptr)->sub_006C5390((unsigned int)0), (unsigned int)64);
+            return (bool)true;
+        }
+    }
+    return (bool)false;
+}
+
 // ============================================================================
 // [VERIFIED] sub_004DE420 (0x004DE420, 37 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -108100,7 +110852,37 @@ void Class_004DEC10::sub_004DEC10()
 }
 
 // [TODO] 0x004DEC50 sub_004DEC50 (265 B)
-// [TODO] 0x004DED60 sub_004DED60 (72 B)
+// ============================================================================
+// [VERIFIED] sub_004DED60 (0x004DED60, 72 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_000BA090 (0x000BA090), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: xb
+// va: 0x004DED60
+// what: Updates the item in the given slot (0 to 29) with two values and writes out its scaled result, returning true when the slot was used.
+// how: lifted from the Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+struct C_004da350 { void sub_004DA350(unsigned int, unsigned int); };
+struct C_004dd3a0 { double sub_004DD3A0(unsigned int); };
+
+extern "C" bool __fastcall sub_004DED60(char* value, int unused, float x, int value2, int value3, int obj)
+{
+    int ptr;
+    if (value2 >= 0) {
+        if (value2 < 30) {
+            ptr = *(int*)((char*)(int)value + value2 * 4 + 8);
+            if (ptr != 0) {
+                ((C_004da350*)ptr)->sub_004DA350((unsigned int)*(int*)&x, (unsigned int)value3);
+                *(float*)obj = (float)((double)((C_004dd3a0*)(int)value)->sub_004DD3A0((unsigned int)value2) * x);
+                return (bool)true;
+            }
+        }
+    }
+    return (bool)false;
+}
+
 // [TODO] 0x004DEDB0 sub_004DEDB0 (105 B)
 // [TODO] 0x004DEE20 sub_004DEE20 (188 B)
 // [TODO] 0x004DEEE0 sub_004DEEE0 (257 B)
@@ -108226,7 +111008,33 @@ L_37:
 // [TODO] 0x004DFC50 sub_004DFC50 (179 B)
 // [TODO] 0x004DFD10 sub_004DFD10 (1562 B)
 // [TODO] 0x004E0330 sub_004E0330 (151 B)
-// [TODO] 0x004E03D0 sub_004E03D0 (74 B)
+// ============================================================================
+// [VERIFIED] sub_004E03D0 (0x004E03D0, 74 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_000ADCA0 (Proto 0x000ADCA0), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: proto
+// va: 0x004E03D0
+// what: Works out a result from the given values and passes two of the given object's values on to the object's linked item.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+extern "C" void __cdecl sub_004637A0(...);
+extern "C" int __cdecl sub_00463820(...);
+struct C_004df530 { void sub_004DF530(unsigned int, unsigned int, unsigned int, unsigned int); };
+
+extern "C" void __fastcall sub_004E03D0(char* value, int unused, int value2, int obj, int value3)
+{
+    int v_l12[3];
+    if (*(int*)(int)value != 0) {
+        ((C_004df530*)(int)value)->sub_004DF530((unsigned int)value2, (unsigned int)obj, (unsigned int)value3, (unsigned int)(int)&v_l12);
+        sub_004637A0((unsigned int)*(int*)(int)value, (unsigned int)*(int*)((char*)obj + 0xc));
+        sub_00463820((unsigned int)*(int*)(int)value, (unsigned int)*(int*)((char*)obj + 0x10));
+    }
+    return;
+}
+
 // [TODO] 0x004E0420 sub_004E0420 (157 B)
 // [TODO] 0x004E04C0 sub_004E04C0 (97 B)
 // ============================================================================
@@ -109734,7 +112542,63 @@ bool Class_004E6600::sub_004E6600(bool a1)
     return a1;
 }
 
-// [TODO] 0x004E6610 sub_004E6610 (116 B)
+// ============================================================================
+// [VERIFIED] sub_004E6610 (0x004E6610, 116 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_000B5330 (Proto 0x000B5330), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: proto
+// va: 0x004E6610
+// what: Reads values from the given object's linked items and passes them to four of the object's sub-fields.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+struct C_00409cf0 { int sub_00409CF0(unsigned int); };
+
+extern "C" void __fastcall sub_004E6610(char* value, int unused, int obj)
+{
+    int ptr;
+    int ptr2;
+    int ptr3;
+    int ptr4;
+    int value2;
+    int value3;
+    *(int*)(int)value = 0;
+    do {
+        if (obj != 0) {
+            ptr = *(int*)obj;
+            if (ptr != 0) {
+                ptr2 = *(int*)ptr;
+                if (ptr2 != 0) {
+                    *(int*)((char*)(int)value + 4) = *(int*)((char*)ptr2 + 0x90);
+                }
+            }
+            ptr3 = *(int*)((char*)obj + 4);
+            if (ptr3 != 0) {
+                ptr4 = *(int*)((char*)ptr3 + 0x24);
+                *(int*)(int)value = ptr4;
+                if (ptr4 != 0) {
+                    value2 = *(int*)((char*)ptr4 + 8);
+                    break;
+                }
+            }
+        }
+        value2 = 0;
+    } while (0);
+    ((C_00409cf0*)((int)value + 8))->sub_00409CF0((unsigned int)value2);
+    ((C_00409cf0*)((int)value + 16))->sub_00409CF0((unsigned int)value2);
+    int ptr5 = *(int*)(int)value;
+    if (ptr5 != 0) {
+        value3 = *(int*)((char*)ptr5 + 0xc);
+    } else {
+        value3 = 0;
+    }
+    ((C_00409cf0*)((int)value + 24))->sub_00409CF0((unsigned int)value3);
+    ((C_00409cf0*)((int)value + 32))->sub_00409CF0((unsigned int)value3);
+    return;
+}
+
 // [TODO] 0x004E6690 sub_004E6690 (228 B)
 // [TODO] 0x004E6780 sub_004E6780 (206 B)
 // [TODO] 0x004E6850 sub_004E6850 (403 B)
@@ -111278,7 +114142,31 @@ int Class_004E8AF0::sub_004E8AF0(int a1, bool a2)
     return a1;
 }
 
-// [TODO] 0x004E8B10 sub_004E8B10 (44 B)
+// ============================================================================
+// [VERIFIED] sub_004E8B10 (0x004E8B10, 44 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_00224320 (0x00224320), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: xb
+// va: 0x004E8B10
+// what: Stores a value from its linked data in a global object and calls it with the object's handle, then sets a done flag.
+// how: lifted from the Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+extern "C" int DAT_00825A78;
+struct C_0057acf0 { int sub_0057ACF0(unsigned int, unsigned int); };
+
+extern "C" void __fastcall sub_004E8B10(char* value, int unused)
+{
+    int value2 = *(int*)((char*)*(int*)((char*)(int)value + 0x18) + 4);
+    int ptr = DAT_00825A78;
+    *(int*)((char*)ptr + 0xb4) = value2;
+    ((C_0057acf0*)ptr)->sub_0057ACF0((unsigned int)*(int*)((char*)(int)value + 0x39c), (unsigned int)0);
+    *(unsigned char*)((char*)(int)value + 0x3a0) = 1;
+    return;
+}
+
 // [TODO] 0x004E8B40 sub_004E8B40 (117 B)
 // ============================================================================
 // [VERIFIED] sub_004E8BC0 (0x004E8BC0, 17 B)
@@ -111991,7 +114879,86 @@ L_67:
 // [TODO] 0x004ECCD0 sub_004ECCD0 (855 B)
 // [TODO] 0x004ED030 sub_004ED030 (301 B)
 // [TODO] 0x004ED160 sub_004ED160 (121 B)
-// [TODO] 0x004ED1E0 sub_004ED1E0 (148 B)
+// ============================================================================
+// [VERIFIED] sub_004ED1E0 (0x004ED1E0, 148 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_00228C60 (0x00228C60), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: xb
+// va: 0x004ED1E0
+// what: Returns true when the requested number fits in the places left out of 10 and the checks on the given object pass; else may queue a request.
+// how: lifted from the Xbox machine code by c2scope's il2c_lift (cl 13.10.3052); calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+extern "C" int __cdecl sub_004644A0(...);
+extern "C" int __cdecl sub_004644C0(...);
+struct C_005f74f0 { int sub_005F74F0(); };
+struct C_004ec140 { int sub_004EC140(unsigned int, unsigned int, unsigned int); };
+
+extern "C" bool __fastcall sub_004ED1E0(char* self, int edx_unused, int a4, int a8, int a12)
+{
+    int t1001;
+    int t1003;
+    int t1007;
+    int t1008;
+    int t1009;
+    int t1010;
+    int t1011;
+    int t1012;
+    int t1013;
+    int t1014;
+    int t1015;
+    int t1016;
+    int t1017;
+    int t1018;
+    int t1019;
+    int t1020;
+    int t1021;
+    int t1022;
+    bool t1032;
+    int t1034;
+    int t1035;
+    int t1036;
+    int t1037;
+    bool t1043;
+    t1001 = (int)((int)(a8));
+    t1003 = (int)((int)(a4));
+    t1007 = (int)((int)(self));
+    t1008 = (int)(*(int*)((char*)(t1007) + 96));
+    t1009 = (int)(*(short*)((char*)(t1008) + 56));
+    t1010 = (int)(*(int*)((char*)(t1007) + 88));
+    t1011 = (int)(*(short*)((char*)(t1010) + 56));
+    t1012 = (int)((int)10);
+    t1013 = (int)(t1012 - t1009);
+    t1014 = (int)(*(int*)((char*)(t1007) + 80));
+    t1015 = (int)(*(short*)((char*)(t1014) + 56));
+    t1016 = (int)(t1013 - t1011);
+    t1017 = (int)(*(int*)((char*)(t1007) + 72));
+    t1018 = (int)(*(short*)((char*)(t1017) + 56));
+    t1019 = (int)(t1016 - t1015);
+    t1020 = (int)(t1019 - t1018);
+    if (t1001 <= t1020) {
+        t1021 = (int)((int)(a12));
+        t1022 = (int)((C_005f74f0*)(t1021))->sub_005F74F0();
+        if (t1022 == (int)0 || (t1022 = (int)sub_004644A0((unsigned int)((int)1)), (unsigned char)(t1022) != (unsigned char)0)) {
+            if (t1003 != (int)2 || (t1022 = (int)sub_004644C0((unsigned int)((int)1)), (unsigned char)(t1022) != (unsigned char)0)) {
+                t1032 = true;
+                return (bool)(t1032);
+            }
+        }
+    }
+    t1034 = (int)((int)(a12));
+    t1035 = (int)(*(unsigned char*)((char*)(t1034) + 21));
+    if ((unsigned int)(t1035) > (unsigned int)2) {
+        t1036 = (int)(t1001 - t1020);
+        t1037 = (int)(t1007);
+        t1035 = (int)((C_004ec140*)(t1037))->sub_004EC140((unsigned int)(t1003), (unsigned int)(t1036), (unsigned int)(t1035));
+    }
+    t1043 = false;
+    return (bool)(t1043);
+}
+
 // [TODO] 0x004ED280 sub_004ED280 (69 B)
 // [TODO] 0x004ED2D0 sub_004ED2D0 (146 B)
 // ============================================================================
@@ -112558,7 +115525,42 @@ extern "C" Made* __cdecl sub_004F0CB0(void)
     return made;
 }
 
-// [TODO] 0x004F0CE0 sub_004F0CE0 (69 B)
+// ============================================================================
+// [VERIFIED] sub_004F0CE0 (0x004F0CE0, 69 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0022C7F0 (0x0022C7F0), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: xb
+// va: 0x004F0CE0
+// what: Fills the object's fields with defaults (several -1s, two 11s and zeros) and returns it.
+// how: lifted from the Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+struct C_00484ea0 { int sub_00484EA0(); };
+
+extern "C" int __fastcall sub_004F0CE0(char* value, int unused)
+{
+    int ptr = -1;
+    *(int*)((char*)(int)value + 4) = ptr;
+    *(unsigned char*)((char*)(int)value + 0xc) = 0;
+    *(int*)((char*)(int)value + 0x10) = 0;
+    *(int*)((char*)(int)value + 0x14) = 11;
+    *(int*)((char*)(int)value + 0x1c) = 11;
+    *(int*)((char*)(int)value + 0x20) = 0;
+    *(int*)((char*)(int)value + 0x24) = ptr;
+    *(int*)((char*)(int)value + 0x28) = ptr;
+    *(int*)((char*)(int)value + 0x2c) = 0;
+    *(unsigned char*)((char*)(int)value + 0x30) = 0;
+    *(unsigned char*)((char*)(int)value + 0x31) = 0;
+    *(unsigned char*)((char*)(int)value + 0x32) = 0;
+    *(unsigned char*)((char*)(int)value + 0x33) = 0;
+    *(unsigned char*)((char*)(int)value + 0x34) = 0;
+    *(unsigned char*)((char*)(int)value + 0x35) = 0;
+    *(int*)(int)value = (int)((C_00484ea0*)ptr)->sub_00484EA0();
+    return (int)value;
+}
+
 // ============================================================================
 // [VERIFIED] sub_004F0D30 (0x004F0D30, 21 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -113742,7 +116744,189 @@ int PresentationState::vfunc_13()
     return 0;
 }
 
-// [TODO] 0x004F1F90 sub_004F1F90 (140 B)
+// ============================================================================
+// [VERIFIED] sub_004F1F90 (0x004F1F90, 140 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_001ECD90 (Proto 0x001ECD90), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: proto
+// va: 0x004F1F90
+// what: Calls one of ten virtual methods on the object, chosen by its state number.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052); calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+struct il2c_gm0 { int m(); };
+typedef int (il2c_gm0::*il2c_gp0)();
+struct il2c_vc1 {
+    virtual void s0();
+    virtual void s1();
+    virtual void s2();
+    virtual void s3();
+    virtual void s4();
+    virtual int s5();
+};
+struct il2c_vc2 {
+    virtual void s0();
+    virtual void s1();
+    virtual void s2();
+    virtual void s3();
+    virtual void s4();
+    virtual void s5();
+    virtual int s6();
+};
+struct il2c_vc3 {
+    virtual void s0();
+    virtual void s1();
+    virtual void s2();
+    virtual void s3();
+    virtual void s4();
+    virtual void s5();
+    virtual void s6();
+    virtual int s7();
+};
+struct il2c_vc4 {
+    virtual void s0();
+    virtual void s1();
+    virtual void s2();
+    virtual void s3();
+    virtual void s4();
+    virtual void s5();
+    virtual void s6();
+    virtual void s7();
+    virtual int s8();
+};
+struct il2c_vc5 {
+    virtual void s0();
+    virtual void s1();
+    virtual void s2();
+    virtual void s3();
+    virtual void s4();
+    virtual void s5();
+    virtual void s6();
+    virtual void s7();
+    virtual void s8();
+    virtual int s9();
+};
+struct il2c_vc6 {
+    virtual void s0();
+    virtual void s1();
+    virtual void s2();
+    virtual void s3();
+    virtual void s4();
+    virtual void s5();
+    virtual void s6();
+    virtual void s7();
+    virtual void s8();
+    virtual void s9();
+    virtual int s10();
+};
+struct il2c_vc7 {
+    virtual void s0();
+    virtual void s1();
+    virtual void s2();
+    virtual void s3();
+    virtual void s4();
+    virtual void s5();
+    virtual void s6();
+    virtual void s7();
+    virtual void s8();
+    virtual void s9();
+    virtual void s10();
+    virtual int s11(int);
+};
+struct il2c_vc8 {
+    virtual void s0();
+    virtual void s1();
+    virtual void s2();
+    virtual void s3();
+    virtual void s4();
+    virtual void s5();
+    virtual void s6();
+    virtual void s7();
+    virtual void s8();
+    virtual void s9();
+    virtual void s10();
+    virtual void s11();
+    virtual int s12();
+};
+struct il2c_vc9 {
+    virtual void s0();
+    virtual void s1();
+    virtual void s2();
+    virtual void s3();
+    virtual void s4();
+    virtual void s5();
+    virtual void s6();
+    virtual void s7();
+    virtual void s8();
+    virtual void s9();
+    virtual void s10();
+    virtual void s11();
+    virtual void s12();
+    virtual int s13();
+};
+
+
+extern "C" void __fastcall sub_004F1F90(char* self, int edx_unused, int a4)
+{
+    int t1002;
+    int t1003;
+    int t1008;
+    int t1012;
+    int t1016;
+    int t1020;
+    int t1024;
+    int t1028;
+    int t1031;
+    int t1033;
+    int t1037;
+    int t1041;
+    t1002 = (int)((int)(self));
+    if ((int)*(int*)((char*)(t1002) + 8) == (int)1) {
+        t1003 = (int)(*(int*)((char*)(t1002)));
+        (((il2c_gm0*)((int)(self)))->*(*(il2c_gp0*)&(*(int*)((char*)(t1003) + 16))))();
+    }
+    if ((int)*(int*)((char*)(t1002) + 8) == (int)2) {
+        t1008 = (int)(t1002);
+        ((il2c_vc1*)(t1008))->s5();
+    }
+    if ((int)*(int*)((char*)(t1002) + 8) == (int)3) {
+        t1012 = (int)(t1002);
+        ((il2c_vc2*)(t1012))->s6();
+    }
+    if ((int)*(int*)((char*)(t1002) + 8) == (int)4) {
+        t1016 = (int)(t1002);
+        ((il2c_vc3*)(t1016))->s7();
+    }
+    if ((int)*(int*)((char*)(t1002) + 8) == (int)5) {
+        t1020 = (int)(t1002);
+        ((il2c_vc4*)(t1020))->s8();
+    }
+    if ((int)*(int*)((char*)(t1002) + 8) == (int)6) {
+        t1024 = (int)(t1002);
+        ((il2c_vc5*)(t1024))->s9();
+    }
+    if ((int)*(int*)((char*)(t1002) + 8) == (int)7) {
+        t1028 = (int)(t1002);
+        ((il2c_vc6*)(t1028))->s10();
+    }
+    if ((int)*(int*)((char*)(t1002) + 8) == (int)8) {
+        t1031 = (int)((int)(a4));
+        t1033 = (int)(t1002);
+        ((il2c_vc7*)(t1033))->s11((int)(t1031));
+    }
+    if ((int)*(int*)((char*)(t1002) + 8) == (int)9) {
+        t1037 = (int)(t1002);
+        ((il2c_vc8*)(t1037))->s12();
+    }
+    if ((int)*(int*)((char*)(t1002) + 8) == (int)10) {
+        t1041 = (int)(t1002);
+        ((il2c_vc9*)(t1041))->s13();
+    }
+    return;
+}
+
 // [TODO] 0x004F2020 HUDPresentationState::vfunc_12 (146 B)
 // [TODO] 0x004F20C0 ExoticsPresentationState::vfunc_12 (51 B)
 // [TODO] 0x004F2100 MiniGamePresentationState::vfunc_06 (228 B)
@@ -116068,7 +119252,34 @@ TeleportManager* TeleportManager::vfunc_00(int a1)
 // [TODO] 0x004F6FB0 sub_004F6FB0 (44 B)
 // [TODO] 0x004F6FE0 sub_004F6FE0 (307 B)
 // [TODO] 0x004F7120 TeleportManager::vfunc_02 (118 B)
-// [TODO] 0x004F71A0 sub_004F71A0 (30 B)
+// ============================================================================
+// [VERIFIED] sub_004F71A0 (0x004F71A0, 30 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_00232A20 (0x00232A20), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: xb
+// va: 0x004F71A0
+// what: Passes the given object's value to the HUD manager as type 8 when both exist.
+// how: lifted from the Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+extern "C" int DAT_00829E88;
+struct C_005d8470 { int sub_005D8470(unsigned int, unsigned int); };
+
+extern "C" int __cdecl sub_004F71A0(int obj)
+{
+    int ptr;
+    int result = *(int*)((char*)obj + 8);
+    if (result != 0) {
+        ptr = DAT_00829E88;
+        if (ptr != 0) {
+            result = (int)((C_005d8470*)ptr)->sub_005D8470((unsigned int)8, (unsigned int)result);
+        }
+    }
+    return result;
+}
+
 // ============================================================================
 // [VERIFIED] sub_004F71C0 (0x004F71C0, 29 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -116248,7 +119459,35 @@ L_0F:
 }
 
 // [TODO] 0x004F76A0 sub_004F76A0 (24 B)
-// [TODO] 0x004F76C0 sub_004F76C0 (59 B)
+// ============================================================================
+// [VERIFIED] sub_004F76C0 (0x004F76C0, 59 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_00232F30 (0x00232F30), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: xb
+// va: 0x004F76C0
+// what: Adds the given object's bits to a global flags value, stores them, and sets a global object's mode to 6.
+// how: lifted from the Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+extern "C" int DAT_007C8694;
+extern "C" int DAT_00823508;
+extern "C" void __cdecl sub_0042CAF0(...);
+extern "C" int __cdecl sub_0042CB00(...);
+
+extern "C" int __cdecl sub_004F76C0(int obj)
+{
+    int value = (int)sub_0042CB00();
+    sub_0042CAF0((unsigned int)(*(int*)((char*)obj + 8) | value));
+    int result = *(int*)((char*)obj + 8);
+    DAT_007C8694 = result | value;
+    int ptr = DAT_00823508;
+    *(int*)((char*)ptr + 0x10) = 6;
+    *(int*)((char*)ptr + 0x1c) = result;
+    return result;
+}
+
 // [TODO] 0x004F7700 sub_004F7700 (122 B)
 // [TODO] 0x004F7780 sub_004F7780 (124 B)
 // ============================================================================
@@ -116549,9 +119788,234 @@ void Class_004F7C40::sub_004F7C40()
     }
 }
 
-// [TODO] 0x004F7C60 sub_004F7C60 (57 B)
-// [TODO] 0x004F7CA0 sub_004F7CA0 (68 B)
-// [TODO] 0x004F7CF0 sub_004F7CF0 (54 B)
+// ============================================================================
+// [VERIFIED] sub_004F7C60 (0x004F7C60, 57 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_000EF510 (0x000EF510), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: xb
+// va: 0x004F7C60
+// what: Copies a three-number vector from the object into its owning character's data at +0x1CC.
+// how: lifted from the Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+struct VObject {
+    virtual void Unk_00();
+    virtual void Unk_01();
+    virtual void Unk_02();
+    virtual void Unk_03();
+    virtual void Unk_04();
+    virtual void Unk_05();
+    virtual void Unk_06();
+    virtual void Unk_07();
+    virtual void Unk_08();
+    virtual void Unk_09();
+    virtual void Unk_0A();
+    virtual void Unk_0B();
+    virtual void Unk_0C();
+    virtual void Unk_0D();
+    virtual void Unk_0E();
+    virtual void Unk_0F();
+    virtual void Unk_10();
+    virtual void Unk_11();
+    virtual void Unk_12();
+    virtual void Unk_13();
+    virtual void Unk_14();
+    virtual void Unk_15();
+    virtual void Unk_16();
+    virtual void Unk_17();
+    virtual void Unk_18();
+    virtual void Unk_19();
+    virtual void Unk_1A();
+    virtual void Unk_1B();
+    virtual void Unk_1C();
+    virtual void Unk_1D();
+    virtual void Unk_1E();
+    virtual void Unk_1F();
+    virtual void Unk_20();
+    virtual void Unk_21();
+    virtual void Unk_22();
+    virtual void Unk_23();
+    virtual void Unk_24();
+    virtual void Unk_25();
+    virtual void Unk_26();
+    virtual void Unk_27();
+    virtual void Unk_28();
+    virtual void Unk_29();
+    virtual void Unk_2A();
+    virtual void Unk_2B();
+    virtual void Unk_2C();
+    virtual int Unk_2D();
+};
+
+struct C_0050d6b0 { int sub_0050D6B0(); };
+struct C_00571640 { int sub_00571640(); };
+
+extern "C" int __fastcall sub_004F7C60(char* value, int unused)
+{
+    int ptr = (int)((C_00571640*)(int)((C_0050d6b0*)(int)value)->sub_0050D6B0())->sub_00571640();
+    int ptr2 = ((VObject*)(int)value)->Unk_2D();
+    *(int*)((char*)ptr + 0x1cc) = *(int*)ptr2;
+    *(int*)((char*)ptr + 0x1d0) = *(int*)((char*)ptr2 + 4);
+    int result = *(int*)((char*)ptr2 + 8);
+    *(int*)((char*)ptr + 0x1d4) = result;
+    return result;
+}
+
+// ============================================================================
+// [VERIFIED] sub_004F7CA0 (0x004F7CA0, 68 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_000EF550 (0x000EF550), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: xb
+// va: 0x004F7CA0
+// what: Copies a three-number vector from the object into its owning character's data at +0x1C0.
+// how: lifted from the Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+struct VObject {
+    virtual void Unk_00();
+    virtual void Unk_01();
+    virtual void Unk_02();
+    virtual void Unk_03();
+    virtual void Unk_04();
+    virtual void Unk_05();
+    virtual void Unk_06();
+    virtual void Unk_07();
+    virtual void Unk_08();
+    virtual void Unk_09();
+    virtual void Unk_0A();
+    virtual void Unk_0B();
+    virtual void Unk_0C();
+    virtual void Unk_0D();
+    virtual void Unk_0E();
+    virtual void Unk_0F();
+    virtual void Unk_10();
+    virtual void Unk_11();
+    virtual void Unk_12();
+    virtual void Unk_13();
+    virtual void Unk_14();
+    virtual void Unk_15();
+    virtual void Unk_16();
+    virtual void Unk_17();
+    virtual void Unk_18();
+    virtual void Unk_19();
+    virtual void Unk_1A();
+    virtual void Unk_1B();
+    virtual void Unk_1C();
+    virtual void Unk_1D();
+    virtual void Unk_1E();
+    virtual void Unk_1F();
+    virtual void Unk_20();
+    virtual void Unk_21();
+    virtual void Unk_22();
+    virtual void Unk_23();
+    virtual void Unk_24();
+    virtual void Unk_25();
+    virtual void Unk_26();
+    virtual void Unk_27();
+    virtual void Unk_28();
+    virtual void Unk_29();
+    virtual void Unk_2A();
+    virtual void Unk_2B();
+    virtual void Unk_2C();
+    virtual void Unk_2D();
+    virtual int Unk_2E(int);
+};
+
+struct C_0050d6b0 { int sub_0050D6B0(); };
+struct C_00571640 { int sub_00571640(); };
+
+extern "C" void __fastcall sub_004F7CA0(char* value, int unused)
+{
+    int v_l12[3];
+    int ptr = (int)((C_00571640*)(int)((C_0050d6b0*)(int)value)->sub_0050D6B0())->sub_00571640();
+    int value2 = (int)&v_l12;
+    int ptr2 = ptr;
+    int ptr3 = ((VObject*)(int)value)->Unk_2E(value2);
+    *(int*)((char*)ptr2 + 0x1c0) = *(int*)ptr3;
+    *(int*)((char*)ptr2 + 0x1c4) = *(int*)((char*)ptr3 + 4);
+    *(int*)((char*)ptr2 + 0x1c8) = *(int*)((char*)ptr3 + 8);
+    return;
+}
+
+// ============================================================================
+// [VERIFIED] sub_004F7CF0 (0x004F7CF0, 54 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_000EF340 (0x000EF340), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: xb
+// va: 0x004F7CF0
+// what: Asks the object for a value and stores at +0x58 a result looked up from the owning character's data.
+// how: lifted from the Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+struct VObject {
+    virtual void Unk_00();
+    virtual void Unk_01();
+    virtual void Unk_02();
+    virtual void Unk_03();
+    virtual void Unk_04();
+    virtual void Unk_05();
+    virtual void Unk_06();
+    virtual void Unk_07();
+    virtual void Unk_08();
+    virtual void Unk_09();
+    virtual void Unk_0A();
+    virtual void Unk_0B();
+    virtual void Unk_0C();
+    virtual void Unk_0D();
+    virtual void Unk_0E();
+    virtual void Unk_0F();
+    virtual void Unk_10();
+    virtual void Unk_11();
+    virtual void Unk_12();
+    virtual void Unk_13();
+    virtual void Unk_14();
+    virtual void Unk_15();
+    virtual void Unk_16();
+    virtual void Unk_17();
+    virtual void Unk_18();
+    virtual void Unk_19();
+    virtual void Unk_1A();
+    virtual void Unk_1B();
+    virtual void Unk_1C();
+    virtual void Unk_1D();
+    virtual void Unk_1E();
+    virtual void Unk_1F();
+    virtual void Unk_20();
+    virtual void Unk_21();
+    virtual void Unk_22();
+    virtual void Unk_23();
+    virtual void Unk_24();
+    virtual void Unk_25();
+    virtual void Unk_26();
+    virtual void Unk_27();
+    virtual void Unk_28();
+    virtual void Unk_29();
+    virtual void Unk_2A();
+    virtual void Unk_2B();
+    virtual void Unk_2C();
+    virtual void Unk_2D();
+    virtual int Unk_2E(int, int);
+};
+
+struct C_0050d6c0 { int sub_0050D6C0(); };
+struct C_00529930 { int sub_00529930(unsigned int); };
+
+extern "C" void __fastcall sub_004F7CF0(char* value, int unused)
+{
+    int v_l12[3];
+    int ptr = (int)((C_0050d6c0*)(int)value)->sub_0050D6C0();
+    int value2 = *(int*)((char*)(int)value + 0x58);
+    int value3 = ((VObject*)(int)value)->Unk_2E((int)&v_l12, value2);
+    *(int*)((char*)(int)value + 0x58) = (int)((C_00529930*)(ptr + 1304))->sub_00529930((unsigned int)value3);
+    return;
+}
+
 // ============================================================================
 // [VERIFIED] AIActionTreeCreatingTask::vfunc_40 (0x004F7D30, 84 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -117270,7 +120734,29 @@ int Class_004F8990::sub_004F8990()
     return !m_Field10.sub_00401220();
 }
 
-// [TODO] 0x004F89A0 GlanceAbsentMindedly::vfunc_02 (51 B)
+// ============================================================================
+// [VERIFIED] GlanceAbsentMindedly::vfunc_02 (0x004F89A0, 51 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as GlanceAbsentMindedly::vfunc_02 (0x000EFDF0), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: xb
+// va: 0x004F89A0
+// what: Glance absent-mindedly: points the given character's head toward a target position computed from this behaviour's settings.
+// how: lifted from the Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+struct C_0051eb30 { int sub_0051EB30(unsigned int, unsigned int); };
+struct C_005709d0 { double sub_005709D0(); };
+extern "C" int __cdecl sub_00571270(unsigned int, unsigned int, float);
+
+extern "C" void __fastcall sub_004F89A0(char* value, int unused, int obj)
+{
+    int v_l36[9];
+    ((C_0051eb30*)obj)->sub_0051EB30((unsigned int)0, (unsigned int)(int)sub_00571270((int)&v_l36, (int)value + 20, (float)(double)((C_005709d0*)(int)value)->sub_005709D0()));
+    return;
+}
+
 // [TODO] 0x004F89E0 WatchRunningPed::vfunc_09 (171 B)
 // [TODO] 0x004F8A90 GlanceAtOvertakingPed::vfunc_02 (130 B)
 // [TODO] 0x004F8B20 GlanceAtOvertakingPed::vfunc_09 (178 B)
@@ -118110,7 +121596,41 @@ int Class_004FA110::sub_004FA110()
     return r_eax;
 }
 
-// [TODO] 0x004FA150 sub_004FA150 (97 B)
+// ============================================================================
+// [VERIFIED] sub_004FA150 (0x004FA150, 97 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_000F1400 (0x000F1400), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: xb
+// va: 0x004FA150
+// what: Updates a stored vector and, when the state is 1, copies the result vector out and returns true.
+// how: lifted from the Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+struct il2c_bv12 { int d[3]; };
+
+struct C_004ABEC0 { void sub_004ABEC0(); };
+struct C_00673c00 { int sub_00673C00(); };
+struct C_0050bcd0 { int sub_0050BCD0(); };
+struct C_0050bc60 { void sub_0050BC60(il2c_bv12); };
+
+extern "C" bool __fastcall sub_004FA150(char* value, int unused, int unused2, int unused3, int obj, int obj2)
+{
+    int ptr2;
+    int ptr = (int)value + 380;
+    ((C_0050bc60*)ptr)->sub_0050BC60(*(il2c_bv12*)(obj + 0));
+    ((C_004ABEC0*)ptr)->sub_004ABEC0();
+    if ((int)((C_00673c00*)ptr)->sub_00673C00() == 1) {
+        ptr2 = (int)((C_0050bcd0*)ptr)->sub_0050BCD0();
+        *(int*)obj2 = *(int*)ptr2;
+        *(int*)((char*)obj2 + 4) = *(int*)((char*)ptr2 + 4);
+        *(int*)((char*)obj2 + 8) = *(int*)((char*)ptr2 + 8);
+        return (bool)true;
+    }
+    return (bool)false;
+}
+
 // ============================================================================
 // [VERIFIED] sub_004FA1C0 (0x004FA1C0, 70 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -120494,7 +124014,47 @@ void Class_00509ED0::sub_00509ED0(bool a1, bool a2)
     }
 }
 
-// [TODO] 0x00509EF0 sub_00509EF0 (73 B)
+// ============================================================================
+// [VERIFIED] sub_00509EF0 (0x00509EF0, 73 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_000EB440 (Proto 0x000EB440), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: proto
+// va: 0x00509EF0
+// what: When the state, or a substitute state, is 1 or 2, sets the state to 0 and, unless substituted, runs an update.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+struct C_004979a0 { int sub_004979A0(); };
+struct C_00673C00 { int sub_00673C00(); };
+struct C_004abe50 { int sub_004ABE50(unsigned int); };
+struct C_004abec0 { void sub_004ABEC0(); };
+struct C_004dcdb0 { int sub_004DCDB0(); };
+
+extern "C" void __fastcall sub_00509EF0(char* value, int unused)
+{
+    int value2 = (int)((C_00673C00*)(int)value)->sub_00673C00();
+    unsigned char flag = 0;
+    int value3 = (int)((C_004dcdb0*)(int)value)->sub_004DCDB0();
+    if ((unsigned char)value3 != 0) {
+        value3 = (int)((C_004979a0*)(int)value)->sub_004979A0();
+        value2 = value3;
+        flag = 1;
+    }
+    if (value2 != 1) {
+        if (value2 != 2) {
+            return;
+        }
+    }
+    value3 = (int)((C_004abe50*)(int)value)->sub_004ABE50((unsigned int)0);
+    if (flag == 0) {
+        ((C_004abec0*)(int)value)->sub_004ABEC0();
+        return;
+    }
+    return;
+}
+
 // [TODO] 0x00509F40 sub_00509F40 (117 B)
 // ============================================================================
 // [VERIFIED] sub_00509FC0 (0x00509FC0, 5 B)
@@ -122475,7 +126035,33 @@ void AIActionTreeCreatingTask::vfunc_31()
     vfunc_39();
 }
 
-// [TODO] 0x0050EDE0 sub_0050EDE0 (43 B)
+// ============================================================================
+// [VERIFIED] sub_0050EDE0 (0x0050EDE0, 43 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_000EFB70 (Proto 0x000EFB70), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: proto
+// va: 0x0050EDE0
+// what: Returns true when the object's linked item holds a global id; otherwise calls a method on its linked character and returns false.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+extern "C" int DAT_008237DC;
+struct C_0041eb80 { int sub_0041EB80(); };
+struct C_0050d6b0 { int sub_0050D6B0(); };
+struct C_0057a030 { int sub_0057A030(); };
+
+extern "C" bool __fastcall sub_0050EDE0(char* value, int unused)
+{
+    int ptr = (int)((C_0041eb80*)(int)value)->sub_0041EB80();
+    bool result = DAT_008237DC == *(int*)ptr;
+    if (result == 0) {
+        ptr = (int)((C_0057a030*)(int)((C_0050d6b0*)(int)value)->sub_0050D6B0())->sub_0057A030();
+    }
+    return result;
+}
+
 // ============================================================================
 // [VERIFIED] sub_0050EE10 (0x0050EE10, 10 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -124133,7 +127719,31 @@ void AITask_PedFlee::vfunc_01()
 // [TODO] 0x005118E0 AITask_PedTraffic::vfunc_37 (41 B)
 // [TODO] 0x00511910 AITask_PedTraffic::vfunc_41 (29 B)
 // [TODO] 0x00511930 sub_00511930 (105 B)
-// [TODO] 0x005119A0 sub_005119A0 (48 B)
+// ============================================================================
+// [VERIFIED] sub_005119A0 (0x005119A0, 48 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_00108F10 (0x00108F10), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: xb
+// va: 0x005119A0
+// what: Rotates the given direction about the vertical axis by an angle and scales it to length one.
+// how: lifted from the Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+struct C_006609d0 { void sub_006609D0(unsigned int); };
+struct C_006605D0 { double sub_006605D0(); };
+struct C_00660720 { void sub_00660720(unsigned int); };
+
+extern "C" void __cdecl sub_005119A0(int obj, int value)
+{
+    int v_l64[16];
+    ((C_006609d0*)(int)&v_l64)->sub_006609D0((unsigned int)value);
+    ((C_00660720*)obj)->sub_00660720((unsigned int)(int)&v_l64);
+    ((C_006605D0*)obj)->sub_006605D0();
+    return;
+}
+
 // [TODO] 0x005119D0 sub_005119D0 (125 B)
 // [TODO] 0x00511A50 AITask_PedFlee::vfunc_02 (214 B)
 // [TODO] 0x00511B30 sub_00511B30 (756 B)
@@ -125429,7 +129039,32 @@ void AITask_SharkInteractWithBoat::vfunc_48()
     sub_00512EF0();
 }
 
-// [TODO] 0x005131F0 AITask_SharkInteractWithSwimmer::vfunc_48 (28 B)
+// ============================================================================
+// [VERIFIED] AITask_SharkInteractWithSwimmer::vfunc_48 (0x005131F0, 28 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as AITask_SharkInteractWithSwimmer::vfunc_48 (0x0010A750), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: xb
+// va: 0x005131F0
+// what: Shark task: runs one of two steps depending on whether its timer at +0x64 says it is done.
+// how: lifted from the Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+struct C_00401220 { int sub_00401220(); };
+struct C_00512ef0 { void sub_00512EF0(); };
+struct C_00513000 { void sub_00513000(); };
+
+extern "C" void __fastcall sub_005131F0(char* value, int unused)
+{
+    if ((unsigned char)(int)((C_00401220*)((int)value + 100))->sub_00401220() != 0) {
+        ((C_00513000*)(int)value)->sub_00513000();
+        return;
+    }
+    ((C_00512ef0*)(int)value)->sub_00512EF0();
+    return;
+}
+
 // [TODO] 0x00513210 sub_00513210 (21 B)
 // ============================================================================
 // [VERIFIED] sub_00513230 (0x00513230, 76 B)
@@ -126858,7 +130493,41 @@ void AITask_InVehicle::vfunc_41()
 }
 
 // [TODO] 0x00515F10 AITask_SlowDownCarForCorpses::vfunc_00 (204 B)
-// [TODO] 0x00515FE0 AITask_SlowDownCarForCorpses::vfunc_45 (73 B)
+// ============================================================================
+// [VERIFIED] AITask_SlowDownCarForCorpses::vfunc_45 (0x00515FE0, 73 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as AITask_SlowDownCarForCorpses::vfunc_45 (0x0010D160), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: xb
+// va: 0x00515FE0
+// what: Slow-down-for-corpses task: finds the vehicle the character is in and, when there is one, stores it and flags the character; returns whether found.
+// how: lifted from the Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+extern "C" int __cdecl sub_00443A00(...);
+struct C_0050d6c0 { int sub_0050D6C0(); };
+struct C_00531380 { int sub_00531380(); };
+extern "C" int __stdcall sub_00531DC0(unsigned int);
+struct C_005755d0 { int sub_005755D0(); };
+
+extern "C" bool __fastcall sub_00515FE0(char* value, int unused)
+{
+    int value2 = *(int*)((char*)(int)value + 0x20);
+    bool result = false;
+    int ptr = (int)((C_005755d0*)(int)sub_00443A00((unsigned int)value2))->sub_005755D0();
+    if (ptr != 0) {
+        ptr = (int)((C_00531380*)(int)sub_00531DC0(ptr))->sub_00531380();
+        result = ptr != 0;
+        *(int*)((char*)(int)value + 0x58) = ptr;
+        if (result != 0) {
+            ptr = (int)((C_0050d6c0*)(int)value)->sub_0050D6C0();
+            *(unsigned char*)((char*)ptr + 0x572) = 1;
+        }
+    }
+    return result;
+}
+
 // [TODO] 0x00516030 AITask_SlowDownCarForCorpses::vfunc_48 (167 B)
 // [TODO] 0x005160E0 sub_005160E0 (114 B)
 // ============================================================================
@@ -128932,7 +132601,34 @@ int Class_00518AA0::sub_00518AA0(int a1, int a2)
 // [TODO] 0x00518E90 sub_00518E90 (109 B)
 // [TODO] 0x00518F00 sub_00518F00 (54 B)
 // [TODO] 0x00518F40 sub_00518F40 (65 B)
-// [TODO] 0x00518F90 sub_00518F90 (26 B)
+// ============================================================================
+// [VERIFIED] sub_00518F90 (0x00518F90, 26 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0010FD80 (0x0010FD80), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: xb
+// va: 0x00518F90
+// what: Looks up an entry for the given value and returns the pointer it holds at +8, or 0 when there is none.
+// how: lifted from the Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+extern "C" int __stdcall sub_00518C60(unsigned int);
+
+extern "C" int __stdcall sub_00518F90(int value)
+{
+    int result;
+    int ptr = (int)sub_00518C60(value);
+    if (ptr != 0) {
+        result = *(int*)((char*)ptr + 8);
+        if (result != 0) {
+            return result;
+        }
+    }
+    result = 0;
+    return result;
+}
+
 // [TODO] 0x00518FB0 sub_00518FB0 (87 B)
 // [TODO] 0x00519010 sub_00519010 (70 B)
 // [TODO] 0x00519060 sub_00519060 (111 B)
@@ -129356,7 +133052,27 @@ CopManager* CopManager::vfunc_00(int a1)
 // [TODO] 0x0051ADD0 sub_0051ADD0 (37 B)
 // [TODO] 0x0051AE00 CopManager::vfunc_02 (360 B)
 // [TODO] 0x0051AF70 sub_0051AF70 (25 B)
-// [TODO] 0x0051AF90 sub_0051AF90 (46 B)
+// ============================================================================
+// [VERIFIED] sub_0051AF90 (0x0051AF90, 46 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_00111EE0 (0x00111EE0), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: xb
+// va: 0x0051AF90
+// what: Copies a three-number vector into the table entry picked by bits of the given object's value at +0x74, returning that entry.
+// how: lifted from the Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+extern "C" int __fastcall sub_0051AF90(char* value, int unused, int obj, int obj2)
+{
+    int result = (((int)((unsigned int)*(int*)((char*)obj + 0x74) >> 4) & 127) << 5) + *(int*)((char*)(int)value + 4) + 4;
+    *(int*)result = *(int*)obj2;
+    *(int*)((char*)result + 4) = *(int*)((char*)obj2 + 4);
+    *(int*)((char*)result + 8) = *(int*)((char*)obj2 + 8);
+    return result;
+}
+
 // [TODO] 0x0051AFC0 sub_0051AFC0 (44 B)
 // [TODO] 0x0051AFF0 sub_0051AFF0 (37 B)
 // [TODO] 0x0051B020 sub_0051B020 (39 B)
@@ -129390,9 +133106,41 @@ int Class_0051B050::sub_0051B050(int a1, int a2)
 // [TODO] 0x0051B080 sub_0051B080 (515 B)
 // [TODO] 0x0051B290 sub_0051B290 (33 B)
 // [TODO] 0x0051B2C0 sub_0051B2C0 (30 B)
-// [TODO] 0x0051B2E0 sub_0051B2E0 (26 B)
+// ============================================================================
+// [VERIFIED] sub_0051B2E0 (0x0051B2E0, 26 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_00112040 (0x00112040), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: xb
+// va: 0x0051B2E0
+// what: Returns a float from the table entry picked by bits of the given object's value at +0x74.
+// how: lifted from the Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+extern "C" float __fastcall sub_0051B2E0(char* value, int unused, int obj)
+{
+    return *(float*)((char*)(((int)((unsigned int)*(int*)((char*)obj + 0x74) >> 4) & 127) << 5) + *(int*)((char*)(int)value + 4) + 24);
+}
+
 // [TODO] 0x0051B300 sub_0051B300 (30 B)
-// [TODO] 0x0051B320 sub_0051B320 (26 B)
+// ============================================================================
+// [VERIFIED] sub_0051B320 (0x0051B320, 26 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_00112090 (0x00112090), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: xb
+// va: 0x0051B320
+// what: Returns another float from the table entry picked by bits of the given object's value at +0x74.
+// how: lifted from the Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+extern "C" float __fastcall sub_0051B320(char* value, int unused, int obj)
+{
+    return *(float*)((char*)(((int)((unsigned int)*(int*)((char*)obj + 0x74) >> 4) & 127) << 5) + *(int*)((char*)(int)value + 4) + 28);
+}
+
 // ============================================================================
 // [VERIFIED] sub_0051B340 (0x0051B340, 30 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -129839,7 +133587,38 @@ int Class_0051C040::sub_0051C040()
 }
 
 // [TODO] 0x0051C050 sub_0051C050 (66 B)
-// [TODO] 0x0051C0A0 sub_0051C0A0 (40 B)
+// ============================================================================
+// [VERIFIED] sub_0051C0A0 (0x0051C0A0, 40 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_00113350 (0x00113350), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: xb
+// va: 0x0051C0A0
+// what: Returns the arc cosine of a value looked up for the object, or a default when the object's index bits are all set.
+// how: lifted from the Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+extern "C" unsigned char DAT_0072F994[];
+extern "C" unsigned char DAT_008239E8[];
+struct C_0051B2E0 { void sub_0051B2E0(unsigned int); };
+extern "C" float __cdecl sub_00702974(...);
+
+extern "C" float __fastcall sub_0051C0A0(char* value, int unused)
+{
+    int ptr;
+    float result;
+    int value2 = *(int*)((char*)(int)value + 0x74);
+    int value3 = value2 & 2032;
+    if (value3 != 2032) {
+        ptr = *(int*)DAT_008239E8;
+        ((C_0051B2E0*)ptr)->sub_0051B2E0((unsigned int)(int)value);
+        result = (float)sub_00702974();
+        return result;
+    }
+    return *(float*)DAT_0072F994;
+}
+
 // [TODO] 0x0051C0D0 sub_0051C0D0 (37 B)
 // ============================================================================
 // [VERIFIED] sub_0051C100 (0x0051C100, 17 B)
@@ -130781,7 +134560,23 @@ void Class_0051EC80::sub_0051EC80()
     }
 }
 
-// [TODO] 0x0051ECA0 sub_0051ECA0 (24 B)
+// ============================================================================
+// [VERIFIED] sub_0051ECA0 (0x0051ECA0, 24 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_000FC420 (Proto 0x000FC420), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: proto
+// va: 0x0051ECA0
+// what: Returns a 16-bit value from the object's table at the given index, wrapped around by the table's size.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+extern "C" int __fastcall sub_0051ECA0(char* value, int unused, int value2)
+{
+    return (int)*(unsigned short*)((char*)*(int*)((char*)(int)value + 0x54) + (int)(value2 % (unsigned int)(int)*(unsigned char*)((char*)(int)value + 0x64)) * 2);
+}
+
 // ============================================================================
 // [VERIFIED] sub_0051ECC0 (0x0051ECC0, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -141497,7 +145292,28 @@ void __cdecl sub_00527D90(Object_00527D90* obj)
     sub_004C0CE0(obj->sub_0051C160());
 }
 
-// [TODO] 0x00527DB0 sub_00527DB0 (26 B)
+// ============================================================================
+// [VERIFIED] sub_00527DB0 (0x00527DB0, 26 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0018BA90 (Proto 0x0018BA90), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: proto
+// va: 0x00527DB0
+// what: Fills a 3-float vector from one of the object's methods and passes it to another routine.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+extern "C" int __cdecl sub_004C1250(...);
+struct C_0051c330 { int sub_0051C330(unsigned int); };
+
+extern "C" void __cdecl sub_00527DB0(int obj)
+{
+    int v_l12[3];
+    sub_004C1250((unsigned int)(int)((C_0051c330*)obj)->sub_0051C330((unsigned int)(int)&v_l12));
+    return;
+}
+
 // [TODO] 0x00527DD0 sub_00527DD0 (115 B)
 // [TODO] 0x00527E50 sub_00527E50 (83 B)
 // [TODO] 0x00527EB0 sub_00527EB0 (31 B)
@@ -143816,7 +147632,27 @@ Class_0052C240* Class_0052C240::sub_0052C240(int a1)
 // [TODO] 0x0052C2E0 sub_0052C2E0 (44 B)
 // [TODO] 0x0052C310 sub_0052C310 (74 B)
 // [TODO] 0x0052C360 sub_0052C360 (36 B)
-// [TODO] 0x0052C390 sub_0052C390 (28 B)
+// ============================================================================
+// [VERIFIED] sub_0052C390 (0x0052C390, 28 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_00105250 (Proto 0x00105250), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: proto
+// va: 0x0052C390
+// what: Stores the given value in the object's table entry and returns the object.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+struct C_0052C1E0 { int sub_0052C1E0(); };
+
+extern "C" int __fastcall sub_0052C390(char* value, int unused, int value2)
+{
+    int value3 = *(short*)(int)value;
+    *(int*)((char*)*(int*)(int)((C_0052C1E0*)(int)value)->sub_0052C1E0() + value3 * 8) = value2;
+    return (int)value;
+}
+
 // [TODO] 0x0052C3B0 sub_0052C3B0 (56 B)
 // [TODO] 0x0052C3F0 sub_0052C3F0 (165 B)
 // [TODO] 0x0052C4A0 sub_0052C4A0 (37 B)
@@ -144117,7 +147953,31 @@ void AIActionAimAt::vfunc_07()
     m_Field08->sub_00574010()->sub_004F9C80(true);
 }
 
-// [TODO] 0x0052C6C0 AIActionLookAt::vfunc_02 (62 B)
+// ============================================================================
+// [VERIFIED] AIActionLookAt::vfunc_02 (0x0052C6C0, 62 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as AIActionLookAt::vfunc_02 (0x00120AA0), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: xb
+// va: 0x0052C6C0
+// what: Look-at AI action: makes the character look toward the stored target.
+// how: lifted from the Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+struct C_0051eb30 { int sub_0051EB30(unsigned int, unsigned int); };
+struct C_005709c0 { void sub_005709C0(); };
+extern "C" void __cdecl sub_00571310(...);
+
+extern "C" void __fastcall sub_0052C6C0(char* value, int unused)
+{
+    int v_l36[9];
+    sub_00571310((unsigned int)(int)&v_l36, (unsigned int)((int)value + 12), (unsigned int)*(int*)((char*)(int)value + 0x20));
+    ((C_005709c0*)(int)&v_l36)->sub_005709C0();
+    ((C_0051eb30*)(*(int*)((char*)(int)value + 8) + 620))->sub_0051EB30((unsigned int)4, (unsigned int)(int)&v_l36);
+    return;
+}
+
 // [TODO] 0x0052C700 sub_0052C700 (111 B)
 // [TODO] 0x0052C770 sub_0052C770 (103 B)
 // [TODO] 0x0052C7E0 AIActionTriggerDialogue::vfunc_02 (136 B)
@@ -145785,7 +149645,40 @@ int AIConditionHasScriptAttributeSetToTrue::vfunc_04()
 // [TODO] 0x0052DE90 sub_0052DE90 (78 B)
 // [TODO] 0x0052DEE0 sub_0052DEE0 (129 B)
 // [TODO] 0x0052DF70 sub_0052DF70 (143 B)
-// [TODO] 0x0052E000 AIConditionPerFrameCache::vfunc_04 (37 B)
+// ============================================================================
+// [VERIFIED] AIConditionPerFrameCache::vfunc_04 (0x0052E000, 37 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as AIConditionPerFrameCache::vfunc_04 (Proto 0x00106620), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: proto
+// va: 0x0052E000
+// what: Returns the wrapped condition's result, working it out at most once per frame.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+struct VObject {
+    virtual void Unk_00();
+    virtual void Unk_01();
+    virtual void Unk_02();
+    virtual void Unk_03();
+    virtual int Unk_04();
+};
+
+extern "C" int DAT_0080AC04;
+
+extern "C" bool __fastcall sub_0052E000(char* value, int unused)
+{
+    int ptr = DAT_0080AC04;
+    int value2 = *(int*)((char*)ptr + 0x2c);
+    if (value2 != *(int*)((char*)(int)value + 0xc)) {
+        ptr = ((VObject*)*(int*)((char*)(int)value + 8))->Unk_04();
+        *(unsigned char*)((char*)(int)value + 0x10) = (unsigned char)ptr;
+        *(int*)((char*)(int)value + 0xc) = value2;
+    }
+    return *(bool*)((char*)(int)value + 0x10);
+}
+
 // [TODO] 0x0052E030 sub_0052E030 (144 B)
 // ============================================================================
 // [VERIFIED] AIConditionIntervalTimer::vfunc_04 (0x0052E0C0, 63 B)
@@ -147335,7 +151228,37 @@ int AITask_GawkAtCorpse::vfunc_47()
 
 // [TODO] 0x00530B40 AITask_GawkAtCorpse::vfunc_49 (52 B)
 // [TODO] 0x00530B80 AITask_GawkAtCorpse::vfunc_48 (79 B)
-// [TODO] 0x00530BD0 AITask_GawkAtCorpse::vfunc_50 (55 B)
+// ============================================================================
+// [VERIFIED] AITask_GawkAtCorpse::vfunc_50 (0x00530BD0, 55 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as AITask_GawkAtCorpse::vfunc_47 (Proto 0x001088E0), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: proto
+// va: 0x00530BD0
+// what: Runs a cleanup and sets the next gawk time to a random 20 to 40 seconds from now.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+extern "C" int DAT_0080AC04;
+extern "C" int __cdecl sub_005104B0(...);
+extern "C" void __cdecl sub_00511EE0(...);
+
+extern "C" int __fastcall sub_00530BD0(char* value, int unused)
+{
+    int value2;
+    if ((int)value != 0) {
+        value2 = (int)value + 84;
+    } else {
+        value2 = 0;
+    }
+    sub_00511EE0((unsigned int)value2);
+    int value3 = *(int*)((char*)DAT_0080AC04 + 0x2c);
+    int result = (int)sub_005104B0((unsigned int)20000, (unsigned int)40000) + value3;
+    *(int*)((char*)(int)value + 0x60) = result;
+    return result;
+}
+
 // ============================================================================
 // [VERIFIED] AITask_RunToAssistCorpse::vfunc_47 (0x00530C10, 101 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4 | 9 external relocation(s) unchecked
@@ -147615,7 +151538,29 @@ bool AITask_RunToAssistCorpse::vfunc_44()
 // [TODO] 0x00531310 sub_00531310 (103 B)
 // [TODO] 0x00531380 sub_00531380 (101 B)
 // [TODO] 0x005313F0 VehicleWithinVehicleRadiusFilter::vfunc_00 (24 B)
-// [TODO] 0x00531410 AITask_RunToAssistCorpse::vfunc_02 (42 B)
+// ============================================================================
+// [VERIFIED] AITask_RunToAssistCorpse::vfunc_02 (0x00531410, 42 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as AITask_RunToAssistCorpse::vfunc_02 (Proto 0x00108F80), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: proto
+// va: 0x00531410
+// what: Copies the task's 20-byte target record into the given object and returns it.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+extern "C" int __fastcall sub_00531410(char* value, int unused, int obj)
+{
+    int ptr = *(int*)((char*)(int)value + 4) + 4;
+    *(int*)obj = *(int*)ptr;
+    *(int*)((char*)obj + 4) = *(int*)((char*)ptr + 4);
+    *(int*)((char*)obj + 8) = *(int*)((char*)ptr + 8);
+    *(int*)((char*)obj + 0xc) = *(int*)((char*)ptr + 0xc);
+    *(int*)((char*)obj + 0x10) = *(int*)((char*)ptr + 0x10);
+    return obj;
+}
+
 // [TODO] 0x00531440 AITask_RunToAssistCorpse::vfunc_49 (103 B)
 // [TODO] 0x005314B0 AITask_RunToAssistCorpse::vfunc_48 (355 B)
 // [TODO] 0x00531620 AITask_RunToAssistCorpse::vfunc_50 (76 B)
@@ -151122,7 +155067,34 @@ int AITask_MonitorCustomLoopState::vfunc_47()
     return 10000;
 }
 
-// [TODO] 0x005340F0 AITask_MonitorCustomLoopState::vfunc_38 (77 B)
+// ============================================================================
+// [VERIFIED] AITask_MonitorCustomLoopState::vfunc_38 (0x005340F0, 77 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as AITask_MonitorCustomLoopState::vfunc_38 (0x001270F0), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: xb
+// va: 0x005340F0
+// what: Monitor-custom-loop task: saves the character's current position and another three-number vector of it.
+// how: lifted from the Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+struct C_0050d6b0 { int sub_0050D6B0(); };
+
+extern "C" int __fastcall sub_005340F0(char* value, int unused)
+{
+    int ptr = (int)((C_0050d6b0*)(int)value)->sub_0050D6B0() + 100;
+    *(int*)((char*)(int)value + 0x164) = *(int*)ptr;
+    *(int*)((char*)(int)value + 0x168) = *(int*)((char*)ptr + 4);
+    *(int*)((char*)(int)value + 0x16c) = *(int*)((char*)ptr + 8);
+    int ptr2 = (int)((C_0050d6b0*)(int)value)->sub_0050D6B0() + 84;
+    *(int*)((char*)(int)value + 0x170) = *(int*)ptr2;
+    *(int*)((char*)(int)value + 0x174) = *(int*)((char*)ptr2 + 4);
+    int result = *(int*)((char*)ptr2 + 8);
+    *(int*)((char*)(int)value + 0x178) = result;
+    return result;
+}
+
 // [TODO] 0x00534140 AITask_MonitorCustomLoopState::vfunc_44 (283 B)
 // [TODO] 0x00534260 AITask_MonitorCustomLoopState::vfunc_41 (278 B)
 // [TODO] 0x00534380 sub_00534380 (146 B)
@@ -152046,7 +156018,36 @@ int AITask_WatchDangerSource::vfunc_47()
     return id;
 }
 
-// [TODO] 0x005349B0 AITask_WatchDangerSource::vfunc_48 (77 B)
+// ============================================================================
+// [VERIFIED] AITask_WatchDangerSource::vfunc_48 (0x005349B0, 77 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as AITask_WatchDangerSource::vfunc_48 (0x001277D0), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: xb
+// va: 0x005349B0
+// what: Watch-danger-source task: builds the AI actions that make the character watch the danger and adds them to the given list.
+// how: lifted from the Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+extern "C" int __cdecl sub_00511610(...);
+struct C_005296a0 { int sub_005296A0(unsigned int, unsigned int, unsigned int); };
+struct C_00529710 { int sub_00529710(unsigned int); };
+struct C_00529be0 { int sub_00529BE0(unsigned int); };
+struct C_00529dd0 { int sub_00529DD0(unsigned int, unsigned int); };
+
+extern "C" void __fastcall sub_005349B0(char* value, int unused, int obj)
+{
+    int value2 = *(int*)((char*)(int)value + 0xe8);
+    int value3 = (int)((C_00529be0*)obj)->sub_00529BE0((unsigned int)(int)sub_00511610((unsigned int)value2, (unsigned int)1056964608));
+    int value4 = (int)value + 88;
+    int value5 = value3;
+    int value6 = (int)((C_00529dd0*)obj)->sub_00529DD0((unsigned int)value4, (unsigned int)0);
+    int value7 = (int)((C_00529710*)obj)->sub_00529710((unsigned int)value6);
+    ((C_005296a0*)obj)->sub_005296A0((unsigned int)value5, (unsigned int)value7, (unsigned int)2);
+    return;
+}
+
 // ============================================================================
 // [VERIFIED] AITask_WatchDangerSource::vfunc_00 (0x00534A00, 23 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -152346,7 +156347,50 @@ int AITask_PossibleMildInterest::vfunc_47()
 // [TODO] 0x00534ED0 AITask_ReactToVisibleGun::vfunc_48 (253 B)
 // [TODO] 0x00534FD0 AITask_WatchDangerSource::vfunc_45 (118 B)
 // [TODO] 0x00535050 sub_00535050 (191 B)
-// [TODO] 0x00535110 AITask_WatchDangerSource::vfunc_49 (129 B)
+// ============================================================================
+// [VERIFIED] AITask_WatchDangerSource::vfunc_49 (0x00535110, 129 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as AITask_WatchDangerSource::vfunc_49 (0x00127DC0), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: xb
+// va: 0x00535110
+// what: Watch-danger-source task: starts the task, records the danger source, the current time and details of the danger.
+// how: lifted from the Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+extern "C" int DAT_0080AC04;
+struct C_0050C1F0 { int sub_0050C1F0(); };
+struct C_0050c430 { int sub_0050C430(unsigned int); };
+extern "C" void __cdecl sub_00511EC0(...);
+
+extern "C" int __fastcall sub_00535110(char* value, int unused)
+{
+    int v_l20[5];
+    int value2;
+    if ((int)value != 0) {
+        value2 = (int)value + 84;
+    } else {
+        value2 = 0;
+    }
+    sub_00511EC0((unsigned int)value2);
+    int ptr = (int)value + 100;
+    *(int*)((char*)(int)value + 0xec) = (int)((C_0050C1F0*)ptr)->sub_0050C1F0();
+    int value3 = *(int*)((char*)DAT_0080AC04 + 0x2c);
+    int value4 = (int)&v_l20;
+    *(int*)((char*)(int)value + 0xc8) = value3;
+    int ptr2 = ptr;
+    *(int*)((char*)(int)value + 0xe4) = 0;
+    int ptr3 = (int)((C_0050c430*)ptr2)->sub_0050C430((unsigned int)value4);
+    *(int*)((char*)(int)value + 0xd0) = *(int*)ptr3;
+    *(int*)((char*)(int)value + 0xd4) = *(int*)((char*)ptr3 + 4);
+    *(int*)((char*)(int)value + 0xd8) = *(int*)((char*)ptr3 + 8);
+    *(int*)((char*)(int)value + 0xdc) = *(int*)((char*)ptr3 + 0xc);
+    int result = *(int*)((char*)ptr3 + 0x10);
+    *(int*)((char*)(int)value + 0xe0) = result;
+    return result;
+}
+
 // [TODO] 0x005351A0 sub_005351A0 (118 B)
 // [TODO] 0x00535220 AITask_Cower::vfunc_02 (207 B)
 // [TODO] 0x005352F0 AITask_WatchDangerSource::vfunc_00 (89 B)
@@ -155255,9 +159299,85 @@ Class_0053C180* Class_0053C180::sub_0053C180(int a1)
     return this;
 }
 
-// [TODO] 0x0053C1A0 AICommands::Cmd_ExitVehicle::vfunc_01 (44 B)
+// ============================================================================
+// [VERIFIED] AICommands::Cmd_ExitVehicle::vfunc_01 (0x0053C1A0, 44 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as AICommands::Cmd_ExitVehicle::vfunc_01 (0x0012E6A0), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: xb
+// va: 0x0053C1A0
+// what: AI command exit vehicle: when the character is in a vehicle and in state 3, makes it get out.
+// how: lifted from the Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+extern "C" void __cdecl sub_005423A0(...);
+extern "C" int __cdecl sub_00542670(...);
+struct C_005755d0 { int sub_005755D0(); };
+
+extern "C" void __stdcall sub_0053C1A0(int unused, int obj)
+{
+    int value = (int)((C_005755d0*)obj)->sub_005755D0();
+    if (value != 0) {
+        if (*(int*)((char*)obj + 0x2e8) == 3) {
+            sub_005423A0((unsigned int)obj);
+            value = (int)sub_00542670((unsigned int)obj);
+        }
+    }
+    return;
+}
+
 // [TODO] 0x0053C1D0 sub_0053C1D0 (50 B)
-// [TODO] 0x0053C210 AICommands::Cmd_Flee::vfunc_01 (101 B)
+// ============================================================================
+// [VERIFIED] AICommands::Cmd_Flee::vfunc_01 (0x0053C210, 101 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as AICommands::Cmd_Flee::vfunc_01 (Proto 0x00112830), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: proto
+// va: 0x0053C210
+// what: Runs the flee AI command: sets the character's on-foot or in-vehicle behaviour to fleeing from the stored target.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052); calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+struct C_00541560 { int sub_00541560(unsigned int); };
+extern "C" void __cdecl sub_005424E0(...);
+extern "C" void __cdecl sub_005426B0(...);
+extern "C" int __cdecl sub_005426F0(...);
+extern "C" int __cdecl sub_00542850(...);
+extern "C" void __cdecl sub_005428C0(...);
+struct C_00575620 { int sub_00575620(); };
+
+extern "C" void __fastcall sub_0053C210(char* self, int edx_unused, int a4, int a8)
+{
+    int t1002;
+    int t1005;
+    int t1006;
+    int t1007;
+    int t1010;
+    int t1011;
+    int t1012;
+    int t1018;
+    int t1027;
+    t1002 = (int)((int)(a8));
+    t1005 = (int)((int)(self));
+    t1006 = (int)(t1002);
+    t1007 = (int)((C_00575620*)(t1006))->sub_00575620();
+    t1010 = (int)(t1007);
+    if (t1010 == (int)1 || (t1011 = (int)((int)(a4)), t1012 = (int)((C_00541560*)(t1011))->sub_00541560((unsigned int)((int)3)), t1012 != (int)0)) {
+        sub_005424E0((unsigned int)(t1002), (unsigned int)((int)7));
+        t1018 = (int)(*(int*)((char*)(t1005) + 8));
+        sub_005428C0((unsigned int)(t1002), (unsigned int)(t1018));
+        t1012 = (int)sub_00542850((unsigned int)(t1002), (unsigned int)((int)0), (unsigned int)((int)(-1)));
+    }
+    if (t1010 == (int)2) {
+        sub_005426B0((unsigned int)(t1002), (unsigned int)((int)5));
+        t1027 = (int)(*(int*)((char*)(t1005) + 8));
+        t1012 = (int)sub_005426F0((unsigned int)(t1002), (unsigned int)(t1027));
+    }
+    return;
+}
+
 // ============================================================================
 // [VERIFIED] AICommands::Cmd_Flee::vfunc_08 (0x0053C280, 23 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -155346,7 +159466,54 @@ void Cmd_FollowPath::vfunc_03(int a1, int a2)
 }
 
 // [TODO] 0x0053C410 sub_0053C410 (39 B)
-// [TODO] 0x0053C440 AICommands::Cmd_FollowActor::vfunc_01 (91 B)
+// ============================================================================
+// [VERIFIED] AICommands::Cmd_FollowActor::vfunc_01 (0x0053C440, 91 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as AICommands::Cmd_FollowActor::vfunc_01 (Proto 0x00112A50), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: proto
+// va: 0x0053C440
+// what: Runs the follow-actor AI command: sets the character's on-foot or in-vehicle behaviour to following the stored actor.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052); calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+struct C_00541560 { int sub_00541560(unsigned int); };
+extern "C" void __cdecl sub_005424E0(...);
+extern "C" int __cdecl sub_005425B0(...);
+extern "C" void __cdecl sub_005426B0(...);
+extern "C" int __cdecl sub_005428C0(...);
+struct C_00575620 { int sub_00575620(); };
+
+extern "C" void __fastcall sub_0053C440(char* self, int edx_unused, int a4, int a8)
+{
+    int t1002;
+    int t1005;
+    int t1006;
+    int t1007;
+    int t1010;
+    int t1011;
+    int t1012;
+    int t1018;
+    int t1024;
+    t1002 = (int)((int)(a8));
+    t1005 = (int)((int)(self));
+    t1006 = (int)(t1002);
+    t1007 = (int)((C_00575620*)(t1006))->sub_00575620();
+    t1010 = (int)(t1007);
+    if (t1010 == (int)1 || (t1011 = (int)((int)(a4)), t1012 = (int)((C_00541560*)(t1011))->sub_00541560((unsigned int)((int)3)), t1012 != (int)0)) {
+        sub_005424E0((unsigned int)(t1002), (unsigned int)((int)4));
+        t1018 = (int)(*(int*)((char*)(t1005) + 8));
+        t1012 = (int)sub_005428C0((unsigned int)(t1002), (unsigned int)(t1018));
+    }
+    if (t1010 == (int)2) {
+        sub_005426B0((unsigned int)(t1002), (unsigned int)((int)4));
+        t1024 = (int)(*(int*)((char*)(t1005) + 8));
+        t1012 = (int)sub_005425B0((unsigned int)(t1002), (unsigned int)(t1024));
+    }
+    return;
+}
+
 // ============================================================================
 // [VERIFIED] AICommands::Cmd_FollowActor::vfunc_05 (0x0053C4A0, 63 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -155751,10 +159918,61 @@ void Class_0053CF50::sub_0053CF50()
 
 // [TODO] 0x0053CF60 AICommands::Cmd_Flee::vfunc_04 (143 B)
 // [TODO] 0x0053CFF0 AICommands::Cmd_Flee::vfunc_07 (162 B)
-// [TODO] 0x0053D0A0 AICommands::Cmd_MoveTo::vfunc_01 (75 B)
+// ============================================================================
+// [VERIFIED] AICommands::Cmd_MoveTo::vfunc_01 (0x0053D0A0, 75 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as AICommands::Cmd_MoveTo::vfunc_01 (0x0012F560), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: xb
+// va: 0x0053D0A0
+// what: AI command move to: when the character is driving, works out the destination and sends the vehicle there.
+// how: lifted from the Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+struct C_0053ce10 { void sub_0053CE10(unsigned int, unsigned int, unsigned int); };
+extern "C" void __cdecl sub_005426B0(...);
+extern "C" int __cdecl sub_00542930(...);
+struct C_00575620 { int sub_00575620(); };
+
+extern "C" void __fastcall sub_0053D0A0(char* value, int unused, int value2, int obj)
+{
+    int v_l12[3];
+    *(unsigned char*)((char*)(int)value + 0x1e) = 0;
+    int value3 = (int)((C_00575620*)obj)->sub_00575620();
+    if (value3 == 2) {
+        ((C_0053ce10*)(int)value)->sub_0053CE10((unsigned int)value2, (unsigned int)obj, (unsigned int)(int)&v_l12);
+        sub_005426B0((unsigned int)obj, (unsigned int)1);
+        value3 = (int)sub_00542930((unsigned int)obj, (unsigned int)(int)&v_l12);
+    }
+    return;
+}
+
 // [TODO] 0x0053D0F0 AICommands::Cmd_MoveTo::vfunc_04 (90 B)
 // [TODO] 0x0053D150 AICommands::Cmd_MoveTo::vfunc_06 (207 B)
-// [TODO] 0x0053D220 AICommands::Cmd_MoveTo::vfunc_07 (44 B)
+// ============================================================================
+// [VERIFIED] AICommands::Cmd_MoveTo::vfunc_07 (0x0053D220, 44 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as AICommands::Cmd_MoveTo::vfunc_07 (Proto 0x001137F0), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: proto
+// va: 0x0053D220
+// what: Fetches the character's AI controller and passes it with a local 12-byte buffer to another command method.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+struct C_0053CE10 { int sub_0053CE10(unsigned int, unsigned int, unsigned int); };
+struct C_00574010 { void sub_00574010(); };
+
+extern "C" void __fastcall sub_0053D220(char* value, int unused, int value2, int obj, int unused2)
+{
+    int v_l12[3];
+    ((C_00574010*)obj)->sub_00574010();
+    ((C_0053CE10*)(int)value)->sub_0053CE10((unsigned int)value2, (unsigned int)obj, (unsigned int)(int)&v_l12);
+    return;
+}
+
 // ============================================================================
 // [VERIFIED] sub_0053D250 (0x0053D250, 77 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -156202,13 +160420,163 @@ void __cdecl sub_005423A0(int a1)
     *(bool*)(((Object*)a1)->sub_005759B0(1, 1) + 128) = true;
 }
 
-// [TODO] 0x005423D0 sub_005423D0 (50 B)
+// ============================================================================
+// [VERIFIED] sub_005423D0 (0x005423D0, 50 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_00118790 (Proto 0x00118790), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: proto
+// va: 0x005423D0
+// what: Switches the character's AI to on-foot mode and passes two given values to that mode's controller.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+extern "C" int DAT_00824D18;
+struct C_00554f90 { int sub_00554F90(unsigned int, unsigned int); };
+struct C_005758f0 { void sub_005758F0(unsigned int, unsigned int); };
+struct C_005759b0 { int sub_005759B0(unsigned int, unsigned int); };
+
+extern "C" void __cdecl sub_005423D0(int obj, int value, int value2)
+{
+    int value3 = DAT_00824D18;
+    ((C_005758f0*)obj)->sub_005758F0((unsigned int)1, (unsigned int)value3);
+    int ptr = (int)((C_005759b0*)obj)->sub_005759B0((unsigned int)1, (unsigned int)1);
+    ((C_00554f90*)ptr)->sub_00554F90((unsigned int)value, (unsigned int)value2);
+    return;
+}
+
 // [TODO] 0x00542410 sub_00542410 (49 B)
-// [TODO] 0x00542450 sub_00542450 (45 B)
-// [TODO] 0x00542480 sub_00542480 (45 B)
-// [TODO] 0x005424B0 sub_005424B0 (45 B)
-// [TODO] 0x005424E0 sub_005424E0 (45 B)
-// [TODO] 0x00542510 sub_00542510 (45 B)
+// ============================================================================
+// [VERIFIED] sub_00542450 (0x00542450, 45 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_00118810 (Proto 0x00118810), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: proto
+// va: 0x00542450
+// what: Switches the character's AI to on-foot mode and passes the given value to one setter of that mode's controller.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+extern "C" int DAT_00824D18;
+struct C_00554ef0 { int sub_00554EF0(unsigned int); };
+struct C_005758f0 { void sub_005758F0(unsigned int, unsigned int); };
+struct C_005759b0 { int sub_005759B0(unsigned int, unsigned int); };
+
+extern "C" void __cdecl sub_00542450(int obj, int value)
+{
+    int value2 = DAT_00824D18;
+    ((C_005758f0*)obj)->sub_005758F0((unsigned int)1, (unsigned int)value2);
+    int ptr = (int)((C_005759b0*)obj)->sub_005759B0((unsigned int)1, (unsigned int)1);
+    ((C_00554ef0*)ptr)->sub_00554EF0((unsigned int)value);
+    return;
+}
+
+// ============================================================================
+// [VERIFIED] sub_00542480 (0x00542480, 45 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_00118810 (Proto 0x00118810), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: proto
+// va: 0x00542480
+// what: Switches the character's AI to on-foot mode and passes the given value to one setter of that mode's controller.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+extern "C" int DAT_00824D18;
+struct C_00554f30 { int sub_00554F30(unsigned int); };
+struct C_005758f0 { void sub_005758F0(unsigned int, unsigned int); };
+struct C_005759b0 { int sub_005759B0(unsigned int, unsigned int); };
+
+extern "C" void __cdecl sub_00542480(int obj, int value)
+{
+    int value2 = DAT_00824D18;
+    ((C_005758f0*)obj)->sub_005758F0((unsigned int)1, (unsigned int)value2);
+    int ptr = (int)((C_005759b0*)obj)->sub_005759B0((unsigned int)1, (unsigned int)1);
+    ((C_00554f30*)ptr)->sub_00554F30((unsigned int)value);
+    return;
+}
+
+// ============================================================================
+// [VERIFIED] sub_005424B0 (0x005424B0, 45 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_00118810 (Proto 0x00118810), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: proto
+// va: 0x005424B0
+// what: Switches the character's AI to on-foot mode and passes the given value to one setter of that mode's controller.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+extern "C" int DAT_00824D18;
+struct C_00554a80 { int sub_00554A80(unsigned int); };
+struct C_005758f0 { void sub_005758F0(unsigned int, unsigned int); };
+struct C_005759b0 { int sub_005759B0(unsigned int, unsigned int); };
+
+extern "C" void __cdecl sub_005424B0(int obj, int value)
+{
+    int value2 = DAT_00824D18;
+    ((C_005758f0*)obj)->sub_005758F0((unsigned int)1, (unsigned int)value2);
+    int ptr = (int)((C_005759b0*)obj)->sub_005759B0((unsigned int)1, (unsigned int)1);
+    ((C_00554a80*)ptr)->sub_00554A80((unsigned int)value);
+    return;
+}
+
+// ============================================================================
+// [VERIFIED] sub_005424E0 (0x005424E0, 45 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_00118810 (Proto 0x00118810), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: proto
+// va: 0x005424E0
+// what: Switches the character's AI to on-foot mode and passes the given value to one setter of that mode's controller.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+extern "C" int DAT_00824D18;
+struct C_00554a60 { int sub_00554A60(unsigned int); };
+struct C_005758f0 { void sub_005758F0(unsigned int, unsigned int); };
+struct C_005759b0 { int sub_005759B0(unsigned int, unsigned int); };
+
+extern "C" void __cdecl sub_005424E0(int obj, int value)
+{
+    int value2 = DAT_00824D18;
+    ((C_005758f0*)obj)->sub_005758F0((unsigned int)1, (unsigned int)value2);
+    int ptr = (int)((C_005759b0*)obj)->sub_005759B0((unsigned int)1, (unsigned int)1);
+    ((C_00554a60*)ptr)->sub_00554A60((unsigned int)value);
+    return;
+}
+
+// ============================================================================
+// [VERIFIED] sub_00542510 (0x00542510, 45 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_00118810 (Proto 0x00118810), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: proto
+// va: 0x00542510
+// what: Switches the character's AI to on-foot mode and passes the given value to one setter of that mode's controller.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+extern "C" int DAT_00824D18;
+struct C_00554f60 { int sub_00554F60(unsigned int); };
+struct C_005758f0 { void sub_005758F0(unsigned int, unsigned int); };
+struct C_005759b0 { int sub_005759B0(unsigned int, unsigned int); };
+
+extern "C" void __cdecl sub_00542510(int obj, int value)
+{
+    int value2 = DAT_00824D18;
+    ((C_005758f0*)obj)->sub_005758F0((unsigned int)1, (unsigned int)value2);
+    int ptr = (int)((C_005759b0*)obj)->sub_005759B0((unsigned int)1, (unsigned int)1);
+    ((C_00554f60*)ptr)->sub_00554F60((unsigned int)value);
+    return;
+}
+
 // [TODO] 0x00542540 sub_00542540 (62 B)
 // ============================================================================
 // [VERIFIED] sub_00542580 (0x00542580, 46 B)
@@ -156240,7 +160608,32 @@ void __cdecl sub_00542580(int a1, bool a2)
     *(bool*)(((Object*)a1)->sub_005759B0(2, 1) + 96) = !a2;
 }
 
-// [TODO] 0x005425B0 sub_005425B0 (45 B)
+// ============================================================================
+// [VERIFIED] sub_005425B0 (0x005425B0, 45 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_00118970 (Proto 0x00118970), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: proto
+// va: 0x005425B0
+// what: Switches the character's AI to vehicle mode and passes the given value to one setter of that mode's controller.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+extern "C" int DAT_00824D1C;
+struct C_00517C90 { int sub_00517C90(unsigned int); };
+struct C_005758f0 { void sub_005758F0(unsigned int, unsigned int); };
+struct C_005759b0 { int sub_005759B0(unsigned int, unsigned int); };
+
+extern "C" void __cdecl sub_005425B0(int obj, int value)
+{
+    int value2 = DAT_00824D1C;
+    ((C_005758f0*)obj)->sub_005758F0((unsigned int)2, (unsigned int)value2);
+    int ptr = (int)((C_005759b0*)obj)->sub_005759B0((unsigned int)2, (unsigned int)1);
+    ((C_00517C90*)ptr)->sub_00517C90((unsigned int)value);
+    return;
+}
+
 // ============================================================================
 // [VERIFIED] sub_005425E0 (0x005425E0, 40 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -156386,12 +160779,118 @@ void __cdecl sub_005426B0(int a1, int a2)
     }
 }
 
-// [TODO] 0x005426F0 sub_005426F0 (79 B)
+// ============================================================================
+// [VERIFIED] sub_005426F0 (0x005426F0, 79 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_00118AB0 (Proto 0x00118AB0), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: proto
+// va: 0x005426F0
+// what: Switches the character's AI to vehicle mode and sets its target to the given one, or to the controller's current one when given -1.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+extern "C" int DAT_00824D1C;
+struct C_004fb7d0 { int sub_004FB7D0(); };
+struct C_00517C80 { int sub_00517C80(unsigned int); };
+struct C_0054BD50 { int sub_0054BD50(unsigned int); };
+struct C_00574010 { int sub_00574010(); };
+struct C_005758f0 { void sub_005758F0(unsigned int, unsigned int); };
+struct C_005759b0 { int sub_005759B0(unsigned int, unsigned int); };
+
+extern "C" void __cdecl sub_005426F0(int obj, int value)
+{
+    ((C_005758f0*)obj)->sub_005758F0((unsigned int)2, (unsigned int)DAT_00824D1C);
+    int ptr = (int)((C_005759b0*)obj)->sub_005759B0((unsigned int)2, (unsigned int)1);
+    if (value == -1) {
+        ((C_0054BD50*)ptr)->sub_0054BD50((unsigned int)(int)((C_004fb7d0*)(int)((C_00574010*)obj)->sub_00574010())->sub_004FB7D0());
+        return;
+    }
+    ((C_00517C80*)ptr)->sub_00517C80((unsigned int)value);
+    return;
+}
+
 // [TODO] 0x00542740 sub_00542740 (62 B)
 // [TODO] 0x00542780 sub_00542780 (49 B)
-// [TODO] 0x005427C0 sub_005427C0 (45 B)
-// [TODO] 0x005427F0 sub_005427F0 (45 B)
-// [TODO] 0x00542820 sub_00542820 (45 B)
+// ============================================================================
+// [VERIFIED] sub_005427C0 (0x005427C0, 45 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_00118B80 (Proto 0x00118B80), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: proto
+// va: 0x005427C0
+// what: Switches the character's AI to its third mode and passes the given value to one setter of that mode's controller.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+extern "C" int DAT_00824D20;
+struct C_00558090 { int sub_00558090(unsigned int); };
+struct C_005758f0 { void sub_005758F0(unsigned int, unsigned int); };
+struct C_005759b0 { int sub_005759B0(unsigned int, unsigned int); };
+
+extern "C" void __cdecl sub_005427C0(int obj, int value)
+{
+    int value2 = DAT_00824D20;
+    ((C_005758f0*)obj)->sub_005758F0((unsigned int)3, (unsigned int)value2);
+    int ptr = (int)((C_005759b0*)obj)->sub_005759B0((unsigned int)3, (unsigned int)1);
+    ((C_00558090*)ptr)->sub_00558090((unsigned int)value);
+    return;
+}
+
+// ============================================================================
+// [VERIFIED] sub_005427F0 (0x005427F0, 45 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_00118B80 (Proto 0x00118B80), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: proto
+// va: 0x005427F0
+// what: Switches the character's AI to its third mode and passes the given value to one setter of that mode's controller.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+extern "C" int DAT_00824D20;
+struct C_00517cf0 { int sub_00517CF0(unsigned int); };
+struct C_005758f0 { void sub_005758F0(unsigned int, unsigned int); };
+struct C_005759b0 { int sub_005759B0(unsigned int, unsigned int); };
+
+extern "C" void __cdecl sub_005427F0(int obj, int value)
+{
+    int value2 = DAT_00824D20;
+    ((C_005758f0*)obj)->sub_005758F0((unsigned int)3, (unsigned int)value2);
+    int ptr = (int)((C_005759b0*)obj)->sub_005759B0((unsigned int)3, (unsigned int)1);
+    ((C_00517cf0*)ptr)->sub_00517CF0((unsigned int)value);
+    return;
+}
+
+// ============================================================================
+// [VERIFIED] sub_00542820 (0x00542820, 45 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_00118B80 (Proto 0x00118B80), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: proto
+// va: 0x00542820
+// what: Switches the character's AI to its third mode and passes the given value to one setter of that mode's controller.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+extern "C" int DAT_00824D20;
+struct C_00557ce0 { int sub_00557CE0(unsigned int); };
+struct C_005758f0 { void sub_005758F0(unsigned int, unsigned int); };
+struct C_005759b0 { int sub_005759B0(unsigned int, unsigned int); };
+
+extern "C" void __cdecl sub_00542820(int obj, int value)
+{
+    int value2 = DAT_00824D20;
+    ((C_005758f0*)obj)->sub_005758F0((unsigned int)3, (unsigned int)value2);
+    int ptr = (int)((C_005759b0*)obj)->sub_005759B0((unsigned int)3, (unsigned int)1);
+    ((C_00557ce0*)ptr)->sub_00557CE0((unsigned int)value);
+    return;
+}
+
 // [TODO] 0x00542850 sub_00542850 (108 B)
 // [TODO] 0x005428C0 sub_005428C0 (110 B)
 // [TODO] 0x00542930 sub_00542930 (62 B)
@@ -156899,7 +161398,33 @@ Class_00542D90* Class_00542D90::sub_00542D90(int a1)
 
 // [TODO] 0x00542DC0 sub_00542DC0 (50 B)
 // [TODO] 0x00542E00 sub_00542E00 (53 B)
-// [TODO] 0x00542E40 AICommandMods::Mod_FiringDistance::vfunc_01 (43 B)
+// ============================================================================
+// [VERIFIED] AICommandMods::Mod_FiringDistance::vfunc_01 (0x00542E40, 43 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as AICommandMods::Mod_FiringDistance::vfunc_01 (Proto 0x00119180), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: proto
+// va: 0x00542E40
+// what: Applies the firing-distance modifier: passes its five stored distance values to the character's AI controller.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+struct C_004fa2b0 { int sub_004FA2B0(unsigned int, unsigned int, unsigned int, unsigned int, unsigned int); };
+struct C_00574010 { int sub_00574010(); };
+
+extern "C" void __fastcall sub_00542E40(char* value, int unused, int unused2, int obj)
+{
+    int ptr = (int)((C_00574010*)obj)->sub_00574010();
+    int value2 = *(int*)((char*)(int)value + 0x18);
+    int value3 = *(int*)((char*)(int)value + 0x14);
+    int value4 = *(int*)((char*)(int)value + 0x10);
+    int value5 = *(int*)((char*)(int)value + 0xc);
+    int value6 = *(int*)((char*)(int)value + 8);
+    ((C_004fa2b0*)ptr)->sub_004FA2B0((unsigned int)value6, (unsigned int)value5, (unsigned int)value4, (unsigned int)value3, (unsigned int)value2);
+    return;
+}
+
 // ============================================================================
 // [VERIFIED] AICommandMods::Mod_FiringDistance::vfunc_03 (0x00542E70, 19 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -157829,7 +162354,28 @@ Class_00543630* Class_00543630::sub_00543630()
     return this;
 }
 
-// [TODO] 0x00543640 AICommandMods::Mod_VehicleStateChase::vfunc_01 (28 B)
+// ============================================================================
+// [VERIFIED] AICommandMods::Mod_VehicleStateChase::vfunc_01 (0x00543640, 28 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as AICommandMods::Mod_VehicleStateChase::vfunc_01 (Proto 0x00119900), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: proto
+// va: 0x00543640
+// what: Applies the vehicle chase modifier: sets the character's on-foot state to 5 and vehicle state to 2.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+extern "C" void __cdecl sub_005424E0(...);
+extern "C" int __cdecl sub_005426B0(...);
+
+extern "C" void __stdcall sub_00543640(int unused, int value)
+{
+    sub_005424E0((unsigned int)value, (unsigned int)5);
+    sub_005426B0((unsigned int)value, (unsigned int)2);
+    return;
+}
+
 // ============================================================================
 // [VERIFIED] sub_00543660 (0x00543660, 16 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -163814,7 +168360,33 @@ int Class_00555E00::sub_00555E00(int a1, int a2)
 // [TODO] 0x00556A30 sub_00556A30 (3548 B)
 // [TODO] 0x00557810 sub_00557810 (201 B)
 // [TODO] 0x005578E0 sub_005578E0 (971 B)
-// [TODO] 0x00557CB0 HelicopterAIBehavior::vfunc_30 (43 B)
+// ============================================================================
+// [VERIFIED] HelicopterAIBehavior::vfunc_30 (0x00557CB0, 43 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as HelicopterAIBehavior::vfunc_28 (Proto 0x0012CE50), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: proto
+// va: 0x00557CB0
+// what: Calls one of two helicopter behaviour routines depending on whether the behaviour is in state 4 or 2; always returns true.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+struct C_00556a30 { int sub_00556A30(unsigned int); };
+struct C_005578e0 { int sub_005578E0(unsigned int); };
+
+extern "C" bool __fastcall sub_00557CB0(char* value, int unused, int value2)
+{
+    switch ((unsigned int)*(int*)((char*)(int)value + 0x30)) {
+      case 4:
+        ((C_00556a30*)(int)value)->sub_00556A30((unsigned int)value2);
+        return (bool)true;
+      case 2:
+        ((C_005578e0*)(int)value)->sub_005578E0((unsigned int)value2);
+    }
+    return (bool)true;
+}
+
 // ============================================================================
 // [VERIFIED] sub_00557CE0 (0x00557CE0, 22 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -163892,7 +168464,31 @@ void* HelicopterAITask::vfunc_00()
 }
 
 // [TODO] 0x00557DD0 BoatAITask::vfunc_29 (59 B)
-// [TODO] 0x00557E10 HelicopterAITask::vfunc_32 (45 B)
+// ============================================================================
+// [VERIFIED] HelicopterAITask::vfunc_32 (0x00557E10, 45 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as HelicopterAITask::vfunc_30 (Proto 0x0012CFD0), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: proto
+// va: 0x00557E10
+// what: Stores 1000 in the helicopter task when its vehicle passes a check, otherwise stores zero.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+extern "C" int __cdecl sub_00443A00(...);
+struct C_00636650 { int sub_00636650(); };
+struct C_00637370 { int sub_00637370(unsigned int); };
+
+extern "C" int __fastcall sub_00557E10(char* value, int unused)
+{
+    int value2 = *(int*)((char*)(int)value + 0x28);
+    int ptr = (int)((C_00636650*)(int)sub_00443A00((unsigned int)value2))->sub_00636650();
+    int result = (int)((C_00637370*)ptr)->sub_00637370((unsigned int)0) != 0 ? 1000 : 0;
+    *(int*)((char*)(int)value + 0x20) = result;
+    return result;
+}
+
 // [TODO] 0x00557E40 HelicopterAITask::vfunc_30 (76 B)
 // ============================================================================
 // [VERIFIED] HelicopterAITask::vfunc_31 (0x00557E90, 45 B)
@@ -167224,7 +171820,35 @@ ShallowWater* ShallowWater::vfunc_03(int a1)
 
 // [TODO] 0x0055B070 sub_0055B070 (332 B)
 // [TODO] 0x0055B1C0 sub_0055B1C0 (106 B)
-// [TODO] 0x0055B230 sub_0055B230 (54 B)
+// ============================================================================
+// [VERIFIED] sub_0055B230 (0x0055B230, 54 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0014C490 (0x0014C490), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: xb
+// va: 0x0055B230
+// what: Stores a pair of values as the first item, or into the given item of the object's list of 12-byte entries.
+// how: lifted from the Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+extern "C" int __fastcall sub_0055B230(char* value, int unused, int value2, int obj)
+{
+    int result;
+    if (value2 == 0) {
+        *(int*)((char*)(int)value + 0xc) = *(int*)obj;
+        result = *(int*)((char*)obj + 4);
+        *(int*)((char*)(int)value + 0x10) = result;
+        return result;
+    }
+    int ptr = *(int*)((char*)(int)value + 0x18);
+    int value3 = value2 + (value2 << 1);
+    *(int*)((char*)ptr + value3 * 4 - 12) = *(int*)obj;
+    int result2 = *(int*)((char*)obj + 4);
+    *(int*)((char*)ptr + value3 * 4 - 8) = result2;
+    return result2;
+}
+
 // [TODO] 0x0055B270 sub_0055B270 (96 B)
 // ============================================================================
 // [VERIFIED] WaterDock::vfunc_03 (0x0055B2D0, 30 B)
@@ -167259,7 +171883,29 @@ WaterDock* WaterDock::vfunc_03(int a1)
 
 // [TODO] 0x0055B2F0 sub_0055B2F0 (145 B)
 // [TODO] 0x0055B390 sub_0055B390 (428 B)
-// [TODO] 0x0055B540 sub_0055B540 (34 B)
+// ============================================================================
+// [VERIFIED] sub_0055B540 (0x0055B540, 34 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0012FF20 (Proto 0x0012FF20), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: proto
+// va: 0x0055B540
+// what: Clears a 20-entry ring buffer: zeroes its 160 bytes of entries and its count, start and limit bytes.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+#include <string.h>
+
+extern "C" int __fastcall sub_0055B540(char* value, int unused)
+{
+    *(unsigned char*)((char*)(int)value + 0xa0) = 0;
+    *(unsigned char*)((char*)(int)value + 0xa1) = 0;
+    *(unsigned char*)((char*)(int)value + 0xa2) = 0;
+    memset((void*)(int)value, 0, (unsigned int)160);
+    return 0;
+}
+
 // [TODO] 0x0055B570 sub_0055B570 (93 B)
 // [TODO] 0x0055B5D0 sub_0055B5D0 (98 B)
 // [TODO] 0x0055B640 sub_0055B640 (70 B)
@@ -167687,7 +172333,110 @@ void* BlendCamera::vfunc_00()
     return DAT_0082537C;
 }
 
-// [TODO] 0x0055DCE0 sub_0055DCE0 (132 B)
+// ============================================================================
+// [VERIFIED] sub_0055DCE0 (0x0055DCE0, 132 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0014F2E0 (0x0014F2E0), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: xb
+// va: 0x0055DCE0
+// what: Fills a camera record with the target's position, another vector, two angles from its matrix, its heading and a stored number.
+// how: lifted from the Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+#include <math.h>
+struct VObject {
+    virtual void Unk_00();
+    virtual void Unk_01();
+    virtual void Unk_02();
+    virtual void Unk_03();
+    virtual void Unk_04();
+    virtual void Unk_05();
+    virtual void Unk_06();
+    virtual void Unk_07();
+    virtual void Unk_08();
+    virtual void Unk_09();
+    virtual void Unk_0A();
+    virtual void Unk_0B();
+    virtual void Unk_0C();
+    virtual void Unk_0D();
+    virtual void Unk_0E();
+    virtual void Unk_0F();
+    virtual int Unk_10();
+};
+struct VObject2 {
+    virtual void Unk_00();
+    virtual void Unk_01();
+    virtual void Unk_02();
+    virtual void Unk_03();
+    virtual void Unk_04();
+    virtual void Unk_05();
+    virtual void Unk_06();
+    virtual void Unk_07();
+    virtual void Unk_08();
+    virtual void Unk_09();
+    virtual void Unk_0A();
+    virtual void Unk_0B();
+    virtual void Unk_0C();
+    virtual void Unk_0D();
+    virtual void Unk_0E();
+    virtual void Unk_0F();
+    virtual void Unk_10();
+    virtual void Unk_11();
+    virtual void Unk_12();
+    virtual void Unk_13();
+    virtual void Unk_14();
+    virtual void Unk_15();
+    virtual void Unk_16();
+    virtual void Unk_17();
+    virtual void Unk_18();
+    virtual void Unk_19();
+    virtual void Unk_1A();
+    virtual void Unk_1B();
+    virtual void Unk_1C();
+    virtual void Unk_1D();
+    virtual void Unk_1E();
+    virtual void Unk_1F();
+    virtual void Unk_20();
+    virtual void Unk_21();
+    virtual void Unk_22();
+    virtual void Unk_23();
+    virtual void Unk_24();
+    virtual void Unk_25();
+    virtual void Unk_26();
+    virtual void Unk_27();
+    virtual void Unk_28();
+    virtual void Unk_29();
+    virtual void Unk_2A();
+    virtual void Unk_2B();
+    virtual int Unk_2C(int);
+};
+
+struct C_00561710 { double sub_00561710(); };
+extern "C" double __cdecl sub_00561FF0(...);
+extern "C" double __cdecl sub_00562040(...);
+
+extern "C" void __stdcall sub_0055DCE0(int obj, int obj2)
+{
+    int v_l12[3];
+    int ptr = ((VObject*)*(int*)((char*)obj + 0x84))->Unk_10();
+    *(int*)obj2 = *(int*)((char*)ptr + 0x30);
+    *(int*)((char*)obj2 + 4) = *(int*)((char*)ptr + 0x34);
+    *(int*)((char*)obj2 + 8) = *(int*)((char*)ptr + 0x38);
+    int ptr2 = ((VObject2*)obj)->Unk_2C((int)&v_l12);
+    *(int*)((char*)obj2 + 0xc) = *(int*)ptr2;
+    *(int*)((char*)obj2 + 0x10) = *(int*)((char*)ptr2 + 4);
+    int value = *(int*)((char*)ptr2 + 8);
+    int value2 = ptr + 32;
+    *(int*)((char*)obj2 + 0x14) = value;
+    *(float*)((char*)obj2 + 0x18) = (float)(double)sub_00561FF0((unsigned int)value2);
+    *(float*)((char*)obj2 + 0x1c) = (float)(double)sub_00562040((unsigned int)value2);
+    *(float*)((char*)obj2 + 0x20) = (float)(double)atan2((double)*(float*)((char*)ptr + 4), (double)*(float*)((char*)ptr + 0x14));
+    *(float*)((char*)obj2 + 0x24) = (float)(double)((C_00561710*)obj)->sub_00561710();
+    return;
+}
+
 // [TODO] 0x0055DD70 sub_0055DD70 (125 B)
 // ============================================================================
 // [VERIFIED] BlendCamera::vfunc_01 (0x0055DDF0, 30 B)
@@ -168310,7 +173059,32 @@ void BlendCamera::vfunc_32(int a1)
     m_Field84->vfunc_25(a1);
 }
 
-// [TODO] 0x00561290 sub_00561290 (59 B)
+// ============================================================================
+// [VERIFIED] sub_00561290 (0x00561290, 59 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_00135B80 (Proto 0x00135B80), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: proto
+// va: 0x00561290
+// what: Stores three values from the given record into one of two 16-byte slots, when the index is 0 or 1.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+extern "C" int __fastcall sub_00561290(char* value, int unused, int obj, int obj2)
+{
+    int result = obj;
+    if (result >= 0) {
+        if (result <= 1) {
+            *(int*)((char*)((result + 9) << 4) + (int)value) = *(int*)((char*)obj2 + 4);
+            result = (result << 4) + (int)value;
+            *(int*)((char*)result + 0x94) = *(int*)((char*)obj2 + 8);
+            *(int*)((char*)result + 0x98) = *(int*)((char*)obj2 + 0xc);
+        }
+    }
+    return result;
+}
+
 // [TODO] 0x005612D0 sub_005612D0 (76 B)
 // [TODO] 0x00561320 sub_00561320 (184 B)
 // ============================================================================
@@ -169341,7 +174115,28 @@ void Class_005668A0::sub_005668A0()
 }
 
 // [TODO] 0x005668B0 sub_005668B0 (79 B)
-// [TODO] 0x00566900 GenericVehicleCamera::vfunc_43 (40 B)
+// ============================================================================
+// [VERIFIED] GenericVehicleCamera::vfunc_43 (0x00566900, 40 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as GenericVehicleCamera::vfunc_43 (0x00157F80), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: xb
+// va: 0x00566900
+// what: Vehicle camera: stores two angles read from the given matrix.
+// how: lifted from the Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+extern "C" double __cdecl sub_00561FF0(...);
+extern "C" double __cdecl sub_00562040(...);
+
+extern "C" void __fastcall sub_00566900(char* value, int unused, int value2)
+{
+    *(float*)((char*)(int)value + 0xe0) = (float)(double)sub_00561FF0((unsigned int)value2);
+    *(float*)((char*)(int)value + 0xe4) = (float)(double)sub_00562040((unsigned int)value2);
+    return;
+}
+
 // ============================================================================
 // [VERIFIED] GenericVehicleCamera::vfunc_44 (0x00566930, 33 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -169884,7 +174679,32 @@ void Class_0056A340::sub_0056A340(int a1)
 
 // [TODO] 0x0056A360 sub_0056A360 (300 B)
 // [TODO] 0x0056A490 sub_0056A490 (130 B)
-// [TODO] 0x0056A520 sub_0056A520 (39 B)
+// ============================================================================
+// [VERIFIED] sub_0056A520 (0x0056A520, 39 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_00141A40 (Proto 0x00141A40), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: proto
+// va: 0x0056A520
+// what: Clears the given object when its first byte is set, then frees it.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+extern "C" int __cdecl sub_0043CE70(...);
+extern "C" void __cdecl sub_004922D0(...);
+
+extern "C" void __cdecl sub_0056A520(int obj)
+{
+    if (obj != 0) {
+        if (*(unsigned char*)obj != 0) {
+            sub_004922D0((unsigned int)obj, (unsigned int)0, (unsigned int)0, (unsigned int)0, (unsigned int)-1);
+            sub_0043CE70((unsigned int)obj);
+        }
+    }
+    return;
+}
+
 // ============================================================================
 // [VERIFIED] sub_0056A550 (0x0056A550, 43 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -170997,8 +175817,52 @@ void __cdecl sub_0056B2D0(Object* object)
     object->sub_005694C0();
 }
 
-// [TODO] 0x0056B2E0 sub_0056B2E0 (41 B)
-// [TODO] 0x0056B310 sub_0056B310 (41 B)
+// ============================================================================
+// [VERIFIED] sub_0056B2E0 (0x0056B2E0, 41 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_001426E0 (Proto 0x001426E0), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: proto
+// va: 0x0056B2E0
+// what: Builds a 3-float vector from the value at +8 of the second object and passes it to a method of the first.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+extern "C" void __cdecl sub_004C11A0(...);
+struct C_00568910 { int sub_00568910(unsigned int); };
+
+extern "C" void __cdecl sub_0056B2E0(int obj, int unused, int obj2)
+{
+    int v_l12[3];
+    sub_004C11A0((unsigned int)(int)&v_l12, (unsigned int)*(int*)((char*)obj2 + 8));
+    ((C_00568910*)obj)->sub_00568910((unsigned int)(int)&v_l12);
+    return;
+}
+
+// ============================================================================
+// [VERIFIED] sub_0056B310 (0x0056B310, 41 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_001426E0 (Proto 0x001426E0), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: proto
+// va: 0x0056B310
+// what: Builds a 3-float vector from the value at +8 of the second object and passes it to a method of the first.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+extern "C" void __cdecl sub_004C11A0(...);
+struct C_00568960 { int sub_00568960(unsigned int); };
+
+extern "C" void __cdecl sub_0056B310(int obj, int unused, int obj2)
+{
+    int v_l12[3];
+    sub_004C11A0((unsigned int)(int)&v_l12, (unsigned int)*(int*)((char*)obj2 + 8));
+    ((C_00568960*)obj)->sub_00568960((unsigned int)(int)&v_l12);
+    return;
+}
+
 // [TODO] 0x0056B340 sub_0056B340 (101 B)
 // [TODO] 0x0056B3B0 sub_0056B3B0 (101 B)
 // [TODO] 0x0056B420 sub_0056B420 (101 B)
@@ -171445,7 +176309,29 @@ void Class_0056B780::sub_0056B780()
     sub_00442C20();
 }
 
-// [TODO] 0x0056B790 sub_0056B790 (22 B)
+// ============================================================================
+// [VERIFIED] sub_0056B790 (0x0056B790, 22 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_00142CE0 (Proto 0x00142CE0), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: proto
+// va: 0x0056B790
+// what: Returns 1 when the object's state is 2 or 3, otherwise 0.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+extern "C" int __fastcall sub_0056B790(char* value, int unused)
+{
+    int value2 = *(int*)((char*)(int)value + 0x30);
+    if (value2 != 2) {
+        if (value2 != 3) {
+            return 0;
+        }
+    }
+    return 1;
+}
+
 // ============================================================================
 // [VERIFIED] sub_0056B7B0 (0x0056B7B0, 10 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -173305,7 +178191,31 @@ void __cdecl sub_0056F7E0(void)
 }
 
 // [TODO] 0x0056F800 sub_0056F800 (36 B)
-// [TODO] 0x0056F830 sub_0056F830 (31 B)
+// ============================================================================
+// [VERIFIED] sub_0056F830 (0x0056F830, 31 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_001460C0 (Proto 0x001460C0), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: proto
+// va: 0x0056F830
+// what: Passes the given value to a global manager with a zero second argument, then hands it to another routine.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+extern "C" int __cdecl sub_0042C100(...);
+extern "C" int __cdecl sub_0055F0D0(...);
+struct C_00561180 { void sub_00561180(unsigned int, unsigned int); };
+
+extern "C" void __cdecl sub_0056F830(int value)
+{
+    int ptr = (int)sub_0055F0D0();
+    int ptr2 = ptr;
+    ((C_00561180*)ptr2)->sub_00561180((unsigned int)value, (unsigned int)0);
+    sub_0042C100((unsigned int)value);
+    return;
+}
+
 // [TODO] 0x0056F850 sub_0056F850 (241 B)
 // ============================================================================
 // [VERIFIED] sub_0056F950 (0x0056F950, 22 B)
@@ -173727,7 +178637,40 @@ void Class_00570AA0::sub_00570AA0(bool value)
 }
 
 // [TODO] 0x00570AC0 sub_00570AC0 (74 B)
-// [TODO] 0x00570B10 sub_00570B10 (80 B)
+// ============================================================================
+// [VERIFIED] sub_00570B10 (0x00570B10, 80 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_00146870 (Proto 0x00146870), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: proto
+// va: 0x00570B10
+// what: Converts a 0-3 code to another order and stores it in the object's array of shorts at the given index; returns it.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+extern "C" int __fastcall sub_00570B10(char* value, int unused, int value2, int value3)
+{
+    int result = 0;
+    switch ((unsigned int)(int)(short)value3) {
+      case 0:
+        result = 0;
+        break;
+      case 1:
+        result = 3;
+        break;
+      case 2:
+        result = 1;
+        break;
+      case 3:
+        result = 2;
+    }
+    if (*(short*)((char*)(int)value + value2 * 2) != result) {
+        *(unsigned short*)((char*)(int)value + value2 * 2) = (unsigned short)result;
+    }
+    return result;
+}
+
 // ============================================================================
 // [VERIFIED] sub_00570B60 (0x00570B60, 33 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -174760,7 +179703,53 @@ void Class_00571950::sub_00571950(int a1, int a2, int a3, int a4)
     }
 }
 
-// [TODO] 0x00571980 sub_00571980 (76 B)
+// ============================================================================
+// [VERIFIED] sub_00571980 (0x00571980, 76 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_00163620 (0x00163620), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: xb
+// va: 0x00571980
+// what: Returns true when the type of the given item of the character's animation set is one of a fixed group of types.
+// how: lifted from the Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+struct C_00402d60 { int sub_00402D60(unsigned int); };
+
+extern "C" bool __fastcall sub_00571980(char* value, int unused, int value2)
+{
+    bool result;
+    switch ((unsigned int)((int)((C_00402d60*)*(int*)((char*)(int)value + 0x1ac))->sub_00402D60((unsigned int)value2) + -3)) {
+      case 1:
+      case 3:
+      case 4:
+      case 6:
+      case 7:
+      case 8:
+      case 9:
+      case 11:
+      case 14:
+      case 15:
+      case 16:
+      case 17:
+        result = false;
+        return result;
+      case 0:
+      case 2:
+      case 5:
+      case 10:
+      case 12:
+      case 13:
+      case 18:
+      case 19:
+        return (bool)true;
+      default:
+        result = false;
+        return result;
+    }
+}
+
 // [TODO] 0x005719D0 sub_005719D0 (69 B)
 // [TODO] 0x00571A20 sub_00571A20 (32 B)
 // ============================================================================
@@ -176865,8 +181854,69 @@ void Class_005729B0::sub_005729B0()
     ((Object*)(int)this + 684)->sub_0058BE10();
 }
 
-// [TODO] 0x005729C0 sub_005729C0 (42 B)
-// [TODO] 0x005729F0 sub_005729F0 (30 B)
+// ============================================================================
+// [VERIFIED] sub_005729C0 (0x005729C0, 42 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_00164440 (0x00164440), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: xb
+// va: 0x005729C0
+// what: Returns 1 when this is the global main character and its linked helper answers yes, else 0.
+// how: lifted from the Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+extern "C" int DAT_00825A78;
+struct C_0058acc0 { int sub_0058ACC0(); };
+struct C_0058aef0 { int sub_0058AEF0(); };
+
+extern "C" int __fastcall sub_005729C0(char* value, int unused)
+{
+    int ptr;
+    int value2 = DAT_00825A78;
+    if (value2 != 0) {
+        if ((int)value == value2) {
+            ptr = (int)((C_0058aef0*)(int)value)->sub_0058AEF0();
+            if (ptr != 0) {
+                if ((unsigned char)(int)((C_0058acc0*)ptr)->sub_0058ACC0() != 0) {
+                    return 1;
+                }
+            }
+        }
+    }
+    return 0;
+}
+
+// ============================================================================
+// [VERIFIED] sub_005729F0 (0x005729F0, 30 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_00164470 (0x00164470), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: xb
+// va: 0x005729F0
+// what: When this is the global main character, asks its linked helper for a value and returns it.
+// how: lifted from the Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+extern "C" int DAT_00825A78;
+struct C_0058ad50 { int sub_0058AD50(); };
+struct C_0058aef0 { int sub_0058AEF0(); };
+
+extern "C" int __fastcall sub_005729F0(char* value, int unused)
+{
+    int result = DAT_00825A78;
+    if (result != 0) {
+        if ((int)value == result) {
+            result = (int)((C_0058aef0*)(int)value)->sub_0058AEF0();
+            if (result != 0) {
+                return (int)((C_0058ad50*)result)->sub_0058AD50();
+            }
+        }
+    }
+    return result;
+}
+
 // ============================================================================
 // [VERIFIED] sub_00572A10 (0x00572A10, 29 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -176929,7 +181979,36 @@ void Class_00572A70::sub_00572A70()
     ((Object*)(int)this + 684)->sub_0058BEE0();
 }
 
-// [TODO] 0x00572A80 sub_00572A80 (36 B)
+// ============================================================================
+// [VERIFIED] sub_00572A80 (0x00572A80, 36 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_00164500 (0x00164500), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: xb
+// va: 0x00572A80
+// what: For the global main character, returns a flag of its object at +0xB4 (false when none); for anyone else returns true.
+// how: lifted from the Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+extern "C" int DAT_00825A78;
+
+extern "C" bool __fastcall sub_00572A80(char* value, int unused)
+{
+    int ptr;
+    int value2 = DAT_00825A78;
+    if (value2 != 0) {
+        if ((int)value == value2) {
+            ptr = *(int*)((char*)(int)value + 0xb4);
+            if (ptr == 0) {
+                return (bool)false;
+            }
+            return *(bool*)((char*)ptr + 0xa8);
+        }
+    }
+    return (bool)true;
+}
+
 // ============================================================================
 // [VERIFIED] sub_00572AB0 (0x00572AB0, 17 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -178893,7 +183972,41 @@ L_64:
 // [TODO] 0x00573560 sub_00573560 (201 B)
 // [TODO] 0x00573630 sub_00573630 (204 B)
 // [TODO] 0x00573700 sub_00573700 (110 B)
-// [TODO] 0x00573770 sub_00573770 (91 B)
+// ============================================================================
+// [VERIFIED] sub_00573770 (0x00573770, 91 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_00148810 (Proto 0x00148810), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: proto
+// va: 0x00573770
+// what: Copies another object's two lists, four counters and a linked value into this one.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+struct C_0052C3B0 { int sub_0052C3B0(unsigned int); };
+struct C_006EB9D0 { void sub_006EB9D0(unsigned int); };
+
+extern "C" void __fastcall sub_00573770(char* value, int unused, int obj, int value2, int obj2)
+{
+    int ptr = (int)value + 4;
+    ((C_006EB9D0*)ptr)->sub_006EB9D0((unsigned int)obj);
+    int value3 = *(int*)((char*)obj + 0xc);
+    int value4 = obj + 16;
+    int ptr2 = ptr + 16;
+    *(int*)((char*)ptr + 0xc) = value3;
+    ((C_006EB9D0*)ptr2)->sub_006EB9D0((unsigned int)value4);
+    *(int*)((char*)ptr + 0x1c) = *(int*)((char*)obj + 0x1c);
+    *(int*)((char*)ptr + 0x20) = *(int*)((char*)obj + 0x20);
+    *(int*)((char*)ptr + 0x24) = *(int*)((char*)obj + 0x24);
+    int value5 = *(int*)((char*)obj + 0x28);
+    int ptr3 = (int)value + 48;
+    *(int*)((char*)ptr + 0x28) = value5;
+    ((C_0052C3B0*)ptr3)->sub_0052C3B0((unsigned int)value2);
+    *(int*)((char*)(int)value + 0x34) = *(int*)((char*)obj2 + 0x10);
+    return;
+}
+
 // [TODO] 0x005737D0 sub_005737D0 (150 B)
 // [TODO] 0x00573870 sub_00573870 (1059 B)
 // ============================================================================
@@ -180756,7 +185869,29 @@ L_2A:
     return 1;
 }
 
-// [TODO] 0x00575E70 sub_00575E70 (47 B)
+// ============================================================================
+// [VERIFIED] sub_00575E70 (0x00575E70, 47 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_001675C0 (0x001675C0), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: xb
+// va: 0x00575E70
+// what: Builds a temporary record from the character and passes it with the given values and mode 2 to another of its methods.
+// how: lifted from the Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+struct C_004014a0 { void sub_004014A0(unsigned int); };
+struct C_00573310 { int sub_00573310(unsigned int, unsigned int, unsigned int, unsigned int); };
+
+extern "C" void __fastcall sub_00575E70(char* value, int unused, int value2, int value3)
+{
+    int v_l24[6];
+    ((C_004014a0*)(int)&v_l24)->sub_004014A0((unsigned int)(int)value);
+    ((C_00573310*)(int)value)->sub_00573310((unsigned int)(int)&v_l24, (unsigned int)value2, (unsigned int)2, (unsigned int)value3);
+    return;
+}
+
 // [TODO] 0x00575EA0 sub_00575EA0 (59 B)
 // ============================================================================
 // [VERIFIED] sub_00575EE0 (0x00575EE0, 46 B)
@@ -183251,7 +188386,29 @@ void Class_00580060::sub_00580060()
 
 // [TODO] 0x00580070 sub_00580070 (95 B)
 // [TODO] 0x005800D0 sub_005800D0 (213 B)
-// [TODO] 0x005801B0 sub_005801B0 (23 B)
+// ============================================================================
+// [VERIFIED] sub_005801B0 (0x005801B0, 23 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_00171640 (0x00171640), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: xb
+// va: 0x005801B0
+// what: Looks up an entry for the given value and returns the number it holds at +0x44, or 0 when there is none.
+// how: lifted from the Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+extern "C" int __stdcall sub_00580070(unsigned int);
+
+extern "C" int __stdcall sub_005801B0(int value)
+{
+    int result = (int)sub_00580070(value);
+    if (result == 0) {
+        return result;
+    }
+    return *(int*)((char*)result + 0x44);
+}
+
 // [TODO] 0x005801D0 sub_005801D0 (379 B)
 // ============================================================================
 // [VERIFIED] sub_00580350 (0x00580350, 65 B)
@@ -184266,7 +189423,39 @@ void Class_00582E90::sub_00582E90(int a1, int a2)
 // [TODO] 0x00583CF0 sub_00583CF0 (115 B)
 // [TODO] 0x00583D70 sub_00583D70 (414 B)
 // [TODO] 0x00583F10 sub_00583F10 (87 B)
-// [TODO] 0x00583F70 sub_00583F70 (68 B)
+// ============================================================================
+// [VERIFIED] sub_00583F70 (0x00583F70, 68 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_00175140 (0x00175140), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: xb
+// va: 0x00583F70
+// what: Runs the update that matches the object's current state (0 to 3).
+// how: lifted from the Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+struct C_00582360 { void sub_00582360(); };
+struct C_005835B0 { int sub_005835B0(); };
+struct C_00582530 { int sub_00582530(); };
+struct C_00582670 { int sub_00582670(); };
+
+extern "C" int __fastcall sub_00583F70(char* value, int unused)
+{
+    int result = *(int*)((char*)(int)value + 8);
+    switch ((unsigned int)result) {
+      case 0:
+        ((C_00582360*)(int)value)->sub_00582360();
+      case 2:
+        return (int)((C_00582530*)(int)value)->sub_00582530();
+      case 1:
+        return (int)((C_005835B0*)(int)value)->sub_005835B0();
+      case 3:
+        return (int)((C_00582670*)(int)value)->sub_00582670();
+    }
+    return result;
+}
+
 // [TODO] 0x00583FC0 sub_00583FC0 (348 B)
 // [TODO] 0x00584120 sub_00584120 (46 B)
 // [TODO] 0x00584150 sub_00584150 (358 B)
@@ -184441,7 +189630,28 @@ L_37:
 // [TODO] 0x00584470 sub_00584470 (54 B)
 // [TODO] 0x005844B0 sub_005844B0 (908 B)
 // [TODO] 0x00584840 sub_00584840 (2759 B)
-// [TODO] 0x00585310 sub_00585310 (32 B)
+// ============================================================================
+// [VERIFIED] sub_00585310 (0x00585310, 32 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_00176330 (0x00176330), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: xb
+// va: 0x00585310
+// what: Copies a 4x4 matrix from the linked object into this one at +0x48 and then refreshes it.
+// how: lifted from the Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+#include <string.h>
+struct C_00584150 { void sub_00584150(); };
+
+extern "C" void __fastcall sub_00585310(char* value, int unused)
+{
+    memcpy((void*)((int)value + 72), (void*)(*(int*)((char*)(int)value + 0x8c) + 52), (unsigned int)64);
+    ((C_00584150*)(int)value)->sub_00584150();
+    return;
+}
+
 // [TODO] 0x00585330 sub_00585330 (705 B)
 // [TODO] 0x00585600 sub_00585600 (702 B)
 // ============================================================================
@@ -193110,7 +198320,33 @@ NISActivateVehicleAction::~NISActivateVehicleAction()
     }
 }
 
-// [TODO] 0x0058F9F0 sub_0058F9F0 (64 B)
+// ============================================================================
+// [VERIFIED] sub_0058F9F0 (0x0058F9F0, 64 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0015E140 (Proto 0x0015E140), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: proto
+// va: 0x0058F9F0
+// what: Converts the linked object's 0-3 type into another code (1, 2, 4 or 3), or 7 for any other type.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+extern "C" int __fastcall sub_0058F9F0(char* value, int unused)
+{
+    switch ((unsigned int)*(int*)((char*)*(int*)((char*)(int)value + 8) + 0x18)) {
+      case 0:
+        return 1;
+      case 1:
+        return 2;
+      case 2:
+        return 4;
+      case 3:
+        return 3;
+    }
+    return 7;
+}
+
 // ============================================================================
 // [VERIFIED] sub_0058FA30 (0x0058FA30, 84 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -194719,7 +199955,47 @@ NISResourceLoaderAction* NISResourceLoaderAction::vfunc_03(int a1)
 // [TODO] 0x00592710 sub_00592710 (404 B)
 // [TODO] 0x005928B0 sub_005928B0 (123 B)
 // [TODO] 0x00592930 sub_00592930 (370 B)
-// [TODO] 0x00592AB0 NISSequencePlayAction::vfunc_07 (90 B)
+// ============================================================================
+// [VERIFIED] NISSequencePlayAction::vfunc_07 (0x00592AB0, 90 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as NISSequencePlayAction::vfunc_07 (0x00182050), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: xb
+// va: 0x00592AB0
+// what: Cutscene sequence play action: registers with the camera manager and, when the sequence starts, switches the camera if needed; returns whether it started.
+// how: lifted from the Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+extern "C" int DAT_008251A8;
+struct C_0055f0b0 { int sub_0055F0B0(); };
+struct C_005609c0 { int sub_005609C0(unsigned int, unsigned int, unsigned int, unsigned int); };
+extern "C" int __cdecl sub_00592930(...);
+struct C_00655aa0 { int sub_00655AA0(); };
+
+extern "C" bool __fastcall sub_00592AB0(char* value, int unused, int unused2)
+{
+    int value2;
+    int value4;
+    int ptr = DAT_008251A8;
+    int ptr2 = (int)((C_00655aa0*)ptr)->sub_00655AA0();
+    if ((int)value != 0) {
+        value2 = (int)value + 8;
+    } else {
+        value2 = 0;
+    }
+    int value3 = (int)value + 16;
+    *(int*)((char*)ptr2 + 0x1fc) = value2;
+    if ((unsigned char)(int)sub_00592930((unsigned int)value3) != 0) {
+        value4 = (int)((C_0055f0b0*)ptr)->sub_0055F0B0();
+        if ((unsigned char)value4 == 0) {
+            value4 = (int)((C_005609c0*)ptr)->sub_005609C0((unsigned int)1, (unsigned int)0, (unsigned int)1, (unsigned int)0);
+        }
+        return (bool)true;
+    }
+    return (bool)false;
+}
+
 // [TODO] 0x00592B10 NISSequencePlayAction::vfunc_12 (106 B)
 // [TODO] 0x00592B80 NISRenderableAnimationAction::vfunc_07 (252 B)
 // [TODO] 0x00592C80 NISRenderableAnimationAction::vfunc_12 (199 B)
@@ -210960,7 +216236,57 @@ int Class_005A23C0::sub_005A23C0()
     return 0;
 }
 
-// [TODO] 0x005A23D0 GenericP3DMeter::vfunc_09 (60 B)
+// ============================================================================
+// [VERIFIED] GenericP3DMeter::vfunc_09 (0x005A23D0, 60 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as GenericP3DMeter::vfunc_09 (0x0018EF10), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: xb
+// va: 0x005A23D0
+// what: 3D meter: finds its model by name, keeps its animation and stores the animation's length; returns whether all were found.
+// how: lifted from the Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+struct VObject {
+    virtual void Unk_00();
+    virtual void Unk_01();
+    virtual void Unk_02();
+    virtual void Unk_03();
+    virtual void Unk_04();
+    virtual void Unk_05();
+    virtual void Unk_06();
+    virtual void Unk_07();
+    virtual void Unk_08();
+    virtual void Unk_09();
+    virtual void Unk_0A();
+    virtual void Unk_0B();
+    virtual void Unk_0C();
+    virtual double Unk_0D();
+};
+
+extern "C" int __cdecl sub_00438F20(...);
+
+extern "C" bool __fastcall sub_005A23D0(char* value, int unused, int obj)
+{
+    int ptr2;
+    int ptr = obj;
+    if (ptr != 0) {
+        ptr = (int)sub_00438F20((unsigned int)ptr);
+        *(int*)((char*)(int)value + 0x10) = ptr;
+        if (ptr != 0) {
+            ptr = *(int*)((char*)ptr + 0x2c);
+            ptr2 = *(int*)((char*)ptr + 0x38);
+            *(int*)((char*)(int)value + 0xc) = ptr2;
+            if (ptr2 != 0) {
+                *(float*)((char*)(int)value + 0x14) = (float)((VObject*)ptr2)->Unk_0D();
+                return (bool)true;
+            }
+        }
+    }
+    return (bool)false;
+}
+
 // ============================================================================
 // [VERIFIED] GenericP3DMeter::vfunc_08 (0x005A2410, 8 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -213666,7 +218992,44 @@ NumericTextField* NumericTextField::vfunc_00(int a1)
     return this;
 }
 
-// [TODO] 0x005A6D60 NumericTextField::vfunc_04 (63 B)
+// ============================================================================
+// [VERIFIED] NumericTextField::vfunc_04 (0x005A6D60, 63 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as NumericTextField::vfunc_04 (0x0019D550), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: xb
+// va: 0x005A6D60
+// what: Sets the numeric text field's value, clears its flag and passes the converted value to its display object when it has one.
+// how: lifted from the Xbox machine code by c2scope's il2c_lift (cl 13.10.3052); calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+struct il2c_gm0 { int m(unsigned int, unsigned int, unsigned int); };
+typedef int (il2c_gm0::*il2c_gp0)(unsigned int, unsigned int, unsigned int);
+
+extern "C" int __cdecl sub_00437A40(...);
+
+extern "C" int __fastcall sub_005A6D60(char* self, int edx_unused, int a4)
+{
+    int t1000;
+    int t1003;
+    int t1004;
+    int t1005;
+    int t1007;
+    t1000 = (int)((int)(a4));
+    t1003 = (int)((int)(self));
+    t1004 = (int)(*(int*)((char*)(t1003) + 4));
+    *(int*)((char*)(t1003) + 16) = (int)(t1000);
+    *(int*)((char*)(t1003) + 8) = (int)(t1000);
+    *(unsigned char*)((char*)(t1003) + 20) = (unsigned char)((int)0);
+    if (t1004 != (int)0) {
+        t1005 = (int)(*(int*)((char*)(t1003) + 24));
+        t1007 = (int)(*(int*)((char*)(t1004)));
+        t1000 = (int)(((il2c_gm0*)((int)(*(int*)((char*)(t1003) + 4))))->*(*(il2c_gp0*)&(*(int*)((char*)(t1007) + 156))))((unsigned int)((int)sub_00437A40((unsigned int)(t1000), (unsigned int)(t1005), (unsigned int)((int)(*(int*)((char*)(t1003) + 28))))), (unsigned int)((int)0), (unsigned int)((int)1));
+    }
+    return (int)(t1000);
+}
+
 // [TODO] 0x005A6DA0 sub_005A6DA0 (101 B)
 // [TODO] 0x005A6E10 sub_005A6E10 (333 B)
 // [TODO] 0x005A6F60 NumericTextField::vfunc_01 (726 B)
@@ -214226,7 +219589,74 @@ void* LockerWeaponHUD::vfunc_00()
 }
 
 // [TODO] 0x005A8AE0 LockerWeaponHUD::vfunc_35 (113 B)
-// [TODO] 0x005A8B60 LockerWeaponHUD::vfunc_00 (67 B)
+// ============================================================================
+// [VERIFIED] LockerWeaponHUD::vfunc_00 (0x005A8B60, 67 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as LockerWeaponHUD::vfunc_00 (0x001A5A10), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: xb
+// va: 0x005A8B60
+// what: On event 220, tells the locker weapon HUD to update unless the HUD manager reports a blocking state.
+// how: lifted from the Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+struct VObject {
+    virtual void Unk_00();
+    virtual void Unk_01();
+    virtual void Unk_02();
+    virtual void Unk_03();
+    virtual void Unk_04();
+    virtual void Unk_05();
+    virtual void Unk_06();
+    virtual void Unk_07();
+    virtual void Unk_08();
+    virtual void Unk_09();
+    virtual void Unk_0A();
+    virtual void Unk_0B();
+    virtual void Unk_0C();
+    virtual void Unk_0D();
+    virtual void Unk_0E();
+    virtual void Unk_0F();
+    virtual void Unk_10();
+    virtual void Unk_11();
+    virtual void Unk_12();
+    virtual void Unk_13();
+    virtual void Unk_14();
+    virtual void Unk_15();
+    virtual void Unk_16();
+    virtual void Unk_17();
+    virtual void Unk_18();
+    virtual void Unk_19();
+    virtual void Unk_1A();
+    virtual void Unk_1B();
+    virtual void Unk_1C();
+    virtual void Unk_1D();
+    virtual void Unk_1E();
+    virtual void Unk_1F();
+    virtual void Unk_20();
+    virtual void Unk_21();
+    virtual void Unk_22();
+    virtual void Unk_23();
+    virtual void Unk_24(int, int);
+};
+
+extern "C" int DAT_00827508;
+struct C_005A5190 { int sub_005A5190(); };
+
+extern "C" void __fastcall sub_005A8B60(char* value, int unused, int value2, int value3)
+{
+    if (value2 == 220) {
+        if ((unsigned char)(int)((C_005A5190*)DAT_00827508)->sub_005A5190() == 0) {
+            value3 = 1;
+            value2 = 1;
+            ((VObject*)((int)value + -272))->Unk_24(value2, value3);
+            return;
+        }
+    }
+    return;
+}
+
 // [TODO] 0x005A8BB0 sub_005A8BB0 (66 B)
 // ============================================================================
 // [VERIFIED] LockerWeaponHUD::vfunc_01 (0x005A8C00, 30 B)
@@ -215549,7 +220979,45 @@ void MissionFailHUD::vfunc_46()
     sub_005A4400();
 }
 
-// [TODO] 0x005AF780 MissionFailHUD::vfunc_47 (53 B)
+// ============================================================================
+// [VERIFIED] MissionFailHUD::vfunc_47 (0x005AF780, 53 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as MissionFailHUD::vfunc_47 (0x001ACE80), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: xb
+// va: 0x005AF780
+// what: Destroys the mission-failed HUD's two child objects and then runs the base cleanup.
+// how: lifted from the Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+struct VObject {
+    virtual void Unk_00();
+    virtual void Unk_01(int);
+};
+struct VObject2 {
+    virtual void Unk_00();
+    virtual void Unk_01(int);
+};
+
+struct C_005A3C00 { void sub_005A3C00(); };
+
+extern "C" void __fastcall sub_005AF780(char* value, int unused)
+{
+    int ptr = *(int*)((char*)(int)value + 0x78);
+    if (ptr != 0) {
+        ((VObject*)ptr)->Unk_01(1);
+        *(int*)((char*)(int)value + 0x78) = 0;
+    }
+    int ptr2 = *(int*)((char*)(int)value + 0x7c);
+    if (ptr2 != 0) {
+        ((VObject2*)ptr2)->Unk_01(1);
+        *(int*)((char*)(int)value + 0x7c) = 0;
+    }
+    ((C_005A3C00*)(int)value)->sub_005A3C00();
+    return;
+}
+
 // [TODO] 0x005AF7C0 MissionFailHUD::vfunc_35 (107 B)
 // ============================================================================
 // [VERIFIED] MissionFailHUD::vfunc_54 (0x005AF830, 14 B)
@@ -218776,8 +224244,168 @@ void Class_005BA020::sub_005BA020()
 // [TODO] 0x005BA590 sub_005BA590 (66 B)
 // [TODO] 0x005BA5E0 sub_005BA5E0 (137 B)
 // [TODO] 0x005BA670 HUDTapePlayer::HUDTapePlayerMenuItem::vfunc_05 (539 B)
-// [TODO] 0x005BA890 HUDTapePlayer::vfunc_00 (15 B)
-// [TODO] 0x005BA8A0 HUDTapePlayer::vfunc_01 (15 B)
+// ============================================================================
+// [VERIFIED] HUDTapePlayer::vfunc_00 (0x005BA890, 15 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as HUDTapePlayer::vfunc_00 (0x001B7C00), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: xb
+// va: 0x005BA890
+// what: Forwards to the tape player HUD's own handler with the value 0.
+// how: lifted from the Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+struct VObject {
+    virtual void Unk_00();
+    virtual void Unk_01();
+    virtual void Unk_02();
+    virtual void Unk_03();
+    virtual void Unk_04();
+    virtual void Unk_05();
+    virtual void Unk_06();
+    virtual void Unk_07();
+    virtual void Unk_08();
+    virtual void Unk_09();
+    virtual void Unk_0A();
+    virtual void Unk_0B();
+    virtual void Unk_0C();
+    virtual void Unk_0D();
+    virtual void Unk_0E();
+    virtual void Unk_0F();
+    virtual void Unk_10();
+    virtual void Unk_11();
+    virtual void Unk_12();
+    virtual void Unk_13();
+    virtual void Unk_14();
+    virtual void Unk_15();
+    virtual void Unk_16();
+    virtual void Unk_17();
+    virtual void Unk_18();
+    virtual void Unk_19();
+    virtual void Unk_1A();
+    virtual void Unk_1B();
+    virtual void Unk_1C();
+    virtual void Unk_1D();
+    virtual void Unk_1E();
+    virtual void Unk_1F();
+    virtual void Unk_20();
+    virtual void Unk_21();
+    virtual void Unk_22();
+    virtual void Unk_23();
+    virtual void Unk_24();
+    virtual void Unk_25();
+    virtual void Unk_26();
+    virtual void Unk_27();
+    virtual void Unk_28();
+    virtual void Unk_29();
+    virtual void Unk_2A();
+    virtual void Unk_2B();
+    virtual void Unk_2C();
+    virtual void Unk_2D();
+    virtual void Unk_2E();
+    virtual void Unk_2F();
+    virtual void Unk_30();
+    virtual void Unk_31();
+    virtual void Unk_32();
+    virtual void Unk_33();
+    virtual void Unk_34();
+    virtual void Unk_35();
+    virtual void Unk_36();
+    virtual void Unk_37();
+    virtual void Unk_38();
+    virtual void Unk_39();
+    virtual void Unk_3A();
+    virtual int Unk_3B(int);
+};
+
+extern "C" void __fastcall sub_005BA890(char* value, int unused)
+{
+    ((VObject*)((int)value + -104))->Unk_3B(0);
+    return;
+}
+
+// ============================================================================
+// [VERIFIED] HUDTapePlayer::vfunc_01 (0x005BA8A0, 15 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as HUDTapePlayer::vfunc_01 (0x001B7C10), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: xb
+// va: 0x005BA8A0
+// what: Forwards to the tape player HUD's own handler with the value 1.
+// how: lifted from the Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+struct VObject {
+    virtual void Unk_00();
+    virtual void Unk_01();
+    virtual void Unk_02();
+    virtual void Unk_03();
+    virtual void Unk_04();
+    virtual void Unk_05();
+    virtual void Unk_06();
+    virtual void Unk_07();
+    virtual void Unk_08();
+    virtual void Unk_09();
+    virtual void Unk_0A();
+    virtual void Unk_0B();
+    virtual void Unk_0C();
+    virtual void Unk_0D();
+    virtual void Unk_0E();
+    virtual void Unk_0F();
+    virtual void Unk_10();
+    virtual void Unk_11();
+    virtual void Unk_12();
+    virtual void Unk_13();
+    virtual void Unk_14();
+    virtual void Unk_15();
+    virtual void Unk_16();
+    virtual void Unk_17();
+    virtual void Unk_18();
+    virtual void Unk_19();
+    virtual void Unk_1A();
+    virtual void Unk_1B();
+    virtual void Unk_1C();
+    virtual void Unk_1D();
+    virtual void Unk_1E();
+    virtual void Unk_1F();
+    virtual void Unk_20();
+    virtual void Unk_21();
+    virtual void Unk_22();
+    virtual void Unk_23();
+    virtual void Unk_24();
+    virtual void Unk_25();
+    virtual void Unk_26();
+    virtual void Unk_27();
+    virtual void Unk_28();
+    virtual void Unk_29();
+    virtual void Unk_2A();
+    virtual void Unk_2B();
+    virtual void Unk_2C();
+    virtual void Unk_2D();
+    virtual void Unk_2E();
+    virtual void Unk_2F();
+    virtual void Unk_30();
+    virtual void Unk_31();
+    virtual void Unk_32();
+    virtual void Unk_33();
+    virtual void Unk_34();
+    virtual void Unk_35();
+    virtual void Unk_36();
+    virtual void Unk_37();
+    virtual void Unk_38();
+    virtual void Unk_39();
+    virtual void Unk_3A();
+    virtual int Unk_3B(int);
+};
+
+extern "C" void __fastcall sub_005BA8A0(char* value, int unused)
+{
+    ((VObject*)((int)value + -104))->Unk_3B(1);
+    return;
+}
+
 // [TODO] 0x005BA8B0 sub_005BA8B0 (48 B)
 // [TODO] 0x005BA8E0 sub_005BA8E0 (206 B)
 // [TODO] 0x005BA9B0 HUDTapePlayer::HUDTapePlayerMenuItem::vfunc_01 (67 B)
@@ -219195,9 +224823,499 @@ void Class_005BD130::sub_005BD130()
 // [TODO] 0x005BD420 HUDTapePlayer::vfunc_59 (1092 B)
 // [TODO] 0x005BD870 sub_005BD870 (106 B)
 // [TODO] 0x005BD8E0 HUDTapePlayer::HUDTapePlayerMenuItem::vfunc_02 (107 B)
-// [TODO] 0x005BD950 StreetWeaponHUD::vfunc_63 (96 B)
-// [TODO] 0x005BD9B0 LockerWeaponHUD::vfunc_63 (96 B)
-// [TODO] 0x005BDA10 SatPhoneWeaponHUD::vfunc_63 (88 B)
+// ============================================================================
+// [VERIFIED] StreetWeaponHUD::vfunc_63 (0x005BD950, 96 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as StreetWeaponHUD::vfunc_63 (0x001BAB30), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: xb
+// va: 0x005BD950
+// what: Runs the street weapon HUD action for the chosen menu option, returning the option itself for options without an action.
+// how: lifted from the Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+struct VObject {
+    virtual void Unk_00();
+    virtual void Unk_01();
+    virtual void Unk_02();
+    virtual void Unk_03();
+    virtual void Unk_04();
+    virtual void Unk_05();
+    virtual void Unk_06();
+    virtual void Unk_07();
+    virtual void Unk_08();
+    virtual void Unk_09();
+    virtual void Unk_0A();
+    virtual void Unk_0B();
+    virtual void Unk_0C();
+    virtual void Unk_0D();
+    virtual void Unk_0E();
+    virtual void Unk_0F();
+    virtual void Unk_10();
+    virtual void Unk_11();
+    virtual void Unk_12();
+    virtual void Unk_13();
+    virtual void Unk_14();
+    virtual void Unk_15();
+    virtual void Unk_16();
+    virtual void Unk_17();
+    virtual void Unk_18();
+    virtual void Unk_19();
+    virtual void Unk_1A();
+    virtual void Unk_1B();
+    virtual void Unk_1C();
+    virtual void Unk_1D();
+    virtual void Unk_1E();
+    virtual void Unk_1F();
+    virtual void Unk_20();
+    virtual void Unk_21();
+    virtual void Unk_22();
+    virtual void Unk_23();
+    virtual void Unk_24();
+    virtual void Unk_25();
+    virtual void Unk_26();
+    virtual void Unk_27();
+    virtual void Unk_28();
+    virtual void Unk_29();
+    virtual void Unk_2A();
+    virtual void Unk_2B();
+    virtual void Unk_2C();
+    virtual void Unk_2D();
+    virtual void Unk_2E();
+    virtual void Unk_2F();
+    virtual void Unk_30();
+    virtual void Unk_31();
+    virtual void Unk_32();
+    virtual void Unk_33();
+    virtual void Unk_34();
+    virtual void Unk_35();
+    virtual void Unk_36();
+    virtual void Unk_37();
+    virtual void Unk_38();
+    virtual void Unk_39();
+    virtual void Unk_3A();
+    virtual int Unk_3B();
+};
+struct VObject2 {
+    virtual void Unk_00();
+    virtual void Unk_01();
+    virtual void Unk_02();
+    virtual void Unk_03();
+    virtual void Unk_04();
+    virtual void Unk_05();
+    virtual void Unk_06();
+    virtual void Unk_07();
+    virtual void Unk_08();
+    virtual void Unk_09();
+    virtual void Unk_0A();
+    virtual void Unk_0B();
+    virtual void Unk_0C();
+    virtual void Unk_0D();
+    virtual void Unk_0E();
+    virtual void Unk_0F();
+    virtual void Unk_10();
+    virtual void Unk_11();
+    virtual void Unk_12();
+    virtual void Unk_13();
+    virtual void Unk_14();
+    virtual void Unk_15();
+    virtual void Unk_16();
+    virtual void Unk_17();
+    virtual void Unk_18();
+    virtual void Unk_19();
+    virtual void Unk_1A();
+    virtual void Unk_1B();
+    virtual void Unk_1C();
+    virtual void Unk_1D();
+    virtual void Unk_1E();
+    virtual void Unk_1F();
+    virtual void Unk_20();
+    virtual void Unk_21();
+    virtual void Unk_22();
+    virtual void Unk_23();
+    virtual void Unk_24();
+    virtual void Unk_25();
+    virtual void Unk_26();
+    virtual void Unk_27();
+    virtual void Unk_28();
+    virtual void Unk_29();
+    virtual void Unk_2A();
+    virtual void Unk_2B();
+    virtual void Unk_2C();
+    virtual void Unk_2D();
+    virtual void Unk_2E();
+    virtual void Unk_2F();
+    virtual void Unk_30();
+    virtual void Unk_31();
+    virtual void Unk_32();
+    virtual void Unk_33();
+    virtual void Unk_34();
+    virtual void Unk_35();
+    virtual void Unk_36();
+    virtual void Unk_37();
+    virtual void Unk_38();
+    virtual void Unk_39();
+    virtual void Unk_3A();
+    virtual void Unk_3B();
+    virtual int Unk_3C();
+};
+
+struct C_005b9f00 { int sub_005B9F00(); };
+struct C_005b9fb0 { int sub_005B9FB0(); };
+struct C_005bb6d0 { int sub_005BB6D0(); };
+
+extern "C" int __fastcall sub_005BD950(char* value, int unused, int value2)
+{
+    int result = value2;
+    switch ((unsigned int)result) {
+      case 2:
+      case 3:
+      case 7:
+        return result;
+      case 0:
+        return ((VObject*)(int)value)->Unk_3B();
+      case 1:
+        return ((VObject2*)(int)value)->Unk_3C();
+      case 4:
+        return (int)((C_005bb6d0*)(int)value)->sub_005BB6D0();
+      case 5:
+        return (int)((C_005b9f00*)(int)value)->sub_005B9F00();
+      case 6:
+        result = (int)((C_005b9fb0*)(int)value)->sub_005B9FB0();
+      default:
+        return result;
+    }
+}
+
+// ============================================================================
+// [VERIFIED] LockerWeaponHUD::vfunc_63 (0x005BD9B0, 96 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as LockerWeaponHUD::vfunc_63 (0x001BAB90), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: xb
+// va: 0x005BD9B0
+// what: Runs the locker weapon HUD action for the chosen menu option, returning the option itself for options without an action.
+// how: lifted from the Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+struct VObject {
+    virtual void Unk_00();
+    virtual void Unk_01();
+    virtual void Unk_02();
+    virtual void Unk_03();
+    virtual void Unk_04();
+    virtual void Unk_05();
+    virtual void Unk_06();
+    virtual void Unk_07();
+    virtual void Unk_08();
+    virtual void Unk_09();
+    virtual void Unk_0A();
+    virtual void Unk_0B();
+    virtual void Unk_0C();
+    virtual void Unk_0D();
+    virtual void Unk_0E();
+    virtual void Unk_0F();
+    virtual void Unk_10();
+    virtual void Unk_11();
+    virtual void Unk_12();
+    virtual void Unk_13();
+    virtual void Unk_14();
+    virtual void Unk_15();
+    virtual void Unk_16();
+    virtual void Unk_17();
+    virtual void Unk_18();
+    virtual void Unk_19();
+    virtual void Unk_1A();
+    virtual void Unk_1B();
+    virtual void Unk_1C();
+    virtual void Unk_1D();
+    virtual void Unk_1E();
+    virtual void Unk_1F();
+    virtual void Unk_20();
+    virtual void Unk_21();
+    virtual void Unk_22();
+    virtual void Unk_23();
+    virtual void Unk_24();
+    virtual void Unk_25();
+    virtual void Unk_26();
+    virtual void Unk_27();
+    virtual void Unk_28();
+    virtual void Unk_29();
+    virtual void Unk_2A();
+    virtual void Unk_2B();
+    virtual void Unk_2C();
+    virtual void Unk_2D();
+    virtual void Unk_2E();
+    virtual void Unk_2F();
+    virtual void Unk_30();
+    virtual void Unk_31();
+    virtual void Unk_32();
+    virtual void Unk_33();
+    virtual void Unk_34();
+    virtual void Unk_35();
+    virtual void Unk_36();
+    virtual void Unk_37();
+    virtual void Unk_38();
+    virtual void Unk_39();
+    virtual void Unk_3A();
+    virtual int Unk_3B();
+};
+struct VObject2 {
+    virtual void Unk_00();
+    virtual void Unk_01();
+    virtual void Unk_02();
+    virtual void Unk_03();
+    virtual void Unk_04();
+    virtual void Unk_05();
+    virtual void Unk_06();
+    virtual void Unk_07();
+    virtual void Unk_08();
+    virtual void Unk_09();
+    virtual void Unk_0A();
+    virtual void Unk_0B();
+    virtual void Unk_0C();
+    virtual void Unk_0D();
+    virtual void Unk_0E();
+    virtual void Unk_0F();
+    virtual void Unk_10();
+    virtual void Unk_11();
+    virtual void Unk_12();
+    virtual void Unk_13();
+    virtual void Unk_14();
+    virtual void Unk_15();
+    virtual void Unk_16();
+    virtual void Unk_17();
+    virtual void Unk_18();
+    virtual void Unk_19();
+    virtual void Unk_1A();
+    virtual void Unk_1B();
+    virtual void Unk_1C();
+    virtual void Unk_1D();
+    virtual void Unk_1E();
+    virtual void Unk_1F();
+    virtual void Unk_20();
+    virtual void Unk_21();
+    virtual void Unk_22();
+    virtual void Unk_23();
+    virtual void Unk_24();
+    virtual void Unk_25();
+    virtual void Unk_26();
+    virtual void Unk_27();
+    virtual void Unk_28();
+    virtual void Unk_29();
+    virtual void Unk_2A();
+    virtual void Unk_2B();
+    virtual void Unk_2C();
+    virtual void Unk_2D();
+    virtual void Unk_2E();
+    virtual void Unk_2F();
+    virtual void Unk_30();
+    virtual void Unk_31();
+    virtual void Unk_32();
+    virtual void Unk_33();
+    virtual void Unk_34();
+    virtual void Unk_35();
+    virtual void Unk_36();
+    virtual void Unk_37();
+    virtual void Unk_38();
+    virtual void Unk_39();
+    virtual void Unk_3A();
+    virtual void Unk_3B();
+    virtual int Unk_3C();
+};
+
+struct C_005b9fe0 { int sub_005B9FE0(); };
+struct C_005bbbd0 { int sub_005BBBD0(); };
+struct C_005bc000 { int sub_005BC000(); };
+
+extern "C" int __fastcall sub_005BD9B0(char* value, int unused, int value2)
+{
+    int result = value2;
+    switch ((unsigned int)result) {
+      case 2:
+      case 3:
+      case 5:
+        return result;
+      case 0:
+        return ((VObject*)(int)value)->Unk_3B();
+      case 1:
+        return ((VObject2*)(int)value)->Unk_3C();
+      case 4:
+        return (int)((C_005bbbd0*)(int)value)->sub_005BBBD0();
+      case 6:
+        return (int)((C_005b9fe0*)(int)value)->sub_005B9FE0();
+      case 7:
+        result = (int)((C_005bc000*)(int)value)->sub_005BC000();
+      default:
+        return result;
+    }
+}
+
+// ============================================================================
+// [VERIFIED] SatPhoneWeaponHUD::vfunc_63 (0x005BDA10, 88 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as SatPhoneWeaponHUD::vfunc_63 (0x001BABF0), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: xb
+// va: 0x005BDA10
+// what: Runs the sat phone weapon HUD action for the chosen menu option, returning the option itself for options without an action.
+// how: lifted from the Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+struct VObject {
+    virtual void Unk_00();
+    virtual void Unk_01();
+    virtual void Unk_02();
+    virtual void Unk_03();
+    virtual void Unk_04();
+    virtual void Unk_05();
+    virtual void Unk_06();
+    virtual void Unk_07();
+    virtual void Unk_08();
+    virtual void Unk_09();
+    virtual void Unk_0A();
+    virtual void Unk_0B();
+    virtual void Unk_0C();
+    virtual void Unk_0D();
+    virtual void Unk_0E();
+    virtual void Unk_0F();
+    virtual void Unk_10();
+    virtual void Unk_11();
+    virtual void Unk_12();
+    virtual void Unk_13();
+    virtual void Unk_14();
+    virtual void Unk_15();
+    virtual void Unk_16();
+    virtual void Unk_17();
+    virtual void Unk_18();
+    virtual void Unk_19();
+    virtual void Unk_1A();
+    virtual void Unk_1B();
+    virtual void Unk_1C();
+    virtual void Unk_1D();
+    virtual void Unk_1E();
+    virtual void Unk_1F();
+    virtual void Unk_20();
+    virtual void Unk_21();
+    virtual void Unk_22();
+    virtual void Unk_23();
+    virtual void Unk_24();
+    virtual void Unk_25();
+    virtual void Unk_26();
+    virtual void Unk_27();
+    virtual void Unk_28();
+    virtual void Unk_29();
+    virtual void Unk_2A();
+    virtual void Unk_2B();
+    virtual void Unk_2C();
+    virtual void Unk_2D();
+    virtual void Unk_2E();
+    virtual void Unk_2F();
+    virtual void Unk_30();
+    virtual void Unk_31();
+    virtual void Unk_32();
+    virtual void Unk_33();
+    virtual void Unk_34();
+    virtual void Unk_35();
+    virtual void Unk_36();
+    virtual void Unk_37();
+    virtual void Unk_38();
+    virtual void Unk_39();
+    virtual void Unk_3A();
+    virtual int Unk_3B();
+};
+struct VObject2 {
+    virtual void Unk_00();
+    virtual void Unk_01();
+    virtual void Unk_02();
+    virtual void Unk_03();
+    virtual void Unk_04();
+    virtual void Unk_05();
+    virtual void Unk_06();
+    virtual void Unk_07();
+    virtual void Unk_08();
+    virtual void Unk_09();
+    virtual void Unk_0A();
+    virtual void Unk_0B();
+    virtual void Unk_0C();
+    virtual void Unk_0D();
+    virtual void Unk_0E();
+    virtual void Unk_0F();
+    virtual void Unk_10();
+    virtual void Unk_11();
+    virtual void Unk_12();
+    virtual void Unk_13();
+    virtual void Unk_14();
+    virtual void Unk_15();
+    virtual void Unk_16();
+    virtual void Unk_17();
+    virtual void Unk_18();
+    virtual void Unk_19();
+    virtual void Unk_1A();
+    virtual void Unk_1B();
+    virtual void Unk_1C();
+    virtual void Unk_1D();
+    virtual void Unk_1E();
+    virtual void Unk_1F();
+    virtual void Unk_20();
+    virtual void Unk_21();
+    virtual void Unk_22();
+    virtual void Unk_23();
+    virtual void Unk_24();
+    virtual void Unk_25();
+    virtual void Unk_26();
+    virtual void Unk_27();
+    virtual void Unk_28();
+    virtual void Unk_29();
+    virtual void Unk_2A();
+    virtual void Unk_2B();
+    virtual void Unk_2C();
+    virtual void Unk_2D();
+    virtual void Unk_2E();
+    virtual void Unk_2F();
+    virtual void Unk_30();
+    virtual void Unk_31();
+    virtual void Unk_32();
+    virtual void Unk_33();
+    virtual void Unk_34();
+    virtual void Unk_35();
+    virtual void Unk_36();
+    virtual void Unk_37();
+    virtual void Unk_38();
+    virtual void Unk_39();
+    virtual void Unk_3A();
+    virtual void Unk_3B();
+    virtual int Unk_3C();
+};
+
+struct C_005ba020 { int sub_005BA020(); };
+struct C_005bc450 { int sub_005BC450(); };
+
+extern "C" int __fastcall sub_005BDA10(char* value, int unused, int value2)
+{
+    int result = value2;
+    switch ((unsigned int)result) {
+      case 2:
+      case 3:
+      case 5:
+      case 7:
+        return result;
+      case 0:
+        return ((VObject*)(int)value)->Unk_3B();
+      case 1:
+        return ((VObject2*)(int)value)->Unk_3C();
+      case 4:
+        return (int)((C_005bc450*)(int)value)->sub_005BC450();
+      case 6:
+        result = (int)((C_005ba020*)(int)value)->sub_005BA020();
+      default:
+        return result;
+    }
+}
+
 // ============================================================================
 // [VERIFIED] HUDTapePlayer::HUDTapePlayerMenuItem::vfunc_00 (0x005BDA70, 30 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -219486,7 +225604,61 @@ unsigned char Class_005BE270::sub_005BE270()
 }
 
 // [TODO] 0x005BE290 sub_005BE290 (294 B)
-// [TODO] 0x005BE3C0 sub_005BE3C0 (144 B)
+// ============================================================================
+// [VERIFIED] sub_005BE3C0 (0x005BE3C0, 144 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_001BB4A0 (0x001BB4A0), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: xb
+// va: 0x005BE3C0
+// what: Destroys the object's four child objects and releases the resource it holds at +0xEC.
+// how: lifted from the Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+struct VObject {
+    virtual void Unk_00(int);
+};
+struct VObject2 {
+    virtual void Unk_00(int);
+};
+
+extern "C" void __cdecl sub_0043CE70(...);
+extern "C" int __cdecl sub_0049AEC0(...);
+struct C_005DC500 { void sub_005DC500(); };
+
+extern "C" int __fastcall sub_005BE3C0(char* value, int unused)
+{
+    int ptr = *(int*)((char*)(int)value + 0xd0);
+    if (ptr != 0) {
+        ((VObject*)ptr)->Unk_00(1);
+        *(int*)((char*)(int)value + 0xd0) = 0;
+    }
+    int ptr2 = *(int*)((char*)(int)value + 0xd4);
+    if (ptr2 != 0) {
+        ((VObject2*)ptr2)->Unk_00(1);
+        *(int*)((char*)(int)value + 0xd4) = 0;
+    }
+    int ptr3 = *(int*)((char*)(int)value + 0x138);
+    if (ptr3 != 0) {
+        ((C_005DC500*)ptr3)->sub_005DC500();
+        sub_0043CE70((unsigned int)ptr3);
+        *(int*)((char*)(int)value + 0x138) = 0;
+    }
+    int ptr4 = *(int*)((char*)(int)value + 0x13c);
+    if (ptr4 != 0) {
+        ((C_005DC500*)ptr4)->sub_005DC500();
+        sub_0043CE70((unsigned int)ptr4);
+        *(int*)((char*)(int)value + 0x13c) = 0;
+    }
+    int result = *(int*)((char*)(int)value + 0xec);
+    if (result != 0) {
+        result = (int)sub_0049AEC0((unsigned int)result);
+        *(int*)((char*)(int)value + 0xec) = 0;
+    }
+    return result;
+}
+
 // [TODO] 0x005BE450 PokerHUD::vfunc_30 (124 B)
 // [TODO] 0x005BE4D0 PokerHUD::vfunc_31 (167 B)
 // [TODO] 0x005BE580 sub_005BE580 (184 B)
@@ -219603,7 +225775,69 @@ void* SatPhoneWeaponHUD::vfunc_00()
 }
 
 // [TODO] 0x005BF490 SatPhoneWeaponHUD::vfunc_35 (113 B)
-// [TODO] 0x005BF510 SatPhoneWeaponHUD::vfunc_00 (47 B)
+// ============================================================================
+// [VERIFIED] SatPhoneWeaponHUD::vfunc_00 (0x005BF510, 47 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as SatPhoneWeaponHUD::vfunc_00 (0x001BC6D0), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: xb
+// va: 0x005BF510
+// what: On event 219, tells the sat phone weapon HUD to update.
+// how: lifted from the Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+struct VObject {
+    virtual void Unk_00();
+    virtual void Unk_01();
+    virtual void Unk_02();
+    virtual void Unk_03();
+    virtual void Unk_04();
+    virtual void Unk_05();
+    virtual void Unk_06();
+    virtual void Unk_07();
+    virtual void Unk_08();
+    virtual void Unk_09();
+    virtual void Unk_0A();
+    virtual void Unk_0B();
+    virtual void Unk_0C();
+    virtual void Unk_0D();
+    virtual void Unk_0E();
+    virtual void Unk_0F();
+    virtual void Unk_10();
+    virtual void Unk_11();
+    virtual void Unk_12();
+    virtual void Unk_13();
+    virtual void Unk_14();
+    virtual void Unk_15();
+    virtual void Unk_16();
+    virtual void Unk_17();
+    virtual void Unk_18();
+    virtual void Unk_19();
+    virtual void Unk_1A();
+    virtual void Unk_1B();
+    virtual void Unk_1C();
+    virtual void Unk_1D();
+    virtual void Unk_1E();
+    virtual void Unk_1F();
+    virtual void Unk_20();
+    virtual void Unk_21();
+    virtual void Unk_22();
+    virtual void Unk_23();
+    virtual void Unk_24(int, int);
+};
+
+extern "C" void __fastcall sub_005BF510(char* value, int unused, int value2, int value3)
+{
+    if (value2 == 219) {
+        value3 = 1;
+        value2 = 1;
+        ((VObject*)((int)value + -272))->Unk_24(value2, value3);
+        return;
+    }
+    return;
+}
+
 // [TODO] 0x005BF540 sub_005BF540 (66 B)
 // ============================================================================
 // [VERIFIED] SatPhoneWeaponHUD::vfunc_01 (0x005BF590, 30 B)
@@ -223715,7 +229949,69 @@ void* StreetWeaponHUD::vfunc_00()
 }
 
 // [TODO] 0x005C1AC0 StreetWeaponHUD::vfunc_35 (113 B)
-// [TODO] 0x005C1B40 StreetWeaponHUD::vfunc_00 (47 B)
+// ============================================================================
+// [VERIFIED] StreetWeaponHUD::vfunc_00 (0x005C1B40, 47 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as StreetWeaponHUD::vfunc_00 (0x001C0720), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: xb
+// va: 0x005C1B40
+// what: On event 218, tells the street weapon HUD to update.
+// how: lifted from the Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+struct VObject {
+    virtual void Unk_00();
+    virtual void Unk_01();
+    virtual void Unk_02();
+    virtual void Unk_03();
+    virtual void Unk_04();
+    virtual void Unk_05();
+    virtual void Unk_06();
+    virtual void Unk_07();
+    virtual void Unk_08();
+    virtual void Unk_09();
+    virtual void Unk_0A();
+    virtual void Unk_0B();
+    virtual void Unk_0C();
+    virtual void Unk_0D();
+    virtual void Unk_0E();
+    virtual void Unk_0F();
+    virtual void Unk_10();
+    virtual void Unk_11();
+    virtual void Unk_12();
+    virtual void Unk_13();
+    virtual void Unk_14();
+    virtual void Unk_15();
+    virtual void Unk_16();
+    virtual void Unk_17();
+    virtual void Unk_18();
+    virtual void Unk_19();
+    virtual void Unk_1A();
+    virtual void Unk_1B();
+    virtual void Unk_1C();
+    virtual void Unk_1D();
+    virtual void Unk_1E();
+    virtual void Unk_1F();
+    virtual void Unk_20();
+    virtual void Unk_21();
+    virtual void Unk_22();
+    virtual void Unk_23();
+    virtual void Unk_24(int, int);
+};
+
+extern "C" void __fastcall sub_005C1B40(char* value, int unused, int value2, int value3)
+{
+    if (value2 == 218) {
+        value3 = 1;
+        value2 = 1;
+        ((VObject*)((int)value + -272))->Unk_24(value2, value3);
+        return;
+    }
+    return;
+}
+
 // [TODO] 0x005C1B70 sub_005C1B70 (66 B)
 // ============================================================================
 // [VERIFIED] StreetWeaponHUD::vfunc_01 (0x005C1BC0, 30 B)
@@ -223772,7 +230068,69 @@ void* TeleportHUD::vfunc_00()
 }
 
 // [TODO] 0x005C1D00 TeleportHUD::vfunc_29 (49 B)
-// [TODO] 0x005C1D40 TeleportHUD::vfunc_00 (41 B)
+// ============================================================================
+// [VERIFIED] TeleportHUD::vfunc_00 (0x005C1D40, 41 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as TeleportHUD::vfunc_00 (0x001C1C00), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: xb
+// va: 0x005C1D40
+// what: On event 223, tells the teleport HUD to update.
+// how: lifted from the Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+struct VObject {
+    virtual void Unk_00();
+    virtual void Unk_01();
+    virtual void Unk_02();
+    virtual void Unk_03();
+    virtual void Unk_04();
+    virtual void Unk_05();
+    virtual void Unk_06();
+    virtual void Unk_07();
+    virtual void Unk_08();
+    virtual void Unk_09();
+    virtual void Unk_0A();
+    virtual void Unk_0B();
+    virtual void Unk_0C();
+    virtual void Unk_0D();
+    virtual void Unk_0E();
+    virtual void Unk_0F();
+    virtual void Unk_10();
+    virtual void Unk_11();
+    virtual void Unk_12();
+    virtual void Unk_13();
+    virtual void Unk_14();
+    virtual void Unk_15();
+    virtual void Unk_16();
+    virtual void Unk_17();
+    virtual void Unk_18();
+    virtual void Unk_19();
+    virtual void Unk_1A();
+    virtual void Unk_1B();
+    virtual void Unk_1C();
+    virtual void Unk_1D();
+    virtual void Unk_1E();
+    virtual void Unk_1F();
+    virtual void Unk_20();
+    virtual void Unk_21();
+    virtual void Unk_22();
+    virtual void Unk_23();
+    virtual void Unk_24(int, int);
+};
+
+extern "C" void __fastcall sub_005C1D40(char* value, int unused, int value2, int value3)
+{
+    if (value2 == 223) {
+        value3 = 1;
+        value2 = 1;
+        ((VObject*)((int)value + -100))->Unk_24(value2, value3);
+        return;
+    }
+    return;
+}
+
 // [TODO] 0x005C1D70 TeleportHUD::vfunc_35 (107 B)
 // [TODO] 0x005C1DE0 TeleportHUD::vfunc_36 (84 B)
 // ============================================================================
@@ -224899,7 +231257,37 @@ void HitsHUD::vfunc_04(int a1)
 
 // [TODO] 0x005C2910 HitsHUD::vfunc_54 (106 B)
 // [TODO] 0x005C2980 HitsHUD::vfunc_44 (93 B)
-// [TODO] 0x005C29E0 HitsHUD::vfunc_45 (58 B)
+// ============================================================================
+// [VERIFIED] HitsHUD::vfunc_45 (0x005C29E0, 58 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as HitsHUD::vfunc_45 (0x00190560), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: xb
+// va: 0x005C29E0
+// what: Hits HUD: tries to hide the element and, if it cannot, resets a stored game value for it; returns whether it was hidden.
+// how: lifted from the Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+extern "C" int __stdcall sub_00430570(unsigned int, unsigned int);
+struct C_004309d0 { int sub_004309D0(); };
+struct C_005a44f0 { int sub_005A44F0(unsigned int); };
+
+extern "C" bool __fastcall sub_005C29E0(char* value, int unused, int value2)
+{
+    int value3;
+    if ((unsigned char)(int)((C_005a44f0*)(int)value)->sub_005A44F0((unsigned int)value2) != 0) {
+        return (bool)true;
+    }
+    if ((int)value != 0) {
+        value3 = (int)value + 100;
+    } else {
+        value3 = 0;
+    }
+    ((C_004309d0*)(int)sub_00430570(194, value3))->sub_004309D0();
+    return (bool)false;
+}
+
 // [TODO] 0x005C2A20 sub_005C2A20 (93 B)
 // ============================================================================
 // [VERIFIED] HitsHUD::vfunc_01 (0x005C2A80, 30 B)
@@ -225485,7 +231873,69 @@ bool BusinessHUD::vfunc_36(int a1, int a2)
     return false;
 }
 
-// [TODO] 0x005C35D0 DrugWarsHUD::vfunc_00 (41 B)
+// ============================================================================
+// [VERIFIED] DrugWarsHUD::vfunc_00 (0x005C35D0, 41 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as DrugWarsHUD::vfunc_00 (0x00192F60), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: xb
+// va: 0x005C35D0
+// what: Drug wars HUD: shows itself on message 205.
+// how: lifted from the Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+struct VObject {
+    virtual void Unk_00();
+    virtual void Unk_01();
+    virtual void Unk_02();
+    virtual void Unk_03();
+    virtual void Unk_04();
+    virtual void Unk_05();
+    virtual void Unk_06();
+    virtual void Unk_07();
+    virtual void Unk_08();
+    virtual void Unk_09();
+    virtual void Unk_0A();
+    virtual void Unk_0B();
+    virtual void Unk_0C();
+    virtual void Unk_0D();
+    virtual void Unk_0E();
+    virtual void Unk_0F();
+    virtual void Unk_10();
+    virtual void Unk_11();
+    virtual void Unk_12();
+    virtual void Unk_13();
+    virtual void Unk_14();
+    virtual void Unk_15();
+    virtual void Unk_16();
+    virtual void Unk_17();
+    virtual void Unk_18();
+    virtual void Unk_19();
+    virtual void Unk_1A();
+    virtual void Unk_1B();
+    virtual void Unk_1C();
+    virtual void Unk_1D();
+    virtual void Unk_1E();
+    virtual void Unk_1F();
+    virtual void Unk_20();
+    virtual void Unk_21();
+    virtual void Unk_22();
+    virtual void Unk_23();
+    virtual void Unk_24(int, int);
+};
+
+extern "C" void __fastcall sub_005C35D0(char* value, int unused, int value2, int value3)
+{
+    if (value2 == 205) {
+        value3 = 1;
+        value2 = 1;
+        ((VObject*)((int)value + -100))->Unk_24(value2, value3);
+        return;
+    }
+    return;
+}
+
 // [TODO] 0x005C3600 sub_005C3600 (173 B)
 // ============================================================================
 // [VERIFIED] DrugWarsHUD::vfunc_01 (0x005C36B0, 30 B)
@@ -225581,7 +232031,69 @@ bool EmpireHUD::vfunc_36(int a1, int a2)
     return false;
 }
 
-// [TODO] 0x005C3760 EmpireHUD::vfunc_00 (41 B)
+// ============================================================================
+// [VERIFIED] EmpireHUD::vfunc_00 (0x005C3760, 41 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as EmpireHUD::vfunc_00 (0x00194070), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: xb
+// va: 0x005C3760
+// what: Empire HUD: shows itself on message 199.
+// how: lifted from the Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+struct VObject {
+    virtual void Unk_00();
+    virtual void Unk_01();
+    virtual void Unk_02();
+    virtual void Unk_03();
+    virtual void Unk_04();
+    virtual void Unk_05();
+    virtual void Unk_06();
+    virtual void Unk_07();
+    virtual void Unk_08();
+    virtual void Unk_09();
+    virtual void Unk_0A();
+    virtual void Unk_0B();
+    virtual void Unk_0C();
+    virtual void Unk_0D();
+    virtual void Unk_0E();
+    virtual void Unk_0F();
+    virtual void Unk_10();
+    virtual void Unk_11();
+    virtual void Unk_12();
+    virtual void Unk_13();
+    virtual void Unk_14();
+    virtual void Unk_15();
+    virtual void Unk_16();
+    virtual void Unk_17();
+    virtual void Unk_18();
+    virtual void Unk_19();
+    virtual void Unk_1A();
+    virtual void Unk_1B();
+    virtual void Unk_1C();
+    virtual void Unk_1D();
+    virtual void Unk_1E();
+    virtual void Unk_1F();
+    virtual void Unk_20();
+    virtual void Unk_21();
+    virtual void Unk_22();
+    virtual void Unk_23();
+    virtual void Unk_24(int, int);
+};
+
+extern "C" void __fastcall sub_005C3760(char* value, int unused, int value2, int value3)
+{
+    if (value2 == 199) {
+        value3 = 1;
+        value2 = 1;
+        ((VObject*)((int)value + -100))->Unk_24(value2, value3);
+        return;
+    }
+    return;
+}
+
 // [TODO] 0x005C3790 sub_005C3790 (84 B)
 // ============================================================================
 // [VERIFIED] EmpireHUD::vfunc_00 (0x005C37F0, 6 B)
@@ -226734,7 +233246,32 @@ int GenericMenu::vfunc_05()
 // [TODO] 0x005C4BB0 sub_005C4BB0 (104 B)
 // [TODO] 0x005C4C20 sub_005C4C20 (178 B)
 // [TODO] 0x005C4CE0 sub_005C4CE0 (174 B)
-// [TODO] 0x005C4D90 sub_005C4D90 (24 B)
+// ============================================================================
+// [VERIFIED] sub_005C4D90 (0x005C4D90, 24 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_001704A0 (Proto 0x001704A0), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: proto
+// va: 0x005C4D90
+// what: Sets the current position of a list to the given index when it is in range, then refreshes it.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+struct C_005c4740 { int sub_005C4740(); };
+
+extern "C" int __fastcall sub_005C4D90(char* value, int unused, int value2)
+{
+    int result = value2;
+    if (result >= 0) {
+        if (result <= *(int*)((char*)(int)value + 8)) {
+            *(int*)((char*)(int)value + 0x10) = result;
+            result = (int)((C_005c4740*)(int)value)->sub_005C4740();
+        }
+    }
+    return result;
+}
+
 // ============================================================================
 // [VERIFIED] sub_005C4DB0 (0x005C4DB0, 15 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -227798,7 +234335,226 @@ L_67:
     m_Field60 = (unsigned char)(m_Field60 | 1);
 }
 
-// [TODO] 0x005C6A30 HUDBalls::vfunc_00 (87 B)
+// ============================================================================
+// [VERIFIED] HUDBalls::vfunc_00 (0x005C6A30, 87 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as HUDBalls::vfunc_00 (0x00199400), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: xb
+// va: 0x005C6A30
+// what: HUD balls display: on message 73 resets, and on its two set messages adds or removes a value.
+// how: lifted from the Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+struct VObject {
+    virtual void Unk_00();
+    virtual void Unk_01();
+    virtual void Unk_02();
+    virtual void Unk_03();
+    virtual void Unk_04();
+    virtual void Unk_05();
+    virtual void Unk_06();
+    virtual void Unk_07();
+    virtual void Unk_08();
+    virtual void Unk_09();
+    virtual void Unk_0A();
+    virtual void Unk_0B();
+    virtual void Unk_0C();
+    virtual void Unk_0D();
+    virtual void Unk_0E();
+    virtual void Unk_0F();
+    virtual void Unk_10();
+    virtual void Unk_11();
+    virtual void Unk_12();
+    virtual void Unk_13();
+    virtual void Unk_14();
+    virtual void Unk_15();
+    virtual void Unk_16();
+    virtual void Unk_17();
+    virtual void Unk_18();
+    virtual void Unk_19();
+    virtual void Unk_1A();
+    virtual void Unk_1B();
+    virtual void Unk_1C();
+    virtual void Unk_1D();
+    virtual void Unk_1E();
+    virtual void Unk_1F();
+    virtual void Unk_20();
+    virtual void Unk_21();
+    virtual void Unk_22();
+    virtual void Unk_23();
+    virtual void Unk_24();
+    virtual void Unk_25();
+    virtual void Unk_26();
+    virtual void Unk_27();
+    virtual void Unk_28();
+    virtual void Unk_29();
+    virtual void Unk_2A();
+    virtual void Unk_2B();
+    virtual void Unk_2C();
+    virtual void Unk_2D();
+    virtual void Unk_2E();
+    virtual void Unk_2F();
+    virtual void Unk_30();
+    virtual void Unk_31();
+    virtual void Unk_32();
+    virtual void Unk_33();
+    virtual void Unk_34();
+    virtual void Unk_35();
+    virtual void Unk_36();
+    virtual void Unk_37();
+    virtual void Unk_38();
+    virtual void Unk_39();
+    virtual void Unk_3A();
+    virtual void Unk_3B();
+    virtual void Unk_3C();
+    virtual void Unk_3D();
+    virtual int Unk_3E();
+};
+struct VObject2 {
+    virtual void Unk_00();
+    virtual void Unk_01();
+    virtual void Unk_02();
+    virtual void Unk_03();
+    virtual void Unk_04();
+    virtual void Unk_05();
+    virtual void Unk_06();
+    virtual void Unk_07();
+    virtual void Unk_08();
+    virtual void Unk_09();
+    virtual void Unk_0A();
+    virtual void Unk_0B();
+    virtual void Unk_0C();
+    virtual void Unk_0D();
+    virtual void Unk_0E();
+    virtual void Unk_0F();
+    virtual void Unk_10();
+    virtual void Unk_11();
+    virtual void Unk_12();
+    virtual void Unk_13();
+    virtual void Unk_14();
+    virtual void Unk_15();
+    virtual void Unk_16();
+    virtual void Unk_17();
+    virtual void Unk_18();
+    virtual void Unk_19();
+    virtual void Unk_1A();
+    virtual void Unk_1B();
+    virtual void Unk_1C();
+    virtual void Unk_1D();
+    virtual void Unk_1E();
+    virtual void Unk_1F();
+    virtual void Unk_20();
+    virtual void Unk_21();
+    virtual void Unk_22();
+    virtual void Unk_23();
+    virtual void Unk_24();
+    virtual void Unk_25();
+    virtual void Unk_26();
+    virtual void Unk_27();
+    virtual void Unk_28();
+    virtual void Unk_29();
+    virtual void Unk_2A();
+    virtual void Unk_2B();
+    virtual void Unk_2C();
+    virtual void Unk_2D();
+    virtual void Unk_2E();
+    virtual void Unk_2F();
+    virtual void Unk_30();
+    virtual void Unk_31();
+    virtual void Unk_32();
+    virtual void Unk_33();
+    virtual void Unk_34();
+    virtual void Unk_35();
+    virtual void Unk_36();
+    virtual void Unk_37();
+    virtual void Unk_38();
+    virtual void Unk_39();
+    virtual void Unk_3A();
+    virtual void Unk_3B();
+    virtual int Unk_3C(int, int);
+};
+struct VObject3 {
+    virtual void Unk_00();
+    virtual void Unk_01();
+    virtual void Unk_02();
+    virtual void Unk_03();
+    virtual void Unk_04();
+    virtual void Unk_05();
+    virtual void Unk_06();
+    virtual void Unk_07();
+    virtual void Unk_08();
+    virtual void Unk_09();
+    virtual void Unk_0A();
+    virtual void Unk_0B();
+    virtual void Unk_0C();
+    virtual void Unk_0D();
+    virtual void Unk_0E();
+    virtual void Unk_0F();
+    virtual void Unk_10();
+    virtual void Unk_11();
+    virtual void Unk_12();
+    virtual void Unk_13();
+    virtual void Unk_14();
+    virtual void Unk_15();
+    virtual void Unk_16();
+    virtual void Unk_17();
+    virtual void Unk_18();
+    virtual void Unk_19();
+    virtual void Unk_1A();
+    virtual void Unk_1B();
+    virtual void Unk_1C();
+    virtual void Unk_1D();
+    virtual void Unk_1E();
+    virtual void Unk_1F();
+    virtual void Unk_20();
+    virtual void Unk_21();
+    virtual void Unk_22();
+    virtual void Unk_23();
+    virtual void Unk_24();
+    virtual void Unk_25();
+    virtual void Unk_26();
+    virtual void Unk_27();
+    virtual void Unk_28();
+    virtual void Unk_29();
+    virtual void Unk_2A();
+    virtual void Unk_2B();
+    virtual void Unk_2C();
+    virtual void Unk_2D();
+    virtual void Unk_2E();
+    virtual void Unk_2F();
+    virtual void Unk_30();
+    virtual void Unk_31();
+    virtual void Unk_32();
+    virtual void Unk_33();
+    virtual void Unk_34();
+    virtual void Unk_35();
+    virtual void Unk_36();
+    virtual void Unk_37();
+    virtual void Unk_38();
+    virtual void Unk_39();
+    virtual void Unk_3A();
+    virtual void Unk_3B();
+    virtual void Unk_3C();
+    virtual int Unk_3D(int);
+};
+
+extern "C" void __fastcall sub_005C6A30(char* value, int unused, int value2, int obj)
+{
+    if (value2 == 73) {
+        ((VObject*)((int)value + -100))->Unk_3E();
+    }
+    if (value2 == *(int*)((char*)(int)value + 0x1c)) {
+        ((VObject2*)((int)value + -100))->Unk_3C(*(int*)((char*)obj + 8), 0);
+        return;
+    }
+    if (value2 == *(int*)((char*)(int)value + 0x20)) {
+        ((VObject3*)((int)value + -100))->Unk_3D(*(int*)((char*)obj + 8));
+    }
+    return;
+}
+
 // ============================================================================
 // [VERIFIED] sub_005C6A90 (0x005C6A90, 18 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -228373,7 +235129,37 @@ void* HUDFrontMeter::vfunc_00()
 
 // [TODO] 0x005C6EF0 HUDFrontMeter::vfunc_59 (157 B)
 // [TODO] 0x005C6F90 HUDFrontMeter::vfunc_35 (198 B)
-// [TODO] 0x005C7060 HUDFrontMeter::vfunc_44 (53 B)
+// ============================================================================
+// [VERIFIED] HUDFrontMeter::vfunc_44 (0x005C7060, 53 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as HUDFrontMeter::vfunc_44 (0x001998F0), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: xb
+// va: 0x005C7060
+// what: Front meter HUD: returns true without showing when a stored game value (entry 137) is zero, otherwise tries to show it.
+// how: lifted from the Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+struct C_00430570 { int sub_00430570(unsigned int, unsigned int); };
+struct C_00430580 { int sub_00430580(); };
+struct C_005c6330 { int sub_005C6330(unsigned int); };
+
+extern "C" bool __fastcall sub_005C7060(char* value, int unused, int value2)
+{
+    bool result;
+    int ptr = (int)((C_00430570*)(int)value)->sub_00430570((unsigned int)137, (unsigned int)0);
+    int ptr2 = ptr;
+    int value3 = (int)((C_00430580*)ptr2)->sub_00430580();
+    if (value3 == 0) {
+        result = true;
+        return result;
+    }
+    int value4 = (int)((C_005c6330*)(int)value)->sub_005C6330((unsigned int)value2);
+    bool result2 = (unsigned char)value4 != 0;
+    return result2;
+}
+
 // ============================================================================
 // [VERIFIED] HUDFrontMeter::vfunc_45 (0x005C70A0, 37 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -229390,7 +236176,127 @@ RepGainHUD* RepGainHUD::vfunc_01(int a1)
 }
 
 // [TODO] 0x005CB7F0 RepGainHUD::vfunc_54 (1041 B)
-// [TODO] 0x005CBC10 RepGainHUD::vfunc_35 (403 B)
+// ============================================================================
+// [VERIFIED] RepGainHUD::vfunc_35 (0x005CBC10, 403 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as RepGainHUD::vfunc_35 (0x0019E110), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: xb
+// va: 0x005CBC10
+// what: Creates or destroys the reputation-gain HUD's two text helpers and their fade animations, depending on the flag, after the base handler.
+// how: lifted from the Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+struct VObject {
+    virtual int Unk_00(int);
+};
+struct VObject2 {
+    virtual int Unk_00(int);
+};
+
+extern "C" int __cdecl sub_0043CE20(...);
+extern "C" int __cdecl sub_0043CE70(...);
+struct C_005a3af0 { int sub_005A3AF0(unsigned int, unsigned int, unsigned int); };
+struct C_005dadb0 { void sub_005DADB0(unsigned int, unsigned int); };
+struct C_005db220 { int sub_005DB220(unsigned int, unsigned int, unsigned int, unsigned int); };
+struct C_005db270 { int sub_005DB270(); };
+struct C_0055c110 { void sub_0055C110(); };
+struct C_004c0380 { void sub_004C0380(unsigned int); };
+struct C_004ACC00 { int sub_004ACC00(); };
+
+extern "C" bool __fastcall sub_005CBC10(char* value, int unused, int value2, int unused2, int unused3)
+{
+    int ptr;
+    int ptr2;
+    int value4;
+    int ptr3;
+    int ptr4;
+    int ptr5;
+    int value5;
+    int ptr6;
+    int ptr7;
+    int ptr8;
+    int value6;
+    int ptr9;
+    int ptr10;
+    int ptr11;
+    int value7;
+    int ptr12;
+    int value3 = (int)((C_005a3af0*)(int)value)->sub_005A3AF0((unsigned int)value2, (unsigned int)0, (unsigned int)0);
+    if ((unsigned char)value3 != 0) {
+        return (bool)true;
+    }
+    if ((unsigned char)value2 != 0) {
+        ptr = (int)sub_0043CE20((unsigned int)24, (unsigned int)22);
+        if (ptr != 0) {
+            ptr2 = (int)((C_004ACC00*)ptr)->sub_004ACC00();
+        } else {
+            ptr2 = 0;
+        }
+        value4 = *(int*)((char*)(int)value + 0xcc);
+        ptr3 = ptr2;
+        *(int*)((char*)(int)value + 0x10c) = ptr2;
+        ((C_005dadb0*)ptr3)->sub_005DADB0((unsigned int)value4, (unsigned int)8);
+        ptr4 = (int)sub_0043CE20((unsigned int)36, (unsigned int)22);
+        if (ptr4 != 0) {
+            ptr5 = (int)((C_005db270*)ptr4)->sub_005DB270();
+        } else {
+            ptr5 = 0;
+        }
+        value5 = *(int*)((char*)(int)value + 0x10c);
+        ptr6 = ptr5;
+        *(int*)((char*)(int)value + 0x114) = ptr5;
+        ((C_004c0380*)ptr6)->sub_004C0380((unsigned int)value5);
+        ((C_005db220*)*(int*)((char*)(int)value + 0x114))->sub_005DB220((unsigned int)0, (unsigned int)1132396544, (unsigned int)1128792064, (unsigned int)0);
+        ptr7 = (int)sub_0043CE20((unsigned int)24, (unsigned int)22);
+        if (ptr7 != 0) {
+            ptr8 = (int)((C_004ACC00*)ptr7)->sub_004ACC00();
+        } else {
+            ptr8 = 0;
+        }
+        value6 = *(int*)((char*)(int)value + 0xc8);
+        ptr9 = ptr8;
+        *(int*)((char*)(int)value + 0x110) = ptr8;
+        ((C_005dadb0*)ptr9)->sub_005DADB0((unsigned int)value6, (unsigned int)8);
+        ptr10 = (int)sub_0043CE20((unsigned int)36, (unsigned int)22);
+        if (ptr10 != 0) {
+            ptr11 = (int)((C_005db270*)ptr10)->sub_005DB270();
+        } else {
+            ptr11 = 0;
+        }
+        value7 = *(int*)((char*)(int)value + 0x110);
+        ptr12 = ptr11;
+        *(int*)((char*)(int)value + 0x118) = ptr11;
+        ((C_004c0380*)ptr12)->sub_004C0380((unsigned int)value7);
+        ((C_005db220*)*(int*)((char*)(int)value + 0x118))->sub_005DB220((unsigned int)0, (unsigned int)1132396544, (unsigned int)1128792064, (unsigned int)0);
+        return (bool)false;
+    }
+    int ptr13 = *(int*)((char*)(int)value + 0x10c);
+    if (ptr13 != 0) {
+        ((C_0055c110*)ptr13)->sub_0055C110();
+        value3 = (int)sub_0043CE70((unsigned int)ptr13);
+        *(int*)((char*)(int)value + 0x10c) = 0;
+    }
+    int ptr14 = *(int*)((char*)(int)value + 0x114);
+    if (ptr14 != 0) {
+        value3 = ((VObject*)ptr14)->Unk_00(1);
+        *(int*)((char*)(int)value + 0x114) = 0;
+    }
+    int ptr15 = *(int*)((char*)(int)value + 0x110);
+    if (ptr15 != 0) {
+        ((C_0055c110*)ptr15)->sub_0055C110();
+        value3 = (int)sub_0043CE70((unsigned int)ptr15);
+        *(int*)((char*)(int)value + 0x110) = 0;
+    }
+    int ptr16 = *(int*)((char*)(int)value + 0x118);
+    if (ptr16 != 0) {
+        value3 = ((VObject2*)ptr16)->Unk_00(1);
+        *(int*)((char*)(int)value + 0x118) = 0;
+    }
+    return (bool)false;
+}
+
 // [TODO] 0x005CBDB0 RepGainHUD::vfunc_50 (141 B)
 // [TODO] 0x005CBE40 sub_005CBE40 (263 B)
 // [TODO] 0x005CBF50 RepGainHUD::vfunc_44 (226 B)
@@ -230691,7 +237597,177 @@ void* HUDTimer::vfunc_00()
 }
 
 // [TODO] 0x005CEF50 sub_005CEF50 (165 B)
-// [TODO] 0x005CF000 HUDTimer::vfunc_44 (299 B)
+// ============================================================================
+// [VERIFIED] HUDTimer::vfunc_44 (0x005CF000, 299 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as HUDTimer::vfunc_44 (0x001A2670), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: xb
+// va: 0x005CF000
+// what: Activates the timer HUD: reads the timer's type and settings from the HUD value store and sets up its elements and starting time.
+// how: lifted from the Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+struct VObject {
+    virtual void Unk_00();
+    virtual void Unk_01();
+    virtual void Unk_02();
+    virtual void Unk_03();
+    virtual void Unk_04();
+    virtual void Unk_05();
+    virtual void Unk_06();
+    virtual void Unk_07();
+    virtual void Unk_08();
+    virtual void Unk_09();
+    virtual void Unk_0A();
+    virtual void Unk_0B();
+    virtual void Unk_0C();
+    virtual void Unk_0D();
+    virtual void Unk_0E();
+    virtual void Unk_0F();
+    virtual void Unk_10();
+    virtual void Unk_11();
+    virtual void Unk_12();
+    virtual void Unk_13();
+    virtual void Unk_14();
+    virtual void Unk_15();
+    virtual void Unk_16();
+    virtual void Unk_17();
+    virtual void Unk_18();
+    virtual void Unk_19();
+    virtual void Unk_1A();
+    virtual void Unk_1B();
+    virtual void Unk_1C();
+    virtual void Unk_1D();
+    virtual void Unk_1E();
+    virtual void Unk_1F(int, int, int);
+};
+struct VObject2 {
+    virtual void Unk_00();
+    virtual void Unk_01();
+    virtual void Unk_02();
+    virtual void Unk_03();
+    virtual void Unk_04();
+    virtual void Unk_05();
+    virtual void Unk_06();
+    virtual void Unk_07();
+    virtual void Unk_08();
+    virtual void Unk_09();
+    virtual void Unk_0A();
+    virtual void Unk_0B();
+    virtual void Unk_0C();
+    virtual void Unk_0D();
+    virtual void Unk_0E();
+    virtual void Unk_0F();
+    virtual void Unk_10();
+    virtual void Unk_11();
+    virtual void Unk_12();
+    virtual void Unk_13();
+    virtual void Unk_14();
+    virtual void Unk_15();
+    virtual void Unk_16();
+    virtual void Unk_17();
+    virtual void Unk_18();
+    virtual void Unk_19();
+    virtual void Unk_1A();
+    virtual void Unk_1B();
+    virtual void Unk_1C();
+    virtual void Unk_1D(int);
+};
+struct VObject3 {
+    virtual void Unk_00();
+    virtual void Unk_01();
+    virtual void Unk_02();
+    virtual void Unk_03();
+    virtual void Unk_04();
+    virtual void Unk_05();
+    virtual void Unk_06();
+    virtual void Unk_07();
+    virtual void Unk_08();
+    virtual void Unk_09();
+    virtual void Unk_0A();
+    virtual void Unk_0B();
+    virtual void Unk_0C();
+    virtual void Unk_0D();
+    virtual void Unk_0E();
+    virtual void Unk_0F();
+    virtual void Unk_10();
+    virtual void Unk_11(int);
+};
+struct VObject4 {
+    virtual void Unk_00();
+    virtual void Unk_01();
+    virtual void Unk_02();
+    virtual void Unk_03();
+    virtual void Unk_04();
+    virtual void Unk_05();
+    virtual void Unk_06();
+    virtual void Unk_07();
+    virtual void Unk_08();
+    virtual void Unk_09();
+    virtual void Unk_0A();
+    virtual void Unk_0B();
+    virtual void Unk_0C();
+    virtual void Unk_0D();
+    virtual void Unk_0E();
+    virtual void Unk_0F();
+    virtual void Unk_10();
+    virtual void Unk_11(int);
+};
+
+struct C_00430570 { int sub_00430570(); int sub_00430570(unsigned int, unsigned int); };
+extern "C" int __stdcall sub_00430570(unsigned int, unsigned int);
+struct C_00430580 { int sub_00430580(); int sub_00430580(unsigned int, unsigned int); };
+struct C_005A3D20 { int sub_005A3D20(unsigned int); };
+struct C_005ced60 { void sub_005CED60(unsigned int); };
+struct C_005cede0 { int sub_005CEDE0(); };
+
+extern "C" bool __fastcall sub_005CF000(char* value, int unused, int value2)
+{
+    int ptr2;
+    int value4;
+    int value5;
+    int value6;
+    int ptr = (int)((C_00430570*)(int)value)->sub_00430570();
+    int value3 = (int)((C_00430580*)ptr)->sub_00430580((unsigned int)156, (unsigned int)0);
+    *(int*)((char*)(int)value + 0x90) = value3;
+    if (value3 != 0) {
+        if ((unsigned char)(int)((C_005A3D20*)(int)value)->sub_005A3D20((unsigned int)value2) != 0) {
+            return (bool)true;
+        }
+        ((VObject*)*(int*)((char*)(int)value + 0x70))->Unk_1F(0, 0, 0);
+        ((VObject2*)*(int*)((char*)(int)value + 0x70))->Unk_1D(200);
+        ((VObject3*)*(int*)((char*)(int)value + 0x70))->Unk_11(0);
+        ((VObject4*)*(int*)((char*)(int)value + 0x74))->Unk_11(0);
+        value3 = (int)((C_00430580*)ptr)->sub_00430580((unsigned int)157, (unsigned int)0);
+        ptr2 = *(int*)((char*)(int)value + 0x90);
+        *(int*)((char*)(int)value + 0x94) = value3;
+        if (ptr2 == 2 || ptr2 == 1) {
+            if (value3 == 1) {
+                value4 = (int)((C_00430580*)(int)((C_00430570*)ptr2)->sub_00430570((unsigned int)159, (unsigned int)0))->sub_00430580();
+                *(int*)((char*)(int)value + 0x7c) = value4;
+                if (value4 == 0) {
+                    *(int*)((char*)(int)value + 0x7c) = (int)((C_00430580*)(int)sub_00430570(158, value4))->sub_00430580();
+                    *(int*)((char*)(int)value + 0x80) = 0;
+                }
+            } else if (value3 == 0) {
+                value5 = (int)((C_00430580*)(int)((C_00430570*)ptr2)->sub_00430570((unsigned int)159, (unsigned int)value3))->sub_00430580();
+                *(int*)((char*)(int)value + 0x7c) = value5;
+                if (value5 == 0) {
+                    *(int*)((char*)(int)value + 0x80) = (int)((C_00430580*)(int)sub_00430570(158, value5))->sub_00430580();
+                }
+            }
+            value6 = *(int*)((char*)(int)value + 0x7c);
+            *(unsigned char*)((char*)(int)value + 0x79) = 0;
+            *(unsigned char*)((char*)(int)value + 0x7a) = 0;
+            ((C_005ced60*)(int)value)->sub_005CED60((unsigned int)value6);
+            value3 = (int)((C_005cede0*)(int)value)->sub_005CEDE0();
+        }
+    }
+    return (bool)false;
+}
+
 // ============================================================================
 // [VERIFIED] HUDTimer::vfunc_00 (0x005CF130, 29 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -232192,11 +239268,108 @@ int Class_005D07A0::sub_005D07A0(int a1)
     return a1;
 }
 
-// [TODO] 0x005D07B0 sub_005D07B0 (116 B)
+// ============================================================================
+// [VERIFIED] sub_005D07B0 (0x005D07B0, 116 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_001A5400 (0x001A5400), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: xb
+// va: 0x005D07B0
+// what: Passes a fixed list of ten HUD element IDs for the given object to the HUD manager.
+// how: lifted from the Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+extern "C" int DAT_00827508;
+struct C_005a5690 { int sub_005A5690(unsigned int, unsigned int, unsigned int, unsigned int, unsigned int); };
+
+extern "C" void __stdcall sub_005D07B0(int value)
+{
+    int v_l40[10];
+    int value2 = (int)&v_l40;
+    int ptr = DAT_00827508;
+    *(int*)&v_l40[0] = 3;
+    *(int*)&v_l40[1] = 4;
+    *(int*)&v_l40[2] = 14;
+    *(int*)&v_l40[3] = 53;
+    *(int*)&v_l40[4] = 17;
+    *(int*)&v_l40[5] = 16;
+    *(int*)&v_l40[6] = 15;
+    *(int*)&v_l40[7] = 12;
+    *(int*)&v_l40[8] = 10;
+    *(int*)&v_l40[9] = 9;
+    ((C_005a5690*)ptr)->sub_005A5690((unsigned int)value, (unsigned int)10, (unsigned int)value2, (unsigned int)0, (unsigned int)1);
+    return;
+}
+
 // [TODO] 0x005D0830 sub_005D0830 (161 B)
 // [TODO] 0x005D08E0 InvSelectionHUD::InvMenuItem::vfunc_05 (42 B)
-// [TODO] 0x005D0910 BusinessHUD::BusinessHUDMenuItem::vfunc_01 (44 B)
-// [TODO] 0x005D0940 BusinessHUD::BusinessHUDMenuItem::vfunc_02 (44 B)
+// ============================================================================
+// [VERIFIED] BusinessHUD::BusinessHUDMenuItem::vfunc_01 (0x005D0910, 44 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as InvSelectionHUD::InvMenuItem::vfunc_02 (0x001A5530), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: xb
+// va: 0x005D0910
+// what: Starts the inventory menu item's embedded animation one way, using its preset values.
+// how: lifted from the Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+struct VObject {
+    virtual void Unk_00();
+    virtual void Unk_01();
+    virtual int Unk_02(int);
+};
+
+extern "C" int DAT_00753B38;
+extern "C" int DAT_00753B34;
+extern "C" int DAT_00753B3C;
+struct C_005db220 { void sub_005DB220(unsigned int, unsigned int, unsigned int, unsigned int); };
+
+extern "C" void __fastcall sub_005D0910(char* value, int unused)
+{
+    int value2 = DAT_00753B3C;
+    int value3 = DAT_00753B38;
+    int ptr = (int)value + 12;
+    ((C_005db220*)ptr)->sub_005DB220((unsigned int)value3, (unsigned int)DAT_00753B34, (unsigned int)value2, (unsigned int)0);
+    ((VObject*)ptr)->Unk_02(1);
+    return;
+}
+
+// ============================================================================
+// [VERIFIED] BusinessHUD::BusinessHUDMenuItem::vfunc_02 (0x005D0940, 44 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as InvSelectionHUD::InvMenuItem::vfunc_02 (0x001A5530), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: xb
+// va: 0x005D0940
+// what: Starts the inventory menu item's embedded animation one way, using its preset values.
+// how: lifted from the Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+struct VObject {
+    virtual void Unk_00();
+    virtual void Unk_01();
+    virtual int Unk_02(int);
+};
+
+extern "C" int DAT_00753B34;
+extern "C" int DAT_00753B38;
+extern "C" int DAT_00753B3C;
+struct C_005db220 { void sub_005DB220(unsigned int, unsigned int, unsigned int, unsigned int); };
+
+extern "C" void __fastcall sub_005D0940(char* value, int unused)
+{
+    int value2 = DAT_00753B3C;
+    int value3 = DAT_00753B34;
+    int ptr = (int)value + 12;
+    ((C_005db220*)ptr)->sub_005DB220((unsigned int)value3, (unsigned int)DAT_00753B38, (unsigned int)value2, (unsigned int)0);
+    ((VObject*)ptr)->Unk_02(1);
+    return;
+}
+
 // ============================================================================
 // [VERIFIED] InvSelectionHUD::vfunc_01 (0x005D0970, 30 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -236908,7 +244081,28 @@ void __cdecl sub_005D3670(Object* object)
 }
 
 // [TODO] 0x005D3680 sub_005D3680 (45 B)
-// [TODO] 0x005D36B0 sub_005D36B0 (26 B)
+// ============================================================================
+// [VERIFIED] sub_005D36B0 (0x005D36B0, 26 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0018BA90 (Proto 0x0018BA90), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: proto
+// va: 0x005D36B0
+// what: Fills a 3-float vector from one of the object's methods and passes it to another routine.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+extern "C" int __cdecl sub_004C1250(...);
+struct C_005a95c0 { int sub_005A95C0(unsigned int); };
+
+extern "C" void __cdecl sub_005D36B0(int obj)
+{
+    int v_l12[3];
+    sub_004C1250((unsigned int)(int)((C_005a95c0*)obj)->sub_005A95C0((unsigned int)(int)&v_l12));
+    return;
+}
+
 // ============================================================================
 // [VERIFIED] sub_005D36D0 (0x005D36D0, 180 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -238229,7 +245423,54 @@ TargetHUD* TargetHUD::vfunc_01(int a1)
 }
 
 // [TODO] 0x005D4C80 TargetHUD::vfunc_54 (528 B)
-// [TODO] 0x005D4E90 TargetHUD::vfunc_45 (113 B)
+// ============================================================================
+// [VERIFIED] TargetHUD::vfunc_45 (0x005D4E90, 113 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as TargetHUD::vfunc_45 (0x001C15D0), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: xb
+// va: 0x005D4E90
+// what: Deactivates the target HUD, stops it listening for three game events and resets it.
+// how: lifted from the Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+extern "C" int __cdecl sub_00430570(...);
+struct C_004309d0 { void sub_004309D0(unsigned int, unsigned int); };
+struct C_005a44f0 { int sub_005A44F0(unsigned int); };
+struct C_005d4930 { int sub_005D4930(unsigned int); };
+
+extern "C" bool __fastcall sub_005D4E90(char* value, int unused, int value2)
+{
+    int value3;
+    int value4;
+    int value5;
+    if ((unsigned char)(int)((C_005a44f0*)(int)value)->sub_005A44F0((unsigned int)value2) != 0) {
+        return (bool)true;
+    }
+    int ptr = (int)sub_00430570();
+    if ((int)value != 0) {
+        value3 = (int)value + 100;
+    } else {
+        value3 = 0;
+    }
+    ((C_004309d0*)ptr)->sub_004309D0((unsigned int)222, (unsigned int)value3);
+    if ((int)value != 0) {
+        value4 = (int)value + 100;
+    } else {
+        value4 = 0;
+    }
+    ((C_004309d0*)ptr)->sub_004309D0((unsigned int)122, (unsigned int)value4);
+    if ((int)value != 0) {
+        value5 = (int)value + 100;
+    } else {
+        value5 = 0;
+    }
+    ((C_004309d0*)ptr)->sub_004309D0((unsigned int)124, (unsigned int)value5);
+    ((C_005d4930*)(int)value)->sub_005D4930((unsigned int)0);
+    return (bool)false;
+}
+
 // [TODO] 0x005D4F10 TargetHUD::vfunc_37 (97 B)
 // [TODO] 0x005D4F80 sub_005D4F80 (64 B)
 // [TODO] 0x005D4FC0 sub_005D4FC0 (46 B)
@@ -242342,7 +249583,31 @@ void* LoadPackage::vfunc_00()
     return DAT_0082A300;
 }
 
-// [TODO] 0x005DCD10 sub_005DCD10 (29 B)
+// ============================================================================
+// [VERIFIED] sub_005DCD10 (0x005DCD10, 29 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_001C5D40 (0x001C5D40), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: xb
+// va: 0x005DCD10
+// what: Returns the object found through a field of a global manager, or 0 when that manager does not exist.
+// how: lifted from the Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+extern "C" int DAT_0082A2BC;
+extern "C" int __cdecl sub_00444540(...);
+extern "C" int __cdecl sub_00673C00(...);
+
+extern "C" int __cdecl sub_005DCD10(void)
+{
+    int result = DAT_0082A2BC;
+    if (result == 0) {
+        return result;
+    }
+    return (int)sub_00444540((unsigned int)(int)sub_00673C00((unsigned int)*(int*)((char*)result + 0x10)));
+}
+
 // [TODO] 0x005DCD30 sub_005DCD30 (56 B)
 // [TODO] 0x005DCD70 LoadPackage::vfunc_00 (284 B)
 // ============================================================================
@@ -242408,7 +249673,59 @@ void Class_005DCE90::sub_005DCE90()
 // [TODO] 0x005DCF70 sub_005DCF70 (539 B)
 // [TODO] 0x005DD190 sub_005DD190 (126 B)
 // [TODO] 0x005DD210 sub_005DD210 (332 B)
-// [TODO] 0x005DD360 LoadPackage::vfunc_01 (140 B)
+// ============================================================================
+// [VERIFIED] LoadPackage::vfunc_01 (0x005DD360, 140 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as LoadPackage::vfunc_01 (0x001C6360), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: xb
+// va: 0x005DD360
+// what: Runs the load package's handler for the given message number, ignoring numbers it has no handler for.
+// how: lifted from the Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+struct VObject {
+    virtual void Unk_00();
+    virtual int Unk_01(int);
+};
+
+struct C_005dcba0 { int sub_005DCBA0(); };
+struct C_005dcbd0 { int sub_005DCBD0(); };
+struct C_005dced0 { int sub_005DCED0(); };
+struct C_005dcf70 { int sub_005DCF70(unsigned int); };
+
+extern "C" int __fastcall sub_005DD360(char* value, int unused, int value2, int unused2)
+{
+    int ptr;
+    int result = value2 + -3;
+    switch ((unsigned int)result) {
+      case 2:
+      case 3:
+      case 5:
+      case 9:
+        return result;
+      case 0:
+      case 1:
+        return (int)((C_005dced0*)((int)value + -64))->sub_005DCED0();
+      case 4:
+        return (int)((C_005dcba0*)((int)value + -64))->sub_005DCBA0();
+      case 6:
+        return (int)((C_005dcf70*)((int)value + -64))->sub_005DCF70((unsigned int)0);
+      case 7:
+        return (int)((C_005dcbd0*)((int)value + -64))->sub_005DCBD0();
+      case 8:
+        return (int)((C_005dcf70*)((int)value + -64))->sub_005DCF70((unsigned int)1);
+      case 10:
+        ptr = (int)value + -64;
+        if (ptr != 0) {
+            result = ((VObject*)ptr)->Unk_01(1);
+        }
+      default:
+        return result;
+    }
+}
+
 // ============================================================================
 // [VERIFIED] LoadPackage::vfunc_06 (0x005DD3F0, 16 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -245804,7 +253121,129 @@ L_4B:
 
 // [TODO] 0x005E1620 PauseMenu::vfunc_44 (309 B)
 // [TODO] 0x005E1760 sub_005E1760 (75 B)
-// [TODO] 0x005E17B0 PauseMenu::vfunc_00 (95 B)
+// ============================================================================
+// [VERIFIED] PauseMenu::vfunc_00 (0x005E17B0, 95 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as PauseMenu::vfunc_00 (0x001CA360), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: xb
+// va: 0x005E17B0
+// what: On event 208, switches the pause menu from its current page to the page named in the event.
+// how: lifted from the Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+struct VObject {
+    virtual void Unk_00();
+    virtual void Unk_01();
+    virtual void Unk_02();
+    virtual void Unk_03();
+    virtual void Unk_04();
+    virtual void Unk_05();
+    virtual void Unk_06();
+    virtual void Unk_07();
+    virtual void Unk_08();
+    virtual void Unk_09();
+    virtual void Unk_0A();
+    virtual void Unk_0B();
+    virtual void Unk_0C();
+    virtual void Unk_0D();
+    virtual void Unk_0E();
+    virtual void Unk_0F();
+    virtual void Unk_10();
+    virtual void Unk_11();
+    virtual void Unk_12();
+    virtual void Unk_13();
+    virtual void Unk_14();
+    virtual void Unk_15();
+    virtual void Unk_16();
+    virtual void Unk_17();
+    virtual void Unk_18();
+    virtual void Unk_19();
+    virtual void Unk_1A();
+    virtual void Unk_1B();
+    virtual void Unk_1C();
+    virtual void Unk_1D();
+    virtual void Unk_1E();
+    virtual void Unk_1F();
+    virtual void Unk_20();
+    virtual void Unk_21();
+    virtual void Unk_22();
+    virtual void Unk_23();
+    virtual void Unk_24(int, int);
+};
+struct VObject2 {
+    virtual void Unk_00();
+    virtual void Unk_01();
+    virtual void Unk_02();
+    virtual void Unk_03();
+    virtual void Unk_04();
+    virtual void Unk_05();
+    virtual void Unk_06();
+    virtual void Unk_07();
+    virtual void Unk_08();
+    virtual void Unk_09();
+    virtual void Unk_0A();
+    virtual void Unk_0B();
+    virtual void Unk_0C();
+    virtual void Unk_0D();
+    virtual void Unk_0E();
+    virtual void Unk_0F();
+    virtual void Unk_10();
+    virtual void Unk_11();
+    virtual void Unk_12();
+    virtual void Unk_13();
+    virtual void Unk_14();
+    virtual void Unk_15();
+    virtual void Unk_16();
+    virtual void Unk_17();
+    virtual void Unk_18();
+    virtual void Unk_19();
+    virtual void Unk_1A();
+    virtual void Unk_1B();
+    virtual void Unk_1C();
+    virtual void Unk_1D();
+    virtual void Unk_1E();
+    virtual void Unk_1F();
+    virtual void Unk_20();
+    virtual void Unk_21();
+    virtual void Unk_22();
+    virtual void Unk_23();
+    virtual int Unk_24(int, int);
+};
+
+struct C_005e1760 { int sub_005E1760(unsigned int); };
+
+extern "C" void __fastcall sub_005E17B0(char* value, int unused, int value2, int obj)
+{
+    int value3;
+    int ptr;
+    int ptr2;
+    int ptr3;
+    int value4;
+    int ptr4;
+    if (value2 == 208) {
+        value3 = *(int*)((char*)(int)value + 0x14);
+        ptr = (int)value + -100;
+        ptr2 = (int)((C_005e1760*)ptr)->sub_005E1760((unsigned int)value3);
+        if (ptr2 != 0) {
+            ((VObject*)ptr2)->Unk_24(0, 1);
+        }
+        ptr3 = obj;
+        if (ptr3 != 0) {
+            value4 = *(int*)((char*)ptr3 + 8);
+            ptr4 = ptr;
+            *(int*)((char*)(int)value + 0x14) = value4;
+            ptr3 = (int)((C_005e1760*)ptr4)->sub_005E1760((unsigned int)value4);
+            if (ptr3 != 0) {
+                ptr3 = ((VObject2*)ptr3)->Unk_24(1, 1);
+            }
+            *(unsigned char*)((char*)(int)value + 0x3c) = 0;
+        }
+    }
+    return;
+}
+
 // [TODO] 0x005E1810 PauseMenu::vfunc_45 (140 B)
 // [TODO] 0x005E18A0 sub_005E18A0 (82 B)
 // [TODO] 0x005E1900 sub_005E1900 (265 B)
@@ -247614,7 +255053,44 @@ Class_005E3430* Class_005E3430::sub_005E3430(int a1)
 }
 
 // [TODO] 0x005E3450 PauseMenuPageHome::vfunc_59 (80 B)
-// [TODO] 0x005E34A0 PauseMenuPageHome::vfunc_60 (47 B)
+// ============================================================================
+// [VERIFIED] PauseMenuPageHome::vfunc_60 (0x005E34A0, 47 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as PauseMenuPageHome::vfunc_59 (0x001CB950), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: xb
+// va: 0x005E34A0
+// what: Runs the base pause page step, announces the selected item with event 209 and refreshes the home page.
+// how: lifted from the Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+struct VObject {
+    virtual void Unk_00();
+    virtual void Unk_01();
+    virtual void Unk_02();
+    virtual void Unk_03();
+    virtual void Unk_04();
+    virtual void Unk_05();
+    virtual void Unk_06();
+    virtual int Unk_07();
+};
+
+extern "C" int __stdcall sub_00430570(unsigned int, unsigned int, unsigned int);
+struct C_004310c0 { void sub_004310C0(); };
+struct C_005e1dd0 { void sub_005E1DD0(); };
+struct C_005e3370 { void sub_005E3370(); };
+
+extern "C" void __fastcall sub_005E34A0(char* value, int unused)
+{
+    ((C_005e1dd0*)(int)value)->sub_005E1DD0();
+    int ptr = *(int*)((char*)(int)value + 0x68);
+    int value2 = *(int*)((char*)((VObject*)ptr)->Unk_07() + 8);
+    ((C_004310c0*)(int)sub_00430570(209, value2, 0))->sub_004310C0();
+    ((C_005e3370*)(int)value)->sub_005E3370();
+    return;
+}
+
 // [TODO] 0x005E34D0 sub_005E34D0 (201 B)
 // [TODO] 0x005E35A0 sub_005E35A0 (106 B)
 // [TODO] 0x005E3610 PauseMenuPageHome::vfunc_44 (739 B)
@@ -248117,7 +255593,121 @@ unsigned char PauseMenuPageQuitPC::vfunc_44(int a1)
     return sub_005E1C60(a1) != 0;
 }
 
-// [TODO] 0x005E4710 PauseMenuPageMain::vfunc_00 (91 B)
+// ============================================================================
+// [VERIFIED] PauseMenuPageMain::vfunc_00 (0x005E4710, 91 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as PauseMenuPageMain::vfunc_00 (0x001CC100), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: xb
+// va: 0x005E4710
+// what: On event 209, turns the main pause page on when the event names it, or off when it is active and another page is named.
+// how: lifted from the Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+struct VObject {
+    virtual void Unk_00();
+    virtual void Unk_01();
+    virtual void Unk_02();
+    virtual void Unk_03();
+    virtual void Unk_04();
+    virtual void Unk_05();
+    virtual void Unk_06();
+    virtual void Unk_07();
+    virtual void Unk_08();
+    virtual void Unk_09();
+    virtual void Unk_0A();
+    virtual void Unk_0B();
+    virtual void Unk_0C();
+    virtual void Unk_0D();
+    virtual void Unk_0E();
+    virtual void Unk_0F();
+    virtual void Unk_10();
+    virtual void Unk_11();
+    virtual void Unk_12();
+    virtual void Unk_13();
+    virtual void Unk_14();
+    virtual void Unk_15();
+    virtual void Unk_16();
+    virtual void Unk_17();
+    virtual void Unk_18();
+    virtual void Unk_19();
+    virtual void Unk_1A();
+    virtual void Unk_1B();
+    virtual void Unk_1C();
+    virtual void Unk_1D();
+    virtual void Unk_1E();
+    virtual void Unk_1F();
+    virtual void Unk_20();
+    virtual void Unk_21();
+    virtual void Unk_22();
+    virtual void Unk_23();
+    virtual void Unk_24(int, int);
+};
+struct VObject2 {
+    virtual void Unk_00();
+    virtual void Unk_01();
+    virtual void Unk_02();
+    virtual void Unk_03();
+    virtual void Unk_04();
+    virtual void Unk_05();
+    virtual void Unk_06();
+    virtual void Unk_07();
+    virtual void Unk_08();
+    virtual void Unk_09();
+    virtual void Unk_0A();
+    virtual void Unk_0B();
+    virtual void Unk_0C();
+    virtual void Unk_0D();
+    virtual void Unk_0E();
+    virtual void Unk_0F();
+    virtual void Unk_10();
+    virtual void Unk_11();
+    virtual void Unk_12();
+    virtual void Unk_13();
+    virtual void Unk_14();
+    virtual void Unk_15();
+    virtual void Unk_16();
+    virtual void Unk_17();
+    virtual void Unk_18();
+    virtual void Unk_19();
+    virtual void Unk_1A();
+    virtual void Unk_1B();
+    virtual void Unk_1C();
+    virtual void Unk_1D();
+    virtual void Unk_1E();
+    virtual void Unk_1F();
+    virtual void Unk_20();
+    virtual void Unk_21();
+    virtual void Unk_22();
+    virtual void Unk_23();
+    virtual void Unk_24(int, int);
+};
+
+extern "C" void __fastcall sub_005E4710(char* value, int unused, int value2, int obj)
+{
+    int ptr;
+    if (value2 == 209) {
+        ptr = obj;
+        if (ptr != 0) {
+            ptr = *(int*)((char*)ptr + 8);
+            if (ptr == *(int*)((char*)(int)value - 8)) {
+                obj = 1;
+                value2 = 1;
+                ((VObject*)((int)value + -124))->Unk_24(value2, obj);
+                return;
+            }
+        }
+        if ((*(unsigned char*)((char*)(int)value - 0x1c) & 8) != 0) {
+            obj = 1;
+            value2 = 0;
+            ((VObject2*)((int)value + -124))->Unk_24(value2, obj);
+            return;
+        }
+    }
+    return;
+}
+
 // [TODO] 0x005E4770 sub_005E4770 (53 B)
 // ============================================================================
 // [VERIFIED] PauseMenuPageQuitPC::vfunc_01 (0x005E47B0, 30 B)
@@ -254653,7 +262243,27 @@ void Class_005EC920::sub_005EC920()
     sub_00461BF0();
 }
 
-// [TODO] 0x005EC930 sub_005EC930 (22 B)
+// ============================================================================
+// [VERIFIED] sub_005EC930 (0x005EC930, 22 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0019BE40 (Proto 0x0019BE40), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: proto
+// va: 0x005EC930
+// what: Passes the object's fields at +56 and +60 and a local value to another routine.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+extern "C" int __cdecl sub_00461AE0(...);
+
+extern "C" void __fastcall sub_005EC930(char* value, int unused)
+{
+    int value2;
+    sub_00461AE0((unsigned int)((int)value + 56), (unsigned int)((int)value + 60), (unsigned int)(int)&value2);
+    return;
+}
+
 // ============================================================================
 // [VERIFIED] sub_005EC950 (0x005EC950, 23 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -254678,7 +262288,46 @@ int __cdecl sub_005EC950(int a1, int a2)
     return r_eax;
 }
 
-// [TODO] 0x005EC970 sub_005EC970 (57 B)
+// ============================================================================
+// [VERIFIED] sub_005EC970 (0x005EC970, 57 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_001D3990 (0x001D3990), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: xb
+// va: 0x005EC970
+// what: Returns true when a time of day lies within a start and end time, allowing ranges that wrap past midnight.
+// how: lifted from the Xbox machine code by c2scope's il2c_lift (cl 13.10.3052); calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+extern "C" bool __cdecl sub_005EC970(int a4, int a8, int a12)
+{
+    int t1000;
+    int t1001;
+    int t1002;
+    int t1003;
+    int t1004;
+    int t1005;
+    bool t1006;
+    bool t1007;
+    t1000 = (int)((int)(a8));
+    t1001 = (int)((int)(a12));
+    if (t1000 > t1001) {
+        t1002 = (int)(t1001 - t1000);
+        t1003 = (int)(t1002 + (int)2400);
+    } else {
+        t1003 = (int)(t1001 - t1000);
+    }
+    t1004 = (int)(t1003 + t1000);
+    t1005 = (int)((int)(a4));
+    if (!(t1005 < t1000 || t1005 > t1004) || (t1005 = (int)(t1005 + (int)2400), !(t1005 < t1000 || t1005 > t1004))) {
+        t1006 = true;
+        return (bool)(t1006);
+    }
+    t1007 = false;
+    return (bool)(t1007);
+}
+
 // [TODO] 0x005EC9B0 sub_005EC9B0 (254 B)
 // ============================================================================
 // [VERIFIED] TODObject::vfunc_01 (0x005ECAB0, 30 B)
@@ -255643,7 +263292,34 @@ void __cdecl sub_005EE510(void)
 // [TODO] 0x005EE540 sub_005EE540 (101 B)
 // [TODO] 0x005EE5B0 sub_005EE5B0 (51 B)
 // [TODO] 0x005EE5F0 sub_005EE5F0 (134 B)
-// [TODO] 0x005EE680 sub_005EE680 (26 B)
+// ============================================================================
+// [VERIFIED] sub_005EE680 (0x005EE680, 26 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0019DA30 (Proto 0x0019DA30), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: proto
+// va: 0x005EE680
+// what: Returns true when the stored time of day lies between two stored start and end times.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+extern "C" unsigned char DAT_0082B43C[];
+extern "C" unsigned char DAT_0082B440[];
+extern "C" unsigned char DAT_0082B444[];
+
+extern "C" bool __cdecl sub_005EE680(void)
+{
+    bool result;
+    int value = *(int*)DAT_0082B444;
+    if ((unsigned int)value < (unsigned int)*(int*)DAT_0082B43C) {
+        result = false;
+        return result;
+    }
+    bool result2 = (unsigned int)value < (unsigned int)*(int*)DAT_0082B440;
+    return result2;
+}
+
 // [TODO] 0x005EE6A0 sub_005EE6A0 (46 B)
 // ============================================================================
 // [VERIFIED] sub_005EE6D0 (0x005EE6D0, 13 B)
@@ -255734,7 +263410,34 @@ L_4E:
 
 // [TODO] 0x005EEAD0 sub_005EEAD0 (98 B)
 // [TODO] 0x005EEB40 sub_005EEB40 (80 B)
-// [TODO] 0x005EEB90 sub_005EEB90 (53 B)
+// ============================================================================
+// [VERIFIED] sub_005EEB90 (0x005EEB90, 53 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0019DE50 (Proto 0x0019DE50), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: proto
+// va: 0x005EEB90
+// what: Passes the time 6:30:21 to a clock setter, then runs a follow-up step.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+extern "C" void __cdecl sub_005EE9A0(...);
+extern "C" int __cdecl sub_005EF430(...);
+
+extern "C" void __cdecl sub_005EEB90(void)
+{
+    int v_l16[4];
+    int value = (int)&v_l16;
+    *(int*)&v_l16[0] = 6;
+    *(int*)&v_l16[1] = 30;
+    *(int*)&v_l16[2] = 21;
+    *(int*)&v_l16[3] = 0;
+    sub_005EE9A0((unsigned int)value);
+    sub_005EF430();
+    return;
+}
+
 // [TODO] 0x005EEBD0 sub_005EEBD0 (1648 B)
 // [TODO] 0x005EF240 sub_005EF240 (126 B)
 // [TODO] 0x005EF2C0 sub_005EF2C0 (137 B)
@@ -260363,8 +268066,50 @@ L_53:
 // [TODO] 0x005F3D70 CopSpawnObject::vfunc_41 (302 B)
 // [TODO] 0x005F3EA0 sub_005F3EA0 (52 B)
 // [TODO] 0x005F3EE0 sub_005F3EE0 (52 B)
-// [TODO] 0x005F3F20 sub_005F3F20 (27 B)
-// [TODO] 0x005F3F40 sub_005F3F40 (27 B)
+// ============================================================================
+// [VERIFIED] sub_005F3F20 (0x005F3F20, 27 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_001DA480 (0x001DA480), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: xb
+// va: 0x005F3F20
+// what: Stores a value into one of ten slots when the slot number is from 0 to 9.
+// how: lifted from the Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+extern "C" int __fastcall sub_005F3F20(char* value, int unused, int value2, int value3)
+{
+    if (value2 >= 0) {
+        if (value2 < 10) {
+            *(int*)((char*)(int)value + value2 * 4 + 340) = value3;
+        }
+    }
+    return value2;
+}
+
+// ============================================================================
+// [VERIFIED] sub_005F3F40 (0x005F3F40, 27 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_001DA4A0 (0x001DA4A0), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: xb
+// va: 0x005F3F40
+// what: Stores a value into one of five slots when the slot number is from 0 to 4.
+// how: lifted from the Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+extern "C" int __fastcall sub_005F3F40(char* value, int unused, int value2, int value3)
+{
+    if (value2 >= 0) {
+        if (value2 < 5) {
+            *(int*)((char*)(int)value + value2 * 4 + 380) = value3;
+        }
+    }
+    return value2;
+}
+
 // [TODO] 0x005F3F60 sub_005F3F60 (83 B)
 // [TODO] 0x005F3FC0 sub_005F3FC0 (187 B)
 // [TODO] 0x005F4080 sub_005F4080 (49 B)
@@ -260392,7 +268137,99 @@ void* CopSpawnObject::vfunc_00()
     return DAT_0082BEEC;
 }
 
-// [TODO] 0x005F48D0 CopSpawnObject::vfunc_37 (244 B)
+// ============================================================================
+// [VERIFIED] CopSpawnObject::vfunc_37 (0x005F48D0, 244 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as CopSpawnObject::vfunc_37 (0x001DC440), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: xb
+// va: 0x005F48D0
+// what: Cleans up the cop spawner: lets go of each held spawned object that is finished or gone and deletes its script object.
+// how: lifted from the Xbox machine code by c2scope's il2c_lift (cl 13.10.3052); calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+struct C_00444de0 { int sub_00444DE0(); };
+struct C_005f3690 { void sub_005F3690(unsigned int); };
+struct C_005f3810 { void sub_005F3810(unsigned int); };
+struct C_005f3980 { int sub_005F3980(unsigned int); };
+struct C_005f74f0 { int sub_005F74F0(); };
+struct C_005f76a0 { int sub_005F76A0(unsigned int); };
+
+extern "C" void __fastcall sub_005F48D0(char* self, int edx_unused)
+{
+    int t1002;
+    int t1004;
+    int t1008;
+    unsigned char t4;
+    int t1009;
+    int t1012;
+    int t1016;
+    unsigned char t11;
+    int t1017;
+    int t1020;
+    int t1024;
+    unsigned char t18;
+    int t1025;
+    int t1028;
+    int t1032;
+    int t1036;
+    int t1037;
+    int t1040;
+    unsigned char t29;
+    int t1043;
+    int t1046;
+    t1002 = (int)((int)0);
+    t1004 = (int)((int)(self));
+    ((C_005f3690*)((int)(self)))->sub_005F3690((unsigned int)(t1002));
+    if ((unsigned char)*(unsigned char*)((char*)(t1004) + 144) != (unsigned char)(t1002)) {
+        t1008 = (int)(*(int*)((char*)(t1004) + 140));
+        t4 = (unsigned char)((unsigned char)*(unsigned char*)((char*)(t1008) + 22) & (unsigned char)127);
+        if (t4 != (unsigned char)0 || (t1009 = (int)((C_005f74f0*)(t1008))->sub_005F74F0(), t1009 == (int)0)) {
+            t1012 = (int)(*(int*)((char*)(t1004) + 140));
+            ((C_005f76a0*)(t1012))->sub_005F76A0((unsigned int)((int)32));
+            *(unsigned char*)((char*)(t1004) + 144) = (unsigned char)((unsigned char)(t1002));
+        }
+    }
+    if ((unsigned char)*(unsigned char*)((char*)(t1004) + 152) != (unsigned char)(t1002)) {
+        t1016 = (int)(*(int*)((char*)(t1004) + 148));
+        t11 = (unsigned char)((unsigned char)*(unsigned char*)((char*)(t1016) + 22) & (unsigned char)127);
+        if (t11 != (unsigned char)0 || (t1017 = (int)((C_005f74f0*)(t1016))->sub_005F74F0(), t1017 == (int)0)) {
+            t1020 = (int)(*(int*)((char*)(t1004) + 148));
+            ((C_005f76a0*)(t1020))->sub_005F76A0((unsigned int)((int)32));
+            *(unsigned char*)((char*)(t1004) + 152) = (unsigned char)((unsigned char)(t1002));
+        }
+    }
+    if ((unsigned char)*(unsigned char*)((char*)(t1004) + 160) != (unsigned char)(t1002)) {
+        t1024 = (int)(*(int*)((char*)(t1004) + 156));
+        t18 = (unsigned char)((unsigned char)*(unsigned char*)((char*)(t1024) + 22) & (unsigned char)127);
+        if (t18 != (unsigned char)0 || (t1025 = (int)((C_005f74f0*)(t1024))->sub_005F74F0(), t1025 == (int)0)) {
+            t1028 = (int)(*(int*)((char*)(t1004) + 156));
+            ((C_005f76a0*)(t1028))->sub_005F76A0((unsigned int)((int)32));
+            *(unsigned char*)((char*)(t1004) + 160) = (unsigned char)((unsigned char)(t1002));
+        }
+    }
+    t1032 = (int)(t1004);
+    ((C_005f3810*)(t1032))->sub_005F3810((unsigned int)(t1002));
+    t1036 = (int)(t1004);
+    t1037 = (int)((C_005f3980*)(t1036))->sub_005F3980((unsigned int)(t1002));
+    if ((unsigned char)*(unsigned char*)((char*)(t1004) + 192) != (unsigned char)(t1002)) {
+        t1040 = (int)(*(int*)((char*)(t1004) + 188));
+        t29 = (unsigned char)((unsigned char)*(unsigned char*)((char*)(t1040) + 22) & (unsigned char)127);
+        if (t29 != (unsigned char)0 || (t1037 = (int)((C_005f74f0*)(t1040))->sub_005F74F0(), t1037 == (int)0)) {
+            t1043 = (int)(*(int*)((char*)(t1004) + 188));
+            t1037 = (int)((C_005f76a0*)(t1043))->sub_005F76A0((unsigned int)((int)32));
+            *(unsigned char*)((char*)(t1004) + 192) = (unsigned char)((unsigned char)(t1002));
+        }
+    }
+    t1046 = (int)(*(int*)((char*)(t1004) + 332));
+    if (t1046 != t1002) {
+        t1037 = (int)((C_00444de0*)(t1046))->sub_00444DE0();
+        *(int*)((char*)(t1004) + 332) = (int)(t1002);
+    }
+    return;
+}
+
 // [TODO] 0x005F49D0 sub_005F49D0 (916 B)
 // [TODO] 0x005F4D70 sub_005F4D70 (255 B)
 // [TODO] 0x005F4E70 sub_005F4E70 (431 B)
@@ -262617,7 +270454,33 @@ void AddressSpawnObject::vfunc_13()
 // [TODO] 0x005FAAC0 sub_005FAAC0 (37 B)
 // [TODO] 0x005FAAF0 EnemyCharacterGeneratorSpawnObject::vfunc_50 (121 B)
 // [TODO] 0x005FAB70 sub_005FAB70 (84 B)
-// [TODO] 0x005FABD0 sub_005FABD0 (44 B)
+// ============================================================================
+// [VERIFIED] sub_005FABD0 (0x005FABD0, 44 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_001A9A70 (Proto 0x001A9A70), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: proto
+// va: 0x005FABD0
+// what: Builds a key from a non-empty name string and passes it to one of the object's methods.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+extern "C" int __cdecl sub_004C11A0(...);
+struct C_005f9f30 { int sub_005F9F30(unsigned int); };
+
+extern "C" int __cdecl sub_005FABD0(int obj, int obj2)
+{
+    int v_l12[3];
+    int result = obj2;
+    if (result != 0) {
+        if (*(unsigned char*)result != 0) {
+            result = (int)((C_005f9f30*)obj)->sub_005F9F30((unsigned int)(int)sub_004C11A0((unsigned int)(int)&v_l12, (unsigned int)result));
+        }
+    }
+    return result;
+}
+
 // [TODO] 0x005FAC00 sub_005FAC00 (77 B)
 // [TODO] 0x005FAC50 sub_005FAC50 (77 B)
 // [TODO] 0x005FACA0 AddressSpawnObject::vfunc_04 (157 B)
@@ -269442,7 +277305,80 @@ bool __cdecl sub_00602510(Entry_00602510* a, Entry_00602510* b)
 // [TODO] 0x00602570 sub_00602570 (37 B)
 // [TODO] 0x006025A0 sub_006025A0 (177 B)
 // [TODO] 0x00602660 sub_00602660 (168 B)
-// [TODO] 0x00602710 sub_00602710 (125 B)
+// ============================================================================
+// [VERIFIED] sub_00602710 (0x00602710, 125 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_001E8550 (0x001E8550), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: xb
+// va: 0x00602710
+// what: Finds a usable pair of objects for mode 1, or a single usable object otherwise, writing them out and returning true on success.
+// how: lifted from the Xbox machine code by c2scope's il2c_lift (cl 13.10.3052); calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+extern "C" bool __fastcall sub_00602710(char* self, int edx_unused, int a4, int a8, int a12)
+{
+    int t1001;
+    int t1003;
+    int t1004;
+    unsigned char t5;
+    unsigned char t8;
+    unsigned char t11;
+    int t1005;
+    int t1006;
+    bool t1007;
+    bool t1009;
+    int t1011;
+    unsigned char t14;
+    int t1012;
+    bool t1013;
+    bool t1014;
+    if ((int)(a4) == (int)1) {
+        t1001 = (int)(*(int*)((char*)((int)(self)) + 152));
+        t1003 = (int)(*(int*)((char*)((int)(self)) + 148));
+        if (t1001 == (int)0) {
+            t1004 = (int)(*(int*)((char*)((int)(self)) + 124));
+            if (t1004 != (int)0 || (t1004 = (int)(*(int*)((char*)((int)(self)) + 140)), t1004 != (int)0)) {
+                t5 = (unsigned char)((unsigned char)*(unsigned char*)((char*)(t1004) + 22) & (unsigned char)127);
+                if (t5 == (unsigned char)0) {
+                    t1001 = (int)(t1004);
+                }
+            }
+        }
+        if (t1003 != (int)0) {
+            t8 = (unsigned char)((unsigned char)*(unsigned char*)((char*)(t1003) + 22) & (unsigned char)127);
+            if (t8 == (unsigned char)0) {
+                if (t1001 != (int)0) {
+                    t11 = (unsigned char)((unsigned char)*(unsigned char*)((char*)(t1001) + 22) & (unsigned char)127);
+                    if (t11 == (unsigned char)0) {
+                        t1005 = (int)((int)(a8));
+                        t1006 = (int)((int)(a12));
+                        *(int*)((char*)(t1005)) = (int)(t1003);
+                        *(int*)((char*)(t1006)) = (int)(t1001);
+                        t1007 = true;
+                        return (bool)(t1007);
+                    }
+                }
+            }
+        }
+        t1009 = false;
+        return (bool)(t1009);
+    }
+    t1011 = (int)(*(int*)((char*)((int)(self)) + 144));
+    if (t1011 != (int)0) {
+        t14 = (unsigned char)((unsigned char)*(unsigned char*)((char*)(t1011) + 22) & (unsigned char)127);
+        if (t14 == (unsigned char)0) {
+            t1012 = (int)((int)(a8));
+            *(int*)((char*)(t1012)) = (int)(t1011);
+            t1013 = true;
+            return (bool)(t1013);
+        }
+    }
+    t1014 = false;
+    return (bool)(t1014);
+}
+
 // [TODO] 0x00602790 sub_00602790 (95 B)
 // [TODO] 0x006027F0 sub_006027F0 (105 B)
 // [TODO] 0x00602860 sub_00602860 (48 B)
@@ -271054,7 +278990,33 @@ void WorldAmbienceSpawnObject::vfunc_13()
 // [TODO] 0x00605660 WorldAmbienceSpawnObject::vfunc_40 (43 B)
 // [TODO] 0x00605690 sub_00605690 (102 B)
 // [TODO] 0x00605700 sub_00605700 (84 B)
-// [TODO] 0x00605760 sub_00605760 (44 B)
+// ============================================================================
+// [VERIFIED] sub_00605760 (0x00605760, 44 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_001A9A70 (Proto 0x001A9A70), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: proto
+// va: 0x00605760
+// what: Builds a key from a non-empty name string and passes it to one of the object's methods.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+extern "C" int __cdecl sub_004C11A0(...);
+struct C_006054b0 { int sub_006054B0(unsigned int); };
+
+extern "C" int __cdecl sub_00605760(int obj, int obj2)
+{
+    int v_l12[3];
+    int result = obj2;
+    if (result != 0) {
+        if (*(unsigned char*)result != 0) {
+            result = (int)((C_006054b0*)obj)->sub_006054B0((unsigned int)(int)sub_004C11A0((unsigned int)(int)&v_l12, (unsigned int)result));
+        }
+    }
+    return result;
+}
+
 // [TODO] 0x00605790 sub_00605790 (57 B)
 // [TODO] 0x006057D0 sub_006057D0 (57 B)
 // [TODO] 0x00605810 sub_00605810 (45 B)
@@ -276057,9 +284019,129 @@ void* StatePropAttachmentObject::vfunc_00()
 
 // [TODO] 0x00609860 StatePropObject::vfunc_64 (64 B)
 // [TODO] 0x006098A0 MeleeWeaponStateProp::vfunc_03 (34 B)
-// [TODO] 0x006098D0 MeleeWeaponStateProp::vfunc_06 (34 B)
+// ============================================================================
+// [VERIFIED] MeleeWeaponStateProp::vfunc_06 (0x006098D0, 34 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as MeleeWeaponStateProp::vfunc_06 (0x001EED60), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: xb
+// va: 0x006098D0
+// what: When the given value matches its stored one and is non-zero, calls a handler on the owning object.
+// how: lifted from the Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+struct VObject {
+    virtual void Unk_00();
+    virtual void Unk_01();
+    virtual void Unk_02();
+    virtual void Unk_03();
+    virtual void Unk_04();
+    virtual void Unk_05();
+    virtual void Unk_06();
+    virtual void Unk_07();
+    virtual void Unk_08();
+    virtual void Unk_09();
+    virtual void Unk_0A();
+    virtual void Unk_0B();
+    virtual void Unk_0C();
+    virtual void Unk_0D();
+    virtual void Unk_0E();
+    virtual void Unk_0F();
+    virtual void Unk_10();
+    virtual void Unk_11();
+    virtual void Unk_12();
+    virtual void Unk_13();
+    virtual void Unk_14();
+    virtual void Unk_15();
+    virtual void Unk_16();
+    virtual void Unk_17();
+    virtual void Unk_18();
+    virtual void Unk_19();
+    virtual void Unk_1A();
+    virtual void Unk_1B();
+    virtual void Unk_1C();
+    virtual void Unk_1D();
+    virtual void Unk_1E();
+    virtual void Unk_1F();
+    virtual void Unk_20();
+    virtual void Unk_21();
+    virtual void Unk_22();
+    virtual void Unk_23();
+    virtual void Unk_24();
+    virtual void Unk_25();
+    virtual void Unk_26();
+    virtual void Unk_27();
+    virtual void Unk_28();
+    virtual void Unk_29();
+    virtual void Unk_2A();
+    virtual void Unk_2B();
+    virtual void Unk_2C();
+    virtual void Unk_2D();
+    virtual void Unk_2E();
+    virtual void Unk_2F();
+    virtual void Unk_30();
+    virtual void Unk_31();
+    virtual void Unk_32();
+    virtual void Unk_33();
+    virtual void Unk_34();
+    virtual void Unk_35();
+    virtual void Unk_36();
+    virtual void Unk_37();
+    virtual void Unk_38();
+    virtual void Unk_39();
+    virtual void Unk_3A();
+    virtual void Unk_3B();
+    virtual void Unk_3C();
+    virtual void Unk_3D();
+    virtual void Unk_3E();
+    virtual void Unk_3F();
+    virtual void Unk_40();
+    virtual void Unk_41();
+    virtual int Unk_42();
+};
+
+extern "C" int __fastcall sub_006098D0(char* value, int unused, int value2)
+{
+    int result = value2;
+    if (*(int*)((char*)(int)value + 0x20) == result) {
+        if (result != 0) {
+            result = ((VObject*)((int)value + -168))->Unk_42();
+        }
+    }
+    return result;
+}
+
 // [TODO] 0x00609900 MeleeWeaponStateProp::vfunc_05 (48 B)
-// [TODO] 0x00609930 MeleeWeaponStateProp::vfunc_17 (46 B)
+// ============================================================================
+// [VERIFIED] MeleeWeaponStateProp::vfunc_17 (0x00609930, 46 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as MeleeWeaponStateProp::vfunc_17 (0x001EEDD0), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: xb
+// va: 0x00609930
+// what: Runs the base step, then passes the flag (forced off when a certain flag bit is set) to its linked object.
+// how: lifted from the Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+struct C_00442d80 { int sub_00442D80(unsigned int); };
+struct C_004AD5B0 { void sub_004AD5B0(unsigned int); };
+
+extern "C" void __fastcall sub_00609930(char* value, int unused, int value2)
+{
+    ((C_00442d80*)(int)value)->sub_00442D80((unsigned int)value2);
+    if ((*(unsigned char*)((char*)(int)value + 0x128) & 32) != 0) {
+        *(unsigned char*)&value2 = 0;
+    }
+    int ptr = *(int*)((char*)(int)value + 0xc8);
+    if (ptr != 0) {
+        ((C_004AD5B0*)ptr)->sub_004AD5B0((unsigned int)value2);
+        return;
+    }
+    return;
+}
+
 // [TODO] 0x00609960 sub_00609960 (12 B)
 // ============================================================================
 // [VERIFIED] sub_00609970 (0x00609970, 25 B)
@@ -280065,13 +288147,68 @@ MountedWeaponStateProp* MountedWeaponStateProp::vfunc_01(int a1)
 
 // [TODO] 0x0060F4F0 MountedWeaponStateProp::vfunc_08 (161 B)
 // [TODO] 0x0060F5A0 sub_0060F5A0 (139 B)
-// [TODO] 0x0060F630 sub_0060F630 (67 B)
+// ============================================================================
+// [VERIFIED] sub_0060F630 (0x0060F630, 67 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_001F4C70 (0x001F4C70), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: xb
+// va: 0x0060F630
+// what: Multiplies a matrix it works out by its own stored 4x4 matrix and writes the result to the given matrix.
+// how: lifted from the Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+#include <string.h>
+struct C_0060e560 { void sub_0060E560(unsigned int); };
+struct C_006614d0 { int sub_006614D0(unsigned int, unsigned int); };
+
+extern "C" void __fastcall sub_0060F630(char* value, int unused, int obj)
+{
+    int v_l64[16];
+    int v_l128[16];
+    ((C_0060e560*)(int)value)->sub_0060E560((unsigned int)(int)&v_l64);
+    memcpy((void*)(int)&v_l128, (void*)((int)value + 52), (unsigned int)64);
+    ((C_006614d0*)obj)->sub_006614D0((unsigned int)(int)&v_l64, (unsigned int)(int)&v_l128);
+    return;
+}
+
 // [TODO] 0x0060F680 sub_0060F680 (143 B)
 // [TODO] 0x0060F710 MountedWeaponStateProp::vfunc_71 (212 B)
 // [TODO] 0x0060F7F0 sub_0060F7F0 (343 B)
 // [TODO] 0x0060F950 sub_0060F950 (198 B)
 // [TODO] 0x0060FA20 sub_0060FA20 (54 B)
-// [TODO] 0x0060FA60 sub_0060FA60 (40 B)
+// ============================================================================
+// [VERIFIED] sub_0060FA60 (0x0060FA60, 40 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_001F50A0 (0x001F50A0), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: xb
+// va: 0x0060FA60
+// what: Runs a reset step with zeros and then releases the object its member returns, if any.
+// how: lifted from the Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+struct VObject {
+    virtual void Unk_00();
+    virtual void Unk_01();
+    virtual int Unk_02();
+};
+
+extern "C" int __cdecl sub_004A4E10(...);
+struct C_0060e8d0 { void sub_0060E8D0(unsigned int, unsigned int); };
+
+extern "C" void __fastcall sub_0060FA60(char* value, int unused)
+{
+    ((C_0060e8d0*)(int)value)->sub_0060E8D0((unsigned int)0, (unsigned int)0);
+    int value2 = ((VObject*)((int)value + 168))->Unk_02();
+    if (value2 != 0) {
+        value2 = (int)sub_004A4E10((unsigned int)value2);
+    }
+    return;
+}
+
 // [TODO] 0x0060FA90 MeleeWeaponStateProp::vfunc_71 (177 B)
 // [TODO] 0x0060FB50 sub_0060FB50 (108 B)
 // [TODO] 0x0060FBC0 sub_0060FBC0 (325 B)
@@ -312319,7 +320456,50 @@ template <> void ConcreteClassRep<StatePropPhysicsTemplate>::vfunc_02()
     sub_00630340();
 }
 
-// [TODO] 0x006304D0 sub_006304D0 (129 B)
+// ============================================================================
+// [VERIFIED] sub_006304D0 (0x006304D0, 129 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_00211C80 (0x00211C80), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: xb
+// va: 0x006304D0
+// what: Turns up to four stored name strings of the given object into keys, storing each key right after its string.
+// how: lifted from the Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+extern "C" int __cdecl sub_006DC230(...);
+
+extern "C" int __cdecl sub_006304D0(int obj)
+{
+    int ptr = *(int*)((char*)obj + 0x74);
+    if (ptr != 0) {
+        if (*(unsigned char*)ptr != 0) {
+            *(int*)((char*)obj + 0x78) = (int)sub_006DC230((unsigned int)ptr, (unsigned int)0);
+        }
+    }
+    int ptr2 = *(int*)((char*)obj + 0x88);
+    if (ptr2 != 0) {
+        if (*(unsigned char*)ptr2 != 0) {
+            *(int*)((char*)obj + 0x8c) = (int)sub_006DC230((unsigned int)ptr2, (unsigned int)0);
+        }
+    }
+    int ptr3 = *(int*)((char*)obj + 0x9c);
+    if (ptr3 != 0) {
+        if (*(unsigned char*)ptr3 != 0) {
+            *(int*)((char*)obj + 0xa0) = (int)sub_006DC230((unsigned int)ptr3, (unsigned int)0);
+        }
+    }
+    int result = *(int*)((char*)obj + 0xb0);
+    if (result != 0) {
+        if (*(unsigned char*)result != 0) {
+            result = (int)sub_006DC230((unsigned int)result, (unsigned int)0);
+            *(int*)((char*)obj + 0xb4) = result;
+        }
+    }
+    return result;
+}
+
 // ============================================================================
 // [VERIFIED] sub_00630560 (0x00630560, 509 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -315782,7 +323962,39 @@ ActiveWheeledVehicleObject* ActiveWheeledVehicleObject::vfunc_00(int a1)
 // [TODO] 0x006333E0 sub_006333E0 (953 B)
 // [TODO] 0x006337A0 sub_006337A0 (457 B)
 // [TODO] 0x00633970 WheeledVehicleObject::vfunc_64 (173 B)
-// [TODO] 0x00633A20 ActiveWheeledVehicleObject::vfunc_01 (85 B)
+// ============================================================================
+// [VERIFIED] ActiveWheeledVehicleObject::vfunc_01 (0x00633A20, 85 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as ActiveWheeledVehicleObject::vfunc_01 (0x00214AF0), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: xb
+// va: 0x00633A20
+// what: Runs the base vehicle update, refreshes a value read from its physics object, then updates its parts with the given value.
+// how: lifted from the Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+struct C_004c6b90 { int sub_004C6B90(); };
+struct C_004e5520 { double sub_004E5520(unsigned int); };
+struct C_004e60d0 { int sub_004E60D0(unsigned int); };
+struct C_006333E0 { void sub_006333E0(); };
+struct C_006337A0 { void sub_006337A0(unsigned int); };
+struct C_0063a650 { void sub_0063A650(unsigned int); };
+
+extern "C" void __fastcall sub_00633A20(char* value, int unused, int value2)
+{
+    ((C_0063a650*)(int)value)->sub_0063A650((unsigned int)value2);
+    int ptr = (int)value + 1660;
+    int ptr2 = (int)((C_004c6b90*)ptr)->sub_004C6B90();
+    if (ptr2 != 0) {
+        *(float*)((char*)(int)value + 0x69c) = (float)(double)((C_004e5520*)(ptr2 + 264))->sub_004E5520((unsigned int)*(int*)((char*)(int)value + 0x20c));
+    }
+    ((C_006333E0*)(int)value)->sub_006333E0();
+    ((C_006337A0*)(int)value)->sub_006337A0((unsigned int)value2);
+    ((C_004e60d0*)ptr)->sub_004E60D0((unsigned int)value2);
+    return;
+}
+
 // ============================================================================
 // [VERIFIED] sub_00633A80 (0x00633A80, 101 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -316129,7 +324341,35 @@ BoatObject* BoatObject::vfunc_01(int a1)
     return this;
 }
 
-// [TODO] 0x00633E20 BoatObject::vfunc_73 (23 B)
+// ============================================================================
+// [VERIFIED] BoatObject::vfunc_73 (0x00633E20, 23 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as BoatObject::vfunc_73 (0x00214E30), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: xb
+// va: 0x00633E20
+// what: Calls a method of the boat's physics object with a temporary 12-byte buffer.
+// how: lifted from the Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+struct VObject {
+    virtual void Unk_00();
+    virtual void Unk_01();
+    virtual void Unk_02();
+    virtual void Unk_03();
+    virtual int Unk_04(int);
+};
+
+extern "C" int __cdecl sub_00636650(...);
+
+extern "C" void __cdecl sub_00633E20(void)
+{
+    int v_l12[3];
+    ((VObject*)(int)sub_00636650())->Unk_04((int)&v_l12);
+    return;
+}
+
 // [TODO] 0x00633E40 BoatObject::vfunc_58 (59 B)
 // [TODO] 0x00633E80 sub_00633E80 (215 B)
 // [TODO] 0x00633F60 BoatObject::vfunc_74 (103 B)
@@ -316427,7 +324667,41 @@ ActiveHelicopterObject* ActiveHelicopterObject::vfunc_00(int a1)
     return this;
 }
 
-// [TODO] 0x00634920 ActiveHelicopterObject::vfunc_07 (59 B)
+// ============================================================================
+// [VERIFIED] ActiveHelicopterObject::vfunc_07 (0x00634920, 59 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as ActiveHelicopterObject::vfunc_07 (0x00215880), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: xb
+// va: 0x00634920
+// what: Runs the base airplane step and sets a flag, clearing it again and notifying the handled object when its physics state bits are set.
+// how: lifted from the Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+struct C_00443e60 { void sub_00443E60(); };
+struct C_004d1690 { int sub_004D1690(); };
+struct C_0063a030 { void sub_0063A030(); };
+
+extern "C" void __fastcall sub_00634920(char* value, int unused)
+{
+    int ptr2;
+    ((C_0063a030*)(int)value)->sub_0063A030();
+    *(unsigned char*)((char*)(int)value + 0x6e8) = 1;
+    int ptr = (int)((C_004d1690*)(int)value)->sub_004D1690();
+    if (ptr != 0) {
+        ptr2 = (int)value + 72;
+        if (ptr2 != 0) {
+            if ((*(unsigned char*)((char*)ptr2 + 0x100) & 3) != 0) {
+                *(unsigned char*)((char*)(int)value + 0x6e8) = 0;
+                ((C_00443e60*)ptr)->sub_00443E60();
+                return;
+            }
+        }
+    }
+    return;
+}
+
 // [TODO] 0x00634960 ActiveHelicopterObject::vfunc_05 (105 B)
 // [TODO] 0x006349D0 ActiveHelicopterObject::vfunc_06 (88 B)
 // ============================================================================
@@ -319932,7 +328206,31 @@ L_20:
     return 0;
 }
 
-// [TODO] 0x00636F40 sub_00636F40 (30 B)
+// ============================================================================
+// [VERIFIED] sub_00636F40 (0x00636F40, 30 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_00217B80 (0x00217B80), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: xb
+// va: 0x00636F40
+// what: Passes the given value to one of four slots when the slot number is below 4 and the value is non-zero.
+// how: lifted from the Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+struct C_004bf5b0 { int sub_004BF5B0(unsigned int); };
+
+extern "C" int __fastcall sub_00636F40(char* value, int unused, int value2, int value3)
+{
+    int result = value3;
+    if (result != 0) {
+        if (value2 < 4) {
+            result = (int)((C_004bf5b0*)((int)value + (value2 << 2) + 32))->sub_004BF5B0((unsigned int)result);
+        }
+    }
+    return result;
+}
+
 // [TODO] 0x00636F60 sub_00636F60 (92 B)
 // [TODO] 0x00636FC0 sub_00636FC0 (76 B)
 // [TODO] 0x00637010 sub_00637010 (80 B)
@@ -322051,7 +330349,33 @@ L_4C:
     ;
 }
 
-// [TODO] 0x0063B640 CubeVan::vfunc_70 (49 B)
+// ============================================================================
+// [VERIFIED] CubeVan::vfunc_70 (0x0063B640, 49 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as CubeVan::vfunc_70 (0x0021C3F0), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: xb
+// va: 0x0063B640
+// what: Runs the base handler for the given object and sets a flag when that object is the one the van keeps a handle to.
+// how: lifted from the Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+extern "C" int __cdecl sub_00443A00(...);
+struct C_00637d90 { int sub_00637D90(unsigned int); };
+
+extern "C" void __fastcall sub_0063B640(char* value, int unused, int value2)
+{
+    int value3 = (int)((C_00637d90*)(int)value)->sub_00637D90((unsigned int)value2);
+    if (value2 != 0) {
+        value3 = (int)sub_00443A00((unsigned int)*(int*)((char*)(int)value + 0x104));
+        if (value2 == value3) {
+            *(unsigned char*)((char*)(int)value + 0x10d) = 1;
+        }
+    }
+    return;
+}
+
 // ============================================================================
 // [VERIFIED] ScriptCar::vfunc_01 (0x0063B680, 30 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -324080,7 +332404,31 @@ void Class_0063CFA0::sub_0063CFA0(float a1)
 }
 
 // [TODO] 0x0063CFB0 sub_0063CFB0 (97 B)
-// [TODO] 0x0063D020 sub_0063D020 (64 B)
+// ============================================================================
+// [VERIFIED] sub_0063D020 (0x0063D020, 64 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_001E16F0 (Proto 0x001E16F0), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: proto
+// va: 0x0063D020
+// what: Fills one 20-byte entry of the object's table with the given values and a flag.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+extern "C" int __fastcall sub_0063D020(char* value, int unused, int value2, int value3, int value4, int value5, int value6)
+{
+    int ptr = (int)value + (((short)value2 + ((int)(short)value2 << 2)) << 2) + 296;
+    *(int*)((char*)(int)value + 0x44) = ptr;
+    *(int*)((char*)ptr + 4) = value4;
+    *(int*)((char*)*(int*)((char*)(int)value + 0x44) + 8) = value5;
+    *(int*)*(int*)((char*)(int)value + 0x44) = value3;
+    int result = *(int*)((char*)(int)value + 0x44);
+    *(unsigned char*)((char*)result + 0xc) = (unsigned char)value6;
+    *(int*)((char*)(int)value + 0x44) = 0;
+    return result;
+}
+
 // [TODO] 0x0063D060 sub_0063D060 (223 B)
 // [TODO] 0x0063D140 sub_0063D140 (165 B)
 // ============================================================================
@@ -324771,7 +333119,33 @@ int __cdecl sub_0063F1B0(int a1)
 
 // [TODO] 0x0063F1C0 sub_0063F1C0 (46 B)
 // [TODO] 0x0063F1F0 sub_0063F1F0 (139 B)
-// [TODO] 0x0063F280 sub_0063F280 (65 B)
+// ============================================================================
+// [VERIFIED] sub_0063F280 (0x0063F280, 65 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0021FB30 (0x0021FB30), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: xb
+// va: 0x0063F280
+// what: Formats a message into a 128-character buffer and passes it to the HUD manager as type 4, when the manager exists.
+// how: lifted from the Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+extern "C" int DAT_00829E88;
+struct C_005d8470 { int sub_005D8470(unsigned int, unsigned int); };
+extern "C" int __cdecl sub_006DE900(...);
+
+extern "C" void __cdecl sub_0063F280(int value, int value2)
+{
+    int v_l128[32];
+    sub_006DE900((unsigned int)(int)&v_l128, (unsigned int)128, (unsigned int)value, (unsigned int)(int)&value2);
+    int ptr = DAT_00829E88;
+    if (ptr != 0) {
+        ((C_005d8470*)ptr)->sub_005D8470((unsigned int)4, (unsigned int)(int)&v_l128);
+    }
+    return;
+}
+
 // [TODO] 0x0063F2D0 sub_0063F2D0 (65 B)
 // [TODO] 0x0063F320 sub_0063F320 (95 B)
 // ============================================================================
@@ -324897,7 +333271,37 @@ bool __cdecl sub_0063F460()
     return DAT_0082F4CF.m_Bit0;
 }
 
-// [TODO] 0x0063F470 sub_0063F470 (76 B)
+// ============================================================================
+// [VERIFIED] sub_0063F470 (0x0063F470, 76 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0021FD30 (0x0021FD30), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: xb
+// va: 0x0063F470
+// what: Returns a negative amount from -1000 to -10000 chosen by a setting read from the game's value store.
+// how: lifted from the Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+extern "C" int __cdecl sub_004317D0(...);
+
+extern "C" int __cdecl sub_0063F470(void)
+{
+    switch ((unsigned int)((int)sub_004317D0() + -4)) {
+      case 0:
+        return -8000;
+      case 1:
+        return -6000;
+      case 2:
+        return -4000;
+      case 3:
+        return -2000;
+      case 4:
+        return -1000;
+    }
+    return -10000;
+}
+
 // ============================================================================
 // [VERIFIED] sub_0063F4C0 (0x0063F4C0, 24 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -327157,7 +335561,54 @@ void Class_00642F60::sub_00642F60()
 }
 
 // [TODO] 0x00642FC0 sub_00642FC0 (113 B)
-// [TODO] 0x00643040 GroundObject::vfunc_17 (65 B)
+// ============================================================================
+// [VERIFIED] GroundObject::vfunc_17 (0x00643040, 65 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as GroundObject::vfunc_17 (0x00189420), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: xb
+// va: 0x00643040
+// what: Ground object: when its on/off state changes, records the new state and runs the matching switch-on or switch-off step.
+// how: lifted from the Xbox machine code by c2scope's il2c_lift (cl 13.10.3052); calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+struct il2c_gm0 { int m(); };
+typedef int (il2c_gm0::*il2c_gp0)();
+
+struct C_00442d80 { void sub_00442D80(unsigned int); };
+struct C_00673c00 { void sub_00673C00(); };
+struct C_00642F00 { int sub_00642F00(); };
+struct C_00642f60 { int sub_00642F60(); };
+
+extern "C" void __fastcall sub_00643040(char* self, int edx_unused, int a4)
+{
+    int t1003;
+    int t1004;
+    int t1005;
+    int t1008;
+    int t1009;
+    int t1013;
+    int t1017;
+    t1003 = (int)((int)(self));
+    t1004 = (int)(*(int*)((char*)(t1003)));
+    t1005 = (int)(((il2c_gm0*)((int)(self)))->*(*(il2c_gp0*)&(*(int*)((char*)(t1004) + 184))))();
+    t1008 = (int)((int)(a4));
+    if ((unsigned char)(t1005) != (unsigned char)(t1008)) {
+        t1009 = (int)(t1003);
+        ((C_00442d80*)(t1009))->sub_00442D80((unsigned int)(t1008));
+        t1013 = (int)(*(int*)((char*)(t1003) + 176));
+        ((C_00673c00*)(t1013))->sub_00673C00();
+        t1017 = (int)(t1003);
+        if ((unsigned char)(t1008) != (unsigned char)0) {
+            ((C_00642F00*)(t1017))->sub_00642F00();
+            return;
+        }
+        t1005 = (int)((C_00642f60*)(t1017))->sub_00642F60();
+    }
+    return;
+}
+
 // ============================================================================
 // [VERIFIED] GroundObject::vfunc_01 (0x00643090, 30 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -327435,7 +335886,66 @@ Param* Param::vfunc_03(int a1)
 
 }
 
-// [TODO] 0x00643410 UpperBodyAnimStateCondition::vfunc_09 (51 B)
+// ============================================================================
+// [VERIFIED] UpperBodyAnimStateCondition::vfunc_09 (0x00643410, 51 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as Condition::vfunc_09 (Proto 0x001F7770), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: proto
+// va: 0x00643410
+// what: Passes the condition and a value to each of its child objects in turn; always returns true.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052); calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+struct il2c_gm0 { int m(unsigned int); };
+typedef int (il2c_gm0::*il2c_gp0)(unsigned int);
+struct il2c_vc1 {
+    virtual void s0();
+    virtual void s1();
+    virtual void s2(int, int);
+};
+struct il2c_vc2 {
+    virtual void s0();
+    virtual void s1();
+    virtual void s2();
+    virtual void s3();
+    virtual void s4();
+    virtual void s5();
+    virtual void s6();
+    virtual void s7();
+    virtual int s8(int);
+};
+
+
+extern "C" bool __fastcall sub_00643410(char* self, int edx_unused, int a4)
+{
+    int t1003;
+    int t1004;
+    int t1005;
+    int t1006;
+    int t1010;
+    int t1012;
+    int t1017;
+    bool t1022;
+    t1003 = (int)((int)(self));
+    t1004 = (int)(*(int*)((char*)(t1003)));
+    t1005 = (int)((int)0);
+    t1006 = (int)(((il2c_gm0*)((int)(self)))->*(*(il2c_gp0*)&(*(int*)((char*)(t1004) + 32))))((unsigned int)(t1005));
+    if (t1006 != (int)0) {
+        t1010 = (int)((int)(a4));
+        do {
+            t1012 = (int)(t1006);
+            ((il2c_vc1*)(t1012))->s2((int)(t1003), (int)(t1010));
+            t1005 = (int)(t1005 + (int)1);
+            t1017 = (int)(t1003);
+            t1006 = (int)((il2c_vc2*)(t1017))->s8((int)(t1005));
+        } while (t1006 != (int)0);
+    }
+    t1022 = true;
+    return (bool)(t1022);
+}
+
 // ============================================================================
 // [VERIFIED] UpperBodyAnimStateCondition::vfunc_10 (0x00643450, 65 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -327492,7 +336002,107 @@ bool UpperBodyAnimStateCondition::vfunc_10(int a1)
 }
 
 // [TODO] 0x006434A0 fight::Param::vfunc_11 (175 B)
-// [TODO] 0x00643550 UpperBodyAnimStateCondition::vfunc_12 (79 B)
+// ============================================================================
+// [VERIFIED] UpperBodyAnimStateCondition::vfunc_12 (0x00643550, 79 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as Condition::vfunc_12 (Proto 0x001F78B0), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: proto
+// va: 0x00643550
+// what: Runs a setup call, passes the value to each child condition and runs a finishing call, bracketed by two calls on the given object.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052); calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+struct il2c_gm0 { void m(unsigned int); };
+typedef void (il2c_gm0::*il2c_gp0)(unsigned int);
+struct il2c_vc1 {
+    virtual void s0();
+    virtual void s1();
+    virtual void s2();
+    virtual void s3();
+    virtual void s4();
+    virtual void s5();
+    virtual void s6();
+    virtual void s7();
+    virtual int s8(int);
+};
+struct il2c_vc2 {
+    virtual void s0();
+    virtual void s1();
+    virtual void s2();
+    virtual void s3();
+    virtual void s4(int, int);
+};
+struct il2c_vc3 {
+    virtual void s0();
+    virtual void s1();
+    virtual void s2();
+    virtual void s3();
+    virtual void s4();
+    virtual void s5();
+    virtual void s6();
+    virtual void s7();
+    virtual int s8(int);
+};
+struct il2c_vc4 {
+    virtual void s0();
+    virtual void s1();
+    virtual void s2();
+    virtual void s3();
+    virtual void s4();
+    virtual void s5();
+    virtual void s6();
+    virtual void s7();
+    virtual void s8();
+    virtual void s9();
+    virtual void s10();
+    virtual void s11();
+    virtual void s12();
+    virtual void s13();
+    virtual void s14(int);
+};
+
+struct C_00646620 { int sub_00646620(); };
+
+extern "C" void __fastcall sub_00643550(char* self, int edx_unused, int a4)
+{
+    int t1001;
+    int t1005;
+    int t1006;
+    int t1010;
+    int t1015;
+    int t1016;
+    int t1017;
+    int t1021;
+    int t1026;
+    int t1030;
+    int t1034;
+    t1001 = (int)((int)(a4));
+    t1005 = (int)((int)(self));
+    t1006 = (int)(*(int*)((char*)(t1005)));
+    (((il2c_gm0*)((int)(self)))->*(*(il2c_gp0*)&(*(int*)((char*)(t1006) + 52))))((unsigned int)(t1001));
+    t1010 = (int)(t1001);
+    ((C_00646620*)(t1010))->sub_00646620();
+    t1015 = (int)((int)0);
+    t1016 = (int)(t1005);
+    t1017 = (int)((il2c_vc1*)(t1016))->s8((int)(t1015));
+    if (t1017 != (int)0) {
+        do {
+            t1021 = (int)(t1017);
+            ((il2c_vc2*)(t1021))->s4((int)(t1005), (int)(t1001));
+            t1015 = (int)(t1015 + (int)1);
+            t1026 = (int)(t1005);
+            t1017 = (int)((il2c_vc3*)(t1026))->s8((int)(t1015));
+        } while (t1017 != (int)0);
+    }
+    t1030 = (int)(t1005);
+    ((il2c_vc4*)(t1030))->s14((int)(t1001));
+    t1034 = (int)(t1001);
+    ((C_00646620*)(t1034))->sub_00646620();
+    return;
+}
+
 // ============================================================================
 // [VERIFIED] sub_006435A0 (0x006435A0, 11 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -327858,7 +336468,40 @@ Class_006438E0* Class_006438E0::sub_006438E0(int a1)
     return this;
 }
 
-// [TODO] 0x00643900 fight::ParamName<Animation360Track>::vfunc_05 (36 B)
+// ============================================================================
+// [VERIFIED] fight::ParamName<Animation360Track>::vfunc_05 (0x00643900, 36 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as fight::ParamName<Animation360Track>::vfunc_05 (Proto 0x001FC510), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: proto
+// va: 0x00643900
+// what: Looks up an entry for the given key and, if found, sets the given value on it; returns whether it was found.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+struct VObject {
+    virtual void Unk_00();
+    virtual void Unk_01();
+    virtual void Unk_02();
+    virtual void Unk_03();
+    virtual void Unk_04();
+    virtual void Unk_05();
+    virtual int Unk_06(int);
+};
+
+struct C_006683C0 { int sub_006683C0(unsigned int); };
+
+extern "C" bool __fastcall sub_00643900(char* value, int unused, int value2, int value3)
+{
+    int ptr = ((VObject*)(int)value)->Unk_06(value2);
+    if (ptr == 0) {
+        return (bool)false;
+    }
+    ((C_006683C0*)ptr)->sub_006683C0((unsigned int)value3);
+    return (bool)true;
+}
+
 // ============================================================================
 // [VERIFIED] sub_00643930 (0x00643930, 18 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -328241,8 +336884,86 @@ bool Class_00643EC0::sub_00643EC0()
     return true;
 }
 
-// [TODO] 0x00643EF0 fight::Node::vfunc_07 (42 B)
-// [TODO] 0x00643F20 fight::Node::vfunc_10 (46 B)
+// ============================================================================
+// [VERIFIED] fight::Node::vfunc_07 (0x00643EF0, 42 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as fight::Node::vfunc_07 (Proto 0x001F8B90), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: proto
+// va: 0x00643EF0
+// what: Calls a method on each of the fight node's children, then runs the branch's base version.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+struct VObject {
+    virtual void Unk_00();
+    virtual void Unk_01();
+    virtual void Unk_02();
+    virtual void Unk_03();
+    virtual void Unk_04();
+    virtual void Unk_05();
+    virtual void Unk_06();
+    virtual void Unk_07();
+    virtual void Unk_08();
+    virtual void Unk_09();
+    virtual void Unk_0A();
+    virtual void Unk_0B();
+    virtual void Unk_0C();
+    virtual void Unk_0D();
+    virtual void Unk_0E();
+    virtual void Unk_0F();
+};
+
+struct C_006454f0 { void sub_006454F0(); };
+
+extern "C" void __fastcall sub_00643EF0(char* value, int unused)
+{
+    int value2 = *(int*)((char*)(int)value + 0x2c);
+    int index = 0;
+    if (value2 > 0) {
+        do {
+            ((VObject*)*(int*)((char*)*(int*)((char*)(int)value + 0x30) + index * 4))->Unk_0F();
+            ++index;
+        } while (index < value2);
+    }
+    ((C_006454f0*)(int)value)->sub_006454F0();
+    return;
+}
+
+// ============================================================================
+// [VERIFIED] fight::Node::vfunc_10 (0x00643F20, 46 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as fight::Node::vfunc_10 (Proto 0x001F8BC0), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: proto
+// va: 0x00643F20
+// what: Releases each of the fight node's children in reverse order, empties the list, then runs the branch's base version.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+struct VObject {
+    virtual void Unk_00();
+    virtual void Unk_01();
+};
+
+struct C_00645520 { void sub_00645520(); };
+
+extern "C" void __fastcall sub_00643F20(char* value, int unused)
+{
+    int count = *(int*)((char*)(int)value + 0x2c) - 1;
+    if (count >= 0) {
+        do {
+            ((VObject*)*(int*)((char*)*(int*)((char*)(int)value + 0x30) + count * 4))->Unk_01();
+            --count;
+        } while (count >= 0);
+    }
+    *(int*)((char*)(int)value + 0x2c) = 0;
+    ((C_00645520*)(int)value)->sub_00645520();
+    return;
+}
+
 // ============================================================================
 // [VERIFIED] fight::Node::vfunc_08 (0x00643F50, 58 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -328394,7 +337115,92 @@ bool Node::vfunc_09()
 }
 
 // [TODO] 0x00643FC0 fight::Node::vfunc_11 (84 B)
-// [TODO] 0x00644020 fight::Node::vfunc_12 (95 B)
+// ============================================================================
+// [VERIFIED] fight::Node::vfunc_12 (0x00644020, 95 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as fight::Node::vfunc_12 (Proto 0x001F8CC0), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: proto
+// va: 0x00644020
+// what: Checks the given value against the fight node and each of its children, setting an output flag to false when a child fails.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052); calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+struct il2c_vc0 {
+    virtual void s0();
+    virtual void s1();
+    virtual void s2();
+    virtual void s3();
+    virtual void s4();
+    virtual void s5();
+    virtual void s6();
+    virtual void s7();
+    virtual void s8();
+    virtual void s9();
+    virtual void s10();
+    virtual void s11();
+    virtual void s12();
+    virtual void s13();
+    virtual void s14();
+    virtual void s15();
+    virtual void s16();
+    virtual void s17();
+    virtual void s18();
+    virtual void s19();
+    virtual void s20();
+    virtual void s21();
+    virtual int s22(int);
+};
+
+struct C_006454d0 { int sub_006454D0(unsigned int); };
+
+extern "C" bool __fastcall sub_00644020(char* self, int edx_unused, int a4, int a8)
+{
+    int t1001;
+    int t1003;
+    int t1006;
+    int t1007;
+    int t1010;
+    int t1012;
+    int t1013;
+    int t1014;
+    int t1018;
+    bool t1022;
+    bool t1027;
+    bool t1031;
+    t1001 = (int)((int)(a4));
+    t1003 = (int)((int)(a8));
+    t1006 = (int)((int)(self));
+    *(unsigned char*)((char*)(t1003)) = (unsigned char)((int)1);
+    t1007 = (int)((C_006454d0*)((int)(self)))->sub_006454D0((unsigned int)(t1001));
+    if ((unsigned char)(t1007) != (unsigned char)0) {
+        t1010 = (int)(*(int*)((char*)(t1006) + 44));
+        t1012 = (int)((int)0);
+        if (t1010 > (int)0) {
+            for (;;) {
+                t1013 = (int)(*(int*)((char*)(t1006) + 48));
+                t1014 = (int)(*(int*)((char*)(t1013) + (t1012)*4));
+                if (t1014 != (int)0 && (t1010 = (int)((il2c_vc0*)(t1014))->s22((int)(t1001)), (unsigned char)(t1010) == (unsigned char)0)) {
+                    break;
+                }
+                t1018 = (int)(*(int*)((char*)(t1006) + 44));
+                t1012 = (int)(t1012 + (int)1);
+                if (t1012 >= t1018) {
+                    t1022 = true;
+                    return (bool)(t1022);
+                    break;
+                }
+            }
+            *(unsigned char*)((char*)(t1003)) = (unsigned char)((int)0);
+        }
+        t1027 = true;
+        return (bool)(t1027);
+    }
+    t1031 = false;
+    return (bool)(t1031);
+}
+
 // [TODO] 0x00644080 sub_00644080 (107 B)
 // [TODO] 0x006440F0 sub_006440F0 (171 B)
 // [TODO] 0x006441A0 sub_006441A0 (138 B)
@@ -328784,7 +337590,56 @@ bool Class_00644BF0::sub_00644BF0(int a1, int a2)
     return true;
 }
 
-// [TODO] 0x00644C70 sub_00644C70 (73 B)
+// ============================================================================
+// [VERIFIED] sub_00644C70 (0x00644C70, 73 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_001F7B80 (Proto 0x001F7B80), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: proto
+// va: 0x00644C70
+// what: Releases both objects in each of the list's entry pairs in reverse order and empties the list; returns true.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+struct VObject {
+    virtual void Unk_00();
+    virtual int Unk_01();
+};
+struct VObject2 {
+    virtual void Unk_00();
+    virtual int Unk_01();
+};
+
+extern "C" bool __fastcall sub_00644C70(char* value, int unused)
+{
+    int cursor;
+    int count;
+    int ptr;
+    int ptr2;
+    int value2 = *(int*)((char*)(int)value + 0x20) - 1;
+    if (value2 >= 0) {
+        cursor = (int)value + (value2 << 3) + 36;
+        count = value2 + 1;
+        do {
+            ptr = *(int*)((char*)cursor + 4);
+            if (ptr != 0) {
+                value2 = ((VObject*)ptr)->Unk_01();
+                *(int*)((char*)cursor + 4) = 0;
+            }
+            ptr2 = *(int*)cursor;
+            if (ptr2 != 0) {
+                value2 = ((VObject2*)ptr2)->Unk_01();
+                *(int*)cursor = 0;
+            }
+            cursor -= 8;
+            --count;
+        } while (count != 0);
+    }
+    *(int*)((char*)(int)value + 0x20) = 0;
+    return (bool)true;
+}
+
 // ============================================================================
 // [VERIFIED] sub_00644CC0 (0x00644CC0, 56 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -328856,10 +337711,60 @@ void Class_00644CC0::sub_00644CC0(int a1, int a2)
 // [TODO] 0x00644ED0 sub_00644ED0 (128 B)
 // [TODO] 0x00644F50 sub_00644F50 (10 B)
 // [TODO] 0x00644F60 sub_00644F60 (93 B)
-// [TODO] 0x00644FC0 sub_00644FC0 (37 B)
+// ============================================================================
+// [VERIFIED] sub_00644FC0 (0x00644FC0, 37 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_001F7EA0 (Proto 0x001F7EA0), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: proto
+// va: 0x00644FC0
+// what: Returns true when any of the list's 20-byte entries has a non-zero value.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+extern "C" bool __fastcall sub_00644FC0(char* value, int unused)
+{
+    int cursor;
+    int value2 = *(int*)(int)value;
+    int index = 0;
+    if (value2 > 0) {
+        cursor = *(int*)((char*)(int)value + 8) + 8;
+        do {
+            if (*(int*)cursor != 0) {
+                return (bool)true;
+            }
+            ++index;
+            cursor += 20;
+        } while (index < value2);
+    }
+    return (bool)false;
+}
+
 // [TODO] 0x00644FF0 sub_00644FF0 (138 B)
 // [TODO] 0x00645080 sub_00645080 (92 B)
-// [TODO] 0x006450E0 sub_006450E0 (30 B)
+// ============================================================================
+// [VERIFIED] sub_006450E0 (0x006450E0, 30 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_001F7FC0 (Proto 0x001F7FC0), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: proto
+// va: 0x006450E0
+// what: Returns the value of the list entry at the given index, or zero when the index is out of range.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+extern "C" int __fastcall sub_006450E0(char* value, int unused, int value2)
+{
+    if (value2 >= 0) {
+        if (value2 < *(int*)(int)value) {
+            return *(int*)((char*)*(int*)((char*)(int)value + 8) + (value2 + (value2 << 2)) * 4 + 8);
+        }
+    }
+    return 0;
+}
+
 // [TODO] 0x00645100 sub_00645100 (24 B)
 // ============================================================================
 // [VERIFIED] sub_00645120 (0x00645120, 65 B)
@@ -329400,7 +338305,100 @@ bool Branch::vfunc_09()
 
 }
 
-// [TODO] 0x00645610 sub_00645610 (168 B)
+// ============================================================================
+// [VERIFIED] sub_00645610 (0x00645610, 168 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_001F8510 (Proto 0x001F8510), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: proto
+// va: 0x00645610
+// what: Finds a node by a separated path, matching the first part to this node's hashed name and searching its children for the rest.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052); calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+#include <string.h>
+extern "C" unsigned char DAT_007EB9C0[];
+struct C_00645610 { int sub_00645610(unsigned int); };
+extern "C" int __cdecl sub_006683B0(...);
+
+extern "C" int __fastcall sub_00645610(char* self, int edx_unused, int a4)
+{
+    int t1000;
+    int t1004;
+    int t1006;
+    unsigned char t1007;
+    unsigned char t1009;
+    int t1010;
+    int t1011;
+    int t1012;
+    int t1013;
+    int t1014;
+    int t1017;
+    int v_l64[16];
+    int t1026;
+    int t10;
+    int t1027;
+    int t1030;
+    int t1033;
+    int t1036;
+    int t1037;
+    int t1038;
+    int t1039;
+    int t1040;
+    t1000 = (int)((int)(*(int*)DAT_007EB9C0));
+    t1004 = (int)((int)(a4));
+    t1006 = (int)((int)(self));
+    t1007 = (unsigned char)(*(unsigned char*)((char*)(t1000)));
+    if ((unsigned char)*(unsigned char*)((char*)(t1004)) == t1007) {
+        do {
+            *(unsigned char*)&(t1000) = (unsigned char)(*(unsigned char*)((char*)(t1004) + 1));
+            t1004 = (int)(t1004 + (int)1);
+        } while ((unsigned char)(t1000) == t1007);
+    }
+    t1009 = (unsigned char)(*(unsigned char*)((char*)(t1004)));
+    t1010 = (int)(t1004);
+    if (t1009 != (unsigned char)0) {
+        while (t1009 != t1007 && (t1009 = (unsigned char)(*(unsigned char*)((char*)(t1010) + 1)), t1010 = (int)(t1010 + (int)1), t1009 != (unsigned char)0)) {
+        }
+    }
+    t1011 = (int)(t1010);
+    t1012 = (int)(t1011 - t1004);
+    t1013 = (int)((int)0);
+    if (t1012 > (int)0) {
+        t1014 = (int)(t1012);
+        t1017 = (int)((int)&v_l64);
+        memcpy((void*)(t1017), (const void*)(t1004), (unsigned int)(t1014));
+        t1013 = (int)(t1012);
+    }
+    t1026 = (int)((int)&v_l64);
+    t10 = (int)((int)&v_l64);
+    *(unsigned char*)((char*)(t10) + t1013) = (unsigned char)((int)0);
+    t1027 = (int)sub_006683B0((unsigned int)(t1026));
+    t1030 = (int)(*(int*)((char*)(t1006) + 8));
+    if (t1027 == t1030) {
+        if ((unsigned char)*(unsigned char*)((char*)(t1010)) == (unsigned char)0) {
+            t1033 = (int)(t1006);
+            return (int)(t1033);
+        }
+        t1036 = (int)(*(int*)((char*)(t1006) + 32));
+        t1037 = (int)((int)0);
+        if (t1036 > (int)0) {
+            do {
+                t1038 = (int)(*(int*)((char*)(t1006) + 36));
+                t1039 = (int)(*(int*)((char*)(t1038) + (t1037)*4));
+                t1040 = (int)((C_00645610*)(t1039))->sub_00645610((unsigned int)(t1010));
+                if (t1040 != (int)0) {
+                    return (int)(t1040);
+                }
+                t1037 = (int)(t1037 + (int)1);
+            } while (t1037 < t1036);
+        }
+    }
+    t1040 = (int)((int)0);
+    return (int)(t1040);
+}
+
 // [TODO] 0x006456C0 sub_006456C0 (284 B)
 // ============================================================================
 // [VERIFIED] sub_006457E0 (0x006457E0, 52 B)
@@ -329447,7 +338445,51 @@ void Class_006457E0::sub_006457E0()
 
 // [TODO] 0x00645820 sub_00645820 (86 B)
 // [TODO] 0x00645880 sub_00645880 (176 B)
-// [TODO] 0x00645930 sub_00645930 (102 B)
+// ============================================================================
+// [VERIFIED] sub_00645930 (0x00645930, 102 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_001F8780 (Proto 0x001F8780), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: proto
+// va: 0x00645930
+// what: Adds an object to the list unless one with the same id is already there, optionally making this its owner; returns its index or -1.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+struct C_006441a0 { int sub_006441A0(unsigned int, unsigned int); };
+
+extern "C" int __fastcall sub_00645930(char* value, int unused, int value2, int obj, int value3)
+{
+    int cursor;
+    if (obj == 0) {
+        return -1;
+    }
+    int value4 = *(int*)((char*)(int)value + 0x20);
+    int value5 = *(int*)((char*)obj + 8);
+    int index = 0;
+    if (value4 > 0) {
+        cursor = *(int*)((char*)(int)value + 0x24);
+        do {
+            if (*(int*)((char*)*(int*)cursor + 8) == value5) {
+                if (index < 0) {
+                    break;
+                }
+                return index | -1;
+            }
+            ++index;
+            cursor += 4;
+        } while (index < value4);
+    }
+    int result = (int)((C_006441a0*)((int)value + 28))->sub_006441A0((unsigned int)value2, (unsigned int)obj);
+    if (result >= 0) {
+        if ((unsigned char)value3 == 0) {
+            *(int*)((char*)obj + 0xc) = (int)value;
+        }
+    }
+    return result;
+}
+
 // [TODO] 0x006459A0 sub_006459A0 (22 B)
 // [TODO] 0x006459C0 sub_006459C0 (92 B)
 // [TODO] 0x00645A20 sub_00645A20 (727 B)
@@ -330247,7 +339289,56 @@ Bank* Bank::vfunc_03(int a1)
 
 }
 
-// [TODO] 0x006482F0 fight::Bank::vfunc_11 (66 B)
+// ============================================================================
+// [VERIFIED] fight::Bank::vfunc_11 (0x006482F0, 66 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as fight::Bank::vfunc_11 (Proto 0x001FB680), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: proto
+// va: 0x006482F0
+// what: When the fight bank accepts the given value, asks each of its entries and returns the first non-zero answer.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+struct VObject {
+    virtual void Unk_00();
+    virtual void Unk_01();
+    virtual void Unk_02();
+    virtual void Unk_03();
+    virtual void Unk_04();
+    virtual void Unk_05();
+    virtual void Unk_06();
+    virtual void Unk_07();
+    virtual void Unk_08();
+    virtual void Unk_09();
+    virtual void Unk_0A();
+    virtual int Unk_0B(int);
+};
+
+struct C_006454d0 { int sub_006454D0(unsigned int); };
+
+extern "C" int __fastcall sub_006482F0(char* value, int unused, int value2)
+{
+    int result;
+    if ((unsigned char)(int)((C_006454d0*)(int)value)->sub_006454D0((unsigned int)value2) == 0) {
+        return 0;
+    }
+    int value3 = *(int*)((char*)(int)value + 0x20);
+    int index = 0;
+    if (value3 > 0) {
+        do {
+            result = ((VObject*)*(int*)((char*)*(int*)((char*)(int)value + 0x24) + index * 4))->Unk_0B(value2);
+            if (result != 0) {
+                return result;
+            }
+            ++index;
+        } while (index < value3);
+    }
+    result = 0;
+    return result;
+}
+
 // [TODO] 0x00648340 fight::Bank::vfunc_12 (92 B)
 // [TODO] 0x006483A0 fight::Bank::vfunc_13 (260 B)
 // ============================================================================
@@ -349428,7 +358519,35 @@ pure3d::d3dContext_Matrix* pure3d::d3dContext::sub_0065A190()
 
 // [TODO] 0x0065A1C0 pure3d::d3dContext::vfunc_99 (259 B)
 // [TODO] 0x0065A2D0 sub_0065A2D0 (93 B)
-// [TODO] 0x0065A330 sub_0065A330 (183 B)
+// ============================================================================
+// [VERIFIED] sub_0065A330 (0x0065A330, 183 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_00262960 (Proto 0x00262960), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: proto
+// va: 0x0065A330
+// what: Copies eight 124-byte entries and two trailing values from another object of the same kind into this one.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+#include <string.h>
+
+extern "C" int __fastcall sub_0065A330(char* value, int unused, int obj)
+{
+    memcpy((void*)((int)value + 4), (void*)(obj + 4), (unsigned int)124);
+    memcpy((void*)((int)value + 128), (void*)(obj + 128), (unsigned int)124);
+    memcpy((void*)((int)value + 252), (void*)(obj + 252), (unsigned int)124);
+    memcpy((void*)((int)value + 376), (void*)(obj + 376), (unsigned int)124);
+    memcpy((void*)((int)value + 500), (void*)(obj + 500), (unsigned int)124);
+    memcpy((void*)((int)value + 624), (void*)(obj + 624), (unsigned int)124);
+    memcpy((void*)((int)value + 748), (void*)(obj + 748), (unsigned int)124);
+    memcpy((void*)((int)value + 872), (void*)(obj + 872), (unsigned int)124);
+    *(int*)((char*)(int)value + 0x3e4) = *(int*)((char*)obj + 0x3e4);
+    *(int*)((char*)(int)value + 0x3e8) = *(int*)((char*)obj + 0x3e8);
+    return (int)value;
+}
+
 // ============================================================================
 // [VERIFIED] pure3d::pddiMatrixStack::vfunc_00 (0x0065A3F0, 30 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -352081,7 +361200,39 @@ void* d3dSimpleCBVLitShader::vfunc_04()
 
 }
 
-// [TODO] 0x0065F8E0 sub_0065F8E0 (44 B)
+// ============================================================================
+// [VERIFIED] sub_0065F8E0 (0x0065F8E0, 44 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_002877E0 (Proto 0x002877E0), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: proto
+// va: 0x0065F8E0
+// what: Replaces the reference-counted object held at +0x90 with the given one, adjusting both reference counts.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+struct VObject {
+    virtual int Unk_00();
+};
+struct VObject2 {
+    virtual void Unk_00();
+    virtual int Unk_01();
+};
+
+extern "C" void __fastcall sub_0065F8E0(char* value, int unused, int obj)
+{
+    if (obj != 0) {
+        ((VObject*)obj)->Unk_00();
+    }
+    int ptr = *(int*)((char*)(int)value + 0x90);
+    if (ptr != 0) {
+        ((VObject2*)ptr)->Unk_01();
+    }
+    *(int*)((char*)(int)value + 0x90) = obj;
+    return;
+}
+
 // [TODO] 0x0065F910 sub_0065F910 (1058 B)
 // [TODO] 0x0065FD40 sub_0065FD40 (10 B)
 // [TODO] 0x0065FD50 sub_0065FD50 (159 B)
@@ -357504,7 +366655,75 @@ void CharacterAnimationLayer::vfunc_07()
 }
 
 // [TODO] 0x0066BE80 pure3d::CharacterAnimationLayer::vfunc_08 (48 B)
-// [TODO] 0x0066BEB0 pure3d::CharacterAnimationLayer::vfunc_09 (35 B)
+// ============================================================================
+// [VERIFIED] pure3d::CharacterAnimationLayer::vfunc_09 (0x0066BEB0, 35 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as pure3d::CharacterAnimationLayer::vfunc_08 (Proto 0x00241360), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: proto
+// va: 0x0066BEB0
+// what: Writes the animation layer's current state and frame, read from its frame controller, to two outputs.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+struct VObject {
+    virtual void Unk_00();
+    virtual void Unk_01();
+    virtual void Unk_02();
+    virtual void Unk_03();
+    virtual void Unk_04();
+    virtual void Unk_05();
+    virtual void Unk_06();
+    virtual void Unk_07();
+    virtual void Unk_08();
+    virtual void Unk_09();
+    virtual void Unk_0A();
+    virtual void Unk_0B();
+    virtual void Unk_0C();
+    virtual void Unk_0D();
+    virtual void Unk_0E();
+    virtual void Unk_0F();
+    virtual void Unk_10();
+    virtual void Unk_11();
+    virtual void Unk_12();
+    virtual void Unk_13();
+    virtual void Unk_14();
+    virtual void Unk_15();
+    virtual void Unk_16();
+    virtual void Unk_17();
+    virtual void Unk_18();
+    virtual void Unk_19();
+    virtual void Unk_1A();
+    virtual int Unk_1B();
+};
+struct VObject2 {
+    virtual void Unk_00();
+    virtual void Unk_01();
+    virtual void Unk_02();
+    virtual void Unk_03();
+    virtual void Unk_04();
+    virtual void Unk_05();
+    virtual void Unk_06();
+    virtual void Unk_07();
+    virtual void Unk_08();
+    virtual void Unk_09();
+    virtual void Unk_0A();
+    virtual void Unk_0B();
+    virtual void Unk_0C();
+    virtual void Unk_0D();
+    virtual void Unk_0E();
+    virtual double Unk_0F();
+};
+
+extern "C" int __fastcall sub_0066BEB0(char* value, int unused, int obj, int obj2)
+{
+    int ptr = (int)value + 40;
+    *(int*)obj = ((VObject*)ptr)->Unk_1B();
+    *(float*)obj2 = (float)((VObject2*)ptr)->Unk_0F();
+    return obj2;
+}
+
 // [TODO] 0x0066BEE0 sub_0066BEE0 (39 B)
 // ============================================================================
 // [VERIFIED] pure3d::d3dTexture::vfunc_18 (0x0066BF10, 13 B)
@@ -358027,12 +367246,108 @@ void CharacterPoseAnimationController::vfunc_14(int a1)
 }
 
 // [TODO] 0x0066D550 sub_0066D550 (376 B)
-// [TODO] 0x0066D6D0 sub_0066D6D0 (78 B)
+// ============================================================================
+// [VERIFIED] sub_0066D6D0 (0x0066D6D0, 78 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_00242AF0 (Proto 0x00242AF0), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: proto
+// va: 0x0066D6D0
+// what: Sets the object's blend weight, clamped to between 0 and 1.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+extern "C" float DAT_0072F994;
+extern "C" float DAT_00763FFC;
+
+extern "C" void __fastcall sub_0066D6D0(char* value, int unused, float x)
+{
+    if (x >= DAT_0072F994) {
+        if (x <= DAT_00763FFC) {
+            *(float*)((char*)(int)value + 0xac) = x;
+            return;
+        }
+    }
+    if (x > DAT_00763FFC) {
+        *(int*)((char*)(int)value + 0xac) = 1065353216;
+        return;
+    }
+    *(int*)((char*)(int)value + 0xac) = 0;
+    return;
+}
+
 // [TODO] 0x0066D720 pure3d::CharacterPoseAnimationController::vfunc_30 (81 B)
 // [TODO] 0x0066D780 pure3d::CharacterPoseAnimationController::vfunc_31 (939 B)
 // [TODO] 0x0066DB30 pure3d::PoseAnimationController::vfunc_26 (42 B)
 // [TODO] 0x0066DB60 sub_0066DB60 (131 B)
-// [TODO] 0x0066DBF0 pure3d::PoseAnimationController::vfunc_29 (33 B)
+// ============================================================================
+// [VERIFIED] pure3d::PoseAnimationController::vfunc_29 (0x0066DBF0, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as pure3d::PoseAnimationController::vfunc_29 (Proto 0x00242FE0), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: proto
+// va: 0x0066DBF0
+// what: Reads the controller's frame at its current time and applies it to the pose.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052); calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+struct il2c_gm0 { double m(unsigned int); };
+typedef double (il2c_gm0::*il2c_gp0)(unsigned int);
+struct il2c_vc1 {
+    virtual void s0();
+    virtual void s1();
+    virtual void s2();
+    virtual void s3();
+    virtual void s4();
+    virtual void s5();
+    virtual void s6();
+    virtual void s7();
+    virtual void s8();
+    virtual void s9();
+    virtual void s10();
+    virtual void s11();
+    virtual void s12();
+    virtual void s13();
+    virtual void s14();
+    virtual void s15();
+    virtual void s16();
+    virtual void s17();
+    virtual void s18();
+    virtual void s19();
+    virtual void s20();
+    virtual void s21();
+    virtual void s22();
+    virtual void s23();
+    virtual void s24();
+    virtual void s25();
+    virtual void s26();
+    virtual int s27(float);
+};
+
+struct C_0066D270 { int sub_0066D270(unsigned int); };
+
+extern "C" void __fastcall sub_0066DBF0(char* self, int edx_unused)
+{
+    int t1002;
+    int t1003;
+    int t1004;
+    double t3;
+    int t1009;
+    int t1010;
+    int t1013;
+    t1002 = (int)((int)(self));
+    t1003 = (int)(*(int*)((char*)(t1002) + 56));
+    t1004 = (int)(*(int*)((char*)(t1002)));
+    t3 = (double)(((il2c_gm0*)((int)(self)))->*(*(il2c_gp0*)&(*(int*)((char*)(t1004) + 60))))((unsigned int)(t1003));
+    t1009 = (int)(t1002);
+    t1010 = (int)((il2c_vc1*)(t1009))->s27((float)((t3)));
+    t1013 = (int)(t1002);
+    ((C_0066D270*)(t1013))->sub_0066D270((unsigned int)(t1010));
+    return;
+}
+
 // ============================================================================
 // [VERIFIED] pure3d::CharacterPoseAnimationController::vfunc_03 (0x0066DC20, 30 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -358648,7 +367963,28 @@ void* IntChannel::vfunc_02()
 
 }
 
-// [TODO] 0x0066F150 sub_0066F150 (40 B)
+// ============================================================================
+// [VERIFIED] sub_0066F150 (0x0066F150, 40 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_00243360 (Proto 0x00243360), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: proto
+// va: 0x0066F150
+// what: Writes the time and value of the given key of an animation channel to two outputs.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+extern "C" int __fastcall sub_0066F150(char* value, int unused, int value2, int obj, int obj2)
+{
+    int ptr = *(int*)((char*)(int)value + 0x14);
+    int value3 = value2;
+    value2 = *(short*)((char*)ptr + value3 * 2);
+    *(float*)obj = (float)value2;
+    *(int*)obj2 = *(int*)((char*)*(int*)((char*)(int)value + 0x18) + value3 * 4);
+    return obj2;
+}
+
 // [TODO] 0x0066F180 sub_0066F180 (229 B)
 // ============================================================================
 // [VERIFIED] pure3d::Float1Channel::vfunc_02 (0x0066F270, 6 B)
@@ -358735,7 +368071,31 @@ int VectorChannel::vfunc_02()
 }
 
 // [TODO] 0x0066F6E0 pure3d::VectorChannel::vfunc_05 (230 B)
-// [TODO] 0x0066F7D0 pure3d::Vector1DOFChannel::vfunc_03 (63 B)
+// ============================================================================
+// [VERIFIED] pure3d::Vector1DOFChannel::vfunc_03 (0x0066F7D0, 63 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as pure3d::Vector1DOFChannel::vfunc_03 (Proto 0x002439B0), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: proto
+// va: 0x0066F7D0
+// what: Writes the time of the given key of a one-axis vector channel, and the vector with that axis filled in, to two outputs.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+extern "C" int __fastcall sub_0066F7D0(char* value, int unused, int value2, int obj, int obj2)
+{
+    int ptr = *(int*)((char*)(int)value + 0x14);
+    int value3 = value2;
+    value2 = *(short*)((char*)ptr + value3 * 2);
+    *(float*)obj = (float)value2;
+    *(int*)obj2 = *(int*)((char*)(int)value + 0x1c);
+    *(int*)((char*)obj2 + 4) = *(int*)((char*)(int)value + 0x20);
+    *(int*)((char*)obj2 + 8) = *(int*)((char*)(int)value + 0x24);
+    *(int*)((char*)obj2 + *(int*)((char*)(int)value + 0x18) * 4) = *(int*)((char*)*(int*)((char*)(int)value + 0x28) + value3 * 4);
+    return obj2;
+}
+
 // [TODO] 0x0066F810 pure3d::Vector1DOFChannel::vfunc_04 (196 B)
 // [TODO] 0x0066F8E0 pure3d::Vector2DOFChannel::vfunc_03 (92 B)
 // [TODO] 0x0066F940 pure3d::Vector2DOFChannel::vfunc_04 (301 B)
@@ -358770,7 +368130,78 @@ void* RotationChannel::vfunc_02()
 
 }
 
-// [TODO] 0x0066FBB0 sub_0066FBB0 (192 B)
+// ============================================================================
+// [VERIFIED] sub_0066FBB0 (0x0066FBB0, 192 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_00243D90 (Proto 0x00243D90), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: proto
+// va: 0x0066FBB0
+// what: Combines a channel's values at two times into one result, going through the last key when the first time is later than the second.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+struct VObject {
+    virtual void Unk_00();
+    virtual void Unk_01();
+    virtual void Unk_02();
+    virtual void Unk_03();
+    virtual void Unk_04();
+    virtual void Unk_05(int, int);
+};
+struct VObject2 {
+    virtual void Unk_00();
+    virtual void Unk_01();
+    virtual void Unk_02();
+    virtual void Unk_03();
+    virtual void Unk_04();
+    virtual int Unk_05(int, int);
+};
+struct VObject3 {
+    virtual void Unk_00();
+    virtual void Unk_01();
+    virtual void Unk_02();
+    virtual void Unk_03();
+    virtual void Unk_04();
+    virtual void Unk_05(int, int);
+};
+struct VObject4 {
+    virtual void Unk_00();
+    virtual void Unk_01();
+    virtual void Unk_02();
+    virtual void Unk_03();
+    virtual void Unk_04();
+    virtual void Unk_05(float, int);
+};
+
+extern "C" int __cdecl sub_00662360(...);
+struct C_006626a0 { int sub_006626A0(unsigned int, unsigned int); };
+
+extern "C" void __fastcall sub_0066FBB0(char* value, int unused, float x, float x2, int obj)
+{
+    int v_l64[4];
+    int v_l80[4];
+    int v_l48[4];
+    int v_l32[4];
+    int v_l16[4];
+    ((VObject*)(int)value)->Unk_05(*(int*)&x, (int)&v_l64);
+    ((VObject2*)(int)value)->Unk_05(*(int*)&x2, (int)&v_l80);
+    if (x <= x2) {
+        ((C_006626a0*)obj)->sub_006626A0((unsigned int)(int)&v_l80, (unsigned int)(int)&v_l64);
+        return;
+    }
+    ((VObject3*)(int)value)->Unk_05(0, (int)&v_l48);
+    int value2 = *(int*)((char*)(int)value + 0x10);
+    int value3 = (int)&v_l32;
+    *(int*)&x = *(short*)((char*)*(int*)((char*)(int)value + 0x14) + value2 * 2 - 2);
+    ((VObject4*)(int)value)->Unk_05((float)*(int*)&x, value3);
+    ((C_006626a0*)(int)&v_l16)->sub_006626A0((unsigned int)(int)&v_l80, (unsigned int)(int)&v_l48);
+    ((C_006626a0*)obj)->sub_006626A0((unsigned int)(int)&v_l32, (unsigned int)(int)&v_l64);
+    sub_00662360((unsigned int)obj, (unsigned int)obj, (unsigned int)(int)&v_l16);
+    return;
+}
+
 // [TODO] 0x0066FC70 pure3d::QuaternionChannel::vfunc_03 (60 B)
 // [TODO] 0x0066FCB0 pure3d::QuaternionChannel::vfunc_05 (236 B)
 // ============================================================================
@@ -358918,7 +368349,52 @@ void* ColourChannel::vfunc_02()
 
 // [TODO] 0x0066FE60 sub_0066FE60 (345 B)
 // [TODO] 0x0066FFC0 sub_0066FFC0 (192 B)
-// [TODO] 0x00670080 pure3d::DefaultChannelHandler::vfunc_04 (69 B)
+// ============================================================================
+// [VERIFIED] pure3d::DefaultChannelHandler::vfunc_04 (0x00670080, 69 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as pure3d::DefaultChannelHandler::vfunc_04 (Proto 0x00244250), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: proto
+// va: 0x00670080
+// what: Returns true when the given chunk id is one of the animation channel types this handler reads.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+extern "C" bool __stdcall sub_00670080(int value)
+{
+    bool result;
+    switch ((unsigned int)(value + -1184000)) {
+      case 10:
+      case 11:
+      case 12:
+      case 13:
+      case 15:
+      case 16:
+        result = false;
+        return result;
+      case 0:
+      case 1:
+      case 2:
+      case 3:
+      case 4:
+      case 5:
+      case 6:
+      case 7:
+      case 8:
+      case 9:
+      case 14:
+      case 17:
+      case 18:
+      case 19:
+      case 20:
+        return (bool)true;
+      default:
+        result = false;
+        return result;
+    }
+}
+
 // [TODO] 0x006700D0 pure3d::DefaultChannelHandler::vfunc_06 (328 B)
 // [TODO] 0x00670220 sub_00670220 (63 B)
 // [TODO] 0x00670260 sub_00670260 (72 B)
@@ -359148,17 +368624,144 @@ ChannelLoader* ChannelLoader::vfunc_03(int a1)
 }
 
 // [TODO] 0x00671DB0 sub_00671DB0 (131 B)
-// [TODO] 0x00671E40 pure3d::CompressedQuaternionChannel<math::CompressedQuaternion8>::vfunc_03 (44 B)
-// [TODO] 0x00671E70 sub_00671E70 (89 B)
+// ============================================================================
+// [VERIFIED] pure3d::CompressedQuaternionChannel<math::CompressedQuaternion8>::vfunc_03 (0x00671E40, 44 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as pure3d::CompressedQuaternionChannel<math::CompressedQuaternion8>::vfunc_03 (Proto 0x00245FB0), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: proto
+// va: 0x00671E40
+// what: Writes the time of the given key of a compressed rotation channel and unpacks its rotation into the output.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+struct C_00671e70 { int sub_00671E70(unsigned int); };
+
+extern "C" void __fastcall sub_00671E40(char* value, int unused, int value2, int obj, int value3)
+{
+    int ptr = *(int*)((char*)(int)value + 0x14);
+    int value4 = value2;
+    value2 = *(short*)((char*)ptr + value4 * 2);
+    *(float*)obj = (float)value2;
+    ((C_00671e70*)(*(int*)((char*)(int)value + 0x18) + (value4 << 3)))->sub_00671E70((unsigned int)value3);
+    return;
+}
+
+// ============================================================================
+// [VERIFIED] sub_00671E70 (0x00671E70, 89 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_00245FE0 (Proto 0x00245FE0), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: proto
+// va: 0x00671E70
+// what: Unpacks a rotation stored as four 16-bit numbers into four floats.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+extern "C" float DAT_007F24EC;
+
+extern "C" int __fastcall sub_00671E70(char* value, int unused, int obj)
+{
+    int value2 = *(short*)(int)value;
+    int result = obj;
+    *(float*)result = value2 * DAT_007F24EC;
+    obj = *(short*)((char*)(int)value + 2);
+    *(float*)((char*)result + 4) = obj * DAT_007F24EC;
+    obj = *(short*)((char*)(int)value + 4);
+    *(float*)((char*)result + 8) = obj * DAT_007F24EC;
+    obj = *(short*)((char*)(int)value + 6);
+    *(float*)((char*)result + 0xc) = obj * DAT_007F24EC;
+    return result;
+}
+
 // [TODO] 0x00671ED0 pure3d::QuaternionChannel::vfunc_04 (42 B)
 // [TODO] 0x00671F00 pure3d::CompressedQuaternionChannel<math::CompressedQuaternion8>::vfunc_05 (233 B)
 // [TODO] 0x00671FF0 sub_00671FF0 (128 B)
-// [TODO] 0x00672070 pure3d::CompressedQuaternionChannel<math::CompressedQuaternion6>::vfunc_03 (47 B)
+// ============================================================================
+// [VERIFIED] pure3d::CompressedQuaternionChannel<math::CompressedQuaternion6>::vfunc_03 (0x00672070, 47 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as pure3d::CompressedQuaternionChannel<math::CompressedQuaternion6>::vfunc_03 (Proto 0x00246200), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: proto
+// va: 0x00672070
+// what: Writes the time of the given key of a 6-byte compressed rotation channel and unpacks its rotation into the output.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+struct C_006720A0 { int sub_006720A0(unsigned int); };
+
+extern "C" void __fastcall sub_00672070(char* value, int unused, int value2, int obj, int value3)
+{
+    int ptr = *(int*)((char*)(int)value + 0x14);
+    int value4 = value2;
+    value2 = *(short*)((char*)ptr + value4 * 2);
+    int value5 = value4 + (value4 << 1);
+    *(float*)obj = (float)value2;
+    ((C_006720A0*)(*(int*)((char*)(int)value + 0x18) + (value5 << 1)))->sub_006720A0((unsigned int)value3);
+    return;
+}
+
 // [TODO] 0x006720A0 sub_006720A0 (135 B)
 // [TODO] 0x00672130 pure3d::CompressedQuaternionChannel<math::CompressedQuaternion6>::vfunc_05 (245 B)
-// [TODO] 0x00672230 pure3d::QuaternionChannel::vfunc_06 (37 B)
+// ============================================================================
+// [VERIFIED] pure3d::QuaternionChannel::vfunc_06 (0x00672230, 37 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as pure3d::QuaternionChannel::vfunc_06 (Proto 0x00246830), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: proto
+// va: 0x00672230
+// what: Reads the rotation at the given time from the channel and turns it into a matrix.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+struct VObject {
+    virtual void Unk_00();
+    virtual void Unk_01();
+    virtual void Unk_02();
+    virtual void Unk_03();
+    virtual void Unk_04();
+    virtual void Unk_05(int, int);
+};
+
+struct C_006626e0 { int sub_006626E0(unsigned int); };
+
+extern "C" void __fastcall sub_00672230(char* value, int unused, int value2, int value3)
+{
+    int v_l16[4];
+    ((VObject*)(int)value)->Unk_05(value2, (int)&v_l16);
+    ((C_006626e0*)(int)&v_l16)->sub_006626E0((unsigned int)value3);
+    return;
+}
+
 // [TODO] 0x00672260 sub_00672260 (129 B)
-// [TODO] 0x006722F0 pure3d::CompressedQuaternionChannel<math::CompressedQuaternion4>::vfunc_03 (44 B)
+// ============================================================================
+// [VERIFIED] pure3d::CompressedQuaternionChannel<math::CompressedQuaternion4>::vfunc_03 (0x006722F0, 44 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as pure3d::CompressedQuaternionChannel<math::CompressedQuaternion4>::vfunc_03 (Proto 0x00246440), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: proto
+// va: 0x006722F0
+// what: Writes the time of the given key of a 4-byte compressed rotation channel and unpacks its rotation into the output.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+struct C_00672320 { int sub_00672320(unsigned int); };
+
+extern "C" void __fastcall sub_006722F0(char* value, int unused, int value2, int obj, int value3)
+{
+    int ptr = *(int*)((char*)(int)value + 0x14);
+    int value4 = value2;
+    value2 = *(short*)((char*)ptr + value4 * 2);
+    *(float*)obj = (float)value2;
+    ((C_00672320*)(*(int*)((char*)(int)value + 0x18) + (value4 << 2)))->sub_00672320((unsigned int)value3);
+    return;
+}
+
 // [TODO] 0x00672320 sub_00672320 (152 B)
 // [TODO] 0x006723C0 pure3d::CompressedQuaternionChannel<math::CompressedQuaternion4>::vfunc_05 (233 B)
 // [TODO] 0x006724B0 sub_006724B0 (124 B)
@@ -360588,7 +370191,34 @@ void Pure3dObject::vfunc_15()
 
 } }
 
-// [TODO] 0x00674E00 sub_00674E00 (67 B)
+// ============================================================================
+// [VERIFIED] sub_00674E00 (0x00674E00, 67 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_00207B20 (Proto 0x00207B20), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: proto
+// va: 0x00674E00
+// what: Builds a scaling matrix from three values, applies it to the object's transform and marks the transform changed.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+struct C_006608c0 { void sub_006608C0(); };
+struct C_00660cb0 { void sub_00660CB0(unsigned int, unsigned int, unsigned int); };
+struct C_006614d0 { int sub_006614D0(unsigned int, unsigned int); };
+
+extern "C" void __fastcall sub_00674E00(char* value, int unused, int value2, int value3, int value4)
+{
+    int v_l64[16];
+    ((C_006608c0*)(int)&v_l64)->sub_006608C0();
+    ((C_00660cb0*)(int)&v_l64)->sub_00660CB0((unsigned int)value2, (unsigned int)value3, (unsigned int)value4);
+    int value5 = (int)&v_l64;
+    int ptr = (int)value + 72;
+    ((C_006614d0*)ptr)->sub_006614D0((unsigned int)ptr, (unsigned int)value5);
+    *(unsigned char*)((char*)(int)value + 0x94) |= (unsigned char)8;
+    return;
+}
+
 // [TODO] 0x00674E50 sub_00674E50 (81 B)
 // [TODO] 0x00674EB0 sub_00674EB0 (81 B)
 // [TODO] 0x00674F10 pure3d::frontend::Pure3dObject::vfunc_17 (64 B)
@@ -362294,7 +371924,34 @@ void Class_0067CF20::sub_0067CF20()
 }
 
 // [TODO] 0x0067CF60 sub_0067CF60 (190 B)
-// [TODO] 0x0067D020 sub_0067D020 (87 B)
+// ============================================================================
+// [VERIFIED] sub_0067D020 (0x0067D020, 87 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_00210680 (Proto 0x00210680), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: proto
+// va: 0x0067D020
+// what: Draws or adds an item with the given settings while temporarily switching to the object's own heap.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+struct C_006dc350 { int sub_006DC350(); };
+extern "C" void __cdecl sub_006DC360(...);
+struct C_0067CA20 { void sub_0067CA20(unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int); };
+struct C_0067CF60 { int sub_0067CF60(unsigned int, unsigned int); };
+
+extern "C" int __fastcall sub_0067D020(char* value, int unused, int value2, int value3, int value4, int value5, int value6, int value7)
+{
+    int value8 = *(int*)((char*)(int)value + 0x10);
+    int value9 = (int)((C_006dc350*)(int)value)->sub_006DC350();
+    sub_006DC360((unsigned int)value8);
+    int value10 = (int)((C_0067CF60*)(int)value)->sub_0067CF60((unsigned int)value3, (unsigned int)value7);
+    ((C_0067CA20*)(int)value)->sub_0067CA20((unsigned int)value2, (unsigned int)value10, (unsigned int)value4, (unsigned int)value5, (unsigned int)value6, (unsigned int)value7);
+    sub_006DC360((unsigned int)value9);
+    return value2;
+}
+
 // [TODO] 0x0067D080 sub_0067D080 (266 B)
 // [TODO] 0x0067D190 sub_0067D190 (313 B)
 // [TODO] 0x0067D2D0 pure3d::prop::EffectQueue::vfunc_03 (75 B)
@@ -362501,7 +372158,34 @@ int ParticleSystem::vfunc_27()
 }
 
 // [TODO] 0x0067D960 pure3d::ParticleSystem::vfunc_29 (33 B)
-// [TODO] 0x0067D990 pure3d::ParticleSystem::vfunc_28 (31 B)
+// ============================================================================
+// [VERIFIED] pure3d::ParticleSystem::vfunc_28 (0x0067D990, 31 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as pure3d::ParticleSystem::vfunc_26 (Proto 0x002109C0), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: proto
+// va: 0x0067D990
+// what: Returns the particle system's own stored item when its id matches, otherwise looks it up by id in the base container.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+struct C_00683630 { int sub_00683630(unsigned int); };
+
+extern "C" int __fastcall sub_0067D990(char* value, int unused, int value2)
+{
+    int result = *(int*)((char*)(int)value + 0x98);
+    int value3 = value2;
+    if (result != 0) {
+        if (*(int*)((char*)result + 8) == value3) {
+            return result;
+        }
+    }
+    value2 = value3;
+    return (int)((C_00683630*)(int)value)->sub_00683630((unsigned int)value2);
+    return result;
+}
+
 // [TODO] 0x0067D9B0 pure3d::ParticleSystem::vfunc_10 (302 B)
 // [TODO] 0x0067DAE0 sub_0067DAE0 (62 B)
 // [TODO] 0x0067DB20 sub_0067DB20 (54 B)
@@ -362690,7 +372374,36 @@ int AnimationRetargetingAction::vfunc_15(int a1)
 // [TODO] 0x0067E180 sub_0067E180 (106 B)
 // [TODO] 0x0067E1F0 sub_0067E1F0 (149 B)
 // [TODO] 0x0067E290 sub_0067E290 (81 B)
-// [TODO] 0x0067E2F0 sub_0067E2F0 (64 B)
+// ============================================================================
+// [VERIFIED] sub_0067E2F0 (0x0067E2F0, 64 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_002115A0 (Proto 0x002115A0), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: proto
+// va: 0x0067E2F0
+// what: Sets a flag on the object and updates a linked object with either its stored value or 1.0; returns the old flag.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+struct C_0069e910 { int sub_0069E910(unsigned int); };
+
+extern "C" bool __fastcall sub_0067E2F0(char* value, int unused, int value2)
+{
+    int ptr = (int)value;
+    int ptr2 = *(int*)((char*)ptr + 0x18);
+    bool result = *(bool*)((char*)ptr + 0x14d);
+    *(unsigned char*)((char*)ptr + 0x14d) = (unsigned char)value2;
+    if (ptr2 != 0) {
+        if ((unsigned char)value2 != 0) {
+            ((C_0069e910*)ptr2)->sub_0069E910((unsigned int)*(int*)((char*)ptr + 0x148));
+            return result;
+        }
+        ptr = (int)((C_0069e910*)ptr2)->sub_0069E910((unsigned int)1065353216);
+    }
+    return result;
+}
+
 // [TODO] 0x0067E330 sub_0067E330 (367 B)
 // [TODO] 0x0067E4A0 sub_0067E4A0 (83 B)
 // [TODO] 0x0067E500 sub_0067E500 (82 B)
@@ -363527,7 +373240,39 @@ int ShadowSkinImpl::vfunc_05()
 
 }
 
-// [TODO] 0x00680F00 sub_00680F00 (44 B)
+// ============================================================================
+// [VERIFIED] sub_00680F00 (0x00680F00, 44 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_00214600 (Proto 0x00214600), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: proto
+// va: 0x00680F00
+// what: Replaces the object's stored item with the given one, adding a reference to the new one and releasing the old one.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+struct VObject {
+    virtual int Unk_00();
+};
+struct VObject2 {
+    virtual void Unk_00();
+    virtual int Unk_01();
+};
+
+extern "C" void __fastcall sub_00680F00(char* value, int unused, int obj)
+{
+    if (obj != 0) {
+        ((VObject*)obj)->Unk_00();
+    }
+    int ptr = *(int*)((char*)(int)value + 0x98);
+    if (ptr != 0) {
+        ((VObject2*)ptr)->Unk_01();
+    }
+    *(int*)((char*)(int)value + 0x98) = obj;
+    return;
+}
+
 // ============================================================================
 // [VERIFIED] sub_00680F30 (0x00680F30, 27 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -363737,7 +373482,32 @@ void ShadowSkinImpl::vfunc_08()
 }
 
 // [TODO] 0x00682A30 pure3d::ShadowSkinLoader::vfunc_06 (2197 B)
-// [TODO] 0x006832D0 renderer::DecalContainer::vfunc_23 (28 B)
+// ============================================================================
+// [VERIFIED] renderer::DecalContainer::vfunc_23 (0x006832D0, 28 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as renderer::DecalContainer::vfunc_21 (Proto 0x002167A0), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: proto
+// va: 0x006832D0
+// what: When the given object is set and a flag on the decal container is on, passes the container to it.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+struct C_00438400 { int sub_00438400(unsigned int); };
+
+extern "C" int __fastcall sub_006832D0(char* value, int unused, int obj)
+{
+    int ptr = obj;
+    if (ptr != 0) {
+        if ((*(unsigned char*)((char*)(int)value + 0x38) & 1) != 0) {
+            obj = (int)value;
+            return (int)((C_00438400*)ptr)->sub_00438400((unsigned int)obj);
+        }
+    }
+    return (int)value;
+}
+
 // ============================================================================
 // [VERIFIED] sub_006832F0 (0x006832F0, 16 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -364584,7 +374354,26 @@ float ParticleEmitter::vfunc_26()
 
 }
 
-// [TODO] 0x00686710 pure3d::ParticleEmitter::vfunc_28 (23 B)
+// ============================================================================
+// [VERIFIED] pure3d::ParticleEmitter::vfunc_28 (0x00686710, 23 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as pure3d::ParticleEmitter::vfunc_27 (Proto 0x002584D0), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: proto
+// va: 0x00686710
+// what: Copies the particle emitter's 4x4 transform matrix into the given output.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+#include <string.h>
+
+extern "C" int __fastcall sub_00686710(char* value, int unused, int obj)
+{
+    memcpy((void*)obj, (void*)((int)value + 56), (unsigned int)64);
+    return obj;
+}
+
 // ============================================================================
 // [VERIFIED] pure3d::ParticleEmitter::vfunc_30 (0x00686730, 4 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -365118,7 +374907,29 @@ bool SpriteParticleEmitter::vfunc_27()
 
 }
 
-// [TODO] 0x00686D10 pure3d::SpriteParticleEmitter::vfunc_28 (50 B)
+// ============================================================================
+// [VERIFIED] pure3d::SpriteParticleEmitter::vfunc_28 (0x00686D10, 50 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as pure3d::SpriteParticleEmitter::vfunc_27 (Proto 0x002583C0), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: proto
+// va: 0x00686D10
+// what: Writes the sprite particle emitter's transform, combined with its extra matrix, into the given 4x4 matrix.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+#include <string.h>
+struct C_006614d0 { void sub_006614D0(unsigned int, unsigned int); };
+
+extern "C" int __fastcall sub_00686D10(char* value, int unused, int obj)
+{
+    int v_l64[16];
+    ((C_006614d0*)(int)&v_l64)->sub_006614D0((unsigned int)((int)value + 56), (unsigned int)((int)value + 232));
+    memcpy((void*)obj, (void*)(int)&v_l64, (unsigned int)64);
+    return obj;
+}
+
 // [TODO] 0x00686D50 sub_00686D50 (172 B)
 // [TODO] 0x00686E00 sub_00686E00 (85 B)
 // [TODO] 0x00686E60 sub_00686E60 (287 B)
@@ -366925,7 +376736,27 @@ int Class_006898C0::sub_006898C0(int a1, int a2, int a3)
 }
 
 // [TODO] 0x00689900 sub_00689900 (120 B)
-// [TODO] 0x00689980 sub_00689980 (37 B)
+// ============================================================================
+// [VERIFIED] sub_00689980 (0x00689980, 37 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0021A340 (Proto 0x0021A340), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: proto
+// va: 0x00689980
+// what: Returns zero when a linked object's mode value is 14, otherwise that value divided by 28.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+extern "C" int __fastcall sub_00689980(char* value, int unused)
+{
+    int value2 = *(int*)((char*)*(int*)((char*)(int)value + 0xc) + 0x18c);
+    if (value2 == 14) {
+        return 0;
+    }
+    return value2 / 28;
+}
+
 // [TODO] 0x006899B0 sub_006899B0 (162 B)
 // ============================================================================
 // [VERIFIED] sub_00689A60 (0x00689A60, 15 B)
@@ -367872,7 +377703,31 @@ void Image8::SetImage(int width, int height, unsigned char* pixels)
 
 }
 
-// [TODO] 0x0068BD80 pure3d::Image8::vfunc_07 (49 B)
+// ============================================================================
+// [VERIFIED] pure3d::Image8::vfunc_07 (0x0068BD80, 49 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as pure3d::Image8::vfunc_07 (Proto 0x0021C780), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: proto
+// va: 0x0068BD80
+// what: Sets an 8-bit image's width and height and replaces its pixel buffer with a new one of one byte per pixel.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+extern "C" int __cdecl sub_0043CE00(...);
+extern "C" void __cdecl sub_0043CE70(...);
+
+extern "C" void __fastcall sub_0068BD80(char* value, int unused, int value2, int value3)
+{
+    int value4 = *(int*)((char*)(int)value + 0x20);
+    *(int*)((char*)(int)value + 0xc) = value2;
+    *(int*)((char*)(int)value + 0x10) = value3;
+    sub_0043CE70((unsigned int)value4);
+    *(int*)((char*)(int)value + 0x20) = (int)sub_0043CE00((unsigned int)(*(int*)((char*)(int)value + 0x10) * *(int*)((char*)(int)value + 0xc)));
+    return;
+}
+
 // [TODO] 0x0068BDC0 pure3d::Image8::vfunc_09 (191 B)
 // ============================================================================
 // [VERIFIED] pure3d::Image8::vfunc_11 (0x0068BE80, 26 B)
@@ -369698,7 +379553,39 @@ StatePropData* StatePropData::vfunc_03(int a1)
 
 } }
 
-// [TODO] 0x0068F190 sub_0068F190 (87 B)
+// ============================================================================
+// [VERIFIED] sub_0068F190 (0x0068F190, 87 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0021FC30 (Proto 0x0021FC30), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: proto
+// va: 0x0068F190
+// what: Runs a lookup for the given value with a temporary holder, frees what the holder kept and returns the result.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+extern "C" void __cdecl sub_0043CE70(...);
+struct C_00409ce0 { void sub_00409CE0(); };
+struct C_005e1bb0 { int sub_005E1BB0(); };
+struct C_0068f110 { bool sub_0068F110(unsigned int, unsigned int); };
+
+extern "C" bool __fastcall sub_0068F190(char* value, int unused, int value2)
+{
+    int v_l8[2];
+    ((C_00409ce0*)(int)&v_l8)->sub_00409CE0();
+    int value3 = (int)&v_l8;
+    *(int*)&v_l8[1] = 0;
+    bool result = ((C_0068f110*)(int)value)->sub_0068F110((unsigned int)value2, (unsigned int)value3);
+    int value4 = *(int*)&v_l8[1];
+    if (value4 != 0) {
+        sub_0043CE70((unsigned int)value4);
+        *(int*)&v_l8[1] = 0;
+    }
+    ((C_005e1bb0*)(int)&v_l8)->sub_005E1BB0();
+    return result;
+}
+
 // ============================================================================
 // [VERIFIED] sub_0068F1F0 (0x0068F1F0, 154 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -372667,7 +382554,34 @@ int PolySkin::vfunc_27()
 
 }
 
-// [TODO] 0x006950B0 pure3d::PolySkin::vfunc_28 (28 B)
+// ============================================================================
+// [VERIFIED] pure3d::PolySkin::vfunc_28 (0x006950B0, 28 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as pure3d::PolySkin::vfunc_26 (Proto 0x002297D0), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: proto
+// va: 0x006950B0
+// what: Returns the skin's own stored item when its id matches, otherwise looks it up by id in the base container.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+struct C_00683630 { int sub_00683630(unsigned int); };
+
+extern "C" int __fastcall sub_006950B0(char* value, int unused, int value2)
+{
+    int result = *(int*)((char*)(int)value + 0x6c);
+    int value3 = value2;
+    if (result != 0) {
+        if (*(int*)((char*)result + 8) == value3) {
+            return result;
+        }
+    }
+    value2 = value3;
+    return (int)((C_00683630*)(int)value)->sub_00683630((unsigned int)value2);
+    return result;
+}
+
 // [TODO] 0x006950D0 pure3d::PolySkin::vfunc_29 (30 B)
 // [TODO] 0x006950F0 sub_006950F0 (111 B)
 // [TODO] 0x00695160 pure3d::PolySkin::vfunc_24 (59 B)
@@ -373280,7 +383194,48 @@ Class_00696F00* Class_00696F00::sub_00696F00()
 }
 
 // [TODO] 0x00696F80 pure3d::BillboardCutOffQuad::vfunc_08 (494 B)
-// [TODO] 0x00697170 pure3d::BillboardQuadGroup::vfunc_10 (92 B)
+// ============================================================================
+// [VERIFIED] pure3d::BillboardQuadGroup::vfunc_10 (0x00697170, 92 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as pure3d::BillboardQuadGroup::vfunc_10 (Proto 0x0022C1F0), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: proto
+// va: 0x00697170
+// what: Replaces the billboard group's shader, swapping references, and sets a flag when the new one's mode byte is one of seven values.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+struct VObject {
+    virtual int Unk_00();
+};
+struct VObject2 {
+    virtual void Unk_00();
+    virtual int Unk_01();
+};
+
+extern "C" void __fastcall sub_00697170(char* value, int unused, int obj)
+{
+    int value2;
+    if (obj != 0) {
+        value2 = ((VObject*)obj)->Unk_00();
+    }
+    int ptr = *(int*)((char*)(int)value + 0x7c);
+    if (ptr != 0) {
+        value2 = ((VObject2*)ptr)->Unk_01();
+    }
+    *(int*)((char*)(int)value + 0x7c) = obj;
+    if (obj != 0) {
+        *(unsigned char*)&value2 = *(unsigned char*)((char*)obj + 0x14);
+        if ((unsigned char)value2 == 1 || !((unsigned char)value2 != 2 && ((unsigned char)value2 != 3 && ((unsigned char)value2 != 7 && ((unsigned char)value2 != 4 && ((unsigned char)value2 != 5 && (unsigned char)value2 != 6)))))) {
+            *(int*)((char*)(int)value + 0xc) = 1;
+            return;
+        }
+    }
+    *(int*)((char*)(int)value + 0xc) = 0;
+    return;
+}
+
 // [TODO] 0x006971D0 pure3d::BillboardQuadGroup::vfunc_13 (594 B)
 // [TODO] 0x00697430 pure3d::BillboardCutOffQuadGroup::vfunc_17 (506 B)
 // ============================================================================
@@ -378493,7 +388448,26 @@ void __stdcall sub_006A41C0(int a1)
     sub_006DC230(a1, 0);
 }
 
-// [TODO] 0x006A41E0 sub_006A41E0 (31 B)
+// ============================================================================
+// [VERIFIED] sub_006A41E0 (0x006A41E0, 31 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0024ACD0 (Proto 0x0024ACD0), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: proto
+// va: 0x006A41E0
+// what: Returns a pointer into its data block at the offset recorded for the given index, rounded down to even, or null for index -1.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+extern "C" int __fastcall sub_006A41E0(char* value, int unused, int value2)
+{
+    if (value2 != -1) {
+        return *(int*)((char*)(int)value + 0x20) + (int)((unsigned int)*(int*)((char*)*(int*)((char*)(int)value + 0x1c) + value2 * 4) >> 1) * 2;
+    }
+    return 0;
+}
+
 // [TODO] 0x006A4200 pure3d::Language::vfunc_03 (68 B)
 // [TODO] 0x006A4250 sub_006A4250 (61 B)
 // ============================================================================
@@ -379235,7 +389209,28 @@ int ShadowSkin::vfunc_37()
 }
 
 // [TODO] 0x006A4500 sub_006A4500 (34 B)
-// [TODO] 0x006A4530 sub_006A4530 (26 B)
+// ============================================================================
+// [VERIFIED] sub_006A4530 (0x006A4530, 26 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0024F0E0 (Proto 0x0024F0E0), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: proto
+// va: 0x006A4530
+// what: Sets one byte flag in the object's flag array to the given value when the index is in range.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+extern "C" int __fastcall sub_006A4530(char* value, int unused, int obj, int value2)
+{
+    if (obj < *(int*)((char*)(int)value + 0x1c)) {
+        if (obj >= 0) {
+            *(unsigned char*)((char*)obj + *(int*)((char*)(int)value + 0x10)) = (unsigned char)value2;
+        }
+    }
+    return obj;
+}
+
 // [TODO] 0x006A4550 sub_006A4550 (32 B)
 // [TODO] 0x006A4570 sub_006A4570 (39 B)
 // [TODO] 0x006A45A0 sub_006A45A0 (263 B)
@@ -380594,9 +390589,71 @@ void Class_006A8300::sub_006A8300(int a1)
 // [TODO] 0x006A8370 sub_006A8370 (50 B)
 // [TODO] 0x006A83B0 sub_006A83B0 (101 B)
 // [TODO] 0x006A8420 sub_006A8420 (137 B)
-// [TODO] 0x006A84B0 sub_006A84B0 (35 B)
-// [TODO] 0x006A84E0 sub_006A84E0 (13 B)
-// [TODO] 0x006A84F0 sub_006A84F0 (13 B)
+// ============================================================================
+// [VERIFIED] sub_006A84B0 (0x006A84B0, 35 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_00253D30 (Proto 0x00253D30), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: proto
+// va: 0x006A84B0
+// what: Looks up the stream for the given handle and reads the requested data from it.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+struct C_006eb050 { int sub_006EB050(unsigned int, unsigned int, unsigned int, unsigned int); };
+extern "C" int __cdecl sub_006B7BB0(...);
+
+extern "C" void __cdecl sub_006A84B0(int value, int value2, int value3)
+{
+    int ptr = (int)sub_006B7BB0((unsigned int)value);
+    int ptr2 = ptr;
+    ((C_006eb050*)ptr2)->sub_006EB050((unsigned int)value2, (unsigned int)value3, (unsigned int)1, (unsigned int)1);
+    return;
+}
+
+// ============================================================================
+// [VERIFIED] sub_006A84E0 (0x006A84E0, 13 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_00253D60 (Proto 0x00253D60), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: proto
+// va: 0x006A84E0
+// what: Allocates memory from heap number 1, passing the remaining arguments through.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+extern "C" void __cdecl sub_006DC390(...);
+
+extern "C" void __cdecl sub_006A84E0(int value)
+{
+    value = 1;
+    sub_006DC390((unsigned int)value);
+    return;
+}
+
+// ============================================================================
+// [VERIFIED] sub_006A84F0 (0x006A84F0, 13 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_00253D60 (Proto 0x00253D60), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: proto
+// va: 0x006A84F0
+// what: Allocates memory from heap number 1, passing the remaining arguments through.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+extern "C" void __cdecl sub_006DC430(...);
+
+extern "C" void __cdecl sub_006A84F0(int value)
+{
+    value = 1;
+    sub_006DC430((unsigned int)value);
+    return;
+}
+
 // ============================================================================
 // [VERIFIED] pure3d::PNGHandler::vfunc_09 (0x006A8500, 13 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -380624,7 +390681,47 @@ int Class_006A8500::sub_006A8500(int value)
 // [TODO] 0x006A85B0 sub_006A85B0 (408 B)
 // [TODO] 0x006A8750 sub_006A8750 (309 B)
 // [TODO] 0x006A8890 pure3d::PNGHandler::vfunc_10 (496 B)
-// [TODO] 0x006A8A80 pure3d::RawImageHandler::vfunc_09 (60 B)
+// ============================================================================
+// [VERIFIED] pure3d::RawImageHandler::vfunc_09 (0x006A8A80, 60 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as pure3d::RawImageHandler::vfunc_09 (Proto 0x00254320), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: proto
+// va: 0x006A8A80
+// what: Returns true when the given image format code is one the raw image handler supports.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+extern "C" bool __stdcall sub_006A8A80(int value)
+{
+    bool result;
+    switch ((unsigned int)(value + -11)) {
+      case 10:
+      case 11:
+      case 12:
+      case 14:
+        result = false;
+        return result;
+      case 0:
+      case 1:
+      case 2:
+      case 3:
+      case 4:
+      case 5:
+      case 6:
+      case 7:
+      case 8:
+      case 9:
+      case 13:
+      case 15:
+        return (bool)true;
+      default:
+        result = false;
+        return result;
+    }
+}
+
 // [TODO] 0x006A8AC0 pure3d::RawImageHandler::vfunc_10 (149 B)
 // ============================================================================
 // [VERIFIED] pure3d::DXTNHandler::vfunc_09 (0x006A8B60, 24 B)
@@ -381150,8 +391247,42 @@ int Class_006AA6C0::sub_006AA6C0(int a1, int a2)
     return a1;
 }
 
-// [TODO] 0x006AA6E0 sub_006AA6E0 (18 B)
-// [TODO] 0x006AA700 sub_006AA700 (18 B)
+// ============================================================================
+// [VERIFIED] sub_006AA6E0 (0x006AA6E0, 18 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_00255780 (Proto 0x00255780), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: proto
+// va: 0x006AA6E0
+// what: Adds the given amount times the object's rate to its running value and returns the object.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+extern "C" int __cdecl sub_006AA6E0(float x, int unused, int unused2, int unused3, int obj)
+{
+    *(float*)((char*)obj + 0x20) = x * *(float*)((char*)obj + 0x28) + *(float*)((char*)obj + 0x20);
+    return obj;
+}
+
+// ============================================================================
+// [VERIFIED] sub_006AA700 (0x006AA700, 18 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_002557E0 (Proto 0x002557E0), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: proto
+// va: 0x006AA700
+// what: Adds the given amount times the object's rate to its running value and returns the object (a second copy of the same routine).
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+extern "C" int __cdecl sub_006AA700(float x, int unused, int obj)
+{
+    *(float*)((char*)obj + 0x20) = x * *(float*)((char*)obj + 0x28) + *(float*)((char*)obj + 0x20);
+    return obj;
+}
+
 // [TODO] 0x006AA720 sub_006AA720 (52 B)
 // [TODO] 0x006AA760 sub_006AA760 (240 B)
 // [TODO] 0x006AA850 sub_006AA850 (240 B)
@@ -385316,7 +395447,51 @@ int Class_006C5300::sub_006C5300(int a1)
 // [TODO] 0x006C5390 sub_006C5390 (124 B)
 // [TODO] 0x006C5410 sub_006C5410 (43 B)
 // [TODO] 0x006C5440 sub_006C5440 (89 B)
-// [TODO] 0x006C54A0 sub_006C54A0 (144 B)
+// ============================================================================
+// [VERIFIED] sub_006C54A0 (0x006C54A0, 144 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_002B1700 (Proto 0x002B1700), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: proto
+// va: 0x006C54A0
+// what: Calls the routine for the given object's type, one of seven kinds, with the value and returns its result.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+struct VObject {
+    virtual void Unk_00();
+    virtual int Unk_01(int);
+};
+
+struct C_006c7ae0 { int sub_006C7AE0(unsigned int); };
+struct C_006c6850 { int sub_006C6850(unsigned int); };
+struct C_006c6950 { int sub_006C6950(unsigned int); };
+struct C_006c6b40 { int sub_006C6B40(unsigned int); };
+struct C_006c6c70 { int sub_006C6C70(unsigned int); };
+
+extern "C" int __stdcall sub_006C54A0(int obj, int value)
+{
+    int result = *(unsigned short*)obj;
+    switch ((unsigned int)result) {
+      case 0:
+        return (int)((C_006c6850*)obj)->sub_006C6850((unsigned int)value);
+      case 1:
+        return (int)((C_006c6850*)obj)->sub_006C6850((unsigned int)value);
+      case 5:
+        return (int)((C_006c7ae0*)obj)->sub_006C7AE0((unsigned int)value);
+      case 2:
+        return (int)((C_006c6950*)obj)->sub_006C6950((unsigned int)value);
+      case 4:
+        return (int)((C_006c6c70*)obj)->sub_006C6C70((unsigned int)value);
+      case 3:
+        return (int)((C_006c6b40*)obj)->sub_006C6B40((unsigned int)value);
+      case 6:
+        result = ((VObject*)(obj + -4))->Unk_01(value);
+    }
+    return result;
+}
+
 // [TODO] 0x006C5530 sub_006C5530 (800 B)
 // [TODO] 0x006C5850 sub_006C5850 (134 B)
 // [TODO] 0x006C58E0 sub_006C58E0 (80 B)
@@ -385764,7 +395939,42 @@ void Class_006C6890::sub_006C6890(int a1)
     m_Field1C.sub_00663650((int)this + 4);
 }
 
-// [TODO] 0x006C68D0 sub_006C68D0 (117 B)
+// ============================================================================
+// [VERIFIED] sub_006C68D0 (0x006C68D0, 117 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_002B7B70 (Proto 0x002B7B70), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: proto
+// va: 0x006C68D0
+// what: Fills the object's fields from a record of vectors, storing some of them twice, and returns the object.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+#include <string.h>
+
+extern "C" int __fastcall sub_006C68D0(char* value, int unused, int obj)
+{
+    *(int*)((char*)(int)value + 0x1c) = *(int*)obj;
+    *(int*)((char*)(int)value + 0x20) = *(int*)((char*)obj + 4);
+    *(int*)((char*)(int)value + 0x24) = *(int*)((char*)obj + 8);
+    int ptr = obj + 12;
+    memcpy((void*)((int)value + 40), (void*)ptr, (unsigned int)36);
+    *(int*)((char*)(int)value + 0x4c) = *(int*)((char*)obj + 0x30);
+    *(int*)((char*)(int)value + 0x50) = *(int*)((char*)obj + 0x34);
+    *(int*)((char*)(int)value + 0x54) = *(int*)((char*)obj + 0x38);
+    *(int*)((char*)(int)value + 0x58) = *(int*)obj;
+    *(int*)((char*)(int)value + 0x5c) = *(int*)((char*)obj + 4);
+    *(int*)((char*)(int)value + 0x60) = *(int*)((char*)obj + 8);
+    *(int*)((char*)(int)value + 0x64) = *(int*)ptr;
+    *(int*)((char*)(int)value + 0x68) = *(int*)((char*)ptr + 4);
+    *(int*)((char*)(int)value + 0x6c) = *(int*)((char*)ptr + 8);
+    *(int*)((char*)(int)value + 0x70) = *(int*)((char*)obj + 0x18);
+    *(int*)((char*)(int)value + 0x74) = *(int*)((char*)obj + 0x1c);
+    *(int*)((char*)(int)value + 0x78) = *(int*)((char*)obj + 0x20);
+    return (int)value;
+}
+
 // [TODO] 0x006C6950 sub_006C6950 (124 B)
 // [TODO] 0x006C69D0 sub_006C69D0 (115 B)
 // [TODO] 0x006C6A50 sub_006C6A50 (189 B)
@@ -386063,12 +396273,93 @@ void Class_006C6C70::sub_006C6C70(int a1)
 // [TODO] 0x006C6D90 sub_006C6D90 (168 B)
 // [TODO] 0x006C6E40 sub_006C6E40 (126 B)
 // [TODO] 0x006C6EC0 sub_006C6EC0 (269 B)
-// [TODO] 0x006C6FD0 sub_006C6FD0 (50 B)
-// [TODO] 0x006C7010 sub_006C7010 (50 B)
+// ============================================================================
+// [VERIFIED] sub_006C6FD0 (0x006C6FD0, 50 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_002BBB40 (Proto 0x002BBB40), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: proto
+// va: 0x006C6FD0
+// what: Builds a temporary query of one kind from the first two arguments and runs it on the third.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+struct C_006c6ce0 { void sub_006C6CE0(unsigned int, unsigned int); };
+extern "C" int __cdecl sub_006C6EC0(...);
+
+extern "C" void __cdecl sub_006C6FD0(int value, int value2, int value3)
+{
+    int v_l136[34];
+    ((C_006c6ce0*)(int)&v_l136)->sub_006C6CE0((unsigned int)value, (unsigned int)value2);
+    sub_006C6EC0((unsigned int)(int)&v_l136, (unsigned int)value3);
+    return;
+}
+
+// ============================================================================
+// [VERIFIED] sub_006C7010 (0x006C7010, 50 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_002BBB40 (Proto 0x002BBB40), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: proto
+// va: 0x006C7010
+// what: Builds a temporary query of one kind from the first two arguments and runs it on the third.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+struct C_006c6d90 { void sub_006C6D90(unsigned int, unsigned int); };
+extern "C" int __cdecl sub_006C6EC0(...);
+
+extern "C" void __cdecl sub_006C7010(int value, int value2, int value3)
+{
+    int v_l136[34];
+    ((C_006c6d90*)(int)&v_l136)->sub_006C6D90((unsigned int)value, (unsigned int)value2);
+    sub_006C6EC0((unsigned int)(int)&v_l136, (unsigned int)value3);
+    return;
+}
+
 // [TODO] 0x006C7050 sub_006C7050 (158 B)
 // [TODO] 0x006C70F0 sub_006C70F0 (246 B)
 // [TODO] 0x006C71F0 sub_006C71F0 (64 B)
-// [TODO] 0x006C7230 sub_006C7230 (105 B)
+// ============================================================================
+// [VERIFIED] sub_006C7230 (0x006C7230, 105 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_002BBDA0 (Proto 0x002BBDA0), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: proto
+// va: 0x006C7230
+// what: Gathers a temporary group for the given value, runs a query on it and returns whether the query found anything.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+extern "C" bool __cdecl sub_006C6EC0(...);
+struct C_006c7050 { void sub_006C7050(unsigned int); };
+extern "C" int __cdecl sub_006D7D60(...);
+extern "C" int __cdecl sub_006D7D80(...);
+
+extern "C" bool __cdecl sub_006C7230(int value, int value2)
+{
+    int v_l152[4];
+    int v_l136[34];
+    int value3 = -1;
+    *(int*)&v_l152[0] = value3;
+    *(int*)&v_l152[1] = value3;
+    *(int*)&v_l152[2] = value3;
+    *(int*)&v_l152[3] = value3;
+    int value4 = (int)&v_l152;
+    bool result = false;
+    int value5 = (int)sub_006D7D80((unsigned int)value2, (unsigned int)value4);
+    int value6 = value5;
+    if (value6 != 0) {
+        ((C_006c7050*)(int)&v_l136)->sub_006C7050((unsigned int)value);
+        result = sub_006C6EC0((unsigned int)(int)&v_l136, (unsigned int)value6);
+        value5 = (int)sub_006D7D60();
+    }
+    return result;
+}
+
 // [TODO] 0x006C72A0 sub_006C72A0 (733 B)
 // [TODO] 0x006C7580 sub_006C7580 (42 B)
 // [TODO] 0x006C75B0 sub_006C75B0 (35 B)
@@ -386285,14 +396576,67 @@ int Class_006C7A50::sub_006C7A50()
     return r_eax;
 }
 
-// [TODO] 0x006C7AE0 sub_006C7AE0 (73 B)
+// ============================================================================
+// [VERIFIED] sub_006C7AE0 (0x006C7AE0, 73 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_002B7520 (Proto 0x002B7520), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: proto
+// va: 0x006C7AE0
+// what: Sets the physics object's 4x4 transform, keeps a second converted copy of it and updates its bounds.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+#include <string.h>
+struct C_004791A0 { int sub_004791A0(unsigned int, unsigned int); };
+struct C_006618C0 { void sub_006618C0(); };
+
+extern "C" void __fastcall sub_006C7AE0(char* value, int unused, int obj)
+{
+    int ptr = (int)value + 32;
+    int ptr2 = (int)value + 96;
+    memcpy((void*)ptr, (void*)obj, (unsigned int)64);
+    memcpy((void*)ptr2, (void*)ptr, (unsigned int)64);
+    ((C_006618C0*)ptr2)->sub_006618C0();
+    int value2 = *(int*)((char*)(int)value + 0x1c) + 28;
+    int ptr3 = (int)value + 4;
+    *(unsigned char*)((char*)(int)value + 0xa0) = 1;
+    ((C_004791A0*)ptr3)->sub_004791A0((unsigned int)ptr, (unsigned int)value2);
+    return;
+}
+
 // [TODO] 0x006C7B30 sub_006C7B30 (75 B)
 // [TODO] 0x006C7B80 sub_006C7B80 (110 B)
 // [TODO] 0x006C7BF0 sub_006C7BF0 (115 B)
 // [TODO] 0x006C7C33 sub_006C7C33 (48 B)
 // [TODO] 0x006C7C70 sub_006C7C70 (125 B)
 // [TODO] 0x006C7C77 sub_006C7C77 (118 B)
-// [TODO] 0x006C7CF0 sub_006C7CF0 (47 B)
+// ============================================================================
+// [VERIFIED] sub_006C7CF0 (0x006C7CF0, 47 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_002BA7F0 (Proto 0x002BA7F0), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: proto
+// va: 0x006C7CF0
+// what: Sets a position vector on the object and recomputes a related vector from it.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+struct C_006610f0 { int sub_006610F0(unsigned int, unsigned int); };
+
+extern "C" void __fastcall sub_006C7CF0(char* value, int unused, int obj)
+{
+    int value2 = *(int*)obj;
+    int ptr = (int)value + 196;
+    *(int*)ptr = value2;
+    *(int*)((char*)ptr + 4) = *(int*)((char*)obj + 4);
+    *(int*)((char*)ptr + 8) = *(int*)((char*)obj + 8);
+    ((C_006610f0*)((int)value + 12))->sub_006610F0((unsigned int)ptr, (unsigned int)((int)value + 208));
+    return;
+}
+
 // ============================================================================
 // [VERIFIED] sub_006C7D20 (0x006C7D20, 28 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -386449,7 +396793,33 @@ void Class_006C8230::sub_006C8230(int a1)
 // [TODO] 0x006C8330 sub_006C8330 (166 B)
 // [TODO] 0x006C83E0 sub_006C83E0 (70 B)
 // [TODO] 0x006C8430 sub_006C8430 (373 B)
-// [TODO] 0x006C85B0 sub_006C85B0 (89 B)
+// ============================================================================
+// [VERIFIED] sub_006C85B0 (0x006C85B0, 89 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_002ED900 (0x002ED900), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: xb
+// va: 0x006C85B0
+// what: Builds a temporary physics object from the given body and its shape data with a factor of 1.0, and hands it to the target.
+// how: lifted from the Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+struct C_006c50f0 { int sub_006C50F0(unsigned int); };
+struct C_006c62d0 { int sub_006C62D0(); };
+struct C_006c7ed0 { int sub_006C7ED0(unsigned int, unsigned int, unsigned int, unsigned int); };
+extern "C" void __cdecl sub_006D80C0(...);
+
+extern "C" void __cdecl sub_006C85B0(int obj, int obj2, int value)
+{
+    int v_l308[6];
+    int v_l284[71];
+    int value2 = (int)((C_006c62d0*)obj2)->sub_006C62D0();
+    sub_006D80C0((unsigned int)obj2, (unsigned int)value2, (unsigned int)(int)&v_l308);
+    ((C_006c50f0*)obj)->sub_006C50F0((unsigned int)(int)((C_006c7ed0*)(int)&v_l284)->sub_006C7ED0((unsigned int)value2, (unsigned int)(int)&v_l308, (unsigned int)1065353216, (unsigned int)value));
+    return;
+}
+
 // [TODO] 0x006C8610 sub_006C8610 (516 B)
 // ============================================================================
 // [VERIFIED] sub_006C8820 (0x006C8820, 27 B)
@@ -387276,7 +397646,36 @@ void __cdecl sub_006CF490(void)
     }
 }
 
-// [TODO] 0x006CF4B0 sub_006CF4B0 (90 B)
+// ============================================================================
+// [VERIFIED] sub_006CF4B0 (0x006CF4B0, 90 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_002BC330 (Proto 0x002BC330), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: proto
+// va: 0x006CF4B0
+// what: Returns true when the given box lies entirely inside this box.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+extern "C" bool __fastcall sub_006CF4B0(char* value, int unused, int obj)
+{
+    if (*(float*)((char*)obj + 0xc) <= *(float*)((char*)(int)value + 0xc)) {
+        if (*(float*)obj >= *(float*)(int)value) {
+            if (*(float*)((char*)obj + 0x10) <= *(float*)((char*)(int)value + 0x10)) {
+                if (*(float*)((char*)obj + 4) >= *(float*)((char*)(int)value + 4)) {
+                    if (*(float*)((char*)obj + 0x14) <= *(float*)((char*)(int)value + 0x14)) {
+                        if (*(float*)((char*)obj + 8) >= *(float*)((char*)(int)value + 8)) {
+                            return (bool)true;
+                        }
+                    }
+                }
+            }
+        }
+    }
+    return (bool)false;
+}
+
 // ============================================================================
 // [VERIFIED] sub_006CF510 (0x006CF510, 74 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -387504,7 +397903,42 @@ int __cdecl sub_006D07D0(void)
 // [TODO] 0x006D0A50 sub_006D0A50 (219 B)
 // [TODO] 0x006D0B30 sub_006D0B30 (475 B)
 // [TODO] 0x006D0D10 sub_006D0D10 (111 B)
-// [TODO] 0x006D0D80 sub_006D0D80 (125 B)
+// ============================================================================
+// [VERIFIED] sub_006D0D80 (0x006D0D80, 125 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_002BDC30 (Proto 0x002BDC30), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: proto
+// va: 0x006D0D80
+// what: Uses a specialised handler for the given shape when one exists, otherwise falls back to the general routine to fill the result.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+struct il2c_bv24 { int d[6]; };
+
+struct C_006cfdf0 { int sub_006CFDF0(unsigned int); };
+struct C_006d0b30 { int sub_006D0B30(il2c_bv24, unsigned int, unsigned int, unsigned int); };
+struct C_006d0d10 { int sub_006D0D10(unsigned int, unsigned int, unsigned int); };
+
+extern "C" void __fastcall sub_006D0D80(char* value, int unused, int obj, int value2, int obj2)
+{
+    int ptr;
+    int value3;
+    if (obj != 0) {
+        ptr = (int)((C_006cfdf0*)(int)value)->sub_006CFDF0((unsigned int)obj);
+        if (ptr != 0) {
+            value3 = *(int*)((char*)(int)value + 0x34);
+            *(int*)((char*)obj2 + 8) = value3;
+            *(int*)((char*)obj2 + 0xc) = value3;
+            ((C_006d0b30*)ptr)->sub_006D0B30(*(il2c_bv24*)(obj + 8 + 0), (unsigned int)value2, (unsigned int)obj2, (unsigned int)*(int*)((char*)obj + 0x54));
+            return;
+        }
+    }
+    ((C_006d0d10*)(int)value)->sub_006D0D10((unsigned int)(obj + 8), (unsigned int)value2, (unsigned int)obj2);
+    return;
+}
+
 // [TODO] 0x006D0E00 ravenphysics::Articulation::vfunc_03 (58 B)
 // [TODO] 0x006D0E40 sub_006D0E40 (160 B)
 // [TODO] 0x006D0EE0 sub_006D0EE0 (376 B)
@@ -387796,7 +398230,58 @@ Class_006D9940* Class_006D9940::sub_006D9940()
 // [TODO] 0x006DB8D0 sub_006DB8D0 (286 B)
 // [TODO] 0x006DB9F0 sub_006DB9F0 (375 B)
 // [TODO] 0x006DBB70 sub_006DBB70 (809 B)
-// [TODO] 0x006DBEA0 sub_006DBEA0 (41 B)
+// ============================================================================
+// [VERIFIED] sub_006DBEA0 (0x006DBEA0, 41 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_002427B0 (0x002427B0), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: xb
+// va: 0x006DBEA0
+// what: Shuts down and releases a global object, if it exists, and clears the pointer to it.
+// how: lifted from the Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+struct VObject {
+    virtual void Unk_00();
+    virtual void Unk_01();
+    virtual void Unk_02();
+    virtual void Unk_03();
+    virtual void Unk_04();
+    virtual void Unk_05();
+    virtual void Unk_06();
+    virtual void Unk_07();
+    virtual void Unk_08();
+    virtual void Unk_09();
+    virtual void Unk_0A();
+    virtual void Unk_0B();
+    virtual void Unk_0C();
+    virtual void Unk_0D();
+    virtual int Unk_0E();
+};
+struct VObject2 {
+    virtual void Unk_00();
+    virtual void Unk_01();
+};
+
+extern "C" int DAT_00859E1C;
+
+extern "C" void __cdecl sub_006DBEA0(void)
+{
+    int ptr2;
+    int ptr = DAT_00859E1C;
+    if (ptr != 0) {
+        ((VObject*)ptr)->Unk_0E();
+        ptr2 = DAT_00859E1C;
+        if (ptr2 != 0) {
+            DAT_00859E1C = 0;
+            ((VObject2*)ptr2)->Unk_01();
+            return;
+        }
+    }
+    return;
+}
+
 // ============================================================================
 // [VERIFIED] sub_006DBED0 (0x006DBED0, 54 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -390305,7 +400790,28 @@ ControllerSystemDirectInput* ControllerSystemDirectInput::vfunc_03(int a1)
 // [TODO] 0x006DE9B0 sub_006DE9B0 (71 B)
 // [TODO] 0x006DEA00 sub_006DEA00 (85 B)
 // [TODO] 0x006DEA60 sub_006DEA60 (161 B)
-// [TODO] 0x006DEB10 sub_006DEB10 (18 B)
+// ============================================================================
+// [VERIFIED] sub_006DEB10 (0x006DEB10, 18 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0020DB50 (Proto 0x0020DB50), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: proto
+// va: 0x006DEB10
+// what: Sets a global to 63 and clears the ready flag.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+extern "C" int DAT_007F5A6C;
+extern "C" unsigned char DAT_0085AEA8;
+
+extern "C" void __cdecl sub_006DEB10(void)
+{
+    DAT_007F5A6C = 63;
+    DAT_0085AEA8 = 0;
+    return;
+}
+
 // ============================================================================
 // [VERIFIED] sub_006DEB30 (0x006DEB30, 25 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -391132,7 +401638,26 @@ int __cdecl sub_006DF690(const void* text)
     return sub_006E35A0(text);
 }
 
-// [TODO] 0x006DF6B0 sub_006DF6B0 (33 B)
+// ============================================================================
+// [VERIFIED] sub_006DF6B0 (0x006DF6B0, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_00248E60 (Proto 0x00248E60), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: proto
+// va: 0x006DF6B0
+// what: Copies the given number of bytes from one place to another and returns the destination.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+#include <string.h>
+
+extern "C" int __cdecl sub_006DF6B0(int obj, int unused, int obj2, int unused2, int value)
+{
+    memcpy((void*)obj, (void*)obj2, (unsigned int)value);
+    return obj;
+}
+
 // ============================================================================
 // [VERIFIED] sub_006DF6E0 (0x006DF6E0, 36 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -392333,7 +402858,26 @@ void MemoryDlAllocator::vfunc_00()
 }
 
 // [TODO] 0x006E0940 core::MemoryDlAllocator::vfunc_11 (159 B)
-// [TODO] 0x006E09E0 core::MemoryDlAllocator::vfunc_06 (28 B)
+// ============================================================================
+// [VERIFIED] core::MemoryDlAllocator::vfunc_06 (0x006E09E0, 28 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as core::MemoryDlAllocator::vfunc_06 (Proto 0x0024C610), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: proto
+// va: 0x006E09E0
+// what: Returns true when the given address lies inside the memory allocator's range or is null.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+extern "C" bool __fastcall sub_006E09E0(char* value, int unused, int value2)
+{
+    if (!((unsigned int)value2 < (unsigned int)*(int*)((char*)(int)value + 0x10) || (unsigned int)value2 >= (unsigned int)*(int*)((char*)(int)value + 0x14)) || value2 == 0) {
+        return (bool)true;
+    }
+    return (bool)false;
+}
+
 // [TODO] 0x006E0A00 core::MemoryDlAllocator::vfunc_10 (86 B)
 // ============================================================================
 // [VERIFIED] core::MemoryDlAllocator::vfunc_03 (0x006E0A60, 36 B)
@@ -392470,7 +403014,29 @@ int* __cdecl sub_006E1730(unsigned short index)
 }
 
 // [TODO] 0x006E1750 sub_006E1750 (36 B)
-// [TODO] 0x006E1780 sub_006E1780 (25 B)
+// ============================================================================
+// [VERIFIED] sub_006E1780 (0x006E1780, 25 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0024C0C0 (Proto 0x0024C0C0), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: proto
+// va: 0x006E1780
+// what: Returns the entry for the object's 16-bit handle from a global pointer table, or null when the handle is zero.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+extern "C" int DAT_0085CD5C;
+
+extern "C" int __fastcall sub_006E1780(char* value, int unused)
+{
+    unsigned short value2 = *(unsigned short*)(int)value;
+    if (value2 == 0) {
+        return 0;
+    }
+    return DAT_0085CD5C + ((int)value2 << 2) + -4;
+}
+
 // [TODO] 0x006E17A0 sub_006E17A0 (123 B)
 // [TODO] 0x006E1820 sub_006E1820 (802 B)
 // [TODO] 0x006E1B50 sub_006E1B50 (60 B)
@@ -411066,8 +421632,97 @@ int Class_006E8DE0::sub_006E8DE0()
     return 0;
 }
 
-// [TODO] 0x006E8E00 sub_006E8E00 (63 B)
-// [TODO] 0x006E8E40 sub_006E8E40 (80 B)
+// ============================================================================
+// [VERIFIED] sub_006E8E00 (0x006E8E00, 63 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_001FF320 (Proto 0x001FF320), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: proto
+// va: 0x006E8E00
+// what: Searches a binary tree with a compare function and returns the matching node, or zero.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052); calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+extern "C" int __fastcall sub_006E8E00(char* self, int edx_unused, int a4, int a8)
+{
+    int t1004;
+    int t1005;
+    int t1007;
+    int t1008;
+    int t1009;
+    int t1015;
+    int t1018;
+    t1004 = (int)(*(int*)((char*)((int)(self))));
+    t1005 = (int)((int)(self) + (int)4);
+    if (t1004 != t1005) {
+        t1007 = (int)((int)(a8));
+        t1008 = (int)((int)(a4));
+        do {
+            t1009 = (int)((int (__cdecl*)(int, int))(t1008))((int)(t1007), (int)(t1004));
+            if (t1009 < (int)0) {
+                t1004 = (int)(*(int*)((char*)(t1004)));
+            } else {
+                if (t1009 <= (int)0) {
+                    t1018 = (int)(t1004);
+                    return (int)(t1018);
+                }
+                t1004 = (int)(*(int*)((char*)(t1004) + 4));
+            }
+        } while (t1004 != t1005);
+    }
+    t1015 = (int)((int)0);
+    return (int)(t1015);
+}
+
+// ============================================================================
+// [VERIFIED] sub_006E8E40 (0x006E8E40, 80 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_001FF360 (Proto 0x001FF360), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: proto
+// va: 0x006E8E40
+// what: Searches a binary tree with a compare function and returns the last node visited when there is no match, or zero on a match.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052); calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+extern "C" int __fastcall sub_006E8E40(char* self, int edx_unused, int a4, int a8)
+{
+    int t1004;
+    int t1005;
+    int v_l4;
+    int t1007;
+    int t1008;
+    int t1009;
+    int t1010;
+    int t1013;
+    int t1022;
+    t1004 = (int)(*(int*)((char*)((int)(self))));
+    t1005 = (int)((int)(self) + (int)4);
+    v_l4 = (int)(t1005);
+    t1007 = (int)(t1005);
+    if (t1004 != t1005) {
+        t1008 = (int)((int)(a8));
+        t1009 = (int)((int)(a4));
+        do {
+            t1007 = (int)(t1004);
+            t1010 = (int)((int (__cdecl*)(int, int))(t1009))((int)(t1008), (int)(t1004));
+            if (t1010 < (int)0) {
+                t1004 = (int)(*(int*)((char*)(t1004)));
+            } else {
+                if (t1010 <= (int)0) {
+                    t1022 = (int)((int)0);
+                    return (int)(t1022);
+                }
+                t1004 = (int)(*(int*)((char*)(t1004) + 4));
+            }
+        } while (t1004 != v_l4);
+    }
+    t1013 = (int)(t1007);
+    return (int)(t1013);
+}
+
 // [TODO] 0x006E8E90 sub_006E8E90 (423 B)
 // [TODO] 0x006E9040 sub_006E9040 (172 B)
 // [TODO] 0x006E90F0 sub_006E90F0 (105 B)
@@ -411486,7 +422141,48 @@ void Class_006E9830::sub_006E9830(bool value)
 
 // [TODO] 0x006E9850 content::LoadInventory::vfunc_04 (126 B)
 // [TODO] 0x006E98D0 sub_006E98D0 (76 B)
-// [TODO] 0x006E9920 sub_006E9920 (77 B)
+// ============================================================================
+// [VERIFIED] sub_006E9920 (0x006E9920, 77 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_001FD060 (Proto 0x001FD060), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: proto
+// va: 0x006E9920
+// what: Adds up a count from every item in the object's collection into a 16-bit field.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+struct VObject {
+    virtual void Unk_00();
+    virtual void Unk_01();
+    virtual int Unk_02();
+};
+
+struct C_006e94d0 { void sub_006E94D0(unsigned int); };
+struct C_006e94f0 { int sub_006E94F0(); };
+struct C_006e9650 { int sub_006E9650(); };
+
+extern "C" int __fastcall sub_006E9920(char* value, int unused)
+{
+    int v_l8[2];
+    int ptr;
+    int result = *(int*)((char*)(int)value + 8);
+    if (result != 0) {
+        ptr = (int)&v_l8;
+        *(unsigned short*)((char*)(int)value + 0x10) = 0;
+        ((C_006e94d0*)ptr)->sub_006E94D0((unsigned int)result);
+        result = (int)((C_006e9650*)(int)&v_l8)->sub_006E9650();
+        if (result != 0) {
+            do {
+                *(unsigned short*)((char*)(int)value + 0x10) += (unsigned short)((VObject*)result)->Unk_02();
+                result = (int)((C_006e94f0*)(int)&v_l8)->sub_006E94F0();
+            } while (result != 0);
+        }
+    }
+    return result;
+}
+
 // [TODO] 0x006E9970 sub_006E9970 (152 B)
 // ============================================================================
 // [VERIFIED] sub_006E9A10 (0x006E9A10, 33 B)
@@ -411570,7 +422266,51 @@ void Class_006E9A40::sub_006E9A40(int a1)
     }
 }
 
-// [TODO] 0x006E9A70 sub_006E9A70 (105 B)
+// ============================================================================
+// [VERIFIED] sub_006E9A70 (0x006E9A70, 105 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_001FD1C0 (Proto 0x001FD1C0), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: proto
+// va: 0x006E9A70
+// what: Copies every item from the given collection into this object's collection under the same keys, adding a reference to each.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+struct VObject {
+    virtual void Unk_00();
+};
+
+struct C_006e94d0 { void sub_006E94D0(unsigned int); };
+struct C_006e94f0 { int sub_006E94F0(); };
+struct C_006e9530 { int sub_006E9530(); };
+struct C_006e95a0 { void sub_006E95A0(unsigned int, unsigned int); };
+struct C_006e9650 { int sub_006E9650(); };
+
+extern "C" void __fastcall sub_006E9A70(char* value, int unused, int obj)
+{
+    int v_l12[2];
+    int value2;
+    int ptr3;
+    int value3;
+    ((C_006e94d0*)(int)&v_l12)->sub_006E94D0((unsigned int)*(int*)((char*)obj + 8));
+    int ptr = (int)((C_006e9650*)(int)&v_l12)->sub_006E9650();
+    int ptr2 = ptr;
+    if (ptr2 != 0) {
+        do {
+            value2 = (int)((C_006e9530*)(int)&v_l12)->sub_006E9530();
+            ptr3 = *(int*)((char*)(int)value + 8);
+            value3 = value2;
+            ((VObject*)ptr2)->Unk_00();
+            ((C_006e95a0*)ptr3)->sub_006E95A0((unsigned int)value3, (unsigned int)ptr2);
+            ptr = (int)((C_006e94f0*)(int)&v_l12)->sub_006E94F0();
+            ptr2 = ptr;
+        } while (ptr2 != 0);
+    }
+    return;
+}
+
 // ============================================================================
 // [VERIFIED] content::LoadInventory::vfunc_03 (0x006E9AE0, 81 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -411795,7 +422535,43 @@ int Class_006E9F50::sub_006E9F50()
 }
 
 // [TODO] 0x006E9F60 sub_006E9F60 (185 B)
-// [TODO] 0x006EA020 sub_006EA020 (64 B)
+// ============================================================================
+// [VERIFIED] sub_006EA020 (0x006EA020, 64 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_001FE2C0 (Proto 0x001FE2C0), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: proto
+// va: 0x006EA020
+// what: Releases every item in the collection, then empties it.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+struct VObject {
+    virtual void Unk_00();
+    virtual void Unk_01();
+};
+
+struct C_006e9180 { int sub_006E9180(); };
+struct C_006e94d0 { void sub_006E94D0(unsigned int); };
+struct C_006e94f0 { int sub_006E94F0(); };
+struct C_006e9650 { int sub_006E9650(); };
+
+extern "C" void __fastcall sub_006EA020(char* value, int unused)
+{
+    int v_l8[2];
+    ((C_006e94d0*)(int)&v_l8)->sub_006E94D0((unsigned int)(int)value);
+    int ptr = (int)((C_006e9650*)(int)&v_l8)->sub_006E9650();
+    if (ptr != 0) {
+        do {
+            ((VObject*)ptr)->Unk_01();
+            ptr = (int)((C_006e94f0*)(int)&v_l8)->sub_006E94F0();
+        } while (ptr != 0);
+    }
+    ((C_006e9180*)(int)value)->sub_006E9180();
+    return;
+}
+
 // ============================================================================
 // [VERIFIED] sub_006EA060 (0x006EA060, 33 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -413355,7 +424131,35 @@ int __cdecl sub_006EBD10(void)
 }
 
 // [TODO] 0x006EBD20 sub_006EBD20 (51 B)
-// [TODO] 0x006EBD60 sub_006EBD60 (51 B)
+// ============================================================================
+// [VERIFIED] sub_006EBD60 (0x006EBD60, 51 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_00298930 (Proto 0x00298930), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: proto
+// va: 0x006EBD60
+// what: Converts an amount between two audio formats by scaling it with values each format reports.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+extern "C" int __cdecl sub_006F13A0(...);
+extern "C" int __cdecl sub_006F13C0(...);
+
+extern "C" int __cdecl sub_006EBD60(int value, int value2)
+{
+    int value3 = (int)sub_006F13C0((unsigned int)value);
+    int value4 = value3;
+    int value5 = (int)sub_006F13A0((unsigned int)value2);
+    int value6 = value5;
+    int value7 = (int)sub_006F13C0((unsigned int)value2);
+    int value8 = value7;
+    int value9 = value6;
+    int value10 = value9 * value4;
+    unsigned int value11 = value10 / (unsigned int)value8;
+    return (int)value11;
+}
+
 // [TODO] 0x006EBDA0 sub_006EBDA0 (62 B)
 // ============================================================================
 // [VERIFIED] sub_006EBDE0 (0x006EBDE0, 13 B)
@@ -413498,7 +424302,44 @@ int OmHalStream::vfunc_09(int a1)
 
 }
 
-// [TODO] 0x006EBFF0 audio::OmHalStream::vfunc_05 (46 B)
+// ============================================================================
+// [VERIFIED] audio::OmHalStream::vfunc_05 (0x006EBFF0, 46 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as audio::OmHalStream::vfunc_05 (Proto 0x00298C50), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: proto
+// va: 0x006EBFF0
+// what: Moves the audio stream's position forward by the given amount from where it is now.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052); calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+extern "C" void __fastcall sub_006EBFF0(char* self, int edx_unused, int a4)
+{
+    int t1002;
+    int t1003;
+    int t1004;
+    int t1005;
+    int v_l4;
+    int t1009;
+    int t1010;
+    int t1011;
+    int t1012;
+    int t1013;
+    t1002 = (int)((int)(self));
+    t1003 = (int)(*(int*)((char*)(t1002) + 4));
+    t1004 = (int)(*(int*)((char*)(t1003)));
+    t1005 = (int)((int)&v_l4);
+    ((void (__cdecl*)(int, int))(*(int*)((char*)(t1004) + 16)))((int)(t1004), (int)(t1005));
+    t1009 = (int)(*(int*)((char*)(t1002) + 4));
+    t1010 = (int)(*(int*)((char*)(t1009)));
+    t1011 = (int)((int)(a4));
+    t1012 = (int)(v_l4);
+    t1013 = (int)(t1012 + t1011);
+    ((int (__cdecl*)(int, int))(*(int*)((char*)(t1010) + 20)))((int)(t1010), (int)(t1013));
+    return;
+}
+
 // ============================================================================
 // [VERIFIED] audio::OmHalStream::vfunc_03 (0x006EC020, 13 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -414409,7 +425250,37 @@ void __cdecl sub_006ED480(int a1)
 }
 
 // [TODO] 0x006ED490 GlobalVehicleSound::vfunc_04 (109 B)
-// [TODO] 0x006ED500 sub_006ED500 (75 B)
+// ============================================================================
+// [VERIFIED] sub_006ED500 (0x006ED500, 75 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_002CFAA0 (0x002CFAA0), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: xb
+// va: 0x006ED500
+// what: Reads a string from the given source, stores its name key in the output and returns whether the read succeeded.
+// how: lifted from the Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+extern "C" int __cdecl sub_006DC190(...);
+struct C_006eb6a0 { void sub_006EB6A0(); };
+struct C_006eb6d0 { int sub_006EB6D0(); };
+struct C_006ebbd0 { int sub_006EBBD0(); };
+extern "C" bool __cdecl sub_006ECC20(...);
+
+extern "C" bool __cdecl sub_006ED500(int value, int obj)
+{
+    int v_l12[3];
+    ((C_006eb6a0*)(int)&v_l12)->sub_006EB6A0();
+    bool result = sub_006ECC20((unsigned int)value, (unsigned int)(int)&v_l12);
+    int value2 = (int)((C_006eb6d0*)(int)&v_l12)->sub_006EB6D0();
+    int value3 = (int)sub_006DC190((unsigned int)value2, (unsigned int)0);
+    int ptr = (int)&v_l12;
+    *(int*)obj = value3;
+    ((C_006ebbd0*)ptr)->sub_006EBBD0();
+    return result;
+}
+
 // [TODO] 0x006ED550 sub_006ED550 (57 B)
 // ============================================================================
 // [VERIFIED] audio::Sequence::vfunc_12 (0x006ED590, 6 B)
@@ -414656,7 +425527,27 @@ void __cdecl sub_006EDAA0(Holder_006EDAA0* holder, int a2, int a3, int a4)
     holder->m_Field20->sub_006EB050(a2, a3, 1, a4);
 }
 
-// [TODO] 0x006EDAC0 sub_006EDAC0 (37 B)
+// ============================================================================
+// [VERIFIED] sub_006EDAC0 (0x006EDAC0, 37 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_002938E0 (Proto 0x002938E0), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: proto
+// va: 0x006EDAC0
+// what: Writes the difference between two values reported by the object's inner stream to the output and returns true.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+struct C_004979D0 { int sub_004979D0(); };
+struct C_0066e150 { int sub_0066E150(); };
+
+extern "C" bool __cdecl sub_006EDAC0(int obj, int obj2)
+{
+    *(int*)obj2 = (int)((C_004979D0*)*(int*)((char*)obj + 0x20))->sub_004979D0() - (int)((C_0066e150*)*(int*)((char*)obj + 0x20))->sub_0066E150();
+    return (bool)true;
+}
+
 // ============================================================================
 // [VERIFIED] sub_006EDAF0 (0x006EDAF0, 21 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -414688,7 +425579,31 @@ bool __cdecl sub_006EDAF0(Holder_006EDAF0* holder, int* out)
     return true;
 }
 
-// [TODO] 0x006EDB10 sub_006EDB10 (40 B)
+// ============================================================================
+// [VERIFIED] sub_006EDB10 (0x006EDB10, 40 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_00293930 (Proto 0x00293930), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: proto
+// va: 0x006EDB10
+// what: Moves the inner stream to the given position measured from its start offset; returns false if the position lies before that offset.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+struct C_0066e150 { int sub_0066E150(); };
+struct C_006eafa0 { int sub_006EAFA0(unsigned int); };
+
+extern "C" bool __cdecl sub_006EDB10(int obj, int value)
+{
+    int value2 = (int)((C_0066e150*)*(int*)((char*)obj + 0x20))->sub_0066E150();
+    if ((unsigned int)value >= (unsigned int)value2) {
+        ((C_006eafa0*)*(int*)((char*)obj + 0x20))->sub_006EAFA0((unsigned int)(value - value2));
+        return (bool)true;
+    }
+    return (bool)false;
+}
+
 // ============================================================================
 // [VERIFIED] sub_006EDB40 (0x006EDB40, 23 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -414888,7 +425803,32 @@ void Class_006EDDD0::sub_006EDDD0(int a1, int a2)
     m_Field00->m_Field04(m_Field00, a1, a2);
 }
 
-// [TODO] 0x006EDDF0 sub_006EDDF0 (27 B)
+// ============================================================================
+// [VERIFIED] sub_006EDDF0 (0x006EDDF0, 27 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_00293D10 (Proto 0x00293D10), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: proto
+// va: 0x006EDDF0
+// what: Calls the object's third virtual method with the three given arguments.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052); calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+extern "C" void __fastcall sub_006EDDF0(char* self, int edx_unused, int a4, int a8, int a12)
+{
+    int t1001;
+    int t1002;
+    int t1003;
+    int t1004;
+    t1001 = (int)(*(int*)((char*)((int)(self))));
+    t1002 = (int)((int)(a12));
+    t1003 = (int)((int)(a8));
+    t1004 = (int)((int)(a4));
+    ((int (__cdecl*)(int, int, int, int))(*(int*)((char*)(t1001) + 8)))((int)(t1001), (int)(t1004), (int)(t1003), (int)(t1002));
+    return;
+}
+
 // [TODO] 0x006EDE10 sub_006EDE10 (91 B)
 // ============================================================================
 // [VERIFIED] om::ContentStream::vfunc_00 (0x006EDE70, 45 B)
@@ -417274,7 +428214,30 @@ template <> om::MetaType<audio::LayerTemplate>* om::MetaType<audio::LayerTemplat
     return this;
 }
 
-// [TODO] 0x006F0400 audio::LayerTemplate::vfunc_06 (45 B)
+// ============================================================================
+// [VERIFIED] audio::LayerTemplate::vfunc_06 (0x006F0400, 45 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as audio::LayerTemplate::vfunc_06 (0x002D1CF0), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: xb
+// va: 0x006F0400
+// what: Loads the audio layer template's data, then stores the name key of its name string.
+// how: lifted from the Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+extern "C" int __cdecl sub_006DC190(...);
+struct C_006eb6d0 { int sub_006EB6D0(); };
+struct C_006eccf0 { bool sub_006ECCF0(unsigned int); };
+
+extern "C" bool __fastcall sub_006F0400(char* value, int unused, int value2)
+{
+    bool result = ((C_006eccf0*)(int)value)->sub_006ECCF0((unsigned int)value2);
+    int value3 = (int)((C_006eb6d0*)((int)value + 60))->sub_006EB6D0();
+    *(int*)((char*)(int)value + 0x6c) = (int)sub_006DC190((unsigned int)value3, (unsigned int)0);
+    return result;
+}
+
 // [TODO] 0x006F0430 sub_006F0430 (99 B)
 // ============================================================================
 // [VERIFIED] audio::LayerTemplate::vfunc_12 (0x006F04A0, 6 B)
@@ -417754,7 +428717,49 @@ int Class_006F15D0::sub_006F15D0(int a1)
     return a1;
 }
 
-// [TODO] 0x006F1600 sub_006F1600 (50 B)
+// ============================================================================
+// [VERIFIED] sub_006F1600 (0x006F1600, 50 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_00296DF0 (Proto 0x00296DF0), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: proto
+// va: 0x006F1600
+// what: Removes the given node from a singly linked list, updating the list's head or tail as needed.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+extern "C" int __fastcall sub_006F1600(char* value, int unused, int obj)
+{
+    int result;
+    int ptr = *(int*)(int)value;
+    int ptr2 = 0;
+    int value2 = 0;
+    do {
+        if (ptr != obj) {
+            do {
+                ptr2 = ptr;
+                ptr = *(int*)ptr;
+            } while (ptr != obj);
+            if (ptr2 != 0) {
+                break;
+            }
+        }
+        result = *(int*)obj;
+        *(int*)(int)value = result;
+        value2 = 1;
+        break;
+    } while (0);
+    if (value2 == 0) {
+        result = *(int*)obj;
+        *(int*)ptr2 = result;
+    }
+    if (*(int*)obj == 0) {
+        *(int*)((char*)(int)value + 4) = ptr2;
+    }
+    return result;
+}
+
 // [TODO] 0x006F1640 sub_006F1640 (37 B)
 // [TODO] 0x006F1670 sub_006F1670 (72 B)
 // ============================================================================
@@ -418012,7 +429017,30 @@ int Class_006F1840::sub_006F1840()
     return (int)this + ((m_Field78 + (m_Field78 * 2)) * 4);
 }
 
-// [TODO] 0x006F1860 sub_006F1860 (72 B)
+// ============================================================================
+// [VERIFIED] sub_006F1860 (0x006F1860, 72 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0029A2A0 (Proto 0x0029A2A0), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: proto
+// va: 0x006F1860
+// what: Returns the entry after the given one in a ring of 12-byte entries, or null when the given one is the newest.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+extern "C" int __fastcall sub_006F1860(char* value, int unused, int value2)
+{
+    int value3 = (value2 - (int)value) / 12;
+    int value4 = *(unsigned char*)((char*)(int)value + 0x79) + *(unsigned char*)((char*)(int)value + 0x78) + -1;
+    int value5 = *(unsigned char*)((char*)(int)value + 0x7a);
+    if (value3 == value4 % value5) {
+        return 0;
+    }
+    unsigned int value6 = (value3 + 1) % (unsigned int)value5;
+    return (int)value + (((int)value6 + ((int)value6 << 1)) << 2);
+}
+
 // [TODO] 0x006F18B0 sub_006F18B0 (111 B)
 // [TODO] 0x006F1920 sub_006F1920 (910 B)
 // [TODO] 0x006F1CB0 sub_006F1CB0 (312 B)
@@ -418220,7 +429248,37 @@ int Class_006F2C00::sub_006F2C00(int a1)
     return a1;
 }
 
-// [TODO] 0x006F2C40 sub_006F2C40 (47 B)
+// ============================================================================
+// [VERIFIED] sub_006F2C40 (0x006F2C40, 47 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0029CBB0 (Proto 0x0029CBB0), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: proto
+// va: 0x006F2C40
+// what: Unlinks the given node from a doubly linked list, updating the list's head or tail as needed.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+extern "C" int __fastcall sub_006F2C40(char* value, int unused, int obj)
+{
+    int result;
+    int ptr = *(int*)((char*)obj + 4);
+    if (ptr == 0) {
+        *(int*)(int)value = *(int*)obj;
+    } else {
+        *(int*)ptr = *(int*)obj;
+    }
+    int ptr2 = *(int*)obj;
+    if (ptr2 == 0) {
+        result = *(int*)((char*)obj + 4);
+        *(int*)((char*)(int)value + 4) = result;
+        return result;
+    }
+    *(int*)((char*)ptr2 + 4) = *(int*)((char*)obj + 4);
+    return obj;
+}
+
 // ============================================================================
 // [VERIFIED] sub_006F2C70 (0x006F2C70, 18 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -418358,7 +429416,40 @@ int __cdecl sub_006F3450(int a1)
 
 // [TODO] 0x006F3460 audio::HalRsdFileStream::vfunc_00 (67 B)
 // [TODO] 0x006F34B0 audio::HalRsdFileStream::vfunc_05 (61 B)
-// [TODO] 0x006F34F0 audio::HalRsdFileStream::vfunc_01 (68 B)
+// ============================================================================
+// [VERIFIED] audio::HalRsdFileStream::vfunc_01 (0x006F34F0, 68 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as audio::HalRsdFileStream::vfunc_01 (0x002D6450), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: xb
+// va: 0x006F34F0
+// what: Returns the audio file stream's status (0 to 3) according to its internal state.
+// how: lifted from the Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+extern "C" int __fastcall sub_006F34F0(char* value, int unused)
+{
+    int result;
+    switch ((unsigned int)(int)*(short*)((char*)(int)value + 0x44)) {
+      case 2:
+        result = 3;
+        return result;
+      case 0:
+        return 0;
+      case 1:
+      case 3:
+        return 1;
+      case 4:
+      case 5:
+      case 6:
+        return 2;
+      default:
+        result = 3;
+        return result;
+    }
+}
+
 // ============================================================================
 // [VERIFIED] audio::HalRsdFileStream::vfunc_03 (0x006F3540, 41 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -418521,7 +429612,43 @@ bool HalRsdFileStream::vfunc_08(int a1)
 
 // [TODO] 0x006F3690 sub_006F3690 (70 B)
 // [TODO] 0x006F36E0 audio::HalRsdFileStream::vfunc_11 (255 B)
-// [TODO] 0x006F37E0 sub_006F37E0 (58 B)
+// ============================================================================
+// [VERIFIED] sub_006F37E0 (0x006F37E0, 58 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_002D6770 (0x002D6770), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: xb
+// va: 0x006F37E0
+// what: Calls an optional global callback with the given arguments and stores its byte result in the object; returns 0 when none is set.
+// how: lifted from the Xbox machine code by c2scope's il2c_lift (cl 13.10.3052); calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+extern "C" unsigned char DAT_0085D360[];
+
+extern "C" int __cdecl sub_006F37E0(int a4, int a8, int a12, int a16)
+{
+    int t1000;
+    int t1002;
+    int t1003;
+    int t1004;
+    int t1005;
+    int t1006;
+    t1000 = (int)((int)(*(int*)DAT_0085D360));
+    t1002 = (int)((int)(a4));
+    t1003 = (int)(t1002 + (int)72);
+    *(int*)((char*)(t1003)) = (int)((int)0);
+    if (t1000 != (int)0) {
+        t1004 = (int)((int)(a16));
+        t1005 = (int)((int)(a12));
+        t1006 = (int)((int)(a8));
+        *(int*)((char*)(t1003)) = (int)((int)0);
+        t1003 = (int)((int (__cdecl*)(int, int, int, int, int))(t1000))((int)(t1003), (int)((int)0), (int)(t1006), (int)(t1005), (int)(t1004));
+        *(unsigned char*)((char*)(t1002) + 65) = (unsigned char)((unsigned char)(t1003));
+    }
+    return (int)(t1003);
+}
+
 // [TODO] 0x006F3820 sub_006F3820 (155 B)
 // ============================================================================
 // [VERIFIED] audio::HalRsdFileStream::vfunc_15 (0x006F38C0, 45 B)
@@ -419395,7 +430522,33 @@ void HalRadicalAdpcmDecodeStream::vfunc_00()
 
 }
 
-// [TODO] 0x006F54E0 audio::HalRadicalAdpcmDecodeStream::vfunc_01 (56 B)
+// ============================================================================
+// [VERIFIED] audio::HalRadicalAdpcmDecodeStream::vfunc_01 (0x006F54E0, 56 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as audio::HalRadicalAdpcmDecodeStream::vfunc_01 (Proto 0x002AD370), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: proto
+// va: 0x006F54E0
+// what: Reports the ADPCM decode stream's status as 0, 1, 2 or 3 from its internal state.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+extern "C" int __fastcall sub_006F54E0(char* value, int unused)
+{
+    switch ((unsigned int)*(int*)((char*)(int)value + 0x1c)) {
+      case 0:
+        return 0;
+      case 1:
+        return 1;
+      case 2:
+      case 3:
+      case 4:
+        return 2;
+    }
+    return 3;
+}
+
 // [TODO] 0x006F5520 audio::HalRadicalAdpcmDecodeStream::vfunc_03 (56 B)
 // [TODO] 0x006F5560 audio::HalRadicalAdpcmDecodeStream::vfunc_04 (53 B)
 // [TODO] 0x006F55A0 audio::HalRadicalAdpcmDecodeStream::vfunc_07 (82 B)
@@ -419526,7 +430679,31 @@ void SeqEvent::vfunc_00(int a1)
 
 }
 
-// [TODO] 0x006F5760 audio::SeqEvent::vfunc_01 (51 B)
+// ============================================================================
+// [VERIFIED] audio::SeqEvent::vfunc_01 (0x006F5760, 51 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as audio::SeqEvent::vfunc_01 (0x002D6A20), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: xb
+// va: 0x006F5760
+// what: Runs the audio sequencer event's step with a temporary helper object made and released around it, returning the result.
+// how: lifted from the Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+struct C_006ff3a0 { void sub_006FF3A0(); };
+extern "C" bool __cdecl sub_006FF3B0(...);
+struct C_006ff570 { int sub_006FF570(); };
+
+extern "C" bool __stdcall sub_006F5760(int value)
+{
+    int v_l32[8];
+    ((C_006ff3a0*)(int)&v_l32)->sub_006FF3A0();
+    bool result = sub_006FF3B0((unsigned int)value, (unsigned int)(int)&v_l32);
+    ((C_006ff570*)(int)&v_l32)->sub_006FF570();
+    return result;
+}
+
 // ============================================================================
 // [VERIFIED] sub_006F57A0 (0x006F57A0, 15 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -422899,7 +434076,31 @@ void SeqEventExpression::vfunc_02(int a1)
 
 }
 
-// [TODO] 0x006F7FC0 audio::SeqActionExpression::vfunc_06 (68 B)
+// ============================================================================
+// [VERIFIED] audio::SeqActionExpression::vfunc_06 (0x006F7FC0, 68 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as audio::SeqActionExpression::vfunc_06 (0x002DA3A0), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: xb
+// va: 0x006F7FC0
+// what: Evaluates the audio sequencer action's expression using a temporary string and the sequence's variable table.
+// how: lifted from the Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+struct C_006eb6a0 { void sub_006EB6A0(); };
+struct C_006ebbd0 { int sub_006EBBD0(); };
+extern "C" void __cdecl sub_006FFB20(...);
+
+extern "C" void __fastcall sub_006F7FC0(char* value, int unused, int obj)
+{
+    int v_l12[3];
+    ((C_006eb6a0*)(int)&v_l12)->sub_006EB6A0();
+    sub_006FFB20((unsigned int)(*(int*)((char*)*(int*)((char*)*(int*)((char*)obj + 0x14) + 0x24) + 0x34) + 80), (unsigned int)(int)&v_l12, (unsigned int)(*(int*)((char*)(int)value + 4) + 8));
+    ((C_006ebbd0*)(int)&v_l12)->sub_006EBBD0();
+    return;
+}
+
 // [TODO] 0x006F8010 audio::SeqEventType<audio::SeqEventExpression>::vfunc_01 (88 B)
 // ============================================================================
 // [VERIFIED] sub_006F8070 (0x006F8070, 116 B)
@@ -424798,7 +435999,28 @@ void SeqEventVarTempo::vfunc_02(int a1)
 
 }
 
-// [TODO] 0x006F9540 audio::SeqActionVarTempo::vfunc_06 (41 B)
+// ============================================================================
+// [VERIFIED] audio::SeqActionVarTempo::vfunc_06 (0x006F9540, 41 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as audio::SeqActionVarTempo::vfunc_06 (0x002DB900), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: xb
+// va: 0x006F9540
+// what: Points the sequence's tempo variable fields at this audio action's data, then finishes the action.
+// how: lifted from the Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+struct C_006f57a0 { int sub_006F57A0(unsigned int, unsigned int); };
+
+extern "C" void __fastcall sub_006F9540(char* value, int unused, int obj)
+{
+    *(int*)((char*)*(int*)((char*)obj + 4) + 0x34) = *(int*)((char*)(int)value + 4) + 16;
+    *(int*)((char*)*(int*)((char*)obj + 4) + 0x3c) = *(int*)((char*)(int)value + 4) + 8;
+    ((C_006f57a0*)(int)value)->sub_006F57A0((unsigned int)0, (unsigned int)obj);
+    return;
+}
+
 // [TODO] 0x006F9570 audio::SeqEventType<audio::SeqEventVarTempo>::vfunc_01 (59 B)
 // ============================================================================
 // [VERIFIED] sub_006F95B0 (0x006F95B0, 116 B)
@@ -425080,7 +436302,27 @@ void SeqEventVarPosDist::vfunc_02(int a1)
 
 }
 
-// [TODO] 0x006F9750 audio::SeqActionVarPosDist::vfunc_06 (29 B)
+// ============================================================================
+// [VERIFIED] audio::SeqActionVarPosDist::vfunc_06 (0x006F9750, 29 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as audio::SeqActionVarPosDist::vfunc_06 (0x002DBB10), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: xb
+// va: 0x006F9750
+// what: Points the sequence's position-distance variable at this audio action's data, then finishes the action.
+// how: lifted from the Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+struct C_006f57a0 { int sub_006F57A0(unsigned int, unsigned int); };
+
+extern "C" void __fastcall sub_006F9750(char* value, int unused, int obj)
+{
+    *(int*)((char*)*(int*)((char*)obj + 4) + 0x44) = *(int*)((char*)(int)value + 4) + 8;
+    ((C_006f57a0*)(int)value)->sub_006F57A0((unsigned int)0, (unsigned int)obj);
+    return;
+}
+
 // ============================================================================
 // [VERIFIED] audio::SeqEventType<audio::SeqEventVarPosDist>::vfunc_01 (0x006F9770, 55 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -425897,8 +437139,68 @@ int SeqActionStream::vfunc_02(int a1, bool a2)
 
 }
 
-// [TODO] 0x006F9CB0 audio::SeqActionStream::vfunc_03 (52 B)
-// [TODO] 0x006F9CF0 sub_006F9CF0 (48 B)
+// ============================================================================
+// [VERIFIED] audio::SeqActionStream::vfunc_03 (0x006F9CB0, 52 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as audio::SeqActionStream::vfunc_03 (Proto 0x002A85D0), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: proto
+// va: 0x006F9CB0
+// what: If the action's sound stream is in state 2, calls a routine on it, then sets the stream action's state to 4.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+extern "C" int __cdecl sub_006F16C0(...);
+extern "C" void __cdecl sub_006F23B0(...);
+struct C_006f57a0 { int sub_006F57A0(unsigned int, unsigned int); };
+
+extern "C" void __fastcall sub_006F9CB0(char* value, int unused, int obj)
+{
+    int value3;
+    int value2 = *(int*)((char*)obj + 0xc);
+    if ((int)sub_006F16C0((unsigned int)value2) == 2) {
+        value3 = *(int*)((char*)obj + 0xc);
+        sub_006F23B0((unsigned int)value3);
+    }
+    ((C_006f57a0*)(int)value)->sub_006F57A0((unsigned int)4, (unsigned int)obj);
+    return;
+}
+
+// ============================================================================
+// [VERIFIED] sub_006F9CF0 (0x006F9CF0, 48 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_002DC0E0 (0x002DC0E0), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: xb
+// va: 0x006F9CF0
+// what: Passes the product of four float multipliers from the action, its sequence and its owner on to the action's audio stream.
+// how: lifted from the Xbox machine code by c2scope's il2c_lift (cl 13.10.3052); calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+extern "C" int __cdecl sub_006F16F0(unsigned int, float);
+
+extern "C" void __stdcall sub_006F9CF0(int a4)
+{
+    int t1000;
+    int t1001;
+    int t1002;
+    int t1003;
+    int t1004;
+    int t1005;
+    int t1006;
+    t1000 = (int)((int)(a4));
+    t1001 = (int)(*(int*)((char*)(t1000) + 20));
+    t1002 = (int)(*(int*)((char*)(t1001) + 36));
+    t1003 = (int)(*(int*)((char*)(t1002) + 52));
+    t1004 = (int)(*(int*)((char*)(t1000) + 4));
+    t1005 = (int)(*(int*)((char*)(t1004) + 32));
+    t1006 = (int)(*(int*)((char*)(t1000) + 12));
+    sub_006F16F0((unsigned int)(t1006), (float)(((((float)*(float*)((char*)(t1003) + 104) * (float)*(float*)((char*)(t1000))) * (float)*(float*)((char*)(t1005))) * (float)*(float*)((char*)(t1004) + 28))));
+    return;
+}
+
 // [TODO] 0x006F9D20 sub_006F9D20 (247 B)
 // ============================================================================
 // [VERIFIED] audio::SeqEventStream::vfunc_03 (0x006F9E20, 6 B)
@@ -426088,7 +437390,71 @@ void __cdecl sub_006F9F50(void)
 
 // [TODO] 0x006F9FD0 audio::SeqEventStream::vfunc_02 (96 B)
 // [TODO] 0x006FA030 sub_006FA030 (824 B)
-// [TODO] 0x006FA370 audio::SeqActionStream::vfunc_01 (133 B)
+// ============================================================================
+// [VERIFIED] audio::SeqActionStream::vfunc_01 (0x006FA370, 133 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as audio::SeqActionStream::vfunc_01 (0x002DC7C0), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: xb
+// va: 0x006FA370
+// what: Updates an audio sequencer stream action: when its stream is ready, refreshes its level and settings and starts it, then finishes the action.
+// how: lifted from the Xbox machine code by c2scope's il2c_lift (cl 13.10.3052); calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+extern "C" int __cdecl sub_006F16C0(...);
+extern "C" void __cdecl sub_006F16F0(unsigned int, float);
+extern "C" void __cdecl sub_006F2380(...);
+struct C_006f57a0 { int sub_006F57A0(unsigned int, unsigned int); };
+struct C_006f9d20 { void sub_006F9D20(unsigned int); };
+struct C_006f9e90 { void sub_006F9E90(unsigned int); };
+
+extern "C" void __fastcall sub_006FA370(char* self, int edx_unused, int a4)
+{
+    int t1001;
+    int t1002;
+    int t1005;
+    int t1006;
+    int t1009;
+    int t1010;
+    int t1011;
+    int t1012;
+    int t1013;
+    int t1014;
+    int t1018;
+    int t1022;
+    int t1026;
+    int t1030;
+    int t1036;
+    t1001 = (int)((int)(a4));
+    t1002 = (int)(*(int*)((char*)(t1001) + 12));
+    t1005 = (int)((int)(self));
+    if (t1002 != (int)0) {
+        t1006 = (int)sub_006F16C0((unsigned int)(t1002));
+        if (t1006 == (int)4 || t1006 == (int)3) {
+            t1009 = (int)(*(int*)((char*)(t1001) + 20));
+            t1010 = (int)(*(int*)((char*)(t1009) + 36));
+            t1011 = (int)(*(int*)((char*)(t1010) + 52));
+            t1012 = (int)(*(int*)((char*)(t1001) + 4));
+            t1013 = (int)(*(int*)((char*)(t1012) + 32));
+            t1014 = (int)(*(int*)((char*)(t1001) + 12));
+            sub_006F16F0((unsigned int)(t1014), (float)(((((float)*(float*)((char*)(t1011) + 104) * (float)*(float*)((char*)(t1001))) * (float)*(float*)((char*)(t1013))) * (float)*(float*)((char*)(t1012) + 28))));
+            t1018 = (int)(t1005);
+            ((C_006f9e90*)(t1018))->sub_006F9E90((unsigned int)(t1001));
+            t1022 = (int)(t1005);
+            ((C_006f9d20*)(t1022))->sub_006F9D20((unsigned int)(t1001));
+            t1026 = (int)(*(int*)((char*)(t1001) + 12));
+            sub_006F2380((unsigned int)(t1026));
+        }
+        t1030 = (int)(t1005);
+        ((C_006f57a0*)(t1030))->sub_006F57A0((unsigned int)((int)3), (unsigned int)(t1001));
+        return;
+    }
+    t1036 = (int)(t1005);
+    ((C_006f57a0*)(t1036))->sub_006F57A0((unsigned int)((int)0), (unsigned int)(t1001));
+    return;
+}
+
 // [TODO] 0x006FA400 audio::SeqActionStream::vfunc_05 (580 B)
 // ============================================================================
 // [VERIFIED] audio::SeqActionSilence::vfunc_02 (0x006FA650, 33 B)
@@ -428051,7 +439417,34 @@ void Class_006FF570::sub_006FF570()
 }
 
 // [TODO] 0x006FF580 sub_006FF580 (118 B)
-// [TODO] 0x006FF600 sub_006FF600 (58 B)
+// ============================================================================
+// [VERIFIED] sub_006FF600 (0x006FF600, 58 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_002AE3F0 (Proto 0x002AE3F0), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: proto
+// va: 0x006FF600
+// what: Reads two values from the stream and passes them to the given object if there is one; returns whether the read worked.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+extern "C" int __cdecl sub_006F3430(...);
+struct C_006ff580 { int sub_006FF580(unsigned int, unsigned int); };
+
+extern "C" bool __cdecl sub_006FF600(int value, int obj)
+{
+    int v_l8[2];
+    int value2 = (int)sub_006F3430((unsigned int)value, (unsigned int)(int)&v_l8);
+    if ((unsigned char)value2 != 0) {
+        if (obj != 0) {
+            value2 = (int)((C_006ff580*)obj)->sub_006FF580((unsigned int)*(int*)&v_l8[0], (unsigned int)*(int*)&v_l8[1]);
+        }
+        return (bool)true;
+    }
+    return (bool)false;
+}
+
 // [TODO] 0x006FF640 sub_006FF640 (63 B)
 // [TODO] 0x006FF680 sub_006FF680 (63 B)
 // [TODO] 0x006FF6C0 sub_006FF6C0 (64 B)
@@ -428335,7 +439728,40 @@ L_27:
 // [TODO] 0x00700660 sub_00700660 (125 B)
 // [TODO] 0x007006E0 sub_007006E0 (90 B)
 // [TODO] 0x00700740 sub_00700740 (37 B)
-// [TODO] 0x00700770 sub_00700770 (42 B)
+// ============================================================================
+// [VERIFIED] sub_00700770 (0x00700770, 42 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_002ACC00 (Proto 0x002ACC00), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: proto
+// va: 0x00700770
+// what: Removes the given object from one of its lists and deletes it.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+struct VObject {
+    virtual void Unk_00();
+    virtual int Unk_01(int);
+};
+
+struct C_006f1600 { int sub_006F1600(unsigned int); };
+
+extern "C" void __fastcall sub_00700770(char* value, int unused, int obj)
+{
+    int value2;
+    if (obj != 0) {
+        value2 = obj + 4;
+    } else {
+        value2 = 0;
+    }
+    ((C_006f1600*)((int)value + 36))->sub_006F1600((unsigned int)value2);
+    if (obj != 0) {
+        ((VObject*)obj)->Unk_01(1);
+    }
+    return;
+}
+
 // [TODO] 0x007007A0 sub_007007A0 (47 B)
 // [TODO] 0x007007D0 sub_007007D0 (86 B)
 // [TODO] 0x00700830 sub_00700830 (608 B)
@@ -429091,7 +440517,31 @@ int PlayerBink::vfunc_10()
 }
 
 // [TODO] 0x007013F0 sub_007013F0 (303 B)
-// [TODO] 0x00701520 sub_00701520 (16 B)
+// ============================================================================
+// [VERIFIED] sub_00701520 (0x00701520, 16 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_002B0260 (Proto 0x002B0260), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: proto
+// va: 0x00701520
+// what: Calls a routine on a global object when that object exists.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+extern "C" int DAT_0085D5A8;
+struct C_007013f0 { void sub_007013F0(); };
+
+extern "C" void __cdecl sub_00701520(void)
+{
+    int ptr = DAT_0085D5A8;
+    if (ptr != 0) {
+        ((C_007013f0*)ptr)->sub_007013F0();
+        return;
+    }
+    return;
+}
+
 // [TODO] 0x00701530 sub_00701530 (80 B)
 // ============================================================================
 // [VERIFIED] movie::PlayerBink::vfunc_00 (0x00701580, 8 B)
@@ -432790,7 +444240,39 @@ void __cdecl sub_00705430(void)
 {
 }
 
-// [TODO] 0x00705440 sub_00705440 (44 B)
+// ============================================================================
+// [VERIFIED] sub_00705440 (0x00705440, 44 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_00286340 (Proto 0x00286340), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: proto
+// va: 0x00705440
+// what: Replaces the reference-counted object held at +0x84 with the given one, adjusting both reference counts.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+struct VObject {
+    virtual int Unk_00();
+};
+struct VObject2 {
+    virtual void Unk_00();
+    virtual int Unk_01();
+};
+
+extern "C" void __fastcall sub_00705440(char* value, int unused, int obj)
+{
+    if (obj != 0) {
+        ((VObject*)obj)->Unk_00();
+    }
+    int ptr = *(int*)((char*)(int)value + 0x84);
+    if (ptr != 0) {
+        ((VObject2*)ptr)->Unk_01();
+    }
+    *(int*)((char*)(int)value + 0x84) = obj;
+    return;
+}
+
 // ============================================================================
 // [VERIFIED] sub_00705470 (0x00705470, 17 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
@@ -433960,10 +445442,138 @@ d3dVehicleShader* d3dVehicleShader::vfunc_03(int a1)
 
 // [TODO] 0x007088D0 pure3d::d3dVehicleShader::vfunc_15 (292 B)
 // [TODO] 0x00708A00 pure3d::d3dVehicleShader::vfunc_25 (1058 B)
-// [TODO] 0x00708E30 sub_00708E30 (44 B)
-// [TODO] 0x00708E60 sub_00708E60 (44 B)
-// [TODO] 0x00708E90 sub_00708E90 (44 B)
-// [TODO] 0x00708EC0 sub_00708EC0 (44 B)
+// ============================================================================
+// [VERIFIED] sub_00708E30 (0x00708E30, 44 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0023EE90 (Proto 0x0023EE90), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: proto
+// va: 0x00708E30
+// what: Replaces the object's first stored texture, adding a reference to the new one and releasing the old one.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+struct VObject {
+    virtual int Unk_00();
+};
+struct VObject2 {
+    virtual void Unk_00();
+    virtual int Unk_01();
+};
+
+extern "C" void __fastcall sub_00708E30(char* value, int unused, int obj)
+{
+    if (obj != 0) {
+        ((VObject*)obj)->Unk_00();
+    }
+    int ptr = *(int*)((char*)(int)value + 0xf0);
+    if (ptr != 0) {
+        ((VObject2*)ptr)->Unk_01();
+    }
+    *(int*)((char*)(int)value + 0xf0) = obj;
+    return;
+}
+
+// ============================================================================
+// [VERIFIED] sub_00708E60 (0x00708E60, 44 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0023EEC0 (Proto 0x0023EEC0), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: proto
+// va: 0x00708E60
+// what: Replaces the object's second stored texture, adding a reference to the new one and releasing the old one.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+struct VObject {
+    virtual int Unk_00();
+};
+struct VObject2 {
+    virtual void Unk_00();
+    virtual int Unk_01();
+};
+
+extern "C" void __fastcall sub_00708E60(char* value, int unused, int obj)
+{
+    if (obj != 0) {
+        ((VObject*)obj)->Unk_00();
+    }
+    int ptr = *(int*)((char*)(int)value + 0xf4);
+    if (ptr != 0) {
+        ((VObject2*)ptr)->Unk_01();
+    }
+    *(int*)((char*)(int)value + 0xf4) = obj;
+    return;
+}
+
+// ============================================================================
+// [VERIFIED] sub_00708E90 (0x00708E90, 44 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0023EEF0 (Proto 0x0023EEF0), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: proto
+// va: 0x00708E90
+// what: Replaces the object's third stored texture, adding a reference to the new one and releasing the old one.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+struct VObject {
+    virtual int Unk_00();
+};
+struct VObject2 {
+    virtual void Unk_00();
+    virtual int Unk_01();
+};
+
+extern "C" void __fastcall sub_00708E90(char* value, int unused, int obj)
+{
+    if (obj != 0) {
+        ((VObject*)obj)->Unk_00();
+    }
+    int ptr = *(int*)((char*)(int)value + 0xf8);
+    if (ptr != 0) {
+        ((VObject2*)ptr)->Unk_01();
+    }
+    *(int*)((char*)(int)value + 0xf8) = obj;
+    return;
+}
+
+// ============================================================================
+// [VERIFIED] sub_00708EC0 (0x00708EC0, 44 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_0023EF20 (Proto 0x0023EF20), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: proto
+// va: 0x00708EC0
+// what: Replaces the object's fourth stored texture, adding a reference to the new one and releasing the old one.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+struct VObject {
+    virtual int Unk_00();
+};
+struct VObject2 {
+    virtual void Unk_00();
+    virtual int Unk_01();
+};
+
+extern "C" void __fastcall sub_00708EC0(char* value, int unused, int obj)
+{
+    if (obj != 0) {
+        ((VObject*)obj)->Unk_00();
+    }
+    int ptr = *(int*)((char*)(int)value + 0xfc);
+    if (ptr != 0) {
+        ((VObject2*)ptr)->Unk_01();
+    }
+    *(int*)((char*)(int)value + 0xfc) = obj;
+    return;
+}
+
 // [TODO] 0x00708EF0 sub_00708EF0 (96 B)
 // ============================================================================
 // [VERIFIED] pure3d::d3dShadowShader::vfunc_16 (0x00708F50, 6 B)
@@ -436465,7 +448075,88 @@ void Class_0071A410::sub_0071A410()
     sub_0070276E((int)DAT_0072C920);
 }
 
-// [TODO] 0x0071A420 sub_0071A420 (163 B)
+// ============================================================================
+// [VERIFIED] sub_0071A420 (0x0071A420, 163 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_00311960 (0x00311960), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: xb
+// va: 0x0071A420
+// what: Clears a block of 32 global values to zero.
+// how: lifted from the Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+extern "C" int DAT_008017C0;
+extern "C" int DAT_008017C4;
+extern "C" int DAT_008017C8;
+extern "C" int DAT_008017CC;
+extern "C" int DAT_008017D0;
+extern "C" int DAT_008017D4;
+extern "C" int DAT_008017D8;
+extern "C" int DAT_008017DC;
+extern "C" int DAT_008017E0;
+extern "C" int DAT_008017E4;
+extern "C" int DAT_008017E8;
+extern "C" int DAT_008017EC;
+extern "C" int DAT_008017F0;
+extern "C" int DAT_008017F4;
+extern "C" int DAT_008017F8;
+extern "C" int DAT_008017FC;
+extern "C" int DAT_00801800;
+extern "C" int DAT_00801804;
+extern "C" int DAT_00801808;
+extern "C" int DAT_0080180C;
+extern "C" int DAT_00801810;
+extern "C" int DAT_00801814;
+extern "C" int DAT_00801818;
+extern "C" int DAT_0080181C;
+extern "C" int DAT_00801820;
+extern "C" int DAT_00801824;
+extern "C" int DAT_00801828;
+extern "C" int DAT_0080182C;
+extern "C" int DAT_00801830;
+extern "C" int DAT_00801834;
+extern "C" int DAT_00801838;
+extern "C" int DAT_0080183C;
+
+extern "C" int __cdecl sub_0071A420(void)
+{
+    DAT_008017C0 = 0;
+    DAT_008017C4 = 0;
+    DAT_008017C8 = 0;
+    DAT_008017CC = 0;
+    DAT_008017D0 = 0;
+    DAT_008017D4 = 0;
+    DAT_008017D8 = 0;
+    DAT_008017DC = 0;
+    DAT_008017E0 = 0;
+    DAT_008017E4 = 0;
+    DAT_008017E8 = 0;
+    DAT_008017EC = 0;
+    DAT_008017F0 = 0;
+    DAT_008017F4 = 0;
+    DAT_008017F8 = 0;
+    DAT_008017FC = 0;
+    DAT_00801800 = 0;
+    DAT_00801804 = 0;
+    DAT_00801808 = 0;
+    DAT_0080180C = 0;
+    DAT_00801810 = 0;
+    DAT_00801814 = 0;
+    DAT_00801818 = 0;
+    DAT_0080181C = 0;
+    DAT_00801820 = 0;
+    DAT_00801824 = 0;
+    DAT_00801828 = 0;
+    DAT_0080182C = 0;
+    DAT_00801830 = 0;
+    DAT_00801834 = 0;
+    DAT_00801838 = 0;
+    DAT_0080183C = 0;
+    return 0;
+}
+
 // [TODO] 0x0071A4D0 sub_0071A4D0 (124 B)
 // ============================================================================
 // [VERIFIED] sub_0071A550 (0x0071A550, 41 B)
@@ -470985,7 +482676,64 @@ void __cdecl sub_00725F40(void)
     sub_0070276E(sub_0072DD40);
 }
 
-// [TODO] 0x00725F70 sub_00725F70 (103 B)
+// ============================================================================
+// [VERIFIED] sub_00725F70 (0x00725F70, 103 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_002E9070 (Proto 0x002E9070), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: proto
+// va: 0x00725F70
+// what: Zeroes a block of twenty global values when the game starts.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+extern "C" int DAT_0082B390;
+extern "C" int DAT_0082B394;
+extern "C" int DAT_0082B398;
+extern "C" int DAT_0082B39C;
+extern "C" int DAT_0082B3A0;
+extern "C" int DAT_0082B3A4;
+extern "C" int DAT_0082B3A8;
+extern "C" int DAT_0082B3AC;
+extern "C" int DAT_0082B3B0;
+extern "C" int DAT_0082B3B4;
+extern "C" int DAT_0082B3B8;
+extern "C" int DAT_0082B3BC;
+extern "C" int DAT_0082B3C0;
+extern "C" int DAT_0082B3C4;
+extern "C" int DAT_0082B3C8;
+extern "C" int DAT_0082B3CC;
+extern "C" int DAT_0082B3D0;
+extern "C" int DAT_0082B3D4;
+extern "C" int DAT_0082B3D8;
+extern "C" int DAT_0082B3DC;
+
+extern "C" int __cdecl sub_00725F70(void)
+{
+    DAT_0082B390 = 0;
+    DAT_0082B394 = 0;
+    DAT_0082B398 = 0;
+    DAT_0082B39C = 0;
+    DAT_0082B3A0 = 0;
+    DAT_0082B3A4 = 0;
+    DAT_0082B3A8 = 0;
+    DAT_0082B3AC = 0;
+    DAT_0082B3B0 = 0;
+    DAT_0082B3B4 = 0;
+    DAT_0082B3B8 = 0;
+    DAT_0082B3BC = 0;
+    DAT_0082B3C0 = 0;
+    DAT_0082B3C4 = 0;
+    DAT_0082B3C8 = 0;
+    DAT_0082B3CC = 0;
+    DAT_0082B3D0 = 0;
+    DAT_0082B3D4 = 0;
+    DAT_0082B3D8 = 0;
+    DAT_0082B3DC = 0;
+    return 0;
+}
+
 // ============================================================================
 // [VERIFIED] sub_00725FE0 (0x00725FE0, 33 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4

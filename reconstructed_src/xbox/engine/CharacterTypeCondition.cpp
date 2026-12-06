@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail Xbox default.xbe, engine/CharacterTypeCondition.cpp (2 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail Xbox default.xbe, engine/CharacterTypeCondition.cpp (3 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 2 of 3 functions matched (66.67%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_Xbox.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 3 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -88,5 +86,29 @@ CharacterTypeCondition* CharacterTypeCondition::vfunc_03(int a1)
         sub_0023F7A0((int)this);
     }
     return this;
+}
+
+// ============================================================================
+// [VERIFIED] CharacterTypeCondition::vfunc_15 (0x000DDAD0, 37 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: Condition: true when the character's type number equals the type this condition checks for.
+// ============================================================================
+// bin: xb
+// va: 0x000DDAD0
+// what: Condition: true when the character's type number equals the type this condition checks for.
+// how: lifted from the Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+extern "C" bool __fastcall sub_000DDAD0(char* value, int unused, int obj, int unused2)
+{
+    int ptr;
+    bool result = false;
+    if (obj != 0) {
+        ptr = *(int*)((char*)obj + 0xc);
+        if (ptr != 0) {
+            result = *(int*)((char*)(int)value + 0x10) == *(int*)((char*)*(int*)((char*)ptr + 0x50) + 0xb8);
+        }
+    }
+    return result;
 }
 
