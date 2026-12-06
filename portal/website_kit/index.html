@@ -850,10 +850,11 @@
           </button>
           <button type="button" id="nav-workbench" class="side-btn view-nav" onclick="switchView('workbench')">
             <span class="side-btn-left"><span class="n" aria-hidden="true">02</span>Workbench</span>
-            <span class="side-badge" id="total-rem-count" title="Functions left to match">—</span>
+            <span class="side-badge" id="total-rem-count" title="PC functions left to match">—</span>
           </button>
           <button type="button" id="nav-versions" class="side-btn view-nav" onclick="switchView('versions')" title="The Xbox game, the April 2006 prototype and the PS2 game">
             <span class="side-btn-left"><span class="n" aria-hidden="true">03</span>Other versions</span>
+            <span class="side-badge" id="versions-rem-count" title="Xbox, prototype and PS2 functions left to match">—</span>
           </button>
           <button type="button" id="nav-scripts" class="side-btn view-nav" onclick="switchView('scripts')">
             <span class="side-btn-left"><span class="n" aria-hidden="true">04</span>Game scripts</span>
@@ -1617,12 +1618,12 @@
   // The Workbench lists the PC game, the main target; "Other versions" is the same page for the Xbox game,
   // the prototype and the PS2 game. Each has its own list of views.
   let WB_GAME = 'pc';
+  let PICK_FIRST = false;              // open the list's first function once it loads (the page's game changed)
   const LANES = {
     pc: [
       ['ALL', 'All PC functions', 'Every PC function still to match'],
       ['XB_TWIN_DONE', 'Head start: Xbox version matched', "PC functions whose Xbox version is already matched: they open with that code, Xbox addresses already renamed to the PC's"],
       ['GOOD_FIRST', 'Good first functions', 'Small functions with a head start: a matched look-alike, matched before, or named'],
-      ['IN_GUIDE', 'Described by the specs', "What each one does is already written down, with a link to the spec"],
       ['PARTIAL', 'Partly done (resume)', 'Functions with a saved best attempt'],
       ['NEEDS_NAMES', 'Matched, names still to work out', 'Functions that already match byte for byte but still use stand-in names (sub_..., DAT_..., m_Field08) or raw addresses: name them. No assembly needed. Nearest to finished first.'],
       ['VERIFIED', 'Already matched', 'Matched functions, to read, tidy or try on their look-alikes'],
@@ -1921,6 +1922,7 @@
       WB_GAME = game;
       if (changed) {
         fillLaneMenu();
+        if (currentTask && (currentTask.bin === 'pc') !== (game === 'pc')) PICK_FIRST = true;
         if (queueLoadedOnce && !opts.keepQueue) resetPageAndLoadQueue(true);
       }
     }
@@ -2049,7 +2051,10 @@
 
   function applyCounts(s) {
     if (!s) return;
-    if (s.total_remaining_indexed !== undefined && s.total_remaining_indexed !== null) {
+    if (s.remaining_by_game) {
+      $('total-rem-count').textContent = fmtInt(s.remaining_by_game.pc);
+      $('versions-rem-count').textContent = fmtInt(s.remaining_by_game.other);
+    } else if (s.total_remaining_indexed !== undefined && s.total_remaining_indexed !== null) {
       $('total-rem-count').textContent = fmtInt(s.total_remaining_indexed);
     }
     const tc = s.tier_counts;
@@ -2654,6 +2659,10 @@
       totalMatching = Number(data.total) || 0;
       PAGE_ITEMS = Array.isArray(data.items) ? data.items : [];
       queueLoadedOnce = true;
+      if (PICK_FIRST && PAGE_ITEMS.length && !isBusy && !autopilotRunning && !editorDirty()) {
+        PICK_FIRST = false;
+        selectTaskById(PAGE_ITEMS[0].id, { quiet: true });
+      }
       $('queue-count').textContent = fmtInt(totalMatching);
       const maxPage = Math.max(1, Math.ceil(totalMatching / pageSize));
       if (currentPage > maxPage) currentPage = maxPage;

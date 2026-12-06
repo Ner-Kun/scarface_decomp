@@ -1717,11 +1717,11 @@ def test_the_page_hears_which_hour_and_weather_the_exported_city_is_at(monkeypat
         def _json(self, obj, code=200):
             sent.append((code, obj))
 
-    server.Handler.do_GET(Fake())
+    server.Handler._get(Fake())
     assert sent[-1][1]["city_made"] is None and sent[-1][1]["city_files"] == 0      # nothing exported yet
     server.Handler.post_game_files_blender(Fake(), {"version": "pc", "hour": 18, "weather": "rain"})
     server.BLENDER._thread.join(60)
-    server.Handler.do_GET(Fake())
+    server.Handler._get(Fake())
     reply = sent[-1][1]
     assert reply["city_made"] == {"hour": 18.0, "weather": "rain"} and reply["city_files"] == 4 and reply["city_current"]
     assert (reply["city"]["hour"], reply["city"]["weather"]) == (18.0, "rain")

@@ -1,6 +1,6 @@
 // bin: xb
 // va: 0x002CC080
-// tool: the portal's starter code (no AI); this function only became matchable when a false start inside it was taken out (#224-#229)
+// tool: the portal's starter code (no AI)
 // sub_002CC080 (0x002CC080, 17 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.

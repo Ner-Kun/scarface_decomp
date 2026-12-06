@@ -3237,10 +3237,12 @@ class Handler(BaseHTTPRequestHandler):
                 tiers = Counter(t["tier"] for t in listed if t["status"] != "VERIFIED")
                 tiers["PARTIAL"] = sum(1 for t in listed if t["status"] == "PARTIAL")
                 remaining = sum(1 for t in listed if t["status"] != "VERIFIED")
+                remaining_pc = sum(1 for t in listed if t["status"] != "VERIFIED" and t["bin"] == "pc")
                 copies = Counter(t["in_retail"] for t in ALL_TASKS if t.get("in_retail") and t["status"] != "VERIFIED")
                 return self._json({"progress": progress(), "leaderboard": leaderboard(),
                                    "audit_log": read_json(AUDIT_JSON, []), "sources": list_sources(),
                                    "tier_counts": dict(tiers), "total_remaining_indexed": remaining,
+                                   "remaining_by_game": {"pc": remaining_pc, "other": remaining - remaining_pc},
                                    "repo_url": REPO_URL, "lookalikes": lookalike_summary(),
                                    "binary_problems": BINARY_PROBLEMS, "scripts": script_check_summary(),
                                    "proto_in_retail": {"same_code": copies["code"], "same_method": copies["method"]},

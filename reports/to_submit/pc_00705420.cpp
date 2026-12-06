@@ -1,6 +1,6 @@
 // bin: pc
 // va: 0x00705420
-// tool: the portal's starter code (no AI); this function only became matchable when a false start inside it was taken out (#224-#229)
+// tool: the portal's starter code (no AI)
 // pure3d::d3dLayeredShader::vfunc_24 is already matched in the retail Xbox game (0x002C2440); this is
 // that code. This build's machine code is different, so expect to change a few things.
 // Xbox addresses renamed for the PC: 5 name(s) now carry the PC address, found from the
@@ -11,6 +11,7 @@
 // bin: xb
 // va: 0x002C2440
 // what: Returns the text at 0x3D97A0 when the flag at +0x48 is clear, otherwise the text at 0x3D9794.
+// how: shape
 // unit: twin of 0x00027600 (same code shape; examiner WO14 list)
 // tool: Claude Fable 5.2 (from the bytes, by its verified twin)
 

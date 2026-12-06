@@ -1352,7 +1352,7 @@ def test_the_dashboard_lists_what_is_set_up_and_what_is_missing(page):
 
 
 def test_functions_the_specs_describe_have_their_own_list(page):
-    page.click(".side-btn:has-text('Workbench')")
+    page.click("#nav-versions")              # the specs describe the Xbox game's functions
     page.select_option("#lane-filter", "IN_GUIDE")
     end = time.monotonic() + 5.0                              # the list's own refresh may still be on its way
     while calls("/api/queue")[-1:] and calls("/api/queue")[-1][1].get("lane") != "IN_GUIDE" and time.monotonic() < end:

@@ -1,6 +1,6 @@
 // bin: xb
 // va: 0x002487F0
-// tool: the portal's starter code (no AI); this function only became matchable when a false start inside it was taken out (#224-#229)
+// tool: the portal's starter code (no AI)
 // core::ControllerSystemXBox::vfunc_12 is already matched in the April 2006 prototype (Proto 0x00205BB0); this is
 // that code. This build's machine code is different, so expect to change a few things.
 // core::ControllerSystemXBox::vfunc_12 (Proto 0x00205BB0, 19 bytes)
