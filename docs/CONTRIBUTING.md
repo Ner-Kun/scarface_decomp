@@ -88,6 +88,11 @@ It changes nothing. Asking for help? `python portal/doctor.py --share` prints th
 or folders, ready to paste into #help on Discord. `START_PORTAL` runs a quick version every time it starts and
 shows only what needs fixing.
 
+**A PC function whose Xbox twin is already matched** opens with the Xbox C++ as its starting code, with the
+Xbox addresses already renamed to the PC's (from the function pairing and the order of the calls and globals in
+the two functions). The comment at the top lists any address it couldn't place. What is left is the PC build's
+own differences: x87 floating point instead of SSE, exception frames, and what each build inlined.
+
 **When the portal itself breaks**, it shows a box in the corner with the error and three buttons: see whether
 it is already reported on GitHub, report it (a new GitHub issue opens with everything filled in; you add one
 line about what you were doing and press Submit), or copy it for #help on Discord. Nothing is sent unless you

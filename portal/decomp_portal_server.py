@@ -54,6 +54,7 @@ import game_files as GF  # noqa: E402
 import names as NAMES  # noqa: E402
 import class_merge as CM  # noqa: E402
 import error_reports as ER  # noqa: E402
+import xb_to_pc as X2P  # noqa: E402
 import good_first as GOOD  # noqa: E402
 import readability as READ  # noqa: E402
 import discord_feed as DISCORD  # noqa: E402
@@ -775,12 +776,33 @@ def lookalike_starter(t: dict) -> Tuple[str, str]:
     return "", ""
 
 
+_XB_PC_PAIRS: Optional[Tuple[Dict[int, int], Dict[int, int]]] = None
+
+
+def xb_pc_pairs() -> Tuple[Dict[int, int], Dict[int, int]]:
+    """({Xbox address: PC address}, {PC address: Xbox address}) from reports/pairing_xb_pc.json: the same
+    function in the two builds, found by its code (portal/tools/pairing.py). Read once."""
+    global _XB_PC_PAIRS
+    if _XB_PC_PAIRS is None:
+        x2p: Dict[int, int] = {}
+        try:
+            for row in json.loads((REPORTS_DIR / "pairing_xb_pc.json").read_text(encoding="utf-8")).get("pairs", []):
+                x2p[int(row[0], 16)] = int(row[1], 16)
+        except (OSError, ValueError, TypeError, IndexError):
+            pass
+        _XB_PC_PAIRS = (x2p, {v: k for k, v in x2p.items()})
+    return _XB_PC_PAIRS
+
+
 def counterparts(t: dict) -> List[dict]:
     """The same class method in the other builds (retail Xbox, PC, prototype, PS2), whatever its code. A PS2
     function paired with an Xbox one (portal/tools/ps2_pairing.py) has that one as its counterpart even
     when neither has a name."""
     out = [m for m in BY_SYMBOL.get(t["symbol"], []) if m is not t and m["bin"] != t["bin"]] if "::" in t["symbol"] else []
     twin = TASK_BY_ID.get("xb_" + t["xbox_twin"][2:]) if t.get("xbox_twin") else None
+    if twin is None and t["bin"] == "pc":                 # the PC function's Xbox twin, found by its code
+        xa = xb_pc_pairs()[1].get(t["fva_int"])
+        twin = TASK_BY_ID.get(f"xb_{xa:08X}") if xa is not None else None
     if twin is not None and twin not in out:
         out.insert(0, twin)
     if t["bin"] == "xb":
@@ -817,8 +839,33 @@ def counterpart_starter(t: dict) -> Tuple[str, str]:
             if PO.is_ps2(t["bin"]) or PO.is_ps2(m["bin"]):
                 head += ("// The PS2 game was built with another compiler (CodeWarrior, not Visual C++): the C++ is\n"
                          "// the same source, but names, calls and globals may need other declarations.\n")
-            return head + e["code"].strip() + "\n", m["id"]
+            code = e["code"].strip() + "\n"
+            if t["bin"] == "pc" and m["bin"] == "xb":
+                code, head = xbox_to_pc(t, m, code, head)
+            return head + code, m["id"]
     return "", ""
+
+
+def xbox_to_pc(t: dict, m: dict, code: str, head: str) -> Tuple[str, str]:
+    """The Xbox match's text with its addresses renamed for the PC function (portal/tools/xb_to_pc.py), and a
+    head that says what was renamed and what is left. The text as it was when the bytes are not there."""
+    try:
+        xb_img, pc_img = image_for("xb"), image_for("pc")
+        xb_code, pc_code = target_bytes(m), target_bytes(t)
+        if not (xb_img and pc_img and xb_code and pc_code):
+            return code, head
+        new, renamed, left = X2P.translate(code, xb_code, m["fva_int"], xb_img, pc_code, t["fva_int"], pc_img,
+                                           xb_pc_pairs()[0])
+    except Exception:  # noqa: BLE001 - the Xbox text as it is is still the best start
+        return code, head
+    head += (f"// Xbox addresses renamed for the PC: {renamed} name(s) now carry the PC address, found from the\n"
+             f"// function pairing and the order of the calls and globals in the two functions' code.\n")
+    if left:
+        head += ("// Still Xbox addresses (find the PC one in the disassembly): " + ", ".join(left[:12])
+                 + (f" and {len(left) - 12} more" if len(left) > 12 else "") + ".\n")
+    head += ("// Usual PC differences: x87 floating point instead of SSE, an exception frame where objects with\n"
+             "// destructors are live, and functions the Xbox build inlined or didn't (docs/COMPILER_NOTES.md).\n")
+    return new, head
 
 
 def ps2_starter(t: dict) -> str:
