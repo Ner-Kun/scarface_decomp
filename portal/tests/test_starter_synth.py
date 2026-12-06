@@ -264,3 +264,27 @@ def test_adjustor_thunk_starter_compiles_to_the_thunk():
     assert cr.ok, cr.error
     fn, why = MV.select_function(MV.CoffObject(cr.obj).functions(), "vfunc_00@ControllerSystemXBox@core@@")
     assert fn is not None and fn.code[:4] == target[:4] and len(fn.code) == 8 and len(fn.relocs) == 1, why
+
+
+
+@needs_compiler
+def test_a_label_before_the_end_still_compiles(tmp_path):
+    """A jump to the function's last instructions, when the starter can't read them (they become // TODO
+    comments) and the function returns nothing: the label must still be followed by a statement, or MSVC
+    stops with "missing ';' before '}'" (seen on an 11 KB PC function)."""
+    import types
+    import starter_synth as SS
+    lf = types.SimpleNamespace(locals={}, vars=[])
+    for tail in ([SS.SComment("TODO: mov dword ptr fs:[0x0], ecx")],
+                 [SS.SComment("TODO: mov esp, ebp"), SS.SRet(None, None)], []):
+        stmts = [SS.SGoto("L_10"), SS.SLabel("L_10")] + tail
+        try:
+            body = SS.render_body(lf, stmts, "void")
+        except AttributeError:
+            pytest.skip("render_body needs more of the lifter than this test gives it")
+        cpp = "void f()\n{\n" + "\n".join(body) + "\n}\n"
+        assert re.search(r"L_10:\n(\s*//[^\n]*\n)*\s*;", cpp) or re.search(r"L_10:\n\s*;", cpp), cpp
+        code = b"\xC3"
+        img = image_with(tmp_path, code)
+        res = MV.verify_submission(cpp.replace("void f()", "void sub_00011000()"), code, FLAGS, "", fn_va=FN, image=img)
+        assert res.get("ok"), (res.get("compiler_error"), cpp)
