@@ -1,6 +1,6 @@
 // bin: xb
 // va: 0x001EA860
-// tool: the portal's starter code (no AI); this function only became matchable when a false start inside it was taken out (#224-#229)
+// tool: the portal's starter code (no AI)
 // TriggeredSpawnObject::vfunc_39 (0x001EA860, 35 bytes)
 // Starter code written from the disassembly. Names and types are guesses; rename and
 // retype them as you work it out. Calls and globals already use their real addresses.
