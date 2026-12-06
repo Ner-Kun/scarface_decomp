@@ -3235,12 +3235,19 @@ class Handler(BaseHTTPRequestHandler):
                         continue
                     if lane == "IN_GUIDE" and guide_note(t) is None:
                         continue
+                    if lane == "XB_TWIN_DONE":                # PC functions whose Xbox twin is matched: a head start
+                        if t["bin"] != "pc" or st == "VERIFIED":
+                            continue
+                        xa = xb_pc_pairs()[1].get(t["fva_int"])
+                        tw = TASK_BY_ID.get(f"xb_{xa:08X}") if xa is not None else None
+                        if tw is None or tw["status"] != "VERIFIED":
+                            continue
                     if lane == "NEEDS_NAMES":                # matched, with names or types still to work out
                         e = REGISTRY["entries"].get(task_key(t)) if st == "VERIFIED" else None
                         if not e or not readable_grade(task_key(t), e.get("code", ""))["left"]:
                             continue
                     if lane not in ("ALL", "UNCLAIMED", "CLAIMED", "PARTIAL", "VERIFIED", "PROTO_IN_RETAIL", "IN_GUIDE",
-                                    "NEEDS_NAMES") and lane not in t["lane"]:
+                                    "NEEDS_NAMES", "XB_TWIN_DONE") and lane not in t["lane"]:
                         continue
                     if lane not in ("VERIFIED", "NEEDS_NAMES") and st == "VERIFIED" and sort_by != "VERIFIED_FIRST":
                         continue
