@@ -1,5 +1,4 @@
 """The portal's side of the shared claim list, against a stand-in for services/claims."""
-import importlib
 import json
 import sys
 import threading
@@ -108,19 +107,6 @@ def test_an_unreachable_list_never_stops_a_claim(tmp_path, svc):
     svc.down = True
     c2 = client(tmp_path / "x", svc.url)
     assert not c2.poll() and c2.status()["error"]
-
-
-def test_the_queue_shows_a_function_held_elsewhere_as_claimed_by_them(tmp_path, svc, monkeypatch):
-    server = importlib.import_module("decomp_portal_server")
-    c = client(tmp_path, svc.url)
-    monkeypatch.setattr(server, "CLAIMS", c)
-    client(tmp_path / "b", svc.url).claim("pc_00436E80", "Bob", 30)
-    c.poll()
-    t = {"id": "pc_00436E80", "status": "UNCLAIMED", "claim_expires_at": 0}
-    out = server.show_elsewhere(dict(t), t, int(time.time()))
-    assert out["status"] == "CLAIMED" and out["claimed_by"] == "Bob (elsewhere)" and out["claim_remaining_sec"] > 0
-    mine = {"id": "pc_00436E80", "status": "CLAIMED", "claimed_by": "Alice", "claim_expires_at": int(time.time()) + 600}
-    assert server.show_elsewhere(dict(mine), mine, int(time.time()))["claimed_by"] == "Alice"   # a claim here wins
 
 
 def test_the_same_person_claims_from_any_computer_with_their_pin(tmp_path, svc):

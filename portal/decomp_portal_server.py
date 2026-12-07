@@ -69,7 +69,6 @@ import names as NAMES  # noqa: E402
 import class_merge as CM  # noqa: E402
 import error_reports as ER  # noqa: E402
 import xb_to_pc as X2P  # noqa: E402
-import claims_client as CLAIMS_CLIENT  # noqa: E402
 import good_first as GOOD  # noqa: E402
 import readability as READ  # noqa: E402
 import discord_feed as DISCORD  # noqa: E402
@@ -149,9 +148,6 @@ REGISTRY_JSON = REPORTS_DIR / "verified_registry.json"
 QUEUE_JSON = REPORTS_DIR / "full_remaining_queue.json"
 OVERLAY_JSON = REPORTS_DIR / "task_progress_state.json"
 AUDIT_JSON = REPORTS_DIR / "decomp_audit_log.json"
-CLAIMS = CLAIMS_CLIENT.Claims(
-    PORTAL_DIR / "claims_service.json", PRIVATE_DIR / "claims_secret.json"
-)
 ERRORS_LOG = (
     PRIVATE_DIR / "portal_errors.log"
 )  # this computer's error reports (gitignored; never sent by the portal)
@@ -3075,31 +3071,6 @@ def decompme_prepare(t: dict) -> dict:
         "fields": fields,
         "existing_url": f"{DME.DECOMPME_URL}/scratch/{slug}" if slug else "",
     }
-
-
-def held_elsewhere(t: dict) -> Optional[Tuple[str, int]]:
-    """(name, seconds left) when the shared claim list (services/claims) says someone is working on t from
-    another computer and nobody holds it here."""
-    if t["status"] == "VERIFIED" or (
-        t["status"] == "CLAIMED" and now_ts() < t.get("claim_expires_at", 0)
-    ):
-        return None
-    return CLAIMS.holder(t["id"])
-
-
-def show_elsewhere(out: dict, t: dict, n: int) -> dict:
-    """A function someone holds on the shared list shows as claimed by them, "(elsewhere)" so that it is never
-    taken for this computer's own claim."""
-    held = held_elsewhere(t)
-    if held:
-        out.update(
-            status="CLAIMED",
-            claimed_by=held[0] + " (elsewhere)",
-            claimed_elsewhere=True,
-            claim_expires_at=n + held[1],
-            claim_remaining_sec=held[1],
-        )
-    return out
 
 
 def queue_item(t: dict, n: int) -> dict:
@@ -7855,7 +7826,6 @@ class Handler(BaseHTTPRequestHandler):
                 "PARTIAL" if t.get("best_matched_bytes", 0) > 0 else "UNCLAIMED"
             )
             save_overlay(t)
-            CLAIMS.release(t["id"], user, str(body.get("pin") or ""))
             if t["status"] == "PARTIAL":
                 append_audit(
                     {
