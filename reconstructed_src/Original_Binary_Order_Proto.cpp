@@ -1,8 +1,8 @@
 // ============================================================================
 // SCARFACE: THE WORLD IS YOURS — April 2006 prototype game.xbe, every function in address order
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 12,770 of 21,560 functions matched (59.23%). NOT COMPLETE YET.
-// The 8,790 still to do are listed in their place below as "// [TODO] address name (size)"
+// PROGRESS: 12,776 of 21,560 functions matched (59.26%). NOT COMPLETE YET.
+// The 8,784 still to do are listed in their place below as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -38365,7 +38365,61 @@ void __cdecl sub_000593F0(int a1, int a2)
 // [TODO] 0x00059520 sub_00059520 (46 B)
 // [TODO] 0x00059550 sub_00059550 (62 B)
 // [TODO] 0x00059590 sub_00059590 (62 B)
-// [TODO] 0x000595D0 sub_000595D0 (65 B)
+// ============================================================================
+// [VERIFIED] sub_000595D0 (0x000595D0, 65 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_0047F3C0 (PC 0x0047F3C0), which was matched first;
+// its addresses and names were swapped for this function's.
+// sub_000595D0 (PC 0x000595D0, 65 bytes)
+
+struct Entry
+{
+    char m_Pad000[0x134];
+    int  m_Field134;
+    int  m_Field138;
+};
+
+struct Object
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual Entry* vfunc_19(int index);
+};
+
+extern "C" unsigned short DAT_003F8D10;
+extern "C" Object* DAT_0044AE24;
+
+void __cdecl sub_000595D0(unsigned short index, int value1, int value2)
+{
+    if (DAT_003F8D10 & (1 << index))
+    {
+        Entry* entry = DAT_0044AE24->vfunc_19(index);
+        if (entry != 0 && value1 != 0)
+        {
+            entry->m_Field134 = value1;
+            entry->m_Field138 = value2;
+        }
+    }
+}
+
 // [TODO] 0x00059620 sub_00059620 (93 B)
 // [TODO] 0x00059680 sub_00059680 (454 B)
 // [TODO] 0x00059850 sub_00059850 (290 B)
@@ -241239,7 +241293,33 @@ void __cdecl NISCamera_SetCollision(Class_001B6220* object, int argc, const char
 
 // [TODO] 0x001B4400 sub_001B4400 (37 B)
 // [TODO] 0x001B4430 sub_001B4430 (35 B)
-// [TODO] 0x001B4460 sub_001B4460 (50 B)
+// ============================================================================
+// [VERIFIED] sub_001B4460 = Script::StatePropObject_RegisterForStateCallbacks (0x001B4460, 50 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_006089D0 (PC 0x006089D0), which was matched first;
+// its addresses and names were swapped for this function's.
+// sub_001B4460 (PC 0x001B4460, 50 bytes)
+
+struct Object
+{
+    void sub_001B5490(bool enable);
+};
+
+extern "C" bool __cdecl sub_0008E600(int);
+
+void __cdecl sub_001B4460(Object* object, int argCount, int* args)
+{
+    bool enable = true;
+
+    if (argCount >= 3) {
+        enable = sub_0008E600(args[2]);
+    }
+    if (object) {
+        object->sub_001B5490(enable);
+    }
+}
+
 // [TODO] 0x001B44A0 sub_001B44A0 (176 B)
 // ============================================================================
 // [VERIFIED] ConcreteClassRep<StatePropAttachmentObject>::vfunc_01 (0x001B4600, 40 B)
@@ -292168,7 +292248,52 @@ template <> bool fight::ParamBranch<ExitConditionTrack>::vfunc_03(int a1, int a2
     return track->sub_001FCCE0(a2);
 }
 
-// [TODO] 0x001FC820 fight::ParamBranch<ExitConditionTrack>::vfunc_04 (45 B)
+// ============================================================================
+// [VERIFIED] fight::ParamBranch<ExitConditionTrack>::vfunc_04 (0x001FC820, 45 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as fight::ParamBranch<ExitConditionTrack>::vfunc_04 (PC 0x00643C10), which was matched first;
+// its addresses and names were swapped for this function's.
+// fight::ParamBranch<ExitConditionTrack>::vfunc_04 (PC 0x001FC820, 45 bytes)
+//
+// Fetches this branch's ExitConditionTrack through vtable slot 5 and, if there
+// is one, forwards the branch's own +0x04 field together with the second
+// argument to it and returns its bool result. With no track the answer is false.
+
+class ExitConditionTrack
+{
+public:
+    // Meaning unknown: only seen here as a bool-returning member taking two ints.
+    bool sub_001FCDE0(int a1, int a2);
+};
+
+namespace fight { 
+template <class T0> class ParamBranch
+{
+public:
+    virtual void vfunc_00();
+    virtual int vfunc_01();                 // returns 9 for ExitConditionTrack (matched sibling)
+    virtual bool vfunc_02(int lookupArg, int trackArg);
+    virtual bool vfunc_03(int lookupArg, int trackArg);
+    virtual bool vfunc_04(int lookupArg, int trackArg);
+    virtual T0* vfunc_05(int a1);           // slot 5 (call [eax+0x14]): yields a T0* or null
+
+    int m_Field04; // +0x04
+};
+}
+
+// lookupArg: only ever handed to vfunc_05, the call that produces the track.
+// trackArg:  only ever handed to the track's sub_001FCDE0.
+template <> bool fight::ParamBranch<ExitConditionTrack>::vfunc_04(int lookupArg, int trackArg)
+{
+    ExitConditionTrack* track = vfunc_05(lookupArg);
+    if (track) {
+        int field04 = m_Field04;
+        return track->sub_001FCDE0(field04, trackArg);
+    }
+    return false;
+}
+
 // ============================================================================
 // [VERIFIED] sub_001FC850 (0x001FC850, 18 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -292266,7 +292391,52 @@ template <> bool fight::ParamConditionGroup<ExitConditionTrack>::vfunc_03(int a1
     return track->sub_001FC9D0(a2);
 }
 
-// [TODO] 0x001FC8D0 fight::ParamConditionGroup<ExitConditionTrack>::vfunc_04 (45 B)
+// ============================================================================
+// [VERIFIED] fight::ParamConditionGroup<ExitConditionTrack>::vfunc_04 (0x001FC8D0, 45 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as fight::ParamBranch<ExitConditionTrack>::vfunc_04 (PC 0x00643C10), which was matched first;
+// its addresses and names were swapped for this function's.
+// fight::ParamConditionGroup<ExitConditionTrack>::vfunc_04 (PC 0x001FC8D0, 45 bytes)
+//
+// Fetches this branch's ExitConditionTrack through vtable slot 5 and, if there
+// is one, forwards the branch's own +0x04 field together with the second
+// argument to it and returns its bool result. With no track the answer is false.
+
+class ExitConditionTrack
+{
+public:
+    // Meaning unknown: only seen here as a bool-returning member taking two ints.
+    bool sub_001FCC30(int a1, int a2);
+};
+
+namespace fight { 
+template <class T0> class ParamConditionGroup
+{
+public:
+    virtual void vfunc_00();
+    virtual int vfunc_01();                 // returns 9 for ExitConditionTrack (matched sibling)
+    virtual bool vfunc_02(int lookupArg, int trackArg);
+    virtual bool vfunc_03(int lookupArg, int trackArg);
+    virtual bool vfunc_04(int lookupArg, int trackArg);
+    virtual T0* vfunc_05(int a1);           // slot 5 (call [eax+0x14]): yields a T0* or null
+
+    int m_Field04; // +0x04
+};
+}
+
+// lookupArg: only ever handed to vfunc_05, the call that produces the track.
+// trackArg:  only ever handed to the track's sub_001FCC30.
+template <> bool fight::ParamConditionGroup<ExitConditionTrack>::vfunc_04(int lookupArg, int trackArg)
+{
+    ExitConditionTrack* track = vfunc_05(lookupArg);
+    if (track) {
+        int field04 = m_Field04;
+        return track->sub_001FCC30(field04, trackArg);
+    }
+    return false;
+}
+
 // [TODO] 0x001FC900 fight::ParamBool<AnimationTrack>::vfunc_04 (116 B)
 // ============================================================================
 // [VERIFIED] fight::ParamValue::vfunc_00 (0x001FC980, 31 B)
@@ -318344,7 +318514,64 @@ int PolySkin::vfunc_28(int a1)
 
 }
 
-// [TODO] 0x00229B90 pure3d::PolySkinLoader::vfunc_03 (56 B)
+// ============================================================================
+// [VERIFIED] pure3d::PolySkinLoader::vfunc_03 (0x00229B90, 56 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as pure3d::PolySkinLoader::vfunc_03 (PC 0x006954B0), which was matched first;
+// its addresses and names were swapped for this function's.
+// pure3d::PolySkinLoader::vfunc_03 (PC 0x00229B90, 56 bytes)
+// what: Destroys a skin loader: drops its primitive-group loader, resets it to the base part,
+//       frees its memory when asked (flag bit 0) and returns it.
+
+extern "C" char DAT_0037D85C[];   // base part's virtual table
+extern "C" char DAT_003AFF0C[];   // pure3d::PolySkinLoader's virtual table
+extern "C" void __cdecl sub_001FCF60(void* p);   // frees the memory
+
+namespace core {
+struct IRefCount
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();   // drops a reference
+};
+}
+
+// Drops the reference p holds and clears it.
+template <class T> inline void Release(T*& p)
+{
+    if (p)
+    {
+        p->vfunc_01();
+        p = 0;
+    }
+}
+
+namespace pure3d {
+
+class PolySkinLoader
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual PolySkinLoader* vfunc_03(int flags);
+    char m_pad04[0x18];
+    core::IRefCount* m_PrimGroups;   // +0x1C: its pure3d::PrimGroupLoader
+};
+
+PolySkinLoader* PolySkinLoader::vfunc_03(int flags)
+{
+    *(int*)this = (int)DAT_003AFF0C;
+    Release(m_PrimGroups);
+    *(int*)this = (int)DAT_0037D85C;
+    if (flags & 1) {
+        sub_001FCF60(this);
+    }
+    return this;
+}
+
+}
+
 // [TODO] 0x00229BD0 pure3d::PolySkinLoader::vfunc_06 (1363 B)
 // ============================================================================
 // [VERIFIED] sub_0022A160 (0x0022A160, 38 B)
@@ -320702,7 +320929,64 @@ int Geometry::vfunc_05()
 
 }
 
-// [TODO] 0x002326A0 pure3d::GeometryLoader::vfunc_03 (56 B)
+// ============================================================================
+// [VERIFIED] pure3d::GeometryLoader::vfunc_03 (0x002326A0, 56 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as pure3d::PolySkinLoader::vfunc_03 (PC 0x006954B0), which was matched first;
+// its addresses and names were swapped for this function's.
+// pure3d::GeometryLoader::vfunc_03 (PC 0x002326A0, 56 bytes)
+// what: Destroys a skin loader: drops its primitive-group loader, resets it to the base part,
+//       frees its memory when asked (flag bit 0) and returns it.
+
+extern "C" char DAT_0037D85C[];   // base part's virtual table
+extern "C" char DAT_003B0540[];   // pure3d::GeometryLoader's virtual table
+extern "C" void __cdecl sub_001FCF60(void* p);   // frees the memory
+
+namespace core {
+struct IRefCount
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();   // drops a reference
+};
+}
+
+// Drops the reference p holds and clears it.
+template <class T> inline void Release(T*& p)
+{
+    if (p)
+    {
+        p->vfunc_01();
+        p = 0;
+    }
+}
+
+namespace pure3d {
+
+class GeometryLoader
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual GeometryLoader* vfunc_03(int flags);
+    char m_pad04[0x18];
+    core::IRefCount* m_PrimGroups;   // +0x1C: its pure3d::PrimGroupLoader
+};
+
+GeometryLoader* GeometryLoader::vfunc_03(int flags)
+{
+    *(int*)this = (int)DAT_003B0540;
+    Release(m_PrimGroups);
+    *(int*)this = (int)DAT_0037D85C;
+    if (flags & 1) {
+        sub_001FCF60(this);
+    }
+    return this;
+}
+
+}
+
 // [TODO] 0x002326E0 sub_002326E0 (62 B)
 // ============================================================================
 // [VERIFIED] sub_00232720 (0x00232720, 9 B)

@@ -1,13 +1,80 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, om/MetaAttribScalar_float_.cpp (1 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, om/MetaAttribScalar_float_.cpp (2 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 1 of 4 functions matched (25.00%). NOT COMPLETE YET.
-// The 3 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 2 of 4 functions matched (50.00%). NOT COMPLETE YET.
+// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
 // ============================================================================
+
+// ============================================================================
+// [VERIFIED] om::MetaAttribScalar<float>::vfunc_00 (0x004A7F70, 68 B)
+// By: RRutherrfordd (Founder) | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// om::MetaAttribScalar<float>::vfunc_00 (PC 0x004A7F70, 68 bytes)
+// Scalar deleting destructor: runs the destructor body, then, if (flags & 1),
+// hands the object back to the memory system and returns this.
+
+// Object the indirect call at DAT_0072F1B4 is made on (ecx = &DAT_007C60C0).
+// What it does is not visible from this function, so its member keeps its stand-in name.
+struct Allocator
+{
+    int m_Field00;
+};
+
+// Two-word block built on the stack and passed to sub_006EE890 with the object.
+struct FreeRequest
+{
+    int m_Size;     // +0x00  set to sizeof(om::MetaAttribScalar<float>) (0x28)
+    int m_Field04;  // +0x04  set to 4; meaning not shown here, so left as a stand-in
+};
+
+// Called on DAT_007C60C0 just before the object is released; purpose not visible here.
+extern "C" void (Allocator::*DAT_0072F1B4)();
+extern "C" Allocator DAT_007C60C0;
+
+// Destructor body of this class (runs first, with this still in ecx).
+extern "C" void __cdecl sub_004A7960(void);
+
+// Releases the object: takes the size block and the object pointer.
+extern "C" void __cdecl sub_006EE890(FreeRequest* request, void* object);
+
+namespace om {
+template <class T0> class MetaAttribScalar
+{
+public:
+    virtual MetaAttribScalar<float>* vfunc_00(int flags);
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    // In the matched vfunc_03 the argument is a base address that m_TargetOffset is added to.
+    virtual void vfunc_03(int objectBase);
+    char m_pad04[0x10];
+    // +0x14: the matched vfunc_03 adds this to its argument to find where to store m_Value.
+    int m_TargetOffset;
+    char m_pad18[0xC];
+    // +0x24: the 4-byte value the matched vfunc_03 stores at objectBase + m_TargetOffset.
+    int m_Value;
+};
+}
+
+template <> om::MetaAttribScalar<float>* om::MetaAttribScalar<float>::vfunc_00(int flags)
+{
+    // Destroy the object's contents.
+    sub_004A7960();
+
+    // Bit 0 of the flags means the object's memory must be released as well.
+    if (flags & 1) {
+        FreeRequest request;
+
+        (DAT_007C60C0.*DAT_0072F1B4)();
+        request.m_Size = sizeof(om::MetaAttribScalar<float>);
+        request.m_Field04 = 4;
+        sub_006EE890(&request, this);
+    }
+    return this;
+}
 
 // ============================================================================
 // [VERIFIED] om::MetaAttribScalar<float>::vfunc_03 (0x004A7FC0, 16 B)

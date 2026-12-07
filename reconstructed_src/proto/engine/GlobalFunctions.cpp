@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — April 2006 prototype game.xbe, engine/GlobalFunctions.cpp (7973 verified)
+// SCARFACE: THE WORLD IS YOURS — April 2006 prototype game.xbe, engine/GlobalFunctions.cpp (7975 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 7,973 of 14,805 functions matched (53.85%). NOT COMPLETE YET.
-// The 6,832 still to do are listed in their place in Original_Binary_Order_Proto.cpp as "// [TODO] address name (size)"
+// PROGRESS: 7,975 of 14,805 functions matched (53.87%). NOT COMPLETE YET.
+// The 6,830 still to do are listed in their place in Original_Binary_Order_Proto.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -22750,6 +22750,61 @@ void __cdecl sub_000593F0(int a1, int a2)
 {
     a2 = sub_00056DF0(a2);
     sub_000592B0(a1, a2);
+}
+
+// ============================================================================
+// [VERIFIED] sub_000595D0 (0x000595D0, 65 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_0047F3C0 (PC 0x0047F3C0), which was matched first;
+// its addresses and names were swapped for this function's.
+// sub_000595D0 (PC 0x000595D0, 65 bytes)
+
+struct Entry
+{
+    char m_Pad000[0x134];
+    int  m_Field134;
+    int  m_Field138;
+};
+
+struct Object
+{
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual Entry* vfunc_19(int index);
+};
+
+extern "C" unsigned short DAT_003F8D10;
+extern "C" Object* DAT_0044AE24;
+
+void __cdecl sub_000595D0(unsigned short index, int value1, int value2)
+{
+    if (DAT_003F8D10 & (1 << index))
+    {
+        Entry* entry = DAT_0044AE24->vfunc_19(index);
+        if (entry != 0 && value1 != 0)
+        {
+            entry->m_Field134 = value1;
+            entry->m_Field138 = value2;
+        }
+    }
 }
 
 // ============================================================================
@@ -127973,6 +128028,33 @@ void __cdecl NISCamera_SetCollision(Class_001B6220* object, int argc, const char
     object->sub_001B6220(value);
 }
 
+}
+
+// ============================================================================
+// [VERIFIED] sub_001B4460 = Script::StatePropObject_RegisterForStateCallbacks (0x001B4460, 50 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_006089D0 (PC 0x006089D0), which was matched first;
+// its addresses and names were swapped for this function's.
+// sub_001B4460 (PC 0x001B4460, 50 bytes)
+
+struct Object
+{
+    void sub_001B5490(bool enable);
+};
+
+extern "C" bool __cdecl sub_0008E600(int);
+
+void __cdecl sub_001B4460(Object* object, int argCount, int* args)
+{
+    bool enable = true;
+
+    if (argCount >= 3) {
+        enable = sub_0008E600(args[2]);
+    }
+    if (object) {
+        object->sub_001B5490(enable);
+    }
 }
 
 // ============================================================================

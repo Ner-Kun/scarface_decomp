@@ -63417,6 +63417,31 @@
       "name": "Class_005E2FD0::Constructor",
       "by": "RRutherrfordd (Founder)",
       "why": "it forwards its three arguments to a wider init routine with two zero extras, then stores a constant table address at offset 0 and returns this, which is the shape of a derived-class constructor. (suggested by claude-fable-5-2)"
+    },
+    "pc:0x006954B0": {
+      "name": "pure3d::PolySkinLoader::ScalarDeletingDestructor",
+      "by": "RRutherrfordd (Founder)",
+      "why": "it runs the destructor body (stores its own table, releases m_PrimGroups, stores the base table), frees `this` only when flag bit 0 is set and returns `this`, which is the compiler's `??_G` pattern the Xbox match of this function carries. (suggested by claude-fable-5-2)"
+    },
+    "pc:0x00438B40": {
+      "name": "Construct",
+      "by": "RRutherrfordd (Founder)",
+      "why": "It runs an initialiser on `this` first, then stores a constant table address at offset 0 (the vtable slot) and returns `this`, which is the shape of a constructor. (suggested by claude-fable-5-2)"
+    },
+    "pc:0x00490740": {
+      "name": "CreateRecord",
+      "by": "RRutherrfordd (Founder)",
+      "why": "it requests sizeof(Record) (0x1C) bytes from the global allocator, passes the block to an init routine, stores its three arguments in the last three fields and returns the pointer. (suggested by claude-fable-5-2)"
+    },
+    "pc:0x006805D0": {
+      "name": "pure3d::ShadowMeshVertices::ScalarDeletingDestructor",
+      "by": "RRutherrfordd (Founder)",
+      "why": "it sets the class vtable, frees the two owned blocks at +0x10 and +0x14, restores the base vtable, and deletes `this` only when bit 0 of the flags argument is set, which is the scalar deleting destructor pattern. (suggested by claude-fable-5-2)"
+    },
+    "pc:0x0052DA50": {
+      "name": "ReleaseHeldObjectAndDestroy",
+      "by": "RRutherrfordd (Founder)",
+      "why": "It is a destructor (EH frame, vtable at +0x00 reset to 0x0073E7E8) that calls Release (vtable slot 1) on the pointer at +0x08 if it is non-null and then nulls it. (suggested by claude-fable-5-2)"
     }
   },
   "members": {
