@@ -27,7 +27,7 @@ Names and facts record theirs. [PROVENANCE.md](PROVENANCE.md)
 | Code | Build | File in `binaries/` |
 | :--- | :--- | :--- |
 | `pc` | PC, US, version 1.00.2: **the main target** | `Scarface.exe` |
-| `xb` | Xbox, US retail disc | `default.xbe` |
+| `xb` | Xbox, US retail disc: a side project that helps the PC game | `default.xbe` |
 | `proto` | Xbox prototype from April 20, 2006 (unreleased code) | `game.xbe` |
 | `ps2` | PS2, US disc (its own compiler) | `SLUS_211.11` |
 

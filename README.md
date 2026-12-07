@@ -17,10 +17,10 @@ A matching decompilation of **Scarface: The World Is Yours** (Radical Entertainm
 that compiles, with the compiler the game was built with, to the same machine code as the game. It is
 meant for modding research, engine bug fixing and preservation.
 
-**The PC game (version 1.00.2) is the target.** It is the version people play and mod today. The Xbox
-game, the April 2006 Xbox prototype and the PS2 game were built from the same source, so they are worked
-on beside it: an Xbox match is very often the PC function's C++ too, and is carried over to the PC game
-by machine.
+**The PC game (version 1.00.2) is the project.** It is the version people play and mod today, and the goal
+is the whole PC game rebuilt as C++. The Xbox game, the April 2006 Xbox prototype and the PS2 game are side
+projects that serve that goal: they were built from the same source, so an Xbox match is very often the PC
+function's C++ too, and is carried over to the PC game by machine.
 
 > This repository contains reconstructed source code and tools only. It contains no game executables,
 > no game assets and no compiler. You need your own copies of the game files and of the Visual C++
@@ -92,7 +92,8 @@ The full procedure, with code generation notes for this compiler, is in
 
 ## Quick start (no experience needed)
 
-You need Python 3 and Git (both free), your own copy of the Xbox game, and about 10 minutes. We strongly
+You need Python 3 and Git (both free), your own copy of the game (the PC game, US, with the official 1.00.2
+patch; the US Xbox disc helps, see step 3), and about 10 minutes. We strongly
 recommend Visual C++ Toolkit 2003 too (the compiler the game was made with), from your own `VCToolkitSetup.exe`
 ([below](#the-compiler)): with it, the
 portal checks your work on the spot and credits you right away. Only if you can't get it working, solve
@@ -113,12 +114,12 @@ starts the portal; it replaces steps 1, 2 and 5 below.
    [docs/CONTRIBUTING.md](docs/CONTRIBUTING.md#downloaded-the-zip).)
 3. **Add your game files**: put the game, or the downloads it came in, in the `binaries` folder.
    The portal takes out what it needs when it starts, with nothing to install or unpack first:
-   `default.xbe` from the Xbox disc image (`.iso`, `.zip` or `.7z`), `Scarface.exe` from the official
-   PC US 1.00.2 patch, `game.xbe` from the prototype's `.zip`, and the game's scripts from all of them
-   (see [binaries/README.md](binaries/README.md)). The PC game is the main target; the US Xbox disc is
-   where anyone can start, because the whole Xbox game can be read while the official PC file keeps most
-   of its code encrypted, and both run the same game code. The April 20, 2006 Xbox prototype is an
-   optional extra. Only the exact US versions are
+   `Scarface.exe` from the official PC US 1.00.2 patch, `default.xbe` from the Xbox disc image (`.iso`,
+   `.zip` or `.7z`), `game.xbe` from the prototype's `.zip`, and the game's scripts from all of them
+   (see [binaries/README.md](binaries/README.md)). **The PC game is the project.** The US Xbox disc is a side
+   project that helps it: the official PC file keeps most of its code encrypted, while the whole Xbox game
+   can be read, and both run the same game code, so Xbox matches carry over to the PC. The April 20, 2006
+   Xbox prototype is an optional extra. Only the exact US versions are
    accepted, and the portal checks: see [docs/GAME_VERSIONS.md](docs/GAME_VERSIONS.md). Your files never
    leave your computer. The goal is the released game plus the
    code that never shipped; prototype matches are saved in `reconstructed_src/proto/` and counted on

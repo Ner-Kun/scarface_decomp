@@ -61,7 +61,8 @@ git -C "%PROJ%" pull --ff-only
 echo.
 echo  Almost there. Two files are yours to add (the project can't give you them):
 echo.
-echo    1. Your game: put the US Xbox disc image (.iso, .zip or .7z) in
+echo    1. Your game: put the PC game's official US 1.00.2 patch (the project's
+echo       target) and, if you have it, the US Xbox disc image in
 echo       %PROJ%\binaries
 echo    2. The compiler's installer, VCToolkitSetup.exe: put it in
 echo       %PROJ%
