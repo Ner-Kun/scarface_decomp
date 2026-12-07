@@ -1115,8 +1115,8 @@ def setup_checklist() -> List[dict]:
         "then start the portal again.", "To check functions")
     build = compiler_build()
     row("compiler", "The compiler", bool(build), "Visual C++ Toolkit 2003, cl.exe " + build,
-        "Get the Visual C++ Toolkit 2003 installer, VCToolkitSetup.exe (Microsoft no longer offers it; search the "
-        "Internet Archive, archive.org, for \"Visual C++ Toolkit 2003\"), and run: python portal/scripts/setup_msvc71.py VCToolkitSetup.exe "
+        "Get the Visual C++ Toolkit 2003 installer, VCToolkitSetup.exe (the Internet Archive keeps a copy: "
+        "https://archive.org/details/microsoft-visual-c-toolkit-2003), and run: python portal/scripts/setup_msvc71.py VCToolkitSetup.exe "
         "(the README's section The compiler has the details).", "To check functions")
     row("copied", "Game files copied", GAME_FILES.index() is not None, "In the extracted folder",
         "Open Game files and press Copy everything, PC first.", "For sounds, textures, models and cutscenes")
@@ -1404,8 +1404,8 @@ def flag_options(t: dict) -> List[str]:
 
 
 NO_COMPILER_HELP = ("The 2003 compiler is not installed on this computer yet, so it can't verify here.\n"
-                    "Install it once from your own VCToolkitSetup.exe (Microsoft no longer offers it; search the\n"
-                    "Internet Archive, archive.org, for \"Visual C++ Toolkit 2003\"): put it in the project folder, open a\n"
+                    "Install it once from your own VCToolkitSetup.exe (Microsoft no longer offers it; the Internet\n"
+                    "Archive keeps a copy: https://archive.org/details/microsoft-visual-c-toolkit-2003): put it in the project folder, open a\n"
                     "terminal there (in File Explorer, type powershell in the folder's address bar and press\n"
                     "Enter) and run:\n"
                     "    python portal/scripts/setup_msvc71.py VCToolkitSetup.exe\n"
