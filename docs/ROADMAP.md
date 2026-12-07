@@ -6,9 +6,10 @@ between. Numbers are from 14 November 2026.
 ## The target (since 29 November 2026)
 
 The PC game, version 1.00.2, is the project's target. All of its code can be worked on (about 23,900
-functions; [GAME_VERSIONS.md](GAME_VERSIONS.md)). The Xbox game, the prototype and the PS2 game stay in
-the project as the evidence beside it: the same source, and for Xbox the same compiler, so a match there
-is usually the PC function's C++ as well. The numbers under "Today" below are older and count the Xbox
+functions; [GAME_VERSIONS.md](GAME_VERSIONS.md)). Since 7 December 2026 it is the only version worked on: the
+Xbox game, the prototype and the PS2 game are archived ([reports/archive/](../reports/archive/README.md)), their
+matches kept as the evidence beside it (the same source, and for Xbox the same compiler, so a match there
+is usually the PC function's C++ as well) and picked up again, maybe, once the PC game is done. The numbers under "Today" below are older and count the Xbox
 and PC games together; the current ones are on the site and in the README.
 
 ## Today
@@ -86,6 +87,6 @@ The step that turns snippets into source.
 
 ## What is not on this list
 
-PS2 (another compiler; 3,793 of 24,297 functions matched, all short ones, with float code waiting on the
-compiler question in [PS2.md](PS2.md)) and the unreadable part of the PC program stay as they are until the
-Xbox build is much further along.
+The Xbox game, the prototype and the PS2 (another compiler; 3,793 of 24,297 functions matched, all short
+ones, with float code waiting on the compiler question in [PS2.md](PS2.md)) are archived until the PC game
+is done.

@@ -44,7 +44,7 @@ Every number here is produced by the compiler, not typed by hand: `portal/script
 every claimed function with the real compiler, and the portal adds each new match the moment it
 verifies. The work queue holds every function that can be read: all of the PC game's code for someone
 who has both accepted PC files (the official 1.00.2 file alone stores only a tenth of its code
-unencrypted: [docs/GAME_VERSIONS.md](docs/GAME_VERSIONS.md)), and all of the Xbox version's game code;
+unencrypted: [docs/GAME_VERSIONS.md](docs/GAME_VERSIONS.md));
 `python portal/verify.py --status` prints the exact numbers, and `reports/reverify_report.md` lists every
 claimed function and why it does or does not count.
 
@@ -64,14 +64,11 @@ Working with a coding agent (Claude Code, Codex, Cursor and the like)? Tell it: 
 864 of the April 2006 prototype's decompile to readable TorqueScript that compiles back to the identical
 file. See [docs/SCRIPTS.md](docs/SCRIPTS.md); the portal's Game Scripts tab shows them.
 
-**PS2:** the PS2 game (`SLUS_211.11`) is in the portal as a fourth version. It was built with another
-compiler (Metrowerks CodeWarrior for PS2 3.0.1), which decomp.me runs: the portal compiles PS2 functions
-there and checks the result against your own copy, with the same rules. About 1,300 PS2 functions are
-paired with their Xbox twin, so a matched Xbox function gives its PS2 twin a head start. Its menus that
-load when needed (pause menu, shops, business screens, gambling) are in too: 730 functions in six code
-overlays the portal copies off the disc. How the compiler was found and how it works:
-[docs/PS2.md](docs/PS2.md). The Wii version is still open for anyone to start
-([docs/OTHER_VERSIONS.md](docs/OTHER_VERSIONS.md)).
+**Other versions (archived for now):** the Xbox game, the April 2006 Xbox prototype and the PS2 game
+(built with Metrowerks CodeWarrior, matched through decomp.me: [docs/PS2.md](docs/PS2.md)) were worked on
+beside the PC game until 7 December 2026. Their matches are kept in [reports/archive/](reports/archive/README.md)
+and still help the PC work; their functions aren't queued until the project comes back to them. The Wii
+version was never started ([docs/OTHER_VERSIONS.md](docs/OTHER_VERSIONS.md)).
 
 ## What "verified" means
 
@@ -89,7 +86,7 @@ The full procedure, with code generation notes for this compiler, is in
 ## Quick start (no experience needed)
 
 You need Python 3 and Git (both free), your own copy of the game (the PC game, US, with the official 1.00.2
-patch; the US Xbox disc helps, see step 3), and about 10 minutes. We strongly
+patch, see step 3), and about 10 minutes. We strongly
 recommend Visual C++ Toolkit 2003 too (the compiler the game was made with), from your own `VCToolkitSetup.exe`
 ([below](#the-compiler)): with it, the
 portal checks your work on the spot and credits you right away. Only if you can't get it working, solve
@@ -110,22 +107,17 @@ starts the portal; it replaces steps 1, 2 and 5 below.
    [docs/CONTRIBUTING.md](docs/CONTRIBUTING.md#downloaded-the-zip).)
 3. **Add your game files**: put the game, or the downloads it came in, in the `binaries` folder.
    The portal takes out what it needs when it starts, with nothing to install or unpack first:
-   `Scarface.exe` from the official PC US 1.00.2 patch, `default.xbe` from the Xbox disc image (`.iso`,
-   `.zip` or `.7z`), `game.xbe` from the prototype's `.zip`, and the game's scripts from all of them
-   (see [binaries/README.md](binaries/README.md)). **The PC game is the project.** The US Xbox disc is a side
-   project that helps it: the official PC file keeps most of its code encrypted, while the whole Xbox game
-   can be read, and both run the same game code, so Xbox matches carry over to the PC. If you already have
-   the same 1.00.2 build with its copy protection removed, put it in `binaries` as it is, with the official
-   patch: the portal checks it, keeps it as `Scarface_unprotected.exe` beside the official file, and opens all
-   of the PC code. The project doesn't provide it or
-   say where to get one ([docs/GAME_VERSIONS.md](docs/GAME_VERSIONS.md#the-pc-games-encrypted-code)). The April 20, 2006
-   Xbox prototype is an optional extra. Only the exact US versions are
-   accepted, and the portal checks: see [docs/GAME_VERSIONS.md](docs/GAME_VERSIONS.md). Your files never
-   leave your computer. The goal is the released game plus the
-   code that never shipped; prototype matches are saved in `reconstructed_src/proto/` and counted on
-   their own row. The work queue only lists the prototype's own code: functions that are also in the
-   released game are matched along with it (same code) or are older versions of it, so they wait in a
-   separate list ("Prototype: also in retail") instead.
+   `Scarface.exe` from the official PC US 1.00.2 patch (and the game's scripts; see
+   [binaries/README.md](binaries/README.md)). **The PC game is the project, and for now the only version
+   worked on.** The official PC file keeps most of its code encrypted, so on its own it opens about a tenth
+   of the PC code. If you already have the same 1.00.2 build with its copy protection removed, put it in
+   `binaries` as it is, with the official patch: the portal checks it, keeps it as `Scarface_unprotected.exe`
+   beside the official file, and opens all of the PC code. The project doesn't provide it or
+   say where to get one ([docs/GAME_VERSIONS.md](docs/GAME_VERSIONS.md#the-pc-games-encrypted-code)). An Xbox,
+   PS2 or prototype copy is still welcome in `binaries` for the portal's other tools (textures, sounds, scripts),
+   and an Xbox copy lets the portal check the archived Xbox matches it starts PC functions from. Only the exact
+   US versions are accepted, and the portal checks: see [docs/GAME_VERSIONS.md](docs/GAME_VERSIONS.md). Your
+   files never leave your computer.
 4. **Start the portal**: on Windows double-click **`START_PORTAL.bat`**; on macOS or Linux run
    `sh start_portal.sh`. The first time it installs what it needs, unpacks your files and lists every
    function (a few minutes), then opens http://localhost:8085. Something not working? Run
@@ -309,7 +301,8 @@ portal/               the portal itself and its tools (you don't need to open it
 
 | Path | What it is |
 | :--- | :--- |
-| `reconstructed_src/Original_Binary_Order_*.cpp`, `pc/`, `xbox/`, `proto/` | **Generated** from the registry: every verified function in address order, and grouped by subsystem and class. |
+| `reconstructed_src/Original_Binary_Order_*.cpp`, `pc/`, `xbox/`, `proto/` | **Generated** from the registry: every verified function in address order, and grouped by subsystem and class. The Xbox, prototype and PS2 ones are archived and stay as they are. |
+| `reports/archive/` | The Xbox, prototype and PS2 matches, archived on 7 December 2026 while the project works on the PC game only ([README](reports/archive/README.md)). |
 | `reconstructed_src/*.cpp`, `*.h` | Hand-written translation units. Methods carry their address in a comment, e.g. `// PC VA 0x006E7EB0 (11 B)`. |
 | `reconstructed_src/include/` | Shared headers. `reconstructed_src/CMakeLists.txt` lets an IDE index the sources. |
 | `reconstructed_src/Partial_Proven_Checkpoints.cpp` | Best partial attempts saved by the portal. Not verified. |

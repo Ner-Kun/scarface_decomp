@@ -392,14 +392,15 @@ def test_the_city_time_of_day_and_weather_are_kept_with_the_other_settings(S, mo
 
 
 def test_the_setup_checklist_says_what_is_missing_and_how_to_fix_it(S, monkeypatch):
-    monkeypatch.setattr(S, "image_for", lambda b: b"x" if b == "xb" else None)
+    whole = type("Img", (), {"reference": object()})()        # the PC game, all of its code readable
+    monkeypatch.setattr(S, "image_for", lambda b: whole if b == "pc" else None)
     monkeypatch.setattr(S, "compiler_build", lambda: "")
     monkeypatch.setattr(S.GAME_FILES, "index", lambda: None)
     monkeypatch.setattr(S.MOVIES, "find_ffmpeg", lambda d: None)
     monkeypatch.setattr(S.BX, "find_blender", lambda d: None)
     rows = {r["key"]: r for r in S.setup_checklist()}
-    assert [k for k in rows if k != "claims"] == ["game", "compiler", "copied", "ffmpeg", "blender"]   # claims: once its address is set
-    assert rows["game"]["ok"] and rows["game"]["note"] == "Xbox default.xbe" and not rows["game"]["fix"]
+    assert [k for k in rows if k != "claims"] == ["game", "pc_whole", "compiler", "copied", "ffmpeg", "blender"]   # claims: once its address is set
+    assert rows["game"]["ok"] and rows["game"]["note"] == "PC Scarface.exe 1.00.2" and not rows["game"]["fix"]
     for key, word in (("compiler", "setup_msvc71.py"), ("copied", "Copy everything"), ("ffmpeg", "Install FFmpeg"),
                       ("blender", "blender.org")):
         assert not rows[key]["ok"] and word in rows[key]["fix"] and not rows[key]["note"], key
@@ -411,8 +412,9 @@ def test_the_setup_checklist_says_what_is_missing_and_how_to_fix_it(S, monkeypat
 
 
 def test_the_checklist_says_when_most_of_the_pc_code_is_out_of_reach(S, monkeypatch):
-    """Someone with only the official Scarface.exe can check about a tenth of the PC code: the checklist says so
-    and points at the Xbox disc, which has the whole game; with the Xbox disc or the full PC reference it's fine."""
+    """Someone with only the official Scarface.exe can check about a tenth of the PC code: the checklist says so.
+    The project works on the PC game only, so the Xbox disc doesn't stand in for it any more; the full PC
+    reference does."""
     class Img:
         def __init__(self, reference=None): self.reference = reference
     for k, v in (("compiler_build", lambda: ""),):
@@ -423,10 +425,11 @@ def test_the_checklist_says_when_most_of_the_pc_code_is_out_of_reach(S, monkeypa
     def rows_with(images):
         monkeypatch.setattr(S, "image_for", lambda b: images.get(b))
         return {r["key"]: r for r in S.setup_checklist()}
-    assert "pc_whole" not in rows_with({"xb": Img()})
+    xbox_only = rows_with({"xb": Img()})
+    assert "pc_whole" not in xbox_only and not xbox_only["game"]["ok"]
     only_pc = rows_with({"pc": Img()})["pc_whole"]
-    assert not only_pc["ok"] and "Xbox disc" in only_pc["fix"] and "1,500" in only_pc["fix"]
-    assert rows_with({"pc": Img(), "xb": Img()})["pc_whole"]["ok"]
+    assert not only_pc["ok"] and "1,500" in only_pc["fix"] and "Xbox" not in only_pc["fix"]
+    assert not rows_with({"pc": Img(), "xb": Img()})["pc_whole"]["ok"]
     assert rows_with({"pc": Img(reference=object())})["pc_whole"]["note"] == "Every PC function can be checked"
 
 
