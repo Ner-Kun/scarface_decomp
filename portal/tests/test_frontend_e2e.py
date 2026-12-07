@@ -1873,3 +1873,27 @@ def test_the_patch_note_is_shown_and_sent_to_the_ai(page):
     assert "Changed by the official 1.00.2 patch" in note
     prompt = page.evaluate("() => buildAiPrompt(currentTask, 'int f();', 0, [], '')")
     assert "History of this function: Changed by the official 1.00.2 patch" in prompt
+
+
+def test_a_name_one_letter_off_asks_did_you_mean(page):
+    """Signing in with a new name one letter off a contributor's asks first: OK signs in as them, Cancel starts
+    the new name."""
+    sent = []
+
+    def login(route):
+        body = json.loads(route.request.post_data)
+        sent.append(body)
+        if body["user"] == "RRutherrford (Founder)" and not body.get("confirm_new"):
+            route.fulfill(json={"ok": False, "error": "did you mean", "similar": "RRutherrfordd (Founder)"})
+        else:
+            route.fulfill(json={"ok": True, "message": "OK"})
+    page.route("**/api/login", login)
+    page.once("dialog", lambda d: d.accept())
+    sign_in(page, "RRutherrford (Founder)", "pin-1234")
+    assert page.inner_text("#auth-user-label") == "RRutherrfordd (Founder)"
+    assert [b["user"] for b in sent] == ["RRutherrford (Founder)", "RRutherrfordd (Founder)"]
+    page.evaluate("signOutContributor()")
+    sent.clear()
+    page.once("dialog", lambda d: d.dismiss())
+    sign_in(page, "RRutherrford (Founder)", "pin-1234")
+    assert page.inner_text("#auth-user-label") == "RRutherrford (Founder)" and sent[-1].get("confirm_new") is True

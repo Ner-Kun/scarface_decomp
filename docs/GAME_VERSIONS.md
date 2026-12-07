@@ -10,7 +10,7 @@ against it doesn't count here. Everyone works on these files, and only these.
 | :--- | :--- | ---: | :--- |
 | `default.xbe` | **Xbox, US retail disc.** Built 2006-08-04, title ID `5655003F`. Disc-preservation databases list it as "USA, Europe" because the same disc was sold in both. | 4,718,592 bytes | `dbcf8a3df01f94b879a4a3e642a9f6c3ab5027cc31bdb0229f10e0c6d140b0d6` |
 | | The same file as some tools copy it: padded to the size in its header with bytes from the next file on the disc. The code is identical, so it is accepted too. | 5,060,096 bytes | `b15dd7cb1cda9cd2ada8d13709c6409e8ff8a824de1e449a12257c69cc1954a0` |
-| `Scarface.exe` | **PC, US, version 1.00.2**: the US game with the official 1.00.2 patch installed. Its file version reads `1.0.0.2`. | 8,462,848 bytes | `1c1dd03ff81592acfa43c45f461fbdc4818503c739cd2f127e0a61fe6a6969c6` |
+| `Scarface.exe` | **PC, US, version 1.00.2**: the US game with the official **US** 1.00.2 patch installed (another region's patch or exe won't do). Its file version reads `1.0.0.2`. | 8,462,848 bytes | `1c1dd03ff81592acfa43c45f461fbdc4818503c739cd2f127e0a61fe6a6969c6` |
 | `Scarface_unprotected.exe` | **The same PC 1.00.2 build with its copy protection removed** (optional; used only beside `Scarface.exe`). It holds the nine tenths of the PC code that the official file keeps encrypted. The project does not provide this file, does not link to one and does not say how one is made: if you already have it, name it this and the portal checks it. See [below](#the-pc-games-encrypted-code). | 6,434,817 bytes | `aee792ee4552e28c533abab7992dd5ad542e8ff12806cbcedab300842d86f6f5` |
 | `game.xbe` | **Xbox prototype, April 20, 2006** (optional). Unreleased code, counted on its own row. | 4,854,976 bytes | `ecd980d0f25c444d263c968b8e4032e1707e0e684a422483890257ee12ec0384` |
 | `SLUS_211.11` | **PS2, US disc (SLUS-21111)** (optional). Its own compiler and its own row ([PS2.md](PS2.md)). The portal reads it out of the disc image. | 7,073,896 bytes | `42404f03867f507b9c86d77b179b0b354d7c775cb955648b7e0b9a91ac3d5781` |
@@ -81,7 +81,7 @@ With `Scarface_unprotected.exe` beside the official file, the game's own bytes a
 functions are back in the queue and a match of one is recorded with `"ref": "unprotected"`.
 
 You don't need the files on their own: the portal also takes them out of the downloads they came in,
-including `Scarface.exe` 1.00.2 from the official 1.00.2 patch, which carries the whole file (see
+including `Scarface.exe` 1.00.2 from the official US 1.00.2 patch, which carries the whole file (see
 [binaries/README.md](../binaries/README.md)). To check yours, start the portal, or run
 `python portal/tools/game_files.py`, or in PowerShell: `Get-FileHash binaries\default.xbe`.
 

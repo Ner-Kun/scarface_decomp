@@ -150,6 +150,25 @@ def describe(path: Path) -> str:
     return f"not a game program; {size}"
 
 
+def is_unprotected_copy(path: Path) -> bool:
+    """Whether the file is the PC US 1.00.2 build with its copy protection removed (REFERENCE_COPIES), whatever
+    it is called: people find it in downloads named Scarface.exe."""
+    try:
+        return Path(path).is_file() and sha256_of(Path(path)) in REFERENCE_COPIES["Scarface_unprotected.exe"][0]
+    except OSError:
+        return False
+
+
+UNPROTECTED_HELP = [
+    "This is the PC US 1.00.2 game with its copy protection removed, not the official file. The portal",
+    "can use it, but only beside the official Scarface.exe (PC, US version 1.00.2, file version 1.0.0.2):",
+    "  1. Put the official US 1.00.2 patch in binaries/ (another region's patch won't do); the portal",
+    "     takes the official Scarface.exe out of it, nothing has to be installed.",
+    "  2. If you want this copy used too, rename it Scarface_unprotected.exe yourself; it unlocks the",
+    "     nine tenths of the PC code that the official file keeps encrypted.",
+]
+
+
 def refusal(path: Path) -> Optional[str]:
     """None if the file is the accepted one (or isn't there); otherwise why it can't be used."""
     path = Path(path)
@@ -160,6 +179,8 @@ def refusal(path: Path) -> Optional[str]:
     if path.name not in EXPECTED or check(path) != "different":
         return None
     want = EXPECTED[path.name][1]
+    if path.name == "Scarface.exe" and is_unprotected_copy(path):
+        return f"binaries/{path.name}: " + " ".join(line.strip() for line in UNPROTECTED_HELP) + f" See {GUIDE}."
     msg = (f"binaries/{path.name} is not the {want} copy this project uses. It is {describe(path)}. "
            f"Other versions and regions have different code at different addresses, so matches made "
            f"against it would not count.")
@@ -172,8 +193,8 @@ def refusal(path: Path) -> Optional[str]:
                 f"your installed game, then copy the updated Scarface.exe from the game's install folder into "
                 f"binaries/.")
     elif path.name == "Scarface.exe":
-        msg += (" Put the official 1.00.2 patch in binaries/ and start the portal again: it takes the right "
-                "Scarface.exe out of the patch.")
+        msg += (" Put the official US 1.00.2 patch in binaries/ (another region's patch won't do) and start the "
+                "portal again: it takes the right Scarface.exe out of the patch.")
     return msg + f" See {GUIDE} for the accepted versions."
 
 
@@ -888,10 +909,17 @@ def _report(status: Dict[str, str], bin_dir: Path, pc_disc, patch, log: Log) -> 
         what = EXPECTED[name][1]
         if state == "ok":
             log(f"  {name:<13} ready ({what})")
+        elif state == "different" and name == "Scarface.exe" and is_unprotected_copy(bin_dir / name):
+            log(f"  {name:<13} NOT USED on its own:")
+            for line in UNPROTECTED_HELP:
+                log(f"  {'':<13} {line}")
         elif state == "different":
             log(f"  {name:<13} NOT USED: it is not the {what} copy this project uses.")
             log(f"  {'':<13} It is {describe(bin_dir / name)}.")
-            log(f"  {'':<13} Only the {what} copy is accepted; see {GUIDE}.")
+            log(f"  {'':<13} Only the {what} copy (file version 1.0.0.2) is accepted; see {GUIDE}."
+                if name == "Scarface.exe" else f"  {'':<13} Only the {what} copy is accepted; see {GUIDE}.")
+            if name == "Scarface.exe":
+                log(f"  {'':<13} The official US 1.00.2 patch in binaries/ is enough: the portal takes it from there.")
     for name, (_hashes, what) in REFERENCE_COPIES.items():
         state = check(bin_dir / name)
         if state == "ok" and status.get("Scarface.exe") == "ok":
@@ -918,7 +946,7 @@ def _report(status: Dict[str, str], bin_dir: Path, pc_disc, patch, log: Log) -> 
 def _pc_steps(pc_disc: Optional[Path], patch: Optional[Path]) -> List[str]:
     if not patch:
         return [
-            "  For the PC functions (optional): put the official 1.00.2 patch in the binaries folder and",
+            "  For the PC functions (optional): put the official US 1.00.2 patch in the binaries folder and",
             "  start the portal again. It takes the right Scarface.exe straight out of the patch; nothing",
             "  has to be installed. The PC disc image on its own only has the older 1.00 version.",
         ]

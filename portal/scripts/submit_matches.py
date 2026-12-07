@@ -193,6 +193,39 @@ def another_portal(base: str, files, here: set, root: Path = ROOT) -> Optional[s
     return None
 
 
+def check_name(portal: str, user: str, pin: str) -> str:
+    """Sign in first, so a typo in the name is caught before anything is credited to it: the portal answers
+    "did you mean ...?" for a new name one or two letters off a contributor's. The name to use, "" to stop."""
+    import json as _json
+    import urllib.error as _ue
+    for confirm in (False, True):
+        body = {"user": user, "pin": pin}
+        if confirm:
+            body["confirm_new"] = True
+        req = urllib.request.Request(portal.rstrip("/") + "/api/login", data=_json.dumps(body).encode(),
+                                     headers={"Content-Type": "application/json"}, method="POST")
+        try:
+            with urllib.request.urlopen(req, timeout=60) as r:
+                out = _json.loads(r.read() or b"{}")
+        except _ue.HTTPError as e:
+            try:
+                out = _json.loads(e.read() or b"{}")
+            except ValueError:
+                out = {}
+        except OSError:
+            return user                                   # an older portal without /api/login: carry on as before
+        if out.get("ok"):
+            return user
+        if out.get("similar") and not confirm:
+            print(f"Nobody is called '{user}' yet, but '{out['similar']}' is.")
+            if input(f"Did you mean '{out['similar']}'? [Y/n] ").strip().lower() in ("", "y", "yes"):
+                return check_name(portal, out["similar"], pin)
+            continue                                      # a new name after all: confirm it
+        print("Sign-in failed: " + str(out.get("error") or "the portal said no."))
+        return ""
+    return ""
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--portal", default="http://127.0.0.1:8085", help="where your portal is running")
@@ -215,6 +248,9 @@ def main() -> int:
         return 1
     user = input("Your handle: ").strip()
     pin = ask_pin("Your PIN: ")
+    user = check_name(args.portal, user, pin)
+    if not user:
+        return 1
     failed = 0
     for path in files:
         ok, said = submit(args.portal, user, pin, path)

@@ -114,7 +114,7 @@ starts the portal; it replaces steps 1, 2 and 5 below.
 3. **Add your game files**: put the game, or the downloads it came in, in the `binaries` folder.
    The portal takes out what it needs when it starts, with nothing to install or unpack first:
    `default.xbe` from the Xbox disc image (`.iso`, `.zip` or `.7z`), `Scarface.exe` from the official
-   PC 1.00.2 patch, `game.xbe` from the prototype's `.zip`, and the game's scripts from all of them
+   PC US 1.00.2 patch, `game.xbe` from the prototype's `.zip`, and the game's scripts from all of them
    (see [binaries/README.md](binaries/README.md)). The PC game is the main target; the US Xbox disc is
    where anyone can start, because the whole Xbox game can be read while the official PC file keeps most
    of its code encrypted, and both run the same game code. The April 20, 2006 Xbox prototype is an

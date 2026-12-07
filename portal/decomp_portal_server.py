@@ -340,7 +340,53 @@ def _migrate_legacy_auth() -> None:
 _HANDLE_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9 _.\-()']{1,39}$")     # for new handles; old ones keep working
 
 
-def authenticate(user: str, pin: str, allow_register: bool = True) -> Tuple[bool, str]:
+def _edits(a: str, b: str) -> int:
+    """Letters to add, remove or change to turn a into b (Levenshtein distance)."""
+    prev = list(range(len(b) + 1))
+    for i, ca in enumerate(a, 1):
+        cur = [i]
+        for j, cb in enumerate(b, 1):
+            cur.append(min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (ca != cb)))
+        prev = cur
+    return prev[-1]
+
+
+def known_contributors() -> set:
+    """Every contributor name this computer knows: its own handles, everyone credited in the registry, and the
+    names reports/contributor_aliases.json merges."""
+    names = set(read_json(AUTH_JSON, {}) or {})
+    for e in REGISTRY.get("entries", {}).values():
+        for f in ("verified_by", "revised_by"):
+            if e.get(f):
+                names.add(str(e[f]))
+    try:
+        al = json.loads((REPORTS_DIR / "contributor_aliases.json").read_text(encoding="utf-8")).get("aliases", {})
+        names |= set(al) | set(al.values())
+    except (OSError, ValueError, AttributeError):
+        pass
+    return names
+
+
+def similar_contributor(user: str) -> str:
+    """For a new name one or two letters away from a contributor's (a typo, most likely): that contributor's
+    name, as they write it. "" when there is none or the name is already someone's."""
+    low = user.strip().lower()
+    names = known_contributors()
+    if any(n.lower() == low for n in names):
+        return ""
+    base = lambda n: re.sub(r"\s*\([^)]*\)\s*$", "", n).strip().lower()  # noqa: E731  "(Founder)" aside
+    best, dist = "", 99
+    for n in names:
+        a, b = base(user), base(n)
+        if min(len(a), len(b)) < 5:
+            continue
+        d = 0 if a == b else _edits(a, b)
+        if d <= 2 and d < dist:
+            best, dist = n, d
+    return best
+
+
+def authenticate(user: str, pin: str, allow_register: bool = True, confirm_new: bool = False) -> Tuple[bool, str]:
     user = (user or "").strip()
     pin = (pin or "").strip()
     if not user or not pin:
@@ -381,6 +427,10 @@ def authenticate(user: str, pin: str, allow_register: bool = True) -> Tuple[bool
                            "starting with a letter or number.")
         if len(pin) < MIN_NEW_PIN_LEN:
             return False, f"New handles need a PIN/password of at least {MIN_NEW_PIN_LEN} characters."
+        near = "" if confirm_new else similar_contributor(user)
+        if near:
+            return False, (f"Nobody is called '{user}' yet, but '{near}' is: did you mean '{near}'? A different spelling "
+                           "starts a separate name on the leaderboard. To start the new name anyway, confirm it.")
         auth[user] = _make_token(pin)
         write_json(AUTH_JSON, auth)
         return True, "Registered"
@@ -3670,7 +3720,11 @@ class Handler(BaseHTTPRequestHandler):
         return self._json(start_ps2_easy_pass(user))
 
     def post_login(self, body):
-        ok, msg = authenticate(body.get("user", ""), body.get("pin", ""))
+        user = str(body.get("user", ""))
+        ok, msg = authenticate(user, body.get("pin", ""), confirm_new=bool(body.get("confirm_new")))
+        if not ok and msg.startswith("Nobody is called"):
+            # a likely typo: the page and submit_matches.py ask "did you mean ...?" and try again
+            return self._json({"ok": False, "error": msg, "similar": similar_contributor(user.strip())})
         self._json({"ok": ok, "message": msg} if ok else {"ok": False, "error": msg}, 200 if ok else 403)
 
     def post_claim(self, body):
