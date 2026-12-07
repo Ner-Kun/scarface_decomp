@@ -89,8 +89,8 @@ with a `--match` on its `// verify:` line (for example `--match '?$_Sort@'`).
 
 **MSVC 7.1 / Visual C++ Toolkit 2003.** The compiler the PC and Xbox games were built with: `cl.exe` 13.10.3052
 (Toolkit 1.0) or 13.10.3077 (1.01, which only changed the version number). You need your own
-`VCToolkitSetup.exe`; the project can't give it out, but the Internet Archive keeps
-[a copy](https://archive.org/details/microsoft-visual-c-toolkit-2003). Newer compilers give different bytes and are refused.
+`VCToolkitSetup.exe`; the project can't give it out, but copies can still be found, for
+example by searching the Internet Archive (archive.org) for "Visual C++ Toolkit 2003". Newer compilers give different bytes and are refused.
 [README](../README.md#the-compiler)
 
 **Flags.** The compiler options a function is built with. On PC the default is
