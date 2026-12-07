@@ -1,4 +1,5 @@
 """Small parts of portal/decomp_portal_server.py that need no compiler or game files."""
+
 import importlib
 import json
 import io
@@ -39,103 +40,175 @@ def test_a_page_that_stopped_waiting_is_not_an_error(S, capsys):
 
 def test_saved_file_for_an_entry(S):
     import registry_outputs as RO
-    assert RO.entry_path({"bin": "pc", "symbol": "CollisionBehaviourTypeGroup::vfunc_00"}).startswith("reconstructed_src/pc/")
-    assert RO.entry_path({"bin": "xb", "symbol": "sub_001CDC80"}).startswith("reconstructed_src/xbox/")
+
+    assert RO.entry_path(
+        {"bin": "pc", "symbol": "CollisionBehaviourTypeGroup::vfunc_00"}
+    ).startswith("reconstructed_src/pc/")
+    assert RO.entry_path({"bin": "xb", "symbol": "sub_001CDC80"}).startswith(
+        "reconstructed_src/xbox/"
+    )
     assert RO.entry_path({"bin": "nope", "symbol": "x"}) == ""
 
 
 class _Img:
     """Just enough of BinaryImage: bytes at addresses."""
+
     def __init__(self, blobs):
         self.blobs = blobs
 
     def read(self, va, n):
         for base, data in self.blobs.items():
             if base <= va and va + n <= base + len(data):
-                return data[va - base:va - base + n]
+                return data[va - base : va - base + n]
         return None
 
 
-@pytest.mark.parametrize("code, ok", [
-    (b"\xC3", True),                                    # void f() {}
-    (b"\x56\x8B\xF1\x5E\xC3", True),                    # push esi; mov esi, ecx; pop esi; ret
-    (b"\xE8\x00\x00\x00\x00\xCC", True),                # call to a function that does not return
-    (b"\xFF\x24\x85\x00\x10\x00\x00\xCB\xCF", True),     # jmp [table]: the data after it is never run
-    (b"\xCB", False),                                   # retf: never made from C++
-    (b"\x3C\x8B", False),                               # cmp al, 8Bh and then nothing
-    (b"\x05\x05\x02\x05\x05\xCC", False),               # a table of small numbers, then padding
-    (b"\xC5\x10\x8B\x4D\x00\xC3", False),               # lds: the middle of another instruction
-    (b"\xC2\x83\xC0", False),                           # "ret 0xC083": the tail of xor eax, edx / add eax, 1
-    (b"\x33\xC0\xC2\x08\x00", True),                   # xor eax, eax; ret 8: an ordinary __stdcall return
-])
+@pytest.mark.parametrize(
+    "code, ok",
+    [
+        (b"\xc3", True),  # void f() {}
+        (b"\x56\x8b\xf1\x5e\xc3", True),  # push esi; mov esi, ecx; pop esi; ret
+        (b"\xe8\x00\x00\x00\x00\xcc", True),  # call to a function that does not return
+        (
+            b"\xff\x24\x85\x00\x10\x00\x00\xcb\xcf",
+            True,
+        ),  # jmp [table]: the data after it is never run
+        (b"\xcb", False),  # retf: never made from C++
+        (b"\x3c\x8b", False),  # cmp al, 8Bh and then nothing
+        (b"\x05\x05\x02\x05\x05\xcc", False),  # a table of small numbers, then padding
+        (b"\xc5\x10\x8b\x4d\x00\xc3", False),  # lds: the middle of another instruction
+        (b"\xc2\x83\xc0", False),  # "ret 0xC083": the tail of xor eax, edx / add eax, 1
+        (
+            b"\x33\xc0\xc2\x08\x00",
+            True,
+        ),  # xor eax, eax; ret 8: an ordinary __stdcall return
+    ],
+)
 def test_data_is_not_queued_as_a_function(code, ok):
     from sf_binaries import not_compiled_reason
+
     reason = not_compiled_reason(_Img({0x1000: code}), 0x1000, len(code))
     assert (reason == "") is ok, reason
 
 
 def test_old_queues_lose_their_non_functions_once(S, tmp_path, monkeypatch):
-    img = _Img({0x1000: b"\xC3", 0x2000: b"\xCB", 0x3000: b"\xCB"})
+    img = _Img({0x1000: b"\xc3", 0x2000: b"\xcb", 0x3000: b"\xcb"})
     monkeypatch.setattr(S, "image_for", lambda b: img)
     monkeypatch.setattr(S, "QUEUE_JSON", tmp_path / "q.json")
     import queue_builder
-    monkeypatch.setattr(queue_builder, "settle_queue", lambda tasks, *a, **k: tasks)     # (its own test: test_overlaps.py)
+
+    monkeypatch.setattr(
+        queue_builder, "settle_queue", lambda tasks, *a, **k: tasks
+    )  # (its own test: test_overlaps.py)
     monkeypatch.setattr(S, "REPORTS_DIR", tmp_path)
-    tasks = [{"bin": "xb", "fva_int": 0x1000, "size": 1}, {"bin": "xb", "fva_int": 0x2000, "size": 1},
-             {"bin": "xb", "fva_int": 0x3000, "size": 1}]
-    kept = S.drop_non_code(tasks, verified={"xb:0x00003000"})    # verified ones always stay
+    tasks = [
+        {"bin": "xb", "fva_int": 0x1000, "size": 1},
+        {"bin": "xb", "fva_int": 0x2000, "size": 1},
+        {"bin": "xb", "fva_int": 0x3000, "size": 1},
+    ]
+    kept = S.drop_non_code(
+        tasks, verified={"xb:0x00003000"}
+    )  # verified ones always stay
     assert [t["fva_int"] for t in kept] == [0x1000, 0x3000]
     assert all(t["code_check"] for t in kept)
     assert S.read_json(tmp_path / "q.json", None) == kept
     (tmp_path / "q.json").unlink()
-    assert S.drop_non_code(kept, verified=set()) is kept and not (tmp_path / "q.json").exists()  # checked once
+    assert (
+        S.drop_non_code(kept, verified=set()) is kept
+        and not (tmp_path / "q.json").exists()
+    )  # checked once
 
 
 def test_prototype_functions_also_in_retail_are_left_out_of_the_queue(S, monkeypatch):
     """The queue lists the released game plus the prototype's own code. A prototype function with the
     same code as a retail one is matched along with it, and one with the same class method is an older
     version of it; both only show up in their own lane, when searched for, or once verified."""
+
     def task(i, b, symbol, group=""):
-        return {"id": f"{b}{i}", "bin": b, "symbol": symbol, "lookalike_group": group, "status": "UNCLAIMED"}
+        return {
+            "id": f"{b}{i}",
+            "bin": b,
+            "symbol": symbol,
+            "lookalike_group": group,
+            "status": "UNCLAIMED",
+        }
+
     xb_same = task(1, "xb", "sub_00011000", "g1")
     proto_same = task(2, "proto", "sub_00022000", "g1")
     xb_method = task(3, "xb", "Car::Drive")
     proto_method = task(4, "proto", "Car::Drive")
     proto_own = task(5, "proto", "EditorTool::Draw")
-    proto_pair = [task(6, "proto", "sub_00033000", "g2"), task(7, "proto", "sub_00034000", "g2")]
+    proto_pair = [
+        task(6, "proto", "sub_00033000", "g2"),
+        task(7, "proto", "sub_00034000", "g2"),
+    ]
     tasks = [xb_same, proto_same, xb_method, proto_method, proto_own] + proto_pair
     monkeypatch.setattr(S, "GROUPS", {"g1": [xb_same, proto_same], "g2": proto_pair})
-    monkeypatch.setattr(S, "BY_SYMBOL", {"Car::Drive": [xb_method, proto_method], "EditorTool::Draw": [proto_own]})
+    monkeypatch.setattr(
+        S,
+        "BY_SYMBOL",
+        {"Car::Drive": [xb_method, proto_method], "EditorTool::Draw": [proto_own]},
+    )
     assert [S.in_retail(t) for t in tasks] == ["", "code", "", "method", "", "", ""]
     for t in tasks:
         t["in_retail"] = S.in_retail(t)
-    assert [t["id"] for t in tasks if S.in_default_queue(t)] == ["xb1", "xb3", "proto5", "proto6", "proto7"]
+    assert [t["id"] for t in tasks if S.in_default_queue(t)] == [
+        "xb1",
+        "xb3",
+        "proto5",
+        "proto6",
+        "proto7",
+    ]
 
 
 def test_progress_without_the_game_isnt_100_percent(S, monkeypatch):
     """A fresh clone with no game in binaries/ has no work queue. The matched functions are then not "all
     there are": the totals come from the project's own lists, and the portal says the game is missing."""
-    monkeypatch.setattr(S, "REGISTRY", {"entries": {
-        "xb:0x00011000": {"bin": "xb", "size": 10}, "xb:0x00011010": {"bin": "xb", "size": 6},
-        "pc:0x00700000": {"bin": "pc", "size": 4}, "proto:0x00012000": {"bin": "proto", "size": 2}}})
+    monkeypatch.setattr(
+        S,
+        "REGISTRY",
+        {
+            "entries": {
+                "xb:0x00011000": {"bin": "xb", "size": 10},
+                "xb:0x00011010": {"bin": "xb", "size": 6},
+                "pc:0x00700000": {"bin": "pc", "size": 4},
+                "proto:0x00012000": {"bin": "proto", "size": 2},
+            }
+        },
+    )
     monkeypatch.setattr(S, "ALL_TASKS", [])
     monkeypatch.setattr(S, "accepted_binaries", lambda: {})
     monkeypatch.setattr(S, "_LISTED", {"xb": 100, "pc": 20, "proto": 50, "": 0})
     p = S.progress()
-    assert (p["matched_functions"], p["total_functions"], p["matched_percent"]) == (3, 120, 2.5)
+    assert (p["matched_functions"], p["total_functions"], p["matched_percent"]) == (
+        3,
+        120,
+        2.5,
+    )
     assert p["no_game"] is True and p["prototype"] == {"matched": 1, "total": 50}
     # with the Xbox game here, its own queue counts; the PC's still comes from the lists
     monkeypatch.setattr(S, "accepted_binaries", lambda: {"xb": "default.xbe"})
-    monkeypatch.setattr(S, "ALL_TASKS", [{"bin": "xb", "status": "UNCLAIMED"}] * 7 + [{"bin": "xb", "status": "VERIFIED"}] * 2)
+    monkeypatch.setattr(
+        S,
+        "ALL_TASKS",
+        [{"bin": "xb", "status": "UNCLAIMED"}] * 7
+        + [{"bin": "xb", "status": "VERIFIED"}] * 2,
+    )
     p = S.progress()
     assert p["no_game"] is False and p["total_functions"] == 2 + 7 + 20
 
 
 def test_how_many_look_alikes_are_still_to_try(S, monkeypatch):
     """What the page shows beside the count of new matches, which keeps rising while this is above zero."""
-    monkeypatch.setattr(S, "PORT_STATUS", {"a": {"running": True, "total": 67, "tried": 60},
-                                           "b": {"running": False, "total": 9, "tried": 2},     # finished or failed
-                                           "c": {"running": True, "total": 5, "tried": 5}})
+    monkeypatch.setattr(
+        S,
+        "PORT_STATUS",
+        {
+            "a": {"running": True, "total": 67, "tried": 60},
+            "b": {"running": False, "total": 9, "tried": 2},  # finished or failed
+            "c": {"running": True, "total": 5, "tried": 5},
+        },
+    )
     assert S.porting_left() == 7
     monkeypatch.setattr(S, "PORT_STATUS", {})
     assert S.porting_left() == 0
@@ -145,12 +218,35 @@ def test_earlier_matches_catch_up_on_their_look_alikes(S, monkeypatch, tmp_path)
     """A retail match made before the prototype was added is tried on the prototype's identical copy at
     startup, credited to whoever matched it. A failed try is not repeated at every start, unless the
     match's code changes."""
+
     def task(i, b, va):
-        return {"id": f"{b}_{va:08X}", "bin": b, "fva_int": va, "va": f"0x{va:08X}", "symbol": f"sub_{va:08X}",
-                "status": "UNCLAIMED", "lookalike_group": "g", "size": 8, "flags": "/O2"}
-    src, twin, other = task(1, "xb", 0x11000), task(2, "proto", 0x22000), task(3, "proto", 0x33000)
+        return {
+            "id": f"{b}_{va:08X}",
+            "bin": b,
+            "fva_int": va,
+            "va": f"0x{va:08X}",
+            "symbol": f"sub_{va:08X}",
+            "status": "UNCLAIMED",
+            "lookalike_group": "g",
+            "size": 8,
+            "flags": "/O2",
+        }
+
+    src, twin, other = (
+        task(1, "xb", 0x11000),
+        task(2, "proto", 0x22000),
+        task(3, "proto", 0x33000),
+    )
     src["status"] = "VERIFIED"
-    reg = {"entries": {S.task_key(src): {"code": "int f() { return 1; }", "verified_by": "Ana", "tool_used": "by hand"}}}
+    reg = {
+        "entries": {
+            S.task_key(src): {
+                "code": "int f() { return 1; }",
+                "verified_by": "Ana",
+                "tool_used": "by hand",
+            }
+        }
+    }
     monkeypatch.setattr(S, "REGISTRY", reg)
     monkeypatch.setattr(S, "GROUPS", {"g": [src, twin, other]})
     monkeypatch.setattr(S, "CATCHUP_JSON", tmp_path / "catchup.json")
@@ -165,44 +261,102 @@ def test_earlier_matches_catch_up_on_their_look_alikes(S, monkeypatch, tmp_path)
     def verify(m, code):
         tries.append(m["id"])
         return {"ok": True, "verified": m is twin, "matched_bytes": 8, "total_bytes": 8}
+
     monkeypatch.setattr(S, "run_verify", verify)
     jobs = []
-    monkeypatch.setattr(S, "queue_port", lambda t, code, user, tool, catchup=False, tried=None:
-                        jobs.append((t, code, user, tool, catchup)) or len(S.catchup_targets(t, code, user, tried or {})))
+    monkeypatch.setattr(
+        S,
+        "queue_port",
+        lambda t, code, user, tool, catchup=False, tried=None: (
+            jobs.append((t, code, user, tool, catchup))
+            or len(S.catchup_targets(t, code, user, tried or {}))
+        ),
+    )
 
     assert S.catch_up_lookalikes() == 2
     S.port_lookalikes(*jobs[0])
     assert sorted(tries) == sorted([twin["id"], other["id"]])
-    assert twin["status"] == "VERIFIED" and reg["entries"][S.task_key(twin)]["verified_by"] == "Ana"
+    assert (
+        twin["status"] == "VERIFIED"
+        and reg["entries"][S.task_key(twin)]["verified_by"] == "Ana"
+    )
     assert reg["entries"][S.task_key(twin)]["ported_from"] == src["id"]
 
-    jobs.clear(); tries.clear()
-    assert S.catch_up_lookalikes() == 0                      # the failed try is remembered, not repeated
+    jobs.clear()
+    tries.clear()
+    assert S.catch_up_lookalikes() == 0  # the failed try is remembered, not repeated
     reg["entries"][S.task_key(src)]["code"] = "int f() { return 1; } // tidied"
     jobs.clear()
-    assert S.catch_up_lookalikes() == 1                      # new code: worth another try
-    assert [m["id"] for m in S.catchup_targets(src, jobs[0][1], "Ana", S.read_json(S.CATCHUP_JSON, {}))] == [other["id"]]
+    assert S.catch_up_lookalikes() == 1  # new code: worth another try
+    assert [
+        m["id"]
+        for m in S.catchup_targets(
+            src, jobs[0][1], "Ana", S.read_json(S.CATCHUP_JSON, {})
+        )
+    ] == [other["id"]]
 
     monkeypatch.setattr(S.MV, "find_msvc71_bin", lambda: None)
-    assert S.catch_up_lookalikes() == 0          # nothing to compile with: nothing is tried or remembered
+    assert (
+        S.catch_up_lookalikes() == 0
+    )  # nothing to compile with: nothing is tried or remembered
 
 
-def test_submissions_carry_only_new_matches_and_imports_check_each_one(S, monkeypatch, tmp_path):
+def test_submissions_carry_only_new_matches_and_imports_check_each_one(
+    S, monkeypatch, tmp_path
+):
     """A contributor's file holds the matches that are not on GitHub yet; importing it compiles each one
     again and adds only exact matches, credited to whoever made them."""
+
     def task(va, status="UNCLAIMED"):
-        return {"id": f"xb_{va:08X}", "bin": "xb", "fva_int": va, "va": f"0x{va:08X}", "symbol": f"sub_{va:08X}",
-                "status": status, "size": 4, "flags": "/O2", "lookalike_group": ""}
+        return {
+            "id": f"xb_{va:08X}",
+            "bin": "xb",
+            "fva_int": va,
+            "va": f"0x{va:08X}",
+            "symbol": f"sub_{va:08X}",
+            "status": status,
+            "size": 4,
+            "flags": "/O2",
+            "lookalike_group": "",
+        }
+
     a, b, c = task(0x1000, "VERIFIED"), task(0x2000, "VERIFIED"), task(0x3000)
-    reg = {"entries": {S.task_key(a): {"bin": "xb", "va": a["va"], "size": 4, "symbol": a["symbol"], "code": "int a();", "verified_by": "Bo"},
-                       S.task_key(b): {"bin": "xb", "va": b["va"], "size": 4, "symbol": b["symbol"], "code": "int b();", "verified_by": "Bo",
-                                       "tool_used": "by hand"}}}
+    reg = {
+        "entries": {
+            S.task_key(a): {
+                "bin": "xb",
+                "va": a["va"],
+                "size": 4,
+                "symbol": a["symbol"],
+                "code": "int a();",
+                "verified_by": "Bo",
+            },
+            S.task_key(b): {
+                "bin": "xb",
+                "va": b["va"],
+                "size": 4,
+                "symbol": b["symbol"],
+                "code": "int b();",
+                "verified_by": "Bo",
+                "tool_used": "by hand",
+            },
+        }
+    }
     monkeypatch.setattr(S, "REGISTRY", reg)
-    monkeypatch.setattr(S, "published_keys", lambda base=None: frozenset({S.task_key(a)}))
+    monkeypatch.setattr(
+        S, "published_keys", lambda base=None: frozenset({S.task_key(a)})
+    )
     sub = S.make_submission("Bo")
-    assert sub["format"] == S.SUBMISSION_FORMAT and list(sub["entries"]) == [S.task_key(b)]
-    assert sub["entries"][S.task_key(b)]["code"] == "int b();" and "imported_by" not in sub["entries"][S.task_key(b)]
-    assert S.submission_filename("Bo the Great!").startswith("scarface-submission-Bo-the-Great-")
+    assert sub["format"] == S.SUBMISSION_FORMAT and list(sub["entries"]) == [
+        S.task_key(b)
+    ]
+    assert (
+        sub["entries"][S.task_key(b)]["code"] == "int b();"
+        and "imported_by" not in sub["entries"][S.task_key(b)]
+    )
+    assert S.submission_filename("Bo the Great!").startswith(
+        "scarface-submission-Bo-the-Great-"
+    )
 
     # import on a maintainer's portal: c is new and matches, a is already there, an unknown key and a miss fail
     reg2 = {"entries": {S.task_key(a): reg["entries"][S.task_key(a)]}}
@@ -213,30 +367,89 @@ def test_submissions_carry_only_new_matches_and_imports_check_each_one(S, monkey
     monkeypatch.setattr(S, "save_registry", lambda: None)
     monkeypatch.setattr(S, "append_audit", lambda e: None)
     monkeypatch.setattr(S, "queue_port", lambda *a, **k: 0)
-    monkeypatch.setattr(S, "run_verify", lambda t, code: {"ok": True, "verified": "good" in code, "matched_bytes": 4 if "good" in code else 2,
-                                                          "total_bytes": 4, "flags": "/O2"})
-    bundle = {"format": S.SUBMISSION_FORMAT, "submitted_by": "Cy", "entries": {
-        S.task_key(a): {"code": "good a"}, S.task_key(c2): {"code": "good c", "verified_by": "Cy", "tool_used": "AI"},
-        S.task_key(d2): {"code": "bad d"}, "xb:0x09999999": {"code": "good ?"}}}
+    monkeypatch.setattr(
+        S,
+        "run_verify",
+        lambda t, code: {
+            "ok": True,
+            "verified": "good" in code,
+            "matched_bytes": 4 if "good" in code else 2,
+            "total_bytes": 4,
+            "flags": "/O2",
+        },
+    )
+    bundle = {
+        "format": S.SUBMISSION_FORMAT,
+        "submitted_by": "Cy",
+        "entries": {
+            S.task_key(a): {"code": "good a"},
+            S.task_key(c2): {"code": "good c", "verified_by": "Cy", "tool_used": "AI"},
+            S.task_key(d2): {"code": "bad d"},
+            "xb:0x09999999": {"code": "good ?"},
+        },
+    }
     st = S.import_submission(bundle, "Founder")
-    assert (st["added"], st["already"], len(st["failed"]), st["running"], st["error"]) == (1, 1, 2, False, "")
+    assert (
+        st["added"],
+        st["already"],
+        len(st["failed"]),
+        st["running"],
+        st["error"],
+    ) == (1, 1, 2, False, "")
     e = reg2["entries"][S.task_key(c2)]
-    assert e["verified_by"] == "Cy" and e["tool_used"] == "AI" and e["imported_by"] == "Founder" and c2["status"] == "VERIFIED"
+    assert (
+        e["verified_by"] == "Cy"
+        and e["tool_used"] == "AI"
+        and e["imported_by"] == "Founder"
+        and c2["status"] == "VERIFIED"
+    )
     assert d2["status"] == "UNCLAIMED"
-    assert S.import_submission({"entries": {}}, "Founder")["error"]          # not a submission file
+    assert S.import_submission({"entries": {}}, "Founder")[
+        "error"
+    ]  # not a submission file
 
 
 # --------------------------------------------------------------------------- "what it does"
 
+
 @pytest.fixture
 def described(S, monkeypatch):
     """A registry with one rebuilt function and the task list around it; nothing is written to disk."""
-    reg = {"entries": {"xb:0x00011000": {"bin": "xb", "va": "0x00011000", "size": 6, "symbol": "Car::Lights",
-                                         "flags": "/O2", "verified_by": "Alice", "code": "void f() {}"}}}
-    tasks = [{"id": "xb_00011000", "bin": "xb", "fva_int": 0x11000, "va": "0x00011000", "size": 6, "symbol": "Car::Lights",
-              "status": "VERIFIED", "flags": "/O2"},
-             {"id": "xb_00011010", "bin": "xb", "fva_int": 0x11010, "va": "0x00011010", "size": 8, "symbol": "sub_00011010",
-              "status": "UNCLAIMED", "flags": "/O2"}]
+    reg = {
+        "entries": {
+            "xb:0x00011000": {
+                "bin": "xb",
+                "va": "0x00011000",
+                "size": 6,
+                "symbol": "Car::Lights",
+                "flags": "/O2",
+                "verified_by": "Alice",
+                "code": "void f() {}",
+            }
+        }
+    }
+    tasks = [
+        {
+            "id": "xb_00011000",
+            "bin": "xb",
+            "fva_int": 0x11000,
+            "va": "0x00011000",
+            "size": 6,
+            "symbol": "Car::Lights",
+            "status": "VERIFIED",
+            "flags": "/O2",
+        },
+        {
+            "id": "xb_00011010",
+            "bin": "xb",
+            "fva_int": 0x11010,
+            "va": "0x00011010",
+            "size": 8,
+            "symbol": "sub_00011010",
+            "status": "UNCLAIMED",
+            "flags": "/O2",
+        },
+    ]
     monkeypatch.setattr(S, "REGISTRY", reg)
     monkeypatch.setattr(S, "ALL_TASKS", tasks)
     monkeypatch.setattr(S, "TASK_BY_ID", {t["id"]: t for t in tasks})
@@ -245,7 +458,9 @@ def described(S, monkeypatch):
 
 
 def test_what_is_one_short_line(S):
-    assert S.clean_what("  Turns the\n headlights\x00 on  ") == "Turns the headlights on"
+    assert (
+        S.clean_what("  Turns the\n headlights\x00 on  ") == "Turns the headlights on"
+    )
     assert len(S.clean_what("x" * 500)) == S.WHAT_MAX
     assert S.clean_what(None) == "" and S.clean_what(42) == ""
 
@@ -255,37 +470,69 @@ def test_describing_a_rebuilt_function(S, described):
     assert "Only rebuilt functions" in S.describe_verified(tasks[1], "Something", "Bob")
     assert S.describe_verified(tasks[0], "Turns the car's lights on", "Bob") is None
     e = reg["entries"]["xb:0x00011000"]
-    assert e["what"] == "Turns the car's lights on" and e["what_by"] == "Bob" and e["what_how"] == "human"
+    assert (
+        e["what"] == "Turns the car's lights on"
+        and e["what_by"] == "Bob"
+        and e["what_how"] == "human"
+    )
     assert S.live_task(tasks[0])["what"] == "Turns the car's lights on"
     # too long, or only addresses: turned down with the reason, not cut short
     assert "longer than 160" in S.describe_verified(tasks[0], "x " * 90, "Bob")
-    assert "restates the code" in S.describe_verified(tasks[0], "Calls sub_00012340(DAT_00450000, 0x20, 8)", "Bob")
+    assert "restates the code" in S.describe_verified(
+        tasks[0], "Calls sub_00012340(DAT_00450000, 0x20, 8)", "Bob"
+    )
     assert e["what"] == "Turns the car's lights on"
-    assert S.describe_verified(tasks[0], "  ", "Bob") is None and "what" not in e         # cleared
+    assert (
+        S.describe_verified(tasks[0], "  ", "Bob") is None and "what" not in e
+    )  # cleared
     assert "what_how" not in e
 
 
 def test_descriptions_travel_in_submissions(S, described, monkeypatch):
     reg, tasks = described
-    monkeypatch.setattr(S, "published_keys", lambda base=None: frozenset(reg["entries"]))
+    monkeypatch.setattr(
+        S, "published_keys", lambda base=None: frozenset(reg["entries"])
+    )
     monkeypatch.setitem(S._PUBLISHED, "what", {"xb:0x00011000": ""})
     S.describe_verified(tasks[0], "Turns the car's lights on", "Bob")
     bundle = S.make_submission("Bob")
     assert bundle["count"] == 1 and bundle["entries"] == {}
-    assert bundle["descriptions"] == {"xb:0x00011000": {"what": "Turns the car's lights on", "what_by": "Bob",
-                                                        "how": "human"}}
+    assert bundle["descriptions"] == {
+        "xb:0x00011000": {
+            "what": "Turns the car's lights on",
+            "what_by": "Bob",
+            "how": "human",
+        }
+    }
     # a maintainer imports it elsewhere: the text only, nothing to compile
     reg["entries"]["xb:0x00011000"].pop("what")
     monkeypatch.setattr(S, "append_audit", lambda *a: None)
-    st = S.import_submission(dict(bundle, descriptions={"xb:0x00011000": {"what": "Turns the car's lights on\n", "what_by": "Bob",
-                                                                          "how": "by shape"},
-                                                        "xb:0x0FFFFFFF": {"what": "nobody", "what_by": "Eve"}}), "Maint")
+    st = S.import_submission(
+        dict(
+            bundle,
+            descriptions={
+                "xb:0x00011000": {
+                    "what": "Turns the car's lights on\n",
+                    "what_by": "Bob",
+                    "how": "by shape",
+                },
+                "xb:0x0FFFFFFF": {"what": "nobody", "what_by": "Eve"},
+            },
+        ),
+        "Maint",
+    )
     assert st["described"] == 1 and not st["error"] and st["refused"] == []
     assert reg["entries"]["xb:0x00011000"]["what"] == "Turns the car's lights on"
     assert reg["entries"]["xb:0x00011000"]["what_by"] == "Bob"
     assert reg["entries"]["xb:0x00011000"]["what_how"] == "shape"
     # one too long is turned down with the reason, not cut short (the first 2,085 lost their ends that way)
-    st = S.import_submission(dict(bundle, descriptions={"xb:0x00011000": {"what": "y" * 161, "what_by": "Bob"}}), "Maint")
+    st = S.import_submission(
+        dict(
+            bundle,
+            descriptions={"xb:0x00011000": {"what": "y" * 161, "what_by": "Bob"}},
+        ),
+        "Maint",
+    )
     assert st["described"] == 0 and st["refused"][0]["key"] == "xb:0x00011000"
     assert reg["entries"]["xb:0x00011000"]["what"] == "Turns the car's lights on"
 
@@ -294,35 +541,73 @@ def test_a_text_only_import_needs_no_compiler(S, monkeypatch):
     """Descriptions and names are text: only matches and revisions need the compiler to import."""
     started = []
     monkeypatch.setattr(S.MV, "find_msvc71_bin", lambda: None)
-    monkeypatch.setattr(S.threading, "Thread", lambda **kw: type("T", (), {"start": lambda self: started.append(kw)})())
+    monkeypatch.setattr(
+        S.threading,
+        "Thread",
+        lambda **kw: type("T", (), {"start": lambda self: started.append(kw)})(),
+    )
 
     class H:
-        _auth = lambda self, body: "Maint"                                    # noqa: E731
+        _auth = lambda self, body: "Maint"  # noqa: E731
         answers = []
-        _json = lambda self, obj, code=200: H.answers.append(obj)            # noqa: E731
+        _json = lambda self, obj, code=200: H.answers.append(obj)  # noqa: E731
+
     monkeypatch.setattr(S, "MAINTAINERS", {"Maint"})
     h = H()
-    S.Handler.post_import(h, {"bundle": {"format": S.SUBMISSION_FORMAT, "entries": {},
-                                         "descriptions": {"xb:0x00011000": {"what": "A thing."}}}})
+    S.Handler.post_import(
+        h,
+        {
+            "bundle": {
+                "format": S.SUBMISSION_FORMAT,
+                "entries": {},
+                "descriptions": {"xb:0x00011000": {"what": "A thing."}},
+            }
+        },
+    )
     assert H.answers[-1]["ok"] is True and started
-    S.Handler.post_import(h, {"bundle": {"format": S.SUBMISSION_FORMAT, "entries": {"xb:0x00011000": {"code": "x"}}}})
+    S.Handler.post_import(
+        h,
+        {
+            "bundle": {
+                "format": S.SUBMISSION_FORMAT,
+                "entries": {"xb:0x00011000": {"code": "x"}},
+            }
+        },
+    )
     assert H.answers[-1]["ok"] is False and len(started) == 1
 
 
 def test_what_reaches_the_generated_files_and_the_feed(S):
     import registry_outputs as RO
-    e = {"bin": "xb", "va": "0x00011000", "size": 6, "symbol": "Car::Lights", "flags": "/O2", "verified_by": "Alice",
-         "code": "void f() {}", "what": "Turns the car's lights on", "verified_at": "2026-11-10 10:00:00"}
-    assert "// What it does: Turns the car's lights on\n" in RO._block("xb:0x00011000", e)
+
+    e = {
+        "bin": "xb",
+        "va": "0x00011000",
+        "size": 6,
+        "symbol": "Car::Lights",
+        "flags": "/O2",
+        "verified_by": "Alice",
+        "code": "void f() {}",
+        "what": "Turns the car's lights on",
+        "verified_at": "2026-11-10 10:00:00",
+    }
+    assert "// What it does: Turns the car's lights on\n" in RO._block(
+        "xb:0x00011000", e
+    )
     assert "What it does" not in RO._block("xb:0x00011000", dict(e, what=""))
-    assert "<summary>Turns the car&apos;s lights on 0x00011000" in RO.feed_xml({"entries": {"xb:0x00011000": e}}) or \
-        "<summary>Turns the car's lights on 0x00011000" in RO.feed_xml({"entries": {"xb:0x00011000": e}})
+    assert "<summary>Turns the car&apos;s lights on 0x00011000" in RO.feed_xml(
+        {"entries": {"xb:0x00011000": e}}
+    ) or "<summary>Turns the car's lights on 0x00011000" in RO.feed_xml(
+        {"entries": {"xb:0x00011000": e}}
+    )
 
 
 # --------------------------------------------------------------------------- the city for Blender
 
+
 class _Replies:
     """Just enough of a request handler for the post_* methods: what they answer."""
+
     def __init__(self):
         self.sent = []
 
@@ -330,21 +615,42 @@ class _Replies:
         self.sent.append((code, obj))
 
 
-def test_the_city_export_gets_the_time_of_day_and_weather_the_page_picked(S, monkeypatch):
+def test_the_city_export_gets_the_time_of_day_and_weather_the_page_picked(
+    S, monkeypatch
+):
     """The page always sends the weather, and an hour only when one is picked: none is the sky as stored,
     and midnight (0) is an hour like the others."""
     asked = []
-    monkeypatch.setattr(S.BLENDER, "start", lambda version, index, hour=None, weather="clear":
-                        asked.append((version, hour, weather)) or None)
+    monkeypatch.setattr(
+        S.BLENDER,
+        "start",
+        lambda version, index, hour=None, weather="clear": (
+            asked.append((version, hour, weather)) or None
+        ),
+    )
     monkeypatch.setattr(S.GAME_FILES, "index", lambda: {})
     h = _Replies()
-    for body in ({"version": "pc", "weather": "clear"}, {"version": "pc", "hour": 18, "weather": "rain"},
-                 {"version": "pc", "hour": 0, "weather": "clear"}, {"version": "pc", "hour": 24, "weather": "rain"}):
+    for body in (
+        {"version": "pc", "weather": "clear"},
+        {"version": "pc", "hour": 18, "weather": "rain"},
+        {"version": "pc", "hour": 0, "weather": "clear"},
+        {"version": "pc", "hour": 24, "weather": "rain"},
+    ):
         S.Handler.post_game_files_blender(h, body)
         assert h.sent[-1][0] == 200 and h.sent[-1][1]["ok"] is True
-    assert asked == [("pc", None, "clear"), ("pc", 18.0, "rain"), ("pc", 0.0, "clear"), ("pc", 24.0, "rain")]
-    S.Handler.post_game_files_blender(h, {"version": "pc", "hour": "six", "weather": "rain"})
-    assert h.sent[-1] == (400, {"ok": False, "error": "The hour is from 0 to 24."}) and len(asked) == 4
+    assert asked == [
+        ("pc", None, "clear"),
+        ("pc", 18.0, "rain"),
+        ("pc", 0.0, "clear"),
+        ("pc", 24.0, "rain"),
+    ]
+    S.Handler.post_game_files_blender(
+        h, {"version": "pc", "hour": "six", "weather": "rain"}
+    )
+    assert (
+        h.sent[-1] == (400, {"ok": False, "error": "The hour is from 0 to 24."})
+        and len(asked) == 4
+    )
 
 
 def test_the_city_export_says_when_the_hour_or_weather_cant_be(S, monkeypatch):
@@ -359,7 +665,9 @@ def test_the_city_export_says_when_the_hour_or_weather_cant_be(S, monkeypatch):
     assert not S.BLENDER.running
 
 
-def test_the_city_time_of_day_and_weather_are_kept_with_the_other_settings(S, monkeypatch, tmp_path):
+def test_the_city_time_of_day_and_weather_are_kept_with_the_other_settings(
+    S, monkeypatch, tmp_path
+):
     """Like the frames a second and the Xbox tones beside them, the city's time of day and weather are kept
     for next time; a save of the other switches leaves them, and what isn't a time or a weather is ignored."""
     monkeypatch.setattr(S, "SPEED_FILE", tmp_path / "portal_speed.json")
@@ -368,11 +676,24 @@ def test_the_city_time_of_day_and_weather_are_kept_with_the_other_settings(S, mo
     def kept():
         st = S.speed_settings()
         return st["city_hour"], st["city_weather"]
-    assert kept() == (None, "clear")                                       # nothing kept yet: as stored, clear
+
+    assert kept() == (None, "clear")  # nothing kept yet: as stored, clear
     h = _Replies()
-    S.Handler.post_game_files_speed(h, {"use_cores": True, "use_gpu": True, "xbox_look": False, "fps": 60,
-                                        "city_hour": 18, "city_weather": "rain"})
-    assert h.sent[-1][0] == 200 and (h.sent[-1][1]["city_hour"], h.sent[-1][1]["city_weather"]) == (18, "rain")
+    S.Handler.post_game_files_speed(
+        h,
+        {
+            "use_cores": True,
+            "use_gpu": True,
+            "xbox_look": False,
+            "fps": 60,
+            "city_hour": 18,
+            "city_weather": "rain",
+        },
+    )
+    assert h.sent[-1][0] == 200 and (
+        h.sent[-1][1]["city_hour"],
+        h.sent[-1][1]["city_weather"],
+    ) == (18, "rain")
     assert kept() == (18, "rain") and S.speed_settings()["fps"] == 60
     S.Handler.post_game_files_speed(h, {"use_cores": False})
     assert kept() == (18, "rain") and S.speed_settings()["cores"] is False
@@ -382,9 +703,13 @@ def test_the_city_time_of_day_and_weather_are_kept_with_the_other_settings(S, mo
     assert kept() == (18, "rain")
     S.Handler.post_game_files_speed(h, {"city_hour": 0})
     assert kept() == (0, "rain")
-    S.Handler.post_game_files_speed(h, {"city_hour": None, "city_weather": "clear"})     # As stored
+    S.Handler.post_game_files_speed(
+        h, {"city_hour": None, "city_weather": "clear"}
+    )  # As stored
     assert kept() == (None, "clear")
-    (tmp_path / "portal_speed.json").write_text('{"city_hour": 99, "city_weather": "fog"}', encoding="utf-8")
+    (tmp_path / "portal_speed.json").write_text(
+        '{"city_hour": 99, "city_weather": "fog"}', encoding="utf-8"
+    )
     assert kept() == (None, "clear")
 
 
@@ -395,86 +720,238 @@ def test_the_setup_checklist_says_what_is_missing_and_how_to_fix_it(S, monkeypat
     monkeypatch.setattr(S.MOVIES, "find_ffmpeg", lambda d: None)
     monkeypatch.setattr(S.BX, "find_blender", lambda d: None)
     rows = {r["key"]: r for r in S.setup_checklist()}
-    assert list(rows) == ["game", "compiler", "copied", "ffmpeg", "blender"]
-    assert rows["game"]["ok"] and rows["game"]["note"] == "Xbox default.xbe" and not rows["game"]["fix"]
-    for key, word in (("compiler", "setup_msvc71.py"), ("copied", "Copy everything"), ("ffmpeg", "Install FFmpeg"),
-                      ("blender", "blender.org")):
-        assert not rows[key]["ok"] and word in rows[key]["fix"] and not rows[key]["note"], key
+    assert list(rows) == [
+        "game",
+        "compiler",
+        "shared_claims",
+        "copied",
+        "ffmpeg",
+        "blender",
+    ]
+    assert rows["shared_claims"]["needed"] == "For agents to share functions"
+    assert (
+        rows["game"]["ok"]
+        and rows["game"]["note"] == "Xbox default.xbe"
+        and not rows["game"]["fix"]
+    )
+    for key, word in (
+        ("compiler", "setup_msvc71.py"),
+        ("copied", "Copy everything"),
+        ("ffmpeg", "Install FFmpeg"),
+        ("blender", "blender.org"),
+    ):
+        assert (
+            not rows[key]["ok"] and word in rows[key]["fix"] and not rows[key]["note"]
+        ), key
     monkeypatch.setattr(S, "compiler_build", lambda: "13.10.3052")
-    monkeypatch.setattr(S.BX, "find_blender", lambda d: S.Path("C:/Blender/blender.exe"))
+    monkeypatch.setattr(
+        S.BX, "find_blender", lambda d: S.Path("C:/Blender/blender.exe")
+    )
     rows = {r["key"]: r for r in S.setup_checklist()}
     assert rows["compiler"]["ok"] and "13.10.3052" in rows["compiler"]["note"]
     assert rows["blender"]["ok"] and "blender.exe" in rows["blender"]["note"]
 
 
-def test_a_wrong_pin_says_where_pins_are_kept_and_how_to_start_over(S, monkeypatch, tmp_path):
+def test_a_wrong_pin_says_where_pins_are_kept_and_how_to_start_over(
+    S, monkeypatch, tmp_path
+):
     monkeypatch.setattr(S, "AUTH_JSON", tmp_path / "contributor_tokens.json")
     monkeypatch.setattr(S, "LEGACY_AUTH_JSON", tmp_path / "none.json")
     monkeypatch.setattr(S, "_FAILS", {})
     assert S.authenticate("Somebody", "first-pin-1234")[0]
     ok, why = S.authenticate("Somebody", "another-pin-99")
-    assert not ok and "different PIN" in why and "only on this computer" in why and "rename that file" in why
+    assert (
+        not ok
+        and "different PIN" in why
+        and "only on this computer" in why
+        and "rename that file" in why
+    )
     assert "first-pin" not in why and "another-pin" not in why
 
 
 def test_the_ai_is_shown_matched_functions_of_the_same_class(S, monkeypatch):
-    reg = {"entries": {
-        "xb:0x00000010": {"bin": "xb", "va": "0x00000010", "size": 40, "symbol": "core::Timer::vfunc_02", "code": "class Timer { int m_ticks; };"},
-        "xb:0x00000020": {"bin": "xb", "va": "0x00000020", "size": 12, "symbol": "core::Timer::vfunc_03", "code": "// short"},
-        "pc:0x00000030": {"bin": "pc", "va": "0x00000030", "size": 99, "symbol": "core::Timer::vfunc_02", "code": "// the PC's"},
-        "xb:0x00000040": {"bin": "xb", "va": "0x00000040", "size": 50, "symbol": "core::Clock::vfunc_01", "code": "// another class"},
-        "xb:0x00000050": {"bin": "xb", "va": "0x00000050", "size": 70, "symbol": "core::Timer::vfunc_09", "code": "x" * 9000}}}
+    reg = {
+        "entries": {
+            "xb:0x00000010": {
+                "bin": "xb",
+                "va": "0x00000010",
+                "size": 40,
+                "symbol": "core::Timer::vfunc_02",
+                "code": "class Timer { int m_ticks; };",
+            },
+            "xb:0x00000020": {
+                "bin": "xb",
+                "va": "0x00000020",
+                "size": 12,
+                "symbol": "core::Timer::vfunc_03",
+                "code": "// short",
+            },
+            "pc:0x00000030": {
+                "bin": "pc",
+                "va": "0x00000030",
+                "size": 99,
+                "symbol": "core::Timer::vfunc_02",
+                "code": "// the PC's",
+            },
+            "xb:0x00000040": {
+                "bin": "xb",
+                "va": "0x00000040",
+                "size": 50,
+                "symbol": "core::Clock::vfunc_01",
+                "code": "// another class",
+            },
+            "xb:0x00000050": {
+                "bin": "xb",
+                "va": "0x00000050",
+                "size": 70,
+                "symbol": "core::Timer::vfunc_09",
+                "code": "x" * 9000,
+            },
+        }
+    }
     monkeypatch.setattr(S, "REGISTRY", reg)
     monkeypatch.setattr(S, "_CLASSMATES", (-1, {}))
     t = {"bin": "xb", "fva_int": 0x20, "symbol": "core::Timer::vfunc_03"}
     near = S.neighbours(t)
-    assert [n["symbol"] + "@" + n["va"] for n in near] == ["core::Timer::vfunc_02@0x00000010", "core::Timer::vfunc_02@0x00000030"]
-    assert near[0]["code"].startswith("class Timer") and "Xbox" in near[0]["build"] and "PC" in near[1]["build"]
-    assert S.neighbours({"bin": "xb", "fva_int": 0x99, "symbol": "sub_00000099"}) == []      # not in a class
-    assert S.class_of("pure3d::Shader::vfunc_04") == "pure3d::Shader" and S.class_of("sub_1") == ""
+    assert [n["symbol"] + "@" + n["va"] for n in near] == [
+        "core::Timer::vfunc_02@0x00000010",
+        "core::Timer::vfunc_02@0x00000030",
+    ]
+    assert (
+        near[0]["code"].startswith("class Timer")
+        and "Xbox" in near[0]["build"]
+        and "PC" in near[1]["build"]
+    )
+    assert (
+        S.neighbours({"bin": "xb", "fva_int": 0x99, "symbol": "sub_00000099"}) == []
+    )  # not in a class
+    assert (
+        S.class_of("pure3d::Shader::vfunc_04") == "pure3d::Shader"
+        and S.class_of("sub_1") == ""
+    )
 
 
 def test_matched_functions_join_a_freshly_built_queue(S, monkeypatch):
     """A queue built on this computer holds the functions still to do. The ones matched before it was built
     get a task each, from the registry, so they can be opened, named and tried on their look-alikes."""
-    monkeypatch.setattr(S, "REGISTRY", {"entries": {
-        "xb:0x00011000": {"bin": "xb", "va": "0x00011000", "size": "18", "symbol": "Weapon::vfunc_02",
-                          "match": "vfunc_02@Weapon@@", "flags": "/O2 /G6"},
-        "xb:0x00011100": {"bin": "xb", "va": "0x00011100", "size": 6, "symbol": "sub_00011100", "match": "sub_00011100", "flags": "/O2"},
-        "pc:0x00401000": {"bin": "pc", "va": "0x00401000", "size": 9, "symbol": "sub_00401000", "match": "", "flags": "/O2"},
-        "proto:0x00012000": {"bin": "proto", "va": "0x00012000", "size": 9, "symbol": "sub_00012000", "match": "", "flags": "/O2"},
-        "xb:0x00011200": {"bin": "xb", "va": "nonsense", "size": 9},
-    }})
+    monkeypatch.setattr(
+        S,
+        "REGISTRY",
+        {
+            "entries": {
+                "xb:0x00011000": {
+                    "bin": "xb",
+                    "va": "0x00011000",
+                    "size": "18",
+                    "symbol": "Weapon::vfunc_02",
+                    "match": "vfunc_02@Weapon@@",
+                    "flags": "/O2 /G6",
+                },
+                "xb:0x00011100": {
+                    "bin": "xb",
+                    "va": "0x00011100",
+                    "size": 6,
+                    "symbol": "sub_00011100",
+                    "match": "sub_00011100",
+                    "flags": "/O2",
+                },
+                "pc:0x00401000": {
+                    "bin": "pc",
+                    "va": "0x00401000",
+                    "size": 9,
+                    "symbol": "sub_00401000",
+                    "match": "",
+                    "flags": "/O2",
+                },
+                "proto:0x00012000": {
+                    "bin": "proto",
+                    "va": "0x00012000",
+                    "size": 9,
+                    "symbol": "sub_00012000",
+                    "match": "",
+                    "flags": "/O2",
+                },
+                "xb:0x00011200": {"bin": "xb", "va": "nonsense", "size": 9},
+            }
+        },
+    )
     queue = [{"id": "xb_00011100", "bin": "xb", "fva_int": 0x11100, "size": 6}]
-    made = S.matched_tasks(queue, ["xb", "pc"])                 # the prototype's file isn't on this computer
+    made = S.matched_tasks(
+        queue, ["xb", "pc"]
+    )  # the prototype's file isn't on this computer
     assert [t["id"] for t in made] == ["xb_00011000", "pc_00401000"]
     t = made[0]
-    assert (t["symbol"], t["match_substr"], t["fva_int"], t["size"], t["flags"]) == ("Weapon::vfunc_02", "vfunc_02@Weapon@@", 0x11000, 18, "/O2 /G6")
-    assert t["va"] == "0x00011000" and made[1]["va"] == "PC 0x00401000" and t["tier"] == "TIER_1_QUICK"
-    assert S.task_key(t) == "xb:0x00011000" and "lookalikes" not in t          # so the look-alike groups are rebuilt
+    assert (t["symbol"], t["match_substr"], t["fva_int"], t["size"], t["flags"]) == (
+        "Weapon::vfunc_02",
+        "vfunc_02@Weapon@@",
+        0x11000,
+        18,
+        "/O2 /G6",
+    )
+    assert (
+        t["va"] == "0x00011000"
+        and made[1]["va"] == "PC 0x00401000"
+        and t["tier"] == "TIER_1_QUICK"
+    )
+    assert (
+        S.task_key(t) == "xb:0x00011000" and "lookalikes" not in t
+    )  # so the look-alike groups are rebuilt
     assert S.matched_tasks(queue + made, ["xb", "pc"]) == []
 
 
 def test_easy_pass_tries_each_starting_point_once(S, monkeypatch):
-    t = {"id": "xb_00011000", "bin": "xb", "symbol": "sub_00011000", "va": "0x00011000", "fva_int": 0x11000, "size": 6,
-         "status": "UNCLAIMED", "best_cpp": "int kept() { return 1; }\n"}
-    monkeypatch.setattr(S, "target_bytes", lambda task: b"\xB8\x01\x00\x00\x00\xC3")
-    monkeypatch.setattr(S, "lookalike_starter", lambda task: ("int kept() { return 1; }", "xb_1"))
+    t = {
+        "id": "xb_00011000",
+        "bin": "xb",
+        "symbol": "sub_00011000",
+        "va": "0x00011000",
+        "fva_int": 0x11000,
+        "size": 6,
+        "status": "UNCLAIMED",
+        "best_cpp": "int kept() { return 1; }\n",
+    }
+    monkeypatch.setattr(S, "target_bytes", lambda task: b"\xb8\x01\x00\x00\x00\xc3")
+    monkeypatch.setattr(
+        S, "lookalike_starter", lambda task: ("int kept() { return 1; }", "xb_1")
+    )
     monkeypatch.setattr(S, "counterpart_starter", lambda task: ("", ""))
     monkeypatch.setattr(S, "starter_relocs", lambda task, tb: None)
-    monkeypatch.setattr(S, "synthesize_all", lambda *a, **k: ["int drafted() { return 1; }", "void drafted() { }"])
+    monkeypatch.setattr(
+        S,
+        "synthesize_all",
+        lambda *a, **k: ["int drafted() { return 1; }", "void drafted() { }"],
+    )
     monkeypatch.setattr(S, "disassemble", lambda tb: [])
-    assert S.easy_codes(t) == ["int kept() { return 1; }\n", "int drafted() { return 1; }", "void drafted() { }"]
+    assert S.easy_codes(t) == [
+        "int kept() { return 1; }\n",
+        "int drafted() { return 1; }",
+        "void drafted() { }",
+    ]
     monkeypatch.setattr(S, "target_bytes", lambda task: None)
     assert S.easy_codes(t) == []
-    held = dict(t, id="xb_2", fva_int=0x11010, status="CLAIMED", claimed_by="Bob", claim_expires_at=S.now_ts() + 600)
+    held = dict(
+        t,
+        id="xb_2",
+        fva_int=0x11010,
+        status="CLAIMED",
+        claimed_by="Bob",
+        claim_expires_at=S.now_ts() + 600,
+    )
     done = dict(t, id="xb_3", fva_int=0x11020, status="VERIFIED")
     big = dict(t, id="xb_4", fva_int=0x11030, size=40)
     monkeypatch.setattr(S, "ALL_TASKS", [big, held, done, t])
-    assert [x["id"] for x in S.easy_targets("Alice", {})] == ["xb_00011000", "xb_4"]       # smallest first
-    assert [x["id"] for x in S.easy_targets("Bob", {"xb:0x00011000": S.EASY_VERSION})] == ["xb_2", "xb_4"]
+    assert [x["id"] for x in S.easy_targets("Alice", {})] == [
+        "xb_00011000",
+        "xb_4",
+    ]  # smallest first
+    assert [
+        x["id"] for x in S.easy_targets("Bob", {"xb:0x00011000": S.EASY_VERSION})
+    ] == ["xb_2", "xb_4"]
     # tried under an older starter (a plain number, as before) is tried again
-    assert [x["id"] for x in S.easy_targets("Alice", {"xb:0x00011000": 4})] == ["xb_00011000", "xb_4"]
+    assert [x["id"] for x in S.easy_targets("Alice", {"xb:0x00011000": 4})] == [
+        "xb_00011000",
+        "xb_4",
+    ]
 
 
 def test_easy_version_follows_the_starter_code(S, monkeypatch, tmp_path):
@@ -482,13 +959,21 @@ def test_easy_version_follows_the_starter_code(S, monkeypatch, tmp_path):
     one of the files that make them changes, every function is tried again."""
     tools = tmp_path / "tools"
     tools.mkdir()
-    for name in ("disasm_synth.py", "class_merge.py", "msvc_verify.py", "lookalikes.py", "decompme.py"):
+    for name in (
+        "disasm_synth.py",
+        "class_merge.py",
+        "msvc_verify.py",
+        "lookalikes.py",
+        "decompme.py",
+    ):
         (tools / name).write_text("x = 1\n", encoding="utf-8")
     monkeypatch.setattr(S, "PORTAL_DIR", tmp_path)
     before = S._easy_version()
-    (tools / "msvc_verify.py").write_text("x = 1\r\n", encoding="utf-8")       # line endings don't count
+    (tools / "msvc_verify.py").write_bytes(b"x = 1\r\n")  # line endings don't count
     assert S._easy_version() == before
-    (tools / "msvc_verify.py").write_text("x = 2\n", encoding="utf-8")         # a new flag option does
+    (tools / "msvc_verify.py").write_text(
+        "x = 2\n", encoding="utf-8"
+    )  # a new flag option does
     assert S._easy_version() != before
     monkeypatch.setattr(S, "EASY_RELEASE", S.EASY_RELEASE + 1)
     assert S._easy_version().startswith(f"{S.EASY_RELEASE}.")
@@ -497,61 +982,174 @@ def test_easy_version_follows_the_starter_code(S, monkeypatch, tmp_path):
 def test_better_names_travel_in_submissions(S, monkeypatch, tmp_path):
     """A function already on GitHub whose text was improved here, and a name given here, go into the file;
     a maintainer's import compiles the text again and keeps it on the same terms as a revision made there."""
-    t = {"id": "xb_00011000", "bin": "xb", "fva_int": 0x11000, "va": "0x00011000", "symbol": "sub_00011000",
-         "status": "VERIFIED", "size": 6, "flags": "/O2", "lookalike_group": ""}
+    t = {
+        "id": "xb_00011000",
+        "bin": "xb",
+        "fva_int": 0x11000,
+        "va": "0x00011000",
+        "symbol": "sub_00011000",
+        "status": "VERIFIED",
+        "size": 6,
+        "flags": "/O2",
+        "lookalike_group": "",
+    }
     old = "void sub_00011000(int a1) { m_Field08 = a1; }"
     new = "void sub_00011000(int ammo) { m_ammo = ammo; }"
-    reg = {"entries": {"xb:0x00011000": {"bin": "xb", "va": "0x00011000", "size": 6, "symbol": "sub_00011000", "code": new,
-                                           "verified_by": "Bo", "revised_by": "Cy", "source": "portal"},
-                       "xb:0x00012000": {"bin": "xb", "va": "0x00012000", "size": 6, "symbol": "sub_00012000", "code": "int same();",
-                                           "verified_by": "Bo", "revised_by": "Cy", "source": "portal"}}}
+    reg = {
+        "entries": {
+            "xb:0x00011000": {
+                "bin": "xb",
+                "va": "0x00011000",
+                "size": 6,
+                "symbol": "sub_00011000",
+                "code": new,
+                "verified_by": "Bo",
+                "revised_by": "Cy",
+                "source": "portal",
+            },
+            "xb:0x00012000": {
+                "bin": "xb",
+                "va": "0x00012000",
+                "size": 6,
+                "symbol": "sub_00012000",
+                "code": "int same();",
+                "verified_by": "Bo",
+                "revised_by": "Cy",
+                "source": "portal",
+            },
+        }
+    }
     reports = tmp_path / "reports"
     reports.mkdir()
-    (reports / "names.json").write_text(json.dumps({"schema": "scarface_names_v1", "names": {}}), encoding="utf-8")
+    (reports / "names.json").write_text(
+        json.dumps({"schema": "scarface_names_v1", "names": {}}), encoding="utf-8"
+    )
     monkeypatch.setattr(S, "REPORTS_DIR", reports)
     monkeypatch.setattr(S, "NAMES_ADDED_JSON", tmp_path / "names_added.json")
     monkeypatch.setattr(S, "_NAMES_CACHE", [None, {}])
+    monkeypatch.setattr(S, "_db_names_all", lambda: None)
     monkeypatch.setattr(S, "_KNOWN_NAMES", {})
+    monkeypatch.setattr(S, "_mirror_name_to_db", lambda *a: None)
     monkeypatch.setattr(S, "REGISTRY", reg)
-    monkeypatch.setattr(S, "published_keys", lambda base=None: frozenset(reg["entries"]))
-    monkeypatch.setattr(S, "_PUBLISHED", {"what": {}, "names": {}, "code": {"xb:0x00011000": S._text_mark(old),
-                                                                          "xb:0x00012000": S._text_mark("int same();")}})
-    assert S.add_name(t, "Weapon::SetAmmo", "It stores its argument in the ammo count.", "Cy") == ""
+    monkeypatch.setattr(
+        S, "published_keys", lambda base=None: frozenset(reg["entries"])
+    )
+    monkeypatch.setattr(
+        S,
+        "_PUBLISHED",
+        {
+            "what": {},
+            "names": {},
+            "code": {
+                "xb:0x00011000": S._text_mark(old),
+                "xb:0x00012000": S._text_mark("int same();"),
+            },
+        },
+    )
+    assert (
+        S.add_name(
+            t, "Weapon::SetAmmo", "It stores its argument in the ammo count.", "Cy"
+        )
+        == ""
+    )
     bundle = S.make_submission("Cy")
-    assert bundle["entries"] == {} and list(bundle["revisions"]) == ["xb:0x00011000"] and bundle["count"] == 2
-    assert bundle["revisions"]["xb:0x00011000"]["code"] == new and bundle["names"]["xb:0x00011000"]["name"] == "Weapon::SetAmmo"
+    assert (
+        bundle["entries"] == {}
+        and list(bundle["revisions"]) == ["xb:0x00011000"]
+        and bundle["count"] == 2
+    )
+    assert (
+        bundle["revisions"]["xb:0x00011000"]["code"] == new
+        and bundle["names"]["xb:0x00011000"]["name"] == "Weapon::SetAmmo"
+    )
     assert S.pending_count() == 2
 
     # the maintainer's side: it has the old text and no name
     reg["entries"]["xb:0x00011000"].update(code=old, revised_by="")
-    (reports / "names.json").write_text(json.dumps({"schema": "scarface_names_v1", "names": {}}), encoding="utf-8")
+    (reports / "names.json").write_text(
+        json.dumps({"schema": "scarface_names_v1", "names": {}}), encoding="utf-8"
+    )
     monkeypatch.setattr(S, "_NAMES_CACHE", [None, {}])
+    monkeypatch.setattr(S, "_db_names_all", lambda: None)
     monkeypatch.setattr(S, "ALL_TASKS", [t])
     monkeypatch.setattr(S, "save_registry", lambda: None)
     monkeypatch.setattr(S, "append_audit", lambda e: None)
-    monkeypatch.setattr(S, "run_verify", lambda task, code: {"ok": True, "verified": "m_ammo" in code, "reloc_unverified": 0})
-    worse = dict(bundle, revisions={"xb:0x00011000": {"code": "void broken() {}", "revised_by": "Cy"}})
+    monkeypatch.setattr(
+        S,
+        "run_verify",
+        lambda task, code: {
+            "ok": True,
+            "verified": "m_ammo" in code,
+            "reloc_unverified": 0,
+        },
+    )
+    worse = dict(
+        bundle,
+        revisions={"xb:0x00011000": {"code": "void broken() {}", "revised_by": "Cy"}},
+    )
     st = S.import_submission(worse, "Maint")
-    assert st["revised"] == 0 and reg["entries"]["xb:0x00011000"]["code"] == old           # it no longer matches: not kept
+    assert (
+        st["revised"] == 0 and reg["entries"]["xb:0x00011000"]["code"] == old
+    )  # it no longer matches: not kept
     st = S.import_submission(bundle, "Maint")
     assert (st["revised"], st["named"], st["error"]) == (1, 1, "")
-    assert reg["entries"]["xb:0x00011000"]["code"] == new and reg["entries"]["xb:0x00011000"]["revised_by"] == "Cy"
-    assert S.community_names()["xb:0x00011000"] == {"name": "Weapon::SetAmmo", "by": "Cy", "why": "It stores its argument in the ammo count."}
-    assert not (tmp_path / "names_added.json").read_text(encoding="utf-8").count("xb:0x00011000") > 1
+    assert (
+        reg["entries"]["xb:0x00011000"]["code"] == new
+        and reg["entries"]["xb:0x00011000"]["revised_by"] == "Cy"
+    )
+    assert S.community_names()["xb:0x00011000"] == {
+        "name": "Weapon::SetAmmo",
+        "by": "Cy",
+        "why": "It stores its argument in the ammo count.",
+    }
+    assert (
+        not (tmp_path / "names_added.json")
+        .read_text(encoding="utf-8")
+        .count("xb:0x00011000")
+        > 1
+    )
 
 
 def test_starter_code_uses_the_names_recorded_for_the_class(S, monkeypatch, tmp_path):
     import json
-    (tmp_path / "names.json").write_text(json.dumps({"schema": "scarface_names_v1", "names": {}, "members": {
-        "xb:ns::Foo": {"+0x10": {"name": "m_health", "by": "someone", "why": "compared with the damage taken"}}}}))
+
+    (tmp_path / "names.json").write_text(
+        json.dumps(
+            {
+                "schema": "scarface_names_v1",
+                "names": {},
+                "members": {
+                    "xb:ns::Foo": {
+                        "+0x10": {
+                            "name": "m_health",
+                            "by": "someone",
+                            "why": "compared with the damage taken",
+                        }
+                    }
+                },
+            }
+        )
+    )
     monkeypatch.setattr(S, "REPORTS_DIR", tmp_path)
+    monkeypatch.setattr(S, "_db_member_names", lambda key: None)
     monkeypatch.setattr(S, "_MEMBERS_CACHE", [None, {}])
-    code = "namespace ns {\nclass Foo\n{\npublic:\n    int f();\n    char m_pad00[0x10];\n    int m_Field10; // +0x10\n};\n" \
-           "int Foo::f() { return m_Field10; }\n}\n"
+    code = (
+        "namespace ns {\nclass Foo\n{\npublic:\n    int f();\n    char m_pad00[0x10];\n    int m_Field10; // +0x10\n};\n"
+        "int Foo::f() { return m_Field10; }\n}\n"
+    )
     t = {"bin": "xb", "symbol": "ns::Foo<Thing>::f"}
-    assert S.member_names({"bin": "xb", "symbol": "ns::Foo::f"}) == {0x10: "m_health"} == S.member_names(t)
-    assert "return m_health;" in S.named_members({"bin": "xb", "symbol": "ns::Foo::f"}, code)
-    assert S.member_names({"bin": "proto", "symbol": "ns::Foo::f"}) == {} and S.member_names({"bin": "xb", "symbol": "free"}) == {}
+    assert (
+        S.member_names({"bin": "xb", "symbol": "ns::Foo::f"})
+        == {0x10: "m_health"}
+        == S.member_names(t)
+    )
+    assert "return m_health;" in S.named_members(
+        {"bin": "xb", "symbol": "ns::Foo::f"}, code
+    )
+    assert (
+        S.member_names({"bin": "proto", "symbol": "ns::Foo::f"}) == {}
+        and S.member_names({"bin": "xb", "symbol": "free"}) == {}
+    )
 
 
 def test_a_submission_can_pick_its_function_and_drop_flags(S):
@@ -559,49 +1157,93 @@ def test_a_submission_can_pick_its_function_and_drop_flags(S):
     fewer of them, or /arch:SSE, so a submission can't pass the compiler options of its own."""
     t = {"flags": "/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4", "match_substr": ""}
     assert S.submission_task(t, {}) == (t, "")
-    t2, bad = S.submission_task(t, {"match": "?$_Sort@", "flags": "/O2 /Ot /Oy /G6 /Gd /GR /Zp4"})
-    assert not bad and t2["match_substr"] == "?$_Sort@" and "/EHsc" not in t2["flags"] and t["match_substr"] == ""
+    t2, bad = S.submission_task(
+        t, {"match": "?$_Sort@", "flags": "/O2 /Ot /Oy /G6 /Gd /GR /Zp4"}
+    )
+    assert (
+        not bad
+        and t2["match_substr"] == "?$_Sort@"
+        and "/EHsc" not in t2["flags"]
+        and t["match_substr"] == ""
+    )
     assert not S.submission_task(t, {"flags": t["flags"] + " /arch:SSE"})[1]
     for flags in ("/O2 /Fo..\\x.obj", "/O2 /O2", " ", "/FI evil.h"):
         assert S.submission_task(t, {"flags": flags})[1], flags
-    assert S.submission_task(t, {"match": "x" * 401})[1] and not S.submission_task(t, {"match": "x" * 400})[1]
+    assert (
+        S.submission_task(t, {"match": "x" * 401})[1]
+        and not S.submission_task(t, {"match": "x" * 400})[1]
+    )
 
 
 def test_cmov_and_fcomi_also_mean_arch_sse():
     """The 2003 compiler writes conditional moves and fcomi-style compares only under /arch:SSE."""
     sys.path.insert(0, str(conftest.PORTAL / "tools"))
     MV = importlib.import_module("msvc_verify")
-    assert MV.uses_sse(bytes.fromhex("0F44C1C3"))          # cmove eax, ecx; ret
-    assert MV.uses_sse(bytes.fromhex("DBF1C3"))            # fcomi st(1); ret
-    assert MV.uses_sse(bytes.fromhex("DFF1C3"))            # fcomip st(1), printed fcompi; ret
-    assert MV.uses_sse(bytes.fromhex("F30F1045 08C3".replace(" ", "")))   # movss xmm0, [ebp+8]
-    assert not MV.uses_sse(bytes.fromhex("D8D1DFE0C3"))    # fcom st(1); fnstsw ax; ret
-    assert MV.flag_options("xb", "/O2 /G6", bytes.fromhex("0F44C1C3")) == ["/O2 /G6", "/O2 /G6 /arch:SSE"]
-    assert MV.verify_line_options("// verify: python portal/verify.py a.cpp --va 0x1 --bin xb --match '??_I'\n") == {"match": "??_I"}
-    assert MV.allowed_flags("/O2 /G6 /EHsc", "/O2 /G6") == "" and MV.allowed_flags("/O2", "/O2 /Fo x")
-    assert MV.allowed_flags("/O2 /G6 /GR", "/TC /O2 /G6") == ""      # a public C library, compiled as C
-    assert MV.allowed_flags("/O2 /G6", "/TP /O2 /G6") and MV.allowed_flags("/O2 /G6", "/O2 /G6 /Ob1")
+    assert MV.uses_sse(bytes.fromhex("0F44C1C3"))  # cmove eax, ecx; ret
+    assert MV.uses_sse(bytes.fromhex("DBF1C3"))  # fcomi st(1); ret
+    assert MV.uses_sse(bytes.fromhex("DFF1C3"))  # fcomip st(1), printed fcompi; ret
+    assert MV.uses_sse(
+        bytes.fromhex("F30F1045 08C3".replace(" ", ""))
+    )  # movss xmm0, [ebp+8]
+    assert not MV.uses_sse(bytes.fromhex("D8D1DFE0C3"))  # fcom st(1); fnstsw ax; ret
+    assert MV.flag_options("xb", "/O2 /G6", bytes.fromhex("0F44C1C3")) == [
+        "/O2 /G6",
+        "/O2 /G6 /arch:SSE",
+    ]
+    assert MV.verify_line_options(
+        "// verify: python portal/verify.py a.cpp --va 0x1 --bin xb --match '??_I'\n"
+    ) == {"match": "??_I"}
+    assert MV.allowed_flags("/O2 /G6 /EHsc", "/O2 /G6") == "" and MV.allowed_flags(
+        "/O2", "/O2 /Fo x"
+    )
+    assert (
+        MV.allowed_flags("/O2 /G6 /GR", "/TC /O2 /G6") == ""
+    )  # a public C library, compiled as C
+    assert MV.allowed_flags("/O2 /G6", "/TP /O2 /G6") and MV.allowed_flags(
+        "/O2 /G6", "/O2 /G6 /Ob1"
+    )
     # the other processor tuning in place of the function's own (some PC functions only match with /G7)
-    assert MV.allowed_flags("/O2 /G6 /EHsc", "/O2 /G7 /EHsc") == "" and MV.allowed_flags("/O2 /G6", "/O2 /G6 /G7")
-    assert MV.allowed_flags("/O2 /EHsc", "/O2 /G7 /EHsc")            # only where the function's own row has /G6
+    assert MV.allowed_flags(
+        "/O2 /G6 /EHsc", "/O2 /G7 /EHsc"
+    ) == "" and MV.allowed_flags("/O2 /G6", "/O2 /G6 /G7")
+    assert MV.allowed_flags(
+        "/O2 /EHsc", "/O2 /G7 /EHsc"
+    )  # only where the function's own row has /G6
     # /EHsc: tried without it when the function has no exception frame at fs:[0]; kept when it has one
-    frame = bytes.fromhex("6AFF68000000006" "4A10000000050C3")    # push -1; push h; mov eax, fs:[0]; push eax; ret
+    frame = bytes.fromhex(
+        "6AFF680000000064A10000000050C3"
+    )  # push -1; push h; mov eax, fs:[0]; push eax; ret
     assert MV.has_eh_frame(frame) and not MV.has_eh_frame(bytes.fromhex("C3"))
-    assert MV.flag_options("xb", "/O2 /G6 /EHsc", bytes.fromhex("C3")) == ["/O2 /G6 /EHsc", "/O2 /G6"]
+    assert MV.flag_options("xb", "/O2 /G6 /EHsc", bytes.fromhex("C3")) == [
+        "/O2 /G6 /EHsc",
+        "/O2 /G6",
+    ]
     assert MV.flag_options("xb", "/O2 /G6 /EHsc", frame) == ["/O2 /G6 /EHsc"]
-    assert MV.flag_options("pc", "/O2 /G5 /EHsc", bytes.fromhex("C3")) == ["/O2 /G5 /EHsc"]
+    assert MV.flag_options("pc", "/O2 /G5 /EHsc", bytes.fromhex("C3")) == [
+        "/O2 /G5 /EHsc"
+    ]
 
 
 def test_starts_missing_from_the_queue_are_counted(S, tmp_path, monkeypatch):
     """A queue built before reports/extra_function_starts.json grew lacks those functions: the start-up
     message counts the listed starts that are neither queued nor matched, for the game files that are here."""
     (tmp_path / "reports").mkdir()
-    (tmp_path / "reports" / "extra_function_starts.json").write_text(json.dumps(
-        {"starts": {"xb": ["0x00011000", "0x00011010", "0x00011020"], "proto": ["0x00012000"]}}))
+    (tmp_path / "reports" / "extra_function_starts.json").write_text(
+        json.dumps(
+            {
+                "starts": {
+                    "xb": ["0x00011000", "0x00011010", "0x00011020"],
+                    "proto": ["0x00012000"],
+                }
+            }
+        )
+    )
     monkeypatch.setattr(S, "BASE_DIR", tmp_path)
     monkeypatch.setattr(S, "REGISTRY", {"entries": {"xb:0x00011010": {}}})
     queue = [{"bin": "xb", "fva_int": 0x11000}]
-    assert S.starts_not_queued(queue, {"xb"}) == 1            # 0x11020; the prototype's file is not here
+    assert (
+        S.starts_not_queued(queue, {"xb"}) == 1
+    )  # 0x11020; the prototype's file is not here
     assert S.starts_not_queued(queue, {"xb", "proto"}) == 2
     assert S.starts_not_queued(None, set()) == 0
 
@@ -612,19 +1254,31 @@ def test_a_function_compiled_alongside_is_checked_by_its_bytes():
     code at the called address, the linker-filled addresses aside."""
     import msvc_verify as MV
     from types import SimpleNamespace as NS
+
     body = bytes.fromhex("8B C1 8B 4C 24 04 E8 00 00 00 00 C2 04 00")
-    code = NS(chars=MV.IMAGE_SCN_CNT_CODE | MV.IMAGE_SCN_LNK_COMDAT, data=body, relocs=[(7, 3, MV.REL_REL32)])
+    code = NS(
+        chars=MV.IMAGE_SCN_CNT_CODE | MV.IMAGE_SCN_LNK_COMDAT,
+        data=body,
+        relocs=[(7, 3, MV.REL_REL32)],
+    )
     data = NS(chars=0x40, data=body, relocs=[])
     coff = NS(sections=[code, data])
-    there = bytearray(body); there[7:11] = b"\x12\x34\x56\x78"          # the linker's call target
+    there = bytearray(body)
+    there[7:11] = b"\x12\x34\x56\x78"  # the linker's call target
     image = NS(read=lambda va, n: bytes(there[:n]) if va == 0x11000 else None)
     sym = NS(section=1, value=0)
     assert MV.same_code_there(coff, sym, image, 0x11000)
-    assert not MV.same_code_there(coff, sym, image, 0x12000)            # nothing readable there
-    assert not MV.same_code_there(coff, NS(section=2, value=0), image, 0x11000)     # data, not code
-    assert not MV.same_code_there(coff, NS(section=0, value=0), image, 0x11000)     # defined elsewhere
+    assert not MV.same_code_there(coff, sym, image, 0x12000)  # nothing readable there
+    assert not MV.same_code_there(
+        coff, NS(section=2, value=0), image, 0x11000
+    )  # data, not code
+    assert not MV.same_code_there(
+        coff, NS(section=0, value=0), image, 0x11000
+    )  # defined elsewhere
     there[0] = 0x90
-    assert not MV.same_code_there(coff, sym, image, 0x11000)            # other code at that address
+    assert not MV.same_code_there(
+        coff, sym, image, 0x11000
+    )  # other code at that address
 
 
 def test_a_jump_through_the_copy_protections_section_is_not_the_games_code():
@@ -641,57 +1295,117 @@ def test_a_jump_through_the_copy_protections_section_is_not_the_games_code():
             self.code, self.wrapped = code, wrapped
 
         def read(self, va, n):
-            return self.code[va - 0x1000:va - 0x1000 + n]
+            return self.code[va - 0x1000 : va - 0x1000 + n]
 
         def protection_sections(self):
-            return [SimpleNamespace(va=0xF81000, vsize=0xE31F1, raw_size=0xE3200)] if self.wrapped else []
+            return (
+                [SimpleNamespace(va=0xF81000, vsize=0xE31F1, raw_size=0xE3200)]
+                if self.wrapped
+                else []
+            )
 
-    stub = b"\xFF\x25" + struct.pack("<I", 0xFB0BD8)                      # jmp dword ptr [0xFB0BD8]
+    stub = b"\xff\x25" + struct.pack("<I", 0xFB0BD8)  # jmp dword ptr [0xFB0BD8]
     assert "copy protection" in not_compiled_reason(Img(stub), 0x1000, 6)
-    inside = b"\x8B\x44\x24\x04" + stub                                    # mov eax, [esp+4]; then the jump
+    inside = b"\x8b\x44\x24\x04" + stub  # mov eax, [esp+4]; then the jump
     assert "+0x4" in not_compiled_reason(Img(inside), 0x1000, 10)
-    assert not_compiled_reason(Img(stub, wrapped=False), 0x1000, 6) == ""     # a plain program: a tail call through a pointer
-    own = b"\xFF\x25" + struct.pack("<I", 0x72F320)                       # through the game's own import table
+    assert (
+        not_compiled_reason(Img(stub, wrapped=False), 0x1000, 6) == ""
+    )  # a plain program: a tail call through a pointer
+    own = b"\xff\x25" + struct.pack(
+        "<I", 0x72F320
+    )  # through the game's own import table
     assert not_compiled_reason(Img(own), 0x1000, 6) == ""
 
 
 def test_withdrawn_matches_are_out_of_the_registry_and_stay_out():
     import importlib.util
     from pathlib import Path
+
     root = Path(__file__).resolve().parents[2]
-    spec = importlib.util.spec_from_file_location("reopen_matches", root / "portal" / "scripts" / "reopen_matches.py")
+    spec = importlib.util.spec_from_file_location(
+        "reopen_matches", root / "portal" / "scripts" / "reopen_matches.py"
+    )
     RM = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(RM)
-    registry = {"entries": {"pc:0x006DED30": {"size": 6, "symbol": "sub_006DED30", "verified_by": "A", "verified_at": "t",
-                                              "code": "void f();"},
-                            "pc:0x006DE620": {"size": 40}}}
-    reopened = {"matches": [{"key": "pc:0x006DED30", "kind": "protection", "why": "w"}, {"key": "pc:0x00000001", "why": "gone already"}]}
-    assert RM.apply(registry, reopened) == ["pc:0x006DED30"] and list(registry["entries"]) == ["pc:0x006DE620"]
-    assert reopened["matches"][0]["was"] == {"size": 6, "symbol": "sub_006DED30", "verified_by": "A", "verified_at": "t"}
-    assert RM.apply(registry, reopened) == []                              # a second run changes nothing
+    registry = {
+        "entries": {
+            "pc:0x006DED30": {
+                "size": 6,
+                "symbol": "sub_006DED30",
+                "verified_by": "A",
+                "verified_at": "t",
+                "code": "void f();",
+            },
+            "pc:0x006DE620": {"size": 40},
+        }
+    }
+    reopened = {
+        "matches": [
+            {"key": "pc:0x006DED30", "kind": "protection", "why": "w"},
+            {"key": "pc:0x00000001", "why": "gone already"},
+        ]
+    }
+    assert RM.apply(registry, reopened) == ["pc:0x006DED30"] and list(
+        registry["entries"]
+    ) == ["pc:0x006DE620"]
+    assert reopened["matches"][0]["was"] == {
+        "size": 6,
+        "symbol": "sub_006DED30",
+        "verified_by": "A",
+        "verified_at": "t",
+    }
+    assert RM.apply(registry, reopened) == []  # a second run changes nothing
     # recorded again by mistake and withdrawn again: the first record of who matched it is kept
-    registry["entries"]["pc:0x006DED30"] = {"size": 6, "symbol": "sub_006DED30", "verified_by": "B", "verified_at": "later"}
-    assert RM.apply(registry, reopened) == ["pc:0x006DED30"] and reopened["matches"][0]["was"]["verified_by"] == "A"
+    registry["entries"]["pc:0x006DED30"] = {
+        "size": 6,
+        "symbol": "sub_006DED30",
+        "verified_by": "B",
+        "verified_at": "later",
+    }
+    assert (
+        RM.apply(registry, reopened) == ["pc:0x006DED30"]
+        and reopened["matches"][0]["was"]["verified_by"] == "A"
+    )
 
-    spec = importlib.util.spec_from_file_location("check_repo", root / "portal" / "scripts" / "check_repo.py")
+    spec = importlib.util.spec_from_file_location(
+        "check_repo", root / "portal" / "scripts" / "check_repo.py"
+    )
     CR = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(CR)
     out = CR.withdrawn_matches()
-    real = json.loads((root / "reports" / "verified_registry.json").read_text(encoding="utf-8"))["entries"]
-    assert len(out) == 37 and "pc:0x006DED30" in out                                  # 17 withdrawn + 27 listed, 7 in both
+    real = json.loads(
+        (root / "reports" / "verified_registry.json").read_text(encoding="utf-8")
+    )["entries"]
+    assert (
+        len(out) == 37 and "pc:0x006DED30" in out
+    )  # 17 withdrawn + 27 listed, 7 in both
     # one of them is in the registry only when it was matched again with the protection-removed copy, which
     # has the game's own bytes where the official file has the protection's jump (docs/GAME_VERSIONS.md)
     back = set(out) & set(real)
-    assert all(out[k] == "protection" and real[k].get("ref") == "unprotected" for k in back), sorted(back)
+    assert all(
+        out[k] == "protection" and real[k].get("ref") == "unprotected" for k in back
+    ), sorted(back)
 
 
 def test_starts_listed_as_not_functions_cannot_be_recorded(S, tmp_path, monkeypatch):
     """A queue built before a start was listed in reports/queue_exclusions.json, or before its match was
     withdrawn (reports/reopened_matches.json), still holds it. It must not be matched again, by hand or by
     copying a look-alike's code onto it: that is how seven withdrawn matches came back once."""
-    (tmp_path / "queue_exclusions.json").write_text(json.dumps(
-        {"starts": {"pc": [{"va": "0x006DEC00", "kind": "protection", "why": "x"}, {"kind": "broken row"}]}}))
-    (tmp_path / "reopened_matches.json").write_text(json.dumps({"matches": [{"key": "pc:0x006DED30"}, "junk"]}))
+    (tmp_path / "queue_exclusions.json").write_text(
+        json.dumps(
+            {
+                "starts": {
+                    "pc": [
+                        {"va": "0x006DEC00", "kind": "protection", "why": "x"},
+                        {"kind": "broken row"},
+                    ]
+                }
+            }
+        )
+    )
+    (tmp_path / "reopened_matches.json").write_text(
+        json.dumps({"matches": [{"key": "pc:0x006DED30"}, "junk"]})
+    )
     monkeypatch.setattr(S, "REPORTS_DIR", tmp_path)
     assert S.never_queued() == {"pc:0x006DEC00", "pc:0x006DED30"}
     monkeypatch.setattr(S, "REPORTS_DIR", tmp_path / "nothing here")
@@ -699,46 +1413,127 @@ def test_starts_listed_as_not_functions_cannot_be_recorded(S, tmp_path, monkeypa
 
     monkeypatch.setattr(S, "NEVER_QUEUED", {"pc:0x006DEC00"})
     monkeypatch.setattr(S, "REGISTRY", {"entries": {}})
-    t = {"id": "pc_006DEC00", "bin": "pc", "fva_int": 0x6DEC00, "size": 5, "symbol": "sub_006DEC00", "flags": "/O2"}
+    t = {
+        "id": "pc_006DEC00",
+        "bin": "pc",
+        "fva_int": 0x6DEC00,
+        "size": 5,
+        "symbol": "sub_006DEC00",
+        "flags": "/O2",
+    }
     with pytest.raises(ValueError, match="not a function to match"):
         S.record_verified(t, "void f() {}", "Someone", "a tool", {}, write=False)
     assert S.REGISTRY["entries"] == {}
 
 
-def test_generated_files_are_not_rewritten_after_every_single_match(S, monkeypatch):
-    """A batch of matches (submit_matches.py) saved the registry AND rewrote every generated file per match:
-    half a minute each with a full registry. The registry is still saved every time; the generated files are
-    rewritten at once only when the last rewrite is ten times its own duration ago, else a moment after the
-    last match, and always before a push."""
-    writes, saved = [], []
+def test_matches_persist_without_rewriting_the_registry_file(S, monkeypatch):
+    """The hot path (one verify, a batch of matches) persists to SQLite and defers the tens-of-megabytes
+    registry file and the generated sources to a timer. An explicit flush writes both, once."""
+    writes, saved, persisted = [], [], []
     monkeypatch.setattr(S, "write_outputs", lambda *a, **k: writes.append(1))
     monkeypatch.setattr(S, "write_json", lambda *a, **k: saved.append(1))
     monkeypatch.setattr(S, "compiler_version", lambda: "13.10.3052")
-    monkeypatch.setattr(S, "OUTPUTS_SETTLE", 3600.0)             # no timer fires inside the test
-    S._OUTPUTS.update(written=S.time.time(), took=30.0, stale=False, timer=None)     # a slow rewrite just happened
-    S.save_registry()                                            # a match made in the page: written at once
-    assert len(writes) == 1
-    writes.clear()
-    saved.clear()
-    S._OUTPUTS.update(written=S.time.time(), took=30.0)          # (the stand-in above took no time)
-    monkeypatch.setattr(S._BATCH, "on", True, raising=False)     # matches sent as a batch
-    for _ in range(25):
-        S.save_registry()
-    assert len(saved) == 25 and writes == [] and S._OUTPUTS["stale"]
-    S.refresh_outputs()                                          # what a push does first
-    assert len(writes) == 1 and not S._OUTPUTS["stale"] and S._OUTPUTS["timer"] is None
-    S._OUTPUTS.update(written=S.time.time() - 301.0, took=30.0)  # long enough ago
-    S.save_registry()
-    assert len(writes) == 2
-    S._OUTPUTS.update(written=S.time.time(), took=0.0)           # a small registry: every match shows at once
-    S.save_registry()
-    assert len(writes) == 3
+    monkeypatch.setattr(
+        S, "REGISTRY_FLUSH_SEC", 3600.0
+    )  # no timer fires inside the test
+    monkeypatch.setattr(S, "OUTPUTS_SETTLE", 3600.0)
+    monkeypatch.setattr(
+        S, "_persist_registry_snapshot", lambda snap: persisted.append(dict(snap))
+    )
+    monkeypatch.setattr(
+        S,
+        "REGISTRY",
+        {
+            "compiler": "",
+            "entries": {
+                "xb:0x00011000": {"bin": "xb", "code": "void f() {}"},
+                "xb:0x00011010": {"bin": "xb", "code": "void g() {}"},
+            },
+        },
+    )
+    S._REGISTRY.update(dirty=False, gen=0, timer=None, pending=set())
+    S._OUTPUTS.update(written=0.0, took=0.0, stale=False, timer=None)
+    try:
+        S._note_registry_mutation(["xb:0x00011000"])
+        S.save_registry()  # one match: SQLite only, nothing on disk
+        assert len(persisted) == 1 and set(persisted[0]) == {"xb:0x00011000"}
+        assert saved == [] and writes == []
+        assert S._REGISTRY["dirty"] and S._REGISTRY["timer"] is not None
+        assert S._OUTPUTS["stale"] and S._OUTPUTS["timer"] is not None
+        for _ in range(25):  # a batch: still nothing on disk
+            S._note_registry_mutation(["xb:0x00011010"])
+            S.save_registry()
+        assert saved == [] and writes == []
+        S.flush_registry()  # what a push does first: one JSON write, one outputs rewrite
+        assert len(saved) == 1 and len(writes) == 1
+        assert not S._REGISTRY["dirty"] and S._REGISTRY["timer"] is None
+        assert not S._OUTPUTS["stale"] and S._OUTPUTS["timer"] is None
+        S.save_registry()  # nothing changed since: files stay untouched
+        assert len(saved) == 1 and len(writes) == 1
+    finally:
+        for state in (S._REGISTRY, S._OUTPUTS):
+            timer = state.get("timer")
+            if timer is not None:
+                try:
+                    timer.cancel()
+                except Exception:  # noqa: BLE001
+                    pass
+                state["timer"] = None
+            state["dirty"] = False
+            state["stale"] = False
+
+
+def test_registry_mutations_reach_sqlite_through_the_writer_queue(S, tmp_path):
+    """recorded matches land in the SQLite mirror with the exact entry bytes."""
+    import sys
+
+    sys.path.insert(0, str(S.PORTAL_DIR / "tools"))
+    import server_store as STORE
+
+    store = STORE.Store(tmp_path / "portal_tools.db")
+    monkeypatch_ok = S._STORE_INSTANCE
+    S._STORE_INSTANCE = store
+    old_registry = S.REGISTRY
+    S.REGISTRY = {"compiler": "", "entries": {}}
+    S._REGISTRY.update(dirty=False, gen=0, timer=None, pending=set())
+    try:
+        t = {
+            "id": "xb_00011000",
+            "bin": "xb",
+            "fva_int": 0x11000,
+            "va": "0x00011000",
+            "size": 6,
+            "symbol": "sub_00011000",
+            "flags": "f",
+        }
+        S.record_verified(t, "void f() {}", "Zhenya", "test", {"flags": "f"})
+        row = store.conn.execute(
+            "SELECT entry_json FROM registry_entries WHERE fn_key=?",
+            ("xb:0x00011000",),
+        ).fetchone()
+        assert row is not None
+        assert S.json.loads(row[0])["code"] == "void f() {}"
+        assert S._REGISTRY["dirty"]  # ...while the JSON view waits for its timer
+    finally:
+        S._STORE_INSTANCE = monkeypatch_ok
+        S.REGISTRY = old_registry
+        for state in (S._REGISTRY, S._OUTPUTS):
+            timer = state.get("timer")
+            if timer is not None:
+                try:
+                    timer.cancel()
+                except Exception:  # noqa: BLE001
+                    pass
+                state["timer"] = None
+            state["dirty"] = False
+            state["stale"] = False
 
 
 def test_the_lookalike_worker_defers_the_generated_files_too(S, monkeypatch):
     """Every match of a batch is followed by a save from the look-alike worker's own thread; that one rewrote
     all the generated files each time, so the batch was no faster."""
     import threading
+
     seen = {}
 
     class Stop(BaseException):
@@ -761,3 +1556,43 @@ def test_the_lookalike_worker_defers_the_generated_files_too(S, monkeypatch):
     th.start()
     th.join(5)
     assert seen == {"batch": True}
+
+
+def test_the_token_route_checks_the_pin_and_shows_the_key_once(
+    S, monkeypatch, tmp_path
+):
+    """POST /api/token: no PIN -> 403; a wrong PIN -> 403 and the shared
+    brute-force counter grows; the right PIN -> the raw key once, while the
+    database keeps only its SHA-256 (so the key can never be shown again)."""
+    import hashlib
+
+    import server_store as STORE
+
+    monkeypatch.setattr(S, "AUTH_JSON", tmp_path / "contributor_tokens.json")
+    monkeypatch.setattr(S, "LEGACY_AUTH_JSON", tmp_path / "none.json")
+    monkeypatch.setattr(S, "_FAILS", {})
+    store = STORE.Store(tmp_path / "portal_tools.db")
+    monkeypatch.setattr(S, "tool_store", lambda: store)
+    h = _Replies()
+    S.Handler.post_token(h, {"user": "KeyHolder", "pin": ""})
+    assert h.sent[-1][0] == 403 and h.sent[-1][1]["ok"] is False
+    assert S.authenticate("KeyHolder", "right-pin-1234")[0] is True
+    misses = len(S._FAILS.get("keyholder", []))
+    S.Handler.post_token(h, {"user": "KeyHolder", "pin": "wrong-pin"})
+    assert h.sent[-1][0] == 403 and h.sent[-1][1]["ok"] is False
+    assert len(S._FAILS.get("keyholder", [])) == misses + 1
+    S.Handler.post_token(h, {"user": "KeyHolder", "pin": "right-pin-1234"})
+    code, ans = h.sent[-1]
+    assert code == 200 and ans["ok"] is True
+    raw = ans["token"]
+    assert raw.startswith("sfd_") and len(raw) > 20
+    digests = [
+        r[0] for r in store.conn.execute("SELECT token_sha256 FROM tokens").fetchall()
+    ]
+    assert digests and all(raw not in d for d in digests)
+    assert (
+        store.get_user_by_token(hashlib.sha256(raw.encode()).hexdigest())["handle"]
+        == "KeyHolder"
+    )
+    S.Handler.post_token(h, {"user": "KeyHolder", "pin": "right-pin-1234"})
+    assert h.sent[-1][1]["token"] != raw

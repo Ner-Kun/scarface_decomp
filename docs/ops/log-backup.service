@@ -1,0 +1,12 @@
+# log-backup.service — разовый прогон бэкапа логов (дергает таймер раз в сутки).
+[Unit]
+Description=Scarface portal log rotations backup
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=root
+# Переменные бэкапа — из того же env координатора (LOG_BACKUP_*, BACKUP_*), секретов там нет.
+EnvironmentFile=-/etc/scarface/coordinator.env
+ExecStart=/usr/local/sbin/scarface-log-backup.sh

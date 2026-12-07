@@ -1,0 +1,11 @@
+# sqlite-backup.timer — каждый час, с догоном после простоя VPS.
+[Unit]
+Description=Scarface coordinator SQLite hourly backup timer
+
+[Timer]
+OnCalendar=hourly
+Persistent=true
+RandomizedDelaySec=600
+
+[Install]
+WantedBy=timers.target

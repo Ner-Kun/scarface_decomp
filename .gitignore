@@ -38,6 +38,7 @@ reports/organized_4way_strings_master.txt
 *.obj
 *.pdb
 *.tmp
+outbox.db
 __pycache__/
 *.pyc
 portal/scripts/archive/

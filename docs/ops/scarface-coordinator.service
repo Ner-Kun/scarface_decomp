@@ -1,0 +1,45 @@
+# scarface-coordinator.service — портал как systemd-сервис.
+# Установка: cp docs/ops/scarface-coordinator.service /etc/systemd/system/
+[Unit]
+Description=Scarface decomp coordinator portal (127.0.0.1:8085)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=scarface
+Group=scarface
+WorkingDirectory=/opt/scarface_decomp
+# Секретов здесь нет — только путь к env 640. PIN/токены живут в
+# portal/private/contributor_tokens.json и сюда не попадают.
+# Логи: stdout/stderr — в journal; файлы — portal/private/portal.log
+# (ротация по размеру) + portal-daily.log (ротация в полночь, 14 дней).
+# Живую базу и закрытые ротации логов забирают sqlite-backup/log-backup.
+EnvironmentFile=-/etc/scarface/coordinator.env
+ExecStart=/opt/scarface_decomp/portal/.venv/bin/python portal/decomp_portal_server.py
+Restart=on-failure
+RestartSec=5
+# Не плодить рестарты при кривом окружении:
+StartLimitIntervalSec=300
+StartLimitBurst=5
+
+# --- Харднинг (linux-hardening чеклист) ---
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/opt/scarface_decomp
+ProtectHome=true
+PrivateTmp=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+RestrictNamespaces=true
+LockPersonality=true
+RestrictRealtime=true
+# Python + capstone без JIT — MemoryDenyWriteExecute держит.
+MemoryDenyWriteExecute=true
+# Сеть нужна наружу (decomp.me), поэтому PrivateNetwork НЕ ставим.
+# Файловые дескрипторы/логи — по умолчанию.
+
+[Install]
+WantedBy=multi-user.target

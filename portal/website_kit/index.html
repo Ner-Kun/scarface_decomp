@@ -6,6 +6,13 @@
   <title>Scarface Decomp — local portal</title>
   <meta name="description" content="Community &amp; AI-assisted 1:1 matching C++ decompilation of Scarface: The World Is Yours (PC 1.00.2 &amp; Xbox), verified byte-for-byte with MSVC 7.10 (Visual C++ Toolkit 2003, cl.exe 13.10)." />
   <meta name="theme-color" content="#0A0A0A" />
+  <!-- Remote split: same file served locally by the portal or statically (see docs/REMOTE_CLIENT_SPLIT.md).
+       Static hosts must extend connect-src with the API origin, e.g. via header:
+       Content-Security-Policy: connect-src 'self' https://api.example https://decomp.me
+       The loopback sources below are built in: a file:// or http://127.0.0.1:8000 copy
+       (START_UI.bat) may always call a portal on this computer; a foreign page is still
+       refused by the server (SCARFACE_WEB_ORIGINS, CORS) even when this policy lets it ask. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data: blob:; media-src 'self' blob:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; connect-src 'self' http://127.0.0.1:* http://localhost:* https://decomp.me; frame-ancestors 'self'; form-action 'self'" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20512%20512'%3E%3Crect%20width='512'%20height='512'%20rx='96'%20fill='%230A0A0A'/%3E%3Cpath%20d='M169.9%20421Q125.5%20421%20105.9%20398.9Q86.3%20376.8%2086.3%20328.6V296.9H150.3V337.4Q150.3%20348.6%20153.8%20355Q157.2%20361.3%20165.6%20361.3Q174.5%20361.3%20177.9%20356.2Q181.3%20351%20181.3%20339.2Q181.3%20324.3%20178.3%20314.3Q175.4%20304.2%20168.1%20295.1Q160.8%20286%20147.9%20273.9L118.9%20246.2Q86.3%20215.5%2086.3%20175.9Q86.3%20134.5%20105.5%20112.7Q124.7%2091%20161.2%2091Q205.8%2091%20224.5%20114.8Q243.2%20138.5%20243.2%20186.9H177.2V164.7Q177.2%20158%20173.5%20154.3Q169.7%20150.7%20163.2%20150.7Q155.5%20150.7%20151.9%20155Q148.3%20159.3%20148.3%20166.1Q148.3%20172.9%20152%20180.9Q155.7%20188.8%20166.5%20199.1L203.9%20235Q215.2%20245.7%20224.6%20257.6Q233.9%20269.4%20239.7%20285.2Q245.4%20300.9%20245.4%20323.6Q245.4%20369.3%20228.5%20395.1Q211.7%20421%20169.9%20421Z'%20fill='%23F2EFEA'/%3E%3Cpath%20d='M263.4%20421V91H354.1Q389.7%2091%20407.7%20110.8Q425.7%20130.6%20425.7%20168.6V323.1Q425.7%20370%20409.3%20395.5Q392.9%20421%20351.9%20421ZM329.7%20362.7H341.2Q359.4%20362.7%20359.4%20345.1V174.8Q359.4%20158.3%20355%20153.5Q350.6%20148.8%20337.1%20148.8H329.7Z'%20fill='%23E01E2B'/%3E%3C/svg%3E" />
   <link rel="stylesheet" href="/fonts/fonts.css">
   <style>
@@ -308,7 +315,21 @@
     .input-box:focus-visible { outline: 2px solid var(--text); outline-offset: 1px; }
     .w-handle { width: 160px; }
     .w-pin { width: 130px; }
-    @media (max-width: 600px) { .w-handle, .w-pin { width: 130px; } .topbar-pill.hide-sm { display: none; } }
+    .w-key { width: 170px; }
+    .legacy-note { font-size: 0.74rem; font-weight: 600; letter-spacing: 0.04em; color: var(--gold); border: 1px solid rgba(217, 164, 65, 0.45); border-radius: 2px; padding: 5px 10px 3px; white-space: nowrap; }
+    .api-key-get { flex-basis: 100%; font-size: 0.78rem; color: var(--muted); }
+    #api-key-forget[hidden], #api-key-state[hidden] { display: none; }
+    .token-modal-backdrop { position: fixed; inset: 0; z-index: 950; background: rgba(0, 0, 0, 0.72); display: flex; align-items: center; justify-content: center; padding: 20px; }
+    .token-modal-backdrop[hidden] { display: none; }
+    .token-modal { max-width: 520px; width: 100%; background: var(--bg-card); border: 1px solid var(--border-strong); border-left: 3px solid var(--blood); border-radius: 2px; padding: 22px 24px; }
+    .token-modal .card-title { margin-bottom: 8px; }
+    .token-modal-lede { color: var(--text-secondary); margin-bottom: 6px; }
+    .token-modal-actions { display: flex; gap: 10px; margin: 12px 0; flex-wrap: wrap; }
+    .token-once { background: var(--bg-input); border: 1px solid var(--border); border-radius: 2px; padding: 10px 12px; margin: 8px 0; }
+    .token-once code { overflow-wrap: anywhere; word-break: break-all; }
+    .token-warn { color: var(--gold); font-size: 0.86rem; }
+    #token-modal-err:not(:empty) { margin-top: 10px; color: var(--error); }
+    @media (max-width: 600px) { .w-handle, .w-pin, .w-key { width: 130px; } .topbar-pill.hide-sm { display: none; } .legacy-note { white-space: normal; } }
 
     .btn {
       border: 1px solid #4A4A4A;
@@ -780,6 +801,13 @@
       .view-container { padding: 16px 16px 40px; }
       .dash-hero { padding: 30px 16px 26px; }
     }
+
+    /* ---------- Remote split: local-only features (game files, Blender, movies, Open folder) ---------- */
+    .remote-note { border: 1px solid var(--gold); border-radius: 4px; padding: 10px 14px; margin: 0 0 14px;
+      background: rgba(217, 164, 65, 0.07); font-size: 0.9rem; }
+    .remote-note b { color: var(--gold); }
+    body.is-remote .side-btn[disabled] { cursor: not-allowed; opacity: 0.5; }
+    body.is-remote button[disabled][data-local-only] { cursor: not-allowed; }
   </style>
 </head>
 <body>
@@ -807,6 +835,7 @@
       <p class="boot-hint" id="boot-hint" hidden></p>
       <div class="boot-actions" id="boot-actions" hidden>
         <button type="button" class="btn-sm solid-gold" id="boot-retry" onclick="location.reload()" hidden>Try again</button>
+        <button type="button" class="btn-sm" id="boot-log" onclick="downloadClientLog()" title="Save what the page saw (failed requests, errors, request ids) as JSON">Download error log</button>
         <button type="button" class="btn-sm" id="boot-skip" onclick="bootFinish()">Continue anyway</button>
       </div>
     </div>
@@ -899,6 +928,15 @@
             <span>Signed in as <strong id="auth-user-label"></strong></span>
             <button type="button" class="btn-sm" onclick="signOutContributor()">Sign out</button>
           </div>
+          <span class="legacy-note" id="legacy-note" title="Name + PIN still works, but new setups and scripts sign in with an API key instead.">Name + PIN is the old way — new setups use an API key</span>
+          <form id="api-key-form" class="auth-form" onsubmit="event.preventDefault(); saveApiKey();">
+            <label class="sr-only" for="api-key-input">API key</label>
+            <input id="api-key-input" type="password" class="input-box w-key" placeholder="API key" autocomplete="off" spellcheck="false" title="Paste the key made for you on the portal machine. It stays in this tab only and is forgotten when the tab closes." maxlength="256" />
+            <button type="submit" class="btn-sm">Save key</button>
+            <button type="button" class="btn-sm" id="api-key-forget" onclick="clearApiKey()" hidden>Forget key</button>
+            <span id="api-key-state" class="status-pill" role="status" hidden>Key on</span>
+          </form>
+          <span class="api-key-get" id="api-key-get">Get a key on the portal machine: <code>portal\.venv\Scripts\python.exe portal\portalctl.py mk-token YOUR_NAME</code></span>
           <span id="auth-status-msg" class="auth-msg" role="status" aria-live="polite"></span>
         </div>
       </header>
@@ -1247,6 +1285,11 @@
         <!-- VIEW 3C: GAME FILES (sounds, textures, models, videos from the person's own copies) -->
         <section id="view-gamefiles" class="view-pane" aria-label="Game files">
           <div class="card">
+            <div class="remote-note" id="remote-gamefiles-note" hidden>
+              <b>Game files need the local portal.</b> This copy of the page talks to a portal elsewhere,
+              and your game files stay on your own computer: copying them, Blender exports, movies and
+              <i>Open the folder</i> only work in the page served by the portal itself.
+            </div>
             <div class="card-hdr">
               <div>
                 <h2 class="card-title lg">Game files</h2>
@@ -1586,6 +1629,227 @@
   'use strict';
 
   /* ===================================================================
+   * Remote split: one file, two ways to serve it.
+   * Local (START_PORTAL): the portal serves this file itself, same origin.
+   * Split (START_SERVER.bat + START_UI.bat): a static copy of this file
+   * talks to the portal elsewhere. The server address wins in this order:
+   *   window.__SCARFACE_SERVER__ (injected config script),
+   *   the ?server= query parameter,
+   *   the #server= hash parameter (a spare: some browsers and starters
+   *     drop the query string when opening a file:// page),
+   *   and, when this file itself was double-clicked from disk (file://)
+   *     with no address at all, the local default http://127.0.0.1:8085.
+   * Every portal call goes through SERVER_URL; the
+   * local-only features (game files, Blender, movies, opening folders)
+   * are then disabled with a hint (IS_LOCAL). Server-side CORS/CSRF for
+   * the split case lives in decomp_portal_server.py (not touched here):
+   * a localhost server accepts the file:// copy (origin "null") and
+   * http://127.0.0.1:8000 out of the box; a page on another machine needs
+   * an explicit SCARFACE_WEB_ORIGINS entry on the server.
+   * =================================================================== */
+  function readServerParam() {
+    try {
+      const q = new URLSearchParams(location.search).get('server');
+      if (q) return q;
+    } catch (e) { /* file:// or an old browser: try the hash next */ }
+    try {
+      const m = (location.hash || '').match(/(?:^|#|&)server=([^&]*)/);
+      if (m && m[1]) return decodeURIComponent(m[1]);
+    } catch (e) { /* no usable address given */ }
+    return '';
+  }
+  function defaultServerGuess() {
+    // A bare double-click on this file (no START_UI.bat, no address): the
+    // only server it could mean is the local default. Served-by-portal and
+    // other hosted copies keep '' (same-origin).
+    try {
+      if (location.protocol === 'file:') return 'http://127.0.0.1:8085';
+    } catch (e) { /* keep same-origin */ }
+    return '';
+  }
+  const SERVER_URL = (window.__SCARFACE_SERVER__ || readServerParam() || defaultServerGuess()).replace(/\/+$/, '');
+  const API_ORIGIN = (() => {
+    try { return SERVER_URL ? new URL(SERVER_URL, location.href).origin : location.origin; }
+    catch (e) { return location.origin; }
+  })();
+  const IS_LOCAL = !SERVER_URL || (() => {
+    try { return new URL(SERVER_URL, location.href).origin === location.origin; }
+    catch (e) { return true; }
+  })();
+  function withApiBase(url) {
+    if (typeof url !== 'string' || !SERVER_URL) return url;
+    const base = SERVER_URL.replace(/\/+$/, '');
+    if (url.indexOf(base) === 0) return url;
+    if (url.charAt(0) === '/' && url.indexOf('/api/') !== 0 && url.indexOf('/download/') !== 0) return url;
+    if (url.charAt(0) === '/') return base + url;
+    return url;
+  }
+  function apiUrl(path) { return withApiBase(path); }
+  // Authorization header insertion point for the remote case. Local keeps
+  // same-origin requests without cookies; remote sends no cookies and this
+  // header instead. The topbar "API key" field saves the token here, e.g.:
+  //   sessionStorage.setItem('scarface_api_token', '<token>');
+  // When both a PIN and a key are set, both go out (PIN in the request
+  // body, key in the header) and the key wins wherever the server takes
+  // it: this header is spread last in apiFetch, over any caller headers.
+  function authHeaders() {
+    if (IS_LOCAL) return {};
+    try {
+      const tok = window.sessionStorage ? window.sessionStorage.getItem('scarface_api_token') : '';
+      return tok ? { 'Authorization': 'Bearer ' + tok } : {};
+    } catch (e) { return {}; }
+  }
+  function apiFetch(url, options) {
+    const opts = Object.assign({}, options || {});
+    if (IS_LOCAL) {
+      if (!opts.credentials) opts.credentials = 'same-origin';
+    } else {
+      opts.credentials = 'omit';
+      opts.headers = Object.assign({}, opts.headers, authHeaders());
+    }
+    return fetch(withApiBase(url), opts);
+  }
+  // Best effort: when the API lives elsewhere, allow its origin in the
+  // page CSP. The static host should still send a real
+  // Content-Security-Policy header covering the API origin (a meta tag
+  // cannot do everything).
+  function ensureCspForApi() {
+    if (IS_LOCAL || !API_ORIGIN) return;
+    try {
+      const meta = document.querySelector('meta[http-equiv="Content-Security-Policy"]');
+      if (!meta) return;
+      const cur = meta.getAttribute('content') || '';
+      if (cur.indexOf(API_ORIGIN) !== -1) return;
+      meta.setAttribute('content', cur.replace(/connect-src([^;]*)/,
+        function (m, g) { return 'connect-src' + g + ' ' + API_ORIGIN; }));
+    } catch (e) { /* the host CSP header is authoritative */ }
+  }
+  function isLoopbackServer() {
+    if (!SERVER_URL) return true;
+    try {
+      const h = new URL(SERVER_URL, location.href).hostname.replace(/^\[|\]$/g, '');
+      return h === '127.0.0.1' || h === 'localhost' || h === '::1';
+    } catch (e) { return true; }
+  }
+  function serverLabel() {
+    if (SERVER_URL) return SERVER_URL;
+    try {
+      if (location.origin && location.origin !== 'null') return location.origin;
+    } catch (e) { /* file:// has no origin */ }
+    return 'this portal';
+  }
+  // Which window to check, in human words: the name on the taskbar plus the
+  // address it should answer at. Never a bare "START_PORTAL" when the page
+  // actually talks to a START_SERVER split.
+  function portalWindowHint() {
+    if (!SERVER_URL) return 'the START_PORTAL window';
+    if (isLoopbackServer()) return 'the START_SERVER window (server at ' + SERVER_URL + ')';
+    return 'the START_SERVER window on ' + SERVER_URL;
+  }
+  function cantReachPortal() {
+    return "Can't reach the portal at " + serverLabel() + '. Is ' + portalWindowHint() + ' still open?';
+  }
+  function localOnlyHint() {
+    if (!SERVER_URL) return 'Needs the local portal on this computer.';
+    return 'Game files need the page served by the portal itself (START_PORTAL); this copy talks to ' + serverLabel() + '.';
+  }
+  function localOnlyToast() {
+    toast(localOnlyHint(), 'warn');
+    return false;
+  }
+
+  /* ===================================================================
+   * Client-side error log: where to look besides the server log.
+   * The server log (portal/private/portal.log, JSON lines, rotated) has
+   * every request with its request_id; this buffer has what only the page
+   * sees (failed fetches, console errors), each stamped with the same
+   * request_id when the server answered one. "Download error log" on the
+   * startup screen saves it as JSON; on a localhost page a boot failure
+   * also POSTs it to /api/client-log (best effort), so both halves meet
+   * in portal.log. Never sent cross-site: sendClientLog runs same-origin
+   * only (IS_LOCAL).
+   * =================================================================== */
+  const CLIENT_LOG = { entries: [], sending: false };
+  function clientLog(kind, message, reqId) {
+    try {
+      CLIENT_LOG.entries.push({
+        time: new Date().toISOString(),
+        kind: String(kind || 'error').slice(0, 32),
+        message: String(message == null ? '' : message).slice(0, 2000),
+        url: String(location.href).slice(0, 500),
+        request_id: String(reqId || window.__lastReqId || '').slice(0, 64),
+      });
+      if (CLIENT_LOG.entries.length > 200) CLIENT_LOG.entries.splice(0, CLIENT_LOG.entries.length - 200);
+    } catch (e) { /* logging never breaks the page */ }
+  }
+  window.addEventListener('error', (e) => {
+    clientLog('window.onerror', (e && e.message) || 'script error');
+  });
+  window.addEventListener('unhandledrejection', (e) => {
+    let m = 'unhandled rejection';
+    try { m = String((e && e.reason && (e.reason.message || e.reason)) || m); } catch (x) { /* keep default */ }
+    clientLog('unhandledrejection', m);
+  });
+  window.scarfaceErrorLog = () => CLIENT_LOG.entries.slice();
+  window.scarfaceDownloadLog = () => downloadClientLog();
+  function downloadClientLog() {
+    try {
+      const payload = { generated: new Date().toISOString(), server: serverLabel(), entries: CLIENT_LOG.entries.slice() };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'scarface-portal-errors.json';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+      return true;
+    } catch (e) { return false; }
+  }
+  function sendClientLog() {
+    // Same-origin localhost only: a split/remote page must not POST its log
+    // anywhere. Raw fetch (not apiFetchJson): a failing logger must not log.
+    if (!IS_LOCAL || CLIENT_LOG.sending || !CLIENT_LOG.entries.length) return;
+    CLIENT_LOG.sending = true;
+    try {
+      fetch('/api/client-log', {
+        method: 'POST',
+        credentials: 'same-origin',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ entries: CLIENT_LOG.entries.slice(-100) }),
+        keepalive: true,
+      }).catch(() => {}).finally(() => { CLIENT_LOG.sending = false; });
+    } catch (e) { CLIENT_LOG.sending = false; }
+  }
+  // LOCAL / REMOTE header: the brand line and the status pill say which copy
+  // this is, with the server address on hover.
+  function applyModeLabels() {
+    try {
+      const subs = document.querySelectorAll('.brand-text-sub');
+      subs.forEach((s) => {
+        s.textContent = IS_LOCAL ? 'Local portal' : 'Remote client';
+        s.title = IS_LOCAL ? 'Served by the portal itself (same address)' : 'Static copy, talking to ' + serverLabel();
+      });
+    } catch (e) { /* labels are cosmetic */ }
+  }
+  function applyRemoteMode() {
+    ensureCspForApi();
+    if (IS_LOCAL) return;
+    try { document.body.classList.add('is-remote'); } catch (e) { /* ignore */ }
+    const nav = $('nav-gamefiles');
+    if (nav) { nav.disabled = true; nav.title = localOnlyHint(); }
+    const note = $('remote-gamefiles-note');
+    if (note) note.hidden = false;
+    ['gf-start', 'gf-quick-start', 'gfb-copy', 'gft-start', 'gfb-city',
+     'gf-open-all', 'gf-open-shared', 'gf-open-best', 'gf-open-notpc', 'gf-open-only', 'gf-open-version',
+     'gft-open', 'gfb-city-open', 'gfb-city-blender', 'gfb-area-open', 'gfb-scene-open'].forEach((id) => {
+      const b = $(id);
+      if (b) { b.disabled = true; b.setAttribute('data-local-only', '');
+        b.title = localOnlyHint(); }
+    });
+  }
+
+  /* ===================================================================
    * Constants & state
    * =================================================================== */
   const NL = '\n';
@@ -1701,13 +1965,15 @@
   async function apiFetchJson(url, options) {
     let res;
     try {
-      res = await fetch(url, Object.assign({ credentials: 'same-origin' }, options || {}));
+      res = await apiFetch(url, options);
     } catch (e) {
       if (e && e.name === 'AbortError') throw e;
-      const err = new Error('can\'t reach the portal. Is the START_PORTAL window still open?');
+      clientLog('fetch', (e && e.message) || String(e));
+      const err = new Error(cantReachPortal());
       err.status = 0;
       throw err;
     }
+    try { window.__lastReqId = res.headers.get('X-Request-ID') || window.__lastReqId || ''; } catch (e) { /* headers are a bonus */ }
     const text = await res.text();
     try {
       return JSON.parse(text);
@@ -1727,6 +1993,26 @@
       body: JSON.stringify(body || {}),
       signal: signal
     });
+  }
+
+  // POST /api/verify answers 202 {job_id, status_url} and compiles on the
+  // portal's worker pool; follow the job until it is done and hand back the
+  // same result object the old blocking call returned (?sync=1 still asks
+  // for it directly, e.g. portal/scripts/submit_matches.py).
+  async function postVerify(payload, signal) {
+    const data = await postJson(apiUrl('/api/verify'), payload, signal);
+    if (!data || !data.job_id || !data.status_url) return data;
+    const t0 = Date.now();
+    for (;;) {
+      await new Promise((r) => setTimeout(r, 2000));
+      if (signal && signal.aborted) { const e = new Error('aborted'); e.name = 'AbortError'; throw e; }
+      const st = await apiFetchJson(apiUrl(data.status_url), { signal: signal });
+      if (!st || (st.status !== 'queued' && st.status !== 'running')) {
+        if (st && st.status === 'done' && st.result) return st.result;
+        return st;
+      }
+      if (Date.now() - t0 > 600000) throw new Error('Verify is still queued after 10 minutes; try again.');
+    }
   }
 
   function setStatus(text, kind) {
@@ -1864,8 +2150,9 @@
     const el = $('server-status');
     const txt = $('server-status-text');
     el.classList.remove('is-pending', 'is-offline');
+    try { el.title = 'Talking to ' + serverLabel(); } catch (e) { /* cosmetic */ }
     if (state === 'online') {
-      txt.textContent = 'PORTAL ONLINE · MSVC 7.10';
+      txt.textContent = IS_LOCAL ? 'PORTAL ONLINE · LOCAL · MSVC 7.10' : 'PORTAL ONLINE · REMOTE · MSVC 7.10';
     } else if (state === 'offline') {
       el.classList.add('is-offline');
       txt.textContent = 'PORTAL OFFLINE';
@@ -1973,7 +2260,7 @@
 
   async function pollBackgroundWork() {
     try {
-      const s = await apiFetchJson('/api/state');
+      const s = await apiFetchJson(apiUrl('/api/state'));
       if (s && s.scripts) renderScriptCheck(s.scripts);
       else updateBackgroundWork(null);
     } catch (e) { /* the portal is restarting; try again on the next tick */ }
@@ -2006,7 +2293,7 @@
     for (let i = 0; i < 900; i++) {
       await new Promise((r) => setTimeout(r, i < 5 ? 1000 : 2000));
       let st;
-      try { st = await apiFetchJson('/api/lookalikes?id=' + encodeURIComponent(id)); } catch (e) { continue; }
+      try { st = await apiFetchJson(apiUrl('/api/lookalikes?id=') + encodeURIComponent(id)); } catch (e) { continue; }
       if (st.progress) { STATE.progress = st.progress; updateHeader(st.progress); }
       if (st.leaderboard) { STATE.leaderboard = st.leaderboard; renderLeaderboard(); }
       const line = 'Look-alikes: ' + fmtInt(st.tried) + ' of ' + fmtInt(st.total || total) + ' tried, ' + fmtInt(st.matched) + ' matched with your code.';
@@ -2032,7 +2319,7 @@
 
   async function refreshSideState() {
     try {
-      const s = await apiFetchJson('/api/state');
+      const s = await apiFetchJson(apiUrl('/api/state'));
       setServerStatus('online');
       if (Array.isArray(s.audit_log)) STATE.audit_log = s.audit_log;
       if (s.leaderboard) STATE.leaderboard = s.leaderboard;
@@ -2059,6 +2346,7 @@
     session.signedIn = !!(session.user && session.pin && SS.get('sf_contrib_signed_in', '0') === '1');
     $('contrib-name').value = session.user;
     updateAuthUI();
+    updateApiKeyUI();
   }
 
   function creds() { return { user: session.user, pin: session.pin }; }
@@ -2086,7 +2374,7 @@
       let data;
       let serverChecked = true;
       try {
-        data = await postJson('/api/login', { user: user, pin: pin });
+        data = await postJson(apiUrl('/api/login'), { user: user, pin: pin });
       } catch (e) {
         if (e.status !== 404) throw e;
         // Older servers have no /api/login; they check the handle + PIN on every claim/verify/cancel instead.
@@ -2108,6 +2396,7 @@
       updateAuthUI();
       syncWorkflowButtons();
       renderQueueList();
+      openTokenModal();
     } catch (e) {
       setAuthMsg('Error: ' + e.message, 'err');
     }
@@ -2134,6 +2423,83 @@
     SS.del('sf_contrib_signed_in');
     updateAuthUI();
     setAuthMsg(msg || 'Handle/PIN rejected.', 'err');
+  }
+
+  /* ===================================================================
+   * API key: the new sign-in. The raw key lives in sessionStorage under
+   * 'scarface_api_token' (this tab only); apiFetch sends it as the request
+   * header, and it wins over any caller-supplied Authorization there.
+   * =================================================================== */
+  function apiToken() {
+    try { return (window.sessionStorage && window.sessionStorage.getItem('scarface_api_token')) || ''; }
+    catch (e) { return ''; }
+  }
+
+  function updateApiKeyUI() {
+    const has = !!apiToken();
+    $('api-key-forget').hidden = !has;
+    $('api-key-state').hidden = !has;
+    const box = $('api-key-input');
+    if (has && document.activeElement !== box) box.value = '';
+    box.placeholder = has ? 'Key saved — paste a new one to replace' : 'API key';
+    $('api-key-state').title = 'Saved in this tab only.'
+      + (IS_LOCAL ? '' : ' Sent with every portal request.');
+  }
+
+  function saveApiKey() {
+    const v = ($('api-key-input').value || '').trim();
+    if (!v) { toast('Paste a key first.', 'warn'); $('api-key-input').focus(); return; }
+    try { window.sessionStorage.setItem('scarface_api_token', v); }
+    catch (e) { toast('This browser blocked saving the key.', 'err'); return; }
+    updateApiKeyUI();
+    toast('API key saved for this tab.', 'ok');
+  }
+
+  function clearApiKey() {
+    try { window.sessionStorage.removeItem('scarface_api_token'); } catch (e) { /* gone either way */ }
+    updateApiKeyUI();
+    toast('API key forgotten.', 'info');
+  }
+
+  function openTokenModal() {
+    if (apiToken()) return;               // already has a key — don't nag
+    $('token-modal').hidden = false;
+    $('token-modal-start').hidden = false;
+    $('token-modal-show').hidden = true;
+    $('token-once-value').textContent = '';
+    $('token-modal-err').textContent = '';
+  }
+
+  function closeTokenModal() {
+    $('token-once-value').textContent = '';   // shown once: never keep it in the page
+    $('token-modal').hidden = true;
+  }
+
+  async function requestApiToken() {
+    const btn = $('token-modal-get');
+    btn.disabled = true;
+    $('token-modal-err').textContent = 'Making your key…';
+    try {
+      const data = await postJson(apiUrl('/api/token'), creds());
+      if (!data.ok) { $('token-modal-err').textContent = data.error || 'The portal refused.'; return; }
+      try { window.sessionStorage.setItem('scarface_api_token', data.token); }
+      catch (e) { $('token-modal-err').textContent = 'The key is made but this browser would not keep it — copy it now.'; }
+      $('token-once-value').textContent = data.token;
+      $('token-modal-start').hidden = true;
+      $('token-modal-show').hidden = false;
+      updateApiKeyUI();
+      toast('API key ready — copy it now.', 'ok');
+    } catch (e) {
+      $('token-modal-err').textContent = (e && e.status === 404)
+        ? 'This portal is older and does not make keys — update it first.'
+        : 'Error: ' + ((e && e.message) || e);
+    } finally {
+      btn.disabled = false;
+    }
+  }
+
+  function copyApiToken() {
+    copyText($('token-once-value').textContent, 'API key copied. Keep it somewhere safe.');
   }
 
   function requireSignIn(actionLabel) {
@@ -2292,7 +2658,7 @@
     const providerName = $('ai-provider').selectedOptions[0].textContent;
     setStatus('Testing ' + providerName + ' (' + cfg.model + ')…', 'info');
     try {
-      const data = await postJson('/api/ai-proxy', Object.assign({}, cfg, { prompt: 'Ping', is_test: true }));
+      const data = await postJson(apiUrl('/api/ai-proxy'), Object.assign({}, cfg, { prompt: 'Ping', is_test: true }));
       if (!data.ok) {
         btn.textContent = 'Failed';
         setStatus(providerName + ' (' + cfg.model + '): ' + (data.error || 'the test failed.'), 'err');
@@ -2495,7 +2861,7 @@
     const mySeq = ++queueSeq;
     const list = $('queue-list');
     list.setAttribute('aria-busy', 'true');
-    const url = '/api/queue?page=' + currentPage +
+    const url = apiUrl('/api/queue') + '?page=' + currentPage +
       '&limit=' + pageSize +
       '&lane=' + encodeURIComponent($('lane-filter').value) +
       '&tier=' + encodeURIComponent($('tier-filter').value) +
@@ -2743,7 +3109,7 @@
     const mySeq = ++taskFetchSeq;
     highlightRow(id);
     try {
-      const data = await apiFetchJson('/api/task?id=' + encodeURIComponent(id));
+      const data = await apiFetchJson(apiUrl('/api/task?id=') + encodeURIComponent(id));
       if (mySeq !== taskFetchSeq) return false;
       if (data.ok && data.task) {
         if (switching) {
@@ -2770,7 +3136,7 @@
    * =================================================================== */
   const DME_SITE = 'https://decomp.me';
   function dmeBookmarklet() {
-    const portal = JSON.stringify(location.origin);
+    const portal = JSON.stringify(SERVER_URL || location.origin);
     return "(function(){if(window.__sfBridge)return;window.__sfBridge=1;var P=" + portal + ";" +
       "var note=document.createElement('div');" +
       "note.style.cssText='position:fixed;z-index:99999;left:12px;bottom:12px;max-width:420px;padding:10px 14px;background:#111;color:#fff;font:14px system-ui;border:2px solid #e0262f;border-radius:6px';" +
@@ -2786,13 +3152,13 @@
       "note.textContent='Scarface: connected to the portal. Leave this tab open.';document.title='Scarface: connected';" +
       "if(d.job){var r;try{r=await run(d.job)}catch(err){r={ok:false,error:String(err&&err.message||err)}}r.id=d.job.id;" +
       "await fetch(P+'/api/dme-bridge/result',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(r)})}}" +
-      "catch(err){note.textContent='Scarface: can\\'t reach the portal at '+P+' ('+(err&&err.message||err)+'). Is START_PORTAL still running? Trying again...';" +
+      "catch(err){note.textContent='Scarface: can\\'t reach the portal at '+P+' ('+(err&&err.message||err)+'). The portal window must stay open. Trying again...';" +
       "await new Promise(function(f){setTimeout(f,5000)})}}}loop()})()";
   }
   const DME_HELP_TITLE = 'Connect decomp.me (once per session)';
   let dmeWaiting = null;
   async function dmeConnected() {
-    try { return !!(await apiFetchJson('/api/dme-bridge/status')).connected; } catch (e) { return false; }
+    try { return !!(await apiFetchJson(apiUrl('/api/dme-bridge/status'))).connected; } catch (e) { return false; }
   }
   function dmeHelp(onCancel) {
     const mark = el('a', 'Scarface → decomp.me', 'btn');
@@ -2836,7 +3202,7 @@
   async function dmeRun(job) {
     for (let attempt = 0; attempt < 2; attempt++) {
       await dmeConnect();
-      const r = await postJson('/api/dme-bridge/run', { job: job });
+      const r = await postJson(apiUrl('/api/dme-bridge/run'), { job: job });
       if (!r.not_connected) return r;
     }
     throw new Error('your decomp.me tab is not connected');
@@ -2902,23 +3268,23 @@
     }
     try {
       setStatus('Sending ' + t.symbol + ' to decomp.me...', 'info');
-      const prep = await apiFetchJson('/api/decompme?id=' + encodeURIComponent(t.id) + (fresh ? '&fresh=1' : ''));
+      const prep = await apiFetchJson(apiUrl('/api/decompme?id=') + encodeURIComponent(t.id) + (fresh ? '&fresh=1' : ''));
       if (!prep.ok) throw new Error(prep.error || 'could not prepare this function');
       let url = prep.existing_url;
       if (!url) {
         let made = null, firstErr = '';
         try { made = await createScratchFromPage(prep); } catch (e) { firstErr = e.message; }
         if (made) {
-          postJson('/api/decompme', { id: t.id, slug: made.slug }).catch(() => {});
+          postJson(apiUrl('/api/decompme'), { id: t.id, slug: made.slug }).catch(() => {});
         } else {
-          made = await postJson('/api/decompme', { id: t.id, create: true }).catch(() => ({ ok: false }));   // ask the server to try instead
+          made = await postJson(apiUrl('/api/decompme'), { id: t.id, create: true }).catch(() => ({ ok: false }));   // ask the server to try instead
           if (!made.ok) {
             // Neither this page nor the portal can call decomp.me: let a decomp.me tab of yours do it.
             setStatus('Making the scratch through your decomp.me tab...', 'info');
             const job = prep.json ? { create: { json: prep.json } } : { create: { fields: prep.fields, obj_b64: prep.obj_b64 } };
             const r = await dmeRun(job);
             if (!r.ok || !r.slug) throw new Error(r.error || 'decomp.me did not make the scratch');
-            postJson('/api/decompme', { id: t.id, slug: r.slug }).catch(() => {});
+            postJson(apiUrl('/api/decompme'), { id: t.id, slug: r.slug }).catch(() => {});
             const base = prep.api + '/scratch/' + r.slug;
             made = { ok: true, slug: r.slug, url: base,
                      claim_url: r.claim_token ? base + '/claim?token=' + encodeURIComponent(r.claim_token) : base };
@@ -2962,7 +3328,7 @@
     claimInFlight = true;
     $('btn-step1-claim').disabled = true;
     try {
-      const data = await postJson('/api/claim', Object.assign({ id: t.id }, creds()));
+      const data = await postJson(apiUrl('/api/claim'), Object.assign({ id: t.id }, creds()));
       if (!currentTask || currentTask.id !== t.id) return !!data.ok;
       if (!data.ok) {
         setStatus(data.error || 'Claim failed.', 'err');
@@ -3015,7 +3381,7 @@
     if (!t) return false;
     setStatus('Saving best checkpoint and releasing claim...', 'info');
     try {
-      const data = await postJson('/api/cancel', Object.assign({ id: t.id }, creds(), {
+      const data = await postJson(apiUrl('/api/cancel'), Object.assign({ id: t.id }, creds(), {
         cpp_code: editorEl().value,
         tool_used: getToolUsed()
       }));
@@ -3087,7 +3453,7 @@
       // keep_revision: a hand-made compile of an already verified function may replace its saved text
       // (cleaner names, comments) when it still matches exactly. AI loops never replace it.
       const what = (WHAT_DRAFTS[t.id] !== undefined ? WHAT_DRAFTS[t.id] : '').trim();
-      let data = await postJson('/api/verify', Object.assign({ id: t.id, cpp_code: cppCode, what: what }, creds(),
+      let data = await postVerify(Object.assign({ id: t.id, cpp_code: cppCode, what: what }, creds(),
         { tool_used: getToolUsed(), keep_revision: !fromLoop }), ctrl.signal);
       if (data && data.need_browser && data.job && !fromLoop) {
         // PS2: the portal can't call decomp.me itself, so the decomp.me window compiles and this page
@@ -3098,7 +3464,7 @@
         if (!r.success || !r.right_object) {
           data = { ok: false, compiler_error: r.compiler_output || 'The compiler did not produce an object.' };
         } else {
-          data = await postJson('/api/verify', Object.assign({ id: t.id, cpp_code: cppCode, what: what, object_b64: r.right_object, slug: r.slug || '' },
+          data = await postVerify(Object.assign({ id: t.id, cpp_code: cppCode, what: what, object_b64: r.right_object, slug: r.slug || '' },
             creds(), { tool_used: getToolUsed(), keep_revision: !fromLoop }), ctrl.signal);
         }
       }
@@ -3334,7 +3700,7 @@
   }
 
   async function callUserAiApi(promptText, signal, quick) {
-    const data = await postJson('/api/ai-proxy', Object.assign({}, getAiConfig(), { prompt: promptText, quick: !!quick }), signal);
+    const data = await postJson(apiUrl('/api/ai-proxy'), Object.assign({}, getAiConfig(), { prompt: promptText, quick: !!quick }), signal);
     AI_METER.tries++;
     AI_METER.sent += promptText.length;
     AI_METER.got += String((data && data.reply) || '').length;
@@ -3370,7 +3736,7 @@
     if (cfg.provider !== 'ollama' && !cfg.api_key) { setStatus('Paste an API key in the AI settings first: naming uses your own AI.', 'warn'); return; }
     if (isBusy || autopilotRunning) { setStatus('Wait for the current run to finish first.', 'warn'); return; }
     let list;
-    try { list = await apiFetchJson('/api/names-queue'); } catch (e) { setStatus('Could not load the list: ' + e.message, 'err'); return; }
+    try { list = await apiFetchJson(apiUrl('/api/names-queue')); } catch (e) { setStatus('Could not load the list: ' + e.message, 'err'); return; }
     const ids = (list && list.ids) || [];
     if (!ids.length) { setStatus('Nothing matched here is waiting for names.', 'info'); return; }
     if (!confirm(fmtInt(list.total) + ' matched functions still have things to name. This goes through ' + fmtInt(ids.length) +
@@ -3422,7 +3788,7 @@
     try {
       for (;;) {
         let st;
-        try { st = await apiFetchJson('/api/easy-pass'); } catch (e) { await sleep(3000); continue; }
+        try { st = await apiFetchJson(apiUrl('/api/easy-pass')); } catch (e) { await sleep(3000); continue; }
         renderEasy(st);
         if (st.progress) { STATE.progress = st.progress; updateHeader(st.progress); }
         if (st.leaderboard) { STATE.leaderboard = st.leaderboard; renderLeaderboard(); }
@@ -3451,7 +3817,7 @@
         'that matches byte for byte under your name. No AI is used and nothing is sent anywhere. The whole game takes hours; it runs in the background, ' +
         'picks up where it left off, and you can stop it at any time. Start?')) return;
     try {
-      const st = await postJson('/api/easy-pass', Object.assign({ stop: running }, creds()));
+      const st = await postJson(apiUrl('/api/easy-pass'), Object.assign({ stop: running }, creds()));
       if (!st.ok) { setStatus(st.error || 'Could not start the easy pass.', 'err'); return; }
       renderEasy(st);
       if (!running) setStatus('Easy pass started: trying every open function in the background, smallest first. Matches are saved as they are found.', 'info');
@@ -3548,7 +3914,7 @@
         const candidate = extractCppBlock(reply);
         if (!candidate || candidate.trim() === base.trim()) { feedback = 'Your last reply changed nothing. Name something, or reply GIVE UP:.'; last = 'it changed nothing'; continue; }
         updateActivityMonitor(null, 'Compiling try ' + attempt + ' to check the bytes did not change...', 35 + 25 * (attempt - 1));
-        const r = await postJson('/api/verify', Object.assign({ id: t.id, cpp_code: candidate }, creds(),
+        const r = await postVerify(Object.assign({ id: t.id, cpp_code: candidate }, creds(),
           { tool_used: getToolUsed(), keep_revision: true, only_if_clearer: true }), signal);
         if (cancelled()) return false;
         if (r && r.revised) {
@@ -3627,7 +3993,7 @@
 
       // --- Local structural synthesizer ---
       try {
-        const fast = await postJson('/api/fast-synthesize', { id: t.id }, signal);
+        const fast = await postJson(apiUrl('/api/fast-synthesize'), { id: t.id }, signal);
         if (cancelled()) return false;
         if (fast.ok && fast.cpp_code) {
           editorEl().value = fast.cpp_code;
@@ -4025,7 +4391,7 @@
      (making movies playable). */
   async function loadGfSpeed() {
     let d;
-    try { d = await apiFetchJson('/api/game-files/speed'); } catch (e) { return; }
+    try { d = await apiFetchJson(apiUrl('/api/game-files/speed')); } catch (e) { return; }
     if (!d.ok) return;
     $('gf-speed').hidden = false;
     $('gf-use-cores').checked = !!d.use_cores;
@@ -4049,7 +4415,7 @@
   /* One click: Windows' own installer (winget) fetches FFmpeg in a window of its own. */
   async function gfInstallFfmpeg(status) {
     let d;
-    try { d = await postJson('/api/game-files/ffmpeg-install', {}); } catch (e) { d = { ok: false, error: e.message }; }
+    try { d = await postJson(apiUrl('/api/game-files/ffmpeg-install'), {}); } catch (e) { d = { ok: false, error: e.message }; }
     status.classList.toggle('err', !d.ok);
     status.textContent = d.ok ? d.message : (d.error || 'Couldn’t start the installer.');
     if (d.ok) setTimeout(loadGfSpeed, 30000);
@@ -4058,16 +4424,23 @@
   async function saveGfSpeed() {
     const city = gfCityChoice();
     let res;
-    try { res = await postJson('/api/game-files/speed', { use_cores: $('gf-use-cores').checked, use_gpu: $('gf-use-gpu').checked, xbox_look: $('gfb-xbox-look').checked, fps: Number($('gfb-fps').value) || 30,
+    try { res = await postJson(apiUrl('/api/game-files/speed'), { use_cores: $('gf-use-cores').checked, use_gpu: $('gf-use-gpu').checked, xbox_look: $('gfb-xbox-look').checked, fps: Number($('gfb-fps').value) || 30,
                                                            city_hour: city.hour, city_weather: city.weather }); }
     catch (e) { res = { ok: false, error: e.message }; }
     if (!res.ok) toast(res.error || 'Couldn’t keep the setting.', 'err');
   }
 
   async function loadGameFiles() {
+    if (!IS_LOCAL) {
+      const v = $('gf-versions');
+      if (v) v.textContent = '';
+      const nn = $('gf-notes');
+      if (nn) nn.textContent = 'Game files need the local portal: this page talks to a portal elsewhere, and game files stay on your own computer.';
+      return;
+    }
     loadGfSpeed();
     try {
-      GF_DATA = await apiFetchJson('/api/game-files');
+      GF_DATA = await apiFetchJson(apiUrl('/api/game-files'));
     } catch (e) {
       $('gf-versions').textContent = '';
       $('gf-notes').textContent = 'Couldn’t look for your game files: ' + e.message;
@@ -4247,7 +4620,7 @@
     clearTimeout(GF_POLL);
     GF_POLL = setTimeout(async () => {
       let d;
-      try { d = await apiFetchJson('/api/game-files'); } catch (e) { pollGameFiles(); return; }
+      try { d = await apiFetchJson(apiUrl('/api/game-files')); } catch (e) { pollGameFiles(); return; }
       GF_DATA = d;
       renderGfStatus(d.status || {});
       if (d.status && d.status.running) { pollGameFiles(); return; }
@@ -4257,6 +4630,7 @@
   }
 
   async function startGameFiles(btn, check) {
+    if (!IS_LOCAL) { localOnlyToast(); return; }
     const versions = gfChosen();
     if (!versions.length) { gfMessage('Pick at least one version.', true); return; }
     const state = gfCopyState(gfCurrentChoices());
@@ -4267,7 +4641,7 @@
     let res;
     const body = { versions: versions, mode: gfMode(), folders: gfFolders() };
     if (check) body.check = true;
-    try { res = await postJson('/api/game-files/start', body); } catch (e) { res = { ok: false, error: e.message }; }
+    try { res = await postJson(apiUrl('/api/game-files/start'), body); } catch (e) { res = { ok: false, error: e.message }; }
     $('gf-check').disabled = false;
     if (!res.ok) {
       if (res.up_to_date) gfMessage('Already copied with these choices: there’s nothing to copy.');
@@ -4298,7 +4672,7 @@
 
   async function stopGameFiles() {
     $('gf-stop').disabled = true;
-    try { await postJson('/api/game-files/stop', {}); } catch (e) { /* the next poll shows what happened */ }
+    try { await postJson(apiUrl('/api/game-files/stop'), {}); } catch (e) { /* the next poll shows what happened */ }
     $('gf-stop').disabled = false;
   }
 
@@ -4313,7 +4687,7 @@
     GFB_AREAS_FOR = key;              // the version and when its files were copied: a new copy lists again
     const sel = $('gfb-area');
     let d;
-    try { d = await apiFetchJson('/api/game-files/areas?' + new URLSearchParams({ version: GF_TAB }).toString()); }
+    try { d = await apiFetchJson(apiUrl('/api/game-files/areas?') + new URLSearchParams({ version: GF_TAB }).toString()); }
     catch (e) { d = { areas: [] }; }
     if (GFB_AREAS_FOR !== key) return;
     sel.textContent = '';
@@ -4396,7 +4770,7 @@
   /* The Dashboard's checklist: what is in place, and for what is missing, what to do about it. */
   async function loadSetup() {
     let d;
-    try { d = await apiFetchJson('/api/setup'); } catch (e) { return; }
+    try { d = await apiFetchJson(apiUrl('/api/setup')); } catch (e) { return; }
     const items = (d && d.items) || [];
     if (!items.length) return;
     const list = $('setup-list');
@@ -4442,7 +4816,7 @@
   async function loadGfScenes(key) {
     const sel = $('gfb-scene');
     let d;
-    try { d = await apiFetchJson('/api/game-files/cutscenes?' + new URLSearchParams({ version: GF_TAB }).toString()); }
+    try { d = await apiFetchJson(apiUrl('/api/game-files/cutscenes?') + new URLSearchParams({ version: GF_TAB }).toString()); }
     catch (e) { d = { cutscenes: [] }; }
     if (GFB_AREAS_FOR !== key) return;
     GF_SCENES = (d.cutscenes || []).filter((c) => !c.follows);
@@ -4598,7 +4972,7 @@
     status.textContent = 'Making the model…';
     let buf;
     try {
-      const res = await fetch(url, { credentials: 'same-origin' });
+      const res = await apiFetch(url);
       if (!res.ok) {
         let msg = 'Couldn’t make it.';
         try { msg = (await res.json()).error || msg; } catch (e) { /* not JSON */ }
@@ -4607,7 +4981,8 @@
       buf = await res.arrayBuffer();
     } catch (e) {
       status.classList.add('err');
-      status.textContent = e instanceof TypeError ? 'Can’t reach the portal. Is the START_PORTAL window still open?' : e.message;
+      clientLog('fetch', (e && e.message) || String(e));
+      status.textContent = e instanceof TypeError ? cantReachPortal() : e.message;
       return;
     }
     try {
@@ -5022,7 +5397,7 @@
 
   async function gfShowBlenderApp() {
     let d;
-    try { d = await apiFetchJson('/api/game-files/blender-app'); } catch (e) { return; }
+    try { d = await apiFetchJson(apiUrl('/api/game-files/blender-app')); } catch (e) { return; }
     const p = $('gfb-app');
     p.textContent = d.found ? 'Your Blender: ' + d.path : 'Blender wasn’t found on this computer. Get it free from blender.org; if it’s installed somewhere unusual, Open in Blender asks where.';
   }
@@ -5030,11 +5405,12 @@
   /* Open in Blender: the portal makes the scene and starts your own Blender with it imported, saved as a
      .blend beside it. A downloaded .glb has to go in with File > Import > glTF 2.0. */
   async function gfOpenInBlender(target, status) {
+    if (!IS_LOCAL) { localOnlyToast(); return; }
     status.classList.remove('err');
     status.textContent = target.city ? 'Starting Blender with every area of the city. Bringing the whole city in takes Blender a few minutes.'
       : 'Making the scene and starting Blender…';
     let res;
-    try { res = await postJson('/api/game-files/open-in-blender', Object.assign({ version: GF_TAB }, target)); }
+    try { res = await postJson(apiUrl('/api/game-files/open-in-blender'), Object.assign({ version: GF_TAB }, target)); }
     catch (e) { res = { ok: false, error: e.message }; }
     if (res.ok) {
       status.textContent = res.reopened ? 'Blender is opening the city scene saved last time (' + res.saved + ').'
@@ -5053,7 +5429,7 @@
 
   function gfAskForBlender(after, retry) {
     gfAskForPath(after, 'Where is blender.exe?', 'C:\\Program Files\\Blender Foundation\\Blender 4.2\\blender.exe',
-      'Use this Blender', '/api/game-files/blender-path', () => { gfShowBlenderApp(); retry(); });
+      'Use this Blender', apiUrl('/api/game-files/blender-path'), () => { gfShowBlenderApp(); retry(); });
   }
 
   /* Asks where a program is when the portal can't find it, keeps the answer, then tries again. */
@@ -5098,8 +5474,9 @@
       st.textContent = 'Made into a video on this computer from your own copy of the game (kept for next time).';
     };
     const start = async () => {
+      if (!IS_LOCAL) { st.classList.add('err'); st.textContent = 'Movies need the local portal on the computer with the game.'; return; }
       let d;
-      try { d = await postJson('/api/game-files/movie', { version: version, path: path }); } catch (e) { d = { ok: false, error: e.message }; }
+      try { d = await postJson(apiUrl('/api/game-files/movie'), { version: version, path: path }); } catch (e) { d = { ok: false, error: e.message }; }
       if (d.state === 'done') { show(); return; }
       if (!d.ok) {
         st.classList.add('err');
@@ -5110,7 +5487,7 @@
           inst.addEventListener('click', () => gfInstallFfmpeg(st));
           box.appendChild(inst);
           gfAskForPath(st, 'Or, where is ffmpeg.exe?', 'C:\\ffmpeg\\bin\\ffmpeg.exe', 'Use this FFmpeg',
-            '/api/game-files/ffmpeg-path', start);
+            apiUrl('/api/game-files/ffmpeg-path'), start);
           const again = el('button', 'Try again', 'btn-sm');
           again.type = 'button';
           again.addEventListener('click', () => { box.querySelectorAll('.gf-where, button').forEach((n) => n.remove()); start(); });
@@ -5137,8 +5514,8 @@
     status.classList.remove('err');
     status.textContent = 'Making the .glb…';
     let res;
-    try { res = await fetch(url, { credentials: 'same-origin' }); }
-    catch (e) { status.classList.add('err'); status.textContent = 'Can’t reach the portal. Is the START_PORTAL window still open?'; return; }
+    try { res = await apiFetch(url); }
+    catch (e) { status.classList.add('err'); clientLog('fetch', (e && e.message) || String(e)); status.textContent = cantReachPortal(); return; }
     if (!res.ok) {
       let msg = 'Couldn’t make it.';
       try { msg = (await res.json()).error || msg; } catch (e) { /* not JSON */ }
@@ -5163,6 +5540,7 @@
     const row = el('div', undefined, 'gf-bl');
     const open = el('button', 'Open in Blender', 'btn-sm');
     open.type = 'button';
+    if (!IS_LOCAL) { open.disabled = true; open.title = 'Needs the local portal on the computer with the game files.'; }
     const dl = el('button', 'Download .glb', 'btn-sm');
     dl.type = 'button';
     const view = el('button', 'View here', 'btn-sm');
@@ -5204,7 +5582,7 @@
 
   async function pollGfCity() {
     let st;
-    try { st = await apiFetchJson('/api/game-files/blender'); } catch (e) { return; }
+    try { st = await apiFetchJson(apiUrl('/api/game-files/blender')); } catch (e) { return; }
     renderGfCity(st);
   }
 
@@ -5247,12 +5625,13 @@
   }
 
   async function startGfCity() {
+    if (!IS_LOCAL) { localOnlyToast(); return; }
     $('gfb-city').disabled = true;
     const want = gfCityChoice();
     const body = { version: GF_TAB, weather: want.weather };
     if (want.hour !== null) body.hour = want.hour;           // none: the sky as stored, as before
     let res;
-    try { res = await postJson('/api/game-files/blender', body); } catch (e) { res = { ok: false, error: e.message }; }
+    try { res = await postJson(apiUrl('/api/game-files/blender'), body); } catch (e) { res = { ok: false, error: e.message }; }
     if (!res.ok) {
       $('gfb-city').disabled = false;
       toast(res.error || 'Couldn’t start.', 'err');
@@ -5291,14 +5670,15 @@
 
   async function pollGfTextures() {
     let st;
-    try { st = await apiFetchJson('/api/game-files/textures'); } catch (e) { return; }
+    try { st = await apiFetchJson(apiUrl('/api/game-files/textures')); } catch (e) { return; }
     renderGfTextures(st);
   }
 
   async function startGfTextures() {
+    if (!IS_LOCAL) { localOnlyToast(); return; }
     $('gft-start').disabled = true;
     let res;
-    try { res = await postJson('/api/game-files/textures', {}); } catch (e) { res = { ok: false, error: e.message }; }
+    try { res = await postJson(apiUrl('/api/game-files/textures'), {}); } catch (e) { res = { ok: false, error: e.message }; }
     if (!res.ok) {
       $('gft-start').disabled = false;
       $('gft-status').classList.add('err');
@@ -5309,16 +5689,17 @@
   }
 
   async function stopGfTextures() {
-    try { await postJson('/api/game-files/textures-stop', {}); } catch (e) { /* the next look shows it */ }
+    try { await postJson(apiUrl('/api/game-files/textures-stop'), {}); } catch (e) { /* the next look shows it */ }
   }
 
   async function stopGfCity() {
-    try { await postJson('/api/game-files/blender-stop', {}); } catch (e) { /* the next poll shows it */ }
+    try { await postJson(apiUrl('/api/game-files/blender-stop'), {}); } catch (e) { /* the next poll shows it */ }
   }
 
   async function openGameFolder(which) {
+    if (!IS_LOCAL) { localOnlyToast(); return; }
     let res;
-    try { res = await postJson('/api/game-files/open', { folder: which || '' }); } catch (e) { res = { ok: false, error: e.message }; }
+    try { res = await postJson(apiUrl('/api/game-files/open'), { folder: which || '' }); } catch (e) { res = { ok: false, error: e.message }; }
     if (!res.ok) toast(res.error || 'Couldn’t open the folder.', 'err');
   }
 
@@ -5426,7 +5807,7 @@
     const params = new URLSearchParams({ version: GF_TAB, status: $('gf-status').value, kind: GF_KIND,
       q: $('gf-search').value, offset: String(GF_OFFSET), limit: '200' });
     let d;
-    try { d = await apiFetchJson('/api/game-files/list?' + params.toString()); } catch (e) { return; }
+    try { d = await apiFetchJson(apiUrl('/api/game-files/list?') + params.toString()); } catch (e) { return; }
     if (seq !== GF_LIST_SEQ) return;
     const list = $('gf-list');
     if (!more) { list.textContent = ''; GF_LAST_GROUP = ''; GF_SCENE = null; }
@@ -5458,6 +5839,7 @@
         b.type = 'button';
         b.setAttribute('aria-expanded', 'false');
         b.setAttribute('aria-label', words[1] + f.path);
+        if (!IS_LOCAL && look === 'movie') { b.disabled = true; b.title = 'Movies need the local portal on the computer with the game.'; }
         b.addEventListener('click', () => gfTogglePreview(row, b, look, GF_TAB, f.path));
         act.appendChild(b);
       }
@@ -5546,12 +5928,12 @@
   const GF_MOVIE_EXTS = ['.bik', '.rmv', '.pss', '.xmv', '.wmv', '.mpg', '.mpeg', '.avi', '.mp4', '.webm'];
 
   function gfFileUrl(what, version, path, extra) {
-    return '/api/game-files/' + what + '?' + new URLSearchParams(Object.assign({ version: version, path: path }, extra || {})).toString();
+    return apiUrl('/api/game-files/' + what) + '?' + new URLSearchParams(Object.assign({ version: version, path: path }, extra || {})).toString();
   }
 
   async function gfErrorText(url) {
     try {
-      const res = await fetch(url, { credentials: 'same-origin' });
+      const res = await apiFetch(url);
       if (res.ok) return '';            // the file is fine: the browser can't play its format (Xbox WMA)
       const d = await res.json();
       return d.error || 'This file can\'t be previewed.';
@@ -5559,6 +5941,7 @@
   }
 
   function gfTogglePreview(row, btn, look, version, path) {
+    if (!IS_LOCAL && look === 'movie') { toast('Movies need the local portal on the computer with the game.', 'warn'); return; }
     const next = row.nextElementSibling;
     if (next && next.classList.contains('gf-prev')) {
       next.querySelectorAll('audio, video').forEach((a) => a.pause());
@@ -5705,7 +6088,7 @@
     note.textContent = kind === 'scripts' ? 'Preparing… turning the scripts into text can take a minute.' : 'Preparing…';
     buttons.forEach((b) => { b.disabled = true; });
     try {
-      const res = await fetch('/download/' + kind + '?' + params.toString(), { credentials: 'same-origin' });
+      const res = await apiFetch(apiUrl('/download/' + kind) + '?' + params.toString());
       if (!res.ok) {
         let msg = '';
         try { msg = (await res.json()).error || ''; } catch (e) { /* not JSON */ }
@@ -5813,7 +6196,7 @@
     if (!t) return;
     if (!session.user) { setStatus('Sign in to describe a function.', 'err'); return; }
     try {
-      const d = await postJson('/api/describe', Object.assign({ id: t.id, what: $('wb-what').value }, creds()));
+      const d = await postJson(apiUrl('/api/describe'), Object.assign({ id: t.id, what: $('wb-what').value }, creds()));
       if (!d.ok) throw new Error(d.error || 'not saved');
       delete WHAT_DRAFTS[t.id];
       Object.assign(t, { what: d.task.what || '', what_by: d.task.what_by || '' });
@@ -5857,7 +6240,7 @@
   }
 
   async function saveFunctionName(t, name, why, quiet) {
-    const r = await postJson('/api/name', Object.assign({ id: t.id, name: name, why: why }, creds()));
+    const r = await postJson(apiUrl('/api/name'), Object.assign({ id: t.id, name: name, why: why }, creds()));
     if (!r || !r.ok) {
       if (!quiet) setStatus((r && r.error) || 'Could not save the name.', 'err');
       return false;
@@ -5895,7 +6278,7 @@
     btn.disabled = true;
     btn.textContent = maint ? 'Sending to GitHub…' : 'Preparing your file…';
     try {
-      const data = await postJson('/api/submit', creds());
+      const data = await postJson(apiUrl('/api/submit'), creds());
       if (data.pending !== undefined) { STATE.pending = data.pending; updateSubmitUI(); }
       if (!data.ok) {
         showDialog('Not sent yet', [data.error || 'Something went wrong. Your matches are still saved on this computer.']);
@@ -5943,14 +6326,14 @@
       return;
     }
     try {
-      const start = await postJson('/api/import-submission', Object.assign({ bundle: bundle }, creds()));
+      const start = await postJson(apiUrl('/api/import-submission'), Object.assign({ bundle: bundle }, creds()));
       if (!start.ok) { showDialog('Could not import', [start.error || 'Import failed.']); return; }
       const who = String(bundle.submitted_by || 'a contributor');
       showDialog('Checking the submission', ['Compiling ' + fmtInt(start.total) + ' functions from ' + who + '…'], [{ label: 'Hide', keepOpen: false }]);
       let st;
       for (;;) {
         await new Promise((r) => setTimeout(r, 1200));
-        st = await apiFetchJson('/api/import-status');
+        st = await apiFetchJson(apiUrl('/api/import-status'));
         const body = $('sd-body');
         if (st.running && body && $('submit-dialog').open) {
           body.firstChild.textContent = 'Checked ' + fmtInt(st.done) + ' of ' + fmtInt(st.total) + ' functions from ' + who +
@@ -6005,7 +6388,7 @@
     mTitle.textContent = 'Parsing ' + file.name + '...';
     try {
       const bytes = new Uint8Array(await file.arrayBuffer());
-      const data = await postJson('/api/upload-script', { filename: file.name, hex_data: bytesToHex(bytes) });
+      const data = await postJson(apiUrl('/api/upload-script'), { filename: file.name, hex_data: bytesToHex(bytes) });
       if (!data.ok) { mTitle.textContent = data.error || 'Parsing failed.'; return; }
       applyScriptList(data);
       if (data.selected) {
@@ -6046,7 +6429,7 @@
   async function loadVerifiedScripts() {
     const mySeq = ++scriptsLoadSeq;
     try {
-      const data = await apiFetchJson('/api/scripts');
+      const data = await apiFetchJson(apiUrl('/api/scripts'));
       if (mySeq !== scriptsLoadSeq) return true;
       if (data.ok && Array.isArray(data.files)) {
         applyScriptList(data);
@@ -6137,7 +6520,7 @@
     const mySeq = ++scriptDetailSeq;
     $('script-meta-title').textContent = 'Reading ' + path + '...';
     try {
-      const data = await apiFetchJson('/api/script?path=' + encodeURIComponent(path));
+      const data = await apiFetchJson(apiUrl('/api/script?path=') + encodeURIComponent(path));
       if (mySeq !== scriptDetailSeq) return;
       showScriptDetail(data.ok ? data : null, data.ok ? '' : (data.error || 'Could not read ' + path));
     } catch (e) {
@@ -6178,7 +6561,7 @@
   async function loadFullSource(name) {
     const mySeq = ++sourceLoadSeq;
     try {
-      const data = await apiFetchJson('/api/source?name=' + encodeURIComponent(name));
+      const data = await apiFetchJson(apiUrl('/api/source?name=') + encodeURIComponent(name));
       if (data.ok && typeof data.content === 'string') {
         FULL_SOURCES[name] = data.content;
         if (mySeq === sourceLoadSeq && name === selectedFile && isViewActive('sources')) renderSources();
@@ -6383,6 +6766,8 @@
 
   async function loadState() {
     bootStart();
+    applyRemoteMode();
+    applyModeLabels();
     wireEditor();
     loadSession();
     loadAiSettings();
@@ -6394,7 +6779,7 @@
     bootStep('state', 'active');
     let online = false;
     try {
-      const s = await apiFetchJson('/api/state');
+      const s = await apiFetchJson(apiUrl('/api/state'));
       STATE = Object.assign({ progress: {}, leaderboard: {}, audit_log: [], sources: {}, tier_counts: {} }, s || {});
       setServerStatus('online');
       updateHeader(STATE.progress);
@@ -6410,8 +6795,9 @@
     } catch (e) {
       setServerStatus('offline');
       console.error('State load error:', e);
-      bootStep('state', 'fail', 'no answer');
-      bootHint('Can\'t reach the portal. Make sure the START_PORTAL window is still open, then try again.', true);
+      clientLog('state', (e && e.message) || String(e));
+      bootHint(cantReachPortal() + ' Then try again.', true);
+      sendClientLog();
       bootShowActions(true);
     }
 
@@ -6456,6 +6842,28 @@
       <button type="button" class="btn-sm" id="viewer-close" onclick="closeViewer()">Close</button>
     </div>
     <canvas id="viewer-canvas" tabindex="0" aria-label="3D view of the model"></canvas>
+  </div>
+  <div id="token-modal" class="token-modal-backdrop" hidden>
+    <div class="token-modal" role="dialog" aria-modal="true" aria-labelledby="token-modal-title">
+      <h2 id="token-modal-title" class="card-title lg">Take your API key</h2>
+      <p class="token-modal-lede">Name + PIN is the old sign-in. This key is the new one — scripts and new setups use it instead.</p>
+      <div id="token-modal-start">
+        <div class="token-modal-actions">
+          <button type="button" class="btn primary" id="token-modal-get" onclick="requestApiToken()">Get API key</button>
+          <button type="button" class="btn" onclick="closeTokenModal()">Later</button>
+        </div>
+        <p class="hint-small" id="token-modal-err" role="alert"></p>
+      </div>
+      <div id="token-modal-show" hidden>
+        <p class="hint-small">Copy it now — the portal never shows it again.</p>
+        <p class="token-once"><code id="token-once-value"></code></p>
+        <div class="token-modal-actions">
+          <button type="button" class="btn primary" onclick="copyApiToken()">Copy</button>
+          <button type="button" class="btn" onclick="closeTokenModal()">Done</button>
+        </div>
+        <p class="token-warn">Lost it? It's gone — get a new one the same way.</p>
+      </div>
+    </div>
   </div>
 </body>
 </html>

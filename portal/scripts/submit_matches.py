@@ -62,8 +62,11 @@ def task_id(fields: Dict[str, str]) -> Optional[str]:
 
 
 def call(base: str, path: str, body: Optional[dict] = None) -> dict:
-    req = urllib.request.Request(base + path, data=json.dumps(body).encode() if body is not None else None,
-                                 headers={"Content-Type": "application/json"} if body is not None else {})
+    req = urllib.request.Request(
+        base + path,
+        data=json.dumps(body).encode() if body is not None else None,
+        headers={"Content-Type": "application/json"} if body is not None else {},
+    )
     try:
         with urllib.request.urlopen(req, timeout=300) as r:
             return json.loads(r.read().decode("utf-8", "replace"))
@@ -100,9 +103,11 @@ def submit(base: str, user: str, pin: str, path: Path) -> Tuple[bool, str]:
         return False, "no '// bin:' and '// va:' lines at the top"
     task = call(base, "/api/task?id=" + tid)
     if not task.get("task"):
-        return False, (f"the portal doesn't know {tid}: {task.get('error', 'no such function')} If it is a "
-                       "newly listed function, close the portal, run python portal/tools/queue_builder.py and "
-                       "start the portal again.")
+        return False, (
+            f"the portal doesn't know {tid}: {task.get('error', 'no such function')} If it is a "
+            "newly listed function, close the portal, run python portal/tools/queue_builder.py and "
+            "start the portal again."
+        )
     if task["task"].get("status") == "VERIFIED":
         return True, "already verified"
     claim = call(base, "/api/claim", {"user": user, "pin": pin, "id": tid})
@@ -110,16 +115,29 @@ def submit(base: str, user: str, pin: str, path: Path) -> Tuple[bool, str]:
         if recorded_meanwhile(base, tid):
             return True, "already verified (as a look-alike of one sent just before)"
         return False, "couldn't claim it: " + str(claim.get("error"))
-    res = call(base, "/api/verify", {"user": user, "pin": pin, "id": tid, "cpp_code": code,
-                                     "tool_used": fields.get("tool", "")[:120], "what": fields.get("what", "")[:160],
-                                     "what_how": fields.get("how", ""), "batch": True,
-                                     **verify_options(text)})
+    res = call(
+        base,
+        "/api/verify?sync=1",
+        {
+            "user": user,
+            "pin": pin,
+            "id": tid,
+            "cpp_code": code,
+            "tool_used": fields.get("tool", "")[:120],
+            "what": fields.get("what", "")[:160],
+            "what_how": fields.get("how", ""),
+            "batch": True,
+            **verify_options(text),
+        },
+    )
     if res.get("verified"):
         return True, f"verified, {res.get('total_bytes')} bytes"
     if recorded_meanwhile(base, tid):
         return True, "already verified (as a look-alike of one sent just before)"
     call(base, "/api/cancel", {"user": user, "pin": pin, "id": tid, "cpp_code": code})
-    return False, res.get("error") or res.get("compiler_error") or f"not a match: {res.get('matched_bytes')} of {res.get('total_bytes')} bytes"
+    return False, res.get("error") or res.get(
+        "compiler_error"
+    ) or f"not a match: {res.get('matched_bytes')} of {res.get('total_bytes')} bytes"
 
 
 def recorded_meanwhile(base: str, tid: str) -> bool:
@@ -138,7 +156,11 @@ def queued_here(queue: Path = QUEUE) -> set:
         tasks = json.loads(queue.read_text(encoding="utf-8"))
     except (OSError, ValueError):
         return set()
-    return {t["id"] for t in tasks if isinstance(t, dict) and t.get("id")} if isinstance(tasks, list) else set()
+    return (
+        {t["id"] for t in tasks if isinstance(t, dict) and t.get("id")}
+        if isinstance(tasks, list)
+        else set()
+    )
 
 
 def another_portal(base: str, files, here: set, root: Path = ROOT) -> Optional[str]:
@@ -153,18 +175,26 @@ def another_portal(base: str, files, here: set, root: Path = ROOT) -> Optional[s
         if call(base, "/api/task?id=" + tid).get("task"):
             return None
         total = call(base, "/api/queue?limit=1").get("total")
-        empty = " It has no functions at all: it runs from a copy of the project without the game files." if total == 0 else ""
-        return (f"The portal answering at {base} is not this folder's: it doesn't know {tid}, which this folder's "
-                f"work queue has.{empty}\n"
-                "It was started from another copy of the project, or before the work queue was last rebuilt.\n"
-                f"Close every portal window, then start the one in this folder: {root / 'START_PORTAL.bat'}\n"
-                "Nothing was sent; the files are still in " + str(files[0].parent))
+        empty = (
+            " It has no functions at all: it runs from a copy of the project without the game files."
+            if total == 0
+            else ""
+        )
+        return (
+            f"The portal answering at {base} is not this folder's: it doesn't know {tid}, which this folder's "
+            f"work queue has.{empty}\n"
+            "It was started from another copy of the project, or before the work queue was last rebuilt.\n"
+            f"Close every portal window, then start the one in this folder: {root / 'START_PORTAL.bat'}\n"
+            "Nothing was sent; the files are still in " + str(files[0].parent)
+        )
     return None
 
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
-    ap.add_argument("--portal", default="http://127.0.0.1:8085", help="where your portal is running")
+    ap.add_argument(
+        "--portal", default="http://127.0.0.1:8085", help="where your portal is running"
+    )
     ap.add_argument("--folder", default=str(FOLDER))
     args = ap.parse_args()
     files = sorted(Path(args.folder).glob("*.cpp"))
@@ -174,7 +204,11 @@ def main() -> int:
     try:
         call(args.portal, "/api/queue?limit=10")
     except OSError:
-        print("The portal isn't answering at", args.portal, "- start it (START_PORTAL.bat) and try again.")
+        print(
+            "The portal isn't answering at",
+            args.portal,
+            "- start it (START_PORTAL.bat) and try again.",
+        )
         return 1
     wrong = another_portal(args.portal, files, queued_here())
     if wrong:
@@ -190,7 +224,9 @@ def main() -> int:
             path.unlink()
         else:
             failed += 1
-    print(f"{len(files) - failed} of {len(files)} recorded. Wait half a minute (the portal writes its lists a moment after the last match), then commit reports/ and reconstructed_src/ as the portal left them.")
+    print(
+        f"{len(files) - failed} of {len(files)} recorded. Wait half a minute (the portal writes its lists a moment after the last match), then commit reports/ and reconstructed_src/ as the portal left them."
+    )
     return 1 if failed else 0
 
 

@@ -1,0 +1,12 @@
+# sqlite-backup.service — разовый прогон бэкапа (дергает таймер каждый час).
+[Unit]
+Description=Scarface coordinator SQLite hourly backup
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=root
+# Переменные бэкапа — из того же env координатора (BACKUP_*), секретов там нет.
+EnvironmentFile=-/etc/scarface/coordinator.env
+ExecStart=/usr/local/sbin/scarface-sqlite-backup.sh

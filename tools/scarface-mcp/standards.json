@@ -1,0 +1,155 @@
+{
+	"compiler": {
+		"builds": ["13.10.3052", "13.10.3077"],
+		"default_flags_pc": "/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4",
+		"default_flags_xb": "/O2 /Ot /Oy /G6 /Gd /GR /Zp4",
+		"name": "MSVC 7.1 (Visual C++ Toolkit 2003)"
+	},
+	"notes": "Local pre-verify gate. REFUSE blocks verify; FLAG warns and still verifies. The portal verdict is final.",
+	"rules": [
+		{
+			"check": {
+				"kind": "token_scan",
+				"patterns": [
+					"__asm",
+					"_asm",
+					"_emit",
+					"__declspec(naked)",
+					"__declspec(allocate)",
+					"__declspec(code_seg)",
+					"#pragma code_seg",
+					"#pragma data_seg",
+					"#pragma const_seg",
+					"#pragma bss_seg",
+					"#pragma section",
+					"#pragma alloc_text",
+					"#pragma init_seg",
+					"#pragma comment",
+					"#import",
+					"#using",
+					"__pragma",
+					"_Pragma"
+				]
+			},
+			"fix": "Remove the construct. Keep plain C++. The only allowed breakpoint is `__asm { int 3 }` exactly as the game report macro emits it.",
+			"gate": "REFUSE",
+			"id": "Q1",
+			"title": "Plain C++ only",
+			"why": "The verifier accepts plain C++ only. Inline assembly, naked functions, byte emission, section placement and linker directives never verify."
+		},
+		{
+			"check": {
+				"kind": "address_scan",
+				"image_ranges": [
+					"0x00400000-0x00800000 (PC)",
+					"0x00010000-0x00340000 (Xbox)"
+				],
+				"patterns": ["0x00[0-9A-Fa-f]{6}", "0x004[0-9A-Fa-f]{5}"]
+			},
+			"fix": "Name the address: `extern \"C\" char DAT_00439DA4;` then `&DAT_00439DA4`. For calls use `sub_XXXXXXXX` or a name from reports/names.json.",
+			"gate": "REFUSE",
+			"id": "Q2",
+			"title": "No hard-coded image addresses",
+			"why": "A number that is an address inside the original image must be a named extern so relocations are checked. Bare numbers block VERIFIED even when bytes match."
+		},
+		{
+			"check": {
+				"kind": "include_scan",
+				"patterns": ["#define _DLL", "__declspec(dllimport)", "extern \"C\""]
+			},
+			"fix": "Put `#define _DLL` before the CRT header (`<stdio.h>`, `<string.h>`, `<math.h>`); the 6-byte `call [slot]` import is then checked by name. Hand-written dllimport prototypes are second best.",
+			"gate": "FLAG",
+			"id": "Q3",
+			"title": "CRT import shape (PC)",
+			"why": "The PC game imports the CRT. Without _DLL the same code is one byte short per CRT call and reads as other code."
+		},
+		{
+			"check": { "kind": "frame_scan", "patterns": ["fs:[0]", "extern \"C\""] },
+			"fix": "Declare callees with C++ linkage (`void __cdecl sub_00480C30(int,int);`). Keep `extern \"C\"` only for code that truly cannot throw. Never hand-write the frame.",
+			"gate": "FLAG",
+			"id": "Q4",
+			"title": "Exception frame parity (PC /EHsc)",
+			"why": "Under /EHsc a throwing call needs `push -1; push handler; mov eax,fs:[0]`. An `extern \"C\"` callee means cannot-throw, so the frame disappears."
+		},
+		{
+			"check": {
+				"kind": "flags_hint",
+				"patterns": [
+					"/G6",
+					"/G7",
+					"/arch:SSE",
+					"/TC",
+					"/O2 /Ot /Oy",
+					"/GR",
+					"/Zp4"
+				]
+			},
+			"fix": "Try the function flags first. PC: /G6 then /G7. Xbox with xmm/cmov/fcomi: add /arch:SSE. Published C libraries: /TC. Record the matching row.",
+			"gate": "FLAG",
+			"id": "Q5",
+			"title": "Flags match the unit",
+			"why": "Wrong flags give near-miss bytes: /G7 uses `inc` vs `add`, padding differs; SSE code needs /arch:SSE; C libraries need /TC."
+		},
+		{
+			"check": {
+				"kind": "cleanup_scan",
+				"patterns": ["pop ecx", "add esp, 4"]
+			},
+			"fix": "`return f(x);` cleans with `add esp,4`; `f(x);` with `pop ecx`. Match the return type (void vs value) to the bytes.",
+			"gate": "FLAG",
+			"id": "Q6",
+			"title": "Call cleanup and return shape",
+			"why": "After a call with one pushed argument /O2 emits `pop ecx` for void and `add esp,4` when the call result is returned. The two spellings are different functions."
+		},
+		{
+			"check": {
+				"kind": "vtable_scan",
+				"patterns": ["??_G", "W3AEXXZ", "vfunc_"]
+			},
+			"fix": "Declare enough virtual slots in order; use the scalar deleting destructor (`??_G`) shape; model two-base overrides with real bases so the compiler writes the adjustor thunk itself.",
+			"gate": "FLAG",
+			"id": "Q7",
+			"title": "Vtable slots and destructor shape",
+			"why": "A wrong slot count shifts every call. Deleting destructors and adjustor thunks have exact shapes the compiler must emit."
+		},
+		{
+			"check": {
+				"kind": "float_scan",
+				"patterns": ["sqrt(", "sqrtf(", "fstp", "movss", "__ftol"]
+			},
+			"fix": "Use double `sqrt/sin/cos/atan2` (not `sqrtf`) next to SSE code; under /arch:SSE float moves are `movss`, x87 stays for doubles. `(int)f` on Xbox goes through `_ftol`.",
+			"gate": "FLAG",
+			"id": "Q8",
+			"title": "Float discipline (x87 vs SSE)",
+			"why": "The console has no SSE doubles: sqrt stays x87 (`fsqrt`), never `sqrtss`. A called float result arrives in ST0 and reaches xmm via the stack."
+		},
+		{
+			"check": {
+				"kind": "width_scan",
+				"patterns": ["bool", ": 1", "(m >>", "& 1"]
+			},
+			"fix": "Prefer real types and bitfield members over casts: field width decides `mov byte ptr` vs `mov dword ptr`. One-bit flags are `bool` bitfields.",
+			"gate": "FLAG",
+			"id": "Q9",
+			"title": "Type widths and bitfields",
+			"why": "Field types decide instruction widths. `(m>>6)&1` on a whole byte differs from a one-bit bitfield member returned as bool."
+		},
+		{
+			"check": {
+				"kind": "hygiene_scan",
+				"patterns": ["A-Z, 0-9, plain English"]
+			},
+			"fix": "Write hypothesis and notes in plain English, 1-2 lines for what the function does. Remove non-English text and local paths before verify.",
+			"gate": "REFUSE",
+			"id": "Q10",
+			"title": "Submission hygiene (English only)",
+			"why": "Portal-facing text is plain English. Non-English text or local paths in hypothesis/notes block submission."
+		}
+	],
+	"schema": "scarface_standards_v1",
+	"targets": {
+		"pc": { "image_base": "0x00400000", "text": "0x006DDC00-0x0072EADC" },
+		"xb": { "image_base": "0x00010000", "text": "0x00011000-0x0032947C" }
+	},
+	"version": "1.0.0"
+}

@@ -63,6 +63,13 @@ if not defined SCARFACE_PORT set "SCARFACE_PORT=8085"
 echo  Starting the portal. Your browser will open http://localhost:%SCARFACE_PORT%
 echo  The first start takes a few minutes while it unpacks your files and lists every function.
 echo  Keep this window open while you work; close it to stop the portal.
+echo  Split instead: START_SERVER.bat (server only) + START_UI.bat (client page).
 echo.
-"portal\.venv\Scripts\python.exe" portal\decomp_portal_server.py
+if /i "%SCARFACE_LEGACY%"=="1" (
+  echo  Backend: legacy stdlib server ^(SCARFACE_LEGACY=1; unset it to return to Flask^).
+  "portal\.venv\Scripts\python.exe" portal\decomp_portal_server.py
+) else (
+  echo  Backend: Flask + waitress ^(default; set SCARFACE_LEGACY=1 for the legacy stdlib server^).
+  "portal\.venv\Scripts\python.exe" portal\flask_server.py
+)
 pause

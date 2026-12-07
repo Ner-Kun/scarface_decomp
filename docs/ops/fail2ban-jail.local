@@ -1,0 +1,18 @@
+# fail2ban jail'ы координатора -> /etc/fail2ban/jail.d/scarface.local
+# Портал свой антибрут PIN уже имеет (8 ошибок/10 мин на handle) — это рубеж прокси/сети.
+
+[sshd]
+enabled = true
+port = ssh
+maxretry = 5
+findtime = 10m
+bantime = 1h
+
+[nginx-limit-req]
+enabled = true
+port = http,https
+filter = nginx-limit-req
+logpath = /var/log/nginx/*error.log
+maxretry = 10
+findtime = 1m
+bantime = 10m

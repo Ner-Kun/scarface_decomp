@@ -1,0 +1,64 @@
+# Caddy — основной прокси координатора (авто-HTTPS).
+# Поставить {$DOMAIN} и {$EMAIL}. Портал слушает только 127.0.0.1:8085.
+{
+	email {$EMAIL}
+	# admin API только на loopback (дефолт), наружу не выставлять
+}
+
+{$DOMAIN} {
+	encode gzip
+
+	# Безопасность: HSTS staged — начать с 300, поднять до 15552000
+	# только когда HTTPS стабилен (см. aegis-tls-proxy V4).
+	header {
+		Strict-Transport-Security "max-age=300"
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "DENY"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		Permissions-Policy "camera=(), microphone=(), geolocation=()"
+		-Server
+	}
+
+	# Тело до 48 МБ принимает портал (MAX_BODY) — держим запас 50 МБ.
+	request_body {
+		max_size 50MB
+	}
+
+	# --- Rate-limit: нужен плагин, в stock-Caddy его нет ---
+	# Собрать: xcaddy build --with github.com/mholt/caddy-ratelimit
+	# и раскомментировать блок ниже (10 rps на /api, burst 20):
+	#
+	# handle /api/* {
+	# 	rate_limit {
+	# 		zone api_rl {
+	# 			key    {remote_host}
+	# 			window 1s
+	# 			max_events 10
+	# 		}
+	# 	}
+	# 	reverse_proxy 127.0.0.1:8085
+	# }
+
+	handle {
+		reverse_proxy 127.0.0.1:8085 {
+			# Прокси→апстрим — loopback, plaintext допустим (CWE-319 не применим).
+			# Заголовки доверия: Caddy ставит X-Forwarded-For/Proto сам.
+			header_up Host {host}
+			header_up X-Forwarded-Proto {scheme}
+			# Бэкенд-баннеры наружу не отдавать:
+			header_down -Server
+			header_down -X-Powered-By
+		}
+	}
+
+	log {
+		output file /var/log/caddy/scarface-access.log
+		format filter {
+			wrap console
+			fields {
+				request>headers>Cookie redact
+				request>headers>Authorization redact
+			}
+		}
+	}
+}

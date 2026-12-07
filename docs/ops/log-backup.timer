@@ -1,0 +1,11 @@
+# log-backup.timer — раз в сутки, с догоном после простоя VPS.
+[Unit]
+Description=Scarface portal log rotations backup timer
+
+[Timer]
+OnCalendar=daily
+Persistent=true
+RandomizedDelaySec=900
+
+[Install]
+WantedBy=timers.target
