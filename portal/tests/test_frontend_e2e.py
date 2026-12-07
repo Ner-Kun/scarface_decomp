@@ -1854,3 +1854,14 @@ def test_the_buttons_that_work_through_a_list_sit_with_the_list(page):
     assert page.evaluate("!!document.querySelector('.run-many #btn-autopilot') && !!document.querySelector('.run-many #btn-easy')"
                          " && !!document.querySelector('.run-many #btn-names-batch')")
     assert page.evaluate("!document.querySelector('.step-bar #btn-autopilot')")
+
+
+def test_batch_run_is_in_the_step_bar_too(page):
+    """The step bar has its own Batch Run, the same as the list's: both show the same state."""
+    sign_in(page)
+    assert page.inner_text("#btn-step-batch") == "Batch Run" == page.inner_text("#btn-autopilot")
+    page.evaluate("() => { isBusy = true; syncWorkflowButtons(); }")
+    assert page.is_disabled("#btn-step-batch") and page.is_disabled("#btn-autopilot")
+    page.evaluate("() => { isBusy = false; autopilotRunning = true; syncWorkflowButtons(); }")
+    assert page.inner_text("#btn-step-batch") == "Stop Batch" and not page.is_disabled("#btn-step-batch")
+    page.evaluate("() => { autopilotRunning = false; syncWorkflowButtons(); }")
