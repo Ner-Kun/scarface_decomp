@@ -778,3 +778,13 @@ def test_a_twin_of_another_class_starts_with_this_functions_class():
     new, head = S.own_class(t, m, "class NISResourceLoaderAction {};\n", "")
     assert new == "class SimpleFrameController {};\n" and "fix the namespace" in head
     assert S.own_class(t, t, "x", "") == ("x", "")
+
+
+def test_batch_runs_skip_functions_held_on_the_shared_claim_list(monkeypatch):
+    import decomp_portal_server as S
+    t = {"id": "pc_00401000", "status": "UNCLAIMED", "claimed_by": "", "claim_expires_at": 0}
+    monkeypatch.setattr(S.CLAIMS, "holder", lambda i: ("Bob", 600) if i == "pc_00401000" else None)
+    assert S._held_by_someone_else(t, "Alice")
+    assert not S._held_by_someone_else(t, "Bob")                    # your own claim from another computer
+    monkeypatch.setattr(S.CLAIMS, "holder", lambda i: None)
+    assert not S._held_by_someone_else(t, "Alice")
