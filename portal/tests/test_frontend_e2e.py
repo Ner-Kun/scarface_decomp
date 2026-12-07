@@ -1729,9 +1729,8 @@ def test_a_script_error_on_the_page_is_reported_the_same_way(page):
 
 
 def test_ai_run_starts_from_a_matched_twins_code(page):
-    """A PC function that opened with its matched Xbox version's code: Auto-Decompile compiles that code and
-    starts the AI from it; the local synthesizer, whose guess could share more bytes at the start while being
-    far from the real code, doesn't replace it."""
+    """A PC function that opened with its matched Xbox version's code: Auto-Decompile compiles that code, then
+    the code written from this function's own bytes. On a tie the AI starts from the Xbox code."""
     sign_in(page)
     twin = "// from the Xbox version\nint twin() { return 7; }"
     page.evaluate("(code) => { currentTask.starter_kind = 'counterpart'; currentTask.best_matched_bytes = 0;"
@@ -1755,9 +1754,40 @@ def test_ai_run_starts_from_a_matched_twins_code(page):
     page.fill("#ai-key", "test-key")
     page.click("#btn-step2-ai")
     page.wait_for_function("document.getElementById('verify-status').textContent.includes('The AI stopped')", timeout=30000)
-    assert synth == [] and compiled and compiled[0].strip() == twin.strip()
+    assert synth == [1] and compiled and compiled[0].strip() == twin.strip() and len(compiled) == 2
     assert "matched Xbox version of this function" in prompts[0] and "int twin() { return 7; }" in prompts[0]
+    assert "FOR REFERENCE ONLY" not in prompts[0]                       # it is the starting code already
     assert "int twin() { return 7; }" in page.input_value("#wb-editor")
+
+
+def test_an_xbox_version_is_a_reference_when_this_functions_own_code_does_better(page):
+    """When the code written from the PC function's own bytes matches more, the AI starts from that, and the
+    Xbox version's code is in the prompt as a reference."""
+    sign_in(page)
+    twin = "// from the Xbox version\nint twin() { return 7; }"
+    page.evaluate("(code) => { currentTask.starter_kind = 'counterpart'; currentTask.best_matched_bytes = 0;"
+                  " editorEl().value = code; }", twin)
+    prompts = []
+
+    def ai(route):
+        prompts.append(json.loads(route.request.post_data)["prompt"])
+        route.fulfill(json={"ok": True, "reply": "GIVE UP: done.", "used_model": "m"})
+
+    def verify(route):
+        code = json.loads(route.request.post_data)["cpp_code"]
+        n = 9 if "synth" in code else 3
+        route.fulfill(json={"ok": True, "is_exact": False, "matched_bytes": n, "total_bytes": 12, "match_percent": n * 8,
+                            "diff_details": [{"idx": 11, "status": "diff", "target": "C3", "compiled": "90"}],
+                            "compiled_hex": "90"})
+
+    page.route("**/api/fast-synthesize", lambda r: r.fulfill(json={"ok": True, "cpp_code": "int synth() { }"}))
+    page.route("**/api/ai-proxy", ai)
+    page.route("**/api/verify", verify)
+    page.fill("#ai-key", "test-key")
+    page.click("#btn-step2-ai")
+    page.wait_for_function("document.getElementById('verify-status').textContent.includes('The AI stopped')", timeout=30000)
+    assert "Current best C++ (9/" in prompts[0] and "int synth() { }" in prompts[0]
+    assert "FOR REFERENCE ONLY" in prompts[0] and "int twin() { return 7; }" in prompts[0]
 
 
 def test_a_tip_for_the_ai_goes_into_its_prompt_for_that_function(page):
