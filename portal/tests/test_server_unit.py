@@ -805,3 +805,33 @@ def test_stand_ins_dressed_up_as_names_still_count():
         assert R.grade(c)["stand_ins"], c
     for c in ("char m_pad04[0x1C];", "float m_Pos2D;", "int m_Matrix44;", "int m_slotCount;", "int m_Health;"):
         assert not R.grade(c)["stand_ins"], c
+
+
+def test_a_name_one_letter_off_a_contributors_asks_did_you_mean(S, monkeypatch, tmp_path):
+    monkeypatch.setattr(S, "AUTH_JSON", tmp_path / "contributor_tokens.json")
+    monkeypatch.setattr(S, "LEGACY_AUTH_JSON", tmp_path / "none.json")
+    monkeypatch.setattr(S, "known_contributors", lambda: {"RRutherrfordd (Founder)", "NoahBPeterson", "Sam"})
+    assert S.similar_contributor("RRutherrford (Founder)") == "RRutherrfordd (Founder)"
+    assert S.similar_contributor("NoahBPetersen") == "NoahBPeterson"
+    assert S.similar_contributor("Sam2") == ""                          # short names are left alone
+    assert S.similar_contributor("Completely New") == ""
+    ok, why = S.authenticate("RRutherrford (Founder)", "pin-12345678")
+    assert not ok and "did you mean 'RRutherrfordd (Founder)'" in why
+    assert S.authenticate("RRutherrford (Founder)", "pin-12345678", confirm_new=True)[0]
+    assert S.authenticate("Completely New", "pin-12345678")[0]
+
+
+def test_the_protection_removed_copy_under_the_official_name_is_explained(tmp_path, monkeypatch):
+    """A download often holds the protection-removed copy named Scarface.exe: the portal says what it is and what
+    is still needed (the official US 1.00.2 patch) instead of only "not accepted", and renames nothing itself."""
+    import game_files as GF
+    exe = tmp_path / "Scarface.exe"
+    exe.write_bytes(b"MZ" + b"\0" * 64)
+    monkeypatch.setattr(GF, "is_unprotected_copy", lambda p: str(p).endswith("Scarface.exe"))
+    why = GF.refusal(exe)
+    assert "copy protection removed" in why and "official US 1.00.2 patch" in why and "Scarface_unprotected.exe" in why
+    lines = []
+    GF._report({n: ("different" if n == "Scarface.exe" else "ok") for n in GF.EXPECTED}, tmp_path, None, None, lines.append)
+    text = "\n".join(lines)
+    assert "NOT USED on its own" in text and "another region's patch won't do" in text
+    assert exe.exists() and not (tmp_path / "Scarface_unprotected.exe").exists()

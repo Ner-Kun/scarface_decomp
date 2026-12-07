@@ -2401,6 +2401,15 @@
       let serverChecked = true;
       try {
         data = await postJson('/api/login', { user: user, pin: pin });
+        if (data && !data.ok && data.similar) {
+          // A new name one or two letters off someone's: most likely a typo.
+          if (window.confirm('Nobody is called "' + user + '" yet, but "' + data.similar + '" is.\n\n' +
+              'OK: sign in as ' + data.similar + '\nCancel: start the new name "' + user + '"')) {
+            $('contrib-name').value = data.similar;
+            return signInContributor();
+          }
+          data = await postJson('/api/login', { user: user, pin: pin, confirm_new: true });
+        }
       } catch (e) {
         if (e.status !== 404) throw e;
         // Older servers have no /api/login; they check the handle + PIN on every claim/verify/cancel instead.
