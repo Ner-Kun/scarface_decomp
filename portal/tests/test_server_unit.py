@@ -395,7 +395,7 @@ def test_the_setup_checklist_says_what_is_missing_and_how_to_fix_it(S, monkeypat
     monkeypatch.setattr(S.MOVIES, "find_ffmpeg", lambda d: None)
     monkeypatch.setattr(S.BX, "find_blender", lambda d: None)
     rows = {r["key"]: r for r in S.setup_checklist()}
-    assert list(rows) == ["game", "compiler", "copied", "ffmpeg", "blender"]
+    assert [k for k in rows if k != "claims"] == ["game", "compiler", "copied", "ffmpeg", "blender"]   # claims: once its address is set
     assert rows["game"]["ok"] and rows["game"]["note"] == "Xbox default.xbe" and not rows["game"]["fix"]
     for key, word in (("compiler", "setup_msvc71.py"), ("copied", "Copy everything"), ("ffmpeg", "Install FFmpeg"),
                       ("blender", "blender.org")):
@@ -762,3 +762,19 @@ def test_the_lookalike_worker_defers_the_generated_files_too(S, monkeypatch):
     th.start()
     th.join(5)
     assert seen == {"batch": True}
+
+
+def test_a_twin_of_another_class_starts_with_this_functions_class():
+    import decomp_portal_server as S
+    t = {"symbol": "pure3d::d3dExtWin32Control::vfunc_22"}
+    m = {"symbol": "pure3d::d3dExtXboxControl::vfunc_21"}
+    code = ("namespace pure3d {\nclass d3dExtXboxControl { public: virtual void vfunc_21(); };\n"
+            "void d3dExtXboxControl::vfunc_21() {}\n}\n")
+    new, head = S.own_class(t, m, code, "")
+    assert "d3dExtXboxControl" not in new and "d3dExtWin32Control::vfunc_22()" in new
+    assert "renamed pure3d::d3dExtWin32Control" in head
+    t = {"symbol": "pure3d::SimpleFrameController::vfunc_03"}
+    m = {"symbol": "NISResourceLoaderAction::vfunc_03"}
+    new, head = S.own_class(t, m, "class NISResourceLoaderAction {};\n", "")
+    assert new == "class SimpleFrameController {};\n" and "fix the namespace" in head
+    assert S.own_class(t, t, "x", "") == ("x", "")

@@ -6,15 +6,18 @@ The address is in portal/claims_service.json ({"url": "https://..."}), or SCARFA
 With no address, or when the service can't be reached, the portal works on its own as before: a claim is
 never refused because the shared list is down.
 
-Each portal proves who it claims for with a random secret per name, made the first time and kept in
-portal/private/claims_secret.json (gitignored). The secret is not the person's PIN and never leaves for
-anywhere but the claim service.
+Each portal proves who it claims for with a secret made from the person's name and portal PIN (PBKDF2, so
+the PIN itself is never sent and can't be read back from it): the same person has the same secret on every
+computer. The last secret that worked for a name is kept in portal/private/claims_secret.json (gitignored) and
+tried when the PIN-made one is turned down: a name first used before secrets came from the PIN, or a PIN that
+has been changed since, keeps working on that computer.
 
 Standard library only.
 """
 
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 import secrets
@@ -43,6 +46,8 @@ class Claims:
     # -- set-up ------------------------------------------------------------------------------------------
     def url(self) -> str:
         env = os.environ.get("SCARFACE_CLAIMS_URL", "").strip()
+        if env.lower() == "off":                         # tests, and anyone who wants to work on their own
+            return ""
         if env:
             return env.rstrip("/")
         try:
@@ -54,23 +59,48 @@ class Claims:
     def enabled(self) -> bool:
         return bool(self.url())
 
-    def secret_for(self, name: str) -> str:
+    @staticmethod
+    def secret_from_pin(name: str, pin: str) -> str:
+        """The same on every computer for the same name and PIN; the PIN can't be read back from it."""
+        salt = ("scarface-claims/v1/" + name.strip().casefold()).encode()
+        return hashlib.pbkdf2_hmac("sha256", pin.encode(), salt, 100_000).hex()
+
+    def _book(self) -> dict:
+        try:
+            book = json.loads(self.secrets_file.read_text(encoding="utf-8"))
+            return book if isinstance(book, dict) else {}
+        except (OSError, ValueError):
+            return {}
+
+    def kept_secret(self, name: str) -> str:
+        s = self._book().get(name)
+        return s if isinstance(s, str) and len(s) >= 24 else ""
+
+    def keep_secret(self, name: str, secret: str) -> None:
         with self.lock:
-            try:
-                book = json.loads(self.secrets_file.read_text(encoding="utf-8"))
-                if not isinstance(book, dict):
-                    book = {}
-            except (OSError, ValueError):
-                book = {}
-            s = book.get(name)
-            if not isinstance(s, str) or len(s) < 24:
-                s = secrets.token_urlsafe(32)
-                book[name] = s
-                self.secrets_file.parent.mkdir(parents=True, exist_ok=True)
-                tmp = self.secrets_file.with_suffix(".tmp")
-                tmp.write_text(json.dumps(book, indent=2), encoding="utf-8")
-                os.replace(tmp, self.secrets_file)
-            return s
+            book = self._book()
+            if book.get(name) == secret:
+                return
+            book[name] = secret
+            self.secrets_file.parent.mkdir(parents=True, exist_ok=True)
+            tmp = self.secrets_file.with_suffix(".tmp")
+            tmp.write_text(json.dumps(book, indent=2), encoding="utf-8")
+            os.replace(tmp, self.secrets_file)
+
+    def secrets_for(self, name: str, pin: str = "") -> list:
+        """The secrets to try, in order: the one made from the PIN, then the one that last worked here."""
+        out = [self.secret_from_pin(name, pin)] if pin else []
+        kept = self.kept_secret(name)
+        if kept and kept not in out:
+            out.append(kept)
+        if not out:                                      # no PIN given and nothing kept: a secret for this computer
+            out.append(secrets.token_urlsafe(32))
+            self.keep_secret(name, out[0])
+        return out
+
+    def secret_for(self, name: str, pin: str = "") -> str:
+        """The secret a claim of this name was made with: the one kept after the last success, else the PIN's."""
+        return self.kept_secret(name) or self.secrets_for(name, pin)[0]
 
     # -- requests ----------------------------------------------------------------------------------------
     def _call(self, method: str, path: str, body: Optional[dict] = None) -> Tuple[int, dict]:
@@ -86,16 +116,22 @@ class Claims:
             except ValueError:
                 return e.code, {}
 
-    def claim(self, task_id: str, name: str, minutes: int) -> Tuple[str, dict]:
+    def claim(self, task_id: str, name: str, minutes: int, pin: str = "") -> Tuple[str, dict]:
         """("ok" | "taken" | "refused" | "offline" | "off", the service's answer)."""
         if not self.enabled():
             return "off", {}
-        try:
-            code, out = self._call("POST", "/v1/claim", {"id": task_id, "name": name, "secret": self.secret_for(name),
-                                                         "minutes": int(minutes)})
-        except (OSError, ValueError) as e:
-            self.last_error = str(e)
-            return "offline", {}
+        code, out = 0, {}
+        for secret in self.secrets_for(name, pin):
+            try:
+                code, out = self._call("POST", "/v1/claim", {"id": task_id, "name": name, "secret": secret,
+                                                             "minutes": int(minutes)})
+            except (OSError, ValueError) as e:
+                self.last_error = str(e)
+                return "offline", {}
+            if code != 403:                              # 403: not this name's secret; try the next one
+                if code == 200 and out.get("ok"):
+                    self.keep_secret(name, secret)
+                break
         if code == 200 and out.get("ok"):
             self._note(task_id, name, int(out.get("expires_at") or 0), out.get("now"))
             return "ok", out
@@ -108,7 +144,7 @@ class Claims:
         self.last_error = f"HTTP {code}"
         return "offline", out
 
-    def release(self, task_id: str, name: str) -> None:
+    def release(self, task_id: str, name: str, pin: str = "") -> None:
         """Give a claim back, in the background: the person never waits on it."""
         if not self.enabled():
             return
@@ -119,7 +155,7 @@ class Claims:
 
         def go():
             try:
-                self._call("POST", "/v1/release", {"id": task_id, "name": name, "secret": self.secret_for(name)})
+                self._call("POST", "/v1/release", {"id": task_id, "name": name, "secret": self.secret_for(name, pin)})
             except (OSError, ValueError) as e:
                 self.last_error = str(e)
         threading.Thread(target=go, daemon=True).start()

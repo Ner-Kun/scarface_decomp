@@ -25,7 +25,7 @@ When it is done, commit reports/ and reconstructed_src/ as the portal left them.
 from __future__ import annotations
 
 import argparse
-import getpass
+from pin_prompt import ask_pin
 import json
 import sys
 import time
@@ -55,7 +55,7 @@ def main() -> int:
     ap.add_argument("--portal", default="http://127.0.0.1:8085", help="where your portal is running")
     args = ap.parse_args()
     user = input("Your handle: ").strip()
-    creds = {"user": user, "pin": getpass.getpass("Your PIN (not shown): ")}
+    creds = {"user": user, "pin": ask_pin("Your PIN: ")}
     try:
         st = call(args.portal, "/api/ps2-easy-pass", creds)
     except OSError:
