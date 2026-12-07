@@ -5,8 +5,15 @@
   <link href="https://scarface-decomp.pages.dev/feed.xml" rel="self"/>
   <link href="https://scarface-decomp.pages.dev/"/>
   <id>tag:scarface-decomp.pages.dev,2026:matches</id>
-  <updated>2026-12-07T02:07:00Z</updated>
+  <updated>2026-12-07T02:35:02Z</updated>
   <author><name>Scarface decomp contributors</name></author>
+  <entry>
+    <title>om::EntityType&lt;CarSound&gt;::vfunc_01 (PC, 110 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00481870"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00481870</id>
+    <updated>2026-12-07T02:35:02Z</updated>
+    <summary>0x00481870 in the PC version, matched byte for byte with its original.</summary>
+  </entry>
   <entry>
     <title>sub_0052D1A0 (PC, 67 bytes) by RRutherrfordd (Founder)</title>
     <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x0052D1A0"/>
@@ -349,12 +356,5 @@
     <id>tag:scarface-decomp.pages.dev,2026:pc:0x00438B80</id>
     <updated>2026-12-07T00:31:00Z</updated>
     <summary>0x00438B80 in the PC version, matched byte for byte with its original.</summary>
-  </entry>
-  <entry>
-    <title>sub_00438B40 (PC, 48 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00438B40"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00438B40</id>
-    <updated>2026-12-07T00:29:52Z</updated>
-    <summary>0x00438B40 in the PC version, matched byte for byte with its original.</summary>
   </entry>
 </feed>

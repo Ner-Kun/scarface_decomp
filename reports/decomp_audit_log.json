@@ -1,5 +1,13 @@
 [
   {
+    "time": "2026-12-07 02:35:47",
+    "user": "RRutherrfordd (Founder)",
+    "action": "VERIFIED",
+    "symbol": "om::EntityType<CarSound>::vfunc_01",
+    "va": "PC 0x00481870",
+    "bytes": "110/110 B"
+  },
+  {
     "time": "2026-12-07 02:07:45",
     "user": "RRutherrfordd (Founder)",
     "action": "VERIFIED",
@@ -1950,13 +1958,5 @@
     "symbol": "RegisterCallbackOnFirstUse",
     "va": "PC 0x0041BA50",
     "bytes": "sub_0041BA50"
-  },
-  {
-    "time": "2026-12-05 21:05:23",
-    "user": "RRutherrfordd (Founder)",
-    "action": "VERIFIED",
-    "symbol": "sub_0041BA50",
-    "va": "PC 0x0041BA50",
-    "bytes": "146/146 B"
   }
 ]

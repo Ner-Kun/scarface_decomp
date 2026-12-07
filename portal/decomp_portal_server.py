@@ -2008,7 +2008,7 @@ def easy_status() -> dict:
 def easy_targets(user: str, tried: dict) -> List[dict]:
     """Open functions nobody else holds that haven't been tried with this starter code, smallest first."""
     with STATE_LOCK:
-        out = [t for t in ALL_TASKS if t["status"] != "VERIFIED" and not PO.is_ps2(t["bin"])
+        out = [t for t in ALL_TASKS if t["status"] != "VERIFIED" and not PO.is_ps2(t["bin"]) and not archived(t)
                and not _held_by_someone_else(t, user) and tried.get(task_key(t)) != EASY_VERSION]
     out.sort(key=lambda t: (int(t["size"]), t["bin"] == "proto", t["fva_int"]))
     return out[:EASY_MAX] if EASY_MAX else out
@@ -2164,7 +2164,7 @@ def ps2_easy_pass(user: str) -> dict:
     state = read_json(PS2_EASY_JSON, {}) if PS2_EASY_JSON.exists() else {}
     tried = state.setdefault("tried", {})
     with STATE_LOCK:
-        targets = [t for t in ALL_TASKS if PO.is_ps2(t["bin"]) and t["status"] != "VERIFIED"
+        targets = [t for t in ALL_TASKS if PO.is_ps2(t["bin"]) and t["status"] != "VERIFIED" and not archived(t)
                    and not _held_by_someone_else(t, user) and tried.get(task_key(t)) != PS2_EASY_VERSION]
     targets.sort(key=lambda t: (int(t["size"]), t["fva_int"]))
     PS2EASY.update(total=len(targets), tried=0, matched=0, compiles=0, by=user, last="")
@@ -2582,7 +2582,7 @@ def announce_on_discord() -> dict:
     (portal/tools/discord_feed.py). Never fails the push."""
     try:
         with STATE_LOCK:
-            main = [t for t in ALL_TASKS if t["bin"] in ("pc", "xb")]
+            main = [t for t in ALL_TASKS if t["bin"] in ("pc", "xb") and not archived(t)]
             done = sum(1 for t in main if t["status"] == "VERIFIED")
             good = GOOD.rank(ALL_TASKS, 3)
             registry = {"entries": dict(REGISTRY.get("entries", {}))}
@@ -2789,6 +2789,10 @@ def import_submission(bundle: dict, importer: str) -> dict:
             name = str(e.get("symbol") or key)[:120]
             if t is None:
                 st["failed"].append({"symbol": name, "reason": "not in this portal's function list (is that game file here?)"})
+                continue
+            if archived(t):
+                st["failed"].append({"symbol": t["symbol"], "reason": "its version is archived: the project works on "
+                                                                      "the PC game only for now"})
                 continue
             if t["status"] == "VERIFIED":
                 st["already"] += 1
@@ -3535,7 +3539,7 @@ class Handler(BaseHTTPRequestHandler):
                 rows = []
                 for t in ALL_TASKS:
                     e = REGISTRY["entries"].get(task_key(t)) if t["status"] == "VERIFIED" else None
-                    if not e or e.get("source") != "portal" or e.get("excerpt") or PO.is_ps2(t["bin"]):
+                    if not e or e.get("source") != "portal" or e.get("excerpt") or PO.is_ps2(t["bin"]) or archived(t):
                         continue
                     left = readable_grade(task_key(t), e.get("code", ""))["left"]
                     if left:

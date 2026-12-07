@@ -16,6 +16,8 @@ from __future__ import annotations
 
 from typing import Dict, Iterable, List, Optional
 
+import registry_store
+
 MAIN_BINS = ("xb", "pc")
 MAX_SIZE = 32                         # bytes: the quick and small tiers, about
 KINDS = ("lookalike_matched", "matched_before", "group", "named")
@@ -36,6 +38,8 @@ def rank(tasks: Iterable[dict], limit: Optional[int] = None) -> List[dict]:
             continue            # needs the optional protection-removed PC copy: not a first function for everyone
         if t.get("bin") not in MAIN_BINS or t.get("status") not in ("UNCLAIMED", "PARTIAL") or t.get("claimed_by"):
             continue
+        if not registry_store.is_active(t.get("bin", "")):
+            continue            # an archived version (reports/archive/): not worked on for now
         size = int(t.get("size") or 0)
         if not 0 < size <= MAX_SIZE:
             continue
