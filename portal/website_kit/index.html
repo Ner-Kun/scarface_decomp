@@ -2845,6 +2845,12 @@
     if (p) p.textContent = text || '';
   }
 
+  function regNetErr(e) {
+    return (e && e.status === 404)
+      ? 'This portal is too old to sign in \u2014 update it first.'
+      : 'Error: ' + ((e && e.message) || e);
+  }
+
   function openRegisterModal(opener) {
     regOpener = opener || document.activeElement;
     $('register-paths').hidden = false;
@@ -2912,7 +2918,7 @@
     let data;
     try {
       data = await postJson(apiUrl('/api/login'), { user: user, pin: pin });
-    } catch (e) { setRegErr('reg-have-err', 'Error: ' + e.message); return; }
+    } catch (e) { setRegErr('reg-have-err', regNetErr(e)); return; }
     if (!data.ok) {
       setRegErr('reg-have-err', (data.error || 'Sign-in failed.')
         + (data.similar ? ' If that is not you, use “New here” below.' : ''));
@@ -2937,7 +2943,7 @@
     let data;
     try {
       data = await postJson(apiUrl('/api/login'), { user: user, pin: pin });
-    } catch (e) { setRegErr('reg-new-err', 'Error: ' + e.message); return; }
+    } catch (e) { setRegErr('reg-new-err', regNetErr(e)); return; }
     if (!data.ok && data.similar) {
       // A name one or two letters off someone's: most likely a typo.
       setRegErr('reg-new-err', data.error);
@@ -2964,7 +2970,7 @@
     let data;
     try {
       data = await postJson(apiUrl('/api/login'), { user: user, pin: pin });
-    } catch (e) { setRegErr('reg-new-err', 'Error: ' + e.message); return; }
+    } catch (e) { setRegErr('reg-new-err', regNetErr(e)); return; }
     if (!data.ok) { setRegErr('reg-new-err', data.error || 'Sign-in failed.'); return; }
     c.hidden = true;
     establishPinSession(user, pin, data.message);
@@ -2979,7 +2985,7 @@
     let data;
     try {
       data = await postJson(apiUrl('/api/login'), { user: user, pin: pin, confirm_new: true });
-    } catch (e) { setRegErr('reg-new-err', 'Error: ' + e.message); return; }
+    } catch (e) { setRegErr('reg-new-err', regNetErr(e)); return; }
     if (!data.ok) { setRegErr('reg-new-err', data.error || 'Sign-in failed.'); return; }
     c.hidden = true;
     establishPinSession(user, pin, data.message);

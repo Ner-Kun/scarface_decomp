@@ -104,9 +104,14 @@ def fresh_page(browser, viewport=None):
 
 
 def sign_in(pg, user="Tester", pin="1234"):
-    pg.fill("#contrib-name", user)
-    pg.fill("#contrib-pin", pin)
-    pg.click("#auth-form-row button[type=submit]")
+    post("/api/login", {"user": user, "pin": pin})   # known handle, like other tests' setup
+    pg.click("#register-open")
+    pg.wait_for_selector("#reg-have-name", state="visible")
+    pg.fill("#reg-have-name", user)
+    pg.fill("#reg-have-pin", pin)
+    pg.click("#reg-have-go")
+    pg.wait_for_selector("#register-key", state="visible")
+    pg.click("#reg-use-key")
     pg.wait_for_selector("#auth-signed-in-row", state="visible")
 
 
@@ -130,11 +135,27 @@ def test_boot_header_and_links(page):
 
 
 def test_no_founder_default_and_signin_required(page):
-    assert page.input_value("#contrib-name") == ""
+    assert page.input_value("#api-key-input") == ""
     assert page.is_enabled("#btn-step1-claim")
     page.click("#btn-step1-claim")
-    assert "Sign in" in status(page)
+    assert "Log in" in status(page)
     assert not calls("/api/claim")
+
+
+def test_api_key_field_logs_in_and_rejects_a_bad_prefix(page):
+    page.fill("#api-key-input", "not-a-key")
+    page.press("#api-key-input", "Enter")
+    assert "must start with sfd_" in page.text_content("#auth-key-err")
+    assert page.is_hidden("#auth-signed-in-row")
+    sign_in(page)
+    key = page.evaluate("sessionStorage.getItem('scarface_api_token')")
+    assert key.startswith("sfd_")
+    page.click("#auth-signed-in-row button")     # Sign out
+    page.wait_for_selector("#api-key-form", state="visible")
+    page.fill("#api-key-input", key)             # paste the key back
+    page.click("#api-key-login-btn")
+    page.wait_for_selector("#auth-signed-in-row", state="visible")
+    assert page.text_content("#auth-user-label") == "Tester"
 
 
 def test_pin_never_in_localstorage(page):
@@ -374,20 +395,27 @@ def test_claimed_by_someone_else_locks_buttons(page):
 
 
 def test_works_with_server_that_has_no_login_route(page):
-    """portal/decomp_portal_server.py has no /api/login and answers ok:true to a claim it did not grant."""
+    """portal/decomp_portal_server.py has no /api/login: the Register dialog says the portal
+    is too old to make keys, the page stays signed out, and Claim is blocked client-side.
+    The server's own legacy quirk (ok:true on a claim it did not grant) still answers over HTTP."""
     reset(no_login=True, legacy_claim=True)
     post("/api/claim", {"id": "t0001", "user": "Alice", "pin": "9"})
     page.reload()
     page.wait_for_function("document.getElementById('wb-title').textContent.includes('Func')")
-    sign_in(page, "Bob", "7")
-    assert "checked when you claim" in page.text_content("#auth-status-msg")
+    page.click("#register-open")
+    page.fill("#reg-have-name", "Bob")
+    page.fill("#reg-have-pin", "7")
+    page.click("#reg-have-go")
+    page.wait_for_function("document.getElementById('reg-have-err').textContent.includes('too old to sign in')")
+    assert page.is_hidden("#auth-signed-in-row") and page.is_visible("#api-key-form")
+    page.keyboard.press("Escape")
+    page.wait_for_selector("#token-modal", state="hidden")
+    seen = len(calls("/api/claim"))
     page.click("#btn-step1-claim")                                   # t0000 is free
-    page.wait_for_function("document.getElementById('btn-step1-claim').textContent.includes('Claimed by You')")
-    page.once("dialog", lambda d: d.accept())
-    page.click(".queue-item:nth-child(2)")                           # t0001 belongs to Alice
-    page.wait_for_function("document.getElementById('wb-title').textContent.includes('Func0001')")
-    assert not page.is_enabled("#btn-step1-claim")
-    assert "Alice" in page.text_content("#btn-step1-claim")
+    assert "Log in" in status(page)
+    assert len(calls("/api/claim")) == seen
+    res = post("/api/claim", {"id": "t0001", "user": "Bob", "pin": "7"})   # t0001 belongs to Alice
+    assert res["ok"] is True and res["task"]["claimed_by"] == "Alice"   # legacy: ok, but not granted
 
 
 def test_wrong_pin_signs_out(page):
@@ -395,10 +423,18 @@ def test_wrong_pin_signs_out(page):
     post("/api/claim", {"id": "t0005", "user": "Carol", "pin": "1111"})   # registers Carol's PIN
     page.reload()
     page.wait_for_function("document.getElementById('wb-title').textContent.includes('Func')")
-    sign_in(page, "Carol", "2222")                                    # device-only sign-in succeeds
+    page.click("#register-open")
+    page.fill("#reg-have-name", "Carol")
+    page.fill("#reg-have-pin", "2222")
+    page.click("#reg-have-go")
+    page.wait_for_function("document.getElementById('reg-have-err').textContent.includes('too old to sign in')")
+    assert page.is_hidden("#auth-signed-in-row")
+    page.keyboard.press("Escape")
+    page.wait_for_selector("#token-modal", state="hidden")
+    seen = len(calls("/api/claim"))
     page.click("#btn-step1-claim")
-    page.wait_for_selector("#auth-form-row", state="visible")          # server rejected the PIN -> signed out
-    assert "locked with a PIN" in page.text_content("#verify-status")
+    assert "Log in" in status(page)
+    assert len(calls("/api/claim")) == seen
 
 
 def test_decompme_button_creates_scratch_then_reopens_it(page):
@@ -712,7 +748,8 @@ def test_the_ai_key_is_hidden_but_not_a_password_field(page):
     """Browsers offered to save the key (and the search box) as a login; it is masked text instead."""
     assert page.get_attribute("#ai-key", "type") == "text"
     assert page.evaluate("getComputedStyle(document.getElementById('ai-key')).webkitTextSecurity") == "disc"
-    assert page.eval_on_selector_all("input[type=password]", "els => els.map(e => e.id)") == ["contrib-pin"]
+    assert page.eval_on_selector_all("input[type=password]", "els => els.map(e => e.id)") == \
+        ["api-key-input", "reg-have-pin", "reg-new-pin"]
 
 
 def test_downloads_from_each_section(page):
@@ -1841,7 +1878,7 @@ def test_the_ai_settings_fold_into_one_line_once_a_key_is_in(page):
 
 
 def test_the_dashboard_says_how_to_start_or_where_you_left_off(page):
-    page.evaluate("signOutContributor && signOutContributor()")
+    page.evaluate("apiKeyLogout()")
     page.evaluate("renderYouCard()")
     page.wait_for_function("document.getElementById('you-title').textContent === 'New here?'")
     assert "Start with a quick one" in page.text_content("#you-body")
@@ -1876,8 +1913,10 @@ def test_the_patch_note_is_shown_and_sent_to_the_ai(page):
 
 
 def test_a_name_one_letter_off_asks_did_you_mean(page):
-    """Signing in with a new name one letter off a contributor's asks first: OK signs in as them, Cancel starts
-    the new name."""
+    """Registering a new name one letter off a contributor's asks first: sign in as them,
+    or start the new name anyway."""
+    post("/api/login", {"user": "RRutherrfordd (Founder)", "pin": "pin-1234"})
+    post("/api/login", {"user": "RRutherrford (Founder)", "pin": "pin-1234"})
     sent = []
 
     def login(route):
@@ -1888,12 +1927,27 @@ def test_a_name_one_letter_off_asks_did_you_mean(page):
         else:
             route.fulfill(json={"ok": True, "message": "OK"})
     page.route("**/api/login", login)
-    page.once("dialog", lambda d: d.accept())
-    sign_in(page, "RRutherrford (Founder)", "pin-1234")
+    page.click("#register-open")
+    page.fill("#reg-new-name", "RRutherrford (Founder)")
+    page.fill("#reg-new-pin", "pin-1234")
+    page.click("#reg-new-go")
+    page.wait_for_selector("#reg-new-confirm", state="visible")
+    page.click("#reg-new-as-similar")
+    page.wait_for_selector("#register-key", state="visible")
+    page.click("#reg-use-key")
+    page.wait_for_selector("#auth-signed-in-row", state="visible")
     assert page.inner_text("#auth-user-label") == "RRutherrfordd (Founder)"
     assert [b["user"] for b in sent] == ["RRutherrford (Founder)", "RRutherrfordd (Founder)"]
-    page.evaluate("signOutContributor()")
+    page.click("#auth-signed-in-row button")
+    page.wait_for_selector("#api-key-form", state="visible")
     sent.clear()
-    page.once("dialog", lambda d: d.dismiss())
-    sign_in(page, "RRutherrford (Founder)", "pin-1234")
+    page.click("#register-open")
+    page.fill("#reg-new-name", "RRutherrford (Founder)")
+    page.fill("#reg-new-pin", "pin-1234")
+    page.click("#reg-new-go")
+    page.wait_for_selector("#reg-new-confirm", state="visible")
+    page.click("#reg-new-force")
+    page.wait_for_selector("#register-key", state="visible")
+    page.click("#reg-use-key")
+    page.wait_for_selector("#auth-signed-in-row", state="visible")
     assert page.inner_text("#auth-user-label") == "RRutherrford (Founder)" and sent[-1].get("confirm_new") is True
