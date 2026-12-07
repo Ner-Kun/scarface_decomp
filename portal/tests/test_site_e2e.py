@@ -293,7 +293,7 @@ def test_data_param_ignored_off_localhost(site, browser):
 
 
 def test_live_reports_and_empty_start(tmp_path, browser):
-    """The real reports/ files as the Cloudflare build copies them. Right after the reset that is 0%:
+    """The real reports/ files as a local data/ folder holds them. Right after the reset that is 0%:
     the page must say so plainly and point newcomers at the help section."""
     reg = json.loads((ROOT / "reports" / "verified_registry.json").read_text(encoding="utf-8"))
     prog = json.loads((ROOT / "reports" / "progress.json").read_text(encoding="utf-8"))
@@ -711,7 +711,7 @@ def test_what_it_does_on_the_site(tmp_path, browser):
 
 def test_a_recorded_name_leads_the_function_page(tmp_path, browser):
     """A rebuilt function named in reports/names.json shows that name (the code's placeholder beside it), and
-    who named it; the build copies names.json into data/."""
+    who named it; names.json is read from data/ (locally) or GitHub."""
     d = tmp_path / "site"
     d.mkdir()
     copy_docs(d)

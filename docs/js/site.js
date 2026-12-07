@@ -3,10 +3,11 @@
   'use strict';
 
   // Where the numbers come from, in order:
-  //   1. data/ next to this page: the Cloudflare Pages build copies reports/progress.json there on every push;
-  //   2. the repository itself on raw.githubusercontent.com (GitHub Pages, or if 1 is missing).
-  // The chart of matches over time reads functions.json beside this page (made by portal/tools/registry_outputs.py),
-  // or the repository's docs/ folder. The code itself is only on GitHub. On a *.github.io address the repository is taken from the
+  //   1. data/ next to this page, if there is one (local tests and `python -m http.server`; the live site has none);
+  //   2. the repository itself on raw.githubusercontent.com: the live site reads its numbers from GitHub
+  //      (tools/pages_build.sh deploys only the site, see docs/README.md).
+  // The chart of matches over time reads functions.json (made by portal/tools/registry_outputs.py) beside this page
+  // if it is there, or else from the repository's docs/ folder, as the live site does. The code itself is only on GitHub. On a *.github.io address the repository is taken from the
   // address. For local testing only, ?data=<base url> is honoured on localhost and replaces all of them.
   var CFG = (function () {
     var owner = 'scarface-decomp', repo = 'scarface_decomp', branch = 'main';
