@@ -1222,6 +1222,11 @@
                   <button type="button" id="btn-step4-cancel" class="btn btn-cancel" onclick="cancelAndSavePartial()" disabled
                           title="Keeps your best code so far and lets the function go, so you or someone else can pick it up later">Cancel &amp; Save</button>
                 </div>
+                <div class="step-col">
+                  <span class="step-lbl">Or do many</span>
+                  <button type="button" id="btn-step-batch" class="btn btn-autopilot" onclick="toggleAutopilot()"
+                          title="Uses your AI key. Claims each function on this page of the list in turn and runs Auto-Decompile on it.">Batch Run</button>
+                </div>
               </div>
 
               <div class="submit-strip" id="submit-strip" hidden>
@@ -2714,9 +2719,11 @@
     const bAuto = $('btn-autopilot');
     const t = currentTask;
 
-    bAuto.disabled = isBusy && !autopilotRunning;
-    bAuto.textContent = autopilotRunning ? 'Stop Batch' : 'Batch Run';
-    bAuto.classList.toggle('running', autopilotRunning);
+    [bAuto, $('btn-step-batch')].forEach((b) => {        // the list's Batch Run and the step bar's are one button
+      b.disabled = isBusy && !autopilotRunning;
+      b.textContent = autopilotRunning ? 'Stop Batch' : 'Batch Run';
+      b.classList.toggle('running', autopilotRunning);
+    });
     [bClaim, bAi, bVerify, bCancel].forEach((b) => b.removeAttribute('title'));
 
     if (isBusy || autopilotRunning) {
@@ -4231,7 +4238,7 @@
         if (!loaded || !currentTask) continue;
         if (currentTask.status === 'VERIFIED' || (currentTask.status === 'CLAIMED' && !isMine(currentTask))) continue;
         processed++;
-        $('btn-autopilot').textContent = 'Stop Batch (' + processed + '/' + queue.length + ')';
+        $('btn-autopilot').textContent = $('btn-step-batch').textContent = 'Stop Batch (' + processed + '/' + queue.length + ')';
         const res = await runAiAutoSolve({ fromAutopilot: true });
         if (myAuto !== autoGen) break;
         if (res === true) {
