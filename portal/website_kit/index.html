@@ -3548,6 +3548,15 @@
     return String(t.symbol).indexOf('::') > 0 && /\w+::~?\w+\s*\(/.test(bare) && !/\b(class|struct)\b/.test(bare);
   }
 
+  /* The same function's matched code from another build: a help to read, not the answer. */
+  function aiReference(run, code) {
+    const ref = run && run.reference;
+    if (!ref || !(ref.code || '').trim() || ref.code === code) return '';
+    return 'FOR REFERENCE ONLY: the matched code of this function\'s ' + ref.label + ' (another build). Its machine code ' +
+      'differs from this one, so don\'t copy it as it is: use it for what the function does, its class layout, names ' +
+      'and types, and follow THIS function\'s disassembly where they disagree.' + NL + ref.code;
+  }
+
   function buildAiPrompt(t, code, bestScore, history, feedback, run) {
     const disasmText = (Array.isArray(t.disasm_lines) ? t.disasm_lines : []).join(NL);
     const past = history.length > AI_HISTORY_SHOWN
@@ -3583,6 +3592,7 @@
       aiNeighbours(t),
       'Target disassembly:' + NL + disasmText,
       aiTipLine(t),
+      aiReference(run, code),
       'Current best C++ (' + bestScore + '/' + t.size + ' bytes matched):' + NL + code,
       past.length ? 'Previous attempts:' + NL + past.join(NL) : '',
       feedback || '',
@@ -3973,9 +3983,9 @@
       mon = startActivityMonitor('Step 1/2: Running local x86 → C++ synthesizer...', 35);
       updateActivityMonitor(null, 'Synthesizing C++ for ' + t.size + ' B function...', 35);
 
-      // A starter from a matched twin (the Xbox version with PC addresses, or a matched look-alike) is already
-      // the function's own source: the AI starts from it. The local synthesizer would only throw it away,
-      // because its guess can share more bytes at the start while being far from the real code.
+      // A matched look-alike has this very machine code, so its code is this function's own source: the AI starts
+      // from it. A matched Xbox version is another build's code: compiled first, then compared with the code
+      // written from this function's own bytes, and kept in the prompt as a reference.
       const fromTwin = !!twinKind;
       const twinWord = twinKind === 'lookalike' ? 'look-alike' : 'Xbox version';
       if (fromTwin) {
@@ -3995,11 +4005,15 @@
           bestFeedback = buildDiffFeedback(r, 'The current best C++ (the matched ' + twinWord + ' of this function, addresses renamed for it)');
         }
         updateActivityMonitor(null, 'Matched twin\'s code: ' + (r && r.ok ? r.matched_bytes + '/' + r.total_bytes + ' B' : 'did not compile') +
-          '. Starting the AI from it.');
+          '. Now the code written from this function\'s own bytes, to compare.');
       }
 
       // --- Local structural synthesizer ---
-      if (!fromTwin) try {
+      // Skipped only after a matched look-alike. After an Xbox version it runs too: whichever matches more
+      // bytes is the AI's starting point (the Xbox code on a tie), and the Xbox code goes in the prompt as a
+      // reference either way.
+      const reference = twinKind === 'counterpart' ? { label: twinWord, code: activeRun.bestCode } : null;
+      if (twinKind !== 'lookalike') try {
         const fast = await postJson('/api/fast-synthesize', { id: t.id }, signal);
         if (cancelled()) return false;
         if (fast.ok && fast.cpp_code) {
@@ -4014,7 +4028,7 @@
             setTimeout(() => stopActivityMonitor(mon), 1200);
             return true;
           }
-          if (r && r.ok && Number(r.matched_bytes) >= bestScore) {
+          if (r && r.ok && (fromTwin && activeRun.bestVerified ? Number(r.matched_bytes) > bestScore : Number(r.matched_bytes) >= bestScore)) {
             bestScore = Number(r.matched_bytes);
             activeRun.bestCode = fast.cpp_code;
             activeRun.bestVerified = true;
@@ -4072,7 +4086,7 @@
 
         let reply;
         try {
-          reply = await callUserAiApi(buildAiPrompt(t, activeRun.bestCode, bestScore, history, feedback, { attempt: attempt, cap: cap, flat: flat }), signal, tiny);
+          reply = await callUserAiApi(buildAiPrompt(t, activeRun.bestCode, bestScore, history, feedback, { attempt: attempt, cap: cap, flat: flat, reference: reference }), signal, tiny);
         } catch (err) {
           if (cancelled() || err.name === 'AbortError') return false;
           editorEl().value = activeRun.bestCode;
