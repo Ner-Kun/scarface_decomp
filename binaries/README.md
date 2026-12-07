@@ -6,7 +6,7 @@ this folder is never uploaded, and Git ignores everything in it except this note
 
 | Version | Put in any of these | Needed for |
 | :--- | :--- | :--- |
-| PC, US 1.00.2 | `Scarface.exe` 1.00.2, or the official US 1.00.2 patch (`scarface_update_en_1001_1002.exe`), which has the whole file inside (copies are on [Nexus Mods](https://www.nexusmods.com/scarfacetheworldisyours/mods/10) and [GamePressure](https://www.gamepressure.com/download/scarface-the-world-is-yours-v1002-us-patch/z235ee), the "v.1.00.2 US" one; the portal takes it under any file name) | **the main target**; on its own, the tenth of its code that is not encrypted |
+| PC, US 1.00.2 | `Scarface.exe` 1.00.2, or the official US 1.00.2 patch (`scarface_update_en_1001_1002.exe`), which has the whole file inside ([a copy is on Nexus Mods](https://www.nexusmods.com/scarfacetheworldisyours/mods/10); the portal takes it under any file name) | **the main target**; on its own, the tenth of its code that is not encrypted |
 | PC, US 1.00.2, copy protection removed | `Scarface_unprotected.exe`, beside `Scarface.exe`: only if you already have this exact copy ([its SHA-256](../docs/GAME_VERSIONS.md#accepted)). The project does not provide it or say how one is made, and the portal never looks for it anywhere else | optional: the rest of the PC code |
 | Xbox, US disc | `default.xbe`, or the disc image (`.iso`), or the `.7z` / `.zip` it came in | the whole game readable by anyone: the evidence beside the PC game, and where anyone can start |
 | Xbox prototype, April 20, 2006 | `game.xbe`, or the `.zip` of its folder | optional: unreleased code (its own lane) |
