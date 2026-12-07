@@ -66,8 +66,8 @@ echo       %PROJ%\binaries
 echo    2. The compiler's installer, VCToolkitSetup.exe: put it in
 echo       %PROJ%
 echo       (or just leave it in your Downloads folder: it is found there too)
-echo       Microsoft no longer offers it; the Internet Archive keeps a copy:
-echo       https://archive.org/details/microsoft-visual-c-toolkit-2003
+echo       Microsoft no longer offers it; search the Internet Archive
+echo       (archive.org) for "Visual C++ Toolkit 2003".
 echo.
 echo  The folder is opening now. Add them, then come back to this window.
 start "" explorer "%PROJ%\binaries"
