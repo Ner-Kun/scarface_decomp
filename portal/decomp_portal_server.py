@@ -1124,7 +1124,9 @@ def setup_checklist() -> List[dict]:
             "The official Scarface.exe keeps nine tenths of its code encrypted, so only its readable tenth (about "
             "1,500 functions) is in the queue. The whole game can be read on the Xbox: put your US Xbox disc image "
             "(.iso, .zip or .7z) in binaries/ and start the portal again. Both versions were built from the same "
-            "source, so Xbox matches carry over to the PC (docs/GAME_VERSIONS.md).", "To work on all of the game")
+            "source, so Xbox matches carry over to the PC. If you already have the same 1.00.2 build with its copy "
+            "protection removed, name it Scarface_unprotected.exe and put it beside Scarface.exe: the portal checks it "
+            "and opens all of the PC code (docs/GAME_VERSIONS.md).", "To work on all of the game")
     build = compiler_build()
     row("compiler", "The compiler", bool(build), "Visual C++ Toolkit 2003, cl.exe " + build,
         "Get the Visual C++ Toolkit 2003 installer, VCToolkitSetup.exe (the Internet Archive keeps a copy: "

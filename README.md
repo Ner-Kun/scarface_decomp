@@ -118,7 +118,10 @@ starts the portal; it replaces steps 1, 2 and 5 below.
    `.zip` or `.7z`), `game.xbe` from the prototype's `.zip`, and the game's scripts from all of them
    (see [binaries/README.md](binaries/README.md)). **The PC game is the project.** The US Xbox disc is a side
    project that helps it: the official PC file keeps most of its code encrypted, while the whole Xbox game
-   can be read, and both run the same game code, so Xbox matches carry over to the PC. The April 20, 2006
+   can be read, and both run the same game code, so Xbox matches carry over to the PC. If you already have
+   the same 1.00.2 build with its copy protection removed, name it `Scarface_unprotected.exe` and put it
+   beside `Scarface.exe`: the portal checks it and opens all of the PC code. The project doesn't provide it or
+   say where to get one ([docs/GAME_VERSIONS.md](docs/GAME_VERSIONS.md#the-pc-games-encrypted-code)). The April 20, 2006
    Xbox prototype is an optional extra. Only the exact US versions are
    accepted, and the portal checks: see [docs/GAME_VERSIONS.md](docs/GAME_VERSIONS.md). Your files never
    leave your computer. The goal is the released game plus the
