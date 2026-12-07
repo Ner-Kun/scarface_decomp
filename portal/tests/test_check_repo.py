@@ -2,7 +2,7 @@
 import check_repo
 
 
-def test_repository_is_consistent(capsys):
+def test_repository_is_consistent(capsys, archive_on):     # as committed, with reports/archive/
     assert check_repo.main() == 0, capsys.readouterr().out
 
 
