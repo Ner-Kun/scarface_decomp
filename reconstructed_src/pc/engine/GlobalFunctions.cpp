@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/GlobalFunctions.cpp (8570 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/GlobalFunctions.cpp (8582 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 8,570 of 16,930 functions matched (50.62%). NOT COMPLETE YET.
-// The 8,360 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 8,582 of 16,930 functions matched (50.69%). NOT COMPLETE YET.
+// The 8,348 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -26076,6 +26076,41 @@ void __cdecl sub_00439E20()
 }
 
 // ============================================================================
+// [VERIFIED] sub_00439EA0 = Script::FEBoxObject_SetTriPosition (0x00439EA0, 44 B)
+// By: RRutherrfordd (Founder) | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Script::FEBoxObject_SetTriPosition (PC 0x00439EA0, 44 bytes)
+// Script command handler: converts two string arguments (args[2] and args[3])
+// to integers and passes them to a member function of the target object.
+
+// Class name rests on the "FEBoxObject_" prefix of this handler's recorded
+// name; nothing else about the class is visible from here.
+struct FEBoxObject
+{
+    // Stand-in name kept: the name is how the callee's address is checked.
+    // Given the handler's name it presumably sets the "tri position", but
+    // that is not confirmed from this function alone.
+    void sub_00438600(int first, int second);
+};
+
+// Called through the import-table slot at 0x0072F1F0. A one-argument cdecl
+// import taking a string and returning int; assumed to be the CRT's atoi,
+// which is not confirmed.
+extern "C" __declspec(dllimport) int __cdecl atoi(const char*);
+
+namespace Script
+{
+    // box:    the object the command acts on (first argument, loaded into ecx
+    //         for the member call).
+    // unused: second argument, never read here.
+    // args:   array of argument strings; only entries 2 and 3 are used.
+    void __cdecl FEBoxObject_SetTriPosition(FEBoxObject* box, int unused, char** args)
+    {
+        box->sub_00438600(atoi(args[2]), atoi(args[3]));
+    }
+}
+
+// ============================================================================
 // [VERIFIED] sub_00439F10 = Script::FESpriteObject_SetCurrentItem (0x00439F10, 28 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4 | 1 external relocation(s) unchecked
 // What it does: Script command: turns argument 2 into a number and calls the method at 0x00438190 on its object with it.
@@ -50828,6 +50863,31 @@ extern "C" int __cdecl sub_004C05C0(int);
 void __cdecl sub_00487CC0(int a1, int a2, int a3)
 {
     ((Object*)a1)->sub_00485170(sub_004C05C0(*(int*)(a3 + 8)));
+}
+
+// ============================================================================
+// [VERIFIED] sub_00487CE0 = Script::SaveGameController_ActivateQueue (0x00487CE0, 44 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_00439EA0 (PC 0x00439EA0), which was matched first;
+// its addresses and names were swapped for this function's.
+// sub_00487CE0 (PC 0x00487CE0, 44 bytes)
+// Handler that parses two integer arguments from an argument array and
+// forwards them to a member function on the target object.
+
+struct Object
+{
+    void sub_00485790(int first, int second);
+};
+
+// Imported through the import-table slot at 0x0072F1F0. A one-argument cdecl
+// import taking a string and returning int; assumed to be the CRT's atoi,
+// which is not confirmed.
+extern "C" __declspec(dllimport) int __cdecl atoi(const char*);
+
+void __cdecl sub_00487CE0(Object* target, int unused, char** args)
+{
+    target->sub_00485790(atoi(args[2]), atoi(args[3]));
 }
 
 // ============================================================================
@@ -92335,6 +92395,31 @@ void __cdecl sub_00522B10(int a1, int a2, int a3)
 }
 
 // ============================================================================
+// [VERIFIED] sub_00522B50 = Script::AIStimulusTable_AddBasicEvent (0x00522B50, 44 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_00439EA0 (PC 0x00439EA0), which was matched first;
+// its addresses and names were swapped for this function's.
+// sub_00522B50 (PC 0x00522B50, 44 bytes)
+// Handler that parses two integer arguments from an argument array and
+// forwards them to a member function on the target object.
+
+struct Object
+{
+    void sub_0050CE70(int first, int second);
+};
+
+// Imported through the import-table slot at 0x0072F1F0. A one-argument cdecl
+// import taking a string and returning int; assumed to be the CRT's atoi,
+// which is not confirmed.
+extern "C" __declspec(dllimport) int __cdecl atoi(const char*);
+
+void __cdecl sub_00522B50(Object* target, int unused, char** args)
+{
+    target->sub_0050CE70(atoi(args[2]), atoi(args[3]));
+}
+
+// ============================================================================
 // [VERIFIED] sub_00522CC0 (0x00522CC0, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: Builds the script class record for AIStimulusTable: stores its name, sets type byte +0x28 to 9 and adds it to the list of script classes (0x00495680).
@@ -121616,6 +121701,31 @@ void __cdecl sub_00587AA0(Class_00587AA0* object, int argc, const char** argv)
 }
 
 // ============================================================================
+// [VERIFIED] sub_00587AC0 = Script::CharacterObject_SetTimeOfDayParameters (0x00587AC0, 44 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_00439EA0 (PC 0x00439EA0), which was matched first;
+// its addresses and names were swapped for this function's.
+// sub_00587AC0 (PC 0x00587AC0, 44 bytes)
+// Handler that parses two integer arguments from an argument array and
+// forwards them to a member function on the target object.
+
+struct Object
+{
+    void sub_00573460(int first, int second);
+};
+
+// Imported through the import-table slot at 0x0072F1F0. A one-argument cdecl
+// import taking a string and returning int; assumed to be the CRT's atoi,
+// which is not confirmed.
+extern "C" __declspec(dllimport) int __cdecl atoi(const char*);
+
+void __cdecl sub_00587AC0(Object* target, int unused, char** args)
+{
+    target->sub_00573460(atoi(args[2]), atoi(args[3]));
+}
+
+// ============================================================================
 // [VERIFIED] sub_00587AF0 = Script::CharacterObject_SyncInventoryToAllWeapons (0x00587AF0, 9 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -150877,6 +150987,46 @@ Class_005E2ED0* Class_005E2ED0::sub_005E2ED0(int a1, int a2)
 }
 
 // ============================================================================
+// [VERIFIED] sub_005E2FD0 = Class_005E2FD0::Constructor (0x005E2FD0, 41 B)
+// By: RRutherrfordd (Founder) | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// sub_005E2FD0 (PC 0x005E2FD0, 41 bytes)
+// Constructor-shaped routine: run the wider five-argument init with the two
+// extra arguments zeroed, then stamp a constant address into the first slot
+// of the object and return the object.
+
+// Constant data whose address is written to offset 0 of the object right after
+// the init call. Most likely this class's virtual table, but nothing here reads
+// it, so it keeps its address name.
+extern "C" char DAT_00758468[];
+
+class Class_005E2FD0
+{
+public:
+    // a1..a3 are only passed straight through; nothing here shows what they mean.
+    Class_005E2FD0* sub_005E2FD0(int a1, int a2, int a3);
+
+    // Five-argument init on the same object, called before the offset-0 store.
+    // It behaves like a base-class constructor, but its body is not visible
+    // here, so it keeps its address name.
+    void sub_005E1F80(int, int, int, int, int);
+
+    // m_vtable: the slot at +0x00 receives a constant table address as the last
+    // step before `this` is returned, the way a constructor installs its vtable.
+    void* m_vtable; // +0x00
+};
+
+Class_005E2FD0* Class_005E2FD0::sub_005E2FD0(int a1, int a2, int a3)
+{
+    // Same three arguments, with the last two parameters of the wider routine zeroed.
+    sub_005E1F80(a1, a2, a3, 0, 0);
+
+    // Install this class's table pointer over whatever the init call left at +0.
+    m_vtable = DAT_00758468;
+    return this;
+}
+
+// ============================================================================
 // [VERIFIED] sub_005E3240 (0x005E3240, 83 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -151436,6 +151586,33 @@ L_44:
 }
 
 // ============================================================================
+// [VERIFIED] sub_005E5040 (0x005E5040, 41 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_005E2FD0 (PC 0x005E2FD0), which was matched first;
+// its addresses and names were swapped for this function's.
+// sub_005E5040 (PC 0x005E5040, 41 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+extern "C" char DAT_0075929C[];
+
+class Class_005E5040
+{
+public:
+    Class_005E5040* sub_005E5040(int a1, int a2, int a3);
+    void sub_005E1F80(int, int, int, int, int);
+    int m_Field00; // +0x00
+};
+
+Class_005E5040* Class_005E5040::sub_005E5040(int a1, int a2, int a3)
+{
+    sub_005E1F80(a1, a2, a3, 0, 0);
+    m_Field00 = (int)DAT_0075929C;
+    return this;
+}
+
+// ============================================================================
 // [VERIFIED] sub_005E5930 (0x005E5930, 37 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -151458,6 +151635,33 @@ void __cdecl sub_005E5930(void)
     if (!(*(int*)(DAT_0082A2A8 + 96) & 8)) {
         ((Object*)DAT_0082A2A8)->sub_005DAAE0(0, (int)DAT_007394AC, 1, 16, 0, 0, 0, 0);
     }
+}
+
+// ============================================================================
+// [VERIFIED] sub_005E5960 (0x005E5960, 41 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_005E2FD0 (PC 0x005E2FD0), which was matched first;
+// its addresses and names were swapped for this function's.
+// sub_005E5960 (PC 0x005E5960, 41 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+extern "C" char DAT_00759578[];
+
+class Class_005E5960
+{
+public:
+    Class_005E5960* sub_005E5960(int a1, int a2, int a3);
+    void sub_005E1F80(int, int, int, int, int);
+    int m_Field00; // +0x00
+};
+
+Class_005E5960* Class_005E5960::sub_005E5960(int a1, int a2, int a3)
+{
+    sub_005E1F80(a1, a2, a3, 0, 0);
+    m_Field00 = (int)DAT_00759578;
+    return this;
 }
 
 // ============================================================================
@@ -151488,6 +151692,33 @@ Class_005E5F40* Class_005E5F40::sub_005E5F40(int a1, int a2)
     sub_005E1B50(a1, a2);
     m_Field00 = (int)DAT_0075965C;
     m_Field64 = (int)DAT_00759644;
+    return this;
+}
+
+// ============================================================================
+// [VERIFIED] sub_005E5F80 (0x005E5F80, 41 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_005E2FD0 (PC 0x005E2FD0), which was matched first;
+// its addresses and names were swapped for this function's.
+// sub_005E5F80 (PC 0x005E5F80, 41 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+extern "C" char DAT_0075976C[];
+
+class Class_005E5F80
+{
+public:
+    Class_005E5F80* sub_005E5F80(int a1, int a2, int a3);
+    void sub_005E1F80(int, int, int, int, int);
+    int m_Field00; // +0x00
+};
+
+Class_005E5F80* Class_005E5F80::sub_005E5F80(int a1, int a2, int a3)
+{
+    sub_005E1F80(a1, a2, a3, 0, 0);
+    m_Field00 = (int)DAT_0075976C;
     return this;
 }
 
@@ -156743,6 +156974,95 @@ int __cdecl TapeMixTape_GetTrackIndex(Class_005F0820* object, int argc, const ch
     return object->m_Field20.vfunc_02(track);
 }
 
+}
+
+// ============================================================================
+// [VERIFIED] sub_005F0860 = Script::TapePlayer_SetCurrentPlaylist (0x005F0860, 49 B)
+// By: RRutherrfordd (Founder) | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Script::TapePlayer_SetCurrentPlaylist (PC 0x005F0860, 49 bytes)
+// Script handler: takes the value in the third slot of the argument block,
+// resolves it to an object with sub_00444540, casts that object with the
+// RTTI helper (sub_007027CC has the shape of __RTDynamicCast) and hands the
+// result to the target object.
+
+// Named after the recorded function name (TapePlayer_SetCurrentPlaylist):
+// this is the object whose member function receives the casted result.
+struct TapePlayer
+{
+    // Stand-in kept: this name is how the callee's address is checked.
+    // By the handler's name it presumably sets the current playlist.
+    void sub_005F1780(void* castedObject);
+};
+
+// Argument block passed to the handler. Only the slot at +8 is read here;
+// what the fields mean is not shown by this code, so the stand-ins stay.
+struct CallArgs
+{
+    int m_Field00;
+    int m_Field04;
+    void* m_Field08;   // passed as the key to sub_00444540
+};
+
+extern "C" char DAT_007B8C70[];   // source type descriptor (3rd argument of the cast helper)
+extern "C" char DAT_007DB02C[];   // target type descriptor (4th argument of the cast helper)
+
+// Lookup: turns the key from the argument block into an object pointer.
+extern "C" void* __cdecl sub_00444540(void* key, int flags);
+
+// RTTI cast helper, argument layout of __RTDynamicCast.
+extern "C" void* __cdecl sub_007027CC(void* ptr, int vfDelta, void* srcType, void* targetType, int isReference);
+
+namespace Script
+{
+    // tapePlayer: named after the handler name; it is the 'this' of the member call.
+    // unused:     second stack argument, never read.
+    // args:       argument block, see CallArgs.
+    void __cdecl TapePlayer_SetCurrentPlaylist(TapePlayer* tapePlayer, int unused, CallArgs* args)
+    {
+        // 'found' first holds the key, then the object the lookup returns for it.
+        void* found = args->m_Field08;
+        found = sub_00444540(found, 0);
+
+        // Cast from the DAT_007B8C70 type to the DAT_007DB02C type and pass the result on.
+        tapePlayer->sub_005F1780(
+            sub_007027CC(found, 0, DAT_007B8C70, DAT_007DB02C, 0));
+    }
+}
+
+// ============================================================================
+// [VERIFIED] sub_005F08A0 = Script::TapePlayer_SetCurrentTrack (0x005F08A0, 49 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_005F0860 (PC 0x005F0860), which was matched first;
+// its addresses and names were swapped for this function's.
+// sub_005F08A0 (PC 0x005F08A0, 49 bytes)
+// Looks up an object from the argument block, casts it with the RTTI helper
+// (sub_007027CC has the shape of __RTDynamicCast) and hands the result to the target object.
+
+struct Object
+{
+    void sub_005F17B0(void* castedObject);
+};
+
+struct CallArgs
+{
+    int m_Field00;
+    int m_Field04;
+    void* m_Field08;
+};
+
+extern "C" char DAT_007B8C70[];   // source type descriptor
+extern "C" char DAT_007D5CC0[];   // target type descriptor
+extern "C" void* __cdecl sub_00444540(void* key, int flags);
+extern "C" void* __cdecl sub_007027CC(void* ptr, int vfDelta, void* srcType, void* targetType, int isReference);
+
+void __cdecl sub_005F08A0(Object* object, int unused, CallArgs* args)
+{
+    void* found = args->m_Field08;
+    found = sub_00444540(found, 0);
+    object->sub_005F17B0(
+        sub_007027CC(found, 0, DAT_007B8C70, DAT_007D5CC0, 0));
 }
 
 // ============================================================================
@@ -187130,6 +187450,110 @@ void __cdecl VehicleObject_Reset(Class_00636650* object)
     }
 }
 
+}
+
+// ============================================================================
+// [VERIFIED] sub_00635810 = Script::VehicleObject_AddHealth (0x00635810, 46 B)
+// By: RRutherrfordd (Founder) | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Script::VehicleObject_AddHealth (PC 0x00635810, 46 bytes)
+//
+// Script command handler: reads a float out of the third argument block,
+// looks something up on the vehicle object and, if it exists, hands the
+// float to it.
+//
+// The float result is stored back into the third argument's stack slot,
+// so the source reuses that parameter as storage for the value.
+
+// Kept as a stand-in: the code only shows that the float is passed to it.
+struct Target
+{
+    // Stand-in kept: the function name suggests the float is a health
+    // amount, but nothing shows whether this adds, sets or forwards it.
+    void sub_00638E30(float value);
+};
+
+// Named after the "VehicleObject" part of the recorded function name;
+// the first argument is the object the command acts on.
+struct VehicleObject
+{
+    // Stand-in kept: all the code shows is that it returns a pointer
+    // which may be null.
+    Target* sub_00636650();
+};
+
+// Stand-in field names kept: only the field at +8 is read, and only as
+// an int handed to sub_004C0880.
+struct Params
+{
+    int m_Field00;
+    int m_Field04;
+    int m_Field08;
+};
+
+// Stand-in kept: takes the int at Params+8 and returns a float; what it
+// does to get there is not visible here.
+extern "C" float __cdecl sub_004C0880(int);
+
+namespace Script
+{
+
+// vehicle: named from the function name (VehicleObject_...).
+// unused:  the second argument is never read.
+// params:  first read as a Params*, then its stack slot holds the float.
+void __cdecl VehicleObject_AddHealth(VehicleObject* vehicle, int unused, Params* params)
+{
+    Target* target;
+
+    // The float is written over the 'params' argument slot on purpose.
+    *(float*)&params = sub_004C0880(params->m_Field08);
+
+    target = vehicle->sub_00636650();
+    if (target) {
+        target->sub_00638E30(*(float*)&params);
+    }
+}
+
+} // namespace Script
+
+// ============================================================================
+// [VERIFIED] sub_00635840 = Script::vehicleObject_SetHealthCallbackThresholdPercent (0x00635840, 46 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_00635810 (PC 0x00635810), which was matched first;
+// its addresses and names were swapped for this function's.
+// sub_00635840 (PC 0x00635840, 46 bytes)
+// The float result is stored back into the third argument's stack slot,
+// so the source reuses that parameter as storage for the value.
+
+struct Target
+{
+    void sub_00636620(float value);
+};
+
+struct Object
+{
+    Target* sub_00636650();
+};
+
+struct Params
+{
+    int m_Field00;
+    int m_Field04;
+    int m_Field08;
+};
+
+extern "C" float __cdecl sub_004C0880(int);
+
+void __cdecl sub_00635840(Object* self, int unused, Params* params)
+{
+    Target* target;
+
+    *(float*)&params = sub_004C0880(params->m_Field08);
+    target = self->sub_00636650();
+    if (target) {
+        target->sub_00636620(*(float*)&params);
+    }
 }
 
 // ============================================================================

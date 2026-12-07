@@ -63397,6 +63397,16 @@
       "name": "RunDecisionTreeCode",
       "by": "the game's own strings and type information, read from the PC code",
       "why": "It runs an AI decision tree's compiled code: a switch over 170 opcodes (jump table at 0x0053AA44) that pushes and pops values on the stack object at 0x00824C5C (0x0053B940, 0x0053B9E0, 0x0053BC20 are called only from here), and it reads the register named ECDTRegister_TreeCmdSeq."
+    },
+    "pc:0x0069F4C0": {
+      "name": "pure3d::CameraAnimationController::ScalarDeletingDestructor",
+      "by": "RRutherrfordd (Founder)",
+      "why": "it restores the class's own vtable, releases the reference held at +0xAC, runs the base class's destructor body, frees `this` when flag bit 0 is set and returns `this` (suggested by claude-fable-5-2)"
+    },
+    "pc:0x005E2FD0": {
+      "name": "Class_005E2FD0::Constructor",
+      "by": "RRutherrfordd (Founder)",
+      "why": "it forwards its three arguments to a wider init routine with two zero extras, then stores a constant table address at offset 0 and returns this, which is the shape of a derived-class constructor. (suggested by claude-fable-5-2)"
     }
   },
   "members": {

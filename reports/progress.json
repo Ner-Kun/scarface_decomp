@@ -1,14 +1,14 @@
 {
   "schema": "scarface_progress_v1",
-  "updated_at": "2026-12-06 05:43:12",
+  "updated_at": "2026-12-06 22:26:06",
   "compiler": "Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86",
   "verified": {
-    "pc": 13271,
+    "pc": 13285,
     "xb": 13793,
-    "proto": 12763,
+    "proto": 12769,
     "ps2": 3793,
-    "total": 27064,
-    "bytes": 1296246,
+    "total": 27078,
+    "bytes": 1296902,
     "ps2_bytes": 36032,
     "stubs": 2229
   },
@@ -21,10 +21,10 @@
   },
   "source": {
     "member_functions": {
-      "pc": 4701,
+      "pc": 4703,
       "xb": 4993,
-      "proto": 4794,
-      "total": 9694
+      "proto": 4796,
+      "total": 9696
     },
     "shared_class": {
       "pc": 159,
@@ -33,10 +33,10 @@
       "total": 3032
     },
     "named": {
-      "pc": 2982,
+      "pc": 2992,
       "xb": 2927,
-      "proto": 2390,
-      "total": 5909
+      "proto": 2394,
+      "total": 5919
     }
   },
   "described": {
@@ -57,29 +57,29 @@
     "1-9 B": 3637,
     "10-19 B": 4179,
     "20-39 B": 9889,
-    "40-79 B": 6002,
+    "40-79 B": 6016,
     "80+ B": 3357
   },
   "contributors": {
-    "RRutherrfordd (Founder)": 37279,
+    "RRutherrfordd (Founder)": 37299,
     "NoahBPeterson": 6198,
     "lemiur": 122,
     "RRutherrford (Founder)": 21
   },
   "unattributed": 0,
   "queue": {
-    "pc": 10526,
+    "pc": 10512,
     "xb": 8410,
-    "proto": 8992,
+    "proto": 8986,
     "ps2": 20504,
-    "total": 18936,
+    "total": 18922,
     "tiers": {
       "TIER_1_QUICK": 165,
       "TIER_2_SMALL": 1075,
-      "TIER_3_MEDIUM": 3575,
+      "TIER_3_MEDIUM": 3561,
       "TIER_4_LARGE": 14121
     },
-    "bytes": 4752179,
+    "bytes": 4751523,
     "stubs": 79
   },
   "good_first": [
@@ -175,10 +175,10 @@
     }
   ],
   "pc_game": {
-    "verified": 13271,
+    "verified": 13285,
     "functions": 23797,
-    "verified_bytes": 601589,
-    "bytes": 3087503,
+    "verified_bytes": 602245,
+    "bytes": 3087613,
     "described": 2435,
     "readable": 185
   }

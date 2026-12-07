@@ -1,8 +1,8 @@
 // ============================================================================
 // SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, every function in address order
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 13,271 of 23,797 functions matched (55.77%). NOT COMPLETE YET.
-// The 10,526 still to do are listed in their place below as "// [TODO] address name (size)"
+// PROGRESS: 13,285 of 23,797 functions matched (55.83%). NOT COMPLETE YET.
+// The 10,512 still to do are listed in their place below as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -40592,7 +40592,41 @@ void __cdecl sub_00439E20()
     sub_00495A00((int)DAT_007BDE98, 1, 0, 0, 0x2e, 0, (int)sub_00439B30, 0, 0);   // "height"
 }
 
-// [TODO] 0x00439EA0 sub_00439EA0 (44 B)
+// ============================================================================
+// [VERIFIED] sub_00439EA0 = Script::FEBoxObject_SetTriPosition (0x00439EA0, 44 B)
+// By: RRutherrfordd (Founder) | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Script::FEBoxObject_SetTriPosition (PC 0x00439EA0, 44 bytes)
+// Script command handler: converts two string arguments (args[2] and args[3])
+// to integers and passes them to a member function of the target object.
+
+// Class name rests on the "FEBoxObject_" prefix of this handler's recorded
+// name; nothing else about the class is visible from here.
+struct FEBoxObject
+{
+    // Stand-in name kept: the name is how the callee's address is checked.
+    // Given the handler's name it presumably sets the "tri position", but
+    // that is not confirmed from this function alone.
+    void sub_00438600(int first, int second);
+};
+
+// Called through the import-table slot at 0x0072F1F0. A one-argument cdecl
+// import taking a string and returning int; assumed to be the CRT's atoi,
+// which is not confirmed.
+extern "C" __declspec(dllimport) int __cdecl atoi(const char*);
+
+namespace Script
+{
+    // box:    the object the command acts on (first argument, loaded into ecx
+    //         for the member call).
+    // unused: second argument, never read here.
+    // args:   array of argument strings; only entries 2 and 3 are used.
+    void __cdecl FEBoxObject_SetTriPosition(FEBoxObject* box, int unused, char** args)
+    {
+        box->sub_00438600(atoi(args[2]), atoi(args[3]));
+    }
+}
+
 // [TODO] 0x00439ED0 sub_00439ED0 (53 B)
 // ============================================================================
 // [VERIFIED] sub_00439F10 = Script::FESpriteObject_SetCurrentItem (0x00439F10, 28 B)
@@ -80954,7 +80988,31 @@ void __cdecl sub_00487CC0(int a1, int a2, int a3)
     ((Object*)a1)->sub_00485170(sub_004C05C0(*(int*)(a3 + 8)));
 }
 
-// [TODO] 0x00487CE0 sub_00487CE0 (44 B)
+// ============================================================================
+// [VERIFIED] sub_00487CE0 = Script::SaveGameController_ActivateQueue (0x00487CE0, 44 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_00439EA0 (PC 0x00439EA0), which was matched first;
+// its addresses and names were swapped for this function's.
+// sub_00487CE0 (PC 0x00487CE0, 44 bytes)
+// Handler that parses two integer arguments from an argument array and
+// forwards them to a member function on the target object.
+
+struct Object
+{
+    void sub_00485790(int first, int second);
+};
+
+// Imported through the import-table slot at 0x0072F1F0. A one-argument cdecl
+// import taking a string and returning int; assumed to be the CRT's atoi,
+// which is not confirmed.
+extern "C" __declspec(dllimport) int __cdecl atoi(const char*);
+
+void __cdecl sub_00487CE0(Object* target, int unused, char** args)
+{
+    target->sub_00485790(atoi(args[2]), atoi(args[3]));
+}
+
 // ============================================================================
 // [VERIFIED] sub_00487D10 (0x00487D10, 115 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -137989,7 +138047,31 @@ void __cdecl sub_00522B10(int a1, int a2, int a3)
 }
 
 // [TODO] 0x00522B30 sub_00522B30 (30 B)
-// [TODO] 0x00522B50 sub_00522B50 (44 B)
+// ============================================================================
+// [VERIFIED] sub_00522B50 = Script::AIStimulusTable_AddBasicEvent (0x00522B50, 44 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_00439EA0 (PC 0x00439EA0), which was matched first;
+// its addresses and names were swapped for this function's.
+// sub_00522B50 (PC 0x00522B50, 44 bytes)
+// Handler that parses two integer arguments from an argument array and
+// forwards them to a member function on the target object.
+
+struct Object
+{
+    void sub_0050CE70(int first, int second);
+};
+
+// Imported through the import-table slot at 0x0072F1F0. A one-argument cdecl
+// import taking a string and returning int; assumed to be the CRT's atoi,
+// which is not confirmed.
+extern "C" __declspec(dllimport) int __cdecl atoi(const char*);
+
+void __cdecl sub_00522B50(Object* target, int unused, char** args)
+{
+    target->sub_0050CE70(atoi(args[2]), atoi(args[3]));
+}
+
 // [TODO] 0x00522B80 sub_00522B80 (48 B)
 // [TODO] 0x00522BB0 sub_00522BB0 (49 B)
 // [TODO] 0x00522BF0 sub_00522BF0 (196 B)
@@ -176816,7 +176898,7 @@ int Class_00564F10::sub_00564F10()
     return sub_00443A00(m_Field28C) != 0;
 }
 
-// [TODO] 0x00564F30 sub_00564F30 (32 B)
+// [TODO] 0x00564F30 sub_00564F30 (77 B)
 // ============================================================================
 // [VERIFIED] sub_00564F80 (0x00564F80, 17 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -179883,7 +179965,7 @@ void Class_0056C970::sub_0056C970()
 // [TODO] 0x0056CD20 sub_0056CD20 (512 B)
 // [TODO] 0x0056CF20 sub_0056CF20 (1173 B)
 // [TODO] 0x0056D3C0 ActionState::vfunc_08 (528 B)
-// [TODO] 0x0056D5D0 WallCover::vfunc_08 (1024 B)
+// [TODO] 0x0056D5D0 WallCover::vfunc_08 (1068 B)
 // ============================================================================
 // [VERIFIED] AnimationLoaderObject::vfunc_00 (0x0056DA00, 6 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -195040,7 +195122,31 @@ void __cdecl sub_00587AA0(Class_00587AA0* object, int argc, const char** argv)
     object->sub_00573480(atoi(argv[2]));
 }
 
-// [TODO] 0x00587AC0 sub_00587AC0 (44 B)
+// ============================================================================
+// [VERIFIED] sub_00587AC0 = Script::CharacterObject_SetTimeOfDayParameters (0x00587AC0, 44 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_00439EA0 (PC 0x00439EA0), which was matched first;
+// its addresses and names were swapped for this function's.
+// sub_00587AC0 (PC 0x00587AC0, 44 bytes)
+// Handler that parses two integer arguments from an argument array and
+// forwards them to a member function on the target object.
+
+struct Object
+{
+    void sub_00573460(int first, int second);
+};
+
+// Imported through the import-table slot at 0x0072F1F0. A one-argument cdecl
+// import taking a string and returning int; assumed to be the CRT's atoi,
+// which is not confirmed.
+extern "C" __declspec(dllimport) int __cdecl atoi(const char*);
+
+void __cdecl sub_00587AC0(Object* target, int unused, char** args)
+{
+    target->sub_00573460(atoi(args[2]), atoi(args[3]));
+}
+
 // ============================================================================
 // [VERIFIED] sub_00587AF0 = Script::CharacterObject_SyncInventoryToAllWeapons (0x00587AF0, 9 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -259136,7 +259242,46 @@ void* PauseMenuPageDebug::vfunc_00()
 // [TODO] 0x005E2F10 PauseMenuPageDebug::vfunc_63 (51 B)
 // [TODO] 0x005E2F50 PauseMenuPageDebug::vfunc_61 (60 B)
 // [TODO] 0x005E2F90 PauseMenuPageDebug::vfunc_62 (60 B)
-// [TODO] 0x005E2FD0 sub_005E2FD0 (41 B)
+// ============================================================================
+// [VERIFIED] sub_005E2FD0 = Class_005E2FD0::Constructor (0x005E2FD0, 41 B)
+// By: RRutherrfordd (Founder) | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// sub_005E2FD0 (PC 0x005E2FD0, 41 bytes)
+// Constructor-shaped routine: run the wider five-argument init with the two
+// extra arguments zeroed, then stamp a constant address into the first slot
+// of the object and return the object.
+
+// Constant data whose address is written to offset 0 of the object right after
+// the init call. Most likely this class's virtual table, but nothing here reads
+// it, so it keeps its address name.
+extern "C" char DAT_00758468[];
+
+class Class_005E2FD0
+{
+public:
+    // a1..a3 are only passed straight through; nothing here shows what they mean.
+    Class_005E2FD0* sub_005E2FD0(int a1, int a2, int a3);
+
+    // Five-argument init on the same object, called before the offset-0 store.
+    // It behaves like a base-class constructor, but its body is not visible
+    // here, so it keeps its address name.
+    void sub_005E1F80(int, int, int, int, int);
+
+    // m_vtable: the slot at +0x00 receives a constant table address as the last
+    // step before `this` is returned, the way a constructor installs its vtable.
+    void* m_vtable; // +0x00
+};
+
+Class_005E2FD0* Class_005E2FD0::sub_005E2FD0(int a1, int a2, int a3)
+{
+    // Same three arguments, with the last two parameters of the wider routine zeroed.
+    sub_005E1F80(a1, a2, a3, 0, 0);
+
+    // Install this class's table pointer over whatever the init call left at +0.
+    m_vtable = DAT_00758468;
+    return this;
+}
+
 // [TODO] 0x005E3000 PauseMenuPageDebug::PauseMenuPageDebugItem::vfunc_05 (124 B)
 // [TODO] 0x005E3080 PauseMenuPageDebug::vfunc_44 (444 B)
 // ============================================================================
@@ -260498,7 +260643,33 @@ void PauseMenuPageRewards::vfunc_65()
 // [TODO] 0x005E4ED0 PauseMenuPageRewards::vfunc_61 (147 B)
 // [TODO] 0x005E4F70 PauseMenuPageRewards::vfunc_62 (147 B)
 // [TODO] 0x005E5010 PauseMenuPageRewards::vfunc_54 (34 B)
-// [TODO] 0x005E5040 sub_005E5040 (41 B)
+// ============================================================================
+// [VERIFIED] sub_005E5040 (0x005E5040, 41 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_005E2FD0 (PC 0x005E2FD0), which was matched first;
+// its addresses and names were swapped for this function's.
+// sub_005E5040 (PC 0x005E5040, 41 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+extern "C" char DAT_0075929C[];
+
+class Class_005E5040
+{
+public:
+    Class_005E5040* sub_005E5040(int a1, int a2, int a3);
+    void sub_005E1F80(int, int, int, int, int);
+    int m_Field00; // +0x00
+};
+
+Class_005E5040* Class_005E5040::sub_005E5040(int a1, int a2, int a3)
+{
+    sub_005E1F80(a1, a2, a3, 0, 0);
+    m_Field00 = (int)DAT_0075929C;
+    return this;
+}
+
 // [TODO] 0x005E5070 PauseMenuPageRewards::PauseMenuPageRewardsItem::vfunc_05 (183 B)
 // [TODO] 0x005E5130 sub_005E5130 (229 B)
 // [TODO] 0x005E5220 PauseMenuPageRewards::PauseMenuPageCheatItem::vfunc_05 (45 B)
@@ -260936,7 +261107,33 @@ void __cdecl sub_005E5930(void)
     }
 }
 
-// [TODO] 0x005E5960 sub_005E5960 (41 B)
+// ============================================================================
+// [VERIFIED] sub_005E5960 (0x005E5960, 41 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_005E2FD0 (PC 0x005E2FD0), which was matched first;
+// its addresses and names were swapped for this function's.
+// sub_005E5960 (PC 0x005E5960, 41 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+extern "C" char DAT_00759578[];
+
+class Class_005E5960
+{
+public:
+    Class_005E5960* sub_005E5960(int a1, int a2, int a3);
+    void sub_005E1F80(int, int, int, int, int);
+    int m_Field00; // +0x00
+};
+
+Class_005E5960* Class_005E5960::sub_005E5960(int a1, int a2, int a3)
+{
+    sub_005E1F80(a1, a2, a3, 0, 0);
+    m_Field00 = (int)DAT_00759578;
+    return this;
+}
+
 // [TODO] 0x005E5990 PauseMenuPageSerialize::vfunc_44 (503 B)
 // [TODO] 0x005E5B90 sub_005E5B90 (377 B)
 // [TODO] 0x005E5D10 PauseMenuPageSerialize::vfunc_54 (554 B)
@@ -260994,7 +261191,33 @@ void* PauseMenuPageStats::vfunc_00()
     return DAT_0082AAC8;
 }
 
-// [TODO] 0x005E5F80 sub_005E5F80 (41 B)
+// ============================================================================
+// [VERIFIED] sub_005E5F80 (0x005E5F80, 41 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_005E2FD0 (PC 0x005E2FD0), which was matched first;
+// its addresses and names were swapped for this function's.
+// sub_005E5F80 (PC 0x005E5F80, 41 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+extern "C" char DAT_0075976C[];
+
+class Class_005E5F80
+{
+public:
+    Class_005E5F80* sub_005E5F80(int a1, int a2, int a3);
+    void sub_005E1F80(int, int, int, int, int);
+    int m_Field00; // +0x00
+};
+
+Class_005E5F80* Class_005E5F80::sub_005E5F80(int a1, int a2, int a3)
+{
+    sub_005E1F80(a1, a2, a3, 0, 0);
+    m_Field00 = (int)DAT_0075976C;
+    return this;
+}
+
 // [TODO] 0x005E5FB0 PauseMenuPageStats::PauseMenuPageStatsItem::vfunc_05 (384 B)
 // ============================================================================
 // [VERIFIED] sub_005E6130 (0x005E6130, 5 B)
@@ -269752,8 +269975,95 @@ int __cdecl TapeMixTape_GetTrackIndex(Class_005F0820* object, int argc, const ch
 
 }
 
-// [TODO] 0x005F0860 sub_005F0860 (49 B)
-// [TODO] 0x005F08A0 sub_005F08A0 (49 B)
+// ============================================================================
+// [VERIFIED] sub_005F0860 = Script::TapePlayer_SetCurrentPlaylist (0x005F0860, 49 B)
+// By: RRutherrfordd (Founder) | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Script::TapePlayer_SetCurrentPlaylist (PC 0x005F0860, 49 bytes)
+// Script handler: takes the value in the third slot of the argument block,
+// resolves it to an object with sub_00444540, casts that object with the
+// RTTI helper (sub_007027CC has the shape of __RTDynamicCast) and hands the
+// result to the target object.
+
+// Named after the recorded function name (TapePlayer_SetCurrentPlaylist):
+// this is the object whose member function receives the casted result.
+struct TapePlayer
+{
+    // Stand-in kept: this name is how the callee's address is checked.
+    // By the handler's name it presumably sets the current playlist.
+    void sub_005F1780(void* castedObject);
+};
+
+// Argument block passed to the handler. Only the slot at +8 is read here;
+// what the fields mean is not shown by this code, so the stand-ins stay.
+struct CallArgs
+{
+    int m_Field00;
+    int m_Field04;
+    void* m_Field08;   // passed as the key to sub_00444540
+};
+
+extern "C" char DAT_007B8C70[];   // source type descriptor (3rd argument of the cast helper)
+extern "C" char DAT_007DB02C[];   // target type descriptor (4th argument of the cast helper)
+
+// Lookup: turns the key from the argument block into an object pointer.
+extern "C" void* __cdecl sub_00444540(void* key, int flags);
+
+// RTTI cast helper, argument layout of __RTDynamicCast.
+extern "C" void* __cdecl sub_007027CC(void* ptr, int vfDelta, void* srcType, void* targetType, int isReference);
+
+namespace Script
+{
+    // tapePlayer: named after the handler name; it is the 'this' of the member call.
+    // unused:     second stack argument, never read.
+    // args:       argument block, see CallArgs.
+    void __cdecl TapePlayer_SetCurrentPlaylist(TapePlayer* tapePlayer, int unused, CallArgs* args)
+    {
+        // 'found' first holds the key, then the object the lookup returns for it.
+        void* found = args->m_Field08;
+        found = sub_00444540(found, 0);
+
+        // Cast from the DAT_007B8C70 type to the DAT_007DB02C type and pass the result on.
+        tapePlayer->sub_005F1780(
+            sub_007027CC(found, 0, DAT_007B8C70, DAT_007DB02C, 0));
+    }
+}
+
+// ============================================================================
+// [VERIFIED] sub_005F08A0 = Script::TapePlayer_SetCurrentTrack (0x005F08A0, 49 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_005F0860 (PC 0x005F0860), which was matched first;
+// its addresses and names were swapped for this function's.
+// sub_005F08A0 (PC 0x005F08A0, 49 bytes)
+// Looks up an object from the argument block, casts it with the RTTI helper
+// (sub_007027CC has the shape of __RTDynamicCast) and hands the result to the target object.
+
+struct Object
+{
+    void sub_005F17B0(void* castedObject);
+};
+
+struct CallArgs
+{
+    int m_Field00;
+    int m_Field04;
+    void* m_Field08;
+};
+
+extern "C" char DAT_007B8C70[];   // source type descriptor
+extern "C" char DAT_007D5CC0[];   // target type descriptor
+extern "C" void* __cdecl sub_00444540(void* key, int flags);
+extern "C" void* __cdecl sub_007027CC(void* ptr, int vfDelta, void* srcType, void* targetType, int isReference);
+
+void __cdecl sub_005F08A0(Object* object, int unused, CallArgs* args)
+{
+    void* found = args->m_Field08;
+    found = sub_00444540(found, 0);
+    object->sub_005F17B0(
+        sub_007027CC(found, 0, DAT_007B8C70, DAT_007D5CC0, 0));
+}
+
 // ============================================================================
 // [VERIFIED] sub_005F08E0 = Script::TapePlayer_GetCurrentTrack (0x005F08E0, 18 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -330783,8 +331093,110 @@ void __cdecl VehicleObject_Reset(Class_00636650* object)
 
 // [TODO] 0x006357A0 sub_006357A0 (55 B)
 // [TODO] 0x006357E0 sub_006357E0 (39 B)
-// [TODO] 0x00635810 sub_00635810 (46 B)
-// [TODO] 0x00635840 sub_00635840 (46 B)
+// ============================================================================
+// [VERIFIED] sub_00635810 = Script::VehicleObject_AddHealth (0x00635810, 46 B)
+// By: RRutherrfordd (Founder) | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Script::VehicleObject_AddHealth (PC 0x00635810, 46 bytes)
+//
+// Script command handler: reads a float out of the third argument block,
+// looks something up on the vehicle object and, if it exists, hands the
+// float to it.
+//
+// The float result is stored back into the third argument's stack slot,
+// so the source reuses that parameter as storage for the value.
+
+// Kept as a stand-in: the code only shows that the float is passed to it.
+struct Target
+{
+    // Stand-in kept: the function name suggests the float is a health
+    // amount, but nothing shows whether this adds, sets or forwards it.
+    void sub_00638E30(float value);
+};
+
+// Named after the "VehicleObject" part of the recorded function name;
+// the first argument is the object the command acts on.
+struct VehicleObject
+{
+    // Stand-in kept: all the code shows is that it returns a pointer
+    // which may be null.
+    Target* sub_00636650();
+};
+
+// Stand-in field names kept: only the field at +8 is read, and only as
+// an int handed to sub_004C0880.
+struct Params
+{
+    int m_Field00;
+    int m_Field04;
+    int m_Field08;
+};
+
+// Stand-in kept: takes the int at Params+8 and returns a float; what it
+// does to get there is not visible here.
+extern "C" float __cdecl sub_004C0880(int);
+
+namespace Script
+{
+
+// vehicle: named from the function name (VehicleObject_...).
+// unused:  the second argument is never read.
+// params:  first read as a Params*, then its stack slot holds the float.
+void __cdecl VehicleObject_AddHealth(VehicleObject* vehicle, int unused, Params* params)
+{
+    Target* target;
+
+    // The float is written over the 'params' argument slot on purpose.
+    *(float*)&params = sub_004C0880(params->m_Field08);
+
+    target = vehicle->sub_00636650();
+    if (target) {
+        target->sub_00638E30(*(float*)&params);
+    }
+}
+
+} // namespace Script
+
+// ============================================================================
+// [VERIFIED] sub_00635840 = Script::vehicleObject_SetHealthCallbackThresholdPercent (0x00635840, 46 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as sub_00635810 (PC 0x00635810), which was matched first;
+// its addresses and names were swapped for this function's.
+// sub_00635840 (PC 0x00635840, 46 bytes)
+// The float result is stored back into the third argument's stack slot,
+// so the source reuses that parameter as storage for the value.
+
+struct Target
+{
+    void sub_00636620(float value);
+};
+
+struct Object
+{
+    Target* sub_00636650();
+};
+
+struct Params
+{
+    int m_Field00;
+    int m_Field04;
+    int m_Field08;
+};
+
+extern "C" float __cdecl sub_004C0880(int);
+
+void __cdecl sub_00635840(Object* self, int unused, Params* params)
+{
+    Target* target;
+
+    *(float*)&params = sub_004C0880(params->m_Field08);
+    target = self->sub_00636650();
+    if (target) {
+        target->sub_00636620(*(float*)&params);
+    }
+}
+
 // ============================================================================
 // [VERIFIED] sub_00635870 = Script::VehicleObject_ApplyDamage (0x00635870, 50 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -340602,7 +341014,7 @@ void __cdecl SetGroundVisible(void* object, int argc, const char** argv)
 
 }
 
-// [TODO] 0x00643310 sub_00643310 (96 B)
+// [TODO] 0x00643310 sub_00643310 (115 B)
 // ============================================================================
 // [VERIFIED] ConcreteClassRep<GroundObject>::vfunc_01 (0x00643390, 45 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -392327,7 +392739,76 @@ int RCObject::vfunc_40()
 // [TODO] 0x0069ED30 sub_0069ED30 (189 B)
 // [TODO] 0x0069EDF0 pure3d::CameraAnimationController::vfunc_30 (651 B)
 // [TODO] 0x0069F080 pure3d::CameraAnimationController::vfunc_31 (1075 B)
-// [TODO] 0x0069F4C0 pure3d::CameraAnimationController::vfunc_03 (63 B)
+// ============================================================================
+// [VERIFIED] pure3d::CameraAnimationController::vfunc_03 (0x0069F4C0, 63 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// pure3d::CameraAnimationController::vfunc_03 (0x0069F4C0, 63 bytes, the PC game)
+// The scalar deleting destructor of CameraAnimationController, written out by hand so that
+// the function carries the vfunc_03 name: it puts the class's own vtable back, drops the
+// reference kept at +0xAC, runs BlendFrameController's destructor (0x0066AD80), and frees
+// the memory when asked (flag bit 0).
+
+extern "C" char DAT_0076B60C[];                    // CameraAnimationController's vtable
+extern "C" void __cdecl sub_006E9810(void* p);     // library operator delete
+
+namespace core {
+struct IRefCount
+{
+    virtual void vfunc_00();   // keeps a reference
+    virtual void vfunc_01();   // drops one
+};
+
+// Drops the reference held in a pointer slot and clears the slot.
+template <class T>
+inline void ReleaseAndClear(T*& slot)
+{
+    if (slot)
+    {
+        slot->vfunc_01();
+        slot = 0;
+    }
+}
+}
+
+namespace pure3d {
+
+// The base class, as far as this function needs it.
+class BlendFrameController
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    void sub_0066AD80();       // BlendFrameController's destructor body
+};
+
+class CameraAnimationController : public BlendFrameController
+{
+public:
+    virtual void* vfunc_03(unsigned int flags);
+    char m_pad04[0xA8];
+    core::IRefCount* m_FieldAC;   // +0xAC
+};
+
+void* CameraAnimationController::vfunc_03(unsigned int flags)
+{
+    // The vtable pointer is written back first, exactly where a destructor does it.
+    *(char**)this = DAT_0076B60C;
+
+    core::ReleaseAndClear(m_FieldAC);
+
+    sub_0066AD80();
+
+    if (flags & 1)
+    {
+        sub_006E9810(this);
+    }
+    return this;
+}
+
+}
+
 // ============================================================================
 // [VERIFIED] pure3d::CameraAnimationController::vfunc_05 (0x0069F500, 81 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -393963,7 +394444,78 @@ Class_006A1C50* Class_006A1C50::sub_006A1C50()
 // [TODO] 0x006A1CB0 pure3d::LightAnimationController::vfunc_30 (425 B)
 // [TODO] 0x006A1E60 sub_006A1E60 (162 B)
 // [TODO] 0x006A1F10 pure3d::LightAnimationController::vfunc_31 (2013 B)
-// [TODO] 0x006A26F0 pure3d::LightAnimationController::vfunc_03 (63 B)
+// ============================================================================
+// [VERIFIED] pure3d::LightAnimationController::vfunc_03 (0x006A26F0, 63 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as pure3d::CameraAnimationController::vfunc_03 (PC 0x0069F4C0), which was matched first;
+// its addresses and names were swapped for this function's.
+// pure3d::LightAnimationController::vfunc_03 (0x006A26F0, 63 bytes, the PC game)
+// The scalar deleting destructor of LightAnimationController, written out by hand so that
+// the function carries the vfunc_03 name: it puts the class's own vtable back, drops the
+// reference kept at +0xAC, runs BlendFrameController's destructor (0x0066AD80), and frees
+// the memory when asked (flag bit 0).
+
+extern "C" char DAT_0076B99C[];                    // LightAnimationController's vtable
+extern "C" void __cdecl sub_006E9810(void* p);     // library operator delete
+
+namespace core {
+struct IRefCount
+{
+    virtual void vfunc_00();   // keeps a reference
+    virtual void vfunc_01();   // drops one
+};
+
+// Drops the reference held in a pointer slot and clears the slot.
+template <class T>
+inline void ReleaseAndClear(T*& slot)
+{
+    if (slot)
+    {
+        slot->vfunc_01();
+        slot = 0;
+    }
+}
+}
+
+namespace pure3d {
+
+// The base class, as far as this function needs it.
+class BlendFrameController
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    void sub_0066AD80();       // BlendFrameController's destructor body
+};
+
+class LightAnimationController : public BlendFrameController
+{
+public:
+    virtual void* vfunc_03(unsigned int flags);
+    char m_pad04[0xA8];
+    core::IRefCount* m_FieldAC;   // +0xAC
+};
+
+void* LightAnimationController::vfunc_03(unsigned int flags)
+{
+    // The vtable pointer is written back first, exactly where a destructor does it.
+    *(char**)this = DAT_0076B99C;
+
+    core::ReleaseAndClear(m_FieldAC);
+
+    sub_0066AD80();
+
+    if (flags & 1)
+    {
+        sub_006E9810(this);
+    }
+    return this;
+}
+
+}
+
 // ============================================================================
 // [VERIFIED] pure3d::LightAnimationController::vfunc_05 (0x006A2730, 81 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -451003,7 +451555,7 @@ void* d3dLayeredShader::vfunc_04()
 
 }
 
-// [TODO] 0x00705420 pure3d::d3dLayeredShader::vfunc_24 (16 B)
+// [TODO] 0x00705420 pure3d::d3dLayeredShader::vfunc_24 (17 B)
 // ============================================================================
 // [VERIFIED] sub_00705440 (0x00705440, 44 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -451590,7 +452142,7 @@ void* d3dCharacterShader::vfunc_04()
 }
 
 // [TODO] 0x00707360 pure3d::d3dShader::vfunc_22 (38 B)
-// [TODO] 0x00707390 pure3d::d3dCharacterShader::vfunc_24 (16 B)
+// [TODO] 0x00707390 pure3d::d3dCharacterShader::vfunc_24 (17 B)
 // [TODO] 0x007073B0 sub_007073B0 (1319 B)
 // [TODO] 0x007078E0 sub_007078E0 (77 B)
 // ============================================================================

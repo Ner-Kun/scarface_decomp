@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — April 2006 prototype game.xbe, engine/GlobalFunctions.cpp (7969 verified)
+// SCARFACE: THE WORLD IS YOURS — April 2006 prototype game.xbe, engine/GlobalFunctions.cpp (7973 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 7,969 of 15,000 functions matched (53.13%). NOT COMPLETE YET.
-// The 7,031 still to do are listed in their place in Original_Binary_Order_Proto.cpp as "// [TODO] address name (size)"
+// PROGRESS: 7,973 of 14,805 functions matched (53.85%). NOT COMPLETE YET.
+// The 6,832 still to do are listed in their place in Original_Binary_Order_Proto.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -123034,6 +123034,76 @@ bool __cdecl sub_0019F600(int a1)
 }
 
 // ============================================================================
+// [VERIFIED] sub_0019F6F0 = Script::TapePlayer_SetCurrentPlaylist (0x0019F6F0, 49 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_005F0860 (PC 0x005F0860), which was matched first;
+// its addresses and names were swapped for this function's.
+// sub_0019F6F0 (PC 0x0019F6F0, 49 bytes)
+// Looks up an object from the argument block, casts it with the RTTI helper
+// (sub_002C92F8 has the shape of __RTDynamicCast) and hands the result to the target object.
+
+struct Object
+{
+    void sub_001A02A0(void* castedObject);
+};
+
+struct CallArgs
+{
+    int m_Field00;
+    int m_Field04;
+    void* m_Field08;
+};
+
+extern "C" char DAT_003F45D8[];   // source type descriptor
+extern "C" char DAT_004151A8[];   // target type descriptor
+extern "C" void* __cdecl sub_00028CF0(void* key, int flags);
+extern "C" void* __cdecl sub_002C92F8(void* ptr, int vfDelta, void* srcType, void* targetType, int isReference);
+
+void __cdecl sub_0019F6F0(Object* object, int unused, CallArgs* args)
+{
+    void* found = args->m_Field08;
+    found = sub_00028CF0(found, 0);
+    object->sub_001A02A0(
+        sub_002C92F8(found, 0, DAT_003F45D8, DAT_004151A8, 0));
+}
+
+// ============================================================================
+// [VERIFIED] sub_0019F730 = Script::TapePlayer_SetCurrentTrack (0x0019F730, 49 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_005F0860 (PC 0x005F0860), which was matched first;
+// its addresses and names were swapped for this function's.
+// sub_0019F730 (PC 0x0019F730, 49 bytes)
+// Looks up an object from the argument block, casts it with the RTTI helper
+// (sub_002C92F8 has the shape of __RTDynamicCast) and hands the result to the target object.
+
+struct Object
+{
+    void sub_001A02C0(void* castedObject);
+};
+
+struct CallArgs
+{
+    int m_Field00;
+    int m_Field04;
+    void* m_Field08;
+};
+
+extern "C" char DAT_003F45D8[];   // source type descriptor
+extern "C" char DAT_0040F86C[];   // target type descriptor
+extern "C" void* __cdecl sub_00028CF0(void* key, int flags);
+extern "C" void* __cdecl sub_002C92F8(void* ptr, int vfDelta, void* srcType, void* targetType, int isReference);
+
+void __cdecl sub_0019F730(Object* object, int unused, CallArgs* args)
+{
+    void* found = args->m_Field08;
+    found = sub_00028CF0(found, 0);
+    object->sub_001A02C0(
+        sub_002C92F8(found, 0, DAT_003F45D8, DAT_0040F86C, 0));
+}
+
+// ============================================================================
 // [VERIFIED] sub_0019F770 = Script::TapePlayer_GetCurrentTrack (0x0019F770, 18 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -139002,6 +139072,86 @@ void __cdecl VehicleObject_SetSirenEnabled(Class_00217470_00216030* object, int 
     }
 }
 
+}
+
+// ============================================================================
+// [VERIFIED] sub_001DAC80 = Script::VehicleObject_AddHealth (0x001DAC80, 46 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_00635810 (PC 0x00635810), which was matched first;
+// its addresses and names were swapped for this function's.
+// sub_001DAC80 (PC 0x001DAC80, 46 bytes)
+// The float result is stored back into the third argument's stack slot,
+// so the source reuses that parameter as storage for the value.
+
+struct Target
+{
+    void sub_001DDF80(float value);
+};
+
+struct Object
+{
+    Target* sub_001DB8F0();
+};
+
+struct Params
+{
+    int m_Field00;
+    int m_Field04;
+    int m_Field08;
+};
+
+extern "C" float __cdecl sub_0008E890(int);
+
+void __cdecl sub_001DAC80(Object* self, int unused, Params* params)
+{
+    Target* target;
+
+    *(float*)&params = sub_0008E890(params->m_Field08);
+    target = self->sub_001DB8F0();
+    if (target) {
+        target->sub_001DDF80(*(float*)&params);
+    }
+}
+
+// ============================================================================
+// [VERIFIED] sub_001DACB0 = Script::vehicleObject_SetHealthCallbackThresholdPercent (0x001DACB0, 46 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as sub_00635810 (PC 0x00635810), which was matched first;
+// its addresses and names were swapped for this function's.
+// sub_001DACB0 (PC 0x001DACB0, 46 bytes)
+// The float result is stored back into the third argument's stack slot,
+// so the source reuses that parameter as storage for the value.
+
+struct Target
+{
+    void sub_001DB830(float value);
+};
+
+struct Object
+{
+    Target* sub_001DB8F0();
+};
+
+struct Params
+{
+    int m_Field00;
+    int m_Field04;
+    int m_Field08;
+};
+
+extern "C" float __cdecl sub_0008E890(int);
+
+void __cdecl sub_001DACB0(Object* self, int unused, Params* params)
+{
+    Target* target;
+
+    *(float*)&params = sub_0008E890(params->m_Field08);
+    target = self->sub_001DB8F0();
+    if (target) {
+        target->sub_001DB830(*(float*)&params);
+    }
 }
 
 // ============================================================================
