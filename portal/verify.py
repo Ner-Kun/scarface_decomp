@@ -38,7 +38,8 @@ DEFAULT_FLAGS = "/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4"
 
 
 def status() -> int:
-    reg = json.loads(REGISTRY.read_text(encoding="utf-8")) if REGISTRY.exists() else {"entries": {}}
+    import registry_store as RS
+    reg = RS.read(REGISTRY)                       # the live registry (PC) and the archived builds
     entries = reg.get("entries", {})
     queue = json.loads(QUEUE.read_text(encoding="utf-8")) if QUEUE.exists() else []
     open_tasks = [t for t in queue if f"{t.get('bin')}:0x{t.get('fva_int', 0):08X}" not in entries]

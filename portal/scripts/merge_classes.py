@@ -37,6 +37,7 @@ from typing import Dict, List, Optional, Tuple
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "portal" / "tools"))
+import registry_store as RS  # noqa: E402  (the live registry plus the archive)
 
 import class_merge as CM  # noqa: E402
 import names as NAMES  # noqa: E402
@@ -158,7 +159,7 @@ def main() -> int:
     ap.add_argument("--limit", type=int, default=0, help="only the first N classes (for a quick try)")
     args = ap.parse_args()
 
-    entries = json.loads(REGISTRY.read_text(encoding="utf-8"))["entries"]
+    entries = RS.read(REGISTRY)["entries"]          # with the archived builds
     todo = sorted(groups(entries, args.bin).items())
     if args.limit:
         todo = todo[:args.limit]

@@ -28,6 +28,7 @@ from typing import Callable, Dict, List, Optional, Tuple
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "portal" / "tools"))
+import registry_store as RS  # noqa: E402  (the live registry plus the archive)
 
 BINARIES = {"pc": "Scarface.exe", "xb": "default.xbe", "proto": "game.xbe"}
 INCLUDES = [ROOT / "reconstructed_src" / "include", ROOT / "reconstructed_src"]
@@ -79,7 +80,7 @@ def main(argv=None) -> int:
     if not bins:
         print("No game program in binaries/: see binaries/README.md.")
         return 2
-    entries = json.loads((ROOT / "reports" / "verified_registry.json").read_text(encoding="utf-8"))["entries"]
+    entries = RS.entries()
     keys = pick(entries, bins, None if args.all else args.sample, args.seed)
     images = {b: BinaryImage(ROOT / "binaries" / BINARIES[b]) for b in bins}
     names = NAMES.load(ROOT / "reports" / "names.json")

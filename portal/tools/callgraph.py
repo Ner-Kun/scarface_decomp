@@ -357,7 +357,8 @@ def functions(b: str = "xb") -> Dict[int, int]:
     for t in q:
         if t.get("bin") == b:
             out[int(t["fva_int"])] = int(t["size"])
-    reg = json.loads((ROOT / "reports" / "verified_registry.json").read_text())["entries"]
+    import registry_store as RS
+    reg = RS.entries()
     for k, e in reg.items():
         if k.startswith(b + ":"):
             out[int(e["va"], 16)] = int(e["size"])
@@ -367,7 +368,8 @@ def functions(b: str = "xb") -> Dict[int, int]:
 def class_names(b: str = "xb") -> Dict[int, str]:
     """function -> class from its name (names.json first, then the registry's symbol)."""
     out = {}
-    reg = json.loads((ROOT / "reports" / "verified_registry.json").read_text())["entries"]
+    import registry_store as RS
+    reg = RS.entries()
     for k, e in reg.items():
         if k.startswith(b + ":") and "::" in (e.get("symbol") or ""):
             out[int(e["va"], 16)] = e["symbol"].rsplit("::", 1)[0]

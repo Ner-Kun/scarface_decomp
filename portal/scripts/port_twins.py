@@ -54,6 +54,7 @@ from typing import Dict, Optional, Tuple
 PORTAL = Path(__file__).resolve().parents[1]
 ROOT = PORTAL.parent
 sys.path.insert(0, str(PORTAL / "tools"))
+import registry_store as RS  # noqa: E402  (the live registry plus the archive)
 
 FILES = {"xb": "default.xbe", "pc": "Scarface.exe", "proto": "game.xbe"}
 ADDRESS_NAME = re.compile(r"\b([A-Za-z][A-Za-z0-9]*_)([0-9A-F]{8})\b")
@@ -375,7 +376,7 @@ def main(argv=None) -> int:
             print(refusal(p) if p.exists() else f"binaries/{FILES[b]} is missing; see binaries/README.md.")
             return 2
         images[b] = BinaryImage(p)
-    reg = json.loads((ROOT / "reports" / "verified_registry.json").read_text(encoding="utf-8"))["entries"]
+    reg = RS.entries()
     names = NAMES.load(ROOT / "reports" / "names.json")
     known = {b: NAMES.addresses(names, b) for b in (args.a, args.b)}
     default = PC_FLAGS if args.b == "pc" else XB_FLAGS

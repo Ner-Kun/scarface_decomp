@@ -352,7 +352,7 @@
 
         <dl class="facts">
           <div><dt>PC version</dt><dd id="sb-pc">…</dd></div>
-          <div><dt>Xbox version</dt><dd id="sb-xb">…</dd></div>
+          <div id="fact-xb"><dt>Xbox version</dt><dd id="sb-xb">…</dd></div>
           <div><dt>Bytes matched</dt><dd id="sb-bytes">…</dd></div>
           <div><dt>Game scripts</dt><dd>635 / 635</dd></div>
           <div><dt>Compiler</dt><dd id="sb-compiler">cl.exe 13.10.3052</dd></div>
@@ -400,9 +400,10 @@
     <section id="progress" class="alt" aria-labelledby="h-progress">
       <div class="wrap">
         <h2 id="h-progress">Progress</h2>
-        <p class="intro">The PC game is the project, and it is counted on its own. The Xbox game is a side project that
-          helps it: it was built from the same C++ with the same compiler, so a function matched on Xbox is very often the PC
-          function's code too, and is carried over to the PC game.</p>
+        <p class="intro">The PC game is the project, and for now the only thing being worked on. The Xbox game, the
+          2006 Xbox prototype and the PS2 game were side projects that helped it; the matches already made of them are
+          archived, unchanged, and still help: the Xbox game was built from the same C++ with the same compiler, and most
+          of the PC game's matches so far were carried over from it. We may come back to them once the PC game is done.</p>
         <div class="two">
           <div>
             <div class="build-row">
@@ -411,7 +412,7 @@
               <div class="tube"><span id="pc-bar"></span></div>
               <div class="sub" id="pc-sub"></div>
             </div>
-            <div class="build-row">
+            <div class="build-row" id="xb-row">
               <div class="name">Xbox <span>default.xbe</span></div>
               <div class="pct" id="xb-big">…</div>
               <div class="tube"><span id="xb-bar"></span></div>
@@ -484,7 +485,7 @@
           <a href="join.html">The three ways to join in</a> are on one page.</p>
         <ul class="needs">
           <li><b>Python 3</b> and <b>Git</b> (both free)</li>
-          <li><b>Your copy</b> of the game: the PC game (the Xbox disc helps too)</li>
+          <li><b>Your copy</b> of the game: the PC game with its 1.00.2 patch</li>
           <li><b>About 10 minutes</b> to set up</li>
           <li><b>Strongly recommended:</b> Visual C++ Toolkit 2003 (<code>VCToolkitSetup.exe</code>)</li>
         </ul>
@@ -507,8 +508,8 @@
             <a data-repo-link="/blob/main/docs/CONTRIBUTING.md#downloaded-the-zip" href="https://github.com/scarface-decomp/scarface_decomp/blob/main/docs/CONTRIBUTING.md#downloaded-the-zip" target="_blank" rel="noopener noreferrer">CONTRIBUTING.md</a>
             for how to update one.</span></li>
           <li><b>Drop in your two files</b>Put your game in the project's <code>binaries</code> folder, just as you
-            have it: the PC game with its 1.00.2 patch, the US Xbox disc image (<code>.iso</code>, <code>.zip</code> or
-            <code>.7z</code>), or both. Put the compiler's installer,
+            have it: the PC game with its 1.00.2 patch (the patch download works too; the portal unpacks what it
+            needs). Put the compiler's installer,
             <code>VCToolkitSetup.exe</code> (Microsoft's Visual C++ Toolkit 2003, which the game was built with), in the
             project folder itself (or leave it in your Downloads folder). Nothing has to be installed, unpacked or typed.
             <span class="aside">Where to find them: the game is yours to bring, from your own disc. Microsoft gave the
@@ -565,26 +566,25 @@
               starting guess for you, and <em>Compile &amp; Verify</em> shows exactly which bytes still differ.</p></details>
           <details><summary>Do I need the game?</summary>
             <p>Yes. The project shares only the code people write, never the game. The portal reads your own copy
-              (<code>Scarface.exe</code> 1.00.2 from the PC game, <code>default.xbe</code> from the Xbox disc, or both) on
-              your computer.</p></details>
+              (<code>Scarface.exe</code> 1.00.2 from the PC game) on your computer.</p></details>
           <details><summary>Which version of the game do I need?</summary>
-            <p>The US PC game with the official 1.00.2 patch installed: the PC game is the project. The US Xbox disc is a
-              side project that helps it: all of its code can be read straight from the disc, and its matches carry over
-              to the PC. The US PS2 disc and the April 2006 Xbox
-              prototype are optional extras. Every function is matched against those
-              exact files, and other versions have different code at different addresses, so the portal won't use the
+            <p>The US PC game with the official 1.00.2 patch installed: the PC game is the project, and for now the only
+              version being worked on. (An Xbox disc, the PS2 disc or the 2006 Xbox prototype still work for the portal's
+              other tools, such as extracting textures and scripts.) Every function is matched against that
+              exact file, and other versions have different code at different addresses, so the portal won't use the
               unpatched PC 1.00, other regions' discs or edited files. The accepted files and how to check yours are in
               <a data-repo-link="/blob/main/docs/GAME_VERSIONS.md" href="https://github.com/scarface-decomp/scarface_decomp/blob/main/docs/GAME_VERSIONS.md" target="_blank" rel="noopener noreferrer">GAME_VERSIONS.md</a>.</p></details>
           <details><summary>Is this the PC game or the Xbox game?</summary>
             <p>The PC game, version 1.00.2: it is the one people play and mod today, and it is the whole point of the
-              project. The Xbox game is a side project, rebuilt beside it and counted separately, to help the PC game. Both were built from the same C++ with the same
-              compiler, so a function matched on Xbox is very often the PC function's code as well, and those are carried
-              over to the PC game by machine and checked again there.</p></details>
-          <details><summary>Why are the PC and Xbox numbers kept apart?</summary>
-            <p>Because they are two different programs, and a match only counts for the file it was checked against. The
-              official PC file also stores most of its code encrypted, so the PC game is checked against two accepted files
-              of the same build; <a data-repo-link="/blob/main/docs/GAME_VERSIONS.md" href="https://github.com/scarface-decomp/scarface_decomp/blob/main/docs/GAME_VERSIONS.md" target="_blank" rel="noopener noreferrer">GAME_VERSIONS.md</a>
-              has the details. With the Xbox disc alone you can still help: everything on it can be read.</p></details>
+              project. The Xbox game was a side project that helped it, and is archived for now: both were built from the
+              same C++ with the same compiler, so a function matched on Xbox was very often the PC function's code as well,
+              and most of the PC matches so far were carried over from it by machine and checked again on the PC.</p></details>
+          <details><summary>What happened to the Xbox, prototype and PS2 work?</summary>
+            <p>It's archived, not deleted. Since December 2026 the project works on the PC game only. The matches already
+              made of the Xbox game, the 2006 Xbox prototype and the PS2 game are kept in the repository as they were
+              (<code>reports/archive/</code>), and the portal still uses them to help with the PC game, such as an Xbox
+              function's C++ as a starting point for its PC twin. They aren't queued or added to for now; the project may
+              come back to them once the PC game is done.</p></details>
           <details><summary>Doesn't the Xbox version run differently from the PC version?</summary>
             <p>Only where the hardware differs. Of the game's C++ classes, 2,421 are in both versions. The Xbox has 34 of its
               own, mostly for its controller, saving, sound and graphics; the PC has 36 of its own, mostly keyboard and
@@ -603,22 +603,16 @@
             <p><b>The PS2's scripts are done:</b> its compiled scripts are the same files as the Xbox's, and every one of
               them decompiles to readable TorqueScript that compiles back to the identical file. Load your PS2 disc image
               into the portal and its Game Scripts tab shows them.</p>
-            <p>The PS2's C++ code is a different matter. Its program runs on the PS2's MIPS processor and was built with
-              Metrowerks CodeWarrior for PlayStation 2, not Microsoft's compiler, so matching it needs that compiler and
-              its own setup, which nobody has started yet. It's the version most worth doing: it has things the PC version
-              lacks, such as its blood effects on clothing and skin and its own explosion sounds. The Wii version mostly
-              changed the controls and some tuning, so there's less in it that the others don't have, but it's open too.
-              What we know so far, and what a PS2 setup would need, is in
+            <p>The PS2's C++ code is a different matter: it was built with Metrowerks CodeWarrior, not Microsoft's compiler,
+              and its matches were checked through decomp.me. It has things the PC version lacks, such as its blood effects
+              on clothing and skin. That work is archived for now (<code>reports/archive/</code>), with the project on the
+              PC game only; the Wii version mostly changed the controls and some tuning. What we know is in
               <a data-repo-link="/blob/main/docs/OTHER_VERSIONS.md" href="https://github.com/scarface-decomp/scarface_decomp/blob/main/docs/OTHER_VERSIONS.md" target="_blank" rel="noopener noreferrer">OTHER_VERSIONS.md</a>.</p></details>
           <details><summary>What about the Xbox prototype?</summary>
-            <p>It's part of the goal: the game that shipped, plus the code that never shipped. The April 20, 2006
-              prototype (<code>game.xbe</code>) is in the portal, all of its code can be read, and every match is saved
-              in the repository like any other (<code>reconstructed_src/proto/</code>). About half of its 17,900
-              functions have the same machine code as a retail Xbox function, so they get matched along with retail
-              ones. The rest changed before release, or belong to classes the retail game doesn't have, such as
-              <code>PlaneCamera</code>, <code>MortarWeaponTemplate</code>, <code>DebugCamera</code> and network
-              debugging tools. Its progress has its own row, so the main percentage keeps measuring the released
-              game and isn't inflated by the copies it shares with it.</p></details>
+            <p>The April 20, 2006 prototype (<code>game.xbe</code>) has code that never shipped, such as
+              <code>PlaneCamera</code>, <code>MortarWeaponTemplate</code> and <code>DebugCamera</code>. Its matches so far
+              are archived with the Xbox game's (<code>reports/archive/</code>) while the project works on the PC game; it
+              may come back after.</p></details>
           <details><summary>Why do some functions get done in batches?</summary>
             <p>Many functions are copies of each other with different addresses: the same template made for different
               classes, or the same function in the PC and Xbox versions. In the retail game, about 4,600 functions have such a look-alike.

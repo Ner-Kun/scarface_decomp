@@ -294,7 +294,8 @@ def open_by_class(report: dict, tasks: List[dict], verified: Set[str], b: str = 
 def write_classes(report_path: Path, out_path: Path) -> int:
     report = json.loads(report_path.read_text(encoding="utf-8"))
     tasks = json.loads((ROOT / "reports" / "full_remaining_queue.json").read_text(encoding="utf-8"))
-    verified = set(json.loads((ROOT / "reports" / "verified_registry.json").read_text(encoding="utf-8"))["entries"])
+    import registry_store as RS
+    verified = set(RS.entries())
     for waiting in (ROOT / "reports" / "to_submit").glob("*_????????.cpp"):       # matched, not recorded yet
         b, _, va = waiting.stem.partition("_")
         verified.add(f"{b}:0x{va}")

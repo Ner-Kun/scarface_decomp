@@ -4,6 +4,11 @@ Every function in this project is matched against the exact bytes of one copy of
 version, even one that looks the same, has different code at different addresses, so a match made
 against it doesn't count here. Everyone works on these files, and only these.
 
+**Since 7 December 2026 the project works on the PC game only.** The Xbox, prototype and PS2 matches are archived
+([reports/archive/](../reports/archive/README.md)). Their files below are still accepted: the portal reads them to
+help with the PC game (an Xbox twin's C++) and for its other tools (textures, scripts, sounds), but nothing new
+is matched against them for now.
+
 ## Accepted
 
 | File in `binaries/` | Version | Size | SHA-256 |

@@ -124,11 +124,14 @@ def test_progress_without_the_game_isnt_100_percent(S, monkeypatch):
     p = S.progress()
     assert (p["matched_functions"], p["total_functions"], p["matched_percent"]) == (3, 120, 2.5)
     assert p["no_game"] is True and p["prototype"] == {"matched": 1, "total": 50}
-    # with the Xbox game here, its own queue counts; the PC's still comes from the lists
+    # with the Xbox game here, its own queue counts; the PC's still comes from the lists. The PC game is the
+    # project, so without it the portal still says the game is missing
     monkeypatch.setattr(S, "accepted_binaries", lambda: {"xb": "default.xbe"})
     monkeypatch.setattr(S, "ALL_TASKS", [{"bin": "xb", "status": "UNCLAIMED"}] * 7 + [{"bin": "xb", "status": "VERIFIED"}] * 2)
     p = S.progress()
-    assert p["no_game"] is False and p["total_functions"] == 2 + 7 + 20
+    assert p["no_game"] is True and p["total_functions"] == 2 + 7 + 20
+    monkeypatch.setattr(S, "accepted_binaries", lambda: {"xb": "default.xbe", "pc": "Scarface.exe"})
+    assert S.progress()["no_game"] is False
 
 
 def test_how_many_look_alikes_are_still_to_try(S, monkeypatch):

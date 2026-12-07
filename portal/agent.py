@@ -3,10 +3,14 @@
 A command-line way to work on functions, for a coding agent (or a person who lives in a terminal).
 No browser, no AI key and no PIN: it reads the same files the portal does and checks with the same rules.
 
-    python portal/agent.py next --bin xb --max-size 40      functions still open, smallest first
-    python portal/agent.py packet xb 0x00248810             everything known about one, and a starter file
-    python portal/agent.py check work/xb_00248810.cpp       compile it and compare with the original bytes
-    python portal/agent.py keep work/xb_00248810.cpp        an exact match goes to reports/to_submit/
+    python portal/agent.py next --bin pc --max-size 40      functions still open, smallest first
+    python portal/agent.py packet pc 0x006B7390             everything known about one, and a starter file
+    python portal/agent.py check work/pc_006B7390.cpp       compile it and compare with the original bytes
+    python portal/agent.py keep work/pc_006B7390.cpp        an exact match goes to reports/to_submit/
+
+The project works on the PC game only for now: the Xbox, prototype and PS2 matches are archived
+(reports/archive/, portal/tools/registry_store.py). They are still read for help (an Xbox twin's C++, look-alikes),
+but their functions aren't queued and new matches of them aren't kept.
 
 No game files or compiler? Matched functions still need a one-line description of what they do:
 
@@ -51,8 +55,9 @@ NEAREST_FLOOR = 0.6
 
 
 def registry() -> dict:
-    p = ROOT / "reports" / "verified_registry.json"
-    return json.loads(p.read_text(encoding="utf-8")).get("entries", {}) if p.exists() else {}
+    """Every recorded match: the live registry and the archived builds (portal/tools/registry_store.py)."""
+    import registry_store as RS
+    return RS.entries()
 
 
 def functions() -> list:
@@ -125,9 +130,21 @@ def codegen_hints(b: str, tb: bytes) -> list:
     return out
 
 
+def archived_note(b: str) -> str:
+    """Why a build isn't worked on now, or "" when it is."""
+    import registry_store as RS
+    if RS.is_active(b):
+        return ""
+    return (f"The {b} build is archived: the project works on the PC game only for now (reports/archive/, "
+            "docs/GAME_VERSIONS.md). Use --bin pc.")
+
+
 def cmd_next(args) -> int:
+    if args.bin and archived_note(args.bin):
+        sys.exit(archived_note(args.bin))
+    import registry_store as RS
     done = registry()
-    rows = [t for t in functions() if key_of(t["bin"], t["fva_int"]) not in done
+    rows = [t for t in functions() if key_of(t["bin"], t["fva_int"]) not in done and RS.is_active(t["bin"])
             and (not args.bin or t["bin"] == args.bin) and args.min_size <= int(t["size"]) <= args.max_size]
     rows.sort(key=lambda t: (int(t["size"]), t["bin"], t["fva_int"]))
     score = {}
@@ -618,6 +635,10 @@ def cmd_check(args) -> int:
 
 def cmd_keep(args) -> int:
     path = Path(args.file)
+    m = re.match(r"^([a-z0-9]+)_[0-9A-Fa-f]{8}$", path.stem)
+    if m and archived_note(m.group(1)):
+        print("Not kept: " + archived_note(m.group(1)))
+        return 1
     ok, r, t, text = check(path, args.match, args.flags)
     report(r)
     if not ok:
@@ -665,7 +686,7 @@ def main(argv=None) -> int:
                    "several people's AIs don't all start on the same functions")
     p.set_defaults(fn=cmd_next)
     p = sub.add_parser("describe", help="matched functions with no description yet, to describe (no game files needed)")
-    p.add_argument("--bin", choices=sorted(BINARIES), default="xb")
+    p.add_argument("--bin", choices=sorted(BINARIES), default="pc")
     p.add_argument("-n", type=int, default=15)
     p.add_argument("--min-size", type=int, default=16, help="skip smaller ones (mostly one-line getters)")
     p.add_argument("--who", default="", help="your name: a batch of your own, so people don't overlap")

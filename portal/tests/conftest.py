@@ -20,6 +20,16 @@ import msvc_verify as MV  # noqa: E402
 # Test portals never use the real shared claim list (portal/claims_service.json): tests that want one start
 # their own stand-in and set SCARFACE_CLAIMS_URL themselves.
 os.environ["SCARFACE_CLAIMS_URL"] = "off"
+# The archive of the builds the project isn't working on (reports/archive/, portal/tools/registry_store.py) is
+# off in tests: their fixtures use every build. Tests of the archive, or of files made from the committed
+# registry, turn it on with the `archive_on` fixture.
+os.environ["SCARFACE_ARCHIVE"] = "off"
+
+
+@pytest.fixture
+def archive_on(monkeypatch):
+    """The archive as it is in the repository: the Xbox, prototype and PS2 matches archived."""
+    monkeypatch.setenv("SCARFACE_ARCHIVE", "on")
 
 
 def have_compiler() -> bool:

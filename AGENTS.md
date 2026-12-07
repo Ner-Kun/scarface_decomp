@@ -57,7 +57,9 @@ the work that needs neither: **writing descriptions** (below).
     #   fill in '// what:' and '// tool:' at the top of the file
     python portal/agent.py keep work/pc_006B7390.cpp       # copies it to reports/to_submit/
 
-- **The PC game (`--bin pc`) is the main target**; `--bin xb` works the same way for the Xbox game.
+- **The PC game (`--bin pc`) is the only target for now.** The Xbox, prototype and PS2 matches are archived
+  ([reports/archive/](reports/archive/README.md)): `packet` still shows them as help (an Xbox twin's C++, the nearest
+  matched functions), but their functions aren't queued and `keep` turns them down.
 - `--who` with the person's name (their Discord or GitHub handle) gives them an order of their own near the
   top of the list, so several people's agents don't all start on the same functions.
 - `check` on the untouched starter first: for many small functions it already matches.

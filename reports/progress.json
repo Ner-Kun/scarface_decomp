@@ -68,109 +68,82 @@
   "unattributed": 0,
   "queue": {
     "pc": 10453,
-    "xb": 8398,
-    "proto": 8784,
-    "ps2": 20504,
-    "total": 18851,
+    "xb": 0,
+    "proto": 0,
+    "ps2": 0,
+    "total": 10453,
     "tiers": {
-      "TIER_1_QUICK": 158,
-      "TIER_2_SMALL": 1071,
-      "TIER_3_MEDIUM": 3503,
-      "TIER_4_LARGE": 14119
+      "TIER_1_QUICK": 115,
+      "TIER_2_SMALL": 741,
+      "TIER_3_MEDIUM": 1999,
+      "TIER_4_LARGE": 7598
     },
-    "bytes": 4747930,
-    "stubs": 78
+    "bytes": 2482054,
+    "stubs": 0
   },
   "good_first": [
     {
-      "id": "xb_00098BE0",
-      "bin": "xb",
-      "va": "0x00098BE0",
-      "symbol": "sub_00098BE0",
-      "size": 6,
-      "why": "matching it also matches its 5 look-alikes",
-      "kind": "group"
-    },
-    {
-      "id": "xb_0016FE60",
-      "bin": "xb",
-      "va": "0x0016FE60",
-      "symbol": "sub_0016FE60",
-      "size": 8,
-      "why": "matching it also matches its 3 look-alikes",
-      "kind": "group"
-    },
-    {
-      "id": "xb_002E0600",
-      "bin": "xb",
-      "va": "0x002E0600",
-      "symbol": "sub_002E0600",
-      "size": 9,
-      "why": "matching it also matches its 3 look-alikes",
-      "kind": "group"
-    },
-    {
-      "id": "xb_001B73A0",
-      "bin": "xb",
-      "va": "0x001B73A0",
-      "symbol": "LockerWeaponHUD::vfunc_04",
-      "size": 15,
+      "id": "pc_006DDC60",
+      "bin": "pc",
+      "va": "PC 0x006DDC60",
+      "symbol": "core::ControllerInputPointDirectInput::vfunc_01",
+      "size": 23,
       "why": "the game's class information names it",
       "kind": "named"
     },
     {
-      "id": "xb_0023E880",
-      "bin": "xb",
-      "va": "0x0023E880",
-      "symbol": "fight::ParamBranch<fight::SequenceTrack>::vfunc_05",
-      "size": 15,
+      "id": "pc_006E0430",
+      "bin": "pc",
+      "va": "PC 0x006E0430",
+      "symbol": "core::String::vfunc_14",
+      "size": 26,
       "why": "the game's class information names it",
       "kind": "named"
     },
     {
-      "id": "xb_00108BE0",
-      "bin": "xb",
-      "va": "0x00108BE0",
-      "symbol": "AITask_PedTraffic::vfunc_39",
-      "size": 16,
+      "id": "pc_006E0490",
+      "bin": "pc",
+      "va": "PC 0x006E0490",
+      "symbol": "core::String::vfunc_11",
+      "size": 26,
       "why": "the game's class information names it",
       "kind": "named"
     },
     {
-      "id": "xb_0015C6C0",
-      "bin": "xb",
-      "va": "0x0015C6C0",
-      "symbol": "sub_0015C6C0",
-      "size": 10,
-      "why": "matching it also matches its 5 look-alikes",
-      "kind": "group"
+      "id": "pc_006ED680",
+      "bin": "pc",
+      "va": "PC 0x006ED680",
+      "symbol": "om::TRbTree<audio::SeqBuss, 0>::Comp<audio::SeqBuss, 0, om::Name<om::CaseSensitive32BitKey>>::vfunc_00",
+      "size": 29,
+      "why": "the game's class information names it",
+      "kind": "named"
     },
     {
-      "id": "xb_002FE371",
-      "bin": "xb",
-      "va": "0x002FE371",
-      "symbol": "sub_002FE371",
-      "size": 10,
-      "why": "matching it also matches its 2 look-alikes",
-      "kind": "group"
+      "id": "pc_006ED660",
+      "bin": "pc",
+      "va": "PC 0x006ED660",
+      "symbol": "om::TRbTree<audio::SeqTrack, 0>::Comp<audio::SeqTrack, 0, om::Name<om::CaseSensitive32BitKey>>::vfunc_00",
+      "size": 29,
+      "why": "the game's class information names it",
+      "kind": "named"
     },
     {
-      "id": "xb_00104790",
-      "bin": "xb",
-      "va": "0x00104790",
-      "symbol": "sub_00104790",
-      "size": 17,
-      "why": "matching it also matches its 2 look-alikes",
-      "kind": "group"
+      "id": "pc_006EE420",
+      "bin": "pc",
+      "va": "PC 0x006EE420",
+      "symbol": "om::TRbTree<audio::MixerBuss, 0>::Comp<audio::MixerBuss, 0, om::Name<om::CaseSensitive32BitKey>>::vfunc_00",
+      "size": 29,
+      "why": "the game's class information names it",
+      "kind": "named"
     },
     {
-      "id": "xb_0031CE10",
-      "bin": "xb",
-      "va": "0x0031CE10",
-      "symbol": "sub_0031CE10",
-      "size": 17,
-      "why": "matching it also matches its 2 look-alikes",
-      "kind": "group"
+      "id": "pc_006F0E10",
+      "bin": "pc",
+      "va": "PC 0x006F0E10",
+      "symbol": "om::TRbTree<audio::SeqPlayerLayer, 0>::Comp<audio::SeqPlayerLayer, 0, om::Name<om::CaseSensitive32BitKey>>::vfunc_00",
+      "size": 29,
+      "why": "the game's class information names it",
+      "kind": "named"
     }
   ],
   "pc_game": {
@@ -180,5 +153,10 @@
     "bytes": 3087613,
     "described": 2440,
     "readable": 184
+  },
+  "archived": {
+    "proto": 12776,
+    "ps2": 3793,
+    "xb": 13805
   }
 }

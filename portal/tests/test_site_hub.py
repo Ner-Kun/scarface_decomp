@@ -98,10 +98,16 @@ def test_write_site_map_keeps_the_committed_map_of_missing_programs(tmp_path):
 
 
 def test_committed_map_matches_the_address_order_files():
-    """docs/map.json is what the committed files make (check_repo.py compares it too); its counts are the files'."""
+    """docs/map.json is what the committed files make (check_repo.py compares it too); its counts are the files'.
+    An archived build (reports/archive/) is left out of the map: the website shows the PC game alone."""
+    import registry_store as RS
     m = json.loads((ROOT / "docs" / "map.json").read_text(encoding="utf-8"))
+    archived = {g for g in RS.GROUPS if RS.archive_file(g).exists()}
     for b, (fname, _f, _l) in RO.BIN_INFO.items():
         if b not in RO.MAP_BINS:
+            continue
+        if RS.group_of(b) in archived:
+            assert b not in m["bins"], b
             continue
         head = (ROOT / "reconstructed_src" / fname).read_text(encoding="utf-8", errors="replace")[:900]
         got = re.search(r"PROGRESS: ([\d,]+) of ([\d,]+) functions", head)

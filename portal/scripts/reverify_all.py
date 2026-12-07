@@ -38,6 +38,7 @@ from typing import Dict, List, Optional, Tuple
 PORTAL = Path(__file__).resolve().parent.parent      # portal/
 ROOT = PORTAL.parent                                  # the project folder
 sys.path.insert(0, str(PORTAL / "tools"))
+import registry_store as RS  # noqa: E402  (the live registry plus the archive)
 
 from msvc_verify import (CoffObject, compare_function, compile_cpp, compiler_build,  # noqa: E402
                          compiler_version, decorated_hint, find_msvc71_bin, flag_options, select_function)
@@ -248,6 +249,7 @@ def parse_defs(path: Path) -> List[Claim]:
 
 
 def load_old_registry() -> dict:
+    """The live registry only: the archived builds (reports/archive/) stay as they are and aren't checked again."""
     p = REPORTS / "verified_registry.json"
     try:
         return json.loads(p.read_text(encoding="utf-8"))
@@ -573,10 +575,12 @@ def main() -> int:
             if c.kind == "tu":
                 registry["entries"][k]["excerpt"] = True
     REPORTS.mkdir(exist_ok=True)
+    live = REPORTS / "verified_registry.json"
+    registry = RS.live_only(registry, live)          # an archived build's matches stay in reports/archive/ only
     tmp = REPORTS / "verified_registry.json.tmp"
     tmp.write_text(json.dumps(registry, indent=2), encoding="utf-8")
-    tmp.replace(REPORTS / "verified_registry.json")
-    write_outputs(registry, RECON)
+    tmp.replace(live)
+    write_outputs(RS.read(live), RECON)              # the generated files keep the archived builds' code
 
     # Report
     by_file = defaultdict(Counter)

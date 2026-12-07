@@ -267,7 +267,8 @@ def known_starts(im: Img, b: str) -> Tuple[Set[int], Set[int]]:
     game.update(int(v, 16) for v in load("extra_function_starts.json").get("starts", {}).get(b, []))
     game.update(int(str(f["va"]).split()[-1], 16) for f in load("known_functions.json").get("functions", [])
                 if f.get("bin") == b)
-    game.update(int(k.split(":")[1], 16) for k in load("verified_registry.json") if k.startswith(b + ":"))
+    import registry_store as RS
+    game.update(int(k.split(":")[1], 16) for k in RS.entries() if k.startswith(b + ":"))
     library = load("library_functions.json")
     other = {int(v, 16) for part in ("functions", "in_library_sections") for v in library.get(part, {}).get(b, [])}
     other.update(int(r["va"], 16) for r in load("queue_exclusions.json").get("starts", {}).get(b, []))

@@ -87,6 +87,7 @@
     .brand-text-sub { font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
 
     .side-nav { display: flex; flex-direction: column; gap: 2px; }
+    .side-btn[hidden], .stat-row[hidden] { display: none; }
     .side-btn {
       display: flex;
       align-items: center;
@@ -1013,7 +1014,7 @@
                 <span class="name">PC game <span>its code, by size</span></span><span class="val" id="feed-pc">—</span>
                 <div class="feed-bar"><div class="feed-bar-fill" id="feed-pc-bar" style="width:0%;"></div></div>
               </div>
-              <div class="stat-row">
+              <div class="stat-row" id="feed-other-row">
                 <span class="name">Other versions <span>Xbox, prototype and PS2</span></span><span class="val" id="feed-other">—</span>
                 <div class="feed-bar"><div class="feed-bar-fill ok" id="feed-other-bar" style="width:0%;"></div></div>
               </div>
@@ -6859,6 +6860,11 @@
       if (STATE.repo_url) applyRepoUrl(STATE.repo_url);
       showBinaryProblems(STATE.binary_problems || {});
       $('pc-protected').hidden = STATE.pc_view !== 'protected';
+      // The project works on the PC game only for now: the other versions are archived (reports/archive/),
+      // so their page and their row on the dashboard are hidden while they are.
+      const archivedOthers = (STATE.archived || []).length > 0;
+      $('nav-versions').hidden = archivedOthers;
+      $('feed-other-row').hidden = archivedOthers;
       loadSetup();
       watchEasyPass(false);        // a pass started earlier keeps going: show it
       markSourcesDirty();

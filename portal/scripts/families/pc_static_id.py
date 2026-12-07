@@ -15,6 +15,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / "portal" / "tools")); sys.path.insert(0, str(ROOT / "portal" / "scripts"))
+import registry_store as RS  # noqa: E402  (the live registry plus the archive)
 import msvc_verify as MV
 import names as NAMES
 import port_twins as PT
@@ -29,7 +30,7 @@ BODY = re.compile(r"\n(\w[^\n;{}]*\b(\w+::)?\w+\(\))\s*\{[^{}]*if \(!\(1 & DAT_[
 def main():
     items = re.findall(r"\b([0-9A-Fa-f]{4,8})>([0-9A-Fa-f]{5,8}):(\d+)", Path(sys.argv[1]).read_text())
     img = BinaryImage(ROOT / "binaries" / "Scarface.exe")
-    reg = json.loads((ROOT / "reports" / "verified_registry.json").read_text(encoding="utf-8"))["entries"]
+    reg = RS.entries()
     known = NAMES.addresses(NAMES.load(ROOT / "reports" / "names.json"), "pc")
     done = Counter()
     for xa, pa, _sz in items:

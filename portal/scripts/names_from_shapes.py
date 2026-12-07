@@ -47,6 +47,7 @@ from typing import Dict, Tuple
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "portal" / "tools"))
+import registry_store as RS  # noqa: E402  (the live registry plus the archive)
 
 import names as NAMES  # noqa: E402
 
@@ -199,7 +200,7 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--write", action="store_true", help="add the new names to reports/names.json")
     args = ap.parse_args()
-    entries = json.loads((ROOT / "reports" / "verified_registry.json").read_text(encoding="utf-8"))["entries"]
+    entries = RS.entries()
     path = ROOT / "reports" / "names.json"
     data = NAMES.load(path)
     names = data.setdefault("names", {})

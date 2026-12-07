@@ -577,9 +577,16 @@ def _load_registry(path: Path) -> Dict[str, Dict[int, dict]]:
     """{game file name (lower case): {va: {"match", "size"}}} from the registry's `binaries` (bin -> file)
     and `entries`. A bin without a file (the PS2 ones) is left out."""
     try:
-        reg = json.loads(path.read_text(encoding="utf-8"))
+        import registry_store as RS
+        reg = RS.read(path, default={})               # the live registry plus the archived builds
+        archived = [RS._read(RS.archive_file(g, path)) for g in sorted(RS.archived_groups(path))]
     except (OSError, ValueError):
         return {}
+    reg = dict(reg)
+    reg["binaries"] = dict(reg.get("binaries") or {})
+    for a in archived:                                 # an archived build's file name comes with its archive
+        for b, info in (a.get("binaries") or {}).items():
+            reg["binaries"].setdefault(b, info)
     files = {b: str((info or {}).get("file", "")).lower() for b, info in (reg.get("binaries") or {}).items()}
     by_file: Dict[str, Dict[int, dict]] = {f: {} for f in files.values() if f}
     for e in (reg.get("entries") or {}).values():
