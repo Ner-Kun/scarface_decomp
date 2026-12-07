@@ -176898,7 +176898,7 @@ int Class_00564F10::sub_00564F10()
     return sub_00443A00(m_Field28C) != 0;
 }
 
-// [TODO] 0x00564F30 sub_00564F30 (77 B)
+// [TODO] 0x00564F30 sub_00564F30 (32 B)
 // ============================================================================
 // [VERIFIED] sub_00564F80 (0x00564F80, 17 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -179965,7 +179965,7 @@ void Class_0056C970::sub_0056C970()
 // [TODO] 0x0056CD20 sub_0056CD20 (512 B)
 // [TODO] 0x0056CF20 sub_0056CF20 (1173 B)
 // [TODO] 0x0056D3C0 ActionState::vfunc_08 (528 B)
-// [TODO] 0x0056D5D0 WallCover::vfunc_08 (1068 B)
+// [TODO] 0x0056D5D0 WallCover::vfunc_08 (1024 B)
 // ============================================================================
 // [VERIFIED] AnimationLoaderObject::vfunc_00 (0x0056DA00, 6 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -341014,7 +341014,7 @@ void __cdecl SetGroundVisible(void* object, int argc, const char** argv)
 
 }
 
-// [TODO] 0x00643310 sub_00643310 (115 B)
+// [TODO] 0x00643310 sub_00643310 (96 B)
 // ============================================================================
 // [VERIFIED] ConcreteClassRep<GroundObject>::vfunc_01 (0x00643390, 45 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -451555,7 +451555,7 @@ void* d3dLayeredShader::vfunc_04()
 
 }
 
-// [TODO] 0x00705420 pure3d::d3dLayeredShader::vfunc_24 (17 B)
+// [TODO] 0x00705420 pure3d::d3dLayeredShader::vfunc_24 (16 B)
 // ============================================================================
 // [VERIFIED] sub_00705440 (0x00705440, 44 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -452142,7 +452142,7 @@ void* d3dCharacterShader::vfunc_04()
 }
 
 // [TODO] 0x00707360 pure3d::d3dShader::vfunc_22 (38 B)
-// [TODO] 0x00707390 pure3d::d3dCharacterShader::vfunc_24 (17 B)
+// [TODO] 0x00707390 pure3d::d3dCharacterShader::vfunc_24 (16 B)
 // [TODO] 0x007073B0 sub_007073B0 (1319 B)
 // [TODO] 0x007078E0 sub_007078E0 (77 B)
 // ============================================================================

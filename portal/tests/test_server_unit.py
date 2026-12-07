@@ -788,3 +788,20 @@ def test_batch_runs_skip_functions_held_on_the_shared_claim_list(monkeypatch):
     assert not S._held_by_someone_else(t, "Bob")                    # your own claim from another computer
     monkeypatch.setattr(S.CLAIMS, "holder", lambda i: None)
     assert not S._held_by_someone_else(t, "Alice")
+
+
+def test_a_function_the_patch_changed_says_so():
+    import decomp_portal_server as S
+    assert "sound-card crash fix" in S.patch_note({"bin": "pc", "fva_int": 0x006EFFC0})
+    assert S.patch_note({"bin": "pc", "fva_int": 0x0049B410}).startswith("New in the official 1.00.2 patch")
+    assert S.patch_note({"bin": "pc", "fva_int": 0x00401000}) == ""
+    assert S.patch_note({"bin": "xb", "fva_int": 0x006EFFC0}) == ""
+
+
+def test_stand_ins_dressed_up_as_names_still_count():
+    import readability as R
+    for c in ("Base_sub_00444D00 x;", "int m_flag1C;", "char m_BufferC0[4];", "int m_ResultFor18;",
+              "short m_wordInitFFFF;", "void VirtualSlot0();"):
+        assert R.grade(c)["stand_ins"], c
+    for c in ("char m_pad04[0x1C];", "float m_Pos2D;", "int m_Matrix44;", "int m_slotCount;", "int m_Health;"):
+        assert not R.grade(c)["stand_ins"], c

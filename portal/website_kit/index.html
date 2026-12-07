@@ -2243,6 +2243,7 @@
     } else if (t.starter_from) {
       note += ' The starting code below is the matched code of ' + t.starter_from + ', with this function\'s addresses and names swapped in. Try Verify first.';
     }
+    if (t.patch_note) note += ' ' + t.patch_note;
     return note.trim();
   }
 
@@ -3613,7 +3614,9 @@
   const AI_NAMES_RULE = 'NAMES: the byte-for-byte match always comes first; never change what the code compiles to for the sake of a name. ' +
     'Within that, give each function, global, member and local a real name wherever you can tell what it is (from the notes above, the class\'s name, ' +
     'a string it uses, or how the value is used). Keep an address name (sub_XXXXXXXX, DAT_XXXXXXXX) or an offset name (m_Field08) only for a thing you ' +
-    'can\'t identify: a guessed name that sounds sure is worse than an honest stand-in. A called function or a global must still be declared so that ' +
+    'can\'t identify: a guessed name that sounds sure is worse than an honest stand-in. A name that only restates where a thing is or what ' +
+    'number was stored in it is not a name (m_flag1C, m_BufferC0, m_ResultFor18, m_wordInitFFFF, Base_sub_00444D00, VirtualSlot0): the ' +
+    'portal still counts those as stand-ins, so leave m_Field1C or sub_00444D00 there. A called function or a global must still be declared so that ' +
     'it resolves to the same address.';
 
   /* Matched functions of the same class: its layout, member names and types are already worked out in them. */
@@ -3628,10 +3631,11 @@
   /* What the project's specs say this function does, for the AI's prompt ('' when they say nothing). */
   function aiGuideLine(t) {
     const g = t && t.guide;
-    if (!g || !g.what_it_does) return '';
+    const patch = t && t.patch_note ? 'History of this function: ' + t.patch_note : '';
+    if (!g || !g.what_it_does) return patch;
     return (g.low_confidence
       ? 'The project\'s notes suggest what this function does (a map from the specs, NOT checked against this code; trust the disassembly over it): '
-      : 'What this function does, from the project\'s specs (checked on the game): ') + g.what_it_does;
+      : 'What this function does, from the project\'s specs (checked on the game): ') + g.what_it_does + (patch ? NL + patch : '');
   }
 
   /* What is still wrong with a compiled result. `who` names the code, e.g. "The current best C++ (attempt 2)". */
@@ -3844,7 +3848,9 @@
         ? 'the function is on record as ' + t.known_name.name + ': define it under that name (the portal finds it by it)'
         : 'the function\'s own name (' + String(t.symbol).split('::').pop() + '): a new name for it goes on the FUNCTION NAME line, not into the code') +
         '; the order and sizes of members; every called function or global that is not in the list above keeps its sub_XXXXXXXX or DAT_XXXXXXXX name, because that name is how its address is checked.',
-      'Name only what the code, the notes above or a string it uses shows. Say in a short comment what each new name rests on. A guessed name that sounds sure is worse than an honest stand-in: leave those as they are.',
+      'Name only what the code, the notes above or a string it uses shows: what a thing is FOR (m_Health, m_OwnerVehicle, LoadTexture), not where it is or what number is stored in it. ' +
+        'm_flag1C, m_BufferC0, m_ResultFor18, m_wordInitFFFF, Base_sub_00444D00 and VirtualSlot0 are stand-ins in disguise: the portal counts them as unnamed and keeps nothing for them. ' +
+        'Say in a short comment what each new name rests on. A guessed name that sounds sure is worse than an honest stand-in: leave those as they are.',
       feedback || '',
       t.known_name ? '' : 'THE FUNCTION\'S OWN NAME: if the code shows what this function does, put one line before the code block, exactly in this form:' + NL +
         'FUNCTION NAME: ' + (String(t.symbol).indexOf('::') > 0 ? String(t.symbol).split('::').slice(0, -1).join('::') + '::' : '') + 'NameItDeserves | one sentence saying what in the code shows it' + NL +

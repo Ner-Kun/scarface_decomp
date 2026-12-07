@@ -432,6 +432,25 @@ def recomp_lead(b: str, va: int) -> str:
             f"(docs/GAME_BUGS.md): {r['role']} Check it against the code.")
 
 
+def patch_lead(b: str, va: int) -> str:
+    """For a PC function the official 1.00.2 patch changed or added: what docs/PATCH_1002.md says."""
+    if b != "pc":
+        return ""
+    try:
+        rep = json.loads((ROOT / "reports" / "patch_1002_changes.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return ""
+    for row in rep.get("changed", []):
+        r = dict(zip(rep["columns"], row))
+        if int(r["pc"], 16) == va:
+            return (f"changed by the official 1.00.2 patch ({r['area'].replace('_', ' ')}); its 1.00 version is at "
+                    f"{r['v100']}, {r['size_100']} bytes against {r['size_1002']} now (docs/PATCH_1002.md).")
+    for r in rep.get("new_in_1002", []):
+        if int(r["pc"], 16) == va:
+            return f"new in the official 1.00.2 patch: {r['what']} (docs/PATCH_1002.md)."
+    return ""
+
+
 def cmd_packet(args) -> int:
     import decompme as DME
     from disasm_synth import disassemble, synthesize_cpp
@@ -466,6 +485,9 @@ def cmd_packet(args) -> int:
     if lead:
         print("lead: " + lead)
     lead = sibling_lead(b, va)
+    if lead:
+        print("lead: " + lead)
+    lead = patch_lead(b, va)
     if lead:
         print("lead: " + lead)
     lead = recomp_lead(b, va)
