@@ -61,6 +61,10 @@ may come from and how AI tools may be used.
    it to a GitHub issue. A maintainer imports it, the portal compiles every function again, and each exact
    match is added under your name.
 
+The compiler comes from Microsoft's free Visual C++ Toolkit 2003 installer, `VCToolkitSetup.exe`. Microsoft no
+longer offers it, but the Internet Archive keeps [a copy](https://archive.org/details/microsoft-visual-c-toolkit-2003): put it in the
+project folder and the portal sets it up the first time it starts ([README](../README.md#the-compiler)).
+
 No compiler installed, or it's acting up? You can still do steps 1 to 4 with decomp.me. Post the 100% decomp.me link in a
 GitHub issue or in #help on [Discord](https://discord.gg/azvrtGBvau), and a maintainer verifies it with the portal and credits you.
 

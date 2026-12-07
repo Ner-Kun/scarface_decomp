@@ -178,7 +178,8 @@ def check_compiler(r: Report, compile_test: bool = True) -> None:
     bin_dir = MV.find_msvc71_bin()
     if bin_dir is None:
         r.add("fix", "The compiler (Visual C++ Toolkit 2003) isn't set up",
-              "Download VCToolkitSetup.exe (see docs/CONTRIBUTING.md), put it in the project folder and start the portal again: "
+              "Get VCToolkitSetup.exe (Microsoft no longer offers it; the Internet Archive keeps a copy: https://archive.org/details/microsoft-visual-c-toolkit-2003), "
+              "put it in the project folder and start the portal again: "
               "it sets the compiler up by itself (or run: python portal/scripts/setup_msvc71.py VCToolkitSetup.exe)",
               "Until then you can still work on decomp.me (the decomp.me button in the portal).")
         return
