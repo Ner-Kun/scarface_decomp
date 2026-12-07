@@ -1113,6 +1113,18 @@ def setup_checklist() -> List[dict]:
     row("game", "The game's program file", bool(have), " and ".join(have),
         "Put your own default.xbe (Xbox) or Scarface.exe (PC, patched to 1.00.2) in the binaries folder, "
         "then start the portal again.", "To check functions")
+    pc = image_for("pc")
+    if pc is not None:
+        whole = getattr(pc, "reference", None) is not None
+        xbox = image_for("xb") is not None
+        row("pc_whole", "All of the PC game's code", whole or xbox,
+            "Every PC function can be checked" if whole else
+            "The PC file keeps most of its code encrypted, but your Xbox disc has all of it: the same game, built from "
+            "the same source, and an Xbox match is very often the PC function's C++ too",
+            "The official Scarface.exe keeps nine tenths of its code encrypted, so only its readable tenth (about "
+            "1,500 functions) is in the queue. The whole game can be read on the Xbox: put your US Xbox disc image "
+            "(.iso, .zip or .7z) in binaries/ and start the portal again. Both versions were built from the same "
+            "source, so Xbox matches carry over to the PC (docs/GAME_VERSIONS.md).", "To work on all of the game")
     build = compiler_build()
     row("compiler", "The compiler", bool(build), "Visual C++ Toolkit 2003, cl.exe " + build,
         "Get the Visual C++ Toolkit 2003 installer, VCToolkitSetup.exe (the Internet Archive keeps a copy: "

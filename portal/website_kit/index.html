@@ -401,6 +401,7 @@
     .w-key { width: 165px; }
     .tool-input { flex: 1; max-width: 420px; }
     .hint-small { font-size: 0.8rem; color: var(--muted); }
+    .ai-free { margin: 6px 0 2px; line-height: 1.45; }
 
     .wb-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
     .wb-title { font-family: var(--mono); font-size: 1rem; font-weight: 600; color: var(--text); word-break: break-all; }
@@ -1158,6 +1159,11 @@
                   <label class="remember-key" title="Optional. What your provider charges for a million tokens sent and a million received, in dollars: the portal then shows about what each run has cost. Leave empty to see tries and tokens only.">$ per million tokens: in <input id="ai-price-in" type="number" min="0" step="0.01" class="input-box w-tries" placeholder="-" inputmode="decimal" oninput="saveAiSettings(); renderAiMeter()" /> out <input id="ai-price-out" type="number" min="0" step="0.01" class="input-box w-tries" placeholder="-" inputmode="decimal" oninput="saveAiSettings(); renderAiMeter()" /></label>
                   <button type="button" id="btn-test-api" class="btn-sm gold" onclick="testAiConnection()">Test</button>
                 </div>
+                <p class="hint-small ai-free">No API key, or rather not pay? <b>Copy AI prompt</b> (above the editor) works with any free
+                  chat app (ChatGPT, Claude, Gemini, Copilot): paste the prompt there, paste its C++ back into the editor and press
+                  <b>Compile &amp; Verify</b>. <b>Match the easy ones</b> needs no AI at all. Free keys: OpenRouter's
+                  <code>openrouter/free</code> model (a small number of free requests a day) and Google AI Studio's free tier for
+                  Gemini; or run a model on your own computer with Ollama.</p>
                 <div class="ai-row attrib">
                   <div class="grow">
                     <label class="bar-label blue" for="contrib-tool-used">Made with</label>
@@ -1753,7 +1759,7 @@
     gemini: ['gemini-3.8-flash', 'gemini-4-argon', 'gemini-3.6-flash', 'gemini-3.5-flash-lite', 'gemini-flash-latest', 'CUSTOM'],
     openai: ['gpt-6.1-sol', 'gpt-6-astra', 'gpt-6.1-terra', 'gpt-6-luna', 'CUSTOM'],
     anthropic: ['claude-sonnet-5-5', 'claude-fable-5-2', 'claude-opus-5-5', 'claude-fable-5-1', 'claude-haiku-5-5', 'CUSTOM'],
-    argon: ['openrouter/auto', 'anthropic/claude-fable-5.2', 'openai/gpt-6-astra', 'openai/gpt-6.1-sol', 'google/gemini-4-argon',
+    argon: ['openrouter/auto', 'openrouter/free', 'anthropic/claude-fable-5.2', 'openai/gpt-6-astra', 'openai/gpt-6.1-sol', 'google/gemini-4-argon',
             'google/gemini-3.8-flash', 'anthropic/claude-opus-5.5', 'anthropic/claude-sonnet-5.5', 'x-ai/grok-4.7',
             'deepseek/deepseek-v4-pro', 'moonshotai/kimi-k3.1-pro', 'qwen/qwen3-coder-next',
             '~anthropic/claude-fable-latest', '~openai/gpt-astra-latest', 'CUSTOM'],
@@ -3740,7 +3746,7 @@
     if (namesBatchRunning) { namesBatchGen++; stopAllRuns(); return; }
     if (!requireSignIn('name the matched ones')) return;
     const cfg = getAiConfig();
-    if (cfg.provider !== 'ollama' && !cfg.api_key) { setStatus('Paste an API key in the AI settings first: naming uses your own AI.', 'warn'); return; }
+    if (cfg.provider !== 'ollama' && !cfg.api_key) { setStatus('Paste an API key in the AI settings first: naming uses your own AI. No key? Copy AI prompt works with any free chat app.', 'warn'); return; }
     if (isBusy || autopilotRunning) { setStatus('Wait for the current run to finish first.', 'warn'); return; }
     let list;
     try { list = await apiFetchJson('/api/names-queue'); } catch (e) { setStatus('Could not load the list: ' + e.message, 'err'); return; }
@@ -3883,7 +3889,7 @@
     if (opts.quiet ? !session.signedIn : !requireSignIn('ask the AI for names')) return false;
     const cfg = getAiConfig();
     if (cfg.provider !== 'ollama' && !cfg.api_key) {
-      if (!opts.quiet) setStatus('Paste an API key in the AI settings first: the names pass uses your own AI.', 'warn');
+      if (!opts.quiet) setStatus('Paste an API key in the AI settings first: the names pass uses your own AI. No key? Copy AI prompt works with any free chat app.', 'warn');
       return false;
     }
     const myGen = ++runGen;
@@ -4833,7 +4839,7 @@
       list.hidden = true;
       sum.hidden = false;
       sum.innerHTML = '<span class="mark-ok">✓</span> Ready to match functions.' +
-        (extras.length ? ' ' + extras.length + ' extra' + (extras.length === 1 ? '' : 's') + ' for the game\'s files (' +
+        (extras.length ? ' ' + extras.length + ' extra' + (extras.length === 1 ? '' : 's') + ' (' +
           extras.map((it) => escHtml(it.title)).join(', ') + ') not set up yet.' : '') +
         ' <button type="button" class="btn-sm" onclick="SETUP_OPEN = true; loadSetup()">Show the checklist</button>';
     } else {
