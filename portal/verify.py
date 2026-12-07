@@ -37,9 +37,38 @@ QUEUE = ROOT / "reports" / "full_remaining_queue.json"
 DEFAULT_FLAGS = "/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4"
 
 
+def _legacy_mode() -> bool:
+    import os as _os
+
+    return _os.environ.get("SCARFACE_LEGACY", "") == "1"
+
+
+def _store_registry_entries():
+    """Registry entries from SQLite when migrated, else None (JSON backup)."""
+    if _legacy_mode():
+        return None
+    try:
+        sys.path.insert(0, str(PORTAL / "tools"))
+        import server_store as _SS  # noqa: PLC0415
+        import sqlite_source as _SRC  # noqa: PLC0415
+
+        db = PORTAL / "private" / "portal_tools.db"
+        if not db.exists():
+            return None
+        store = _SS.Store(db)
+        return _SRC.load_registry_entries(store)
+    except Exception:
+        return None
+
+
 def status() -> int:
-    reg = json.loads(REGISTRY.read_text(encoding="utf-8")) if REGISTRY.exists() else {"entries": {}}
-    entries = reg.get("entries", {})
+    from_store = _store_registry_entries()
+    if from_store is not None:
+        entries = from_store
+        reg = {"entries": entries}
+    else:
+        reg = json.loads(REGISTRY.read_text(encoding="utf-8")) if REGISTRY.exists() else {"entries": {}}
+        entries = reg.get("entries", {})
     queue = json.loads(QUEUE.read_text(encoding="utf-8")) if QUEUE.exists() else []
     open_tasks = [t for t in queue if f"{t.get('bin')}:0x{t.get('fva_int', 0):08X}" not in entries]
     remaining = sum(1 for t in open_tasks if t.get("bin") in ("pc", "xb"))   # the released game on PC + Xbox
@@ -190,7 +219,30 @@ def check(args) -> int:
         return 2
     code = Path(args.file).read_text(encoding="utf-8")
     import names as NAMES
-    known = NAMES.addresses(NAMES.load(ROOT / "reports" / "names.json"), b)
+    known = None
+    if not _legacy_mode():
+        try:
+            sys.path.insert(0, str(PORTAL / "tools"))
+            import server_store as _SS2  # noqa: PLC0415
+
+            _db2 = PORTAL / "private" / "portal_tools.db"
+            if _db2.exists():
+                _store2 = _SS2.Store(_db2)
+                _fn = _SS2.get_names_in(_store2.conn, "fn")
+                _data = _SS2.get_names_in(_store2.conn, "data")
+                if _fn:
+                    def _mk(r, sub):
+                        e = {"name": r["name"], "by": r["by"], "why": r["why"]}
+                        if r["subkey"]:
+                            e[sub] = r["subkey"]
+                        return e
+                    known = NAMES.addresses(
+                        {"names": {r["fn_id"]: _mk(r, "decorated") for r in _fn},
+                         "data": {r["fn_id"]: _mk(r, "type") for r in _data}}, b)
+        except Exception:
+            known = None
+    if known is None:
+        known = NAMES.addresses(NAMES.load(ROOT / "reports" / "names.json"), b)
     # Flags given on the command line are used as they are; otherwise the usual sets are tried in turn.
     options = [flags] if args.flags != DEFAULT_FLAGS else flag_options(b, flags, target)
     r = {}

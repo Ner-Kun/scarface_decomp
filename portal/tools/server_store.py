@@ -29,7 +29,19 @@ import time
 from pathlib import Path
 from typing import Any, Callable, Dict, List, Optional
 
-SCHEMA_VERSION = 6
+SCHEMA_VERSION = 7
+
+# v7: SQLite is the source of truth (JSON files are generated views / rollback
+# backups, readable when SCARFACE_LEGACY=1). New tables since v6:
+#   task_progress       mirror of reports/task_progress_state.json (the claim +
+#                       best-attempt overlay the queue loads over a rebuild)
+#   reopened_matches    mirror of reports/reopened_matches.json (withdrawn
+#                       matches; a key here refuses re-verify of the same bytes)
+#   audit_log           mirror of reports/decomp_audit_log.json (newest first
+#                       in the JSON view, capped at 250; the table keeps more)
+#   contributor_aliases verbatim mirror of reports/contributor_aliases.json
+#                       ({alias: canonical}; handle_aliases stays the runtime
+#                       map used for collapsing free-form attribution strings)
 
 # SSE event stream: the portal keeps the last N events so a client that lost
 # the connection can resume with Last-Event-ID.
@@ -44,6 +56,7 @@ EVENT_TYPES = (
 
 _SCHEMA = """
 PRAGMA journal_mode=WAL;
+-- NOTE: no semicolons inside these comments, _init_schema splits the text on that character.
 CREATE TABLE IF NOT EXISTS meta(key TEXT PRIMARY KEY, value TEXT);
 CREATE TABLE IF NOT EXISTS users(
   id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -268,6 +281,57 @@ CREATE TABLE IF NOT EXISTS exclusions(
   why TEXT NOT NULL DEFAULT '',
   PRIMARY KEY(bin, va)
 );
+CREATE INDEX IF NOT EXISTS idx_exclusions_bin ON exclusions(bin);
+-- Task-progress overlay (mirror of reports/task_progress_state.json, which
+-- stays the generated view / rollback backup). One row per task id that has
+-- ever been claimed or scored, and a queue rebuild loads these over fresh tasks.
+CREATE TABLE IF NOT EXISTS task_progress(
+  task_id TEXT PRIMARY KEY,
+  status TEXT NOT NULL DEFAULT 'UNCLAIMED',
+  claimed_by TEXT NOT NULL DEFAULT '',
+  claim_expires_at INTEGER NOT NULL DEFAULT 0,
+  best_matched_bytes INTEGER NOT NULL DEFAULT 0,
+  best_pct REAL NOT NULL DEFAULT 0.0,
+  best_by TEXT NOT NULL DEFAULT '',
+  best_cpp TEXT NOT NULL DEFAULT '',
+  scorer TEXT NOT NULL DEFAULT '',
+  decompme_slug TEXT NOT NULL DEFAULT '',
+  updated_at INTEGER NOT NULL DEFAULT 0
+);
+-- Withdrawn matches (mirror of reports/reopened_matches.json). fn_key is the
+-- registry key ('bin:0xVA'), entry_json keeps the whole match dict verbatim
+-- (kind/why/'was'), so the migration loses nothing, kind/why are indexed
+-- columns for the re-verify refusal check.
+CREATE TABLE IF NOT EXISTS reopened_matches(
+  fn_key TEXT PRIMARY KEY,
+  kind TEXT NOT NULL DEFAULT '',
+  why TEXT NOT NULL DEFAULT '',
+  entry_json TEXT NOT NULL DEFAULT '{}',
+  checked_at INTEGER NOT NULL DEFAULT 0
+);
+-- Audit trail (mirror of reports/decomp_audit_log.json). entry_json keeps
+-- each entry verbatim (arbitrary keys: time/user/action/symbol/va/bytes),
+-- so the /api/state audit_log section rebuilds byte-identical, ts/user/
+-- action are indexed columns for queries. The JSON view keeps the newest
+-- 250, the table keeps everything the migration saw plus every append
+-- since (pruned only by an explicit vacuum, never inline).
+CREATE TABLE IF NOT EXISTS audit_log(
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  ts INTEGER NOT NULL DEFAULT 0,
+  user TEXT NOT NULL DEFAULT '',
+  action TEXT NOT NULL DEFAULT '',
+  detail TEXT NOT NULL DEFAULT '',
+  entry_json TEXT NOT NULL DEFAULT '{}'
+);
+CREATE INDEX IF NOT EXISTS idx_audit_log_ts ON audit_log(id DESC);
+-- Verbatim mirror of reports/contributor_aliases.json ({alias: canonical}).
+-- handle_aliases stays the runtime map, this table is the lossless record
+-- (first spelling wins on conflict, same as the JSON).
+CREATE TABLE IF NOT EXISTS contributor_aliases(
+  alias TEXT PRIMARY KEY,
+  canonical TEXT NOT NULL,
+  updated_at INTEGER NOT NULL DEFAULT 0
+);
 """
 
 _DEFAULT_TIERS = [
@@ -432,6 +496,13 @@ class Store:
             _ensure_column(conn, "attempts", "status", "TEXT NOT NULL DEFAULT ''")
             _ensure_column(
                 conn, "attempts", "reloc_unverified", "TEXT NOT NULL DEFAULT ''"
+            )
+            # v7 columns on tables a v6 database already has.
+            _ensure_column(
+                conn, "audit_log", "entry_json", "TEXT NOT NULL DEFAULT '{}'"
+            )
+            _ensure_column(
+                conn, "reopened_matches", "entry_json", "TEXT NOT NULL DEFAULT '{}'"
             )
             row = conn.execute(
                 "SELECT value FROM meta WHERE key='schema_version'"
@@ -1153,3 +1224,250 @@ def revision_decision(
                 f"It leaves {now} thing(s) to name; the stored text leaves {was}.",
             )
     return True, ""
+
+
+# -- SQLite source of truth (v7): overlay / reopened / audit / aliases --------
+# JSON files stay the generated views and rollback backups; these helpers are
+# the write path and, unless SCARFACE_LEGACY=1, the read path. Every writer
+# goes through Store.write (the single writer queue), one short transaction
+# per call, WAL readers never blocked.
+
+
+def upsert_task_progress_in(
+    conn: sqlite3.Connection, task_id: str, entry: Dict[str, Any]
+) -> None:
+    """One overlay row (idempotent: re-running the migration changes nothing)."""
+    now = int(time.time())
+    try:
+        exp = int(entry.get("claim_expires_at") or 0)
+    except (TypeError, ValueError):
+        exp = 0
+    try:
+        bmb = int(entry.get("best_matched_bytes") or 0)
+    except (TypeError, ValueError):
+        bmb = 0
+    try:
+        pct = float(entry.get("best_pct") or 0.0)
+    except (TypeError, ValueError):
+        pct = 0.0
+    conn.execute(
+        "INSERT INTO task_progress(task_id,status,claimed_by,claim_expires_at,"
+        "best_matched_bytes,best_pct,best_by,best_cpp,scorer,decompme_slug,updated_at)"
+        " VALUES(?,?,?,?,?,?,?,?,?,?,?)"
+        " ON CONFLICT(task_id) DO UPDATE SET status=excluded.status,"
+        "claimed_by=excluded.claimed_by,claim_expires_at=excluded.claim_expires_at,"
+        "best_matched_bytes=excluded.best_matched_bytes,best_pct=excluded.best_pct,"
+        "best_by=excluded.best_by,best_cpp=excluded.best_cpp,scorer=excluded.scorer,"
+        "decompme_slug=excluded.decompme_slug,updated_at=excluded.updated_at",
+        (
+            str(task_id),
+            str(entry.get("status") or "UNCLAIMED"),
+            str(entry.get("claimed_by") or ""),
+            exp,
+            bmb,
+            pct,
+            str(entry.get("best_by") or ""),
+            str(entry.get("best_cpp") or ""),
+            str(entry.get("scorer") or ""),
+            str(entry.get("decompme_slug") or ""),
+            now,
+        ),
+    )
+
+
+def list_task_progress_in(conn: sqlite3.Connection) -> Dict[str, Dict[str, Any]]:
+    """Whole overlay as {task_id: entry} (the shape load_tasks applies)."""
+    rows = conn.execute(
+        "SELECT task_id,status,claimed_by,claim_expires_at,best_matched_bytes,"
+        "best_pct,best_by,best_cpp,scorer,decompme_slug FROM task_progress"
+    ).fetchall()
+    return {
+        str(r[0]): {
+            "status": str(r[1]),
+            "claimed_by": str(r[2]),
+            "claim_expires_at": int(r[3]),
+            "best_matched_bytes": int(r[4]),
+            "best_pct": float(r[5]),
+            "best_by": str(r[6]),
+            "best_cpp": str(r[7]),
+            "scorer": str(r[8]),
+            "decompme_slug": str(r[9]),
+        }
+        for r in rows
+    }
+
+
+def count_task_progress_in(conn: sqlite3.Connection) -> int:
+    row = conn.execute("SELECT COUNT(*) FROM task_progress").fetchone()
+    return int(row[0]) if row else 0
+
+
+def upsert_reopened_in(
+    conn: sqlite3.Connection,
+    fn_key: str,
+    kind: str,
+    why: str,
+    raw: Optional[Dict[str, Any]] = None,
+) -> None:
+    """One withdrawn match (idempotent). raw is the whole match dict verbatim
+    (kind/why/'was'), so the migration loses nothing."""
+    now = int(time.time())
+    entry_json = json.dumps(
+        raw if raw is not None else {"key": fn_key, "kind": kind, "why": why},
+        separators=(",", ":"),
+        ensure_ascii=False,
+    )
+    conn.execute(
+        "INSERT INTO reopened_matches(fn_key,kind,why,entry_json,checked_at) VALUES(?,?,?,?,?)"
+        " ON CONFLICT(fn_key) DO UPDATE SET kind=excluded.kind,why=excluded.why,"
+        "entry_json=excluded.entry_json,checked_at=excluded.checked_at",
+        (str(fn_key), str(kind or ""), str(why or ""), entry_json, now),
+    )
+
+
+def list_reopened_in(conn: sqlite3.Connection) -> Dict[str, Dict[str, str]]:
+    rows = conn.execute("SELECT fn_key,kind,why FROM reopened_matches").fetchall()
+    return {str(r[0]): {"kind": str(r[1]), "why": str(r[2])} for r in rows}
+
+
+def list_reopened_raw_in(conn: sqlite3.Connection) -> List[Dict[str, Any]]:
+    """Whole match dicts verbatim (for the JSON view / drift checks)."""
+    rows = conn.execute("SELECT entry_json FROM reopened_matches").fetchall()
+    out = []
+    for (blob,) in rows:
+        try:
+            out.append(json.loads(blob))
+        except ValueError:
+            continue
+    return out
+
+
+def count_reopened_in(conn: sqlite3.Connection) -> int:
+    row = conn.execute("SELECT COUNT(*) FROM reopened_matches").fetchone()
+    return int(row[0]) if row else 0
+
+
+def _audit_ts(value: Any) -> int:
+    """Epoch for an audit 'time': ints pass through, 'YYYY-MM-DD HH:MM:SS' parses."""
+    if isinstance(value, bool):
+        return 0
+    if isinstance(value, (int, float)):
+        return int(value)
+    s = str(value or "").strip()
+    if not s:
+        return 0
+    try:
+        import datetime as _dt
+
+        return int(_dt.datetime.strptime(s, "%Y-%m-%d %H:%M:%S").timestamp())
+    except ValueError:
+        return 0
+
+
+def append_audit_in(
+    conn: sqlite3.Connection,
+    ts: int,
+    user: str,
+    action: str,
+    detail: str = "",
+    raw: Optional[Dict[str, Any]] = None,
+) -> None:
+    """One audit row. raw is the whole entry verbatim, so the JSON view
+    rebuilds byte-identical (arbitrary keys: symbol/va/bytes)."""
+    try:
+        ts_i = int(ts)
+    except (TypeError, ValueError):
+        ts_i = int(time.time())
+    entry_json = json.dumps(
+        raw
+        if raw is not None
+        else {"time": ts_i, "user": user, "action": action, "detail": detail},
+        separators=(",", ":"),
+        ensure_ascii=False,
+    )
+    conn.execute(
+        "INSERT INTO audit_log(ts,user,action,detail,entry_json) VALUES(?,?,?,?,?)",
+        (ts_i, str(user or ""), str(action or ""), str(detail or ""), entry_json),
+    )
+
+
+def list_audit_in(conn: sqlite3.Connection, limit: int = 250) -> list:
+    """Newest-first entries, verbatim (the decomp_audit_log.json shape)."""
+    rows = conn.execute(
+        "SELECT entry_json,ts,user,action,detail FROM audit_log ORDER BY id DESC LIMIT ?",
+        (max(1, min(int(limit or 250), 5000)),),
+    ).fetchall()
+    out = []
+    for blob, ts, user, action, detail in rows:
+        try:
+            entry = json.loads(blob) if blob and blob != "{}" else None
+        except ValueError:
+            entry = None
+        if isinstance(entry, dict) and entry:
+            out.append(entry)
+        else:
+            out.append(
+                {
+                    "time": int(ts),
+                    "user": str(user),
+                    "action": str(action),
+                    "detail": str(detail),
+                }
+            )
+    return out
+
+
+def count_audit_in(conn: sqlite3.Connection) -> int:
+    row = conn.execute("SELECT COUNT(*) FROM audit_log").fetchone()
+    return int(row[0]) if row else 0
+
+
+def upsert_contributor_alias_in(
+    conn: sqlite3.Connection, alias: str, canonical: str
+) -> str:
+    """Verbatim alias row (first spelling wins, like the JSON). Returns 'added'/'same'."""
+    now = int(time.time())
+    row = conn.execute(
+        "SELECT canonical FROM contributor_aliases WHERE alias=?", (str(alias),)
+    ).fetchone()
+    if row is not None:
+        return "same" if str(row[0]) == str(canonical) else "conflict:" + str(row[0])
+    conn.execute(
+        "INSERT OR IGNORE INTO contributor_aliases(alias,canonical,updated_at)"
+        " VALUES(?,?,?)",
+        (str(alias), str(canonical), now),
+    )
+    return "added"
+
+
+def list_contributor_aliases_in(conn: sqlite3.Connection) -> Dict[str, str]:
+    rows = conn.execute("SELECT alias,canonical FROM contributor_aliases").fetchall()
+    return {str(r[0]): str(r[1]) for r in rows}
+
+
+def export_task_progress_json_in(conn: sqlite3.Connection) -> Dict[str, Any]:
+    """Overlay rows in the task_progress_state.json shape (for drift checks)."""
+    return dict(list_task_progress_in(conn))
+
+
+def export_reopened_json_in(conn: sqlite3.Connection) -> Dict[str, Any]:
+    items = [
+        {"key": k, "kind": v["kind"], "why": v["why"]}
+        for k, v in sorted(list_reopened_in(conn).items())
+    ]
+    return {"schema": "scarface_reopened_matches_v1", "matches": items}
+
+
+def export_audit_json_in(conn: sqlite3.Connection, limit: int = 250) -> list:
+    """Newest-first list like decomp_audit_log.json (time/user/action/detail)."""
+    out = []
+    for r in list_audit_in(conn, limit):
+        out.append(
+            {
+                "time": r["time"],
+                "user": r["user"],
+                "action": r["action"],
+                "detail": r["detail"],
+            }
+        )
+    return out
