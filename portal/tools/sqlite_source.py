@@ -40,6 +40,21 @@ def legacy_mode() -> bool:
     return os.environ.get("SCARFACE_LEGACY", "") == "1"
 
 
+def store_is_truth(store) -> bool:
+    """Whether reads prefer the store: migrated flag set, not LEGACY.
+
+    Before the migration (or on any store trouble) every read is the JSON
+    backup, byte-identical to the old behavior. Writers still mirror into
+    the store best-effort, so the future migration finds warm tables.
+    """
+    if legacy_mode():
+        return False
+    try:
+        return bool(store.write(lambda conn: SS.is_sotr_in(conn)))
+    except Exception:
+        return False
+
+
 def read_json(path: Path, default):
     try:
         return json.loads(path.read_text(encoding="utf-8"))

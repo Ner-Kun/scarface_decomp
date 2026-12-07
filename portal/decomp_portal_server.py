@@ -1183,7 +1183,7 @@ def _audit_sig():
         sig = (st.st_mtime_ns, st.st_size)
     except OSError:
         sig = None
-    if SQLSRC.legacy_mode():
+    if not SQLSRC.store_is_truth(tool_store()):
         return sig
     # The store is the source of truth: its row count joins the fingerprint
     # so a store-only append still drops the cached /api/state body.
@@ -1665,18 +1665,26 @@ def load_registry() -> None:
         REGISTRY_JSON, {"schema": "scarface_verified_registry_v1", "entries": {}}
     )
     REGISTRY.setdefault("entries", {})
-    # SQLite is the source of truth once migrated: when the store holds at
-    # least what the JSON backup has, the store wins (fresh checkouts keep
-    # the JSON until the backfill fills the store). SCARFACE_LEGACY=1 keeps
-    # the JSON path byte-identical.
-    if SQLSRC.legacy_mode():
+    # The store is the source of truth once migrated (flag set):
+    # withdrawn matches stay out (their rows remain in the mirror, the
+    # reopened table decides). Before that the JSON backup alone decides,
+    # exactly like SCARFACE_LEGACY=1.
+    if not SQLSRC.store_is_truth(tool_store()):
         return
     try:
         from_store = SQLSRC.load_registry_entries(tool_store())
     except Exception:  # noqa: BLE001 - no store (tests, minimal checkouts)
         return
-    if from_store and len(from_store) >= len(REGISTRY.get("entries", {})):
-        REGISTRY["entries"] = from_store
+    if not from_store:
+        return
+    try:
+        reopened = SQLSRC.load_reopened(tool_store()) or {}
+    except Exception:  # noqa: BLE001
+        reopened = {}
+    for k, r in reopened.items():
+        if k in from_store and STORE.reopened_hides_in(r, from_store[k]):
+            del from_store[k]
+    REGISTRY["entries"] = from_store
 
 
 DEFAULT_REPO_URL = "https://github.com/scarface-decomp/scarface_decomp"
@@ -1909,32 +1917,31 @@ def append_audit(entry: dict) -> None:
 
 
 def audit_view(limit: int = 250) -> list:
-    """Newest-first audit entries: SQLite first, the JSON backup on LEGACY,
-    when the store is empty/unreachable, or when the store does not cover
-    the backup yet (fresh database before migration). Verbatim dicts either
-    way, so /api/state stays byte-identical after migration."""
+    """Newest-first audit entries: the store once migrated (flag set),
+    else the JSON backup. Verbatim dicts either way, so /api/state stays
+    byte-identical after migration."""
     file_rows = read_json(AUDIT_JSON, [])[:limit]
-    if not SQLSRC.legacy_mode():
+    if SQLSRC.store_is_truth(tool_store()):
         try:
             got = SQLSRC.load_audit(tool_store(), limit)
         except Exception:  # noqa: BLE001
             got = None
-        if got and len(got) >= len(file_rows):
+        if got:
             return got
     return file_rows
 
 
 def alias_map_view() -> Optional[dict]:
-    """contributor_aliases.json as a dict: SQLite first under the same
-    cover-the-backup rule as audit_view (fresh databases read the file)."""
+    """contributor_aliases.json as a dict: the store once migrated (flag
+    set), else the file."""
     file_map = read_json(REPORTS_DIR / "contributor_aliases.json", {})
     file_map = file_map.get("aliases", file_map) if isinstance(file_map, dict) else {}
-    if not SQLSRC.legacy_mode():
+    if SQLSRC.store_is_truth(tool_store()):
         try:
             got = SQLSRC.load_aliases(tool_store())
         except Exception:  # noqa: BLE001
             got = None
-        if got and len(got) >= len(file_map):
+        if got:
             return got
     return file_map if isinstance(file_map, dict) else {}
 
@@ -2018,11 +2025,10 @@ def never_queued() -> set:
     lifted = protection_lifted(
         BASE_DIR / "binaries"
     )  # the game's own bytes are known for them here
-    # SQLite is the source of truth once migrated: the store's exclusions and
-    # reopened rows join the JSON backup rows (union: either source excluding
-    # a start keeps it out; a fresh checkout reads JSON only). LEGACY reads
-    # JSON only.
-    if not SQLSRC.legacy_mode():
+    # The store joins the JSON backup rows (union: either source excluding
+    # a start keeps it out) once migrated (flag set); before that the JSON
+    # backup alone decides, exactly like SCARFACE_LEGACY=1.
+    if SQLSRC.store_is_truth(tool_store()):
         try:
             _store_rows = SQLSRC.load_exclusions(tool_store())
         except Exception:  # noqa: BLE001
@@ -2221,7 +2227,11 @@ def load_tasks() -> None:
         t["in_retail"] = in_retail(t)
     overlay = read_json(OVERLAY_JSON, {})
     try:
-        from_store = None if SQLSRC.legacy_mode() else SQLSRC.load_overlay(tool_store())
+        from_store = (
+            SQLSRC.load_overlay(tool_store())
+            if SQLSRC.store_is_truth(tool_store())
+            else None
+        )
     except Exception:  # noqa: BLE001 - no store (tests, minimal checkouts)
         from_store = None
     if from_store:
@@ -2832,7 +2842,7 @@ def community_names() -> dict:
         mtime = path.stat().st_mtime
     except OSError:
         mtime = None
-    db = _db_names_all()
+    db = _db_names_all() if SQLSRC.store_is_truth(tool_store()) else None
     sig = (mtime, len(db[0]) if db else -1)
     if _NAMES_CACHE[0] != sig:
         if db is not None:
@@ -2858,9 +2868,10 @@ def member_names(t: dict) -> Dict[int, str]:
         cls = CM.class_key(t["symbol"])
     except CM.Unreadable:
         return {}
-    got = _db_member_names(f"{t['bin']}:{cls}")
-    if got:
-        return got
+    if SQLSRC.store_is_truth(tool_store()):
+        got = _db_member_names(f"{t['bin']}:{cls}")
+        if got:
+            return got
     path = REPORTS_DIR / "names.json"
     try:
         mtime = path.stat().st_mtime

@@ -1485,9 +1485,41 @@ def test_starts_listed_as_not_functions_cannot_be_recorded(S, tmp_path, monkeypa
         json.dumps({"matches": [{"key": "pc:0x006DED30"}, "junk"]})
     )
     monkeypatch.setattr(S, "REPORTS_DIR", tmp_path)
+    # never_queued() also reads the SQLite store (the other source of truth):
+    # pin it to an empty database in tmp, or the real
+    # portal/private/portal_tools.db of this machine leaks its exclusions
+    # into the assertion below.
+    tmp_store = S.STORE.Store(tmp_path / "test_tools.db")
+    monkeypatch.setattr(S, "tool_store", lambda: tmp_store)
     assert S.never_queued() == {"pc:0x006DEC00", "pc:0x006DED30"}
     monkeypatch.setattr(S, "REPORTS_DIR", tmp_path / "nothing here")
     assert S.never_queued() == set()
+    # ...and a store-listed start counts too, once migrated: the flag
+    # switches the store on, and its rows join the JSON rows instead of
+    # replacing them.
+    monkeypatch.setattr(S, "REPORTS_DIR", tmp_path)
+    tmp_store.write(lambda conn: S.STORE.set_sotr_in(conn))
+    assert S.never_queued() == {"pc:0x006DEC00", "pc:0x006DED30"}
+    tmp_store.write(
+        lambda conn: S.STORE.sync_exclusions_in(
+            conn, [("xb", 0x00011F20, "nonstart", "tail")]
+        )
+    )
+    tmp_store.write(
+        lambda conn: S.STORE.upsert_reopened_in(
+            conn,
+            "xb:0x00011000",
+            "nonstart",
+            "cut",
+            {"key": "xb:0x00011000", "kind": "nonstart", "why": "cut"},
+        )
+    )
+    assert S.never_queued() == {
+        "pc:0x006DEC00",
+        "pc:0x006DED30",
+        "xb:0x00011F20",
+        "xb:0x00011000",
+    }
 
     monkeypatch.setattr(S, "NEVER_QUEUED", {"pc:0x006DEC00"})
     monkeypatch.setattr(S, "REGISTRY", {"entries": {}})

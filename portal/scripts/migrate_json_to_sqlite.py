@@ -541,6 +541,45 @@ def main(argv=None) -> int:
     rep["losses"] = total_losses
     rep["ok"] = total_losses == 0
 
+    # After a clean full backfill: drop mirror rows of withdrawn matches
+    # (their whole match dicts stay verbatim in reopened_matches) so the
+    # mirror holds the effective verified set, then set the migrated flag
+    # that switches server reads to the store. A protection-kind withdrawal
+    # re-matched with the protection-removed copy (ref=unprotected) stays:
+    # check_repo.withdrawn_matches counts it as verified. No flag on
+    # dry-run, verify-only or any losses.
+    rep["pruned_withdrawn"] = 0
+    rep["kept_rematched"] = 0
+    rep["flag_set"] = False
+    if (
+        rep["ok"]
+        and not args.dry_run
+        and not args.verify_only
+        and set(only) == set(ALL_SOURCES)
+    ):
+        reopened = store.write(lambda conn: SS.list_reopened_in(conn))
+        if reopened:
+            def _prune(conn):
+                pruned, kept = 0, 0
+                for k, r in reopened.items():
+                    blob = SS.get_registry_entry_json_in(conn, str(k))
+                    try:
+                        entry = json.loads(blob) if blob else {}
+                    except ValueError:
+                        entry = {}
+                    if not SS.reopened_hides_in(r, entry):
+                        kept += 1
+                        continue
+                    cur = conn.execute(
+                        "DELETE FROM registry_entries WHERE fn_key=?", (str(k),)
+                    )
+                    pruned += cur.rowcount or 0
+                return pruned, kept
+
+            rep["pruned_withdrawn"], rep["kept_rematched"] = store.write(_prune)
+        store.write(lambda conn: SS.set_sotr_in(conn))
+        rep["flag_set"] = True
+
     try:
         if tmpdir is not None:
             shutil.rmtree(tmpdir, ignore_errors=True)

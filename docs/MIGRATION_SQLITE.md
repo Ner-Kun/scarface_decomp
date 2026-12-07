@@ -21,6 +21,18 @@
 (2.4 ГБ), `reconstructed_src/` (128 МБ), `contributor_tokens.json`
 (PIN-хэши остаются в файле, в БД только SHA-256 Bearer).
 
+## Когда store становится источником (флаг, а не эвристика)
+
+Сервер читает из SQLite только когда в `meta` стоит `sotr_migrated=1`.
+Ставит его скрипт миграции — один раз, в конце чистого полного backfill
+(`losses=0`, не dry-run/verify-only). До этого каждый read идёт из JSON,
+байт-в-байт как раньше, даже если в БД уже лежат строки старого
+runtime-зеркала. `SCARFACE_LEGACY=1` форсит JSON всегда, флаг игнорируется.
+Записи в store идут best-effort всегда (зеркало греется заранее) и на
+ответы не влияют, пока флаг не стоит.
+
+Откат без бэкапа БД: `sqlite3 portal/private/portal_tools.db "DELETE FROM meta WHERE key='sotr_migrated'"`.
+
 ## Чистый сервер (данных ещё нет)
 
 ```bash
@@ -50,11 +62,23 @@ python -c "import sqlite3;src=sqlite3.connect('portal/private/portal_tools.db');
 # 2. Проверка без записи
 python portal/scripts/migrate_json_to_sqlite.py --dry-run --json > /tmp/mig_dry.json
 python -c "import json;d=json.load(open('/tmp/mig_dry.json'));print(d['losses'],d['ok'])"
+# Как читать verify-only ДО миграции (пример с основной БД, это норма):
+#   names/reopened/audit/aliases/overlay: losses == json_rows (таблицы пустые)
+#   registry: losses=0, extras=91 (85 withdrawn лежат в зеркале + 6 матчей
+#     новее JSON-вью), hash=False; exclusions: losses=0 (сервер синкает
+#     их при каждом старте и без миграции)
+# Паниковать не надо: losses по registry обязан быть 0, extras — нет.
 
 # 3. Заливка
 python portal/scripts/migrate_json_to_sqlite.py --json > /tmp/mig.json
 python -c "import json;d=json.load(open('/tmp/mig.json'));print(d['losses'],d['ok'])"
-# ждать: losses 0, ok true; отчёт даёт counts/hash_match по каждому источнику
+# ждать: losses 0, ok true, flag_set true, pruned_withdrawn 85,
+# kept_rematched 10 (protection-матчи, перезаписанные с unprotected-копии,
+# остаются verified — то же правило, что в check_repo.withdrawn_matches);
+# отчёт даёт counts/hash_match по каждому источнику.
+# Повторный --verify-only после заливки: losses 0 везде, extras 0 везде,
+# кроме registry extras=6 (матчи новее JSON-вью; уйдут при первом flush),
+# hash=False по registry — норма, пока вью не пересобрано.
 
 # 4. Сверка /api/state: тело до и после обязано совпасть байт-в-байт.
 # Размер сам по себе не эталон (audit_log растёт со временем): сверяй

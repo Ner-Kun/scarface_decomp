@@ -1471,3 +1471,54 @@ def export_audit_json_in(conn: sqlite3.Connection, limit: int = 250) -> list:
             }
         )
     return out
+# -- migrated flag: is SQLite the source of truth yet? -----------------------
+# The migration script sets meta.sotr_migrated=1 after a clean backfill
+# (losses=0). Server reads prefer the store only when the flag is there;
+# before that every read is the JSON backup, exactly like SCARFACE_LEGACY=1.
+# A bare ":memory:" database never carries the flag (fresh and empty).
+
+SOTR_FLAG_KEY = "sotr_migrated"
+
+
+def is_sotr_in(conn: sqlite3.Connection) -> bool:
+    """Whether this database finished a clean JSON->SQLite migration."""
+    try:
+        row = conn.execute(
+            "SELECT value FROM meta WHERE key=?", (SOTR_FLAG_KEY,)
+        ).fetchone()
+    except Exception:
+        return False
+    return bool(row) and str(row[0]) == "1"
+
+
+def set_sotr_in(conn: sqlite3.Connection) -> None:
+    """Mark the migration done (called once, after verify reports losses=0)."""
+    conn.execute(
+        "INSERT INTO meta(key,value) VALUES(?,?)"
+        " ON CONFLICT(key) DO UPDATE SET value=excluded.value",
+        (SOTR_FLAG_KEY, "1"),
+    )
+
+
+def delete_registry_entries_by_keys_in(conn: sqlite3.Connection, keys) -> int:
+    """Drop mirror rows (withdrawn matches stay only in reopened_matches)."""
+    n = 0
+    for k in keys:
+        cur = conn.execute("DELETE FROM registry_entries WHERE fn_key=?", (str(k),))
+        n += cur.rowcount or 0
+    return n
+
+
+def reopened_hides_in(reopened_row: dict, registry_entry: dict) -> bool:
+    """Whether a reopened key stays out of the effective verified set.
+
+    Same rule as check_repo.withdrawn_matches: a protection-kind withdrawal
+    that was matched again with the protection-removed copy
+    (ref=unprotected) counts as verified; any other withdrawn key does not.
+    """
+    if not isinstance(reopened_row, dict):
+        return True
+    if str(reopened_row.get("kind") or "") != "protection":
+        return True
+    entry = registry_entry if isinstance(registry_entry, dict) else {}
+    return str(entry.get("ref") or "") != "unprotected"
