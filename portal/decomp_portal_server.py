@@ -1019,16 +1019,316 @@ def _tools_verify_execute(store, req: dict) -> dict:
     return _tools_verify_attempt(store, u, episode_id, cpp, req, _machine_task_snapshot)
 
 
-def snapshot_state():
-    """Read snapshot for /api/state|queue|task: copy under STATE_LOCK, use after release."""
+def snapshot_state(copy_registry: bool = True):
+    """Read snapshot for /api/state|queue|task: copy under STATE_LOCK, use after release.
+
+    /api/state, /api/queue and the machine next-task picker only look at
+    tasks (progress()/leaderboard()/pending_* read the live REGISTRY
+    themselves, as before): pass copy_registry=False to skip the expensive
+    copy of the whole registry (tens of thousands of entries with C++ text).
+    """
     with STATE_LOCK:
-        reg = {
-            "compiler": REGISTRY.get("compiler", ""),
-            "entries": dict(REGISTRY.get("entries", {})),
-        }
+        reg = (
+            {
+                "compiler": REGISTRY.get("compiler", ""),
+                "entries": dict(REGISTRY.get("entries", {})),
+            }
+            if copy_registry
+            else {}
+        )
         tasks = [dict(t) for t in ALL_TASKS]
         by_id = {t["id"]: t for t in tasks}
     return reg, tasks, by_id
+
+
+# =========================================================================== #
+# /api/state cache: the whole body is cached, keyed by generation counters.
+#
+# The profile of one steady-state request (~3.6 s) is dominated by work that
+# only changes when something else changed:
+#   list_sources()      ~2.80 s  (re-reads ~6k source files every request)
+#   progress()          ~0.20 s  (several passes over ~43k registry entries)
+#   script_index()      ~0.19 s  (rglob + stat to recompute its own key)
+#   json.dumps (23 MB)  ~0.10 s
+#   pending_count()     ~0.10 s  (registry passes + sha1 of every C++ text)
+#   leaderboard()       ~0.06 s
+#   snapshot_state()    ~0.05 s  (a full copy of the registry nobody reads)
+# The response is 99.8% "sources" (23.1 of 23.1 MB), which the web client
+# does use (file browser), so it stays — but it is re-read only when the
+# source tree actually changed.
+#
+# Invalidation is by cheap signals, all O(1) or one stat:
+#   registry gen  - bumped by save_registry() on every registry mutation
+#   tasks gen     - bumped by save_overlay()/load_tasks() (every task write)
+#   file keys     - mtime+size fingerprints of the source tree, the script
+#                   index, the audit log, names and the git head
+# File-tree fingerprints are re-stat'ed at most once per _FILEKEY_TTL_S: the
+# generated files follow a verify on a ~20 s timer without bumping any gen,
+# so a pure TTL would go stale, and no TTL would cost a full rglob per hit.
+# A 2 s TTL bounds both the staleness and the hit cost (~1 ms).
+#
+# Why in-memory and not a state_cache table in SQLite: there is a single
+# server process (waitress threads share this dict), so no cross-process
+# consistency is needed; a DB cache would add a 23 MB BLOB round-trip plus
+# fsync on every invalidation for zero benefit. The writer queue stays for
+# real mutations (machine API store), not for derived aggregates.
+# =========================================================================== #
+
+_TASKS_VER = 0  # bumped on every in-memory task mutation (see save_overlay)
+_TASKS_VER_LOCK = threading.Lock()
+
+
+def _bump_tasks_ver() -> None:
+    global _TASKS_VER
+    with _TASKS_VER_LOCK:
+        _TASKS_VER += 1
+
+
+def _tasks_ver() -> int:
+    with _TASKS_VER_LOCK:
+        return _TASKS_VER
+
+
+def _registry_gen() -> int:
+    with _REGISTRY_LOCK:
+        return _REGISTRY.get("gen", 0)
+
+
+_FILEKEY_TTL_S = 2.0
+_FILEKEYS = {
+    "at": 0.0,
+    "recon": None,
+    "recon_val": None,
+    "scripts": None,
+    "scripts_items": None,
+    "scripts_val": None,
+}
+_FILEKEYS_LOCK = threading.Lock()
+
+
+def _recon_key() -> tuple:
+    """mtime+size fingerprint of every source file (stat only, no reads)."""
+    try:
+        return tuple(
+            sorted(
+                (str(p), st.st_mtime_ns, st.st_size)
+                for p in list(RECON_DIR.rglob("*.cpp"))
+                + list(RECON_DIR.rglob("*.h"))
+                + list(RECON_DIR.rglob("*.hpp"))
+                for st in [p.stat()]
+                if st.st_size >= 0
+            )
+        )
+    except OSError:
+        return ()
+
+
+def _cached_filekeys() -> tuple:
+    """(recon_key, sources_dict, scripts_key, script items+versions), TTL-gated.
+
+    Sources and the script index are the two expensive parts of /api/state
+    (thousands of file reads / stats). Both are re-fingerprinted at most
+    once per _FILEKEY_TTL_S; the values are re-read only when the key moved.
+    """
+    now = time.monotonic()
+    with _FILEKEYS_LOCK:
+        if now - _FILEKEYS["at"] < _FILEKEY_TTL_S and _FILEKEYS["recon"] is not None:
+            return (
+                _FILEKEYS["recon"],
+                _FILEKEYS["recon_val"],
+                _FILEKEYS["scripts"],
+                _FILEKEYS["scripts_items"],
+                _FILEKEYS["scripts_val"],
+            )
+    try:
+        items, versions = script_index()
+        scripts_key = _SCRIPT_INDEX.get("key")
+    except Exception:  # noqa: BLE001 - scripts never break the state page
+        items, versions, scripts_key = [], [], None
+    recon_key = _recon_key()
+    with _FILEKEYS_LOCK:
+        if (
+            time.monotonic() - _FILEKEYS["at"] < _FILEKEY_TTL_S
+            and _FILEKEYS["recon"] is not None
+        ):
+            return (
+                _FILEKEYS["recon"],
+                _FILEKEYS["recon_val"],
+                _FILEKEYS["scripts"],
+                _FILEKEYS["scripts_items"],
+                _FILEKEYS["scripts_val"],
+            )
+        if recon_key != _FILEKEYS["recon"]:
+            try:
+                recon_val = list_sources()
+            except Exception:  # noqa: BLE001 - same contract as before on error
+                recon_val = {}
+        else:
+            recon_val = _FILEKEYS["recon_val"]
+        _FILEKEYS.update(
+            at=time.monotonic(),
+            recon=recon_key,
+            recon_val=recon_val,
+            scripts=scripts_key,
+            scripts_items=items,
+            scripts_val=versions,
+        )
+        return recon_key, recon_val, scripts_key, items, versions
+
+
+def _audit_sig():
+    try:
+        st = AUDIT_JSON.stat()
+        return (st.st_mtime_ns, st.st_size)
+    except OSError:
+        return None
+
+
+def _port_sig():
+    try:
+        return tuple(
+            sorted(
+                (k, int(v.get("total", 0)), int(v.get("tried", 0)))
+                for k, v in list(PORT_STATUS.items())
+            )
+        )
+    except Exception:  # noqa: BLE001 - porting never breaks the state page
+        return ()
+
+
+def _scripts_live_sig():
+    """The background script check mutates results as it goes (no gen bump):
+    fingerprint them live so the cached summary never goes stale."""
+    try:
+        res = _SCRIPT_CHECK["results"]
+        return (
+            bool(_SCRIPT_CHECK["running"]),
+            len(res),
+            sum(1 for v in res.values() if v),
+        )
+    except Exception:  # noqa: BLE001
+        return (False, 0, 0)
+
+
+def _state_key(tasks_ver: int, reg_gen: int) -> tuple:
+    """Cheap fingerprint of everything /api/state reports (no file reads)."""
+    recon_key, _sources, scripts_key, _items, _versions = _cached_filekeys()
+    try:
+        # community_names() keeps its own (mtime, size) cache: this call is
+        # one stat plus fast no-op lookups once warm.
+        community_names()
+        names_sig = tuple(_NAMES_CACHE[0]) if _NAMES_CACHE[0] else None
+    except Exception:  # noqa: BLE001
+        names_sig = None
+    try:
+        look_sig = (len(GROUPS), sum(len(v) - 1 for v in GROUPS.values()))
+    except Exception:  # noqa: BLE001
+        look_sig = (0, 0)
+    return (
+        reg_gen,
+        tasks_ver,
+        _audit_sig(),
+        recon_key,
+        scripts_key,
+        _scripts_live_sig(),
+        _git_head(),
+        names_sig,
+        _port_sig(),
+        look_sig,
+    )
+
+
+_STATE_CACHE = {"key": None, "body": b"", "hits": 0, "misses": 0}
+_STATE_LOCK = threading.Lock()
+_KEY_NAMES = (
+    "registry",
+    "tasks",
+    "audit",
+    "sources",
+    "scripts",
+    "scripts_live",
+    "published",
+    "names",
+    "porting",
+    "lookalikes",
+)
+
+
+def _build_state_body(
+    tasks_snap: list, sources: dict, script_items: list, script_versions: list
+) -> bytes:
+    """The /api/state JSON body, byte-identical to the uncached version."""
+    listed = [t for t in tasks_snap if in_default_queue(t)]
+    tiers = Counter(t["tier"] for t in listed if t["status"] != "VERIFIED")
+    tiers["PARTIAL"] = sum(1 for t in listed if t["status"] == "PARTIAL")
+    tiers_pc = Counter(
+        t["tier"] for t in listed if t["status"] != "VERIFIED" and t["bin"] == "pc"
+    )
+    remaining = sum(1 for t in listed if t["status"] != "VERIFIED")
+    remaining_pc = sum(
+        1 for t in listed if t["status"] != "VERIFIED" and t["bin"] == "pc"
+    )
+    copies = Counter(
+        t["in_retail"]
+        for t in tasks_snap
+        if t.get("in_retail") and t["status"] != "VERIFIED"
+    )
+    obj = {
+        "progress": progress(),
+        "leaderboard": leaderboard(),
+        "audit_log": read_json(AUDIT_JSON, []),
+        "sources": sources,
+        "tier_counts": dict(tiers),
+        "tier_counts_pc": dict(tiers_pc),
+        "total_remaining_indexed": remaining,
+        "remaining_by_game": {"pc": remaining_pc, "other": remaining - remaining_pc},
+        "repo_url": REPO_URL,
+        "lookalikes": lookalike_summary(),
+        "binary_problems": BINARY_PROBLEMS,
+        "scripts": script_check_summary(script_items, script_versions),
+        "pc_view": pc_view(),
+        "proto_in_retail": {
+            "same_code": copies["code"],
+            "same_method": copies["method"],
+        },
+        "pending": pending_count(),
+        "porting": porting_left(),
+        "maintainers": sorted(MAINTAINERS),
+    }
+    return json.dumps(obj).encode()
+
+
+def _state_body() -> bytes:
+    """The cached /api/state body; recomputed only when the key moved."""
+    reg_gen, tasks_v = _registry_gen(), _tasks_ver()
+    with _STATE_LOCK:
+        key = _state_key(tasks_v, reg_gen)
+        if _STATE_CACHE["key"] == key and _STATE_CACHE["body"]:
+            _STATE_CACHE["hits"] += 1
+            return _STATE_CACHE["body"]
+        _t0 = time.time()
+        with STATE_LOCK:
+            tasks_snap = [dict(t) for t in ALL_TASKS]
+        _rk, sources, _sk, script_items, script_versions = _cached_filekeys()
+        body = _build_state_body(tasks_snap, sources, script_items, script_versions)
+        old_key = _STATE_CACHE["key"]
+        _STATE_CACHE.update(key=key, body=body, misses=_STATE_CACHE["misses"] + 1)
+        hits = _STATE_CACHE["hits"]
+    ms = (time.time() - _t0) * 1000.0
+    changed = (
+        "cold"
+        if old_key is None
+        else ",".join(n for n, a, b in zip(_KEY_NAMES, old_key, key) if a != b)
+        or "same-key"
+    )
+    log.info(
+        "state recompute: %d bytes in %.0f ms after %d hits (changed: %s)",
+        len(body),
+        ms,
+        hits,
+        changed,
+    )
+    return body
 
 
 def snapshot_task(task_id: str):
@@ -1850,6 +2150,7 @@ def load_tasks() -> None:
             t["status"] = "UNCLAIMED"
         if t["status"] == "PARTIAL" and not t.get("best_matched_bytes"):
             t["status"] = "UNCLAIMED"
+    _bump_tasks_ver()  # the queue was rebuilt: drop the cached /api/state body
 
 
 def sync_exclusions_from_file(store) -> int:
@@ -2028,6 +2329,11 @@ def drop_non_code(tasks: List[dict], verified: set) -> List[dict]:
 
 
 def save_overlay(t: dict) -> None:
+    # Every in-memory task mutation (claim, release, verify, expiry, slug)
+    # funnels through here: bump the tasks generation so /api/state drops
+    # its cached body (the aggregates only move on VERIFIED flips, but a
+    # cheap over-invalidation beats a stale dashboard).
+    _bump_tasks_ver()
     entry = {
         "status": t["status"],
         "claimed_by": t.get("claimed_by", ""),
@@ -5852,9 +6158,15 @@ def check_scripts(verbose: bool = True) -> dict:
     return results
 
 
-def script_check_summary() -> dict:
-    """{"running": bool, "versions": [{id, label, compiled, checked, exact}]} for the dashboard."""
-    items, versions = script_index()
+def script_check_summary(items=None, versions=None) -> dict:
+    """{"running": bool, "versions": [{id, label, compiled, checked, exact}]} for the dashboard.
+
+    items/versions may be precomputed (the /api/state cache holds them):
+    the per-file check results are always read live, so a running
+    background check still shows up right away.
+    """
+    if items is None or versions is None:
+        items, versions = script_index()
     res = _SCRIPT_CHECK["results"]
     out = []
     for v in versions:
@@ -6459,51 +6771,9 @@ class Handler(BaseHTTPRequestHandler):
         if u.path == "/api/setup":
             return self._json({"ok": True, "items": setup_checklist()})
         if u.path == "/api/state":
-            reg_snap, tasks_snap, _by_id = snapshot_state()
-            listed = [t for t in tasks_snap if in_default_queue(t)]
-            tiers = Counter(t["tier"] for t in listed if t["status"] != "VERIFIED")
-            tiers["PARTIAL"] = sum(1 for t in listed if t["status"] == "PARTIAL")
-            tiers_pc = Counter(
-                t["tier"]
-                for t in listed
-                if t["status"] != "VERIFIED" and t["bin"] == "pc"
-            )
-            remaining = sum(1 for t in listed if t["status"] != "VERIFIED")
-            remaining_pc = sum(
-                1 for t in listed if t["status"] != "VERIFIED" and t["bin"] == "pc"
-            )
-            copies = Counter(
-                t["in_retail"]
-                for t in tasks_snap
-                if t.get("in_retail") and t["status"] != "VERIFIED"
-            )
-            return self._json(
-                {
-                    "progress": progress(),
-                    "leaderboard": leaderboard(),
-                    "audit_log": read_json(AUDIT_JSON, []),
-                    "sources": list_sources(),
-                    "tier_counts": dict(tiers),
-                    "tier_counts_pc": dict(tiers_pc),
-                    "total_remaining_indexed": remaining,
-                    "remaining_by_game": {
-                        "pc": remaining_pc,
-                        "other": remaining - remaining_pc,
-                    },
-                    "repo_url": REPO_URL,
-                    "lookalikes": lookalike_summary(),
-                    "binary_problems": BINARY_PROBLEMS,
-                    "scripts": script_check_summary(),
-                    "pc_view": pc_view(),
-                    "proto_in_retail": {
-                        "same_code": copies["code"],
-                        "same_method": copies["method"],
-                    },
-                    "pending": pending_count(),
-                    "porting": porting_left(),
-                    "maintainers": sorted(MAINTAINERS),
-                }
-            )
+            # Served from the state cache (keyed by registry/tasks generations
+            # plus file fingerprints): byte-identical to building it live.
+            return self._send(200, _state_body(), "application/json; charset=utf-8")
         if u.path == "/api/source":
             name = q1("name")
             p = (RECON_DIR / name).resolve()
@@ -6541,7 +6811,7 @@ class Handler(BaseHTTPRequestHandler):
             def in_game(t: dict) -> bool:
                 return game == "all" or (t["bin"] == "pc") == (game == "pc")
 
-            _, tasks_snap, _ = snapshot_state()
+            _, tasks_snap, _ = snapshot_state(copy_registry=False)
             items = []
             if lane == "GOOD_FIRST":
                 picks = {p["id"]: p["why"] for p in GOOD.rank(tasks_snap)}
@@ -7306,7 +7576,7 @@ class Handler(BaseHTTPRequestHandler):
         except ValueError:
             return self._json({"ok": False, "error": "size_min must be a number."}, 400)
         store = tool_store()
-        _, tasks_snap, _ = snapshot_state()
+        _, tasks_snap, _ = snapshot_state(copy_registry=False)
         claimed = set()
         try:
             for r in store.conn.execute("SELECT fn_id FROM claims").fetchall():
