@@ -7,4 +7,4 @@ compatibility_date = "2026-11-01"
 [[d1_databases]]
 binding = "DB"
 database_name = "scarface-claims"
-database_id = "REPLACE_WITH_THE_ID_WRANGLER_PRINTS"
+database_id = "5354ff06-ccd6-4a26-9077-7322045f5597"
