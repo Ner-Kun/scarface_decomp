@@ -61,25 +61,24 @@
     "80+ B": 3359
   },
   "contributors": {
-    "RRutherrfordd (Founder)": 37317,
+    "RRutherrfordd (Founder)": 37338,
     "NoahBPeterson": 6198,
-    "lemiur": 122,
-    "RRutherrford (Founder)": 21
+    "lemiur": 122
   },
   "unattributed": 0,
   "queue": {
     "pc": 10507,
     "xb": 8398,
-    "proto": 8985,
+    "proto": 8790,
     "ps2": 20504,
     "total": 18905,
     "tiers": {
       "TIER_1_QUICK": 158,
-      "TIER_2_SMALL": 1072,
-      "TIER_3_MEDIUM": 3556,
+      "TIER_2_SMALL": 1071,
+      "TIER_3_MEDIUM": 3557,
       "TIER_4_LARGE": 14119
     },
-    "bytes": 4750755,
+    "bytes": 4750907,
     "stubs": 78
   },
   "good_first": [
@@ -115,7 +114,7 @@
       "bin": "xb",
       "va": "0x001B73A0",
       "symbol": "LockerWeaponHUD::vfunc_04",
-      "size": 14,
+      "size": 15,
       "why": "the game's class information names it",
       "kind": "named"
     },

@@ -19,3 +19,22 @@ def test_a_listed_nonstart_leaves_the_queue_and_gives_its_bytes_back(tmp_path, m
     assert [t["fva_int"] for t in kept] == [0x2F0010, 0x1FFFF0, 0x100000]          # a matched one stays
     assert kept[1]["size"] == 16                     # a library function is not a piece of the one before it
     assert kept[0]["size"] == 46 and kept[0]["hint"] == "Called directly; 46 bytes."
+
+
+def test_the_generated_files_use_the_same_rule_as_the_portal(tmp_path):
+    """registry_outputs.settle_queue: a listed non-start leaves the queue and its bytes go back to the function
+    before it; listed library code leaves it; a matched one stays. So whoever rebuilds the generated files, the
+    portal or `python portal/tools/registry_outputs.py`, gets the same numbers."""
+    import json
+    import registry_outputs as RO
+    (tmp_path / "queue_exclusions.json").write_text(json.dumps({"starts": {"proto": [
+        {"va": "0x00001020", "kind": "nonstart"}, {"va": "0x00002000", "kind": "library"},
+        {"va": "0x00003000", "kind": "library"}]}}), encoding="utf-8")
+    q = [{"bin": "proto", "fva_int": 0x1000, "size": 32, "hint": "x; 32 bytes."},
+         {"bin": "proto", "fva_int": 0x1020, "size": 45, "hint": ""},
+         {"bin": "proto", "fva_int": 0x2000, "size": 10, "hint": ""},
+         {"bin": "proto", "fva_int": 0x3000, "size": 10, "hint": ""}]
+    out = RO.settle_queue(q, tmp_path, {"proto:0x00003000"})
+    assert [t["fva_int"] for t in out] == [0x1000, 0x3000]
+    assert out[0]["size"] == 77 and "77 bytes" in out[0]["hint"]
+    assert RO.settle_queue(out, tmp_path, {"proto:0x00003000"}) is out          # settling twice changes nothing
