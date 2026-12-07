@@ -91,6 +91,7 @@ import ps2_overlay as PO  # noqa: E402
 import ps2_verify as PV  # noqa: E402
 from cpp_policy import check_genuine_cpp, format_violations  # noqa: E402
 import server_store as STORE  # noqa: E402
+import sqlite_source as SQLSRC  # noqa: E402 (SQLite source of truth, JSON fallback)
 import machine_api as MAPI  # noqa: E402
 import portal_log as PLOG  # noqa: E402
 
@@ -1179,9 +1180,18 @@ def _cached_filekeys() -> tuple:
 def _audit_sig():
     try:
         st = AUDIT_JSON.stat()
-        return (st.st_mtime_ns, st.st_size)
+        sig = (st.st_mtime_ns, st.st_size)
     except OSError:
-        return None
+        sig = None
+    if SQLSRC.legacy_mode():
+        return sig
+    # The store is the source of truth: its row count joins the fingerprint
+    # so a store-only append still drops the cached /api/state body.
+    try:
+        n = tool_store().write(lambda conn: STORE.count_audit_in(conn))
+        return (sig, int(n))
+    except Exception:  # noqa: BLE001
+        return sig
 
 
 def _port_sig():
@@ -1276,7 +1286,7 @@ def _build_state_body(
     obj = {
         "progress": progress(),
         "leaderboard": leaderboard(),
-        "audit_log": read_json(AUDIT_JSON, []),
+        "audit_log": audit_view(),
         "sources": sources,
         "tier_counts": dict(tiers),
         "tier_counts_pc": dict(tiers_pc),
@@ -1556,13 +1566,8 @@ def known_contributors() -> set:
         for f in ("verified_by", "revised_by"):
             if e.get(f):
                 names.add(str(e[f]))
-    try:
-        al = json.loads(
-            (REPORTS_DIR / "contributor_aliases.json").read_text(encoding="utf-8")
-        ).get("aliases", {})
-        names |= set(al) | set(al.values())
-    except (OSError, ValueError, AttributeError):
-        pass
+    alias_map = alias_map_view()
+    names |= set(alias_map) | set(alias_map.values())
     return names
 
 
@@ -1660,6 +1665,18 @@ def load_registry() -> None:
         REGISTRY_JSON, {"schema": "scarface_verified_registry_v1", "entries": {}}
     )
     REGISTRY.setdefault("entries", {})
+    # SQLite is the source of truth once migrated: when the store holds at
+    # least what the JSON backup has, the store wins (fresh checkouts keep
+    # the JSON until the backfill fills the store). SCARFACE_LEGACY=1 keeps
+    # the JSON path byte-identical.
+    if SQLSRC.legacy_mode():
+        return
+    try:
+        from_store = SQLSRC.load_registry_entries(tool_store())
+    except Exception:  # noqa: BLE001 - no store (tests, minimal checkouts)
+        return
+    if from_store and len(from_store) >= len(REGISTRY.get("entries", {})):
+        REGISTRY["entries"] = from_store
 
 
 DEFAULT_REPO_URL = "https://github.com/scarface-decomp/scarface_decomp"
@@ -1851,10 +1868,13 @@ def error_report(exc: BaseException, where: str) -> Optional[dict]:
 
 
 def leaderboard() -> dict:
-    import contributors as people  # one name per person (reports/contributor_aliases.json)
+    import contributors as people  # one name per person (SQLite, JSON backup)
 
+    table = alias_map_view() or None
     c = people.count(
-        REGISTRY.get("entries", {}).values(), unattributed="Imported (unattributed)"
+        REGISTRY.get("entries", {}).values(),
+        table,
+        unattributed="Imported (unattributed)",
     )
     return dict(c.most_common())
 
@@ -1869,6 +1889,54 @@ def append_audit(entry: dict) -> None:
     entries = read_json(AUDIT_JSON, [])
     entries.insert(0, entry)
     write_json(AUDIT_JSON, entries[:250])
+    # SQLite is the source of truth (the JSON stays the capped view): the
+    # whole entry goes in verbatim, so the view rebuilds byte-identical.
+    try:
+        if not SQLSRC.legacy_mode():
+            store = tool_store()
+            store.write(
+                lambda conn: STORE.append_audit_in(
+                    conn,
+                    STORE._audit_ts(entry.get("time")),
+                    str(entry.get("user") or ""),
+                    str(entry.get("action") or ""),
+                    str(entry.get("detail") or ""),
+                    dict(entry),
+                )
+            )
+    except Exception:  # noqa: BLE001 - audit never breaks the request
+        pass
+
+
+def audit_view(limit: int = 250) -> list:
+    """Newest-first audit entries: SQLite first, the JSON backup on LEGACY,
+    when the store is empty/unreachable, or when the store does not cover
+    the backup yet (fresh database before migration). Verbatim dicts either
+    way, so /api/state stays byte-identical after migration."""
+    file_rows = read_json(AUDIT_JSON, [])[:limit]
+    if not SQLSRC.legacy_mode():
+        try:
+            got = SQLSRC.load_audit(tool_store(), limit)
+        except Exception:  # noqa: BLE001
+            got = None
+        if got and len(got) >= len(file_rows):
+            return got
+    return file_rows
+
+
+def alias_map_view() -> Optional[dict]:
+    """contributor_aliases.json as a dict: SQLite first under the same
+    cover-the-backup rule as audit_view (fresh databases read the file)."""
+    file_map = read_json(REPORTS_DIR / "contributor_aliases.json", {})
+    file_map = file_map.get("aliases", file_map) if isinstance(file_map, dict) else {}
+    if not SQLSRC.legacy_mode():
+        try:
+            got = SQLSRC.load_aliases(tool_store())
+        except Exception:  # noqa: BLE001
+            got = None
+        if got and len(got) >= len(file_map):
+            return got
+    return file_map if isinstance(file_map, dict) else {}
 
 
 # =========================================================================== #
@@ -1950,6 +2018,30 @@ def never_queued() -> set:
     lifted = protection_lifted(
         BASE_DIR / "binaries"
     )  # the game's own bytes are known for them here
+    # SQLite is the source of truth once migrated: the store's exclusions and
+    # reopened rows join the JSON backup rows (union: either source excluding
+    # a start keeps it out; a fresh checkout reads JSON only). LEGACY reads
+    # JSON only.
+    if not SQLSRC.legacy_mode():
+        try:
+            _store_rows = SQLSRC.load_exclusions(tool_store())
+        except Exception:  # noqa: BLE001
+            _store_rows = None
+        try:
+            _store_reopened = SQLSRC.load_reopened(tool_store())
+        except Exception:  # noqa: BLE001
+            _store_reopened = None
+        for r in _store_rows or []:
+            if lifted and r.get("kind") == "protection":
+                continue
+            try:
+                out.add(f"{r['bin']}:0x{int(r['va']):08X}")
+            except (KeyError, TypeError, ValueError):
+                pass
+        for key, r in (_store_reopened or {}).items():
+            if lifted and (r or {}).get("kind") == "protection":
+                continue
+            out.add(key)
     for b, rows in (
         (read_json(REPORTS_DIR / "queue_exclusions.json", {}) or {})
         .get("starts", {})
@@ -2128,6 +2220,15 @@ def load_tasks() -> None:
     for t in ALL_TASKS:
         t["in_retail"] = in_retail(t)
     overlay = read_json(OVERLAY_JSON, {})
+    try:
+        from_store = None if SQLSRC.legacy_mode() else SQLSRC.load_overlay(tool_store())
+    except Exception:  # noqa: BLE001 - no store (tests, minimal checkouts)
+        from_store = None
+    if from_store:
+        # SQLite is the source of truth: the store overlay wins row by row.
+        merged = dict(overlay)
+        merged.update(from_store)
+        overlay = merged
     for tid, data in overlay.items():
         t = TASK_BY_ID.get(tid)
         if not t or t["status"] == "VERIFIED":
@@ -2349,6 +2450,13 @@ def save_overlay(t: dict) -> None:
         overlay = read_json(OVERLAY_JSON, {})
         overlay[t["id"]] = entry
         write_json(OVERLAY_JSON, overlay)
+    # SQLite is the source of truth: the JSON above stays the generated view /
+    # rollback backup. A failed store write never breaks the claim.
+    try:
+        if not SQLSRC.legacy_mode():
+            SQLSRC.save_overlay_row(tool_store(), t["id"], entry)
+    except Exception:  # noqa: BLE001
+        pass
 
 
 def expire_leases() -> None:
