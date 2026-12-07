@@ -5,8 +5,134 @@
   <link href="https://scarface-decomp.pages.dev/feed.xml" rel="self"/>
   <link href="https://scarface-decomp.pages.dev/"/>
   <id>tag:scarface-decomp.pages.dev,2026:matches</id>
-  <updated>2026-12-06T22:26:06Z</updated>
+  <updated>2026-12-06T22:43:35Z</updated>
   <author><name>Scarface decomp contributors</name></author>
+  <entry>
+    <title>sub_00323790 (Xbox, 50 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=xb%3A0x00323790"/>
+    <id>tag:scarface-decomp.pages.dev,2026:xb:0x00323790</id>
+    <updated>2026-12-06T22:43:35Z</updated>
+    <summary>0x00323790 in the Xbox version, matched byte for byte with its original.</summary>
+  </entry>
+  <entry>
+    <title>sub_002CE320 (Xbox, 33 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=xb%3A0x002CE320"/>
+    <id>tag:scarface-decomp.pages.dev,2026:xb:0x002CE320</id>
+    <updated>2026-12-06T22:43:33Z</updated>
+    <summary>0x002CE320 in the Xbox version, matched byte for byte with its original.</summary>
+  </entry>
+  <entry>
+    <title>sub_002CC080 (Xbox, 17 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=xb%3A0x002CC080"/>
+    <id>tag:scarface-decomp.pages.dev,2026:xb:0x002CC080</id>
+    <updated>2026-12-06T22:43:32Z</updated>
+    <summary>0x002CC080 in the Xbox version, matched byte for byte with its original.</summary>
+  </entry>
+  <entry>
+    <title>sub_00255760 (Xbox, 54 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=xb%3A0x00255760"/>
+    <id>tag:scarface-decomp.pages.dev,2026:xb:0x00255760</id>
+    <updated>2026-12-06T22:43:30Z</updated>
+    <summary>0x00255760 in the Xbox version, matched byte for byte with its original.</summary>
+  </entry>
+  <entry>
+    <title>core::ControllerSystemXBox::vfunc_12 (Xbox, 19 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=xb%3A0x002487F0"/>
+    <id>tag:scarface-decomp.pages.dev,2026:xb:0x002487F0</id>
+    <updated>2026-12-06T22:43:29Z</updated>
+    <summary>0x002487F0 in the Xbox version, matched byte for byte with its original.</summary>
+  </entry>
+  <entry>
+    <title>sub_002304D0 (Xbox, 17 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=xb%3A0x002304D0"/>
+    <id>tag:scarface-decomp.pages.dev,2026:xb:0x002304D0</id>
+    <updated>2026-12-06T22:43:27Z</updated>
+    <summary>0x002304D0 in the Xbox version, matched byte for byte with its original.</summary>
+  </entry>
+  <entry>
+    <title>GameLoadingManager::vfunc_03 (Xbox, 67 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=xb%3A0x0022B3D0"/>
+    <id>tag:scarface-decomp.pages.dev,2026:xb:0x0022B3D0</id>
+    <updated>2026-12-06T22:43:25Z</updated>
+    <summary>0x0022B3D0 in the Xbox version, matched byte for byte with its original.</summary>
+  </entry>
+  <entry>
+    <title>sub_001FEEA0 (Xbox, 33 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=xb%3A0x001FEEA0"/>
+    <id>tag:scarface-decomp.pages.dev,2026:xb:0x001FEEA0</id>
+    <updated>2026-12-06T22:43:24Z</updated>
+    <summary>0x001FEEA0 in the Xbox version, matched byte for byte with its original.</summary>
+  </entry>
+  <entry>
+    <title>TriggeredSpawnObject::vfunc_39 (Xbox, 35 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=xb%3A0x001EA860"/>
+    <id>tag:scarface-decomp.pages.dev,2026:xb:0x001EA860</id>
+    <updated>2026-12-06T22:43:21Z</updated>
+    <summary>0x001EA860 in the Xbox version, matched byte for byte with its original.</summary>
+  </entry>
+  <entry>
+    <title>sub_00154550 (Xbox, 17 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=xb%3A0x00154550"/>
+    <id>tag:scarface-decomp.pages.dev,2026:xb:0x00154550</id>
+    <updated>2026-12-06T22:43:20Z</updated>
+    <summary>0x00154550 in the Xbox version, matched byte for byte with its original.</summary>
+  </entry>
+  <entry>
+    <title>sub_00106790 (Xbox, 17 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=xb%3A0x00106790"/>
+    <id>tag:scarface-decomp.pages.dev,2026:xb:0x00106790</id>
+    <updated>2026-12-06T22:43:17Z</updated>
+    <summary>0x00106790 in the Xbox version, matched byte for byte with its original.</summary>
+  </entry>
+  <entry>
+    <title>sub_00090600 (Xbox, 102 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=xb%3A0x00090600"/>
+    <id>tag:scarface-decomp.pages.dev,2026:xb:0x00090600</id>
+    <updated>2026-12-06T22:43:15Z</updated>
+    <summary>0x00090600 in the Xbox version, matched byte for byte with its original.</summary>
+  </entry>
+  <entry>
+    <title>pure3d::d3dCharacterShader::vfunc_24 (PC, 17 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00707390"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00707390</id>
+    <updated>2026-12-06T22:43:14Z</updated>
+    <summary>Returns the text at 0x3D97EC when the flag at +0x7D is set, otherwise the text at 0x3D97B0. 0x00707390 in the PC version, matched byte for byte with its original.</summary>
+  </entry>
+  <entry>
+    <title>pure3d::d3dLayeredShader::vfunc_24 (PC, 17 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00705420"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00705420</id>
+    <updated>2026-12-06T22:43:12Z</updated>
+    <summary>Returns the text at 0x3D97A0 when the flag at +0x48 is clear, otherwise the text at 0x3D9794. 0x00705420 in the PC version, matched byte for byte with its original.</summary>
+  </entry>
+  <entry>
+    <title>pure3d::SimpleFrameController::vfunc_03 (Xbox prototype, 63 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=proto%3A0x00226390"/>
+    <id>tag:scarface-decomp.pages.dev,2026:proto:0x00226390</id>
+    <updated>2026-12-06T22:43:11Z</updated>
+    <summary>0x00226390 in the Xbox prototype version, matched byte for byte with its original.</summary>
+  </entry>
+  <entry>
+    <title>pure3d::SimpleFrameController::vfunc_03 (PC, 63 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x0066B430"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x0066B430</id>
+    <updated>2026-12-06T22:43:10Z</updated>
+    <summary>Destroys a frame controller: lets go of the object it holds, runs the base cleanup, and frees its memory when asked. 0x0066B430 in the PC version, matched byte for byte with its original.</summary>
+  </entry>
+  <entry>
+    <title>EmpireHUD::vfunc_45 (PC, 172 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x005B6900"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x005B6900</id>
+    <updated>2026-12-06T22:43:08Z</updated>
+    <summary>Unless an earlier check takes the input, releases its two held objects, clears several flags and returns false. 0x005B6900 in the PC version, matched byte for byte with its original.</summary>
+  </entry>
+  <entry>
+    <title>sub_004D0300 (PC, 68 bytes) by RRutherrfordd (Founder)</title>
+    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x004D0300"/>
+    <id>tag:scarface-decomp.pages.dev,2026:pc:0x004D0300</id>
+    <updated>2026-12-06T22:42:24Z</updated>
+    <summary>Runs a step on the object, then passes it a linked item (when one of the right kind exists) and a value. 0x004D0300 in the PC version, matched byte for byte with its original.</summary>
+  </entry>
   <entry>
     <title>sub_001DACB0 (Xbox prototype, 46 bytes) by RRutherrfordd (Founder)</title>
     <link href="https://scarface-decomp.pages.dev/function.html?f=proto%3A0x001DACB0"/>
@@ -230,131 +356,5 @@
     <id>tag:scarface-decomp.pages.dev,2026:proto:0x00202610</id>
     <updated>2026-12-06T02:19:23Z</updated>
     <summary>0x00202610 in the Xbox prototype version, matched byte for byte with its original.</summary>
-  </entry>
-  <entry>
-    <title>sub_00663970 (PC, 129 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00663970"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00663970</id>
-    <updated>2026-12-06T02:19:22Z</updated>
-    <summary>0x00663970 in the PC version, matched byte for byte with its original.</summary>
-  </entry>
-  <entry>
-    <title>sub_00245270 (Xbox, 129 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=xb%3A0x00245270"/>
-    <id>tag:scarface-decomp.pages.dev,2026:xb:0x00245270</id>
-    <updated>2026-12-06T02:19:21Z</updated>
-    <summary>Runs a check and, when the result is within the given limit, copies a point to the output and returns a second check's result. 0x00245270 in the Xbox version, matched byte for byte with its original.</summary>
-  </entry>
-  <entry>
-    <title>sub_0022D810 (Xbox, 62 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=xb%3A0x0022D810"/>
-    <id>tag:scarface-decomp.pages.dev,2026:xb:0x0022D810</id>
-    <updated>2026-12-06T02:19:20Z</updated>
-    <summary>Releases each of the five objects it holds and empties their slots. 0x0022D810 in the Xbox version, matched byte for byte with its original.</summary>
-  </entry>
-  <entry>
-    <title>sub_002266D0 (Xbox, 223 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=xb%3A0x002266D0"/>
-    <id>tag:scarface-decomp.pages.dev,2026:xb:0x002266D0</id>
-    <updated>2026-12-06T02:19:19Z</updated>
-    <summary>Updates every active, visible object in its list, then runs a one-time setup once its conditions are met. 0x002266D0 in the Xbox version, matched byte for byte with its original.</summary>
-  </entry>
-  <entry>
-    <title>sub_00223C20 (Xbox, 144 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=xb%3A0x00223C20"/>
-    <id>tag:scarface-decomp.pages.dev,2026:xb:0x00223C20</id>
-    <updated>2026-12-06T02:19:18Z</updated>
-    <summary>0x00223C20 in the Xbox version, matched byte for byte with its original.</summary>
-  </entry>
-  <entry>
-    <title>sub_0021FFB0 (Xbox, 60 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=xb%3A0x0021FFB0"/>
-    <id>tag:scarface-decomp.pages.dev,2026:xb:0x0021FFB0</id>
-    <updated>2026-12-06T02:19:16Z</updated>
-    <summary>Returns 1 when a set of global flags and two global numbers all say a feature is on, and 0 otherwise. 0x0021FFB0 in the Xbox version, matched byte for byte with its original.</summary>
-  </entry>
-  <entry>
-    <title>sub_0063F2D0 (PC, 65 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x0063F2D0"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x0063F2D0</id>
-    <updated>2026-12-06T02:19:15Z</updated>
-    <summary>0x0063F2D0 in the PC version, matched byte for byte with its original.</summary>
-  </entry>
-  <entry>
-    <title>sub_0021FB80 (Xbox, 65 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=xb%3A0x0021FB80"/>
-    <id>tag:scarface-decomp.pages.dev,2026:xb:0x0021FB80</id>
-    <updated>2026-12-06T02:19:14Z</updated>
-    <summary>Formats a message into a 128-character buffer and, if a global receiver exists, sends it as a type 2 message. 0x0021FB80 in the Xbox version, matched byte for byte with its original.</summary>
-  </entry>
-  <entry>
-    <title>sub_005D44A0 (PC, 163 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x005D44A0"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x005D44A0</id>
-    <updated>2026-12-06T02:19:13Z</updated>
-    <summary>0x005D44A0 in the PC version, matched byte for byte with its original.</summary>
-  </entry>
-  <entry>
-    <title>sub_001C0CD0 (Xbox, 163 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=xb%3A0x001C0CD0"/>
-    <id>tag:scarface-decomp.pages.dev,2026:xb:0x001C0CD0</id>
-    <updated>2026-12-06T02:19:12Z</updated>
-    <summary>Maps a code to a number from 0 to 8 by a fixed table, or returns -1 for codes it does not know. 0x001C0CD0 in the Xbox version, matched byte for byte with its original.</summary>
-  </entry>
-  <entry>
-    <title>EmpireHUD::vfunc_45 (Xbox, 174 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=xb%3A0x001B34F0"/>
-    <id>tag:scarface-decomp.pages.dev,2026:xb:0x001B34F0</id>
-    <updated>2026-12-06T02:19:11Z</updated>
-    <summary>Unless an earlier check takes the input, releases its two held objects, clears several flags and returns false. 0x001B34F0 in the Xbox version, matched byte for byte with its original.</summary>
-  </entry>
-  <entry>
-    <title>sub_00199E00 (Xbox, 320 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=xb%3A0x00199E00"/>
-    <id>tag:scarface-decomp.pages.dev,2026:xb:0x00199E00</id>
-    <updated>2026-12-06T02:19:10Z</updated>
-    <summary>Sets two modes and a highlight flag, switching its parts on or off to match and colouring them for the highlight. 0x00199E00 in the Xbox version, matched byte for byte with its original.</summary>
-  </entry>
-  <entry>
-    <title>HUDHeatMeter::vfunc_44 (PC, 50 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x005C6E10"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x005C6E10</id>
-    <updated>2026-12-06T02:19:09Z</updated>
-    <summary>0x005C6E10 in the PC version, matched byte for byte with its original.</summary>
-  </entry>
-  <entry>
-    <title>HUDHeatMeter::vfunc_44 (Xbox, 50 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=xb%3A0x00199700"/>
-    <id>tag:scarface-decomp.pages.dev,2026:xb:0x00199700</id>
-    <updated>2026-12-06T02:19:08Z</updated>
-    <summary>Returns true if an earlier check succeeds; otherwise saves a value read from a linked object and calls one of its own methods. 0x00199700 in the Xbox version, matched byte for byte with its original.</summary>
-  </entry>
-  <entry>
-    <title>FightBettingHUD::vfunc_01 (Xbox, 259 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=xb%3A0x0018CA50"/>
-    <id>tag:scarface-decomp.pages.dev,2026:xb:0x0018CA50</id>
-    <updated>2026-12-06T02:19:06Z</updated>
-    <summary>The first time it runs, sets the colours and screen positions of the fight betting screen's parts. 0x0018CA50 in the Xbox version, matched byte for byte with its original.</summary>
-  </entry>
-  <entry>
-    <title>GenericCharacterCamera::vfunc_39 (Xbox, 175 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=xb%3A0x00155DA0"/>
-    <id>tag:scarface-decomp.pages.dev,2026:xb:0x00155DA0</id>
-    <updated>2026-12-06T02:19:05Z</updated>
-    <summary>0x00155DA0 in the Xbox version, matched byte for byte with its original.</summary>
-  </entry>
-  <entry>
-    <title>AICommandMods::Mod_VehicleStateFlee::vfunc_01 (PC, 38 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x00543670"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x00543670</id>
-    <updated>2026-12-06T02:19:05Z</updated>
-    <summary>0x00543670 in the PC version, matched byte for byte with its original.</summary>
-  </entry>
-  <entry>
-    <title>sub_004F9B00 (PC, 70 bytes) by RRutherrfordd (Founder)</title>
-    <link href="https://scarface-decomp.pages.dev/function.html?f=pc%3A0x004F9B00"/>
-    <id>tag:scarface-decomp.pages.dev,2026:pc:0x004F9B00</id>
-    <updated>2026-12-06T02:19:04Z</updated>
-    <summary>0x004F9B00 in the PC version, matched byte for byte with its original.</summary>
   </entry>
 </feed>

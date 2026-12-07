@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail Xbox default.xbe, engine/GlobalFunctions.cpp (8800 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail Xbox default.xbe, engine/GlobalFunctions.cpp (8809 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 8,800 of 15,444 functions matched (56.98%). NOT COMPLETE YET.
-// The 6,644 still to do are listed in their place in Original_Binary_Order_Xbox.cpp as "// [TODO] address name (size)"
+// PROGRESS: 8,809 of 15,444 functions matched (57.04%). NOT COMPLETE YET.
+// The 6,635 still to do are listed in their place in Original_Binary_Order_Xbox.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -45189,6 +45189,45 @@ int __cdecl sub_000905E0()
 }
 
 // ============================================================================
+// [VERIFIED] sub_00090600 (0x00090600, 102 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4 /arch:SSE
+// ============================================================================
+// bin: xb
+// va: 0x00090600
+// tool: the portal's starter code (no AI)
+// sub_00090600 (0x00090600, 102 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+extern "C" float DAT_00423308;
+extern "C" float DAT_0042330C;
+extern "C" float DAT_00423310;
+extern "C" int DAT_004740DC;
+extern "C" int DAT_004740E4;
+extern "C" int DAT_00481B20;
+
+void* __cdecl sub_00090600(void)
+{
+    int t1, t2, t3, t4;
+
+    t1 = *(int*)(DAT_00481B20 + 4);
+    if (*(int*)DAT_00481B20 != *(int*)(DAT_00481B20 + 4)) {
+        t2 = *(int*)(t1 + -4);
+        if ((unsigned int)*(int*)(t1 + -4) > (unsigned int)DAT_004740E4) goto L_60;
+        if ((unsigned int)(t2 & 16383) >= (unsigned int)6000) goto L_60;
+        t3 = DAT_004740DC;
+        if (*(int*)(DAT_004740DC + ((t2 & 16383) * 8) + 4) != t2) goto L_60;
+        t4 = *(int*)(t3 + ((t2 & 16383) * 8));
+        if (!*(int*)(t3 + ((t2 & 16383) * 8))) goto L_60;
+        DAT_00423308 = *(float*)(t4 + 100);
+        DAT_0042330C = *(float*)(t4 + 104);
+        DAT_00423310 = *(float*)(t4 + 108);
+    }
+L_60:
+    return &DAT_00423308;
+}
+
+// ============================================================================
 // [VERIFIED] sub_00090670 (0x00090670, 40 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -88785,6 +88824,25 @@ void __cdecl sub_00106780(float* out, float angle)
 }
 
 // ============================================================================
+// [VERIFIED] sub_00106790 (0x00106790, 17 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4 /arch:SSE
+// ============================================================================
+// bin: xb
+// va: 0x00106790
+// tool: the portal's starter code (no AI)
+// sub_00106790 (0x00106790, 17 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+extern "C" float DAT_0039D580;
+
+int __cdecl sub_00106790(int a1)
+{
+    *(float*)a1 = DAT_0039D580;
+    return a1;
+}
+
+// ============================================================================
 // [VERIFIED] sub_00106CB0 (0x00106CB0, 38 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -106585,6 +106643,32 @@ public:
 int Class_00154540::sub_00154540()
 {
     return m_Field288;
+}
+
+// ============================================================================
+// [VERIFIED] sub_00154550 (0x00154550, 17 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4 /arch:SSE
+// ============================================================================
+// bin: xb
+// va: 0x00154550
+// tool: the portal's starter code (no AI)
+// sub_00154550 (0x00154550, 17 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+extern "C" float DAT_0039D580;
+
+class Class_00154550
+{
+public:
+    void sub_00154550();
+    char m_pad00[0x204];
+    float m_Field204; // +0x204
+};
+
+void Class_00154550::sub_00154550()
+{
+    m_Field204 = DAT_0039D580;
 }
 
 // ============================================================================
@@ -158087,6 +158171,44 @@ Class_001FEDD0* Class_001FEDD0::sub_001FEDD0(int a1, int a2)
 }
 
 // ============================================================================
+// [VERIFIED] sub_001FEEA0 (0x001FEEA0, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4 /arch:SSE
+// ============================================================================
+// bin: xb
+// va: 0x001FEEA0
+// tool: the portal's starter code (no AI)
+// sub_001FEEA0 (0x001FEEA0, 33 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+extern "C" float DAT_0039D580;
+extern "C" int DAT_004903A4;
+
+class Class_001FEEA0
+{
+public:
+    Class_001FEEA0* sub_001FEEA0();
+    bool m_Field00; // +0x00
+    char m_pad01[0x3];
+    float m_Field04; // +0x04
+    int m_Field08; // +0x08
+};
+
+Class_001FEEA0* Class_001FEEA0::sub_001FEEA0()
+{
+    float t1;
+    int t2;
+
+    t1 = DAT_0039D580;
+    t2 = DAT_004903A4;
+    m_Field00 = false;
+    m_Field04 = t1;
+    m_Field08 = t2;
+    DAT_004903A4 = (int)this;
+    return this;
+}
+
+// ============================================================================
 // [VERIFIED] sub_001FEED0 (0x001FEED0, 9 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -178527,6 +178649,25 @@ void __cdecl sub_002304B0(int a1)
 }
 
 // ============================================================================
+// [VERIFIED] sub_002304D0 = CVM_SetSpawnObjectsEnabled (0x002304D0, 17 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// bin: xb
+// va: 0x002304D0
+// tool: the portal's starter code (no AI)
+// sub_002304D0 (0x002304D0, 17 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+extern "C" int DAT_00491EF8;
+
+bool __cdecl sub_002304D0(bool a1)
+{
+    *(bool*)(DAT_00491EF8 + 156) = a1;
+    return a1;
+}
+
+// ============================================================================
 // [VERIFIED] sub_002304F0 = CVM_SetNestSpawnObjectsEnabled (0x002304F0, 17 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -191368,6 +191509,42 @@ Class_00255720* Class_00255720::sub_00255720()
     m_Field24 = 17;
     m_Field28 = 0;
     return this;
+}
+
+// ============================================================================
+// [VERIFIED] sub_00255760 (0x00255760, 54 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// bin: xb
+// va: 0x00255760
+// tool: the portal's starter code (no AI)
+// sub_00255760 (0x00255760, 54 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+extern "C" int DAT_00492F08;
+extern "C" int DAT_00494050;
+extern "C" int __cdecl sub_00027590(int);
+extern "C" void __cdecl sub_00278AB0(void);
+
+int __cdecl sub_00255760(void)
+{
+    int r_eax;
+
+    r_eax = DAT_00494050;
+    if (!r_eax) {
+        r_eax = sub_00027590(4);
+        if (r_eax) {
+            *(int*)r_eax = 0;
+        } else {
+            r_eax = 0;
+        }
+        DAT_00494050 = r_eax;
+        DAT_00492F08 = r_eax;
+        sub_00278AB0();
+        r_eax = DAT_00494050;
+    }
+    return r_eax;
 }
 
 // ============================================================================
@@ -226141,6 +226318,33 @@ void __cdecl sub_002CBE60(const unsigned char* input, unsigned int inputSize, un
 }
 
 // ============================================================================
+// [VERIFIED] sub_002CC080 (0x002CC080, 17 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// bin: xb
+// va: 0x002CC080
+// tool: the portal's starter code (no AI)
+// sub_002CC080 (0x002CC080, 17 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+class Class_002CC080
+{
+public:
+    Class_002CC080* sub_002CC080();
+    char m_pad00[0x100];
+    int m_Field100; // +0x100
+    int m_Field104; // +0x104
+};
+
+Class_002CC080* Class_002CC080::sub_002CC080()
+{
+    m_Field100 = 0;
+    m_Field104 = 0;
+    return this;
+}
+
+// ============================================================================
 // [VERIFIED] sub_002CC120 (0x002CC120, 60 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -226734,6 +226938,38 @@ public:
 int Class_002CE2A0::sub_002CE2A0()
 {
     return m_Field08;
+}
+
+// ============================================================================
+// [VERIFIED] sub_002CE320 (0x002CE320, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// bin: xb
+// va: 0x002CE320
+// tool: the portal's starter code (no AI)
+// sub_002CE320 (0x002CE320, 33 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+extern "C" int DAT_004630F8;
+
+class Class_002CE320
+{
+public:
+    Class_002CE320* sub_002CE320();
+    int m_Field00; // +0x00
+    unsigned short m_Field04; // +0x04
+    char m_pad06[0x2];
+    unsigned short m_Field08; // +0x08
+};
+
+Class_002CE320* Class_002CE320::sub_002CE320()
+{
+    m_Field00 = DAT_004630F8;
+    *(unsigned short*)(DAT_004630F8 + -4) += 1;
+    m_Field08 = 0;
+    m_Field04 = 2;
+    return this;
 }
 
 // ============================================================================
@@ -287596,6 +287832,36 @@ int __cdecl sub_00323750(void)
     DAT_00429064 = 0;
     DAT_00429066 = 0;
     DAT_0042906A = 0;
+    return 0;
+}
+
+// ============================================================================
+// [VERIFIED] sub_00323790 (0x00323790, 50 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// bin: xb
+// va: 0x00323790
+// tool: the portal's starter code (no AI)
+// sub_00323790 (0x00323790, 50 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+extern "C" char DAT_0039D4E4[];
+extern "C" int DAT_00429084;
+extern "C" int DAT_00429088;
+extern "C" unsigned short DAT_00429090;
+extern "C" unsigned short DAT_00429092;
+extern "C" unsigned short DAT_00429096;
+extern "C" void __cdecl sub_00027600(int);
+
+int __cdecl sub_00323790(void)
+{
+    DAT_00429084 = (int)DAT_0039D4E4;
+    sub_00027600(DAT_00429088);
+    DAT_00429088 = 0;
+    DAT_00429090 = 0;
+    DAT_00429092 = 0;
+    DAT_00429096 = 0;
     return 0;
 }
 

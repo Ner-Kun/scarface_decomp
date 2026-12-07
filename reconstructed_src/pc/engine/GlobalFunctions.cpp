@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/GlobalFunctions.cpp (8582 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/GlobalFunctions.cpp (8583 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 8,582 of 16,930 functions matched (50.69%). NOT COMPLETE YET.
-// The 8,348 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 8,583 of 16,930 functions matched (50.70%). NOT COMPLETE YET.
+// The 8,347 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -71488,6 +71488,50 @@ Class_004CF4B0* Class_004CF4B0::sub_004CF4B0()
     m_Field10.sub_004CC790();
     m_Field35C = 0;
     return this;
+}
+
+// ============================================================================
+// [VERIFIED] sub_004D0300 (0x004D0300, 68 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Runs a step on the object, then passes it a linked item (when one of the right kind exists) and a value.
+// ============================================================================
+// bin: pc
+// va: 0x004D0300
+// what: Runs a step on the object, then passes it a linked item (when one of the right kind exists) and a value.
+// how: twin
+// tool: the portal's Xbox-twin starter code (no AI): the matched Xbox code, addresses renamed for the PC
+// sub_004D0300 is already matched in the retail Xbox game (0x000AAB50); this is
+// that code. This build's machine code is different, so expect to change a few things.
+// Xbox addresses renamed for the PC: 5 name(s) now carry the PC address, found from the
+// function pairing and the order of the calls and globals in the two functions' code.
+// Usual PC differences: x87 floating point instead of SSE, an exception frame where objects with
+// destructors are live, and functions the Xbox build inlined or didn't (docs/COMPILER_NOTES.md).
+
+struct C_000a93e0 { int sub_004CEF20(unsigned int, unsigned int); };
+struct C_000aaac0 { void sub_004D0270(unsigned int); };
+
+extern "C" void __fastcall sub_004D0300(char* value, int unused, int value2, int value3)
+{
+    int ptr2;
+    int value5;
+    ((C_000aaac0*)(int)value)->sub_004D0270((unsigned int)value2);
+    int ptr = *(int*)(int)value;
+    int value4 = 0;
+    if (ptr != 0) {
+        if (*(unsigned char*)ptr != 0) {
+            ptr2 = *(int*)((char*)(int)value + 4);
+            if (ptr2 != 0) {
+                if (*(unsigned short*)((char*)ptr2 + 0x30) == 1) {
+                    value5 = *(int*)*(int*)((char*)ptr2 + 0x24);
+                    if (value5 != 0) {
+                        value4 = value5;
+                    }
+                }
+            }
+        }
+    }
+    ((C_000a93e0*)((int)value + 16))->sub_004CEF20((unsigned int)value4, (unsigned int)value3);
+    return;
 }
 
 // ============================================================================

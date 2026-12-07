@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — April 2006 prototype game.xbe, core/SimpleFrameController.cpp (9 verified)
+// SCARFACE: THE WORLD IS YOURS — April 2006 prototype game.xbe, core/SimpleFrameController.cpp (10 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 9 of 14 functions matched (64.29%). NOT COMPLETE YET.
-// The 5 still to do are listed in their place in Original_Binary_Order_Proto.cpp as "// [TODO] address name (size)"
+// PROGRESS: 10 of 14 functions matched (71.43%). NOT COMPLETE YET.
+// The 4 still to do are listed in their place in Original_Binary_Order_Proto.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -551,6 +551,77 @@ void SimpleFrameController::vfunc_25()
     m_Frame = 3.402823466e+38f;
     m_Field2C = true;
     m_Field10 = 1.0f;
+}
+
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::SimpleFrameController::vfunc_03 (0x00226390, 63 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as pure3d::SimpleFrameController::vfunc_03 (PC 0x0066B430), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: pc
+// va: 0x00226390
+// what: Destroys a frame controller: lets go of the object it holds, runs the base cleanup, and frees its memory when asked.
+// tool: Claude Opus 5.5
+
+// pure3d::SimpleFrameController::vfunc_03 (PC 0x00226390, 63 bytes)
+// Scalar deleting destructor: releases the ref-counted object at +0x30, puts back the base
+// class's vtable, runs the base destructor, and frees the memory when bit 0 of the flags is set.
+
+// Interface of the object held at +0x30: slot 1 drops a reference (as in
+// VertexAnimController::vfunc_03).
+struct RefCounted
+{
+    virtual void AddRef();
+    virtual void Release();
+};
+
+// Releases a ref-counted pointer and clears it.
+template <class T>
+inline void ReleaseAndClear(T*& ptr)
+{
+    if (ptr) {
+        ptr->Release();
+        ptr = 0;
+    }
+}
+
+// Vtable of SimpleFrameController, then of its base class. Names kept (address-checked).
+extern "C" char DAT_003AFBC4[];
+extern "C" char DAT_003AFADC[];
+
+// Frees the object's memory; called only when the delete flag is set. Name kept (address-checked).
+extern "C" void __cdecl sub_001FCF60(int);
+
+namespace pure3d {
+
+class SimpleFrameController
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual SimpleFrameController* vfunc_03(int flags);
+
+    // Base-class teardown. Name kept (address-checked).
+    void sub_001F7E30();
+
+    char m_pad04[0x2C];
+    RefCounted* m_OwnedRef; // +0x30: Release()d and cleared when the controller is destroyed
+};
+
+SimpleFrameController* SimpleFrameController::vfunc_03(int flags)
+{
+    *(int*)this = (int)DAT_003AFBC4;   // this class's vtable
+    ReleaseAndClear(m_OwnedRef);
+    *(int*)this = (int)DAT_003AFADC;   // the base class's vtable, for its destructor
+    sub_001F7E30();
+    if (flags & 1) {
+        sub_001FCF60((int)this);
+    }
+    return this;
 }
 
 }

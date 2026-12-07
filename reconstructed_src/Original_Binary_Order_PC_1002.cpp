@@ -1,8 +1,8 @@
 // ============================================================================
 // SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, every function in address order
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 13,285 of 23,797 functions matched (55.83%). NOT COMPLETE YET.
-// The 10,512 still to do are listed in their place below as "// [TODO] address name (size)"
+// PROGRESS: 13,290 of 23,797 functions matched (55.85%). NOT COMPLETE YET.
+// The 10,507 still to do are listed in their place below as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -107437,7 +107437,50 @@ Class_004CF4B0* Class_004CF4B0::sub_004CF4B0()
 // [TODO] 0x004D0010 sub_004D0010 (256 B)
 // [TODO] 0x004D0110 sub_004D0110 (340 B)
 // [TODO] 0x004D0270 sub_004D0270 (130 B)
-// [TODO] 0x004D0300 sub_004D0300 (68 B)
+// ============================================================================
+// [VERIFIED] sub_004D0300 (0x004D0300, 68 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Runs a step on the object, then passes it a linked item (when one of the right kind exists) and a value.
+// ============================================================================
+// bin: pc
+// va: 0x004D0300
+// what: Runs a step on the object, then passes it a linked item (when one of the right kind exists) and a value.
+// how: twin
+// tool: the portal's Xbox-twin starter code (no AI): the matched Xbox code, addresses renamed for the PC
+// sub_004D0300 is already matched in the retail Xbox game (0x000AAB50); this is
+// that code. This build's machine code is different, so expect to change a few things.
+// Xbox addresses renamed for the PC: 5 name(s) now carry the PC address, found from the
+// function pairing and the order of the calls and globals in the two functions' code.
+// Usual PC differences: x87 floating point instead of SSE, an exception frame where objects with
+// destructors are live, and functions the Xbox build inlined or didn't (docs/COMPILER_NOTES.md).
+
+struct C_000a93e0 { int sub_004CEF20(unsigned int, unsigned int); };
+struct C_000aaac0 { void sub_004D0270(unsigned int); };
+
+extern "C" void __fastcall sub_004D0300(char* value, int unused, int value2, int value3)
+{
+    int ptr2;
+    int value5;
+    ((C_000aaac0*)(int)value)->sub_004D0270((unsigned int)value2);
+    int ptr = *(int*)(int)value;
+    int value4 = 0;
+    if (ptr != 0) {
+        if (*(unsigned char*)ptr != 0) {
+            ptr2 = *(int*)((char*)(int)value + 4);
+            if (ptr2 != 0) {
+                if (*(unsigned short*)((char*)ptr2 + 0x30) == 1) {
+                    value5 = *(int*)*(int*)((char*)ptr2 + 0x24);
+                    if (value5 != 0) {
+                        value4 = value5;
+                    }
+                }
+            }
+        }
+    }
+    ((C_000a93e0*)((int)value + 16))->sub_004CEF20((unsigned int)value4, (unsigned int)value3);
+    return;
+}
+
 // ============================================================================
 // [VERIFIED] sub_004D0350 (0x004D0350, 9 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -176898,7 +176941,7 @@ int Class_00564F10::sub_00564F10()
     return sub_00443A00(m_Field28C) != 0;
 }
 
-// [TODO] 0x00564F30 sub_00564F30 (32 B)
+// [TODO] 0x00564F30 sub_00564F30 (77 B)
 // ============================================================================
 // [VERIFIED] sub_00564F80 (0x00564F80, 17 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -179965,7 +180008,7 @@ void Class_0056C970::sub_0056C970()
 // [TODO] 0x0056CD20 sub_0056CD20 (512 B)
 // [TODO] 0x0056CF20 sub_0056CF20 (1173 B)
 // [TODO] 0x0056D3C0 ActionState::vfunc_08 (528 B)
-// [TODO] 0x0056D5D0 WallCover::vfunc_08 (1024 B)
+// [TODO] 0x0056D5D0 WallCover::vfunc_08 (1068 B)
 // ============================================================================
 // [VERIFIED] AnimationLoaderObject::vfunc_00 (0x0056DA00, 6 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -227166,7 +227209,135 @@ void VehicleSelectionHUDMenuItem::vfunc_03(int a1)
 }
 
 // [TODO] 0x005B68D0 sub_005B68D0 (48 B)
-// [TODO] 0x005B6900 EmpireHUD::vfunc_45 (172 B)
+// ============================================================================
+// [VERIFIED] EmpireHUD::vfunc_45 (0x005B6900, 172 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Unless an earlier check takes the input, releases its two held objects, clears several flags and returns false.
+// ============================================================================
+// bin: pc
+// va: 0x005B6900
+// what: Unless an earlier check takes the input, releases its two held objects, clears several flags and returns false.
+// how: twin
+// tool: the portal's Xbox-twin starter code (no AI): the matched Xbox code, addresses renamed for the PC
+// EmpireHUD::vfunc_45 is already matched in the retail Xbox game (0x001B34F0); this is
+// that code. This build's machine code is different, so expect to change a few things.
+// Xbox addresses renamed for the PC: 20 name(s) now carry the PC address, found from the
+// function pairing and the order of the calls and globals in the two functions' code.
+// Usual PC differences: x87 floating point instead of SSE, an exception frame where objects with
+// destructors are live, and functions the Xbox build inlined or didn't (docs/COMPILER_NOTES.md).
+
+// EmpireHUD::vfunc_45 (0x001B34F0, 174 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    virtual void vfunc_00(int);
+    void sub_005AAB50(int);
+};
+
+extern "C" char DAT_007503C8[];
+extern "C" char DAT_0074FFC4[];
+extern "C" char DAT_00751208[];
+extern "C" int DAT_00827508;
+extern "C" int DAT_00827514;
+extern "C" void __cdecl sub_004922D0(int, int, int, int, int);
+extern "C" void __cdecl sub_004A44D0(int);
+
+class EmpireHUD
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual void vfunc_44();
+    virtual bool vfunc_45(int a1);
+    bool sub_005A44F0(int);
+    char m_pad04[0x68];
+    int m_Field6C; // +0x6C
+    int m_Field70; // +0x70
+    char m_pad74[0x4];
+    int m_Field78; // +0x78
+    unsigned char m_Field7C; // +0x7C
+    unsigned char m_Field7D; // +0x7D
+};
+
+bool EmpireHUD::vfunc_45(int a1)
+{
+    int r_ebx, t3, t5;
+
+    if (m_Field78 == -1) {
+        *(unsigned char*)(DAT_00827508 + 89) &= 223;
+    }
+    if (sub_005A44F0(a1)) {
+        return true;
+    }
+    r_ebx = 0;
+    ((Object*)DAT_00827514)->sub_005AAB50(0);
+    *(bool*)(DAT_00827514 + 356) = false;
+    t3 = m_Field6C;
+    if (m_Field6C) {
+        ((Object*)t3)->vfunc_00(1);
+        m_Field6C = 0;
+    }
+    t5 = m_Field70;
+    if (m_Field70 != r_ebx) {
+        ((Object*)t5)->vfunc_00(1);
+        m_Field70 = r_ebx;
+    }
+    sub_004922D0((int)DAT_00751208, r_ebx, r_ebx, r_ebx, -1);
+    if (m_Field78 == -1) {
+        if (m_Field7C == ((unsigned char)r_ebx)) {
+            sub_004A44D0((int)DAT_007503C8);
+        }
+        m_Field7C = (unsigned char)r_ebx;
+        sub_004922D0((int)DAT_0074FFC4, r_ebx, r_ebx, r_ebx, -1);
+    }
+    m_Field7D = (unsigned char)r_ebx;
+    return false;
+}
+
 // [TODO] 0x005B69B0 sub_005B69B0 (223 B)
 // [TODO] 0x005B6A90 sub_005B6A90 (116 B)
 // [TODO] 0x005B6B10 sub_005B6B10 (90 B)
@@ -341014,7 +341185,7 @@ void __cdecl SetGroundVisible(void* object, int argc, const char** argv)
 
 }
 
-// [TODO] 0x00643310 sub_00643310 (96 B)
+// [TODO] 0x00643310 sub_00643310 (115 B)
 // ============================================================================
 // [VERIFIED] ConcreteClassRep<GroundObject>::vfunc_01 (0x00643390, 45 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -371845,7 +372016,76 @@ template <> void content::LoadInventory::DynamicCaster<pure3d::BillboardObject>:
     sub_007027CC(a1, 0, (int)DAT_007B8D8C, (int)DAT_007C0CB4, 0);
 }
 
-// [TODO] 0x0066B430 pure3d::SimpleFrameController::vfunc_03 (63 B)
+// ============================================================================
+// [VERIFIED] pure3d::SimpleFrameController::vfunc_03 (0x0066B430, 63 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// What it does: Destroys a frame controller: lets go of the object it holds, runs the base cleanup, and frees its memory when asked.
+// ============================================================================
+// bin: pc
+// va: 0x0066B430
+// what: Destroys a frame controller: lets go of the object it holds, runs the base cleanup, and frees its memory when asked.
+// tool: Claude Opus 5.5
+
+// pure3d::SimpleFrameController::vfunc_03 (PC 0x0066B430, 63 bytes)
+// Scalar deleting destructor: releases the ref-counted object at +0x30, puts back the base
+// class's vtable, runs the base destructor, and frees the memory when bit 0 of the flags is set.
+
+// Interface of the object held at +0x30: slot 1 drops a reference (as in
+// VertexAnimController::vfunc_03).
+struct RefCounted
+{
+    virtual void AddRef();
+    virtual void Release();
+};
+
+// Releases a ref-counted pointer and clears it.
+template <class T>
+inline void ReleaseAndClear(T*& ptr)
+{
+    if (ptr) {
+        ptr->Release();
+        ptr = 0;
+    }
+}
+
+// Vtable of SimpleFrameController, then of its base class. Names kept (address-checked).
+extern "C" char DAT_00768E74[];
+extern "C" char DAT_00768D8C[];
+
+// Frees the object's memory; called only when the delete flag is set. Name kept (address-checked).
+extern "C" void __cdecl sub_006E9810(int);
+
+namespace pure3d {
+
+class SimpleFrameController
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual SimpleFrameController* vfunc_03(int flags);
+
+    // Base-class teardown. Name kept (address-checked).
+    void sub_0043D6E0();
+
+    char m_pad04[0x2C];
+    RefCounted* m_OwnedRef; // +0x30: Release()d and cleared when the controller is destroyed
+};
+
+SimpleFrameController* SimpleFrameController::vfunc_03(int flags)
+{
+    *(int*)this = (int)DAT_00768E74;   // this class's vtable
+    ReleaseAndClear(m_OwnedRef);
+    *(int*)this = (int)DAT_00768D8C;   // the base class's vtable, for its destructor
+    sub_0043D6E0();
+    if (flags & 1) {
+        sub_006E9810((int)this);
+    }
+    return this;
+}
+
+}
+
 // ============================================================================
 // [VERIFIED] pure3d::BlendFrameController::vfunc_03 (0x0066B470, 30 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -451555,7 +451795,71 @@ void* d3dLayeredShader::vfunc_04()
 
 }
 
-// [TODO] 0x00705420 pure3d::d3dLayeredShader::vfunc_24 (16 B)
+// ============================================================================
+// [VERIFIED] pure3d::d3dLayeredShader::vfunc_24 (0x00705420, 17 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Returns the text at 0x3D97A0 when the flag at +0x48 is clear, otherwise the text at 0x3D9794.
+// ============================================================================
+// bin: pc
+// va: 0x00705420
+// tool: the portal's starter code (no AI)
+// pure3d::d3dLayeredShader::vfunc_24 is already matched in the retail Xbox game (0x002C2440); this is
+// that code. This build's machine code is different, so expect to change a few things.
+// Xbox addresses renamed for the PC: 5 name(s) now carry the PC address, found from the
+// function pairing and the order of the calls and globals in the two functions' code.
+// Usual PC differences: x87 floating point instead of SSE, an exception frame where objects with
+// destructors are live, and functions the Xbox build inlined or didn't (docs/COMPILER_NOTES.md).
+// verify: python portal/verify.py reports/to_submit/xb_00705420.cpp --va 0x002C2440 --bin xb --match 'vfunc_23@d3dLayeredShader@pure3d@'
+// bin: xb
+// va: 0x002C2440
+// what: Returns the text at 0x3D97A0 when the flag at +0x48 is clear, otherwise the text at 0x3D9794.
+// how: shape
+// unit: twin of 0x00027600 (same code shape; examiner WO14 list)
+// tool: Claude Fable 5.2 (from the bytes, by its verified twin)
+
+extern "C" char DAT_007680FC[];
+extern "C" char DAT_007680F0[];
+
+namespace pure3d {
+
+class d3dLayeredShader
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual const char* vfunc_23();
+    char m_pad04[0x44];
+    bool m_Field48;              // +0x48
+};
+
+const char* d3dLayeredShader::vfunc_23()
+{
+    return !m_Field48 ? DAT_007680FC : DAT_007680F0;
+}
+
+}
+
 // ============================================================================
 // [VERIFIED] sub_00705440 (0x00705440, 44 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
@@ -452142,7 +452446,71 @@ void* d3dCharacterShader::vfunc_04()
 }
 
 // [TODO] 0x00707360 pure3d::d3dShader::vfunc_22 (38 B)
-// [TODO] 0x00707390 pure3d::d3dCharacterShader::vfunc_24 (16 B)
+// ============================================================================
+// [VERIFIED] pure3d::d3dCharacterShader::vfunc_24 (0x00707390, 17 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// What it does: Returns the text at 0x3D97EC when the flag at +0x7D is set, otherwise the text at 0x3D97B0.
+// ============================================================================
+// bin: pc
+// va: 0x00707390
+// tool: the portal's starter code (no AI)
+// pure3d::d3dCharacterShader::vfunc_24 is already matched in the retail Xbox game (0x002C4990); this is
+// that code. This build's machine code is different, so expect to change a few things.
+// Xbox addresses renamed for the PC: 5 name(s) now carry the PC address, found from the
+// function pairing and the order of the calls and globals in the two functions' code.
+// Usual PC differences: x87 floating point instead of SSE, an exception frame where objects with
+// destructors are live, and functions the Xbox build inlined or didn't (docs/COMPILER_NOTES.md).
+// verify: python portal/verify.py reports/to_submit/xb_00707390.cpp --va 0x002C4990 --bin xb --match 'vfunc_23@d3dCharacterShader@pure3d@'
+// bin: xb
+// va: 0x002C4990
+// what: Returns the text at 0x3D97EC when the flag at +0x7D is set, otherwise the text at 0x3D97B0.
+// how: shape
+// unit: twin of 0x00073970 (same code shape; examiner WO14 list)
+// tool: Claude Fable 5.2 (from the bytes, by its verified twin)
+
+extern "C" char DAT_0076818C[];
+extern "C" char DAT_00768160[];
+
+namespace pure3d {
+
+class d3dCharacterShader
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual const char* vfunc_23();
+    char m_pad04[0x79];
+    bool m_Field7D;              // +0x7D
+};
+
+const char* d3dCharacterShader::vfunc_23()
+{
+    return m_Field7D ? DAT_0076818C : DAT_00768160;
+}
+
+}
+
 // [TODO] 0x007073B0 sub_007073B0 (1319 B)
 // [TODO] 0x007078E0 sub_007078E0 (77 B)
 // ============================================================================
