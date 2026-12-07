@@ -1708,8 +1708,13 @@ def lookalike_summary() -> dict:
 
 
 def _held_by_someone_else(m: dict, user: str) -> bool:
-    return (m["status"] == "CLAIMED" and m.get("claimed_by") not in ("", user)
-            and now_ts() < m.get("claim_expires_at", 0))
+    """Claimed by another person here, or on the shared claim list (another computer). Batch runs (the
+    starter-code pass, look-alike porting) skip those."""
+    if (m["status"] == "CLAIMED" and m.get("claimed_by") not in ("", user)
+            and now_ts() < m.get("claim_expires_at", 0)):
+        return True
+    held = CLAIMS.holder(m["id"]) if m["status"] != "VERIFIED" else None
+    return bool(held and held[0] != user)
 
 
 def lookalike_targets(t: dict, user: str) -> List[dict]:

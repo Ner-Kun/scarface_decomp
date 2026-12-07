@@ -456,3 +456,13 @@ def test_reverify_keeps_a_matched_functions_recorded_size_and_warns_when_the_wal
     T.recorded = {"xb:0x00011000": 6}                                  # the same: no warning
     data, _note = T.target(RA.Claim("portal", "xb", base, "sub_00011000", ""))
     assert data == code[:6] and not T.warnings
+
+
+def test_an_unnamed_slot_written_as_a_destructor_picks_the_deleting_destructor():
+    funcs = [_fn("??$Release@UIRefCount@core@@@@YAXAAPAUIRefCount@core@@@Z"),
+             _fn("??1CameraAnimationController@pure3d@@UAE@XZ"),
+             _fn("??_GCameraAnimationController@pure3d@@UAEPAXI@Z")]
+    fn, why = MV.select_function(funcs, "vfunc_03@CameraAnimationController@pure3d@")
+    assert fn is not None and fn.name.startswith("??_G"), why
+    fn, why = MV.select_function(funcs, "vfunc_03@OtherClass@pure3d@")
+    assert fn is None

@@ -505,6 +505,13 @@ def select_function(funcs: List[ObjFunction], match_substr: str = "",
                 return exact[0], ""
             return None, ("Several functions match '" + match_substr + "': " + ", ".join(f.name for f in hits)
                           + ". Keep only the target function out-of-line in this translation unit.")
+    m = re.match(r"vfunc_[0-9]+@(.+)$", match_substr or "")
+    if m and not any(match_substr in f.name for f in main):
+        # A virtual slot not yet named is often the class's deleting destructor: written as a destructor,
+        # the compiler calls it ??_GClass@@ (scalar) or ??_EClass@@ (vector), never vfunc_NN.
+        dtors = [f for f in main if f.name.startswith(("??_G" + m.group(1), "??_E" + m.group(1)))]
+        if len(dtors) == 1:
+            return dtors[0], ""
     thunks = [f for f in main if is_adjustor_thunk(f.name)]
     if len(thunks) == 1 and not any(match_substr and match_substr in f.name for f in main):
         # The target is a thunk the compiler writes for a class with two bases (sub ecx, N; jmp method).
