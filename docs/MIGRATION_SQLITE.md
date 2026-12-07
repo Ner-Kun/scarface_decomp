@@ -25,10 +25,16 @@
 
 ```bash
 python portal/scripts/migrate_json_to_sqlite.py --verify-only
-# TOTAL losses=0 не выйдет — базы нет, это нормально: отчёт покажет пустые db_rows
+# TOTAL losses=0 не выйдет — базы нет, это нормально: отчёт покажет пустые
+# db_rows и db_missing: true. verify-only никогда ничего не пишет: на
+# отсутствующей базе сверка идёт по временной копии в TEMP, файл БД
+# не создаётся (раньше создавал пустой ~311 КБ как побочный эффект
+# schema init — исправлено).
 
 python portal/scripts/migrate_json_to_sqlite.py --dry-run   # клон БД, ничего не пишет
 python portal/scripts/migrate_json_to_sqlite.py             # backfill + verify, losses=0
+# первая запись создаёт portal/private/portal_tools.db через schema init
+# (пустая v7 — ~311 КБ), дальше только upsert'ы
 python -m pytest portal/tests/test_sqlite_source_of_truth.py -q
 ```
 
@@ -50,17 +56,21 @@ python portal/scripts/migrate_json_to_sqlite.py --json > /tmp/mig.json
 python -c "import json;d=json.load(open('/tmp/mig.json'));print(d['losses'],d['ok'])"
 # ждать: losses 0, ok true; отчёт даёт counts/hash_match по каждому источнику
 
-# 4. Сверка /api/state: тело до и после обязано совпасть байт-в-байт
+# 4. Сверка /api/state: тело до и после обязано совпасть байт-в-байт.
+# Размер сам по себе не эталон (audit_log растёт со временем): сверяй
+# до/после в своём чекауте; в нашем было 23 118 727 B, 17 ключей.
 curl -s http://127.0.0.1:8085/api/state -o /tmp/state_after.bin
 cmp /tmp/state_before.bin /tmp/state_after.bin && echo STATE-IDENTICAL
-# (эталон: 23 119 069 B, 17 ключей)
 
 # 5. Тесты и паритет
 python -m pytest portal/tests/test_state_cache.py portal/tests/test_flask_api.py \
   portal/tests/test_server_unit.py portal/tests/test_web_security.py \
   portal/tests/test_shared_claims.py portal/tests/test_runtime_wave3.py \
   portal/tests/test_verify_jobs.py -q
-python portal/flask_app/parity_harness.py   # ждать 56/56 MATCH
+python portal/flask_app/parity_harness.py   # 13/13 MATCH по статическим маршрутам
+# (в чекауте без файлов игры: claims-сценарий скипается — в очереди нет
+# UNCLAIMED; полный прогон всех 56 маршрутов сервера — только на машине
+# с файлами игры)
 ```
 
 ## Откат
@@ -91,7 +101,9 @@ sqlite3 portal/private/portal_tools.db ".restore 'portal/private/portal_tools.ba
 - WAL + `busy_timeout=5000` + один writer (`WriterQueue`) + короткие
   транзакции: конкурентные читатели под waitress не ловят `SQLITE_BUSY`.
 - Миграция идемпотентна: повтор не меняет наблюдаемое состояние,
-  `--verify-only` ничего не пишет, `--dry-run` работает на клоне.
+  `--verify-only` и `--dry-run` ничего не пишут (verify-only не создаёт
+  даже файл БД — сверка идёт по временной копии), первая запись
+  инициализирует схему v7 (~311 КБ пустая).
 - Поведение `verify.py` и побайтовые сравнения с `cl.exe` не тронуты:
   поменялись только пути чтения реестра/имён/очереди (store-first,
   JSON-fallback), не сам чекер.

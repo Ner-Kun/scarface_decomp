@@ -72,8 +72,18 @@ def sha_of(items) -> str:
     return h.hexdigest()
 
 
-def open_work_db(db_path: Path, dry_run: bool):
+def open_work_db(db_path: Path, dry_run: bool, verify_only: bool = False):
     if not dry_run:
+        # verify-only never touches the report database: a missing file is
+        # checked against an empty schema-v7 database in a temp dir (removed
+        # afterwards), so the check reports db_rows=0 and a db_missing note
+        # instead of creating a ~311 KB file as a side effect of schema init.
+        # (A bare ":memory:" cannot work here: Store keeps one connection
+        # for the writer thread and one per reader thread, and each would
+        # see its own private empty database.)
+        if verify_only and not db_path.exists():
+            tmp = Path(tempfile.mkdtemp(prefix="sf_sqlite_verify_"))
+            return SS.Store(tmp / "portal_tools.db"), tmp, False
         return SS.Store(db_path), None, False
     tmp = Path(tempfile.mkdtemp(prefix="sf_sqlite_migrate_"))
     clone = tmp / "portal_tools.db"
@@ -457,12 +467,16 @@ def main(argv=None) -> int:
         if isinstance(h, str) and h.strip()
     ]
 
-    store, tmpdir, cloned = open_work_db(Path(args.db), args.dry_run)
+    db_missing = args.verify_only and not Path(args.db).exists()
+    store, tmpdir, cloned = open_work_db(
+        Path(args.db), args.dry_run, args.verify_only
+    )
     now = int(time.time())
     rep: dict = {
         "dry_run": bool(args.dry_run),
         "db_cloned": cloned,
         "verify_only": bool(args.verify_only),
+        "db_missing": bool(db_missing),
         "schema_version": SS.SCHEMA_VERSION,
         "sources": {},
     }
@@ -542,6 +556,8 @@ def main(argv=None) -> int:
             else ("VERIFY-ONLY" if args.verify_only else "MIGRATE")
         )
         print(f"[{mode}] schema v{SS.SCHEMA_VERSION}, sources: {', '.join(only)}")
+        if rep.get("db_missing"):
+            print(f"  database {args.db} not found: nothing migrated yet, db_rows=0")
         for name, s in rep["sources"].items():
             v = s.get("verify", {})
             extra = " ".join(f"{k}={s[k]}" for k in sorted(s) if k != "verify")
