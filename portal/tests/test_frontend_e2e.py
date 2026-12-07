@@ -1865,3 +1865,11 @@ def test_batch_run_is_in_the_step_bar_too(page):
     page.evaluate("() => { isBusy = false; autopilotRunning = true; syncWorkflowButtons(); }")
     assert page.inner_text("#btn-step-batch") == "Stop Batch" and not page.is_disabled("#btn-step-batch")
     page.evaluate("() => { autopilotRunning = false; syncWorkflowButtons(); }")
+
+
+def test_the_patch_note_is_shown_and_sent_to_the_ai(page):
+    sign_in(page)
+    note = page.evaluate("() => { currentTask.patch_note = 'Changed by the official 1.00.2 patch: x.'; return lookalikeNote(currentTask); }")
+    assert "Changed by the official 1.00.2 patch" in note
+    prompt = page.evaluate("() => buildAiPrompt(currentTask, 'int f();', 0, [], '')")
+    assert "History of this function: Changed by the official 1.00.2 patch" in prompt

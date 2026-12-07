@@ -63397,6 +63397,16 @@
       "name": "RunDecisionTreeCode",
       "by": "the game's own strings and type information, read from the PC code",
       "why": "It runs an AI decision tree's compiled code: a switch over 170 opcodes (jump table at 0x0053AA44) that pushes and pops values on the stack object at 0x00824C5C (0x0053B940, 0x0053B9E0, 0x0053BC20 are called only from here), and it reads the register named ECDTRegister_TreeCmdSeq."
+    },
+    "pc:0x0047C200": {
+      "name": "OpenGameArchives",
+      "by": "the game's own strings and calls, and the official 1.00.2 patch (docs/PATCH_1002.md)",
+      "why": "It opens the game's archives one after another, patch01.rcf first (new in the 1.00.2 patch, so the patch's files take the place of the originals), then cement.rcf, movies.rcf, sound1.rcf, sound2.rcf and snd_tony.rcf."
+    },
+    "pc:0x0049B410": {
+      "name": "StartSoundSystem",
+      "by": "the game's own strings and calls, and the official 1.00.2 patch (docs/PATCH_1002.md)",
+      "why": "It allocates the sound system's memory, sets up DirectSound (calls IDirectSound::SetCooperativeLevel) and registers the sound handlers (RegisterEntriesAndHandlers); when the device can't be started it shows a message box titled \"Sound Error\" and quits (MessageBoxA, _exit). New in 1.00.2: the patch's sound-card crash fix."
     }
   },
   "members": {

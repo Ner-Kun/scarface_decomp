@@ -454733,7 +454733,7 @@ void __cdecl sub_002EFFE0(void)
     sub_002C8EB3((int)sub_002F7DD0);
 }
 
-// [TODO] 0x002F0010 sub_002F0010 (44 B)
+// [TODO] 0x002F0010 sub_002F0010 (46 B)
 // ============================================================================
 // [VERIFIED] sub_002F0040 (0x002F0040, 46 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
