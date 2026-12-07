@@ -17,13 +17,15 @@ rem   START_UI.bat <server> serve                     — tiny static server ins
 rem                                                     of file:// (fallback if the
 rem                                                     browser refuses file:// fetch)
 rem
-rem The address is passed as ?server= plus a spare #server= (some browsers and
-rem starters drop the query string when opening a file:// page; the hash survives).
-rem Needs on the server side: nothing for this computer (a localhost server accepts
-rem this page out of the box); for another machine, SCARFACE_WEB_ORIGINS naming this
-rem page's origin ("null" for the file:// mode below, http://127.0.0.1:8000 for serve
-rem mode), plus the usual handle+PIN sign-in on the page (for scripts: a Bearer token
-rem via portal\.venv\Scripts\python.exe portal\portalctl.py mk-token YOUR_HANDLE).
+rem The address is baked into a standalone copy of the page (file mode), or sent
+rem as a real Content-Security-Policy header by the tiny static server (serve
+rem mode). The shipped page stays locked down; only the copy/header names the
+rem server. Needs on the server side: nothing for this computer (a localhost
+rem server accepts this page out of the box); for another machine,
+rem SCARFACE_WEB_ORIGINS naming this page's origin ("null" for file mode,
+rem http://127.0.0.1:8000 for serve mode), plus the usual handle+PIN sign-in
+rem on the page (for scripts: a Bearer token via
+rem portal\.venv\Scripts\python.exe portal\portalctl.py mk-token YOUR_HANDLE).
 rem Details: docs/REMOTE_CLIENT_SPLIT.md.
 title Scarface decomp portal (client)
 cd /d "%~dp0"
@@ -53,19 +55,34 @@ set "SERVE=%~2"
 if /i "%~1"=="serve" set "SERVE=serve"
 if /i "%SERVE%"=="serve" goto serve_mode
 
-rem Default: the page straight from disk (?server= plus a spare #server=, in case the
-rem browser or starter eats the query on file://; the page reads both).
-set "PAGE=%~dp0portal\website_kit\index.html"
+rem Default: a standalone copy of the page with the server baked in
+rem (config + a connect-src naming it), opened straight from disk.
+set "PY="
+where py >nul 2>&1 && set "PY=py -3"
+if not defined PY where python >nul 2>&1 && set "PY=python"
+if not defined PY (
+  echo  Python 3 is not installed; cannot build the client page.
+  pause
+  exit /b 1
+)
+set "PAGEFILE="
+for /f "delims=" %%P in ('%PY% portal\tools\remote_ui.py file --api "%API%" 2^>nul') do set "PAGEFILE=%%P"
+if not defined PAGEFILE (
+  echo  Could not build the client page copy.
+  pause
+  exit /b 1
+)
 echo  Opening the client page (file) against the server at %API%
 echo  If the browser blocks the file:// request, rerun with: START_UI.bat %API% serve
 echo  Sign in on the page with your handle+PIN; for scripts use a Bearer token:
 echo    portal\.venv\Scripts\python.exe portal\portalctl.py mk-token YOUR_HANDLE
-start "" "file:///%PAGE:\=/%?server=%API%#server=%API%"
+start "" "file:///%PAGEFILE:\=/%"
 goto done
 
 :serve_mode
-rem Fallback: a tiny static server on this computer for the page (handy where
-rem file:// fetch is refused). The page is then http://127.0.0.1:8000/?server=...
+rem Fallback: a tiny static server on this computer for the page, with a real
+rem Content-Security-Policy header naming the server. The page is then
+rem http://127.0.0.1:8000/?server=...
 set "PY="
 where py >nul 2>&1 && set "PY=py -3"
 if not defined PY where python >nul 2>&1 && set "PY=python"
@@ -77,7 +94,7 @@ if not defined PY (
 echo  Serving portal\website_kit on http://127.0.0.1:8000 against the server at %API%
 echo  A localhost server accepts this page out of the box; a server on another
 echo  machine needs SCARFACE_WEB_ORIGINS=http://127.0.0.1:8000 over there.
-start "Scarface remote UI (static)" %PY% -m http.server 8000 --bind 127.0.0.1 --directory portal\website_kit
-start "" "http://127.0.0.1:8000/?server=%API%#server=%API%"
+start "Scarface remote UI (static)" %PY% portal\tools\remote_ui.py serve --api "%API%" --port 8000
+start "" "http://127.0.0.1:8000/?server=%API%"
 
 :done

@@ -106,3 +106,88 @@ from its static host with `connect-src` covering the API origin.
   that a split-mode user can see (only the local-mode window hint, the
   gamefiles explanation, and code comments may name it).
 - `portal/tests/test_function_guide.py` still passes (reads the file only).
+
+## Симуляция: ПК=сервер (loopback drill, then LAN)
+
+Drill the split with both halves on this computer (server on loopback, page
+as a static copy), then extend to a second machine/phone on the same LAN.
+
+### 1. Loopback drill
+
+```bat
+set SCARFACE_PORT=8091 & START_SERVER.bat
+START_UI.bat http://127.0.0.1:8091
+```
+
+The non-standard port is deliberate: it proves the page really talks
+through its server address (`SERVER_URL`), not through a hard-coded
+default. `START_UI.bat ... serve` does the same over
+`http://127.0.0.1:8000/?server=...`. What a passing drill looks like
+(2026-12-08, `file://` + serve modes in headless Chrome): the dashboard
+renders state (`top-verified-value`, queue count, 80 queue items),
+`is-remote` is set, zero CSP violations in the console; `POST /api/verify`
+answers `202` with a `job_id` and `GET /api/job/<id>` reaches `done`
+(93-byte function: `202` in ~0.2 s, compile done by the first 2 s poll).
+
+Expected request matrix (all localhost-only, nothing leaves the machine):
+
+| Call | Result |
+| ---- | ------ |
+| `GET /api/state`, `GET /api/queue` (no `Origin`) | `200` |
+| same + `Origin: http://127.0.0.1:8000`, `Sec-Fetch-Site: cross-site` | `200` + `Access-Control-Allow-Origin` echo + `Vary: Origin` + `Access-Control-Allow-Private-Network: true` |
+| same + `Origin: null` (`file://` page) | `200` + `Access-Control-Allow-Origin: null` |
+| `OPTIONS /api/verify` with an allowed `Origin` | `204` + `Allow-Methods: GET, POST, PATCH, OPTIONS`, `Allow-Headers: Content-Type, Authorization, X-Request-ID`, `Max-Age: 600` |
+| any of the above with `Origin: https://evil.example` | `403 Requests from other websites are not accepted.` |
+| `POST /api/login` from an allowed page | passes CORS (auth itself decides: `200 Registered` / `403` on PIN) |
+
+### 2. Same LAN (second machine or phone)
+
+On the server computer:
+
+```bat
+set SCARFACE_HOST=0.0.0.0 & set SCARFACE_PORT=8085 & set SCARFACE_WEB_ORIGINS=http://192.168.0.10:8000,null & START_SERVER.bat
+```
+
+(`192.168.0.10` = the client machine serving the page; `null` = its
+`file://` copy. The server prints `[!] foreign page origins allowed`
+while the allowlist is non-empty — clear it afterwards.) Windows
+firewall, admin prompt (add for the drill, delete after):
+
+```bat
+netsh advfirewall firewall add rule name="Scarface Portal 8085" dir=in action=allow protocol=TCP localport=8085
+netsh advfirewall firewall show rule name="Scarface Portal 8085"
+netsh advfirewall firewall delete rule name="Scarface Portal 8085"
+```
+
+Give the client a Bearer token for scripts (the page sign-in stays
+handle+PIN; tokens are for `/api/v1/tools/*`):
+
+```bat
+portal\.venv\Scripts\python.exe portal\portalctl.py mk-token THEIR_HANDLE
+```
+
+Hand the printed `sfd_...` token over (chat/QR, never the repo); on the
+client page console: `sessionStorage.setItem('scarface_api_token', '<token>')`.
+
+From the other machine/phone (same Wi-Fi), `<srv>` = server LAN IP:
+
+```sh
+curl http://<srv>:8085/api/health
+curl -H "Origin: http://192.168.0.10:8000" http://<srv>:8085/api/state -o /dev/null -w "%{http_code}\n"  # 200
+curl -H "Origin: https://evil.example" http://<srv>:8085/api/state -w "%{http_code}\n"                    # 403
+```
+
+### CORS diagnostics (both halves local or LAN)
+
+- Page says it can't reach the server, server log has **no line** for the
+  request → the browser never let it out: page CSP (`connect-src`, check
+  the console for `violates the following Content Security Policy`) or a
+  dead server address (`SERVER_URL`).
+- Server log shows `403 Requests from other websites` → origin not in
+  `SCARFACE_WEB_ORIGINS` (note: a `file://` page sends `Origin: null`
+  on some calls and **no** `Origin` on plain `GET`s — both are covered
+  for `/api/*` reads; writes need the explicit entry).
+- Server log shows `403 ... localhost` → `Host` header isn't loopback
+  while the server binds `127.0.0.1`: open the page against the address
+  the server actually listens on, or bind `0.0.0.0` for the LAN drill.
+- `429` on verify → pool full, `Retry-After` tells how long to wait.
