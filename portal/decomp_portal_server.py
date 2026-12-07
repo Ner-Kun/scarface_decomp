@@ -845,6 +845,11 @@ def xb_pc_pairs() -> Tuple[Dict[int, int], Dict[int, int]]:
     return _XB_PC_PAIRS
 
 
+def owner_class(symbol: str) -> str:
+    """The class a method belongs to ("pure3d::SimpleFrameController" for its vfunc_03), "" for a free function."""
+    return symbol.rsplit("::", 1)[0] if "::" in symbol else ""
+
+
 def counterparts(t: dict) -> List[dict]:
     """The same class method in the other builds (retail Xbox, PC, prototype, PS2), whatever its code. A PS2
     function paired with an Xbox one (portal/tools/ps2_pairing.py) has that one as its counterpart even
@@ -895,10 +900,32 @@ def counterpart_starter(t: dict) -> Tuple[str, str]:
                 head += ("// The PS2 game was built with another compiler (CodeWarrior, not Visual C++): the C++ is\n"
                          "// the same source, but names, calls and globals may need other declarations.\n")
             code = e["code"].strip() + "\n"
+            code, head = own_class(t, m, code, head)
             if t["bin"] == "pc" and m["bin"] == "xb":
                 code, head = xbox_to_pc(t, m, code, head)
             return head + code, m["id"]
     return "", ""
+
+
+def own_class(t: dict, m: dict, code: str, head: str) -> Tuple[str, str]:
+    """A twin found by its code can be a method of another class (the Xbox class of a PC one, or a class whose
+    method compiled to the same code): its text, with that class renamed to this function's class and method."""
+    mine, theirs = owner_class(t["symbol"]), owner_class(m["symbol"])
+    if not (mine and theirs) or mine == theirs:
+        return code, head
+    old_ns, old = theirs.rsplit("::", 1) if "::" in theirs else ("", theirs)
+    new_ns, new = mine.rsplit("::", 1) if "::" in mine else ("", mine)
+    code = re.sub(rf"\b{re.escape(old)}\b", new, code)
+    old_m, new_m = m["symbol"].rsplit("::", 1)[1], t["symbol"].rsplit("::", 1)[1]
+    if old_m != new_m:
+        code = re.sub(rf"\b{re.escape(old_m)}\b", new_m, code)
+    if old_ns != new_ns:
+        if old_ns and new_ns:
+            code = re.sub(rf"\bnamespace {re.escape(old_ns)}\b", f"namespace {new_ns}", code)
+        head += (f"// Its class was in namespace '{old_ns or '(none)'}'; this one is in '{new_ns or '(none)'}': "
+                 "fix the namespace.\n")
+    head += f"// That code is a method of {theirs}; its class is renamed {mine} here.\n"
+    return code, head
 
 
 def xbox_to_pc(t: dict, m: dict, code: str, head: str) -> Tuple[str, str]:
@@ -3638,7 +3665,7 @@ class Handler(BaseHTTPRequestHandler):
         # The shared claim list first (outside the lock: it is a network call). Down or not set up: claim here.
         t0 = TASK_BY_ID.get(body.get("id"))
         if t0 and t0["status"] != "VERIFIED" and CLAIMS.enabled():
-            got, info = CLAIMS.claim(t0["id"], user, int(t0.get("lease_minutes", 30)))
+            got, info = CLAIMS.claim(t0["id"], user, int(t0.get("lease_minutes", 30)), str(body.get("pin") or ""))
             if got == "taken":
                 left = max(1, (int(info.get("expires_at") or 0) - int(info.get("now") or now_ts())) // 60)
                 return self._json({"ok": False, "elsewhere": True, "task": live_task(t0),
@@ -3688,7 +3715,7 @@ class Handler(BaseHTTPRequestHandler):
             t["claim_expires_at"] = 0
             t["status"] = "PARTIAL" if t.get("best_matched_bytes", 0) > 0 else "UNCLAIMED"
             save_overlay(t)
-            CLAIMS.release(t["id"], user)
+            CLAIMS.release(t["id"], user, str(body.get("pin") or ""))
             if t["status"] == "PARTIAL":
                 append_audit({"time": stamp(), "user": user, "action": "PARTIAL", "symbol": t["symbol"], "va": t["va"],
                               "bytes": f"{t['best_matched_bytes']}/{t['size']} B"})
@@ -3728,7 +3755,7 @@ class Handler(BaseHTTPRequestHandler):
                     t["match_substr"] = tv.get("match_substr", "")
                 t.update(status="VERIFIED", claimed_by="", claim_expires_at=0)
                 save_overlay(t)
-                CLAIMS.release(t["id"], user)
+                CLAIMS.release(t["id"], user, str(body.get("pin") or ""))
                 append_audit({"time": stamp(), "user": user, "action": "VERIFIED", "symbol": t["symbol"], "va": t["va"],
                               "bytes": f"{t['size']}/{t['size']} B"})
                 newly = True

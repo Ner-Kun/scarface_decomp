@@ -25,7 +25,7 @@ descriptions are text only. Standard library only.
 from __future__ import annotations
 
 import argparse
-import getpass
+from pin_prompt import ask_pin
 import json
 import sys
 import time
@@ -65,7 +65,7 @@ def main() -> int:
         print("The portal isn't answering at", args.portal, "- start it (START_PORTAL.bat) and try again.")
         return 1
     user = input("Your handle: ").strip()
-    pin = getpass.getpass("Your PIN (not shown): ")
+    pin = ask_pin("Your PIN: ")
     bad = 0
     for path in files:
         data = json.loads(path.read_text(encoding="utf-8"))

@@ -35,7 +35,7 @@ It asks for your handle and PIN (the PIN isn't shown, stored or printed).
 from __future__ import annotations
 
 import argparse
-import getpass
+from pin_prompt import ask_pin
 import json
 import re
 import sys
@@ -255,7 +255,7 @@ def main() -> int:
     else:
         cases = list(ROUND)
     user = input("Your handle: ").strip()
-    creds = {"user": user, "pin": getpass.getpass("Your PIN (not shown): ")}
+    creds = {"user": user, "pin": ask_pin("Your PIN: ")}
     n = sum(len(tries) for _, _, _, tries in cases)
     say(f"{n} compile(s) on {len({va for va, _, _, _ in cases})} function(s): about {n * 3 // 60 + 1} minute(s). "
         "Leave your decomp.me tab open.")

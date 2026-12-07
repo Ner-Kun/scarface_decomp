@@ -28,7 +28,7 @@ addresses and leaves fewer things to name. Credit for the match stays with whoev
 from __future__ import annotations
 
 import argparse
-import getpass
+from pin_prompt import ask_pin
 import json
 import re
 import shlex
@@ -214,7 +214,7 @@ def main() -> int:
         print(wrong)
         return 1
     user = input("Your handle: ").strip()
-    pin = getpass.getpass("Your PIN (not shown): ")
+    pin = ask_pin("Your PIN: ")
     failed = 0
     for path in files:
         ok, said = submit(args.portal, user, pin, path)
