@@ -162,10 +162,9 @@ def is_unprotected_copy(path: Path) -> bool:
 UNPROTECTED_HELP = [
     "This is the PC US 1.00.2 game with its copy protection removed, not the official file. The portal",
     "can use it, but only beside the official Scarface.exe (PC, US version 1.00.2, file version 1.0.0.2):",
-    "  1. Put the official US 1.00.2 patch in binaries/ (another region's patch won't do); the portal",
-    "     takes the official Scarface.exe out of it, nothing has to be installed.",
-    "  2. If you want this copy used too, rename it Scarface_unprotected.exe yourself; it unlocks the",
-    "     nine tenths of the PC code that the official file keeps encrypted.",
+    "put the official US 1.00.2 patch in binaries/ (another region's patch won't do) and start the portal",
+    "again. It takes the official Scarface.exe out of the patch, nothing has to be installed, and keeps",
+    "this copy as Scarface_unprotected.exe by itself: with both, all of the PC code can be read.",
 ]
 
 
@@ -732,9 +731,17 @@ def prepare(bin_dir: Path, log: Log = print) -> Dict[str, str]:
     status = {n: check(bin_dir / n) for n in EXPECTED}
     patch = _patch_installer(bin_dir)
     if status["Scarface.exe"] == "different" and patch and _patch_has_accepted_exe(patch):
-        aside = _free_name(bin_dir / "Scarface.exe.not-used")
-        os.replace(bin_dir / "Scarface.exe", aside)
-        log(f"    - Scarface.exe was not the accepted 1.00.2 copy; moved it to {aside.name}")
+        copy = bin_dir / "Scarface_unprotected.exe"
+        if is_unprotected_copy(bin_dir / "Scarface.exe") and not copy.exists():
+            # the copy people usually have, under the official name: kept and used under its own name, so the
+            # official file from the patch can go beside it (founder's decision, 7 December 2026)
+            os.replace(bin_dir / "Scarface.exe", copy)
+            log("    - Scarface.exe is the 1.00.2 game with its copy protection removed: kept as "
+                "Scarface_unprotected.exe, beside the official file from the patch (all of the PC code can be read)")
+        else:
+            aside = _free_name(bin_dir / "Scarface.exe.not-used")
+            os.replace(bin_dir / "Scarface.exe", aside)
+            log(f"    - Scarface.exe was not the accepted 1.00.2 copy; moved it to {aside.name}")
         status["Scarface.exe"] = "missing"
     missing = [n for n, s in status.items() if s == "missing"]
     pc_disc = None

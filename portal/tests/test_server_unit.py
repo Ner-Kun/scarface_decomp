@@ -427,6 +427,20 @@ def test_the_checklist_says_when_most_of_the_pc_code_is_out_of_reach(S, monkeypa
     assert rows_with({"pc": Img(reference=object())})["pc_whole"]["note"] == "Every PC function can be checked"
 
 
+def test_the_portal_knows_when_it_has_only_the_protected_pc_file(S, monkeypatch):
+    """The page shows a banner when only the official, protected Scarface.exe is there: most of the PC code is hidden."""
+    class Img:
+        def __init__(self, reference=None): self.reference = reference
+    monkeypatch.setattr(S, "image_for", lambda b: None)
+    assert S.pc_view() == "none"
+    monkeypatch.setattr(S, "image_for", lambda b: Img() if b == "pc" else None)
+    assert S.pc_view() == "protected"
+    monkeypatch.setattr(S, "image_for", lambda b: Img(reference=object()) if b == "pc" else None)
+    assert S.pc_view() == "whole"
+    page = (S.Path(S.__file__).parent / "website_kit" / "index.html").read_text(encoding="utf-8")
+    assert 'id="pc-protected"' in page and "STATE.pc_view !== 'protected'" in page
+
+
 def test_a_wrong_pin_says_where_pins_are_kept_and_how_to_start_over(S, monkeypatch, tmp_path):
     monkeypatch.setattr(S, "AUTH_JSON", tmp_path / "contributor_tokens.json")
     monkeypatch.setattr(S, "LEGACY_AUTH_JSON", tmp_path / "none.json")
@@ -857,7 +871,8 @@ def test_a_name_one_letter_off_a_contributors_asks_did_you_mean(S, monkeypatch, 
 
 def test_the_protection_removed_copy_under_the_official_name_is_explained(tmp_path, monkeypatch):
     """A download often holds the protection-removed copy named Scarface.exe: the portal says what it is and what
-    is still needed (the official US 1.00.2 patch) instead of only "not accepted", and renames nothing itself."""
+    is still needed (the official US 1.00.2 patch) instead of only "not accepted". Explaining renames nothing:
+    the rename happens when the patch is there (test_game_files)."""
     import game_files as GF
     exe = tmp_path / "Scarface.exe"
     exe.write_bytes(b"MZ" + b"\0" * 64)

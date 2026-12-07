@@ -1099,6 +1099,15 @@ def guide_note(t: dict) -> Optional[dict]:
             "low_confidence": e.get("confidence") == "low"}
 
 
+def pc_view() -> str:
+    """How much of the PC game this computer can read: "whole" (the protection-removed copy is beside the official
+    file), "protected" (the official Scarface.exe alone: about a tenth of the PC code) or "none" (no PC file)."""
+    pc = image_for("pc")
+    if pc is None:
+        return "none"
+    return "whole" if getattr(pc, "reference", None) is not None else "protected"
+
+
 def setup_checklist() -> List[dict]:
     """What has to be in place before each part of the portal works, for the Dashboard's checklist:
     {"key", "title", "ok", "note", "fix", "needed"} rows. needed says what the row is for."""
@@ -1125,8 +1134,8 @@ def setup_checklist() -> List[dict]:
             "1,500 functions) is in the queue. The whole game can be read on the Xbox: put your US Xbox disc image "
             "(.iso, .zip or .7z) in binaries/ and start the portal again. Both versions were built from the same "
             "source, so Xbox matches carry over to the PC. If you already have the same 1.00.2 build with its copy "
-            "protection removed, name it Scarface_unprotected.exe and put it beside Scarface.exe: the portal checks it "
-            "and opens all of the PC code (docs/GAME_VERSIONS.md).", "To work on all of the game")
+            "protection removed, put it in binaries/ as it is, with the official patch: the portal checks it, keeps it "
+            "as Scarface_unprotected.exe and opens all of the PC code (docs/GAME_VERSIONS.md).", "To work on all of the game")
     build = compiler_build()
     row("compiler", "The compiler", bool(build), "Visual C++ Toolkit 2003, cl.exe " + build,
         "Get the Visual C++ Toolkit 2003 installer, VCToolkitSetup.exe (the Internet Archive keeps a copy: "
@@ -3395,7 +3404,7 @@ class Handler(BaseHTTPRequestHandler):
                                    "tier_counts": dict(tiers), "tier_counts_pc": dict(tiers_pc), "total_remaining_indexed": remaining,
                                    "remaining_by_game": {"pc": remaining_pc, "other": remaining - remaining_pc},
                                    "repo_url": REPO_URL, "lookalikes": lookalike_summary(),
-                                   "binary_problems": BINARY_PROBLEMS, "scripts": script_check_summary(),
+                                   "binary_problems": BINARY_PROBLEMS, "scripts": script_check_summary(), "pc_view": pc_view(),
                                    "proto_in_retail": {"same_code": copies["code"], "same_method": copies["method"]},
                                    "pending": pending_count(), "porting": porting_left(),
                                    "maintainers": sorted(MAINTAINERS)})

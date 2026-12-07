@@ -530,6 +530,9 @@
     .binary-problems { border: 1px solid rgba(234, 68, 77, 0.55); background: rgba(181, 18, 27, 0.12); color: #FFD9DB; border-radius: 2px; padding: 12px 16px; margin-bottom: 18px; font-size: 0.92rem; line-height: 1.5; }
     .binary-problems strong { color: var(--error); display: block; margin-bottom: 4px; }
     .binary-problems p { margin: 4px 0 0; }
+    .pc-protected { border: 1px solid rgba(217, 164, 65, 0.55); background: rgba(217, 164, 65, 0.10); color: #F3E2BD; border-radius: 2px; padding: 12px 16px; margin-bottom: 18px; font-size: 0.92rem; line-height: 1.5; }
+    .pc-protected strong { color: var(--gold); display: block; margin-bottom: 4px; }
+    .pc-protected p { margin: 4px 0 0; }
 
     /* ---------- Game scripts ---------- */
     #view-gamefiles [hidden] { display: none; }
@@ -959,6 +962,14 @@
       <main class="view-container">
         <h1 class="sr-only">Scarface decomp portal</h1>
         <div id="binary-problems" class="binary-problems" role="alert" hidden></div>
+        <div id="pc-protected" class="pc-protected" role="status" hidden>
+          <strong>This is the protected PC version: most of the PC game's code is hidden.</strong>
+          <p>The official <code>Scarface.exe</code> keeps nine tenths of its code encrypted, so only about 1,500 PC
+            functions can be worked on here. To see all of the game: put your US Xbox disc image (<code>.iso</code>,
+            <code>.zip</code> or <code>.7z</code>) in <code>binaries</code> (the whole game, and its matches carry over to
+            the PC), or, if you already have the same 1.00.2 build with its copy protection removed, put it in
+            <code>binaries</code> beside the official patch. Then start the portal again.</p>
+        </div>
         <!-- VIEW 1: DASHBOARD -->
         <section id="view-dashboard" class="view-pane active" aria-label="Dashboard">
           <div class="dash-hero">
@@ -6847,6 +6858,7 @@
       applyCounts(STATE);
       if (STATE.repo_url) applyRepoUrl(STATE.repo_url);
       showBinaryProblems(STATE.binary_problems || {});
+      $('pc-protected').hidden = STATE.pc_view !== 'protected';
       loadSetup();
       watchEasyPass(false);        // a pass started earlier keeps going: show it
       markSourcesDirty();
