@@ -153,12 +153,19 @@ def shape_of(code: str) -> str:
     return re.sub(r"\s+", " ", re.sub(r"0x[0-9A-Fa-f]+|\d+", "N", text)).strip()
 
 
+def _entries(registry: Path) -> dict:
+    """The registry's entries with the archive beside it (the PS2 matches are archived since 7 December 2026)."""
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
+    import registry_store as RS
+    return RS.read(registry).get("entries", {})
+
+
 def recheck_cases(count: int, compilers: list, registry: Path = REGISTRY) -> list:
     """count functions the registry already has matched for the main PS2 program, one for each way of writing
     one (half of them the commonest ways, half the largest functions), each to be compiled again with every
     build in compilers and the lane's flags. It answers "does this build also make what has been matched?" for a build other than the lane's,
     and "do the matches recorded before exceptions were turned off still hold?" for the lane's own."""
-    entries = [e for e in json.loads(registry.read_text(encoding="utf-8")).get("entries", {}).values()
+    entries = [e for e in _entries(registry).values()
                if e.get("bin") == "ps2" and e.get("code")]
     by_shape: dict = {}
     for e in sorted(entries, key=lambda e: e["va"]):

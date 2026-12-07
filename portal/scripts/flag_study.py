@@ -22,6 +22,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "portal")); sys.path.insert(0, str(ROOT / "portal" / "tools"))
+import registry_store as RS  # noqa: E402  (the live registry plus the archive)
 import agent as A  # noqa: E402
 import msvc_verify as MV  # noqa: E402
 
@@ -32,7 +33,7 @@ SSE = "/arch:SSE"
 
 def labels():
     """{va: library} from the classes the call graph, the registry and names.json give."""
-    reg = json.load(open(ROOT / "reports/verified_registry.json"))["entries"]
+    reg = RS.entries()
     names = json.load(open(ROOT / "reports/names.json"))["names"]
     cg = json.load(open(ROOT / "reports/callgraph_xb.json"))["functions"]
     lab = {}
@@ -91,7 +92,7 @@ def main():
     names = A.known_names("xb")
     lab = labels()
     q = json.load(open(ROOT / "reports/full_remaining_queue.json"))
-    reg = json.load(open(ROOT / "reports/verified_registry.json"))["entries"]
+    reg = RS.entries()
     starts = sorted({t["fva_int"] for t in q if t["bin"] == "xb"} | {int(e["va"], 16) for k, e in reg.items() if k.startswith("xb:")})
     out = open(ROOT / "work" / f"flag_study_{mode}_{part}.jsonl", "a")
     if mode == "verified":

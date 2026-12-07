@@ -74,6 +74,7 @@ from sf_binaries import BinaryImage  # noqa: E402
 import ps2_binary as PB  # noqa: E402
 import ps2_shapes as PSH  # noqa: E402
 import ps2_overlay as PO  # noqa: E402
+import registry_store as RS  # noqa: E402
 import ps2_verify as PV  # noqa: E402
 from cpp_policy import check_genuine_cpp, format_violations  # noqa: E402
 
@@ -442,8 +443,20 @@ def authenticate(user: str, pin: str, allow_register: bool = True, confirm_new: 
 
 def load_registry() -> None:
     global REGISTRY
-    REGISTRY = read_json(REGISTRY_JSON, {"schema": "scarface_verified_registry_v1", "entries": {}})
+    # the live registry (the PC game) plus the archived builds (reports/archive/): those are read for help (an
+    # Xbox twin's C++, look-alikes) and shown as matched, but never written again (portal/tools/registry_store.py)
+    REGISTRY = RS.read(REGISTRY_JSON)
     REGISTRY.setdefault("entries", {})
+
+
+ARCHIVED_HELP = ("The project works on the PC game only for now: the Xbox game, the April 2006 prototype and the "
+                 "PS2 game are archived (reports/archive/), so their functions aren't queued or recorded. "
+                 "Pick a PC function.")
+
+
+def archived(t: dict) -> bool:
+    """t's build is archived: read for help, never claimed, recorded or described."""
+    return not RS.is_active(t.get("bin", ""), REGISTRY_JSON)
 
 
 DEFAULT_REPO_URL = "https://github.com/scarface-decomp/scarface_decomp"
@@ -516,7 +529,7 @@ def progress() -> dict:
         "pc": {"matched": len(pc_done), "total": pc_total, "matched_bytes": pc_bytes, "total_bytes": pc_total_bytes,
                "percent_bytes": round(pc_bytes / pc_total_bytes * 100.0, 2) if pc_total_bytes else 0.0},
         "matched_functions": len(retail),
-        "no_game": "xb" in missing,         # nothing to work on until the Xbox game is in binaries/
+        "no_game": "pc" in missing,         # nothing to work on until the PC game is in binaries/
         "total_functions": total,
         "matched_percent": round(len(retail) / total * 100.0, 2) if total else 0.0,
         "matched_bytes": sum(int(e.get("size", 0)) for e in retail),
@@ -903,7 +916,7 @@ def in_default_queue(t: dict) -> bool:
     """The queue lists the released game plus the prototype's own code. Prototype functions that are also in
     retail are left out (lane PROTO_IN_RETAIL lists them), so nobody does the same function twice. PS2
     functions have their own lane (another compiler, checked through decomp.me)."""
-    return not t.get("in_retail") and not PO.is_ps2(t.get("bin"))
+    return not t.get("in_retail") and not PO.is_ps2(t.get("bin")) and not archived(t)
 
 
 def counterpart_starter(t: dict) -> Tuple[str, str]:
@@ -1658,6 +1671,8 @@ def clean_what(text) -> str:
 def record_verified(t: dict, cpp_code: str, user: str, tool: str, res: dict, ported_from: str = "",
                     write: bool = True, what: str = "", how: str = "") -> None:
     key = task_key(t)
+    if archived(t):
+        raise ValueError(f"{key}: {ARCHIVED_HELP}")
     if key in NEVER_QUEUED:
         raise ValueError(f"{key} is listed as not a function to match (reports/queue_exclusions.json or "
                          "reports/reopened_matches.json), so no match of it is recorded")
@@ -1681,6 +1696,8 @@ def record_verified(t: dict, cpp_code: str, user: str, tool: str, res: dict, por
 
 def describe_verified(t: dict, what: str, user: str) -> Optional[str]:
     """Set (or clear) what a verified function does. Returns an error, or None."""
+    if archived(t):
+        return ARCHIVED_HELP
     e = REGISTRY["entries"].get(task_key(t))
     if not e:
         return "Only rebuilt functions can be described here: write it when you verify the function."
@@ -1763,7 +1780,7 @@ def _write_outputs_later() -> None:
 
 def save_registry() -> None:
     REGISTRY["compiler"] = compiler_version()
-    write_json(REGISTRY_JSON, REGISTRY)
+    write_json(REGISTRY_JSON, RS.live_only(REGISTRY, REGISTRY_JSON))      # the archived builds stay in reports/archive/
     with STATE_LOCK:
         if not getattr(_BATCH, "on", False) or time.time() - _OUTPUTS["written"] >= OUTPUTS_SHARE * _OUTPUTS["took"]:
             return _write_outputs_now()
@@ -1811,7 +1828,7 @@ def lookalike_targets(t: dict, user: str) -> List[dict]:
     """Unmatched look-alikes of t that nobody else is working on right now."""
     with STATE_LOCK:
         return [m for m in LA.members(GROUPS, t)
-                if m["status"] != "VERIFIED" and not _held_by_someone_else(m, user)][:PORT_MAX]
+                if m["status"] != "VERIFIED" and not archived(m) and not _held_by_someone_else(m, user)][:PORT_MAX]
 
 
 CATCHUP_JSON = PRIVATE_DIR / "lookalike_catchup.json"   # this computer's earlier tries (gitignored)
@@ -3405,6 +3422,7 @@ class Handler(BaseHTTPRequestHandler):
                                    "remaining_by_game": {"pc": remaining_pc, "other": remaining - remaining_pc},
                                    "repo_url": REPO_URL, "lookalikes": lookalike_summary(),
                                    "binary_problems": BINARY_PROBLEMS, "scripts": script_check_summary(), "pc_view": pc_view(),
+                                   "archived": sorted(RS.archived_groups(REGISTRY_JSON)),
                                    "proto_in_retail": {"same_code": copies["code"], "same_method": copies["method"]},
                                    "pending": pending_count(), "porting": porting_left(),
                                    "maintainers": sorted(MAINTAINERS)})
@@ -3430,7 +3448,8 @@ class Handler(BaseHTTPRequestHandler):
             game = q1("game", "all")
 
             def in_game(t: dict) -> bool:
-                return game == "all" or (t["bin"] == "pc") == (game == "pc")
+                # an archived build (the Xbox, prototype and PS2 games for now) isn't listed at all
+                return (game == "all" or (t["bin"] == "pc") == (game == "pc")) and not archived(t)
             with STATE_LOCK:
                 items = []
                 if lane == "GOOD_FIRST":
@@ -3763,6 +3782,8 @@ class Handler(BaseHTTPRequestHandler):
             return
         # The shared claim list first (outside the lock: it is a network call). Down or not set up: claim here.
         t0 = TASK_BY_ID.get(body.get("id"))
+        if t0 and archived(t0):
+            return self._json({"ok": False, "archived": True, "error": ARCHIVED_HELP}, 403)
         if t0 and t0["status"] != "VERIFIED" and CLAIMS.enabled():
             got, info = CLAIMS.claim(t0["id"], user, int(t0.get("lease_minutes", 30)), str(body.get("pin") or ""))
             if got == "taken":
@@ -3830,6 +3851,8 @@ class Handler(BaseHTTPRequestHandler):
             t = TASK_BY_ID.get(body.get("id"))
             if not t:
                 return self._json({"ok": False, "error": "Function not found."}, 404)
+            if archived(t):
+                return self._json({"ok": False, "archived": True, "error": ARCHIVED_HELP}, 403)
             already = t["status"] == "VERIFIED"
             if not already and (t["status"] != "CLAIMED" or t.get("claimed_by") != user):
                 return self._json({"ok": False, "error": "Claim the function before compiling."}, 403)

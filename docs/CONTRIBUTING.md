@@ -22,8 +22,8 @@ may come from and how AI tools may be used.
    portal says your name is locked with a different PIN and you can't recall it: close the portal, rename
    `portal/private/contributor_tokens.json`, start the portal and sign in with a new PIN. Your earlier
    matches stay yours; they are in the registry under your name.
-3. **Claim** a function from the queue. The **Workbench** lists the PC game, the main target; the Xbox game,
-   the April 2006 prototype and the PS2 game are on **Other versions**, the same page with their own lists. New here? Choose **Good first functions** above the list: small
+3. **Claim** a function from the queue. The **Workbench** lists the PC game, the project's only target for now
+   (the Xbox, prototype and PS2 matches are archived: [reports/archive/](../reports/archive/README.md)). New here? Choose **Good first functions** above the list: small
    ones with a head start (a look-alike already matched, matched before, or named), with the reason shown.
    **Described by the specs** lists the ones whose job is already written down in `docs/cleanroom`.
    Claims are checked with everyone else's on the shared claim list ([services/claims](../services/claims/README.md)),
@@ -219,8 +219,8 @@ cover all of it.
   and `&DAT_00439DA4`. Rename them properly once you know what they are.
 * **Keep the game's behaviour on `main`**, bugs included. Fixes belong in modding forks or behind a
   clearly named option.
-* **US versions only.** Matches count only against the accepted files: the US Xbox disc's
-  `default.xbe`, the US PC `Scarface.exe` 1.00.2 and the April 2006 prototype. Other regions, the
+* **US versions only.** Matches count only against the accepted files: the US PC `Scarface.exe` 1.00.2
+  (and, while they are archived, nothing else: the Xbox and prototype files are only read for help). Other regions, the
   unpatched PC 1.00 and edited files are refused as the file a match is checked against (they are fine to study). See [docs/GAME_VERSIONS.md](GAME_VERSIONS.md).
 * **No game files, no compiler files** in commits, issues or chat: `binaries/` and `portal/tools/msvc71/`
   are ignored on purpose. CI (`portal/scripts/check_repo.py`) rejects them.

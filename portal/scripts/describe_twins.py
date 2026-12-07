@@ -24,6 +24,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "portal" / "tools"))
+import registry_store as RS  # noqa: E402  (the live registry plus the archive)
 import descriptions as DESC  # noqa: E402
 
 OUT = ROOT / "reports" / "to_submit" / "descriptions_twins.json"
@@ -61,7 +62,7 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--out", default=str(OUT))
     args = ap.parse_args()
-    entries = json.loads((ROOT / "reports" / "verified_registry.json").read_text(encoding="utf-8"))["entries"]
+    entries = RS.entries()
     pairings = {}
     for other in ("proto", "pc"):
         path = ROOT / "reports" / f"pairing_xb_{other}.json"

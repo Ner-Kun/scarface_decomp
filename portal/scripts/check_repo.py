@@ -24,6 +24,7 @@ from pathlib import Path
 PORTAL = Path(__file__).resolve().parent.parent      # portal/
 ROOT = PORTAL.parent                                  # the project folder
 sys.path.insert(0, str(PORTAL / "tools"))
+import registry_store as RS  # noqa: E402  (the live registry plus the archive)
 
 from cpp_policy import check_genuine_cpp  # noqa: E402
 from registry_outputs import STATUS_END, STATUS_START, write_outputs  # noqa: E402
@@ -63,10 +64,15 @@ def withdrawn_matches() -> dict:
 def check_registry(problems: list) -> dict:
     p = ROOT / "reports" / "verified_registry.json"
     try:
-        reg = json.loads(p.read_text(encoding="utf-8"))
+        live = json.loads(p.read_text(encoding="utf-8"))
     except (OSError, ValueError) as e:
         problems.append(f"registry: cannot read {p.name}: {e}")
         return {}
+    # The archived builds (Xbox, prototype, PS2; portal/tools/registry_store.py) live in reports/archive/ only.
+    for key, e in (live.get("entries") or {}).items():
+        if RS.is_archived((e or {}).get("bin") or key.split(":", 1)[0], p):
+            problems.append(f"registry {key}: its build is archived, so it belongs in reports/archive/, not the live registry")
+    reg = RS.read(p)                                   # every match, the archived ones too, is checked below
     entries = reg.get("entries")
     if not isinstance(entries, dict):
         problems.append("registry: 'entries' is missing")
@@ -130,6 +136,8 @@ def check_generated(reg: dict, problems: list) -> None:
             shutil.copy2(ROOT / "reports" / "names.json", troot / "reports" / "names.json")
         if (ROOT / "reports" / "classes.json").exists():        # and the count of functions sharing a class
             shutil.copy2(ROOT / "reports" / "classes.json", troot / "reports" / "classes.json")
+        if RS.archive_dir().exists():                           # which builds are archived (the website leaves them out)
+            shutil.copytree(RS.archive_dir(), troot / "reports" / "archive")
         # the function list comes from the committed files (CI has no game files)
         written = write_outputs(reg, troot / "reconstructed_src", known_from=ROOT / "reconstructed_src")
         if not (ROOT / "reports" / "progress.json").exists():

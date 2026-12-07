@@ -57,7 +57,7 @@ def have(va):
     """True when this address is already matched: in the verified registry, or waiting in reports/to_submit."""
     global _registry
     if _registry is None:
-        r = json.load(open(ROOT / "reports" / "verified_registry.json"))
-        _registry = r if any(k.startswith("xb:") for k in r) else next(
-            v for v in r.values() if isinstance(v, dict) and any(k.startswith("xb:") for k in v))
+        sys.path.insert(0, str(ROOT / "portal" / "tools"))
+        import registry_store as RS                  # the Xbox matches are in the archive since 7 December 2026
+        _registry = RS.entries()
     return ("xb:0x%08X" % va) in _registry or os.path.exists(ROOT / "reports" / "to_submit" / ("xb_%08X.cpp" % va))

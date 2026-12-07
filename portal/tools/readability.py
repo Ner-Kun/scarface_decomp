@@ -104,7 +104,8 @@ if __name__ == "__main__":
     import sys
     from pathlib import Path
     root = Path(__file__).resolve().parents[2]
-    entries = json.loads((root / "reports" / "verified_registry.json").read_text(encoding="utf-8"))["entries"]
+    import registry_store as RS
+    entries = RS.entries()
     if len(sys.argv) > 1:
         e = entries[sys.argv[1]]
         print(json.dumps(grade(e.get("code", "")), indent=1))

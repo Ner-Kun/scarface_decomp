@@ -33,6 +33,7 @@ from typing import Dict, Iterable, List, Optional, Sequence, Tuple
 TOOLS = Path(__file__).resolve().parent
 ROOT = TOOLS.parents[1]
 sys.path.insert(0, str(TOOLS))
+import registry_store as RS  # noqa: E402  (the live registry plus the archive)
 
 REGISTRY = ROOT / "reports" / "verified_registry.json"
 QUEUE = ROOT / "reports" / "full_remaining_queue.json"
@@ -207,7 +208,7 @@ def load_index(quiet: bool = False) -> Index:
             pass
     if not quiet:
         print("Indexing the matched functions (once per registry change)...", file=sys.stderr)
-    entries = json.loads(REGISTRY.read_text(encoding="utf-8")).get("entries", {}) if REGISTRY.exists() else {}
+    entries = RS.read(REGISTRY).get("entries", {})
     imgs = _images()
     vocab: Dict[str, int] = {}
     idx = Index(vocab, [])
@@ -241,7 +242,7 @@ def cmd_show(args) -> int:
     va = int(args.va, 16)
     queue = json.loads(QUEUE.read_text(encoding="utf-8")) if QUEUE.exists() else []
     t = next((t for t in queue if t.get("bin") == args.bin and t.get("fva_int") == va), None)
-    entries = json.loads(REGISTRY.read_text(encoding="utf-8")).get("entries", {})
+    entries = RS.read(REGISTRY).get("entries", {})
     size = int((t or entries.get(f"{args.bin}:0x{va:08X}") or {}).get("size") or 0)
     if not size:
         sys.exit(f"{args.bin}:0x{va:08X}: size unknown (not in the queue or the registry).")
@@ -252,7 +253,7 @@ def cmd_show(args) -> int:
 
 def cmd_rank(args) -> int:
     index = load_index()
-    entries = json.loads(REGISTRY.read_text(encoding="utf-8")).get("entries", {})
+    entries = RS.read(REGISTRY).get("entries", {})
     queue = json.loads(QUEUE.read_text(encoding="utf-8")) if QUEUE.exists() else []
     imgs = _images()
     rows = [t for t in queue if t.get("bin") in imgs and "fva_int" in t

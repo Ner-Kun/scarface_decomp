@@ -311,7 +311,12 @@ def test_live_reports_and_empty_start(tmp_path, browser):
             assert pg.text_content("#sb-verified") == f"{pcg['verified']:,}"
             assert pg.text_content("#sb-total") == f"{pcg['functions']:,} PC"
             assert f"of {pcg['bytes']:,} bytes of the PC game's code" in pg.text_content("#sb-stubs")
-            if prog["verified"]["xb"]:          # the Xbox game is counted apart and said beside it
+            if prog.get("archived", {}).get("xb"):      # archived: one line says what is kept, the rows are hidden
+                line = pg.text_content("#sb-proto")
+                assert "works on the PC game only for now" in line
+                assert f"the Xbox game ({prog['archived']['xb']:,})" in line
+                assert pg.is_hidden("#xb-row") and pg.is_hidden("#fact-xb") and pg.is_hidden("#ps2-row")
+            elif prog["verified"]["xb"]:        # the Xbox game is counted apart and said beside it
                 assert f"Plus {prog['verified']['xb']:,} in the Xbox game" in pg.text_content("#sb-proto")
         else:
             assert pg.text_content("#sb-verified") == f"{prog['verified']['total']:,}"

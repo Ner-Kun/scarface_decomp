@@ -545,7 +545,8 @@ def main() -> int:
             binaries[o.bin] = p
     old = json.loads(out.read_text(encoding="utf-8")) if out.exists() else None
     reg_path = root / "reports" / "verified_registry.json"
-    entries = json.loads(reg_path.read_text(encoding="utf-8")).get("entries", {}) if reg_path.exists() else {}
+    import registry_store as RS
+    entries = RS.read(reg_path).get("entries", {})
     verified = {k: int(e.get("size") or 0) for k, e in entries.items()}
     tasks = build_queue(binaries, old, verified, progress=print, **seed_data(root))
     tmp = out.with_suffix(".tmp")

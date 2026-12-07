@@ -410,6 +410,23 @@
       $(b + '-sub').textContent = fmt(done) + ' rebuilt' + (q ? ', ' + fmt(left) + ' to go' : '');
     });
 
+    // The project works on the PC game only for now: the other versions' matches are archived (reports/archive/),
+    // so their rows are hidden and one line under the headline says what is kept.
+    var arch = (prog && prog.archived) || null;
+    if (arch && Object.keys(arch).length) {
+      var label = { xb: 'the Xbox game', proto: 'the 2006 Xbox prototype', ps2: 'the PS2 game' };
+      var kept = ['xb', 'proto', 'ps2'].filter(function (g) { return g in arch; })
+        .map(function (g) { return label[g] + ' (' + fmt(arch[g]) + ')'; });
+      if ('xb' in arch) $('xb-row').hidden = true;
+      if ('proto' in arch) $('proto-row').hidden = true;
+      if ('ps2' in arch) $('ps2-row').hidden = true;
+      if ('xb' in arch) $('fact-xb').hidden = true;
+      $('sb-proto').hidden = false;
+      $('sb-proto').textContent = 'The project works on the PC game only for now. The matches already made of '
+        + (kept.length > 1 ? kept.slice(0, -1).join(', ') + ' and ' + kept[kept.length - 1] : kept[0])
+        + ' are archived, unchanged, and still help the PC work.';
+    }
+
     var buckets = (prog && prog.size_buckets) || {};
     var max = Math.max.apply(null, Object.values(buckets).concat([1]));
     var box = $('buckets');

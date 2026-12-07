@@ -35,6 +35,7 @@ from typing import Dict, List, Optional
 
 import descriptions
 import ps2_overlay
+import registry_store
 
 BIN_INFO = {
     "pc": ("Original_Binary_Order_PC_1002.cpp", "pc", "Retail PC Scarface.exe v1.00.2"),
@@ -274,7 +275,11 @@ def pc_totals(registry: dict, recon_dir: Path) -> dict:
     return out
 
 
-def status_block(registry: dict, pc: Optional[dict] = None) -> str:
+def status_block(registry: dict, pc: Optional[dict] = None, archived: Optional[set] = None) -> str:
+    """archived: the groups of builds kept in reports/archive/ (registry_store.py); with any, the block is the
+    PC game's alone and says what is archived."""
+    if archived:
+        return _status_block_pc(registry, pc, archived)
     entries = list(registry.get("entries", {}).values())
     is_stub = stub_test()
     by = defaultdict(int)
@@ -312,6 +317,37 @@ def status_block(registry: dict, pc: Optional[dict] = None) -> str:
     return "\n".join(lines)
 
 
+def _status_block_pc(registry: dict, pc: Optional[dict], archived: set) -> str:
+    """The status block while the project works on the PC game only."""
+    entries = [e for e in registry.get("entries", {}).values() if e.get("bin") == "pc"]
+    by = defaultdict(int)
+    for e in registry.get("entries", {}).values():
+        by[registry_store.group_of(e["bin"])] += 1
+    small = sum(1 for e in entries if int(e.get("size", 0)) < 10)
+    largest = max((int(e.get("size", 0)) for e in entries), default=0)
+    lines = [STATUS_START]
+    if pc and pc.get("functions") and pc.get("bytes"):
+        lines += [f"**PC `Scarface.exe` 1.00.2, the project's goal: {100.0 * pc['verified_bytes'] / pc['bytes']:.1f}% "
+                  f"of its code verified by size ({pc['verified']:,} of {pc['functions']:,} functions, "
+                  f"{100.0 * pc['verified'] / pc['functions']:.1f}%).**", ""]
+        if "described" in pc:
+            lines += [f"Matching is half the work; reading like source is the other half. Of the PC matches, "
+                      f"{pc['described']:,} say in plain words what they do and {pc.get('readable', 0):,} have no "
+                      f"stand-in names left (`sub_…`, `m_Field08`).", ""]
+    else:
+        lines += [f"**PC `Scarface.exe` 1.00.2, the project's goal: {len(entries):,} functions verified.**", ""]
+    label = {"xb": "Xbox game", "proto": "April 2006 Xbox prototype", "ps2": "PS2 game"}
+    kept = [f"the {label.get(g, g)} ({by[g]:,})" for g in ("xb", "proto", "ps2") if g in archived]
+    if kept:
+        lines += ["The project works on the PC game only for now. The matches already made of "
+                  + (", ".join(kept[:-1]) + " and " + kept[-1] if len(kept) > 1 else kept[0])
+                  + " are archived in `reports/archive/`, unchanged, and still help the PC work.", ""]
+    lines += [(f"{small:,} of the PC matches are under 10 bytes and the largest is {largest:,} bytes, so the medium "
+               "and large functions are where the work is." if entries else
+               "Nothing is verified yet. Pick a function in the portal and be the first."), STATUS_END]
+    return "\n".join(lines)
+
+
 def update_readme(readme: Path, registry: dict) -> bool:
     """Rewrite the status block in README.md. Returns True if the file changed."""
     if not readme.exists():
@@ -320,7 +356,8 @@ def update_readme(readme: Path, registry: dict) -> bool:
     i, j = text.find(STATUS_START), text.find(STATUS_END)
     if i == -1 or j == -1:
         return False
-    new = text[:i] + status_block(registry, pc_totals(registry, readme.parent / "reconstructed_src")) \
+    archived = registry_store.archived_groups(readme.parent / "reports" / "verified_registry.json")
+    new = text[:i] + status_block(registry, pc_totals(registry, readme.parent / "reconstructed_src"), archived) \
         + text[j + len(STATUS_END):]
     if new != text:
         _write(readme, new)
@@ -675,8 +712,12 @@ def site_map(registry: dict, known: Dict[str, Dict[int, dict]], names: Optional[
             "updated_at": max(stamps) if stamps else "", "bins": out}
 
 
-def write_site_map(registry: dict, docs_dir: Path, known: Dict[str, Dict[int, dict]]) -> bool:
+def write_site_map(registry: dict, docs_dir: Path, known: Dict[str, Dict[int, dict]],
+                   shown: Optional[set] = None) -> bool:
+    """shown: the programs the website shows (all of MAP_BINS when None); the others are left out of the map."""
     import json
+    shown = set(MAP_BINS) if shown is None else set(shown)
+    known = {b: fns for b, fns in known.items() if b in shown}
     if not any(known.get(b) for b in MAP_BINS):
         return False                       # no function list here: keep the map that is committed
     names = None
@@ -693,7 +734,7 @@ def write_site_map(registry: dict, docs_dir: Path, known: Dict[str, Dict[int, di
     if old is not None:
         # a computer with only some of the game files keeps the committed map of the others
         for b, v in (old.get("bins") or {}).items():
-            if b not in data["bins"] and b in MAP_BINS:
+            if b not in data["bins"] and b in MAP_BINS and b in shown:
                 data["bins"][b] = v
     text = json.dumps(data, ensure_ascii=False, separators=(",", ":")) + "\n"
     if path.exists() and path.read_text(encoding="utf-8").replace("\r\n", "\n") == text:
@@ -764,9 +805,14 @@ def write_progress(registry: dict, reports_dir: Path) -> bool:
     # A build that is not in the queue (no queue on this computer, or not all the game files) is counted from
     # its address-order list, which names every function of it; otherwise a computer with only some of the
     # game files would report 0 open functions for the others. (The picks for newcomers need the real queue.)
+    # An archived build (registry_store.py) has nothing open: it isn't worked on, so it isn't counted as to do
+    # and gives no picks for newcomers. Its matches still count, as matches, and are said apart ("archived").
+    live = reports_dir / "verified_registry.json"
+    if queue is not None:
+        queue = [t for t in queue if registry_store.is_active(t.get("bin", ""), live)]
     in_queue = {t.get("bin") for t in queue or []}
     listed = [t for b, fns in known_from_files(reports_dir.parent / "reconstructed_src").items()
-              if b not in in_queue for t in fns.values()]
+              if b not in in_queue and registry_store.is_active(b, live) for t in fns.values()]
     counted = (queue or []) + listed or None
     import good_first
     names = None
@@ -785,6 +831,10 @@ def write_progress(registry: dict, reports_dir: Path) -> bool:
     pc = pc_totals(registry, reports_dir.parent / "reconstructed_src")
     if pc:
         summary["pc_game"] = pc             # the main target, on its own: the site's headline and the badge
+    archived = registry_store.archived_groups(live)
+    if archived:                            # matches of the archived builds, by group, for the site to say so
+        summary["archived"] = {g: sum(1 for e in registry.get("entries", {}).values()
+                                      if registry_store.group_of(e.get("bin")) == g) for g in sorted(archived)}
     text = json.dumps(summary, indent=2) + "\n"
     if path.exists() and path.read_text(encoding="utf-8").replace("\r\n", "\n") == text:
         return False
@@ -906,13 +956,19 @@ def write_outputs(registry: dict, recon_dir: Path, queue: Optional[list] = None,
         written.append("../README.md")
     if write_progress(registry, recon_dir.parent / "reports"):
         written.append("../reports/progress.json")
-    if write_feed(registry, recon_dir.parent / "docs"):
+    # The website shows the builds that are worked on: the PC game alone while the others are archived
+    # (registry_store.py). Their generated source files above stay as they are.
+    live = recon_dir.parent / "reports" / "verified_registry.json"
+    site = dict(registry, entries={k: e for k, e in entries.items() if registry_store.is_active(e["bin"], live)})
+    site_known = {b: fns for b, fns in known.items() if registry_store.is_active(b, live)}
+    if write_feed(site, recon_dir.parent / "docs"):
         written.append("../docs/feed.xml")
-    if write_site_functions(registry, recon_dir.parent / "docs", places):
+    if write_site_functions(site, recon_dir.parent / "docs", places):
         written.append("../docs/functions.json")
-    if write_sitemap(registry, recon_dir.parent / "docs"):
+    if write_sitemap(site, recon_dir.parent / "docs"):
         written.append("../docs/sitemap.xml")
-    if write_site_map(registry, recon_dir.parent / "docs", known):
+    if write_site_map(site, recon_dir.parent / "docs", site_known,
+                      {b for b in MAP_BINS if registry_store.is_active(b, live)}):
         written.append("../docs/map.json")
     if write_badge(recon_dir.parent / "docs"):
         written.append("../docs/badge.svg")
@@ -922,7 +978,8 @@ def write_outputs(registry: dict, recon_dir: Path, queue: Optional[list] = None,
 if __name__ == "__main__":
     import json
     root = Path(__file__).resolve().parents[2]           # the project folder
-    reg = json.loads((root / "reports" / "verified_registry.json").read_text(encoding="utf-8"))
+    import registry_store as RS
+    reg = RS.read()
     qfile = root / "reports" / "full_remaining_queue.json"          # every function; built from your game files
     queue = json.loads(qfile.read_text(encoding="utf-8")) if qfile.exists() else None
     for p in write_outputs(reg, root / "reconstructed_src", queue=queue):
