@@ -1632,6 +1632,9 @@ def authenticate(
             _FAILS.pop(user.lower(), None)
             return True, "OK"
         if not allow_register:
+            # Unknown handles cost a miss too: without this, handle-guessing
+            # on the token route (allow_register=False) is never throttled.
+            _FAILS[user.lower()] = fails + [time.time()]
             return False, "Unknown handle."
         if not _HANDLE_RE.match(user):
             return False, (
@@ -6438,6 +6441,26 @@ class Bridge:
 BRIDGE = Bridge()
 
 
+def _auth_rate_limited(handler) -> Optional[str]:
+    """One per-IP bucket shared by /api/login and /api/token, so password
+    guessing cannot double its budget by alternating the two routes. The
+    per-handle miss counter in authenticate() stays the strict control;
+    this is the coarse shared one. Never blocks on store trouble. Takes the
+    handler (not a method) so bare test doubles keep working."""
+    try:
+        peer = (handler.client_address[0] if handler.client_address else "").split("%")[
+            0
+        ]
+    except AttributeError:
+        peer = ""
+    try:
+        store = tool_store()
+        limit = int(store.get_limit("rate_auth_per_min", "30") or 30)
+    except Exception:  # noqa: BLE001 - the limiter never blocks sign-in
+        return None
+    return MAPI.check_rate(store, f"auth-login:{peer or 'unknown'}", limit)
+
+
 class Handler(BaseHTTPRequestHandler):
     server_version = "ScarfaceDecomp/2"
 
@@ -7535,6 +7558,62 @@ class Handler(BaseHTTPRequestHandler):
         return self._json({"ok": False, "error": "Not found."}, 404)
 
     def _auth(self, body) -> Optional[str]:
+        """Who is calling: a Bearer key or a handle+PIN (old clients).
+
+        A valid Authorization: Bearer sfd_... decides alone: the actor is the
+        token's owner from the store (SHA-256, expiry/revocation handled
+        there), never the body's "user". A body handle that names someone
+        else is refused outright, so a mixed request cannot misattribute
+        the claim, verify, submit or audit row. A PIN sent alongside a valid
+        key is ignored, not checked. A present but unknown token fails
+        closed (401) without consulting the PIN, so a bad key cannot
+        silently downgrade to another credential.
+        No token material reaches the logs (portal_log redacts Bearer
+        values either way). Only the handle is returned: the store role is
+        never consulted here, so a key cannot raise a role or grant admin;
+        maintainer-only routes keep their handle allowlist check.
+        Without a Bearer header the PIN flow below is unchanged.
+        """
+        try:
+            authz = self.headers.get("Authorization", "")
+        except AttributeError:
+            authz = ""
+        token = MAPI.bearer_token(authz or "")
+        if token:
+            try:
+                u = tool_store().get_user_by_token(STORE.sha256_hex(token.encode()))
+            except Exception:  # noqa: BLE001 - a broken store must not break PIN sign-in
+                log.exception("bearer lookup failed, trying PIN")
+                u = None
+                token_broken = True
+            else:
+                token_broken = False
+            if not token_broken:
+                if not u:
+                    log.warning("bearer auth failed: bad token")
+                    self._json({"ok": False, "error": "Bad token."}, 401)
+                    return None
+                handle = str(u.get("handle") or "")
+                claimed = (
+                    str((body.get("user") or "")).strip()
+                    if isinstance(body, dict)
+                    else ""
+                )
+                if claimed and claimed.lower() != handle.lower():
+                    log.warning(
+                        "bearer auth refused: body handle %r != token owner",
+                        claimed,
+                        extra={"user": handle[:64]},
+                    )
+                    self._json(
+                        {
+                            "ok": False,
+                            "error": "Handle does not match the Bearer token.",
+                        },
+                        403,
+                    )
+                    return None
+                return handle
         ok, msg = authenticate(body.get("user", ""), body.get("pin", ""))
         if not ok:
             log.warning(
@@ -7982,6 +8061,9 @@ class Handler(BaseHTTPRequestHandler):
         return self._json(start_ps2_easy_pass(user))
 
     def post_login(self, body):
+        limited = _auth_rate_limited(self)
+        if limited:
+            return self._json({"ok": False, "error": limited}, 429)
         user = str(body.get("user", ""))
         ok, msg = authenticate(
             user, body.get("pin", ""), confirm_new=bool(body.get("confirm_new"))
@@ -8019,6 +8101,9 @@ class Handler(BaseHTTPRequestHandler):
         never changes the handle's role. The log carries only the key
         prefix, never the key.
         """
+        limited = _auth_rate_limited(self)
+        if limited:
+            return self._json({"ok": False, "error": limited}, 429)
         user = (body.get("user", "") or "").strip()
         ok, msg = authenticate(user, body.get("pin", ""), allow_register=False)
         if not ok:
@@ -8047,6 +8132,17 @@ class Handler(BaseHTTPRequestHandler):
             raw[:8],
             extra={"user": user[:64]},
         )
+        try:
+            # Every issued key leaves one audit row (who/when/label only:
+            # the key itself is never stored nor logged anywhere).
+            store.write(
+                lambda conn: conn.execute(
+                    "INSERT INTO audit(ts,user,action,detail) VALUES(?,?,?,?)",
+                    (MAPI.now_ts(), user, "mint_token", "portal page"),
+                )
+            )
+        except Exception:  # noqa: BLE001 - audit never breaks the mint
+            pass
         return self._json({"ok": True, "token": raw, "expires_at": expires_at})
 
     def post_client_log(self, body):

@@ -96,9 +96,11 @@ REDACT_RULES = [
     ),
     (re.compile(r"(Bearer\s+)[A-Za-z0-9\-._~+/=]{8,}"), r"\1[REDACTED]"),
     # JSON-ish secrets: "pin": "...", "password": "...", "token": "...", "claim_token": ...
+    # Bare "token" is covered too (a "token": "<raw key>" line must never reach the log);
+    # claim_token/auth_token stay first so they keep their full-name match.
     (
         re.compile(
-            r"(?i)(\"?(?:pin|password|passwd|secret|api[_-]?key|auth[_-]?token|claim_token|webhook)\"?\s*[:=]\s*['\"]?)[^'\",\s}]+(['\"]?)"
+            r"(?i)(\"?(?:pin|password|passwd|secret|api[_-]?key|auth[_-]?token|claim_token|token|webhook)\"?\s*[:=]\s*['\"]?)[^'\",\s}]+(['\"]?)"
         ),
         r"\1[REDACTED]\2",
     ),
