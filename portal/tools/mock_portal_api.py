@@ -14,6 +14,8 @@ decomp.me (POST /api/scratch, GET /scratch/<slug>/claim) so the decomp.me button
   * The fake AI returns MATCH_ALL code for functions whose symbol contains "Easy"; for the others it
     gives up (GIVE UP:) once it has made three tries.
   * Login accepts any handle; the first PIN used for a handle becomes its PIN.
+ * /api/token mints sfd_mock_* Bearer keys after a PIN check (GET /api/claims proves
+ * a key, like the portal's machine path).
 """
 
 from __future__ import annotations
@@ -68,6 +70,8 @@ def make_tasks(n=200):
 
 TASKS = make_tasks()
 USERS: dict = {}
+TOKENS: dict = {}
+TOKEN_SEQ = [0]
 AUDIT: list = []
 SOURCES = {"Original_Binary_Order_PC_1002.cpp": "// VERIFIED 1:1 MATCH\nvoid a() {}\n",
            "core/DriveThread.cpp": "// VERIFIED 1:1 MATCH\nvoid b() {}\n"}
@@ -381,6 +385,14 @@ class Handler(BaseHTTPRequestHandler):
                                    "maintainers": ["Founder"]})
             if u.path == "/api/import-status":
                 return self._json(IMPORT)
+            if u.path == "/api/claims":
+                # Read-only machine path: a valid Bearer key proves itself.
+                authz = self.headers.get("Authorization", "") or ""
+                if not authz:
+                    return self._json({"ok": False, "error": "Missing Bearer token."}, 401)
+                if not authz.startswith("Bearer ") or authz[7:].strip() not in TOKENS:
+                    return self._json({"ok": False, "error": "Bad token."}, 401)
+                return self._json({"ok": True, "claims": []})
             if u.path == "/api/game-files":
                 return self._json({"ok": True, "versions": GF_VERSIONS, "folder": "extracted/game_files",
                                    "free": 128 * 2**30, "summary": GF["summary"], "copy": GF["copy"],
@@ -584,6 +596,7 @@ class Handler(BaseHTTPRequestHandler):
                 CONFIG["legacy_claim"] = bool(body.get("legacy_claim"))
                 CONFIG["dme_browser_fail"] = bool(body.get("dme_browser_fail"))
                 SCRATCHES.clear()
+                TOKENS.clear()
             return self._json({"ok": True})
         if u.path == "/api/login" and CONFIG["no_login"]:
             self.send_error(404)          # like portal/decomp_portal_server.py today
@@ -593,9 +606,26 @@ class Handler(BaseHTTPRequestHandler):
                 user, pin = (body.get("user") or "").strip(), (body.get("pin") or "").strip()
                 if not user or not pin:
                     return self._json({"ok": False, "error": "Handle and PIN required."})
+                new = user not in USERS
                 if USERS.setdefault(user, pin) != pin:
                     return self._json({"ok": False, "error": "Wrong PIN for this handle."})
-                return self._json({"ok": True})
+                return self._json({"ok": True, "message": "Registered" if new else "OK"})
+        if u.path == "/api/token" and CONFIG["no_login"]:
+            self.send_error(404)  # like portal/decomp_portal_server.py today
+            return
+        if u.path == "/api/token":
+            with LOCK:
+                user, pin = (body.get("user") or "").strip(), (body.get("pin") or "").strip()
+                if not user or not pin:
+                    return self._json({"ok": False, "error": "Handle and PIN required."}, 403)
+                if user not in USERS:
+                    return self._json({"ok": False, "error": "Unknown handle."}, 403)
+                if USERS.get(user) != pin:
+                    return self._json({"ok": False, "error": "Wrong PIN for this handle."}, 403)
+                TOKEN_SEQ[0] += 1
+                raw = f"sfd_mock_{TOKEN_SEQ[0]:06d}_{user}"
+                TOKENS[raw] = user
+                return self._json({"ok": True, "token": raw})
         if u.path == "/api/claim":
             with LOCK:
                 expire_claims()

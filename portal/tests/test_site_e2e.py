@@ -777,3 +777,26 @@ def test_the_join_page_says_the_three_ways_and_the_agent_sentence(site, browser)
     for script in ("portal/doctor.py", "portal/agent.py", "portal/scripts/submit_matches.py", "AGENTS.md",
                    "START_PORTAL.bat", "start_portal.sh"):
         assert (ROOT / script).is_file(), script
+
+
+def test_portal_login_is_key_first():
+    """portal/website_kit/index.html: the top bar logs in with an API key (Enter works, the key must
+    start with sfd_), Register opens the two-path dialog; the old handle/PIN top-bar forms, the Save-key
+    button and the portalctl hint are gone. Static check, no browser needed."""
+    page = (PORTAL / "website_kit" / "index.html").read_text(encoding="utf-8")
+    for gone in ("portalctl", "contrib-name", "contrib-pin", "auth-form-row", "contrib-label", "legacy-note",
+                 "api-key-get", "api-key-forget", "api-key-state", "token-modal-get", "token-modal-err",
+                 "token-once-value", "token-modal-start", "token-modal-show",
+                 "signInContributor", "signOutContributor", "saveApiKey", "clearApiKey",
+                 "openTokenModal", "closeTokenModal", "requestApiToken", "copyApiToken", "updateApiKeyUI",
+                 "Save key", "Sign in or sign up", "Take your API key"):
+        assert gone not in page, gone
+    for need in ("api-key-input", "api-key-login-btn", "register-open", "auth-key-err",
+                 "register-title", "reg-have-name", "reg-have-pin", "reg-new-name", "reg-new-pin",
+                 "reg-key-value", "reg-use-key", "reg-new-confirm",
+                 "apiKeyLogin", "openRegisterModal", "registerHave", "registerNew", "useRegKey",
+                 "keyProbe", "/api/claims", "sfd_"):
+        assert need in page, need
+    assert 'role="alert"' in page and 'aria-live' in page
+    assert 'autocomplete="username"' in page and 'autocomplete="current-password"' in page \
+        and 'autocomplete="new-password"' in page

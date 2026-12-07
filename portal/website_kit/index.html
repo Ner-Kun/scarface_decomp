@@ -210,7 +210,6 @@
     .status-nominal.neutral { color: var(--text-secondary); }
     .topbar-pill { border: 1px solid var(--border); padding: 6px 12px 4px; border-radius: 2px; font-size: 0.74rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
     .topbar-pill strong { color: var(--text); font-weight: 600; font-variant-numeric: tabular-nums; }
-    .contrib-label { font-size: 0.74rem; font-weight: 600; letter-spacing: 0.08em; color: var(--muted); text-transform: uppercase; }
     .auth-form { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
     .auth-signed { display: none; align-items: center; gap: 10px; font-size: 0.85rem; color: var(--muted); }
     .auth-signed strong { color: var(--text); }
@@ -316,9 +315,24 @@
     .w-handle { width: 160px; }
     .w-pin { width: 130px; }
     .w-key { width: 170px; }
-    .legacy-note { font-size: 0.74rem; font-weight: 600; letter-spacing: 0.04em; color: var(--gold); border: 1px solid rgba(217, 164, 65, 0.45); border-radius: 2px; padding: 5px 10px 3px; white-space: nowrap; }
-    .api-key-get { flex-basis: 100%; font-size: 0.78rem; color: var(--muted); }
-    #api-key-forget[hidden], #api-key-state[hidden] { display: none; }
+    .auth-key-label { font-size: 0.74rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+    .auth-err { flex-basis: 100%; font-size: 0.8rem; color: var(--error); }
+    .auth-err:not(:empty)::before { content: "⚠ "; }
+    .auth-err[hidden] { display: none; }
+    .auth-form .input-box[aria-invalid="true"] { border-color: var(--crimson); }
+    .auth-form .btn-sm, .auth-form .input-box { min-height: 32px; }
+    .btn-sm.register { background: var(--blood); border-color: var(--blood); color: #fff; }
+    .btn-sm.register:not(:disabled):hover { background: var(--blood-hover); border-color: var(--blood-hover); color: #fff; }
+    .reg-path { border: 1px solid var(--border); border-radius: 2px; padding: 12px 14px; margin-top: 12px; }
+    .reg-h { font-size: 0.88rem; font-weight: 600; color: var(--text); }
+    .reg-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 8px; }
+    .reg-field { display: flex; flex-direction: column; gap: 4px; flex: 1 1 150px; min-width: 0; }
+    .reg-field > label { font-size: 0.74rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+    .reg-field .input-box { width: 100%; min-height: 32px; }
+    .reg-row-btn { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
+    .reg-row-btn .btn { min-height: 32px; }
+    .reg-err { min-height: 1.2em; }
+    .reg-err:not(:empty) { margin-top: 10px; color: var(--error); }
     .token-modal-backdrop { position: fixed; inset: 0; z-index: 950; background: rgba(0, 0, 0, 0.72); display: flex; align-items: center; justify-content: center; padding: 20px; }
     .token-modal-backdrop[hidden] { display: none; }
     .token-modal { max-width: 520px; width: 100%; background: var(--bg-card); border: 1px solid var(--border-strong); border-left: 3px solid var(--blood); border-radius: 2px; padding: 22px 24px; }
@@ -328,8 +342,7 @@
     .token-once { background: var(--bg-input); border: 1px solid var(--border); border-radius: 2px; padding: 10px 12px; margin: 8px 0; }
     .token-once code { overflow-wrap: anywhere; word-break: break-all; }
     .token-warn { color: var(--gold); font-size: 0.86rem; }
-    #token-modal-err:not(:empty) { margin-top: 10px; color: var(--error); }
-    @media (max-width: 600px) { .w-handle, .w-pin, .w-key { width: 130px; } .topbar-pill.hide-sm { display: none; } .legacy-note { white-space: normal; } }
+    @media (max-width: 600px) { .w-handle, .w-pin, .w-key { width: 130px; } .topbar-pill.hide-sm { display: none; } }
 
     .btn {
       border: 1px solid #4A4A4A;
@@ -487,7 +500,7 @@
     .activity-head .right { display: flex; align-items: center; gap: 10px; }
     .activity-timer { font-family: var(--mono); color: var(--muted); font-weight: 400; }
     .spinner-ring { width: 13px; height: 13px; border: 2px solid rgba(234, 68, 77, 0.25); border-top-color: var(--crimson); border-radius: 50%; display: inline-block; animation: spinRing 0.75s linear infinite; vertical-align: middle; margin-right: 8px; }
-    @media (prefers-reduced-motion: reduce) { .spinner-ring { animation: none; } .progress-bar-inner, .activity-bar-fill, .feed-bar-fill { transition: none; } }
+    @media (prefers-reduced-motion: reduce) { .spinner-ring { animation: none; } .progress-bar-inner, .activity-bar-fill, .feed-bar-fill { transition: none; } .toast { transition: none; transform: none; } }
     .activity-bar-wrap { width: 100%; height: 4px; background: #1C1C1C; overflow: hidden; margin: 8px 0; }
     .activity-bar-fill { height: 100%; width: 20%; background: var(--blood); transition: width 0.25s ease; }
     .activity-log { font-family: var(--mono); font-size: 0.76rem; color: var(--text-secondary); max-height: 65px; overflow-y: auto; }
@@ -972,27 +985,17 @@
         </div>
 
         <div class="topbar-right">
-          <span class="contrib-label" id="contrib-label" title="First time? Type any name and a PIN, and it is created for you on this computer.">Sign in or sign up</span>
-          <form id="auth-form-row" class="auth-form" onsubmit="event.preventDefault(); signInContributor();">
-            <label class="sr-only" for="contrib-name">Handle</label>
-            <input id="contrib-name" type="text" class="input-box w-handle" placeholder="Your name" autocomplete="username" title="New here? Pick any name; it is created when you sign in." maxlength="64" />
-            <label class="sr-only" for="contrib-pin">Password or PIN</label>
-            <input id="contrib-pin" type="password" class="input-box w-pin" placeholder="PIN" autocomplete="current-password" title="New names need a PIN or password of at least 8 characters." maxlength="128" />
-            <button type="submit" class="btn-sm solid-gold">Sign in</button>
+          <form id="api-key-form" class="auth-form" onsubmit="event.preventDefault(); apiKeyLogin();">
+            <label class="auth-key-label" for="api-key-input">API key</label>
+            <input id="api-key-input" name="api-key" type="password" class="input-box w-key" placeholder="sfd_…" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-describedby="auth-key-err" maxlength="256" />
+            <button type="submit" class="btn-sm solid-gold" id="api-key-login-btn">Log in</button>
+            <button type="button" class="btn-sm register" id="register-open" onclick="openRegisterModal(this)">Register</button>
+            <span id="auth-key-err" class="auth-err" role="alert" hidden></span>
           </form>
           <div id="auth-signed-in-row" class="auth-signed">
             <span>Signed in as <strong id="auth-user-label"></strong></span>
-            <button type="button" class="btn-sm" onclick="signOutContributor()">Sign out</button>
+            <button type="button" class="btn-sm" onclick="apiKeyLogout()">Sign out</button>
           </div>
-          <span class="legacy-note" id="legacy-note" title="Name + PIN still works, but new setups and scripts sign in with an API key instead.">Name + PIN is the old way — new setups use an API key</span>
-          <form id="api-key-form" class="auth-form" onsubmit="event.preventDefault(); saveApiKey();">
-            <label class="sr-only" for="api-key-input">API key</label>
-            <input id="api-key-input" type="password" class="input-box w-key" placeholder="API key" autocomplete="off" spellcheck="false" title="Paste the key made for you on the portal machine. It stays in this tab only and is forgotten when the tab closes." maxlength="256" />
-            <button type="submit" class="btn-sm">Save key</button>
-            <button type="button" class="btn-sm" id="api-key-forget" onclick="clearApiKey()" hidden>Forget key</button>
-            <span id="api-key-state" class="status-pill" role="status" hidden>Key on</span>
-          </form>
-          <span class="api-key-get" id="api-key-get">Get a key on the portal machine: <code>portal\.venv\Scripts\python.exe portal\portalctl.py mk-token YOUR_NAME</code></span>
           <span id="auth-status-msg" class="auth-msg" role="status" aria-live="polite"></span>
         </div>
       </header>
@@ -2597,19 +2600,47 @@
   }
 
   /* ===================================================================
-   * Contributor session
+   * Sign-in: an API key first. The raw key lives in sessionStorage under
+   * 'scarface_api_token' (this tab only); the handle shown beside it is a
+   * display hint under 'scarface_api_handle'. A PIN session from the
+   * Register dialog keeps working underneath for the workbench mutations
+   * (claim/verify still check handle + PIN on the server).
    *  - handle: localStorage (convenience)
    *  - PIN: sessionStorage only (forgotten when the tab closes)
    * =================================================================== */
+  const keyAuth = { active: false, handle: '', key: '' };
+
+  function apiToken() {
+    try { return (window.sessionStorage && window.sessionStorage.getItem('scarface_api_token')) || ''; }
+    catch (e) { return ''; }
+  }
+
+  function keyHandle() {
+    try { return (window.sessionStorage && window.sessionStorage.getItem('scarface_api_handle')) || ''; }
+    catch (e) { return ''; }
+  }
+
+  function keyProbe(key) {
+    // A read-only machine path: GET /api/claims needs a valid Bearer key
+    // and changes nothing, so it proves the key without side effects.
+    return apiFetchJson(apiUrl('/api/claims'), { headers: { 'Authorization': 'Bearer ' + key } });
+  }
+
+  function keyDisplayName(handle, key) {
+    if (handle) return handle;
+    return 'key ' + String(key).slice(0, 12) + '…';
+  }
+
   function loadSession() {
     LS.del('sf_contrib_pin');           // migrate: older builds kept the PIN in localStorage
     LS.del('sf_contrib_signed_in');
     session.user = LS.get('sf_contrib_handle', '');
     session.pin = SS.get('sf_contrib_pin', '');
     session.signedIn = !!(session.user && session.pin && SS.get('sf_contrib_signed_in', '0') === '1');
-    $('contrib-name').value = session.user;
+    if (!session.user) session.user = keyHandle();
     updateAuthUI();
-    updateApiKeyUI();
+    const stored = apiToken();
+    if (stored) void restoreKeySession(stored);   // silent: a refused key just shows the form
   }
 
   function creds() { return { user: session.user, pin: session.pin }; }
@@ -2645,7 +2676,7 @@
       $('you-note').textContent = 'Four steps';
       body.innerHTML =
         '<ol class="you-steps">' +
-        '<li><strong>Sign in</strong> at the top right. Pick a name and a PIN: that is your account, made the first time you use it.</li>' +
+        '<li><strong>Log in</strong> at the top right with your API key. No key yet? Press <strong>Register</strong>.</li>' +
         '<li><strong>Start with a quick one.</strong> A small PC function, with C++ already written from its machine code for you to fix.' +
         ' <button type="button" class="btn-sm" onclick="startQuickOne()">Start with a quick one</button></li>' +
         '<li><strong>Read how it works</strong> when you want the whole picture. <button type="button" class="btn-sm" onclick="switchView(\'how\')">How it works</button></li>' +
@@ -2687,72 +2718,108 @@
     body.innerHTML = html;
   }
 
+  function setKeyErr(text) {
+    const err = $('auth-key-err');
+    err.textContent = text || '';
+    err.hidden = !text;
+    $('api-key-input').setAttribute('aria-invalid', text ? 'true' : 'false');
+  }
+
   function updateAuthUI() {
-    $('auth-form-row').style.display = session.signedIn ? 'none' : 'flex';
-    $('auth-signed-in-row').style.display = session.signedIn ? 'flex' : 'none';
-    $('contrib-label').hidden = session.signedIn;
-    $('auth-user-label').textContent = session.signedIn ? session.user : '';
+    const signed = session.signedIn || keyAuth.active;
+    $('api-key-form').style.display = signed ? 'none' : 'flex';
+    $('auth-signed-in-row').style.display = signed ? 'flex' : 'none';
+    $('auth-user-label').textContent = signed
+      ? (session.signedIn ? session.user : keyDisplayName(keyAuth.handle || session.user, keyAuth.key || apiToken()))
+      : '';
     updateSubmitUI();
     renderYouCard();
   }
 
-  async function signInContributor() {
-    const user = ($('contrib-name').value || '').trim();
-    const pin = ($('contrib-pin').value || '').trim();
-    if (!user || !pin) { setAuthMsg('Enter your name and a PIN. New names are created when you sign in.', 'err'); return; }
-    setAuthMsg('Signing in…', 'info');
+  async function restoreKeySession(stored) {
     try {
-      let data;
-      let serverChecked = true;
-      try {
-        data = await postJson(apiUrl('/api/login'), { user: user, pin: pin });
-        if (data && !data.ok && data.similar) {
-          // A new name one or two letters off someone's: most likely a typo.
-          if (window.confirm('Nobody is called "' + user + '" yet, but "' + data.similar + '" is.\n\n' +
-              'OK: sign in as ' + data.similar + '\nCancel: start the new name "' + user + '"')) {
-            $('contrib-name').value = data.similar;
-            return signInContributor();
-          }
-          data = await postJson(apiUrl('/api/login'), { user: user, pin: pin, confirm_new: true });
-        }
-      } catch (e) {
-        if (e.status !== 404) throw e;
-        // Older servers have no /api/login; they check the handle + PIN on every claim/verify/cancel instead.
-        data = { ok: true };
-        serverChecked = false;
-      }
-      if (!data.ok) { setAuthMsg(data.error || 'Sign-in failed.', 'err'); return; }
-      session.user = user;
-      session.pin = pin;
-      session.signedIn = true;
-      LS.set('sf_contrib_handle', user);
-      SS.set('sf_contrib_pin', pin);
-      SS.set('sf_contrib_signed_in', '1');
-      $('contrib-pin').value = '';
-      setAuthMsg(serverChecked ? '' : 'PIN is checked when you claim.', serverChecked ? '' : 'info');
-      if (data.message === 'Registered') {
-        toast('Welcome, ' + user + '! Your name is set up on this computer. Use the same name and PIN next time.', 'ok');
-      }
-      updateAuthUI();
-      syncWorkflowButtons();
-      renderQueueList();
-      openTokenModal();
-    } catch (e) {
-      setAuthMsg('Error: ' + e.message, 'err');
-    }
+      const data = await keyProbe(stored);
+      if (!data || !data.ok) return;    // a dead key: stay on the form, no noise
+    } catch (e) { return; }
+    keyAuth.active = true;
+    keyAuth.key = stored;
+    keyAuth.handle = keyHandle() || session.user || '';
+    if (!session.user && keyAuth.handle) session.user = keyAuth.handle;
+    setKeyErr('');
+    updateAuthUI();
   }
 
-  function signOutContributor() {
+  async function apiKeyLogin(keyOverride) {
+    const box = $('api-key-input');
+    const key = String(keyOverride !== undefined ? keyOverride : box.value || '').trim();
+    if (!key) { setKeyErr('Paste your API key first.'); box.focus(); return false; }
+    if (!key.startsWith('sfd_')) {
+      setKeyErr('The key must start with sfd_ — it is the value the Register dialog showed once.');
+      box.focus();
+      return false;
+    }
+    setKeyErr('');
+    setAuthMsg('Checking the key…', 'info');
+    try {
+      const data = await keyProbe(key);
+      if (!data || !data.ok) throw new Error((data && data.error) || 'The portal refused this key.');
+    } catch (e) {
+      setAuthMsg('That key was refused' + (e && e.message ? ': ' + e.message : '.') + ' Register again for a new one.', 'err');
+      try { window.sessionStorage.removeItem('scarface_api_token'); } catch (x) { /* gone either way */ }
+      keyAuth.active = false;
+      keyAuth.key = '';
+      updateAuthUI();
+      return false;
+    }
+    keyAuth.handle = keyHandle() || session.user || '';
+    try {
+      window.sessionStorage.setItem('scarface_api_token', key);
+      if (keyAuth.handle) window.sessionStorage.setItem('scarface_api_handle', keyAuth.handle);
+    } catch (e) { setAuthMsg('This browser would not keep the key — it works until you reload.', 'info'); }
+    keyAuth.active = true;
+    keyAuth.key = key;
+    if (!session.user && keyAuth.handle) session.user = keyAuth.handle;
+    box.value = '';
+    setAuthMsg('', '');
+    updateAuthUI();
+    syncWorkflowButtons();
+    renderQueueList();
+    toast('Logged in' + (keyAuth.handle ? ' as ' + keyAuth.handle : '') + '.', 'ok');
+    return true;
+  }
+
+  function apiKeyLogout() {
     if (isBusy) { toast('Stop the current run before signing out.', 'warn'); return; }
+    try { window.sessionStorage.removeItem('scarface_api_token'); } catch (e) { /* gone either way */ }
+    try { window.sessionStorage.removeItem('scarface_api_handle'); } catch (e) { /* gone either way */ }
+    keyAuth.active = false;
+    keyAuth.key = '';
+    keyAuth.handle = '';
     session.pin = '';
     session.signedIn = false;
     myClaims.clear();
     SS.del('sf_contrib_pin');
     SS.del('sf_contrib_signed_in');
+    setKeyErr('');
+    setAuthMsg('', '');
     updateAuthUI();
     syncWorkflowButtons();
     renderQueueList();
-    $('contrib-pin').focus();
+    toast('Signed out. The key is forgotten in this tab.', 'info');
+    $('api-key-input').focus();
+  }
+
+  function establishPinSession(user, pin, message) {
+    session.user = user;
+    session.pin = pin;
+    session.signedIn = true;
+    LS.set('sf_contrib_handle', user);
+    SS.set('sf_contrib_pin', pin);
+    SS.set('sf_contrib_signed_in', '1');
+    if (message === 'Registered') toast('Welcome, ' + user + '! Your name is set up on this computer.', 'ok');
+    updateAuthUI();
+    syncWorkflowButtons();
+    renderQueueList();
   }
 
   function signOutAfterAuthError(msg) {
@@ -2766,88 +2833,183 @@
   }
 
   /* ===================================================================
-   * API key: the new sign-in. The raw key lives in sessionStorage under
-   * 'scarface_api_token' (this tab only); apiFetch sends it as the request
-   * header, and it wins over any caller-supplied Authorization there.
+   * Register dialog: two paths to an API key, then the key shown once.
+   * "Already registered" mints through POST /api/token after a PIN check;
+   * "New here" registers through POST /api/login (with the existing
+   * similar/confirm_new handling) and then mints the same way.
    * =================================================================== */
-  function apiToken() {
-    try { return (window.sessionStorage && window.sessionStorage.getItem('scarface_api_token')) || ''; }
-    catch (e) { return ''; }
+  let regOpener = null;
+
+  function setRegErr(id, text) {
+    const p = $(id);
+    if (p) p.textContent = text || '';
   }
 
-  function updateApiKeyUI() {
-    const has = !!apiToken();
-    $('api-key-forget').hidden = !has;
-    $('api-key-state').hidden = !has;
-    const box = $('api-key-input');
-    if (has && document.activeElement !== box) box.value = '';
-    box.placeholder = has ? 'Key saved — paste a new one to replace' : 'API key';
-    $('api-key-state').title = 'Saved in this tab only.'
-      + (IS_LOCAL ? '' : ' Sent with every portal request.');
+  function regNetErr(e) {
+    return (e && e.status === 404)
+      ? 'This portal is too old to sign in \u2014 update it first.'
+      : 'Error: ' + ((e && e.message) || e);
   }
 
-  function saveApiKey() {
-    const v = ($('api-key-input').value || '').trim();
-    if (!v) { toast('Paste a key first.', 'warn'); $('api-key-input').focus(); return; }
-    try { window.sessionStorage.setItem('scarface_api_token', v); }
-    catch (e) { toast('This browser blocked saving the key.', 'err'); return; }
-    updateApiKeyUI();
-    toast('API key saved for this tab.', 'ok');
-  }
-
-  function clearApiKey() {
-    try { window.sessionStorage.removeItem('scarface_api_token'); } catch (e) { /* gone either way */ }
-    updateApiKeyUI();
-    toast('API key forgotten.', 'info');
-  }
-
-  function openTokenModal() {
-    if (apiToken()) return;               // already has a key — don't nag
+  function openRegisterModal(opener) {
+    regOpener = opener || document.activeElement;
+    $('register-paths').hidden = false;
+    $('register-key').hidden = true;
+    $('reg-key-value').textContent = '';
+    setRegErr('reg-have-err', '');
+    setRegErr('reg-new-err', '');
+    $('reg-new-confirm').hidden = true;
     $('token-modal').hidden = false;
-    $('token-modal-start').hidden = false;
-    $('token-modal-show').hidden = true;
-    $('token-once-value').textContent = '';
-    $('token-modal-err').textContent = '';
-  }
-
-  function closeTokenModal() {
-    $('token-once-value').textContent = '';   // shown once: never keep it in the page
-    $('token-modal').hidden = true;
-  }
-
-  async function requestApiToken() {
-    const btn = $('token-modal-get');
-    btn.disabled = true;
-    $('token-modal-err').textContent = 'Making your key…';
-    try {
-      const data = await postJson(apiUrl('/api/token'), creds());
-      if (!data.ok) { $('token-modal-err').textContent = data.error || 'The portal refused.'; return; }
-      try { window.sessionStorage.setItem('scarface_api_token', data.token); }
-      catch (e) { $('token-modal-err').textContent = 'The key is made but this browser would not keep it — copy it now.'; }
-      $('token-once-value').textContent = data.token;
-      $('token-modal-start').hidden = true;
-      $('token-modal-show').hidden = false;
-      updateApiKeyUI();
-      toast('API key ready — copy it now.', 'ok');
-    } catch (e) {
-      $('token-modal-err').textContent = (e && e.status === 404)
-        ? 'This portal is older and does not make keys — update it first.'
-        : 'Error: ' + ((e && e.message) || e);
-    } finally {
-      btn.disabled = false;
+    const known = LS.get('sf_contrib_handle', '') || session.user || keyHandle();
+    if (known) {
+      if (!$('reg-have-name').value) $('reg-have-name').value = known;
+      if (!$('reg-new-name').value) $('reg-new-name').value = known;
     }
+    const first = $('reg-have-name').value ? $('reg-have-pin') : $('reg-have-name');
+    setTimeout(() => { try { first.focus(); } catch (e) { /* focus is a bonus */ } }, 0);
   }
 
-  function copyApiToken() {
-    copyText($('token-once-value').textContent, 'API key copied. Keep it somewhere safe.');
+  function closeRegisterModal() {
+    $('reg-key-value').textContent = '';   // shown once: never keep it in the page
+    $('token-modal').hidden = true;
+    if (regOpener && regOpener.focus) { try { regOpener.focus(); } catch (e) { /* back to the page */ } }
+    regOpener = null;
+  }
+
+  function regTrapKeys(e) {
+    if (!$('token-modal') || $('token-modal').hidden) return;
+    if (e.key === 'Escape') { e.preventDefault(); closeRegisterModal(); return; }
+    if (e.key !== 'Tab') return;
+    const box = $('token-modal').querySelector('.token-modal');
+    if (!box) return;
+    const items = Array.from(box.querySelectorAll('button, input')).filter(
+      (n) => !n.disabled && n.getClientRects().length > 0);
+    if (!items.length) return;
+    const first = items[0], last = items[items.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  }
+  document.addEventListener('keydown', regTrapKeys);
+
+  async function mintRegKey(user, pin, errId) {
+    setRegErr(errId, 'Making your key…');
+    let data;
+    try {
+      data = await postJson(apiUrl('/api/token'), { user: user, pin: pin });
+    } catch (e) {
+      setRegErr(errId, (e && e.status === 404)
+        ? 'This portal is older and does not make keys — update it first.'
+        : 'Error: ' + ((e && e.message) || e));
+      return;
+    }
+    if (!data.ok) { setRegErr(errId, data.error || 'The portal refused.'); return; }
+    setRegErr(errId, '');
+    $('reg-key-value').textContent = data.token;
+    $('register-paths').hidden = true;
+    $('register-key').hidden = false;
+    $('reg-use-key').focus();
+  }
+
+  async function registerHave() {
+    const user = ($('reg-have-name').value || '').trim();
+    const pin = ($('reg-have-pin').value || '').trim();
+    if (!user || !pin) { setRegErr('reg-have-err', 'Enter your handle and PIN.'); return; }
+    setRegErr('reg-have-err', 'Checking…');
+    let data;
+    try {
+      data = await postJson(apiUrl('/api/login'), { user: user, pin: pin });
+    } catch (e) { setRegErr('reg-have-err', regNetErr(e)); return; }
+    if (!data.ok) {
+      setRegErr('reg-have-err', (data.error || 'Sign-in failed.')
+        + (data.similar ? ' If that is not you, use “New here” below.' : ''));
+      return;
+    }
+    if (data.message === 'Registered') {
+      // This path must not create a name: a typo belongs to "New here".
+      setRegErr('reg-have-err', 'Nobody is called "' + user + '" yet — use “New here” below to start that name.');
+      return;
+    }
+    establishPinSession(user, pin, data.message);
+    await mintRegKey(user, pin, 'reg-have-err');
+  }
+
+  async function registerNew() {
+    const user = ($('reg-new-name').value || '').trim();
+    const pin = ($('reg-new-pin').value || '').trim();
+    if (!user) { setRegErr('reg-new-err', 'Pick a name.'); $('reg-new-name').focus(); return; }
+    if (pin.length < 8) { setRegErr('reg-new-err', 'New names need a PIN or password of at least 8 characters.'); $('reg-new-pin').focus(); return; }
+    setRegErr('reg-new-err', 'Creating…');
+    $('reg-new-confirm').hidden = true;
+    let data;
+    try {
+      data = await postJson(apiUrl('/api/login'), { user: user, pin: pin });
+    } catch (e) { setRegErr('reg-new-err', regNetErr(e)); return; }
+    if (!data.ok && data.similar) {
+      // A name one or two letters off someone's: most likely a typo.
+      setRegErr('reg-new-err', data.error);
+      const c = $('reg-new-confirm');
+      $('reg-new-confirm-text').textContent = '“' + data.similar + '” is already taken.';
+      $('reg-new-as-similar').textContent = 'Sign in as ' + data.similar;
+      c.dataset.user = user;
+      c.dataset.pin = pin;
+      c.dataset.similar = data.similar;
+      c.hidden = false;
+      $('reg-new-as-similar').focus();
+      return;
+    }
+    if (!data.ok) { setRegErr('reg-new-err', data.error || 'Sign-in failed.'); return; }
+    establishPinSession(user, pin, data.message);
+    await mintRegKey(user, pin, 'reg-new-err');
+  }
+
+  async function registerNewUseSimilar() {
+    const c = $('reg-new-confirm');
+    const user = c.dataset.similar || '';
+    const pin = c.dataset.pin || '';
+    setRegErr('reg-new-err', 'Checking…');
+    let data;
+    try {
+      data = await postJson(apiUrl('/api/login'), { user: user, pin: pin });
+    } catch (e) { setRegErr('reg-new-err', regNetErr(e)); return; }
+    if (!data.ok) { setRegErr('reg-new-err', data.error || 'Sign-in failed.'); return; }
+    c.hidden = true;
+    establishPinSession(user, pin, data.message);
+    await mintRegKey(user, pin, 'reg-new-err');
+  }
+
+  async function registerNewForce() {
+    const c = $('reg-new-confirm');
+    const user = c.dataset.user || '';
+    const pin = c.dataset.pin || '';
+    setRegErr('reg-new-err', 'Creating…');
+    let data;
+    try {
+      data = await postJson(apiUrl('/api/login'), { user: user, pin: pin, confirm_new: true });
+    } catch (e) { setRegErr('reg-new-err', regNetErr(e)); return; }
+    if (!data.ok) { setRegErr('reg-new-err', data.error || 'Sign-in failed.'); return; }
+    c.hidden = true;
+    establishPinSession(user, pin, data.message);
+    await mintRegKey(user, pin, 'reg-new-err');
+  }
+
+  function copyRegKey() {
+    copyText($('reg-key-value').textContent, 'API key copied. Keep it somewhere safe.');
+  }
+
+  async function useRegKey() {
+    const key = $('reg-key-value').textContent || '';
+    if (!key) return;
+    try { window.sessionStorage.setItem('scarface_api_handle', session.user || ''); } catch (e) { /* a hint only */ }
+    $('api-key-input').value = key;
+    closeRegisterModal();
+    await apiKeyLogin(key);
   }
 
   function requireSignIn(actionLabel) {
-    if (session.signedIn) return true;
-    setStatus('Sign in (top right) to ' + actionLabel + '.', 'warn');
-    setAuthMsg('Sign in to continue.', 'info');
-    const nameBox = $('contrib-name');
-    (nameBox.value ? $('contrib-pin') : nameBox).focus();
+    if (session.signedIn || keyAuth.active) return true;
+    setStatus('Log in (top right) to ' + actionLabel + '.', 'warn');
+    setAuthMsg('Log in to continue.', 'info');
+    $('api-key-input').focus();
     return false;
   }
 
@@ -6650,7 +6812,7 @@
   async function saveWhat() {
     const t = currentTask;
     if (!t) return;
-    if (!session.user) { setStatus('Sign in to describe a function.', 'err'); return; }
+    if (!session.user) { setStatus('Log in to describe a function.', 'err'); return; }
     try {
       const d = await postJson(apiUrl('/api/describe'), Object.assign({ id: t.id, what: $('wb-what').value }, creds()));
       if (!d.ok) throw new Error(d.error || 'not saved');
@@ -6724,10 +6886,10 @@
   async function submitWork() {
     const btn = $('btn-git-sync');
     if (btn.disabled) return;
-    if (!session.signedIn) {
-      toast('Sign in first (top right), then press Submit your work.', 'warn');
-      setAuthMsg('Sign in to continue.', 'info');
-      $('contrib-name').focus();
+    if (!session.signedIn && !keyAuth.active) {
+      toast('Log in first (top right), then press Submit your work.', 'warn');
+      setAuthMsg('Log in to continue.', 'info');
+      $('api-key-input').focus();
       return;
     }
     const maint = isMaintainer();
@@ -7302,24 +7464,66 @@
     <canvas id="viewer-canvas" tabindex="0" aria-label="3D view of the model"></canvas>
   </div>
   <div id="token-modal" class="token-modal-backdrop" hidden>
-    <div class="token-modal" role="dialog" aria-modal="true" aria-labelledby="token-modal-title">
-      <h2 id="token-modal-title" class="card-title lg">Take your API key</h2>
-      <p class="token-modal-lede">Name + PIN is the old sign-in. This key is the new one — scripts and new setups use it instead.</p>
-      <div id="token-modal-start">
-        <div class="token-modal-actions">
-          <button type="button" class="btn primary" id="token-modal-get" onclick="requestApiToken()">Get API key</button>
-          <button type="button" class="btn" onclick="closeTokenModal()">Later</button>
-        </div>
-        <p class="hint-small" id="token-modal-err" role="alert"></p>
+    <div class="token-modal" role="dialog" aria-modal="true" aria-labelledby="register-title">
+      <h2 id="register-title" class="card-title lg">Register</h2>
+      <p class="token-modal-lede">Two ways to your API key. The key is shown once — copy it and keep it somewhere safe.</p>
+      <div id="register-paths">
+        <section class="reg-path" aria-labelledby="reg-have-title">
+          <h3 id="reg-have-title" class="reg-h">Already registered</h3>
+          <p class="hint-small">Signed in on this computer before: the same name and PIN gives a new key.</p>
+          <div class="reg-row">
+            <div class="reg-field">
+              <label for="reg-have-name">Handle</label>
+              <input id="reg-have-name" name="handle" type="text" class="input-box" placeholder="Your name" autocomplete="username" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="64" />
+            </div>
+            <div class="reg-field">
+              <label for="reg-have-pin">PIN</label>
+              <input id="reg-have-pin" name="pin" type="password" class="input-box" placeholder="PIN" autocomplete="current-password" maxlength="128" />
+            </div>
+          </div>
+          <div class="reg-row-btn">
+            <button type="button" class="btn primary" id="reg-have-go" onclick="registerHave()">Get key</button>
+          </div>
+          <p class="hint-small reg-err" id="reg-have-err" role="alert"></p>
+        </section>
+        <section class="reg-path" aria-labelledby="reg-new-title">
+          <h3 id="reg-new-title" class="reg-h">New here</h3>
+          <p class="hint-small">Pick a name and a PIN of at least 8 characters. That is your account, made on this computer the first time you use it.</p>
+          <div class="reg-row">
+            <div class="reg-field">
+              <label for="reg-new-name">Handle</label>
+              <input id="reg-new-name" name="new-handle" type="text" class="input-box" placeholder="Pick a name" autocomplete="username" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="64" />
+            </div>
+            <div class="reg-field">
+              <label for="reg-new-pin">PIN</label>
+              <input id="reg-new-pin" name="new-pin" type="password" class="input-box" placeholder="At least 8 characters" autocomplete="new-password" maxlength="128" />
+            </div>
+          </div>
+          <div class="reg-row-btn">
+            <button type="button" class="btn primary" id="reg-new-go" onclick="registerNew()">Create and get key</button>
+          </div>
+          <p class="hint-small reg-err" id="reg-new-err" role="alert"></p>
+          <div id="reg-new-confirm" hidden>
+            <p class="hint-small" id="reg-new-confirm-text"></p>
+            <div class="reg-row-btn">
+              <button type="button" class="btn" id="reg-new-as-similar" onclick="registerNewUseSimilar()">Sign in</button>
+              <button type="button" class="btn" id="reg-new-force" onclick="registerNewForce()">Start this name anyway</button>
+            </div>
+          </div>
+        </section>
       </div>
-      <div id="token-modal-show" hidden>
+      <div id="register-key" hidden>
         <p class="hint-small">Copy it now — the portal never shows it again.</p>
-        <p class="token-once"><code id="token-once-value"></code></p>
+        <p class="token-once"><code id="reg-key-value"></code></p>
         <div class="token-modal-actions">
-          <button type="button" class="btn primary" onclick="copyApiToken()">Copy</button>
-          <button type="button" class="btn" onclick="closeTokenModal()">Done</button>
+          <button type="button" class="btn" onclick="copyRegKey()">Copy</button>
+          <button type="button" class="btn primary" id="reg-use-key" onclick="useRegKey()">Use this key</button>
+          <button type="button" class="btn" onclick="closeRegisterModal()">Done</button>
         </div>
         <p class="token-warn">Lost it? It's gone — get a new one the same way.</p>
+      </div>
+      <div class="token-modal-actions">
+        <button type="button" class="btn" id="reg-close" onclick="closeRegisterModal()">Close</button>
       </div>
     </div>
   </div>

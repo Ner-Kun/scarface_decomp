@@ -711,21 +711,23 @@ def test_page_against_real_server(portal):
         pg.goto(portal["base"] + "/#workbench")
         n = f"{get(portal, '/api/state')['progress']['matched_functions']:,}"
         # (the real server's content policy forbids evaluating strings, so wait on the elements themselves)
-        # The pill reads "{n} / {total} (...)" on the old banner and "PC ...% by size · {n} functions in all"
-        # on the protection-removed banner (website_kit/index.html, the other agent's call): either proves
-        # the count renders.
+        # The pill reads "PC ...% by size · {n} functions in all": the count renders.
         sync_api.expect(pg.locator("#top-verified-value")).to_contain_text(
             re.compile(re.escape(n)), timeout=30000
         )
         sync_api.expect(pg.locator("#live-by-binary")).to_contain_text("Xbox")
         # The page can't be typed into until it has finished starting: a name filled in before that is lost.
         pg.wait_for_selector(".app-shell:not([inert])", timeout=60000)
-        pg.fill("#contrib-name", ALICE["user"])
-        pg.fill("#contrib-pin", ALICE["pin"])
-        with pg.expect_response("**/api/login", timeout=60000) as info:
-            pg.click("#auth-form-row button[type=submit]")
+        pg.click("#register-open")
+        pg.fill("#reg-new-name", ALICE["user"])
+        pg.fill("#reg-new-pin", ALICE["pin"])
+        with pg.expect_response("**/api/token", timeout=60000) as info:
+            pg.click("#reg-new-go")
         assert info.value.ok
+        pg.wait_for_selector("#register-key", state="visible")
+        pg.click("#reg-use-key")
         pg.wait_for_selector("#auth-signed-in-row", state="visible")
+        assert "Alice" in pg.text_content("#auth-user-label")
         pg.wait_for_selector(".queue-item")
         assert not errors, errors
         b.close()
