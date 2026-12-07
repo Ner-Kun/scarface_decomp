@@ -3,7 +3,8 @@
 Thanks for helping. This is a community project and every contribution counts, whether it is one
 5-byte function, a better name or a page of notes. The goal is C++ that compiles to the game's exact
 machine code, so the one thing that matters is the compiler's verdict. New here? Follow the
-[quick start](../README.md#quick-start-no-experience-needed) first, and ask anything in #help on
+[quick start](../README.md#quick-start-no-experience-needed) first, keep [GLOSSARY.md](GLOSSARY.md) open for
+the words this project uses, and ask anything in #help on
 [Discord](https://discord.gg/azvrtGBvau).
 
 By contributing you agree to license your work under the [GPL-3.0-or-later](../LICENSE) (see

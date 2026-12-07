@@ -59,7 +59,7 @@ claimed function and why it does or does not count.
 This is a community project and every bit of help counts, from your first 5-byte function to
 naming classes and documenting the engine. You don't need to be an expert: the portal hands you one
 function at a time, shows the original bytes and disassembly, and tells you exactly how close your
-C++ is. See [CONTRIBUTING.md](docs/CONTRIBUTING.md) to get started. What still needs doing, one job at a time: [HELP_WANTED.md](docs/HELP_WANTED.md).
+C++ is. See [CONTRIBUTING.md](docs/CONTRIBUTING.md) to get started, and [GLOSSARY.md](docs/GLOSSARY.md) for what the words mean. What still needs doing, one job at a time: [HELP_WANTED.md](docs/HELP_WANTED.md).
 Working with a coding agent (Claude Code, Codex, Cursor and the like)? Tell it: *read
 [AGENTS.md](AGENTS.md) in this repository and follow it*. It works from the command line with
 `portal/agent.py`, under the same rules as the portal.
