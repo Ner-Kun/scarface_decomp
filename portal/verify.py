@@ -49,10 +49,26 @@ def status() -> int:
     by_bin = Counter("ps2" if PO.is_ps2(e["bin"]) else e["bin"] for e in entries.values())
     retail = by_bin.get("pc", 0) + by_bin.get("xb", 0)
     total = remaining + retail
+    archived = RS.archived_groups(REGISTRY)
     print("=" * 72)
     print(" SCARFACE: THE WORLD IS YOURS — MATCHING DECOMP STATUS")
     print("=" * 72)
     print(f" Compiler           : {reg.get('compiler', 'unknown')}")
+    if archived:                                  # the PC game only, for now; the others are said apart
+        pc_done = by_bin.get("pc", 0)
+        pc_left = sum(1 for t in open_tasks if t.get("bin") == "pc")
+        print(f" PC (the project)   : {pc_done:,} verified, {pc_left:,} in the work queue"
+              + (f" ({pc_done / (pc_done + pc_left) * 100:.2f}%)" if pc_left else ""))
+        print(f" PC verified bytes  : {sum(int(e.get('size', 0)) for e in entries.values() if e['bin'] == 'pc'):,}")
+        label = {"xb": "Xbox", "proto": "Xbox prototype", "ps2": "PS2"}
+        print(" Archived           : " + ", ".join(f"{label[g]} {by_bin.get(g, 0):,}" for g in ("xb", "proto", "ps2")
+                                                   if g in archived) + " (reports/archive/, not worked on for now)")
+        print("-" * 72)
+        board = Counter((e.get("verified_by") or "Imported (unattributed)") for e in entries.values() if e["bin"] == "pc")
+        for i, (u, n) in enumerate(board.most_common(10), 1):
+            print(f"   #{i:<2} {u:<34} {n:,}")
+        print("=" * 72)
+        return 0
     print(f" Verified functions : {retail:,}  (PC {by_bin.get('pc', 0):,}, Xbox {by_bin.get('xb', 0):,})")
     print(f" Work queue         : {remaining:,} functions")
     if total:
