@@ -1591,9 +1591,14 @@ def submission_task(t: dict, body: dict) -> Tuple[dict, str]:
     """The task as one submission asks to check it: a "match" picks the compiled function by part of its
     symbol (a template instantiation or a compiler helper, which the file's own name cannot pick), and
     "flags" drops some of the task's flags or adds /arch:SSE (a unit built without /EHsc, say). Anything
-    else is refused, so a submission can't hand the compiler options of its own. (task, error)."""
+    else is refused, so a submission can't hand the compiler options of its own. (task, error).
+    A body without either takes them from the code's own '// verify: ... --match ... --flags ...' line, so
+    a file that says which function it is checks the same from the Verify button as from the command line."""
     match = body.get("match")
     flags = body.get("flags")
+    if not match and not flags:
+        line = MV.verify_line_options(str(body.get("cpp_code") or ""))
+        match, flags = line.get("match"), line.get("flags")
     if not match and not flags:
         return t, ""
     t2 = dict(t)

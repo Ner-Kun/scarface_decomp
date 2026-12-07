@@ -567,6 +567,20 @@ def test_a_submission_can_pick_its_function_and_drop_flags(S):
     assert S.submission_task(t, {"match": "x" * 401})[1] and not S.submission_task(t, {"match": "x" * 400})[1]
 
 
+def test_the_verify_line_in_the_code_picks_the_function_from_the_verify_button(S):
+    """The Verify button sends only the code: a template instantiation says in its '// verify:' line which
+    compiled function is the target, and that line counts as if the match had been sent with it."""
+    t = {"flags": "/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4", "match_substr": "sub_00436E80"}
+    code = ("// bin: pc\n// va: 0x00436E80\n"
+            "// verify: python portal/verify.py x.cpp --va 0x00436E80 --bin pc --match '?$_Sort@'\n#include <algorithm>\n")
+    t2, bad = S.submission_task(t, {"cpp_code": code})
+    assert not bad and t2["match_substr"] == "?$_Sort@" and t2["flags"] == t["flags"]
+    # what the request sends wins over the line; a line asking for flags of its own is refused as before
+    assert S.submission_task(t, {"cpp_code": code, "match": "?$_Rotate@"})[0]["match_substr"] == "?$_Rotate@"
+    assert S.submission_task(t, {"cpp_code": code.replace("--match", "--flags '/FI evil.h' --match")})[1]
+    assert S.submission_task(t, {"cpp_code": "void f() {}\n"}) == (t, "")
+
+
 def test_cmov_and_fcomi_also_mean_arch_sse():
     """The 2003 compiler writes conditional moves and fcomi-style compares only under /arch:SSE."""
     sys.path.insert(0, str(conftest.PORTAL / "tools"))
