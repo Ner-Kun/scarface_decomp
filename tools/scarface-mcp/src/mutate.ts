@@ -108,10 +108,39 @@ export interface MutationResult {
 
 // The PIN lives only in the SCARFACE_PIN env var: outbox payloads never
 // store it, it is attached at send time for portal paths that need auth.
-function withPin(
+// SCARFACE_API_KEY (Bearer) has priority when set: every POST then carries
+// `Authorization: Bearer <key>` and bodies carry no user/pin at all —
+// the portal derives the actor from the token. The key itself never lands
+// in the outbox, in logs, or in error text; only the fact "Bearer set/absent".
+export function bearerKey(): string {
+	return (process.env.SCARFACE_API_KEY ?? "").trim();
+}
+
+export function authHeaders(): Record<string, string> {
+	const key = bearerKey();
+	return key ? { Authorization: `Bearer ${key}` } : {};
+}
+
+function authFacts(): string {
+	return `Bearer ${bearerKey() ? "set" : "absent"}`;
+}
+
+function withAuth(
 	path: string,
 	body: Record<string, unknown>,
 ): Record<string, unknown> {
+	if (bearerKey()) {
+		// Bearer mode: the token names the actor. Drop any stale user/pin
+		// (including rows enqueued by an older PIN session) so a mixed
+		// request can never 403 on "handle does not match the Bearer token".
+		if ("user" in body || "pin" in body) {
+			const { user: _u, pin: _p, ...rest } = body;
+			void _u;
+			void _p;
+			return rest;
+		}
+		return body;
+	}
 	if (
 		path.startsWith("/api/") &&
 		"user" in body &&
@@ -140,14 +169,14 @@ export async function postMutation(
 	const timeoutMs = opts.timeoutMs ?? 15_000;
 	const fetchImpl = opts.fetchImpl ?? fetch;
 	const { deduplicated } = enqueue(db, op, key, { path, body: opts.body });
-	const payload = withPin(path, { ...opts.body, idempotency_key: key });
+	const payload = withAuth(path, { ...opts.body, idempotency_key: key });
 	let resp: RawResp;
 	try {
 		resp = await postRaw(
 			portal,
 			path,
 			payload,
-			{ "X-Idempotency-Key": key },
+			{ "X-Idempotency-Key": key, ...authHeaders() },
 			timeoutMs,
 			fetchImpl,
 		);
@@ -199,8 +228,12 @@ export async function postMutation(
 		null,
 	);
 	const r = asRecord(body);
+	const authHint =
+		status === 401 || status === 403
+			? ` (auth failed, ${authFacts()}; check the credential, it is never logged)`
+			: "";
 	throw new Error(
-		`portal POST ${path} refused: HTTP ${status} ${String(r["error"] ?? "")}`.trim(),
+		`portal POST ${path} refused: HTTP ${status} ${String(r["error"] ?? "")}${authHint}`.trim(),
 	);
 }
 
@@ -252,11 +285,11 @@ export async function flushOutbox(args: {
 			const resp = await postRaw(
 				args.portal,
 				parsed.path,
-				withPin(parsed.path, {
+				withAuth(parsed.path, {
 					...parsed.body,
 					idempotency_key: row.key,
 				}),
-				{ "X-Idempotency-Key": row.key },
+				{ "X-Idempotency-Key": row.key, ...authHeaders() },
 				timeoutMs,
 				fetchImpl,
 			);

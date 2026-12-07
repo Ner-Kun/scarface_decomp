@@ -34,7 +34,12 @@ import {
 	type OutboxDb,
 	type OutboxOp,
 } from "./outbox.js";
-import { postMutation, startFlusher } from "./mutate.js";
+import {
+	postMutation,
+	startFlusher,
+	bearerKey,
+	authHeaders,
+} from "./mutate.js";
 import { ensureServer, ENSURE_TIMEOUT_MS } from "./ensure_server.js";
 import {
 	newEpisodeId,
@@ -112,8 +117,20 @@ async function readTokenHandles(): Promise<string[]> {
 }
 
 async function auth(): Promise<{ user: string; pin: string }> {
+	// Bearer first: SCARFACE_API_KEY is a full sign-in. The portal derives
+	// the actor from the token, so bodies carry no user/pin, the tokens
+	// file is never read, and SCARFACE_USER is ignored for auth. The local
+	// handle (idempotency keys, branches, filters) comes from server
+	// responses only — see rememberBearerHandle — and is "" until the
+	// first successful mutation learns it.
+	if (bearerKey()) {
+		return { user: (await cachedBearerHandle()) ?? "", pin: "" };
+	}
 	const pin = (process.env.SCARFACE_PIN ?? "").trim();
-	if (!pin) throw new Error("set SCARFACE_PIN env (portal handle PIN)");
+	if (!pin)
+		throw new Error(
+			"set SCARFACE_API_KEY env (Bearer key, preferred) or SCARFACE_PIN env (portal handle PIN)",
+		);
 	const handles = await readTokenHandles();
 	let user = (process.env.SCARFACE_USER ?? "").trim();
 	if (!user) {
@@ -128,6 +145,63 @@ async function auth(): Promise<{ user: string; pin: string }> {
 		);
 	}
 	return { user, pin };
+}
+
+// Bearer handle cache: learned ONLY from authenticated server responses
+// (claim task.claimed_by, describe task.what_by, submit filename slug).
+// Never from SCARFACE_USER or the tokens file. Memory first, then a small
+// file beside work/ so a restart keeps idempotency keys stable.
+let bearerHandleMem: string | null = null;
+
+function bearerHandleFile(): string {
+	return join(resolve(WORK), ".bearer_handle");
+}
+
+async function cachedBearerHandle(): Promise<string | null> {
+	if (bearerHandleMem) return bearerHandleMem;
+	try {
+		const raw = await readFile(bearerHandleFile(), "utf-8");
+		const h = String(JSON.parse(raw)?.handle ?? "").trim();
+		if (/^[A-Za-z0-9_-]{1,64}$/.test(h)) {
+			bearerHandleMem = h;
+			return h;
+		}
+	} catch {
+		/* no cache yet */
+	}
+	return null;
+}
+
+async function rememberBearerHandle(data: unknown): Promise<string | null> {
+	let h = "";
+	const rec = data as Record<string, unknown> | null;
+	const task = rec?.["task"] as Record<string, unknown> | undefined;
+	const cand =
+		(typeof task?.["claimed_by"] === "string" && task["claimed_by"]) ||
+		(typeof task?.["what_by"] === "string" && task["what_by"]) ||
+		"";
+	if (typeof cand === "string" && /^[A-Za-z0-9_-]{1,64}$/.test(cand.trim())) {
+		h = cand.trim();
+	} else if (typeof rec?.["filename"] === "string") {
+		// scarface-submission-<handle>-<date>.json (portal names it for the actor)
+		const m = String(rec["filename"])
+			.split(/[\\/]/)
+			.pop()!
+			.match(/^scarface-submission-(.+)-\d{4}-\d{2}-\d{2}-\d{4}\.json$/);
+		if (m && /^[A-Za-z0-9-]{1,40}$/.test(m[1])) h = m[1];
+	}
+	if (!h) return bearerHandleMem;
+	bearerHandleMem = h;
+	try {
+		await mkdir(resolve(WORK), { recursive: true });
+		await writeFile(
+			bearerHandleFile(),
+			JSON.stringify({ handle: h, updated_at: new Date().toISOString() }),
+		);
+	} catch {
+		/* cache is best-effort */
+	}
+	return h;
 }
 
 // Jittered retry: GET reads retry transient errors (warmup/timeout/429/5xx)
@@ -155,7 +229,10 @@ async function api<T>(
 		try {
 			const res = await fetch(`${PORTAL}${path}`, {
 				method,
-				headers: { "Content-Type": "application/json" },
+				headers: {
+					"Content-Type": "application/json",
+					...authHeaders(),
+				},
 				body: body === undefined ? undefined : JSON.stringify(body),
 				signal: ctrl.signal,
 			});
@@ -166,6 +243,22 @@ async function api<T>(
 					if (/STATE_LOCK/i.test(txt)) extra = ": warmup in progress";
 				} catch {
 					/* body unreadable, status is enough */
+				}
+				// Auth failures name the credential state (set/absent), never
+				// the secret itself. 401 = bad/unknown key (or PIN rejected);
+				// 403 = the handle does not match the credential.
+				if (res.status === 401 || res.status === 403) {
+					const bearerState = bearerKey() ? "set" : "absent";
+					const pinState = (process.env.SCARFACE_PIN ?? "").trim()
+						? "set"
+						: "absent";
+					const hint =
+						res.status === 401
+							? `authentication failed (Bearer ${bearerState}, PIN ${pinState}); check SCARFACE_API_KEY or SCARFACE_PIN`
+							: `forbidden: the handle does not match the credential (Bearer ${bearerState})`;
+					throw new Error(
+						`portal ${method} ${path}: HTTP ${res.status} ${hint}`,
+					);
 				}
 				throw new Error(`portal ${method} ${path}: HTTP ${res.status}${extra}`);
 			}
@@ -480,7 +573,7 @@ function runCmd(
 }
 
 const server = new McpServer(
-	{ name: "scarface-mcp", version: "0.6.0" },
+	{ name: "scarface-mcp", version: "0.7.0" },
 	{
 		instructions: [
 			"Scarface decomp workflow: next_task -> claim -> packet ->",
@@ -489,8 +582,9 @@ const server = new McpServer(
 			"once, then one submit_to_portal(bundle_path) opens a single PR for all of them.",
 			"packet tells what it returned and what to do next; verify tells where the full diff is.",
 			"submit_to_portal and describe mutate live state: never call them without explicit human approval.",
-			"PIN comes only from SCARFACE_PIN env (validated against the portal tokens file);",
-			"never ask the user to paste it in chat and never log it.",
+			"Auth: SCARFACE_API_KEY (Bearer) wins when set — bodies carry no user/pin, the handle comes from server responses;",
+			"without it the old SCARFACE_PIN + handle path applies (validated against the portal tokens file).",
+			"Never ask the user to paste a credential in chat and never log one.",
 		].join(" "),
 	},
 );
@@ -588,26 +682,36 @@ server.registerTool(
 		if (!fn) throw new Error("give fn_id (or id)");
 		assertFnId(fn);
 		const a = await auth();
-		const claimKey = `claim:${a.user}:${fn}`;
+		const keyUser = a.user || "bearer";
+		const claimKey = `claim:${keyUser}:${fn}`;
 		noteOutbox("claim", claimKey, {
 			path: "/api/claim",
-			body: { user: a.user, id: fn },
+			body: bearerKey() ? { id: fn } : { user: a.user, id: fn },
 		});
 		const r = await api<{
 			ok: boolean;
 			error?: string;
 			task?: Record<string, unknown>;
-		}>("POST", "/api/claim", {
-			user: a.user,
-			pin: a.pin,
-			id: fn,
-			idempotency_key: claimKey,
-		});
+		}>(
+			"POST",
+			"/api/claim",
+			bearerKey()
+				? { id: fn, idempotency_key: claimKey }
+				: {
+						user: a.user,
+						pin: a.pin,
+						id: fn,
+						idempotency_key: claimKey,
+					},
+		);
 		if (!r.ok) {
 			ackOutbox(claimKey, false, String(r.error ?? "claim refused"));
 			return out({ ok: false, error: r.error });
 		}
 		ackOutbox(claimKey, true);
+		// Bearer: the actor comes from the token (task.claimed_by), never
+		// from env or the tokens file.
+		const actor = (await rememberBearerHandle(r)) ?? a.user;
 		const t = r.task!;
 		const episode_id = newEpisodeId(fn);
 		const lease_expires_at =
@@ -620,11 +724,11 @@ server.registerTool(
 			fn_id: fn,
 			model_id: String(model_id).slice(0, 128),
 			harness_id: String(harness_id).slice(0, 128),
-			user: a.user,
+			user: actor,
 			created_at: new Date().toISOString(),
 			lease_expires_at,
 		});
-		await writeClaimFile(fn, a.user);
+		await writeClaimFile(fn, actor);
 		return out({
 			ok: true,
 			episode_id,
@@ -830,7 +934,10 @@ async function runVerifyOnce(opts: {
 	}
 	const a = await auth();
 	// Idempotent attempt: counter -> key "{handle}:{episode_id}:{attempt_no}",
-	// outbox first, then exactly one POST carrying the key.
+	// outbox first, then exactly one POST carrying the key. Bearer mode
+	// sends no user (the token names the actor); the handle slot falls back
+	// to "bearer" until the first server response teaches the real handle.
+	const keyUser = a.user || "bearer";
 	const attemptNo = await nextCounter(
 		join(
 			resolve(WORK),
@@ -839,7 +946,7 @@ async function runVerifyOnce(opts: {
 		),
 	);
 	const attemptKey = buildAttemptKey(
-		a.user,
+		keyUser,
 		opts.episode_id ?? opts.fn_id,
 		attemptNo,
 	);
@@ -849,14 +956,22 @@ async function runVerifyOnce(opts: {
 		op: "attempt",
 		key: attemptKey,
 		path: "/api/verify?sync=1",
-		body: {
-			user: a.user,
-			id: opts.fn_id,
-			cpp_code: opts.code,
-			tool_used: "scarface-mcp",
-			hypothesis: opts.hypothesis || undefined,
-			compiler_build_id: opts.compiler_build_id || undefined,
-		},
+		body: bearerKey()
+			? {
+					id: opts.fn_id,
+					cpp_code: opts.code,
+					tool_used: "scarface-mcp",
+					hypothesis: opts.hypothesis || undefined,
+					compiler_build_id: opts.compiler_build_id || undefined,
+				}
+			: {
+					user: a.user,
+					id: opts.fn_id,
+					cpp_code: opts.code,
+					tool_used: "scarface-mcp",
+					hypothesis: opts.hypothesis || undefined,
+					compiler_build_id: opts.compiler_build_id || undefined,
+				},
 		timeoutMs: VERIFY_TIMEOUT_MS,
 	});
 	const r = sent.data as Record<string, unknown>;
@@ -1270,14 +1385,19 @@ server.registerTool(
 				"GET",
 				`/api/queue?lane=CLAIMED&limit=200&page=${page}`,
 			);
+			// Bearer before the first mutation: the handle is still unknown
+			// (it comes from server responses), so nothing can be filtered —
+			// report the whole CLAIMED lane honestly instead of guessing.
+			const known = a.user.toLowerCase();
 			for (const t of r.items) {
-				if ((t.claimed_by ?? "").toLowerCase() === a.user.toLowerCase()) {
+				if (!known || (t.claimed_by ?? "").toLowerCase() === known) {
 					mine.push({
 						id: t.id,
 						symbol: t.symbol,
 						va: t.va,
 						size: t.size,
 						status: t.status,
+						claimed_by: known ? undefined : (t.claimed_by ?? ""),
 						claim_remaining_sec: t.claim_remaining_sec,
 					});
 				}
@@ -1292,10 +1412,13 @@ server.registerTool(
 				((y as { claim_remaining_sec: number }).claim_remaining_sec ?? 0),
 		);
 		return out({
-			user: a.user,
+			user: a.user || null,
+			filtered: Boolean(a.user),
 			active: mine.length,
 			claims: mine,
-			next: "packet(episode_id) for context, verify the oldest expiring claim first",
+			next: a.user
+				? "packet(episode_id) for context, verify the oldest expiring claim first"
+				: "handle unknown until the first claim/verify/describe with SCARFACE_API_KEY: claim(fn_id) first, then claim_status filters to your claims",
 		});
 	},
 );
@@ -1323,17 +1446,20 @@ server.registerTool(
 		}
 		if (!fn) throw new Error("give id or episode_id");
 		const a = await auth();
-		const releaseKey = `release:${a.user}:${fn}`;
+		const keyUser = a.user || "bearer";
+		const releaseKey = `release:${keyUser}:${fn}`;
 		noteOutbox("release", releaseKey, {
 			path: "/api/cancel",
-			body: { user: a.user, id: fn },
+			body: bearerKey() ? { id: fn } : { user: a.user, id: fn },
 		});
-		const payload: Record<string, string> = {
-			user: a.user,
-			pin: a.pin,
-			id: fn,
-			idempotency_key: releaseKey,
-		};
+		const payload: Record<string, string> = bearerKey()
+			? { id: fn, idempotency_key: releaseKey }
+			: {
+					user: a.user,
+					pin: a.pin,
+					id: fn,
+					idempotency_key: releaseKey,
+				};
 		if (cpp_code) payload["cpp_code"] = cpp_code;
 		const r = await api<{
 			ok: boolean;
@@ -1406,21 +1532,30 @@ server.registerTool(
 		if (dirty.length > 0)
 			throw new Error(`giveup notes need cleanup: ${dirty.join("; ")}`);
 		const a = await auth();
-		const giveupKey = `giveup:${a.user}:${resolved.fn_id}:${resolved.episode_id ?? "no-episode"}`;
+		const keyUser = a.user || "bearer";
+		const giveupKey = `giveup:${keyUser}:${resolved.fn_id}:${resolved.episode_id ?? "no-episode"}`;
 		noteOutbox("giveup", giveupKey, {
 			path: "/api/cancel",
-			body: { user: a.user, id: resolved.fn_id },
+			body: bearerKey()
+				? { id: resolved.fn_id }
+				: { user: a.user, id: resolved.fn_id },
 		});
 		const r = await api<{
 			ok: boolean;
 			error?: string;
 			task?: Record<string, unknown>;
-		}>("POST", "/api/cancel", {
-			user: a.user,
-			pin: a.pin,
-			id: resolved.fn_id,
-			idempotency_key: giveupKey,
-		});
+		}>(
+			"POST",
+			"/api/cancel",
+			bearerKey()
+				? { id: resolved.fn_id, idempotency_key: giveupKey }
+				: {
+						user: a.user,
+						pin: a.pin,
+						id: resolved.fn_id,
+						idempotency_key: giveupKey,
+					},
+		);
 		if (!r.ok) {
 			ackOutbox(giveupKey, false, String(r.error ?? "giveup refused"));
 			return out({ ok: false, error: r.error });
@@ -1429,7 +1564,7 @@ server.registerTool(
 		const rec = {
 			episode_id: resolved.episode_id,
 			fn_id: resolved.fn_id,
-			user: a.user,
+			user: a.user || "bearer",
 			category,
 			tried: tried.slice(0, 4000),
 			still_differs: still_differs.slice(0, 4000),
@@ -1520,7 +1655,7 @@ server.registerTool(
 	"describe",
 	{
 		description:
-			"Set (or clear, with empty what) the one-line plain-English description of a VERIFIED function. Max 160 chars. Needs SCARFACE_PIN. Never called live without asking.",
+			"Set (or clear, with empty what) the one-line plain-English description of a VERIFIED function. Max 160 chars. Needs SCARFACE_PIN or SCARFACE_API_KEY. Never called live without asking.",
 		inputSchema: {
 			id: fnIdSchema().describe("function id, e.g. pc_0041EA20"),
 			what: z
@@ -1533,14 +1668,14 @@ server.registerTool(
 		const a = await auth();
 		// Idempotent describe: rev counter -> key "{handle}:{fn_id}:{rev}".
 		const rev = await nextCounter(await workFile(id, "describe_rev"));
-		const describeKey = buildDescribeKey(a.user, id, rev);
+		const describeKey = buildDescribeKey(a.user || "bearer", id, rev);
 		const sent = await postMutation({
 			db: getOutbox(),
 			portal: PORTAL,
 			op: "describe",
 			key: describeKey,
 			path: "/api/describe",
-			body: { user: a.user, id, what },
+			body: bearerKey() ? { id, what } : { user: a.user, id, what },
 		});
 		const r = sent.data as {
 			ok: boolean;
@@ -1549,6 +1684,7 @@ server.registerTool(
 			pending?: number;
 		};
 		if (!r.ok) return out({ ok: false, error: r.error });
+		await rememberBearerHandle(r);
 		const t = r.task!;
 		return out({
 			ok: true,
@@ -1626,15 +1762,16 @@ server.registerTool(
 	"submit",
 	{
 		description:
-			"Fetch my submission bundle (matches not on GitHub yet) and save it as scarface-submission-<user>-<date>.json in work/. Needs SCARFACE_PIN. Never called live without asking. Next: submit_to_portal for the PR.",
+			"Fetch my submission bundle (matches not on GitHub yet) and save it as scarface-submission-<user>-<date>.json in work/. Needs SCARFACE_PIN or SCARFACE_API_KEY. Never called live without asking. Next: submit_to_portal for the PR.",
 		inputSchema: {},
 	},
 	async () => {
 		const a = await auth();
-		const r = await api<Record<string, unknown>>("POST", "/api/submit", {
-			user: a.user,
-			pin: a.pin,
-		});
+		const r = await api<Record<string, unknown>>(
+			"POST",
+			"/api/submit",
+			bearerKey() ? {} : { user: a.user, pin: a.pin },
+		);
 		if (!r["ok"]) return out({ ok: false, error: r["error"] });
 		if (r["mode"] !== "file")
 			return out({
@@ -1653,6 +1790,7 @@ server.registerTool(
 		if (!p.startsWith(resolve(WORK) + sep))
 			throw new Error("path escape refused");
 		await writeFile(p, JSON.stringify(r["bundle"], null, 1));
+		await rememberBearerHandle(r);
 		return out({
 			ok: true,
 			mode: "file",
@@ -1682,7 +1820,9 @@ server.registerTool(
 				.string()
 				.max(64)
 				.optional()
-				.describe("bundle handle, default SCARFACE_USER / tokens handle"),
+				.describe(
+					"bundle handle, default SCARFACE_USER / tokens handle (Bearer: server-learned handle)",
+				),
 		},
 	},
 	async ({ episode_ids, handle }) => {
@@ -1690,7 +1830,11 @@ server.registerTool(
 			const { batch_min, source } = await loadBatchMin(PORTAL);
 			const r = await packBundle(WORK, {
 				episodeIds: episode_ids,
-				handle,
+				handle:
+					handle ??
+					(bearerKey()
+						? ((await cachedBearerHandle()) ?? "bearer")
+						: undefined),
 				batchMin: batch_min,
 			});
 			return out({
@@ -1830,6 +1974,17 @@ server.registerTool(
 			body: { bundle_path: bundle_path ?? null },
 		});
 		const a = await auth();
+		// Bearer before the first mutation: fall back to episode files, then
+		// "bearer". The portal PR flow never sees a credential either way.
+		let handle = a.user;
+		if (!handle && episode_id) {
+			try {
+				handle = (await loadEpisode(WORK, episode_id)).user || "";
+			} catch {
+				/* episode file missing, keep fallback */
+			}
+		}
+		if (!handle) handle = "bearer";
 		let fn_id = "";
 		if (episode_id) {
 			const ep = await loadEpisode(WORK, episode_id);
@@ -1840,7 +1995,7 @@ server.registerTool(
 				.toLowerCase()
 				.replace(/[^a-z0-9-]/g, "-")
 				.slice(0, 48) || "bundle";
-		const branch = submissionBranch(a.user, bundleId);
+		const branch = submissionBranch(handle, bundleId);
 		const submission_id = `sub_${Date.now().toString(36)}_${canonicalKey.slice(0, 8)}`;
 		// One call = one PR: a batch bundle lists every function it carries.
 		const fnIds = bundleFnIds.length > 0 ? bundleFnIds : fn_id ? [fn_id] : [];
@@ -1849,7 +2004,7 @@ server.registerTool(
 			fnIds.slice(0, 30).join(", ") +
 			(fnIds.length > 30 ? ` (+${fnIds.length - 30} more)` : "");
 		const prBody =
-			`Submission ${submission_id}\n\n- handle: ${a.user}\n- bundle: ${bundleId}\n- idempotency: ${canonicalKey}` +
+			`Submission ${submission_id}\n\n- handle: ${handle}\n- bundle: ${bundleId}\n- idempotency: ${canonicalKey}` +
 			(bundleText
 				? `\n- functions (${fnCount}): ${fnList || "(see bundle)"}`
 				: "") +
@@ -1863,7 +2018,7 @@ server.registerTool(
 				state: "submitted",
 				branch,
 				pr_url: `dry-run://${branch}`,
-				handle: a.user,
+				handle: handle,
 				fn_id,
 				episode_id: episode_id ?? null,
 				bundle_id: bundle_id ?? null,
@@ -1907,7 +2062,7 @@ server.registerTool(
 			if (status.stdout.trim()) {
 				await runCmd(
 					"git",
-					["commit", "-m", `Submission ${submission_id} (${a.user})`],
+					["commit", "-m", `Submission ${submission_id} (${handle})`],
 					REPO_ROOT,
 				);
 				await runCmd("git", ["push", "-u", "origin", branch], REPO_ROOT);
@@ -1917,7 +2072,7 @@ server.registerTool(
 			const pr = await createSubmissionPr({
 				repoRoot: REPO_ROOT,
 				branch,
-				title: `Submission ${submission_id} from ${a.user}`,
+				title: `Submission ${submission_id} from ${handle}`,
 				body: prBody,
 			});
 			const rec = {
@@ -1925,7 +2080,7 @@ server.registerTool(
 				state: "submitted",
 				branch,
 				pr_url: pr.url,
-				handle: a.user,
+				handle: handle,
 				fn_id,
 				episode_id: episode_id ?? null,
 				bundle_id: bundle_id ?? null,
@@ -1989,7 +2144,7 @@ server.registerTool(
 	"ensure_claim",
 	{
 		description:
-			"Check who holds the claim on a function: free slot -> claim it for me (needs SCARFACE_PIN); mine -> TTL; someone else's active lease -> whose + TTL, touch nothing. Next: packet on a free/mine slot.",
+			"Check who holds the claim on a function: free slot -> claim it for me (needs SCARFACE_PIN or SCARFACE_API_KEY); mine -> TTL; someone else's active lease -> whose + TTL, touch nothing. Next: packet on a free/mine slot.",
 		inputSchema: { id: fnIdSchema().describe("function id, e.g. pc_0041EA20") },
 	},
 	async ({ id }) => {
@@ -2015,10 +2170,13 @@ server.registerTool(
 				: null;
 		const slotFree = status !== "CLAIMED" || !holder || ttl === 0;
 		let me: string | null = null;
+		let credential: "bearer" | "pin" | null = null;
 		try {
-			me = (await auth()).user;
+			const a = await auth();
+			me = a.user || null;
+			credential = bearerKey() ? "bearer" : "pin";
 		} catch {
-			/* no PIN: read-only answer */
+			/* no credential: read-only answer */
 		}
 		if (!slotFree) {
 			if (me && holder.toLowerCase() === me.toLowerCase())
@@ -2041,31 +2199,41 @@ server.registerTool(
 				next: "slot is busy; next_task for another pick",
 			});
 		}
-		if (!me)
+		if (!credential) {
 			return out({
 				ok: true,
 				action: "slot_free",
 				id,
 				status,
-				note: "slot looks free, set SCARFACE_PIN to claim it",
+				note: "slot looks free, set SCARFACE_PIN or SCARFACE_API_KEY to claim it",
 				touched: false,
-				next: "set SCARFACE_PIN, then claim(fn_id)",
+				next: "set the credential, then claim(fn_id)",
 			});
-		const ensureKey = `claim:${me}:${id}`;
+		}
+		// Bearer with an as-yet-unknown handle still claims: the portal
+		// learns the actor from the token and the response teaches us.
+		const keyUser = me || "bearer";
+		const ensureKey = `claim:${keyUser}:${id}`;
 		noteOutbox("claim", ensureKey, {
 			path: "/api/claim",
-			body: { user: me, id },
+			body: bearerKey() ? { id } : { user: me, id },
 		});
 		const c = await api<{
 			ok: boolean;
 			error?: string;
 			task?: Record<string, unknown>;
-		}>("POST", "/api/claim", {
-			user: me,
-			pin: (process.env.SCARFACE_PIN ?? "").trim(),
-			id,
-			idempotency_key: ensureKey,
-		});
+		}>(
+			"POST",
+			"/api/claim",
+			bearerKey()
+				? { id, idempotency_key: ensureKey }
+				: {
+						user: me,
+						pin: (process.env.SCARFACE_PIN ?? "").trim(),
+						id,
+						idempotency_key: ensureKey,
+					},
+		);
 		if (!c.ok) {
 			ackOutbox(ensureKey, false, String(c.error ?? "claim refused"));
 		} else {
@@ -2073,14 +2241,15 @@ server.registerTool(
 		}
 		if (!c.ok)
 			return out({ ok: false, action: "claim_failed", error: c.error });
-		await writeClaimFile(id, me);
+		const actor = (await rememberBearerHandle(c)) ?? me ?? "bearer";
+		await writeClaimFile(id, actor);
 		const episode_id = newEpisodeId(id);
 		await saveEpisode(WORK, {
 			episode_id,
 			fn_id: id,
 			model_id: "unknown",
 			harness_id: "scarface-mcp",
-			user: me,
+			user: actor,
 			created_at: new Date().toISOString(),
 			lease_expires_at:
 				Math.floor(Date.now() / 1000) +

@@ -71,21 +71,27 @@ Reads retry transient errors with jittered backoff; `verify` never retries
 
 ## Approval-gated tools — only on explicit request
 
-- `submit_to_portal` — opens a PR. Needs `human_approval "I APPROVE"` plus PIN.
+- `submit_to_portal` — opens a PR. Needs `human_approval "I APPROVE"` plus a credential.
 - `describe(id, what)` — sets/clears the one-line `what` (max 160 chars)
-  on a **VERIFIED** function. Needs PIN.
-- `submit` — saves the bundle file. Needs PIN.
+  on a **VERIFIED** function. Needs a credential.
+- `submit` — saves the bundle file. Needs a credential.
 - `claim` / `verify` / `release` / `giveup` also write to the portal
   (leases, compilations, giveups) — call deliberately, but that is the
   normal work cycle, not "approval-gated".
 
-## PIN
+## Credentials
 
-The handle PIN — only from env `SCARFACE_PIN` (checked against the handles in
-`portal/private/contributor_tokens.json`, which holds only hashes). Never ask for it
-in chat, never print it to logs, never commit it to the repo (except code).
-Without a PIN only `list_queue` / `packet` / `get_asm` / `lookalikes`,
-`standards`, `gate_check`, `next_task` and read-only `ensure_claim` work.
+Preferred: `SCARFACE_API_KEY` (portal Bearer key) — full sign-in, priority
+over PIN. Every portal request carries `Authorization: Bearer <key>`,
+mutation bodies carry no `user`/`pin`, the handle comes from server
+responses, `SCARFACE_USER` is ignored and `contributor_tokens.json` is never
+read. Fallback (old clients, unchanged): `SCARFACE_PIN` + `SCARFACE_USER`
+(handle checked against the handles in
+`portal/private/contributor_tokens.json`, which holds only hashes).
+Never ask for a credential in chat, never print one to logs, never commit
+one to the repo (except code). Without any credential only `list_queue` /
+`packet` / `get_asm` / `lookalikes`, `standards`, `gate_check`, `next_task`
+and read-only `ensure_claim` work.
 
 ## Build / check
 
@@ -97,5 +103,6 @@ npm test                  # stub smoke, no portal needed
 
 Live (needs the portal up via `F:\Dev_My\scarface_decomp\START_PORTAL.bat`):
 `next_task` -> `claim` -> `packet` -> `lookalikes` -> read-only `ensure_claim`.
-`claim`/`verify`/`describe`/`submit_to_portal` — only with `SCARFACE_PIN` and deliberately.
+`claim`/`verify`/`describe`/`submit_to_portal` — only with `SCARFACE_API_KEY`
+or `SCARFACE_PIN` and deliberately.
 Admin: `npm run admin:reverify-open-prs` lists open PRs (never merges).

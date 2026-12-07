@@ -72,6 +72,15 @@ export function startStub({ batchMin = "100" } = {}) {
 	const seenDescribeKeys = new Map();
 	const receivedVerifyKeys = [];
 	let verifyCount = 0;
+	// Bearer-mode hooks (additive; default off so old tests are untouched):
+	//   POST /__bearer {require, key, handle} -> bearer policy for mutations
+	//   POST /__fail-next {status, error}     -> next mutation POST answers it once
+	//   GET  /__requests                      -> recorded mutation requests
+	//        {path, hasAuth, authOk, hasUser, hasPin, bodyKeys}
+	let bearer = { require: false, key: "", handle: "" };
+	let failNext = null;
+	const requests = [];
+	let lastClaimedBy = null;
 
 	const server = http.createServer((req, res) => {
 		const u = new URL(req.url ?? "/", "http://127.0.0.1");
@@ -81,6 +90,73 @@ export function startStub({ batchMin = "100" } = {}) {
 		});
 		req.on("end", () => {
 			const payload = body ? JSON.parse(body) : {};
+			const isMutation =
+				req.method === "POST" &&
+				[
+					"/api/claim",
+					"/api/verify",
+					"/api/cancel",
+					"/api/describe",
+					"/api/submit",
+				].includes(u.pathname);
+			if (isMutation) {
+				const authz = req.headers["authorization"] ?? "";
+				requests.push({
+					path: u.pathname,
+					hasAuth: Boolean(authz),
+					authOk:
+						bearer.require && authz ? authz === `Bearer ${bearer.key}` : null,
+					hasUser: payload.user !== undefined && payload.user !== "",
+					hasPin: payload.pin !== undefined,
+					bodyKeys: Object.keys(payload),
+				});
+				if (failNext) {
+					const f = failNext;
+					failNext = null;
+					res.writeHead(f.status);
+					res.end(JSON.stringify({ ok: false, error: f.error }));
+					return;
+				}
+				if (bearer.require) {
+					if (authz !== `Bearer ${bearer.key}`) {
+						res.writeHead(401);
+						res.end(JSON.stringify({ ok: false, error: "Bad token." }));
+						return;
+					}
+					if (
+						payload.user !== undefined &&
+						payload.user !== "" &&
+						payload.user !== bearer.handle
+					) {
+						res.writeHead(403);
+						res.end(
+							JSON.stringify({
+								ok: false,
+								error: "Handle does not match the Bearer token.",
+							}),
+						);
+						return;
+					}
+				}
+			}
+			if (req.method === "GET" && u.pathname === "/__requests") {
+				return json(res, { requests });
+			}
+			if (req.method === "POST" && u.pathname === "/__bearer") {
+				bearer = {
+					require: Boolean(payload.require),
+					key: String(payload.key ?? ""),
+					handle: String(payload.handle ?? ""),
+				};
+				return json(res, { ok: true, bearer });
+			}
+			if (req.method === "POST" && u.pathname === "/__fail-next") {
+				failNext = {
+					status: Number(payload.status ?? 500),
+					error: String(payload.error ?? "injected failure"),
+				};
+				return json(res, { ok: true, failNext });
+			}
 			if (req.method === "GET" && u.pathname === "/api/queue") {
 				if (u.searchParams.get("lane") === "CLAIMED") {
 					return json(res, {
@@ -91,7 +167,7 @@ export function startStub({ batchMin = "100" } = {}) {
 							{
 								...ITEM,
 								status: "CLAIMED",
-								claimed_by: payload.user ?? "SmokeUser",
+								claimed_by: lastClaimedBy ?? payload.user ?? "SmokeUser",
 								claim_remaining_sec: 3600,
 							},
 						],
@@ -160,6 +236,8 @@ export function startStub({ batchMin = "100" } = {}) {
 				seenVerifyKeys.clear();
 				seenDescribeKeys.clear();
 				receivedVerifyKeys.length = 0;
+				requests.length = 0;
+				failNext = null;
 				return json(res, { ok: true });
 			}
 			if (req.method === "GET" && u.pathname === "/api/task") {
@@ -177,6 +255,10 @@ export function startStub({ batchMin = "100" } = {}) {
 				});
 			}
 			if (req.method === "POST" && u.pathname === "/api/claim") {
+				const owner = bearer.require
+					? bearer.handle
+					: (payload.user ?? "SmokeUser");
+				lastClaimedBy = owner;
 				return json(res, {
 					ok: true,
 					task: {
@@ -186,6 +268,7 @@ export function startStub({ batchMin = "100" } = {}) {
 						size: ITEM.size,
 						lease_minutes: 60,
 						claim_remaining_sec: 3600,
+						claimed_by: owner,
 						flags: "",
 						hint: "stub",
 					},
@@ -233,6 +316,7 @@ export function startStub({ batchMin = "100" } = {}) {
 			}
 			if (req.method === "POST" && u.pathname === "/api/describe") {
 				const key = payload.idempotency_key ?? "";
+				const who = bearer.require ? bearer.handle : (payload.user ?? "");
 				if (key && seenDescribeKeys.has(key)) {
 					return json(res, {
 						ok: true,
@@ -241,7 +325,7 @@ export function startStub({ batchMin = "100" } = {}) {
 							id: ITEM.id,
 							symbol: ITEM.symbol,
 							what: payload.what ?? "",
-							what_by: payload.user ?? "",
+							what_by: who,
 						},
 						pending: 0,
 					});
@@ -253,7 +337,7 @@ export function startStub({ batchMin = "100" } = {}) {
 						id: ITEM.id,
 						symbol: ITEM.symbol,
 						what: payload.what ?? "",
-						what_by: payload.user ?? "",
+						what_by: who,
 					},
 					pending: 0,
 				});

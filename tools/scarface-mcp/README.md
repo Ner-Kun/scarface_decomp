@@ -65,40 +65,55 @@ Claude Code (project scope, `.mcp.json` in the checkout root):
 				"F:\\Dev_My\\scarface_decomp\\tools\\scarface-mcp\\dist\\index.js"
 			],
 			"env": {
-				"SCARFACE_USER": "your-handle",
-				"SCARFACE_PIN": "${SCARFACE_PIN}"
+				"SCARFACE_API_KEY": "${SCARFACE_API_KEY}"
 			}
 		}
 	}
 }
 ```
 
+(Bearer key preferred: one var, no handle, no tokens file. PIN fallback
+instead: `"SCARFACE_USER": "your-handle", "SCARFACE_PIN": "${SCARFACE_PIN}"`.)
+
 ## Environment variables
 
-| var                       | default                                                  | purpose                                                                          |
-| ------------------------- | -------------------------------------------------------- | -------------------------------------------------------------------------------- |
-| `SCARFACE_PORTAL`         | `http://127.0.0.1:8085`                                  | portal address (localhost only, anything else is rejected)                       |
-| `SCARFACE_USER`           | handle from the tokens file (if it's the only one there) | whose name to claim/verify under                                                 |
-| `SCARFACE_PIN`            | —                                                        | **required**, portal handle PIN                                                  |
-| `SCARFACE_WORK`           | `<checkout>/work` (resolved from this folder)            | where to put claim/verify/submit files                                           |
-| `SCARFACE_TOKENS`         | `<checkout>/portal/private/contributor_tokens.json`      | read at runtime, only to check the handle; never copied anywhere                 |
-| `SCARFACE_RETRY_DELAY_MS` | `30000`                                                  | base delay of jittered retries for reads on timeout/warmup (tests set it to ~10) |
-| `SCARFACE_SUBMIT_DRY_RUN` | —                                                        | `1` simulates `submit_to_portal` without `gh` (tests)                            |
-| `SCARFACE_FLUSH_MS`       | `15000`                                                  | background outbox flush tick (ms)                                                |
-| `SCARFACE_FLUSH_OFF`      | —                                                        | `1` disables the background outbox flusher                                       |
+| var                       | default                                                  | purpose                                                                                                                 |
+| ------------------------- | -------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| `SCARFACE_PORTAL`         | `http://127.0.0.1:8085`                                  | portal address (localhost only, anything else is rejected)                                                              |
+| `SCARFACE_API_KEY`        | —                                                        | **preferred**, portal Bearer key (`sfd_...`): full sign-in, wins over PIN                                               |
+| `SCARFACE_USER`           | handle from the tokens file (if it's the only one there) | PIN path only: whose name to claim/verify under (**ignored** with `SCARFACE_API_KEY`)                                   |
+| `SCARFACE_PIN`            | —                                                        | PIN path only: portal handle PIN (not needed with `SCARFACE_API_KEY`)                                                   |
+| `SCARFACE_WORK`           | `<checkout>/work` (resolved from this folder)            | where to put claim/verify/submit files                                                                                  |
+| `SCARFACE_TOKENS`         | `<checkout>/portal/private/contributor_tokens.json`      | PIN path only: read at runtime, only to check the handle; never copied anywhere. **Never read with `SCARFACE_API_KEY`** |
+| `SCARFACE_RETRY_DELAY_MS` | `30000`                                                  | base delay of jittered retries for reads on timeout/warmup (tests set it to ~10)                                        |
+| `SCARFACE_SUBMIT_DRY_RUN` | —                                                        | `1` simulates `submit_to_portal` without `gh` (tests)                                                                   |
+| `SCARFACE_FLUSH_MS`       | `15000`                                                  | background outbox flush tick (ms)                                                                                       |
+| `SCARFACE_FLUSH_OFF`      | —                                                        | `1` disables the background outbox flusher                                                                              |
 
 Copy `.env.example` to `.env` for local runs (stays gitignored).
+
+**Credentials.** `SCARFACE_API_KEY` (a portal Bearer key) is the preferred
+sign-in and has priority: every portal request carries
+`Authorization: Bearer <key>`, mutation bodies carry no `user`/`pin`, the
+handle comes from the token (server responses), and
+`contributor_tokens.json` is never read. Without it the old PIN path
+applies unchanged (`SCARFACE_USER` + `SCARFACE_PIN`, handle checked against
+the tokens file). 401/403 answers name only the credential state
+(`Bearer set/absent`), never the secret itself. Neither credential ever
+lands in the outbox file, in logs, or in error text.
 
 **Two sides, same prefix.** The portal server and this wrapper are different
 processes with different settings: `SCARFACE_HOST`, `SCARFACE_PORT`,
 `SCARFACE_MSVC_BIN` and friends configure the portal (see the checkout's
-`README.md`); `SCARFACE_PORTAL`, `SCARFACE_USER`, `SCARFACE_PIN`,
+`README.md`); `SCARFACE_PORTAL`, `SCARFACE_API_KEY`, `SCARFACE_USER`, `SCARFACE_PIN`,
 `SCARFACE_WORK`, `SCARFACE_TOKENS`, `SCARFACE_RETRY_DELAY_MS` configure
 this MCP client wrapper. Don't mix them: setting `SCARFACE_PORT` here
 changes nothing, and the portal never reads `SCARFACE_PIN` from your shell.
 
 `contributor_tokens.json` holds only PIN hashes, so the PIN itself comes
-strictly from `SCARFACE_PIN` (env). Don't commit anything to the repo except code.
+strictly from `SCARFACE_PIN` env (PIN path only). With `SCARFACE_API_KEY`
+the tokens file is not consulted at all: the portal names the actor from
+the key. Don't commit anything to the repo except code.
 
 ## Standards (Q1-Q10)
 
@@ -145,8 +160,10 @@ body and in `X-Idempotency-Key`. A duplicate answer (200 with `idempotent:true`,
 or 409 carrying the existing id) counts as success. Transient failures
 (429/503/timeout/refused) park the row with exponential backoff plus jitter;
 a background flusher resends due rows in insertion order, and
-`portalctl sync --to <url>` flushes manually. The PIN never lands in the
-outbox file: it is attached from `SCARFACE_PIN` at send time.
+`portalctl sync --to <url>` flushes manually. Neither the PIN nor the API key
+lands in the outbox file: the PIN is attached from `SCARFACE_PIN` at send time
+(PIN path), the Bearer key travels only as the `Authorization` header
+(key path, bodies carry no `user`/`pin`).
 
 Key formats: attempt `{handle}:{episode_id}:{attempt_no}`, submission
 `bundle:{sha256}` (derived from bundle bytes when a bundle file is given),
@@ -209,7 +226,7 @@ npm run admin:reverify-open-prs  # list open PRs, never merges
 npm run portalctl -- outbox      # local outbox stats (needs dist built)
 ```
 
-Verified (0.6.0): `npm run build` clean; `npm test` PASS against the stub
+Verified (0.7.0): `npm run build` clean; `npm test` PASS against the stub
 (`test/stub-portal.mjs`, ephemeral localhost port): `standards` Q1-Q10
 
 - server `limits` (batch_min), `gate_check` pass + Q2 refuse,
@@ -223,4 +240,9 @@ Verified (0.6.0): `npm run build` clean; `npm test` PASS against the stub
   `giveup`, then legacy
   `claim_status`/`lookalikes`/`describe`/`submit`/`release`;
   plus idempotency keys, outbox cap/rotation, 503/409/drop retry,
-  SSE `Last-Event-ID` resume, `sync --to/--from` (near-miss, no loss).
+  SSE `Last-Event-ID` resume, `sync --to/--from` (near-miss, no loss);
+  Bearer (`test/bearer.test.mjs`): `claim`->`verify`->`describe`->`submit`->`giveup`
+  with `Authorization` on every mutation and no `user`/`pin` in any body,
+  handle learned from server responses (`SCARFACE_USER` ignored, tokens file
+  unread), approval + `gate_check` gates unchanged under Bearer,
+  401/403 mapped without leaking the key, PIN fallback wire-compatible.

@@ -65,6 +65,23 @@ HTTP mapping a future portal change can serve without breaking old clients.
   Admin helper: `npm run admin:reverify-open-prs` (gh + local gate;
   calls the portal admin route when present, else reports local results).
 
+## Auth (client half; portal accepts Bearer as a full sign-in)
+
+- `SCARFACE_API_KEY` set: every portal request carries
+  `Authorization: Bearer <key>`; `claim`/`verify`/`describe`/`submit`/`cancel`
+  bodies carry no `user`/`pin` (the portal names the actor from the token —
+  a stale handle in a replayed outbox row is stripped at send time, never
+  403-mismatched). The local handle (idempotency keys, branches, filters,
+  bundle names) is learned from server responses only
+  (`claimed_by`/`what_by`/submission filename, cached in
+  `work/.bearer_handle`); before the first success the `bearer` fallback
+  keeps keys unique. `contributor_tokens.json` and `SCARFACE_USER` are not
+  consulted. 401/403 name only the credential state (`Bearer set/absent`),
+  never the secret.
+- Key absent: the old `SCARFACE_PIN` + handle path applies unchanged
+  (handle validated against `contributor_tokens.json`, PIN attached at send
+  time, never stored in the outbox).
+
 ## Retry
 
 GET reads retry transient errors (warmup/timeout/429/5xx) with jittered
