@@ -61,6 +61,7 @@ own files or programs, or written up through the clean room ([CLEAN_ROOM.md](CLE
 | Names given so far, and why | `reports/names.json`, [NAMES.md](NAMES.md) |
 | Member names and offsets of 210 script-visible classes (from the game's own field registrations) | `reports/script_fields_xb.json` |
 | The game's versions and what differs | [VERSIONS.md](VERSIONS.md), [GAME_VERSIONS.md](GAME_VERSIONS.md), [PS2.md](PS2.md) |
+| What the official PC 1.00.2 patch changed, fix by fix, and the 28 functions it touched | [PATCH_1002.md](PATCH_1002.md), `reports/patch_1002_changes.json` |
 
 ### Open work from the specs
 
