@@ -26,10 +26,12 @@ Names and facts record theirs. [PROVENANCE.md](PROVENANCE.md)
 
 | Code | Build | File in `binaries/` |
 | :--- | :--- | :--- |
-| `pc` | PC, US, version 1.00.2: **the main target** | `Scarface.exe` |
-| `xb` | Xbox, US retail disc: a side project that helps the PC game | `default.xbe` |
-| `proto` | Xbox prototype from April 20, 2006 (unreleased code) | `game.xbe` |
-| `ps2` | PS2, US disc (its own compiler) | `SLUS_211.11` |
+| `pc` | PC, US, version 1.00.2: **the project, and the only version worked on for now** | `Scarface.exe` |
+| `xb` | Xbox, US retail disc: archived for now, its matches still help the PC game | `default.xbe` |
+| `proto` | Xbox prototype from April 20, 2006 (unreleased code): archived for now | `game.xbe` |
+| `ps2` | PS2, US disc (its own compiler): archived for now | `SLUS_211.11` |
+
+**Archived.** A version whose matches are kept in `reports/archive/` as they were, read for help but not worked on: the Xbox game, the prototype and the PS2 game, since 7 December 2026. [reports/archive/README.md](../reports/archive/README.md)
 
 Only these exact files are accepted; the portal checks each one. [GAME_VERSIONS.md](GAME_VERSIONS.md)
 

@@ -217,7 +217,7 @@ TOOLS: List[Dict[str, Any]] = [
      "description": "How far the project is (the PC game first), whether the portal is set up to compile, and who it works for.",
      "inputSchema": {"type": "object", "properties": {}}},
     {"name": "list_functions", "fn": t_list,
-     "description": "A page of functions. game: pc (the main target) or other (Xbox, prototype, PS2). size: ALL, TIER_1_QUICK "
+     "description": "A page of functions. game: pc (the only target for now; the Xbox, prototype and PS2 are archived, so other lists nothing). size: ALL, TIER_1_QUICK "
                     "(<20 bytes), TIER_2_SMALL, TIER_3_MEDIUM, TIER_4_LARGE. lane: ALL, XB_TWIN_DONE (PC functions whose "
                     "Xbox version is matched: a head start), GOOD_FIRST, PARTIAL, VERIFIED. sort: SIZE_ASC, SIZE_DESC or "
                     "DEFAULT (most look-alikes first). search: part of a name or address.",

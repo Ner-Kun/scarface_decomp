@@ -52,7 +52,8 @@ def test_game_files(tmp_path, monkeypatch):
     monkeypatch.setattr(GF, "_installed_pc_exe", lambda: None)
     r = doctor.Report()
     doctor.check_game_files(r, b)
-    assert ("fix", "No Xbox game (default.xbe)") in states(r)
+    assert ("fix", "No PC 1.00.2 game (Scarface.exe)") in states(r)       # the project's game
+    assert ("note", "Xbox (default.xbe): not there (optional)") in states(r)   # archived for now
     assert all(s == "note" for s, t in states(r) if "optional" in t)
     # the right Xbox file, a wrong PC one, a PS2 download waiting to be unpacked
     data = b"XBEH" + bytes(400)

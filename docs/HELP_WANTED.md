@@ -75,7 +75,8 @@ the 2006 Xbox prototype). Three of them read as finished C++.
   with their old sizes and the 63 false starts.
 - **Done:** the lists regenerated from a settled queue on a computer with all three program files.
 
-### 1.9 PS2: 3,793 of 24,297 matched
+### 1.9 PS2: 3,793 of 24,297 matched (archived for now)
+The project works on the PC game only since 7 December 2026; this is here for when it comes back to the PS2.
 - **Wrong:** every PS2 match so far is 8 to 20 bytes (20,504 functions are in the queue; Sony's own libraries
   are left out). Float code is held up by the compiler: no CodeWarrior build on decomp.me gives the game's
   dot product (0x0066DFF0: paired loads into `mula.s`, `madda.s`, `madd.s`), and 4,495 open functions use

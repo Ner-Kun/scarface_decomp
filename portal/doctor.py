@@ -117,7 +117,9 @@ def check_game_files(r: Report, bin_dir: Path) -> None:
     except Exception:  # noqa: BLE001 - only used to say where a missing file will come from
         pass
     usable = 0
-    labels = {"default.xbe": ("Xbox", "xbox", True), "Scarface.exe": ("PC 1.00.2", "pc", False),
+    # The PC game is the project, and since 7 December 2026 the only version worked on (the others are archived:
+    # reports/archive/); the Xbox, PS2 and prototype files are optional, for the portal's other tools
+    labels = {"Scarface.exe": ("PC 1.00.2", "pc", True), "default.xbe": ("Xbox", "xbox", False),
               "SLUS_211.11": ("PS2", "ps2", False), "game.xbe": ("Xbox prototype", "prototype", False)}
     for name, (label, version, main) in labels.items():
         path = bin_dir / name
@@ -147,10 +149,11 @@ def check_game_files(r: Report, bin_dir: Path) -> None:
             usable += name in GF.REQUIRED_ONE_OF
         elif main:
             r.add("fix", f"No {label} game ({name})",
-                  "Put the US Xbox disc, or the .7z / .zip / .iso download it came in, in the binaries folder. "
-                  "See docs/GAME_VERSIONS.md for the accepted copy.")
+                  "Put the official US 1.00.2 patch (or an installed Scarface.exe updated with it: PC, US version "
+                  "1.00.2) in the binaries folder. See docs/GAME_VERSIONS.md for the accepted copy.")
         else:
-            extra = {"Scarface.exe": "Put the official US 1.00.2 patch (or an installed Scarface.exe updated with it: PC, US version 1.00.2) in binaries/.",
+            extra = {"default.xbe": "Optional: the Xbox matches are archived for now. The portal still checks the Xbox "
+                                    "twins it starts PC functions from, and reads the disc for textures, sounds and scripts.",
                      "SLUS_211.11": "Put the US PS2 disc download (with \"ps2\" in its name) in binaries/.",
                      "game.xbe": "Put the April 2006 prototype's .zip in binaries/."}[name]
             r.add("note", f"{label} ({name}): not there (optional)", extra)
@@ -169,8 +172,8 @@ def check_game_files(r: Report, bin_dir: Path) -> None:
                   f"The rest needs a copy of the same 1.00.2 build with the copy protection removed, as "
                   f"binaries/{name}. The project does not provide one and does not say how one is made; "
                   "if you have it, the portal checks its SHA-256 (docs/GAME_VERSIONS.md).")
-    if not usable and not any(c.state == "fix" and "default.xbe" in c.title for c in r.checks):
-        r.add("fix", "No accepted Xbox or PC game file", "The portal needs default.xbe (Xbox) or Scarface.exe (PC 1.00.2).")
+    if not usable and not any(c.state == "fix" and "Scarface.exe" in c.title for c in r.checks):
+        r.add("fix", "No accepted PC game file", "The portal needs Scarface.exe (PC 1.00.2).")
 
 
 def check_compiler(r: Report, compile_test: bool = True) -> None:
