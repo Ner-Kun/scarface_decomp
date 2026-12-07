@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail Xbox default.xbe, engine/ActiveWheeledVehicleObject.cpp (5 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail Xbox default.xbe, engine/ActiveWheeledVehicleObject.cpp (7 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 5 of 17 functions matched (29.41%). NOT COMPLETE YET.
-// The 12 still to do are listed in their place in Original_Binary_Order_Xbox.cpp as "// [TODO] address name (size)"
+// PROGRESS: 7 of 17 functions matched (41.18%). NOT COMPLETE YET.
+// The 10 still to do are listed in their place in Original_Binary_Order_Xbox.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -137,6 +137,43 @@ void ActiveWheeledVehicleObject::vfunc_10()
 }
 
 // ============================================================================
+// [VERIFIED] ActiveWheeledVehicleObject::vfunc_09 (0x00213CE0, 100 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: Runs the base vehicle setup in a temporary heap, then sets up its wheel data and stores a value read from its physics object.
+// ============================================================================
+// bin: xb
+// va: 0x00213CE0
+// what: Runs the base vehicle setup in a temporary heap, then sets up its wheel data and stores a value read from its physics object.
+// how: lifted from the Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+struct C_00026ec0 { void sub_00026EC0(unsigned int); };
+struct C_00026ee0 { int sub_00026EE0(); };
+struct C_000a0cf0 { int sub_000A0CF0(); };
+struct C_000a58c0 { void sub_000A58C0(unsigned int, unsigned int); };
+struct C_000c1730 { double sub_000C1730(unsigned int); };
+struct C_0021aa40 { void sub_0021AA40(); };
+
+extern "C" void __fastcall sub_00213CE0(char* value, int unused)
+{
+    int value2;
+    ((C_00026ec0*)(int)&value2)->sub_00026EC0((unsigned int)13);
+    ((C_0021aa40*)(int)value)->sub_0021AA40();
+    int value3 = (int)value + 72;
+    int ptr = (int)value + 1660;
+    int ptr2 = (int)value + 1628;
+    ((C_000a58c0*)ptr2)->sub_000A58C0((unsigned int)ptr, (unsigned int)value3);
+    int ptr3 = ptr;
+    *(int*)((char*)(int)value + 0x40) = ptr2;
+    int ptr4 = (int)((C_000a0cf0*)ptr3)->sub_000A0CF0();
+    if (ptr4 != 0) {
+        *(float*)((char*)(int)value + 0x69c) = (float)(double)((C_000c1730*)(ptr4 + 264))->sub_000C1730((unsigned int)*(int*)((char*)(int)value + 0x20c));
+    }
+    ((C_00026ee0*)(int)&value2)->sub_00026EE0();
+    return;
+}
+
+// ============================================================================
 // [VERIFIED] ActiveWheeledVehicleObject::vfunc_00 (0x00213F50, 30 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // What it does: ActiveWheeledVehicleObject's deleting destructor: destroys the object, frees its memory when asked (flag bit 0), and returns it.
@@ -166,6 +203,38 @@ ActiveWheeledVehicleObject* ActiveWheeledVehicleObject::vfunc_00(int a1)
         sub_00027600((int)this);
     }
     return this;
+}
+
+// ============================================================================
+// [VERIFIED] ActiveWheeledVehicleObject::vfunc_01 (0x00214AF0, 85 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: Runs the base vehicle update, refreshes a value read from its physics object, then updates its parts with the given value.
+// ============================================================================
+// bin: xb
+// va: 0x00214AF0
+// what: Runs the base vehicle update, refreshes a value read from its physics object, then updates its parts with the given value.
+// how: lifted from the Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+struct C_000a0cf0 { int sub_000A0CF0(); };
+struct C_000c1730 { double sub_000C1730(unsigned int); };
+struct C_000c2710 { int sub_000C2710(unsigned int); };
+struct C_00214560 { void sub_00214560(); };
+struct C_00214900 { void sub_00214900(unsigned int); };
+struct C_0021b3f0 { void sub_0021B3F0(unsigned int); };
+
+extern "C" void __fastcall sub_00214AF0(char* value, int unused, int value2)
+{
+    ((C_0021b3f0*)(int)value)->sub_0021B3F0((unsigned int)value2);
+    int ptr = (int)value + 1660;
+    int ptr2 = (int)((C_000a0cf0*)ptr)->sub_000A0CF0();
+    if (ptr2 != 0) {
+        *(float*)((char*)(int)value + 0x69c) = (float)(double)((C_000c1730*)(ptr2 + 264))->sub_000C1730((unsigned int)*(int*)((char*)(int)value + 0x20c));
+    }
+    ((C_00214560*)(int)value)->sub_00214560();
+    ((C_00214900*)(int)value)->sub_00214900((unsigned int)value2);
+    ((C_000c2710*)ptr)->sub_000C2710((unsigned int)value2);
+    return;
 }
 
 // ============================================================================

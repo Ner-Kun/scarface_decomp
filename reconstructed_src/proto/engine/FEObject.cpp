@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — April 2006 prototype game.xbe, engine/FEObject.cpp (8 verified)
+// SCARFACE: THE WORLD IS YOURS — April 2006 prototype game.xbe, engine/FEObject.cpp (10 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 8 of 12 functions matched (66.67%). NOT COMPLETE YET.
-// The 4 still to do are listed in their place in Original_Binary_Order_Proto.cpp as "// [TODO] address name (size)"
+// PROGRESS: 10 of 12 functions matched (83.33%). NOT COMPLETE YET.
+// The 2 still to do are listed in their place in Original_Binary_Order_Proto.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -364,6 +364,73 @@ int FEObject::vfunc_35(int a1)
     t1 = m_Field20;
     *(unsigned char*)a1 = (unsigned char)(((unsigned char)(*(bool*)(m_Field20 + 44) >> 6)) & 1);
     return t1;
+}
+
+// ============================================================================
+// [VERIFIED] FEObject::vfunc_31 (0x000209E0, 35 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: Sets a pair of coordinates on the menu object's drawable and refreshes it.
+// ============================================================================
+// bin: proto
+// va: 0x000209E0
+// what: Sets a pair of coordinates on the menu object's drawable and refreshes it.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+struct VObject {
+    virtual void Unk_00();
+    virtual void Unk_01();
+    virtual void Unk_02();
+    virtual void Unk_03();
+    virtual void Unk_04();
+    virtual void Unk_05();
+    virtual void Unk_06();
+    virtual void Unk_07();
+    virtual int Unk_08();
+};
+
+struct C_00205eb0 { void sub_00205EB0(unsigned int, unsigned int); };
+
+extern "C" void __fastcall sub_000209E0(char* value, int unused, int value2, int value3)
+{
+    ((C_00205eb0*)*(int*)((char*)(int)value + 0x20))->sub_00205EB0((unsigned int)(int)(short)value2, (unsigned int)(int)(short)value3);
+    ((VObject*)*(int*)((char*)(int)value + 0x20))->Unk_08();
+    return;
+}
+
+// ============================================================================
+// [VERIFIED] FEObject::vfunc_29 (0x00021270, 58 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: Sets the menu object's colour from red, green and blue values, fully opaque, and refreshes it.
+// ============================================================================
+// bin: proto
+// va: 0x00021270
+// what: Sets the menu object's colour from red, green and blue values, fully opaque, and refreshes it.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+struct VObject {
+    virtual void Unk_00();
+    virtual void Unk_01();
+    virtual void Unk_02();
+    virtual void Unk_03();
+    virtual void Unk_04();
+    virtual void Unk_05();
+    virtual void Unk_06();
+    virtual void Unk_07();
+    virtual int Unk_08();
+};
+
+struct C_00205d70 { void sub_00205D70(unsigned int); };
+
+extern "C" void __fastcall sub_00021270(char* value, int unused, int value2, int value3, int value4)
+{
+    int ptr = *(int*)((char*)(int)value + 0x20);
+    if (ptr != 0) {
+        ((C_00205d70*)ptr)->sub_00205D70((unsigned int)((((((unsigned char)value2 | -256) << 8) | (unsigned char)value3) << 8) | (unsigned char)value4));
+        ((VObject*)*(int*)((char*)(int)value + 0x20))->Unk_08();
+    }
+    return;
 }
 
 // ============================================================================

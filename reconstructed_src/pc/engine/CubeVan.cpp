@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/CubeVan.cpp (3 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/CubeVan.cpp (4 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 3 of 4 functions matched (75.00%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 4 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -172,5 +170,32 @@ void CubeVan::vfunc_67(int a1, int a2)
     }
 L_4C:
     ;
+}
+
+// ============================================================================
+// [VERIFIED] CubeVan::vfunc_70 (0x0063B640, 49 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as CubeVan::vfunc_70 (0x0021C3F0), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: xb
+// va: 0x0063B640
+// what: Runs the base handler for the given object and sets a flag when that object is the one the van keeps a handle to.
+// how: lifted from the Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+extern "C" int __cdecl sub_00443A00(...);
+struct C_00637d90 { int sub_00637D90(unsigned int); };
+
+extern "C" void __fastcall sub_0063B640(char* value, int unused, int value2)
+{
+    int value3 = (int)((C_00637d90*)(int)value)->sub_00637D90((unsigned int)value2);
+    if (value2 != 0) {
+        value3 = (int)sub_00443A00((unsigned int)*(int*)((char*)(int)value + 0x104));
+        if (value2 == value3) {
+            *(unsigned char*)((char*)(int)value + 0x10d) = 1;
+        }
+    }
+    return;
 }
 

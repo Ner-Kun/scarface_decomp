@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — April 2006 prototype game.xbe, pure3d/SpriteParticleEmitter.cpp (7 verified)
+// SCARFACE: THE WORLD IS YOURS — April 2006 prototype game.xbe, pure3d/SpriteParticleEmitter.cpp (8 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 7 of 15 functions matched (46.67%). NOT COMPLETE YET.
-// The 8 still to do are listed in their place in Original_Binary_Order_Proto.cpp as "// [TODO] address name (size)"
+// PROGRESS: 8 of 15 functions matched (53.33%). NOT COMPLETE YET.
+// The 7 still to do are listed in their place in Original_Binary_Order_Proto.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -204,6 +204,28 @@ bool SpriteParticleEmitter::vfunc_26()
     return m_Field130;
 }
 
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::SpriteParticleEmitter::vfunc_27 (0x002583C0, 50 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: Writes the sprite particle emitter's transform, combined with its extra matrix, into the given 4x4 matrix.
+// ============================================================================
+// bin: proto
+// va: 0x002583C0
+// what: Writes the sprite particle emitter's transform, combined with its extra matrix, into the given 4x4 matrix.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+#include <string.h>
+struct C_00200e50 { void sub_00200E50(unsigned int, unsigned int); };
+
+extern "C" int __fastcall sub_002583C0(char* value, int unused, int obj)
+{
+    int v_l64[16];
+    ((C_00200e50*)(int)&v_l64)->sub_00200E50((unsigned int)((int)value + 56), (unsigned int)((int)value + 232));
+    memcpy((void*)obj, (void*)(int)&v_l64, (unsigned int)64);
+    return obj;
 }
 
 // ============================================================================

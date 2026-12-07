@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail Xbox default.xbe, fe/HUDFrontMeter.cpp (3 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail Xbox default.xbe, fe/HUDFrontMeter.cpp (4 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 3 of 7 functions matched (42.86%). NOT COMPLETE YET.
-// The 4 still to do are listed in their place in Original_Binary_Order_Xbox.cpp as "// [TODO] address name (size)"
+// PROGRESS: 4 of 7 functions matched (57.14%). NOT COMPLETE YET.
+// The 3 still to do are listed in their place in Original_Binary_Order_Xbox.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -126,6 +126,36 @@ void HUDFrontMeter::vfunc_59()
     ((Object*)r_esi)->vfunc_10(m_Field88);
     ((Object*)r_esi)->vfunc_11(m_Field8C, m_Field90, m_Field94);
     m_Field68 = r_esi;
+}
+
+// ============================================================================
+// [VERIFIED] HUDFrontMeter::vfunc_44 (0x001998F0, 53 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: Front meter HUD: returns true without showing when a stored game value (entry 137) is zero, otherwise tries to show it.
+// ============================================================================
+// bin: xb
+// va: 0x001998F0
+// what: Front meter HUD: returns true without showing when a stored game value (entry 137) is zero, otherwise tries to show it.
+// how: lifted from the Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+struct C_000eb680 { int sub_000EB680(unsigned int, unsigned int); };
+struct C_000eb690 { int sub_000EB690(); };
+struct C_00198ca0 { int sub_00198CA0(unsigned int); };
+
+extern "C" bool __fastcall sub_001998F0(char* value, int unused, int value2)
+{
+    bool result;
+    int ptr = (int)((C_000eb680*)(int)value)->sub_000EB680((unsigned int)137, (unsigned int)0);
+    int ptr2 = ptr;
+    int value3 = (int)((C_000eb690*)ptr2)->sub_000EB690();
+    if (value3 == 0) {
+        result = true;
+        return result;
+    }
+    int value4 = (int)((C_00198ca0*)(int)value)->sub_00198CA0((unsigned int)value2);
+    bool result2 = (unsigned char)value4 != 0;
+    return result2;
 }
 
 // ============================================================================

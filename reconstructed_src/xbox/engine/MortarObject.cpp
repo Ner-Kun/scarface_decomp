@@ -1,13 +1,59 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail Xbox default.xbe, engine/MortarObject.cpp (3 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail Xbox default.xbe, engine/MortarObject.cpp (4 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 3 of 7 functions matched (42.86%). NOT COMPLETE YET.
-// The 4 still to do are listed in their place in Original_Binary_Order_Xbox.cpp as "// [TODO] address name (size)"
+// PROGRESS: 4 of 7 functions matched (57.14%). NOT COMPLETE YET.
+// The 3 still to do are listed in their place in Original_Binary_Order_Xbox.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
 // ============================================================================
+
+// ============================================================================
+// [VERIFIED] MortarObject::vfunc_05 (0x001EC6C0, 57 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4 /arch:SSE
+// What it does: When the mortar's progress value reaches 1, calls its own handler with 0, then runs the base weapon prop step.
+// ============================================================================
+// bin: xb
+// va: 0x001EC6C0
+// what: When the mortar's progress value reaches 1, calls its own handler with 0, then runs the base weapon prop step.
+// how: lifted from the Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+struct VObject {
+    virtual void Unk_00();
+    virtual void Unk_01();
+    virtual void Unk_02();
+    virtual void Unk_03();
+    virtual void Unk_04();
+    virtual void Unk_05();
+    virtual void Unk_06();
+    virtual void Unk_07();
+    virtual void Unk_08();
+    virtual void Unk_09();
+    virtual void Unk_0A();
+    virtual void Unk_0B();
+    virtual void Unk_0C();
+    virtual void Unk_0D();
+    virtual void Unk_0E();
+    virtual void Unk_0F();
+    virtual void Unk_10();
+    virtual void Unk_11(int);
+};
+
+extern "C" float DAT_0039D664;
+struct C_001eeef0 { double sub_001EEEF0(); };
+struct C_001ef750 { int sub_001EF750(unsigned int); };
+
+extern "C" void __fastcall sub_001EC6C0(char* value, int unused, int value2)
+{
+    int ptr = (int)value + -168;
+    if ((double)((C_001eeef0*)ptr)->sub_001EEEF0() >= DAT_0039D664) {
+        ((VObject*)ptr)->Unk_11(0);
+    }
+    ((C_001ef750*)(int)value)->sub_001EF750((unsigned int)value2);
+    return;
+}
 
 // ============================================================================
 // [VERIFIED] MortarObject::vfunc_00 (0x001EC7C0, 6 B)

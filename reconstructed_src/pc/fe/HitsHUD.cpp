@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/HitsHUD.cpp (3 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/HitsHUD.cpp (4 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 3 of 8 functions matched (37.50%). NOT COMPLETE YET.
-// The 5 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 4 of 8 functions matched (50.00%). NOT COMPLETE YET.
+// The 4 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -95,6 +95,37 @@ void HitsHUD::vfunc_04(int a1)
     vfunc_29();
     vfunc_37(1, 0);
     m_Field60 |= 1;
+}
+
+// ============================================================================
+// [VERIFIED] HitsHUD::vfunc_45 (0x005C29E0, 58 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as HitsHUD::vfunc_45 (0x00190560), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: xb
+// va: 0x005C29E0
+// what: Hits HUD: tries to hide the element and, if it cannot, resets a stored game value for it; returns whether it was hidden.
+// how: lifted from the Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+extern "C" int __stdcall sub_00430570(unsigned int, unsigned int);
+struct C_004309d0 { int sub_004309D0(); };
+struct C_005a44f0 { int sub_005A44F0(unsigned int); };
+
+extern "C" bool __fastcall sub_005C29E0(char* value, int unused, int value2)
+{
+    int value3;
+    if ((unsigned char)(int)((C_005a44f0*)(int)value)->sub_005A44F0((unsigned int)value2) != 0) {
+        return (bool)true;
+    }
+    if ((int)value != 0) {
+        value3 = (int)value + 100;
+    } else {
+        value3 = 0;
+    }
+    ((C_004309d0*)(int)sub_00430570(194, value3))->sub_004309D0();
+    return (bool)false;
 }
 
 // ============================================================================

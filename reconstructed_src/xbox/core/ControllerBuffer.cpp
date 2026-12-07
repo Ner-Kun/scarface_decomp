@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail Xbox default.xbe, core/ControllerBuffer.cpp (4 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail Xbox default.xbe, core/ControllerBuffer.cpp (7 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 4 of 9 functions matched (44.44%). NOT COMPLETE YET.
-// The 5 still to do are listed in their place in Original_Binary_Order_Xbox.cpp as "// [TODO] address name (size)"
+// PROGRESS: 7 of 9 functions matched (77.78%). NOT COMPLETE YET.
+// The 2 still to do are listed in their place in Original_Binary_Order_Xbox.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -73,6 +73,90 @@ void ControllerBuffer::vfunc_04(int a1, int a2)
     vfunc_05(a1);
 }
 
+}
+
+// ============================================================================
+// [VERIFIED] core::ControllerBuffer::vfunc_06 (0x0028D220, 70 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as core::ControllerBuffer::vfunc_06 (Proto 0x002490B0), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: proto
+// va: 0x0028D220
+// what: Adds one controller reading to the end of a ring buffer, dropping the oldest when it is full.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+#include <string.h>
+
+extern "C" int __fastcall sub_0028D220(char* value, int unused, int obj)
+{
+    int value5;
+    memcpy((void*)*(int*)((char*)*(int*)((char*)(int)value + 0x24) + *(int*)((char*)(int)value + 0x20) * 4), (void*)obj, (unsigned int)*(int*)((char*)(int)value + 0x18));
+    int value2 = *(int*)((char*)(int)value + 0x20);
+    int value3 = *(int*)((char*)(int)value + 0x14);
+    unsigned int value4 = (value2 + 1) % (unsigned int)value3;
+    int result = *(int*)((char*)(int)value + 0x1c);
+    *(int*)((char*)(int)value + 0x20) = value4;
+    if ((int)value4 == result) {
+        value5 = result + 1;
+        *(unsigned int*)&result = value5 / (unsigned int)value3;
+        *(int*)((char*)(int)value + 0x1c) = value5 % (unsigned int)value3;
+    }
+    return result;
+}
+
+// ============================================================================
+// [VERIFIED] core::ControllerBuffer::vfunc_07 (0x0028D270, 52 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as core::ControllerBuffer::vfunc_07 (Proto 0x00249100), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: proto
+// va: 0x0028D270
+// what: Copies the oldest controller reading in the ring buffer without removing it; returns false when the buffer is empty.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+#include <string.h>
+
+extern "C" bool __fastcall sub_0028D270(char* value, int unused, int obj, int value2)
+{
+    int value3 = *(int*)((char*)(int)value + 0x1c);
+    if (value3 == *(int*)((char*)(int)value + 0x20)) {
+        return (bool)false;
+    }
+    memcpy((void*)obj, (void*)*(int*)((char*)*(int*)((char*)(int)value + 0x24) + value3 * 4), (unsigned int)value2);
+    return (bool)true;
+}
+
+// ============================================================================
+// [VERIFIED] core::ControllerBuffer::vfunc_08 (0x0028D2B0, 66 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as core::ControllerBuffer::vfunc_08 (Proto 0x00249140), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: proto
+// va: 0x0028D2B0
+// what: Takes the oldest controller reading out of the ring buffer; returns false when the buffer is empty.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+#include <string.h>
+
+extern "C" bool __fastcall sub_0028D2B0(char* value, int unused, int obj)
+{
+    int value2 = *(int*)((char*)(int)value + 0x1c);
+    if (value2 == *(int*)((char*)(int)value + 0x20)) {
+        return (bool)false;
+    }
+    memcpy((void*)obj, (void*)*(int*)((char*)*(int*)((char*)(int)value + 0x24) + value2 * 4), (unsigned int)*(int*)((char*)(int)value + 0x18));
+    int value3 = *(int*)((char*)(int)value + 0x1c) + 1;
+    value3 / *(unsigned int*)((char*)(int)value + 0x14);
+    unsigned int value4 = value3 % *(unsigned int*)((char*)(int)value + 0x14);
+    bool result = true;
+    *(int*)((char*)(int)value + 0x1c) = value4;
+    return result;
 }
 
 // ============================================================================

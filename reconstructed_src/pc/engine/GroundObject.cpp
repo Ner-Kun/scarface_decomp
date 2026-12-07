@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/GroundObject.cpp (3 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/GroundObject.cpp (4 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 3 of 5 functions matched (60.00%). NOT COMPLETE YET.
-// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 4 of 5 functions matched (80.00%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -92,6 +92,54 @@ public:
 void GroundObject::vfunc_39()
 {
     sub_004434E0();
+}
+
+// ============================================================================
+// [VERIFIED] GroundObject::vfunc_17 (0x00643040, 65 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as GroundObject::vfunc_17 (0x00189420), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: xb
+// va: 0x00643040
+// what: Ground object: when its on/off state changes, records the new state and runs the matching switch-on or switch-off step.
+// how: lifted from the Xbox machine code by c2scope's il2c_lift (cl 13.10.3052); calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+struct il2c_gm0 { int m(); };
+typedef int (il2c_gm0::*il2c_gp0)();
+
+struct C_00442d80 { void sub_00442D80(unsigned int); };
+struct C_00673c00 { void sub_00673C00(); };
+struct C_00642F00 { int sub_00642F00(); };
+struct C_00642f60 { int sub_00642F60(); };
+
+extern "C" void __fastcall sub_00643040(char* self, int edx_unused, int a4)
+{
+    int t1003;
+    int t1004;
+    int t1005;
+    int t1008;
+    int t1009;
+    int t1013;
+    int t1017;
+    t1003 = (int)((int)(self));
+    t1004 = (int)(*(int*)((char*)(t1003)));
+    t1005 = (int)(((il2c_gm0*)((int)(self)))->*(*(il2c_gp0*)&(*(int*)((char*)(t1004) + 184))))();
+    t1008 = (int)((int)(a4));
+    if ((unsigned char)(t1005) != (unsigned char)(t1008)) {
+        t1009 = (int)(t1003);
+        ((C_00442d80*)(t1009))->sub_00442D80((unsigned int)(t1008));
+        t1013 = (int)(*(int*)((char*)(t1003) + 176));
+        ((C_00673c00*)(t1013))->sub_00673C00();
+        t1017 = (int)(t1003);
+        if ((unsigned char)(t1008) != (unsigned char)0) {
+            ((C_00642F00*)(t1017))->sub_00642F00();
+            return;
+        }
+        t1005 = (int)((C_00642f60*)(t1017))->sub_00642F60();
+    }
+    return;
 }
 
 // ============================================================================

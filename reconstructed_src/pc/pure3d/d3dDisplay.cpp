@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/d3dDisplay.cpp (16 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, pure3d/d3dDisplay.cpp (17 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 16 of 28 functions matched (57.14%). NOT COMPLETE YET.
-// The 12 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 17 of 28 functions matched (60.71%). NOT COMPLETE YET.
+// The 11 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -359,6 +359,70 @@ public:
 int Class_00653300::sub_00653300()
 {
     return m_Field1C8;
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::d3dDisplay::vfunc_23 (0x00653520, 7 B)
+// By: RRutherrfordd (Founder) | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// pure3d::d3dDisplay::vfunc_23 (0x00653520, 7 bytes, the PC game)
+// what: Returns the address of the member object embedded at +0x20C.
+//       Only the address is taken (lea eax,[ecx+0x20c] / ret); nothing is read or written.
+
+namespace pure3d {
+
+// The object embedded in d3dDisplay at +0x20C.
+// Nothing here shows what it is or how big it is, so the type keeps its stand-in name.
+// Its contents are never touched by this function, so they are plain padding and not a named field.
+// The 4-byte size is carried over from the verified version, not measured.
+struct d3dDisplayField20C
+{
+    char m_pad00[4];
+};
+
+class d3dDisplay
+{
+public:
+    // Slots 0..22 only exist to put vfunc_23 at vtable slot 23.
+    // Their real signatures are not visible from this function.
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();   // matched elsewhere at 0x00654300 as the "if (flags & 1) delete" shape; name kept the same as there
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual d3dDisplayField20C* vfunc_23();
+
+    char m_pad04[0x1E4];
+    int m_Field1E8;                // +0x1E8, written by vfunc_35 (plain setter, meaning not shown)
+    int m_Field1EC;                // +0x1EC, written by vfunc_36 (plain setter, meaning not shown)
+    char m_pad1F0[0x1C];
+    d3dDisplayField20C m_Field20C; // +0x20C, the object whose address this function hands out
+};
+
+// Accessor: returns a pointer to the object embedded at +0x20C.
+d3dDisplayField20C* d3dDisplay::vfunc_23()
+{
+    return &m_Field20C;
+}
+
 }
 
 // ============================================================================

@@ -3,7 +3,8 @@
 Thanks for helping. This is a community project and every contribution counts, whether it is one
 5-byte function, a better name or a page of notes. The goal is C++ that compiles to the game's exact
 machine code, so the one thing that matters is the compiler's verdict. New here? Follow the
-[quick start](../README.md#quick-start-no-experience-needed) first, and ask anything in #help on
+[quick start](../README.md#quick-start-no-experience-needed) first, keep [GLOSSARY.md](GLOSSARY.md) open for
+the words this project uses, and ask anything in #help on
 [Discord](https://discord.gg/azvrtGBvau).
 
 By contributing you agree to license your work under the [GPL-3.0-or-later](../LICENSE) (see
@@ -21,9 +22,13 @@ may come from and how AI tools may be used.
    portal says your name is locked with a different PIN and you can't recall it: close the portal, rename
    `portal/private/contributor_tokens.json`, start the portal and sign in with a new PIN. Your earlier
    matches stay yours; they are in the registry under your name.
-3. **Claim** a function from the queue. New here? Choose **Good first functions** above the list: small
+3. **Claim** a function from the queue. The **Workbench** lists the PC game, the main target; the Xbox game,
+   the April 2006 prototype and the PS2 game are on **Other versions**, the same page with their own lists. New here? Choose **Good first functions** above the list: small
    ones with a head start (a look-alike already matched, matched before, or named), with the reason shown.
    **Described by the specs** lists the ones whose job is already written down in `docs/cleanroom`.
+   Claims are checked with everyone else's on the shared claim list ([services/claims](../services/claims/README.md)),
+   so nobody works on a function someone else holds: those show as claimed "(elsewhere)". Working with an AI
+   agent? [MCP.md](MCP.md) sets up the portal as tools for it.
    A claim is a timed lease, from 15 minutes for tiny functions to
    2 hours for large ones; only you can submit or cancel it while it lasts.
 4. **Write the C++** in the editor. It starts with C++ written from the function's own machine code,
@@ -36,6 +41,11 @@ may come from and how AI tools may be used.
      portal. Later clicks reopen the same scratch.
    * **AI**: you can also draft it with your own AI key. The key goes from your browser through the portal to the provider; the portal never
      stores or logs it, and the browser keeps it only for the session unless you tick "Remember key".
+     **No key, or rather not pay?** **Copy AI prompt** (above the editor) works with any free chat app (ChatGPT,
+     Claude, Gemini, Copilot): paste the prompt there, paste the C++ it gives back into the editor and press
+     **Compile & Verify**. **Match the easy ones** needs no AI at all. Free keys exist too: OpenRouter's
+     `openrouter/free` model (a small number of free requests a day) and Google AI Studio's free tier for Gemini,
+     or run a model on your own computer with Ollama.
    * **What it does**: under the function's name, say in one plain-English line what the function does
      ("Turns the car's headlights on or off"). It is saved with your match and leads the function's page on
      the website, so people who don't read C++ can follow along. A careful guess is fine; say so. You can
@@ -55,6 +65,10 @@ may come from and how AI tools may be used.
    (it goes to your Downloads folder); post it in #help on [Discord](https://discord.gg/azvrtGBvau) or attach
    it to a GitHub issue. A maintainer imports it, the portal compiles every function again, and each exact
    match is added under your name.
+
+The compiler comes from Microsoft's free Visual C++ Toolkit 2003 installer, `VCToolkitSetup.exe`. Microsoft no
+longer offers it, but the Internet Archive keeps [a copy](https://archive.org/details/microsoft-visual-c-toolkit-2003): put it in the
+project folder and the portal sets it up the first time it starts ([README](../README.md#the-compiler)).
 
 No compiler installed, or it's acting up? You can still do steps 1 to 4 with decomp.me. Post the 100% decomp.me link in a
 GitHub issue or in #help on [Discord](https://discord.gg/azvrtGBvau), and a maintainer verifies it with the portal and credits you.
@@ -87,6 +101,18 @@ one-line test compile), the portal's port and whether decomp.me answers, and say
 It changes nothing. Asking for help? `python portal/doctor.py --share` prints the same without your user name
 or folders, ready to paste into #help on Discord. `START_PORTAL` runs a quick version every time it starts and
 shows only what needs fixing.
+
+**A PC function whose Xbox twin is already matched** opens with the Xbox C++ as its starting code, with the
+Xbox addresses already renamed to the PC's (from the function pairing and the order of the calls and globals in
+the two functions). The comment at the top lists any address it couldn't place. What is left is the PC build's
+own differences: x87 floating point instead of SSE, exception frames, and what each build inlined.
+
+**When the portal itself breaks**, it shows a box in the corner with the error and three buttons: see whether
+it is already reported on GitHub, report it (a new GitHub issue opens with everything filled in; you add one
+line about what you were doing and press Submit), or copy it for #help on Discord. Nothing is sent unless you
+do that. Folder names and your user name are taken out first, and each report is also kept in
+`portal/private/portal_errors.log` on your computer. The same bug gets the same id (`[portal 1a2b3c4d]`) on
+every computer, so a quick search finds an existing report.
 
 ### Updating
 

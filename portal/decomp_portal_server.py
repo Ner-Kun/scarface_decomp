@@ -67,6 +67,9 @@ import lookalikes as LA  # noqa: E402
 import game_files as GF  # noqa: E402
 import names as NAMES  # noqa: E402
 import class_merge as CM  # noqa: E402
+import error_reports as ER  # noqa: E402
+import xb_to_pc as X2P  # noqa: E402
+import claims_client as CLAIMS_CLIENT  # noqa: E402
 import good_first as GOOD  # noqa: E402
 import readability as READ  # noqa: E402
 import discord_feed as DISCORD  # noqa: E402
@@ -146,6 +149,12 @@ REGISTRY_JSON = REPORTS_DIR / "verified_registry.json"
 QUEUE_JSON = REPORTS_DIR / "full_remaining_queue.json"
 OVERLAY_JSON = REPORTS_DIR / "task_progress_state.json"
 AUDIT_JSON = REPORTS_DIR / "decomp_audit_log.json"
+CLAIMS = CLAIMS_CLIENT.Claims(
+    PORTAL_DIR / "claims_service.json", PRIVATE_DIR / "claims_secret.json"
+)
+ERRORS_LOG = (
+    PRIVATE_DIR / "portal_errors.log"
+)  # this computer's error reports (gitignored; never sent by the portal)
 PARTIAL_CPP = RECON_DIR / "Partial_Proven_Checkpoints.cpp"
 INDEX_HTML = PORTAL_DIR / "website_kit" / "index.html"
 HANDOFF_MD = BASE_DIR / "docs" / "SCARFACE_DECOMP_AI_HANDOFF.md"
@@ -1232,7 +1241,57 @@ _HANDLE_RE = re.compile(
 )  # for new handles; old ones keep working
 
 
-def authenticate(user: str, pin: str, allow_register: bool = True) -> Tuple[bool, str]:
+def _edits(a: str, b: str) -> int:
+    """Letters to add, remove or change to turn a into b (Levenshtein distance)."""
+    prev = list(range(len(b) + 1))
+    for i, ca in enumerate(a, 1):
+        cur = [i]
+        for j, cb in enumerate(b, 1):
+            cur.append(min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (ca != cb)))
+        prev = cur
+    return prev[-1]
+
+
+def known_contributors() -> set:
+    """Every contributor name this computer knows: its own handles, everyone credited in the registry, and the
+    names reports/contributor_aliases.json merges."""
+    names = set(read_json(AUTH_JSON, {}) or {})
+    for e in REGISTRY.get("entries", {}).values():
+        for f in ("verified_by", "revised_by"):
+            if e.get(f):
+                names.add(str(e[f]))
+    try:
+        al = json.loads(
+            (REPORTS_DIR / "contributor_aliases.json").read_text(encoding="utf-8")
+        ).get("aliases", {})
+        names |= set(al) | set(al.values())
+    except (OSError, ValueError, AttributeError):
+        pass
+    return names
+
+
+def similar_contributor(user: str) -> str:
+    """For a new name one or two letters away from a contributor's (a typo, most likely): that contributor's
+    name, as they write it. "" when there is none or the name is already someone's."""
+    low = user.strip().lower()
+    names = known_contributors()
+    if any(n.lower() == low for n in names):
+        return ""
+    base = lambda n: re.sub(r"\s*\([^)]*\)\s*$", "", n).strip().lower()  # noqa: E731  "(Founder)" aside
+    best, dist = "", 99
+    for n in names:
+        a, b = base(user), base(n)
+        if min(len(a), len(b)) < 5:
+            continue
+        d = 0 if a == b else _edits(a, b)
+        if d <= 2 and d < dist:
+            best, dist = n, d
+    return best
+
+
+def authenticate(
+    user: str, pin: str, allow_register: bool = True, confirm_new: bool = False
+) -> Tuple[bool, str]:
     user = (user or "").strip()
     pin = (pin or "").strip()
     if not user or not pin:
@@ -1282,6 +1341,12 @@ def authenticate(user: str, pin: str, allow_register: bool = True) -> Tuple[bool
             return (
                 False,
                 f"New handles need a PIN/password of at least {MIN_NEW_PIN_LEN} characters.",
+            )
+        near = "" if confirm_new else similar_contributor(user)
+        if near:
+            return False, (
+                f"Nobody is called '{user}' yet, but '{near}' is: did you mean '{near}'? A different spelling "
+                "starts a separate name on the leaderboard. To start the new name anyway, confirm it."
             )
         auth[user] = _make_token(pin)
         write_json(AUTH_JSON, auth)
@@ -1423,7 +1488,22 @@ def progress() -> dict:
         and not PO.is_ps2(t.get("bin"))
     )
     described, readable = _progress_text_counts()
+    # The PC game, the main target: functions and, the honest measure, bytes of its code.
+    pc_done = [e for e in entries.values() if e["bin"] == "pc"]
+    pc_open = [t for t in ALL_TASKS if t["bin"] == "pc" and t["status"] != "VERIFIED"]
+    pc_bytes = sum(int(e.get("size", 0)) for e in pc_done)
+    pc_total_bytes = pc_bytes + sum(int(t.get("size") or 0) for t in pc_open)
+    pc_total = len(pc_done) + (len(pc_open) or left.get("pc", 0))
     return {
+        "pc": {
+            "matched": len(pc_done),
+            "total": pc_total,
+            "matched_bytes": pc_bytes,
+            "total_bytes": pc_total_bytes,
+            "percent_bytes": round(pc_bytes / pc_total_bytes * 100.0, 2)
+            if pc_total_bytes
+            else 0.0,
+        },
         "matched_functions": len(retail),
         "no_game": "xb"
         in missing,  # nothing to work on until the Xbox game is in binaries/
@@ -1455,6 +1535,23 @@ def progress() -> dict:
         "total_label": "verified / (verified + functions in the work queue), retail PC and Xbox",
         "compiler": compiler_version(),
     }
+
+
+def error_report(exc: BaseException, where: str) -> Optional[dict]:
+    """Keep a report of something the server could not finish; what the page needs of it (tools/error_reports.py)."""
+    try:
+        head = _git_head()
+        return ER.public(
+            ER.record(
+                exc,
+                where,
+                version=(head or "")[:8] or None,
+                log=ERRORS_LOG,
+                root=BASE_DIR,
+            )
+        )
+    except Exception:  # noqa: BLE001 - reporting an error must never be the second error
+        return None
 
 
 def leaderboard() -> dict:
@@ -1674,6 +1771,7 @@ def load_tasks() -> None:
         tasks += done
     verified = set(REGISTRY["entries"])
     tasks = drop_non_code(tasks, verified)
+    tasks = drop_listed_nonstarts(tasks, verified)
     if any("lookalikes" not in t for t in tasks if "fva_int" in t):
         images = {b: image_for(b) for b in BIN_ORDER if image_for(b)}
         if images:
@@ -1860,6 +1958,19 @@ def drop_excluded_runtime(tasks: List[dict], verified: set, store) -> List[dict]
     return kept + back
 
 
+def drop_listed_nonstarts(tasks: List[dict], verified: set) -> List[dict]:
+    """Starts reports/queue_exclusions.json lists as not function starts leave a queue built before they were
+    listed, unless matched; listed library and Bink code too; the function a non-start was cut off from gets
+    its bytes back when it ends right there. The same rule as the generated files (registry_outputs.settle_queue)."""
+    kept = RO.settle_queue(tasks, REPORTS_DIR, verified)
+    if kept is None or kept is tasks:
+        return tasks
+    print(
+        f"[*] {len(tasks) - len(kept):,} listed non-starts and library functions taken out of the work queue."
+    )
+    return kept
+
+
 def drop_non_code(tasks: List[dict], verified: set) -> List[dict]:
     """Queues built before a check existed can hold data that looked like a function start (a single
     `retf`, the middle of an instruction). No C++ can match those, so they are taken out, once."""
@@ -2031,6 +2142,31 @@ def lookalike_starter(t: dict) -> Tuple[str, str]:
     return "", ""
 
 
+_XB_PC_PAIRS: Optional[Tuple[Dict[int, int], Dict[int, int]]] = None
+
+
+def xb_pc_pairs() -> Tuple[Dict[int, int], Dict[int, int]]:
+    """({Xbox address: PC address}, {PC address: Xbox address}) from reports/pairing_xb_pc.json: the same
+    function in the two builds, found by its code (portal/tools/pairing.py). Read once."""
+    global _XB_PC_PAIRS
+    if _XB_PC_PAIRS is None:
+        x2p: Dict[int, int] = {}
+        try:
+            for row in json.loads(
+                (REPORTS_DIR / "pairing_xb_pc.json").read_text(encoding="utf-8")
+            ).get("pairs", []):
+                x2p[int(row[0], 16)] = int(row[1], 16)
+        except (OSError, ValueError, TypeError, IndexError):
+            pass
+        _XB_PC_PAIRS = (x2p, {v: k for k, v in x2p.items()})
+    return _XB_PC_PAIRS
+
+
+def owner_class(symbol: str) -> str:
+    """The class a method belongs to ("pure3d::SimpleFrameController" for its vfunc_03), "" for a free function."""
+    return symbol.rsplit("::", 1)[0] if "::" in symbol else ""
+
+
 def counterparts(t: dict) -> List[dict]:
     """The same class method in the other builds (retail Xbox, PC, prototype, PS2), whatever its code. A PS2
     function paired with an Xbox one (portal/tools/ps2_pairing.py) has that one as its counterpart even
@@ -2045,6 +2181,11 @@ def counterparts(t: dict) -> List[dict]:
         else []
     )
     twin = TASK_BY_ID.get("xb_" + t["xbox_twin"][2:]) if t.get("xbox_twin") else None
+    if (
+        twin is None and t["bin"] == "pc"
+    ):  # the PC function's Xbox twin, found by its code
+        xa = xb_pc_pairs()[1].get(t["fva_int"])
+        twin = TASK_BY_ID.get(f"xb_{xa:08X}") if xa is not None else None
     if twin is not None and twin not in out:
         out.insert(0, twin)
     if t["bin"] == "xb":
@@ -2072,8 +2213,14 @@ def in_default_queue(t: dict) -> bool:
 
 def counterpart_starter(t: dict) -> Tuple[str, str]:
     """When the same method is already matched in another build but its code differs here, its C++ is
-    still the best place to start: (code, id it came from) or ("", "")."""
-    for m in counterparts(t):
+    still the best place to start: (code, id it came from) or ("", ""). The nearest build's match is used
+    first: the Xbox game's for the prototype, the PC and the PS2 (the same compiler setup as the prototype,
+    and the PC's twin pairing), the prototype's for the Xbox game."""
+    near = {"proto": ("xb", "pc"), "pc": ("xb", "proto"), "xb": ("proto", "pc")}.get(
+        t["bin"], ("xb", "proto", "pc")
+    )
+    rank = lambda m: near.index(m["bin"]) if m["bin"] in near else len(near)  # noqa: E731
+    for m in sorted(counterparts(t), key=rank):
         e = REGISTRY["entries"].get(task_key(m)) if m["status"] == "VERIFIED" else None
         if e and (e.get("code") or "").strip():
             head = (
@@ -2085,8 +2232,75 @@ def counterpart_starter(t: dict) -> Tuple[str, str]:
                     "// The PS2 game was built with another compiler (CodeWarrior, not Visual C++): the C++ is\n"
                     "// the same source, but names, calls and globals may need other declarations.\n"
                 )
-            return head + e["code"].strip() + "\n", m["id"]
+            code = e["code"].strip() + "\n"
+            code, head = own_class(t, m, code, head)
+            if t["bin"] == "pc" and m["bin"] == "xb":
+                code, head = xbox_to_pc(t, m, code, head)
+            return head + code, m["id"]
     return "", ""
+
+
+def own_class(t: dict, m: dict, code: str, head: str) -> Tuple[str, str]:
+    """A twin found by its code can be a method of another class (the Xbox class of a PC one, or a class whose
+    method compiled to the same code): its text, with that class renamed to this function's class and method."""
+    mine, theirs = owner_class(t["symbol"]), owner_class(m["symbol"])
+    if not (mine and theirs) or mine == theirs:
+        return code, head
+    old_ns, old = theirs.rsplit("::", 1) if "::" in theirs else ("", theirs)
+    new_ns, new = mine.rsplit("::", 1) if "::" in mine else ("", mine)
+    code = re.sub(rf"\b{re.escape(old)}\b", new, code)
+    old_m, new_m = m["symbol"].rsplit("::", 1)[1], t["symbol"].rsplit("::", 1)[1]
+    if old_m != new_m:
+        code = re.sub(rf"\b{re.escape(old_m)}\b", new_m, code)
+    if old_ns != new_ns:
+        if old_ns and new_ns:
+            code = re.sub(
+                rf"\bnamespace {re.escape(old_ns)}\b", f"namespace {new_ns}", code
+            )
+        head += (
+            f"// Its class was in namespace '{old_ns or '(none)'}'; this one is in '{new_ns or '(none)'}': "
+            "fix the namespace.\n"
+        )
+    head += f"// That code is a method of {theirs}; its class is renamed {mine} here.\n"
+    return code, head
+
+
+def xbox_to_pc(t: dict, m: dict, code: str, head: str) -> Tuple[str, str]:
+    """The Xbox match's text with its addresses renamed for the PC function (portal/tools/xb_to_pc.py), and a
+    head that says what was renamed and what is left. The text as it was when the bytes are not there."""
+    try:
+        xb_img, pc_img = image_for("xb"), image_for("pc")
+        xb_code, pc_code = target_bytes(m), target_bytes(t)
+        if not (xb_img and pc_img and xb_code and pc_code):
+            return code, head
+        new, renamed, left = X2P.translate(
+            code,
+            xb_code,
+            m["fva_int"],
+            xb_img,
+            pc_code,
+            t["fva_int"],
+            pc_img,
+            xb_pc_pairs()[0],
+        )
+    except Exception:  # noqa: BLE001 - the Xbox text as it is is still the best start
+        return code, head
+    head += (
+        f"// Xbox addresses renamed for the PC: {renamed} name(s) now carry the PC address, found from the\n"
+        f"// function pairing and the order of the calls and globals in the two functions' code.\n"
+    )
+    if left:
+        head += (
+            "// Still Xbox addresses (find the PC one in the disassembly): "
+            + ", ".join(left[:12])
+            + (f" and {len(left) - 12} more" if len(left) > 12 else "")
+            + ".\n"
+        )
+    head += (
+        "// Usual PC differences: x87 floating point instead of SSE, an exception frame where objects with\n"
+        "// destructors are live, and functions the Xbox build inlined or didn't (docs/COMPILER_NOTES.md).\n"
+    )
+    return new, head
 
 
 def ps2_starter(t: dict) -> str:
@@ -2319,6 +2533,15 @@ def guide_note(t: dict) -> Optional[dict]:
     }
 
 
+def pc_view() -> str:
+    """How much of the PC game this computer can read: "whole" (the protection-removed copy is beside the official
+    file), "protected" (the official Scarface.exe alone: about a tenth of the PC code) or "none" (no PC file)."""
+    pc = image_for("pc")
+    if pc is None:
+        return "none"
+    return "whole" if getattr(pc, "reference", None) is not None else "protected"
+
+
 def setup_checklist() -> List[dict]:
     """What has to be in place before each part of the portal works, for the Dashboard's checklist:
     {"key", "title", "ok", "note", "fix", "needed"} rows. needed says what the row is for."""
@@ -2347,13 +2570,34 @@ def setup_checklist() -> List[dict]:
         "then start the portal again.",
         "To check functions",
     )
+    pc = image_for("pc")
+    if pc is not None:
+        whole = getattr(pc, "reference", None) is not None
+        xbox = image_for("xb") is not None
+        row(
+            "pc_whole",
+            "All of the PC game's code",
+            whole or xbox,
+            "Every PC function can be checked"
+            if whole
+            else "The PC file keeps most of its code encrypted, but your Xbox disc has all of it: the same game, built from "
+            "the same source, and an Xbox match is very often the PC function's C++ too",
+            "The official Scarface.exe keeps nine tenths of its code encrypted, so only its readable tenth (about "
+            "1,500 functions) is in the queue. The whole game can be read on the Xbox: put your US Xbox disc image "
+            "(.iso, .zip or .7z) in binaries/ and start the portal again. Both versions were built from the same "
+            "source, so Xbox matches carry over to the PC. If you already have the same 1.00.2 build with its copy "
+            "protection removed, put it in binaries/ as it is, with the official patch: the portal checks it, keeps it "
+            "as Scarface_unprotected.exe and opens all of the PC code (docs/GAME_VERSIONS.md).",
+            "To work on all of the game",
+        )
     build = compiler_build()
     row(
         "compiler",
         "The compiler",
         bool(build),
         "Visual C++ Toolkit 2003, cl.exe " + build,
-        "Get the Visual C++ Toolkit 2003 installer and run: python portal/scripts/setup_msvc71.py VCToolkitSetup.exe "
+        "Get the Visual C++ Toolkit 2003 installer, VCToolkitSetup.exe (the Internet Archive keeps a copy: "
+        "https://archive.org/details/microsoft-visual-c-toolkit-2003), and run: python portal/scripts/setup_msvc71.py VCToolkitSetup.exe "
         "(the README's section The compiler has the details).",
         "To check functions",
     )
@@ -2616,11 +2860,54 @@ def _shared_release(task_id: str, name: str = "", privileged: bool = False) -> b
         return False
 
 
+PATCH_AREAS = {
+    "controller": 'the controller fixes ("added additional safety checks for unknown controllers")',
+    "sound": "the sound-card crash fix",
+    "renderer": 'the renderer changes that likely fixed "a DirectX resource crash with certain video card drivers"',
+    "hud_and_menus": "a change to a menu or the HUD",
+    "cutscene_input_blocking": "the cut-scene input blocking, perhaps the tutorial keyboard lock-up fix (a lead, not proven)",
+    "resources": "loading the patch's own archive, patch01.rcf",
+    "other": "a change no patch note is tied to yet",
+}
+_PATCH_NOTES: Optional[Dict[int, str]] = None
+
+
+def patch_note(t: dict) -> str:
+    """For a PC function the official 1.00.2 patch changed or added (reports/patch_1002_changes.json,
+    docs/PATCH_1002.md): one sentence saying so. "" for every other function."""
+    global _PATCH_NOTES
+    if t.get("bin") != "pc":
+        return ""
+    if _PATCH_NOTES is None:
+        _PATCH_NOTES = {}
+        try:
+            rep = json.loads(
+                (REPORTS_DIR / "patch_1002_changes.json").read_text(encoding="utf-8")
+            )
+            cols = rep["columns"]
+            for row in rep.get("changed", []):
+                r = dict(zip(cols, row))
+                _PATCH_NOTES[int(r["pc"], 16)] = (
+                    f"Changed by the official 1.00.2 patch: {PATCH_AREAS.get(r['area'], r['area'])}. Its 1.00 version is at "
+                    f"{r['v100']} ({r['size_100']} bytes, now {r['size_1002']}); docs/PATCH_1002.md."
+                )
+            for r in rep.get("new_in_1002", []):
+                _PATCH_NOTES[int(r["pc"], 16)] = (
+                    f"New in the official 1.00.2 patch: {r['what']} (docs/PATCH_1002.md)."
+                )
+        except (OSError, ValueError, KeyError, TypeError):
+            pass
+    return _PATCH_NOTES.get(int(t.get("fva_int") or 0), "")
+
+
 def live_task(t: dict) -> dict:
     out = {k: v for k, v in t.items() if k not in ("best_cpp",)}
     note = guide_note(t)
     if note:
         out["guide"] = note
+    pn = patch_note(t)
+    if pn:
+        out["patch_note"] = pn
     entry = (
         REGISTRY["entries"].get(task_key(t)) if t.get("status") == "VERIFIED" else None
     )
@@ -2790,7 +3077,33 @@ def decompme_prepare(t: dict) -> dict:
     }
 
 
+def held_elsewhere(t: dict) -> Optional[Tuple[str, int]]:
+    """(name, seconds left) when the shared claim list (services/claims) says someone is working on t from
+    another computer and nobody holds it here."""
+    if t["status"] == "VERIFIED" or (
+        t["status"] == "CLAIMED" and now_ts() < t.get("claim_expires_at", 0)
+    ):
+        return None
+    return CLAIMS.holder(t["id"])
+
+
+def show_elsewhere(out: dict, t: dict, n: int) -> dict:
+    """A function someone holds on the shared list shows as claimed by them, "(elsewhere)" so that it is never
+    taken for this computer's own claim."""
+    held = held_elsewhere(t)
+    if held:
+        out.update(
+            status="CLAIMED",
+            claimed_by=held[0] + " (elsewhere)",
+            claimed_elsewhere=True,
+            claim_expires_at=n + held[1],
+            claim_remaining_sec=held[1],
+        )
+    return out
+
+
 def queue_item(t: dict, n: int) -> dict:
+    named = community_name(t)
     item = {
         k: t.get(k)
         for k in (
@@ -2813,7 +3126,8 @@ def queue_item(t: dict, n: int) -> dict:
     } | {
         "claim_remaining_sec": max(0, t.get("claim_expires_at", 0) - n)
         if t["status"] == "CLAIMED"
-        else None
+        else None,
+        "name": named["name"] if named and named["name"] != t.get("symbol") else "",
     }
     # claims-region: same elsewhere overlay as live_task (cheap PK read).
     try:
@@ -2831,6 +3145,14 @@ def queue_item(t: dict, n: int) -> dict:
     return item
 
 
+def queue_matches(t: dict, q: str) -> bool:
+    """The Workbench search: part of the function's symbol, its address, or its name in reports/names.json."""
+    if not q or q in t["symbol"].lower() or q in t["va"].lower():
+        return True
+    named = community_name(t)
+    return bool(named and q in named["name"].lower())
+
+
 # =========================================================================== #
 # Verification
 # =========================================================================== #
@@ -2844,7 +3166,8 @@ def flag_options(t: dict) -> List[str]:
 
 NO_COMPILER_HELP = (
     "The 2003 compiler is not installed on this computer yet, so it can't verify here.\n"
-    "Install it once from your own VCToolkitSetup.exe: put it in the project folder, open a\n"
+    "Install it once from your own VCToolkitSetup.exe (Microsoft no longer offers it; the Internet\n"
+    "Archive keeps a copy: https://archive.org/details/microsoft-visual-c-toolkit-2003): put it in the project folder, open a\n"
     "terminal there (in File Explorer, type powershell in the folder's address bar and press\n"
     "Enter) and run:\n"
     "    python portal/scripts/setup_msvc71.py VCToolkitSetup.exe\n"
@@ -3160,9 +3483,14 @@ def submission_task(t: dict, body: dict) -> Tuple[dict, str]:
     """The task as one submission asks to check it: a "match" picks the compiled function by part of its
     symbol (a template instantiation or a compiler helper, which the file's own name cannot pick), and
     "flags" drops some of the task's flags or adds /arch:SSE (a unit built without /EHsc, say). Anything
-    else is refused, so a submission can't hand the compiler options of its own. (task, error)."""
+    else is refused, so a submission can't hand the compiler options of its own. (task, error).
+    A body without either takes them from the code's own '// verify: ... --match ... --flags ...' line, so
+    a file that says which function it is checks the same from the Verify button as from the command line."""
     match = body.get("match")
     flags = body.get("flags")
+    if not match and not flags:
+        line = MV.verify_line_options(str(body.get("cpp_code") or ""))
+        match, flags = line.get("match"), line.get("flags")
     if not match and not flags:
         return t, ""
     t2 = dict(t)
@@ -6085,6 +6413,31 @@ class Handler(BaseHTTPRequestHandler):
     # ---------------------------------------------------------------- GET
     def do_GET(self):
         self._begin_request()
+        try:
+            self._get()
+        except ER.QUIET:
+            raise
+        except (
+            Exception
+        ) as e:  # keep the server alive, say what happened, and offer a report
+            import traceback
+
+            traceback.print_exc()
+            try:
+                self._json(
+                    {
+                        "ok": False,
+                        "error": f"Server error: {type(e).__name__}: {e}",
+                        "report": error_report(
+                            e, "GET " + urllib.parse.urlparse(self.path).path
+                        ),
+                    },
+                    500,
+                )
+            except Exception:  # noqa: BLE001 - the answer had already started; the log has the report
+                pass
+
+    def _get(self):
         if not self._allowed():
             return
         expire_leases()
@@ -6138,7 +6491,15 @@ class Handler(BaseHTTPRequestHandler):
             listed = [t for t in tasks_snap if in_default_queue(t)]
             tiers = Counter(t["tier"] for t in listed if t["status"] != "VERIFIED")
             tiers["PARTIAL"] = sum(1 for t in listed if t["status"] == "PARTIAL")
+            tiers_pc = Counter(
+                t["tier"]
+                for t in listed
+                if t["status"] != "VERIFIED" and t["bin"] == "pc"
+            )
             remaining = sum(1 for t in listed if t["status"] != "VERIFIED")
+            remaining_pc = sum(
+                1 for t in listed if t["status"] != "VERIFIED" and t["bin"] == "pc"
+            )
             copies = Counter(
                 t["in_retail"]
                 for t in tasks_snap
@@ -6151,11 +6512,17 @@ class Handler(BaseHTTPRequestHandler):
                     "audit_log": read_json(AUDIT_JSON, []),
                     "sources": list_sources(),
                     "tier_counts": dict(tiers),
+                    "tier_counts_pc": dict(tiers_pc),
                     "total_remaining_indexed": remaining,
+                    "remaining_by_game": {
+                        "pc": remaining_pc,
+                        "other": remaining - remaining_pc,
+                    },
                     "repo_url": REPO_URL,
                     "lookalikes": lookalike_summary(),
                     "binary_problems": BINARY_PROBLEMS,
                     "scripts": script_check_summary(),
+                    "pc_view": pc_view(),
                     "proto_in_retail": {
                         "same_code": copies["code"],
                         "same_method": copies["method"],
@@ -6196,6 +6563,12 @@ class Handler(BaseHTTPRequestHandler):
                 q1("sort", "DEFAULT"),
                 q1("q").strip().lower(),
             )
+            # The Workbench is the PC game's (game=pc); the other versions have a page of their own (game=other).
+            game = q1("game", "all")
+
+            def in_game(t: dict) -> bool:
+                return game == "all" or (t["bin"] == "pc") == (game == "pc")
+
             _, tasks_snap, _ = snapshot_state()
             items = []
             if lane == "GOOD_FIRST":
@@ -6203,8 +6576,9 @@ class Handler(BaseHTTPRequestHandler):
                 for t in tasks_snap:
                     if (
                         t["id"] in picks
+                        and in_game(t)
                         and (tier == "ALL" or t.get("tier") == tier)
-                        and (not q or q in t["symbol"].lower() or q in t["va"].lower())
+                        and queue_matches(t, q)
                     ):
                         items.append(dict(t, good_first=picks[t["id"]]))
                 order = list(picks)
@@ -6223,6 +6597,8 @@ class Handler(BaseHTTPRequestHandler):
                     }
                 )
             for t in tasks_snap:
+                if not in_game(t):
+                    continue
                 st = t["status"]
                 if lane in ("UNCLAIMED", "CLAIMED", "VERIFIED") and st != lane:
                     continue
@@ -6233,6 +6609,15 @@ class Handler(BaseHTTPRequestHandler):
                     continue
                 if lane == "IN_GUIDE" and guide_note(t) is None:
                     continue
+                if (
+                    lane == "XB_TWIN_DONE"
+                ):  # PC functions whose Xbox twin is matched: a head start
+                    if t["bin"] != "pc" or st == "VERIFIED":
+                        continue
+                    xa = xb_pc_pairs()[1].get(t["fva_int"])
+                    tw = TASK_BY_ID.get(f"xb_{xa:08X}") if xa is not None else None
+                    if tw is None or tw["status"] != "VERIFIED":
+                        continue
                 if (
                     lane == "NEEDS_NAMES"
                 ):  # matched, with names or types still to work out
@@ -6257,6 +6642,7 @@ class Handler(BaseHTTPRequestHandler):
                         "PROTO_IN_RETAIL",
                         "IN_GUIDE",
                         "NEEDS_NAMES",
+                        "XB_TWIN_DONE",
                     )
                     and lane not in t["lane"]
                 ):
@@ -6269,7 +6655,7 @@ class Handler(BaseHTTPRequestHandler):
                     continue
                 if tier != "ALL" and t.get("tier") != tier:
                     continue
-                if q and q not in t["symbol"].lower() and q not in t["va"].lower():
+                if not queue_matches(t, q):
                     continue
                 if lane == "PROTO_IN_RETAIL":
                     if not t.get("in_retail"):
@@ -6295,11 +6681,12 @@ class Handler(BaseHTTPRequestHandler):
                     )
                 )
             elif sort_by == "DEFAULT":
-                # One function of each look-alike group first, biggest group first: matching it
-                # also matches the rest of its group.
+                # The PC game, the main target, first. Within each game: one function of each
+                # look-alike group first, biggest group first (matching it also matches the rest).
                 items.sort(
                     key=lambda x: (
-                        -x.get("lookalikes", 0) if x.get("lookalike_rep") else 0
+                        x["bin"] != "pc",
+                        -x.get("lookalikes", 0) if x.get("lookalike_rep") else 0,
                     )
                 )
             elif sort_by == "SIZE_ASC":
@@ -6320,6 +6707,10 @@ class Handler(BaseHTTPRequestHandler):
                     "items": [queue_item(t, n) for t in items[start : start + limit]],
                 }
             )
+        if (
+            u.path == "/api/errors"
+        ):  # this session's error reports, newest first (nothing is sent anywhere)
+            return self._json({"errors": [ER.public(r) for r in ER.recent()]})
         if u.path == "/api/decompme":
             with STATE_LOCK:
                 t = TASK_BY_ID.get(q1("id"))
@@ -6636,6 +7027,7 @@ class Handler(BaseHTTPRequestHandler):
             "/api/dme-bridge/run": self.post_bridge_run,
             "/api/dme-bridge/result": self.post_bridge_result,
             "/api/describe": self.post_describe,
+            "/api/client-error": self.post_client_error,
             "/api/claims/claim": self.post_shared_claim,
             "/api/claims/release": self.post_shared_release,
             "/api/v1/tools/claim": self.post_tools_claim,
@@ -6652,10 +7044,17 @@ class Handler(BaseHTTPRequestHandler):
         _BATCH.on = isinstance(body, dict) and body.get("batch") is True
         try:
             route(body)
-        except Exception as e:  # keep the server alive and say what happened
+        except (
+            Exception
+        ) as e:  # keep the server alive, say what happened, and offer a report
             log.exception("POST %s failed", path)
             self._json(
-                {"ok": False, "error": f"Server error: {type(e).__name__}: {e}"}, 500
+                {
+                    "ok": False,
+                    "error": f"Server error: {type(e).__name__}: {e}",
+                    "report": error_report(e, "POST " + path),
+                },
+                500,
             )
 
     def do_PATCH(self):
@@ -7222,15 +7621,28 @@ class Handler(BaseHTTPRequestHandler):
         return self._json(start_ps2_easy_pass(user))
 
     def post_login(self, body):
-        ok, msg = authenticate(body.get("user", ""), body.get("pin", ""))
+        user = str(body.get("user", ""))
+        ok, msg = authenticate(
+            user, body.get("pin", ""), confirm_new=bool(body.get("confirm_new"))
+        )
+        if not ok and msg.startswith("Nobody is called"):
+            # a likely typo: the page and submit_matches.py ask "did you mean ...?" and try again
+            return self._json(
+                {
+                    "ok": False,
+                    "error": msg,
+                    "similar": similar_contributor(user.strip()),
+                },
+                403,
+            )
         if ok:
             log.info(
                 "login ok: %s",
-                body.get("user", ""),
-                extra={"user": str(body.get("user", ""))},
+                user,
+                extra={"user": user},
             )
         else:
-            log.warning("login failed for handle %r: %s", body.get("user", ""), msg)
+            log.warning("login failed for handle %r: %s", user, msg)
         self._json(
             {"ok": ok, "message": msg} if ok else {"ok": False, "error": msg},
             200 if ok else 403,
@@ -7443,6 +7855,7 @@ class Handler(BaseHTTPRequestHandler):
                 "PARTIAL" if t.get("best_matched_bytes", 0) > 0 else "UNCLAIMED"
             )
             save_overlay(t)
+            CLAIMS.release(t["id"], user, str(body.get("pin") or ""))
             if t["status"] == "PARTIAL":
                 append_audit(
                     {
@@ -7849,6 +8262,21 @@ class Handler(BaseHTTPRequestHandler):
             )
             task = live_task(t)
         self._json({"ok": True, "task": task, "pending": pending_count()})
+
+    def post_client_error(self, body):
+        """A script error on the page: keep a report of it and hand back the ready-made issue."""
+        if not isinstance(body, dict):
+            return self._json({"ok": False, "error": "Not a report."}, 400)
+        head = _git_head()
+        rep = ER.record_page(
+            body.get("message"),
+            body.get("stack"),
+            body.get("where"),
+            version=(head or "")[:8] or None,
+            log=ERRORS_LOG,
+            root=BASE_DIR,
+        )
+        self._json({"ok": True, "report": ER.public(rep)})
 
     # -- machine POST endpoints (additive) --
     def post_tools_claim(self, body):

@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail Xbox default.xbe, engine/TutorialPresentationState.cpp (3 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail Xbox default.xbe, engine/TutorialPresentationState.cpp (4 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 3 of 8 functions matched (37.50%). NOT COMPLETE YET.
-// The 5 still to do are listed in their place in Original_Binary_Order_Xbox.cpp as "// [TODO] address name (size)"
+// PROGRESS: 4 of 8 functions matched (50.00%). NOT COMPLETE YET.
+// The 4 still to do are listed in their place in Original_Binary_Order_Xbox.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -129,5 +129,40 @@ int TutorialPresentationState::vfunc_08()
         m_Field08 = 6;
     }
     return r_eax;
+}
+
+// ============================================================================
+// [VERIFIED] TutorialPresentationState::vfunc_10 (0x0022F0A0, 103 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: When the tutorial's queue is done, restores three game settings, tells the HUD manager and moves the state on to its next step.
+// ============================================================================
+// bin: xb
+// va: 0x0022F0A0
+// what: When the tutorial's queue is done, restores three game settings, tells the HUD manager and moves the state on to its next step.
+// how: lifted from the Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+extern "C" int DAT_004879E8;
+extern "C" int DAT_0048C23C;
+extern "C" int DAT_0049201C;
+extern "C" void __cdecl sub_00048100(...);
+extern "C" int __cdecl sub_0004A480(...);
+struct C_00195a70 { void sub_00195A70(unsigned int); };
+
+extern "C" int __fastcall sub_0022F0A0(char* value, int unused)
+{
+    int result = DAT_0049201C;
+    if (*(int*)((char*)result + 0x14) == *(int*)((char*)result + 0x18)) {
+        sub_0004A480((unsigned int)0, (unsigned int)1);
+        sub_0004A480((unsigned int)1, (unsigned int)1);
+        if ((*(unsigned char*)((char*)DAT_004879E8 + 0x4c) & 8) != 0) {
+            sub_00048100((unsigned int)-1);
+        }
+        ((C_00195a70*)DAT_0048C23C)->sub_00195A70((unsigned int)1);
+        result = (int)sub_0004A480((unsigned int)2, (unsigned int)1);
+        *(int*)((char*)(int)value + 8) = 8;
+        *(int*)((char*)(int)value + 4) = 4;
+    }
+    return result;
 }
 

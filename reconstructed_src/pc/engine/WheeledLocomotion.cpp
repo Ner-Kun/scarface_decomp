@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/WheeledLocomotion.cpp (3 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/WheeledLocomotion.cpp (5 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 3 of 9 functions matched (33.33%). NOT COMPLETE YET.
-// The 6 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 5 of 9 functions matched (55.56%). NOT COMPLETE YET.
+// The 4 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -94,6 +94,105 @@ void WheeledLocomotion::vfunc_05(int a1)
 {
     m_Field19 = a1 == 1;
     a1 == 1;
+}
+
+// ============================================================================
+// [VERIFIED] WheeledLocomotion::vfunc_06 (0x004C3730, 51 B)
+// By: RRutherrfordd (Founder) | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// WheeledLocomotion::vfunc_06 (PC 0x004C3730, 51 bytes)
+// Walks the per-wheel array and hands the same argument to every entry.
+// What the argument means is not visible here, so a1 and sub_004E10E0 keep
+// their stand-in names.
+
+// One entry of the array WheeledLocomotion walks. Named Wheel only because the
+// owning class is WheeledLocomotion and it holds a counted array of identical
+// 0x224-byte entries that all get the same calls (here and in vfunc_02).
+// The struct is deliberately left unsized (sizeof == 1), so pointer arithmetic
+// on Wheel* is in bytes and the stride is written out explicitly below.
+struct Wheel
+{
+    void sub_004E10E0(int);
+};
+
+class WheeledLocomotion
+{
+public:
+    // Slot 0: the matched body (0x004C4060) runs the destructor and then frees
+    // `this` if (flags & 1), which is the scalar deleting destructor shape.
+    virtual void ScalarDeletingDestructor();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06(int a1);
+    char m_pad04[0x8];
+    int m_WheelCount;   // +0x0C  loop bound for the array at +0x10 (here and in vfunc_02)
+    Wheel* m_Wheels;    // +0x10  base of the array, entries 0x224 bytes apart
+};
+
+void WheeledLocomotion::vfunc_06(int a1)
+{
+    int arg, byteOffset, wheelIndex;
+
+    wheelIndex = 0;
+    if (m_WheelCount > 0) {
+        arg = a1;
+        byteOffset = 0;
+        do {
+            (m_Wheels + byteOffset)->sub_004E10E0(arg);
+            wheelIndex += 1;
+            byteOffset += 548;   // 0x224: size of one array entry
+        } while (wheelIndex < m_WheelCount);
+    }
+}
+
+// ============================================================================
+// [VERIFIED] WheeledLocomotion::vfunc_07 (0x004C3840, 51 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as WheeledLocomotion::vfunc_06 (PC 0x004C3730), which was matched first;
+// its addresses and names were swapped for this function's.
+// WheeledLocomotion::vfunc_07 (PC 0x004C3840, 51 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    void sub_004E38B0(int);
+};
+
+class WheeledLocomotion
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07(int a1);
+    char m_pad04[0x8];
+    int m_Field0C; // +0x0C
+    int m_Field10; // +0x10
+};
+
+void WheeledLocomotion::vfunc_07(int a1)
+{
+    int r_ebp, r_ebx, r_edi;
+
+    r_edi = 0;
+    if (m_Field0C > 0) {
+        r_ebp = a1;
+        r_ebx = 0;
+        do {
+            ((Object*)m_Field10 + r_ebx)->sub_004E38B0(r_ebp);
+            r_edi += 1;
+            r_ebx += 548;
+        } while (r_edi < m_Field0C);
+    }
 }
 
 // ============================================================================

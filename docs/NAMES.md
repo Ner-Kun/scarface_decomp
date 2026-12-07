@@ -28,12 +28,20 @@ the address-order files in [`reconstructed_src/`](../reconstructed_src).)
   `%tony.AddHealth(...)`) is a function the program registers under that name when it starts, so the
   program itself says which function is which. `portal/tools/script_commands.py` reads the 820
   registrations out of `default.xbe` and names the function behind each one `Script::<Command>` (or
-  `Script::<Class>_<Command>`): 397 functions on the Xbox so far that the queue only knew by address.
+  `Script::<Class>_<Command>`): 397 functions on the Xbox so far that the queue only knew by address, and
+  796 on the PC, read from its 853 registrations through the accepted protection-removed copy of the exe.
   That these commands exist was known from the modding scene first: ScarfaceHook and ScarfaceEX call
   them by name ([CREDITS.md](CREDITS.md)).
+* **The game's own registrations.** The game tells its script console and its sound system the name and the
+  offset of every setting of its classes when it starts. Read out of the PC code (December 2026): 2,341 member
+  names for 206 classes from the 2,389 `ConsoleObject::addField` calls (WeaponTemplate, VehiclePhysicsTemplate,
+  MissionGroup...), with each class's `initPersistFields`; 93 for the sound types from `RegisterSoundMetaAttribs`
+  ([SOUNDS.md](SOUNDS.md)); the console's types (`Con::registerType`: TypeS8 to TypePoint3F, with their get and set
+  functions), the 47 collision groups and the named memory blocks.
 * **Published research.** A name another project worked out and published under a licence that allows
   it, with the project named in `by`, and checked against the code: so far the PC's
-  `core::CementLibrary::OpenFileByHash`, from RCFRedirect.
+  `core::CementLibrary::OpenFileByHash`, from RCFRedirect; seven from ScarfaceHook and four from Fusion Fix
+  (December 2026), each confirmed by a script command that calls it or by a slot in the class's vtable.
 * **People.** Names worked out by hand are in [`reports/names.json`](../reports/names.json), with the
   two kinds above.
 

@@ -1,13 +1,85 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, core/LightAnimationController.cpp (2 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, core/LightAnimationController.cpp (3 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 2 of 6 functions matched (33.33%). NOT COMPLETE YET.
-// The 4 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 3 of 6 functions matched (50.00%). NOT COMPLETE YET.
+// The 3 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
 // ============================================================================
+
+// ============================================================================
+// [VERIFIED] pure3d::LightAnimationController::vfunc_03 (0x006A26F0, 63 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as pure3d::CameraAnimationController::vfunc_03 (PC 0x0069F4C0), which was matched first;
+// its addresses and names were swapped for this function's.
+// pure3d::LightAnimationController::vfunc_03 (0x006A26F0, 63 bytes, the PC game)
+// The scalar deleting destructor of LightAnimationController, written out by hand so that
+// the function carries the vfunc_03 name: it puts the class's own vtable back, drops the
+// reference kept at +0xAC, runs BlendFrameController's destructor (0x0066AD80), and frees
+// the memory when asked (flag bit 0).
+
+extern "C" char DAT_0076B99C[];                    // LightAnimationController's vtable
+extern "C" void __cdecl sub_006E9810(void* p);     // library operator delete
+
+namespace core {
+struct IRefCount
+{
+    virtual void vfunc_00();   // keeps a reference
+    virtual void vfunc_01();   // drops one
+};
+
+// Drops the reference held in a pointer slot and clears the slot.
+template <class T>
+inline void ReleaseAndClear(T*& slot)
+{
+    if (slot)
+    {
+        slot->vfunc_01();
+        slot = 0;
+    }
+}
+}
+
+namespace pure3d {
+
+// The base class, as far as this function needs it.
+class BlendFrameController
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    void sub_0066AD80();       // BlendFrameController's destructor body
+};
+
+class LightAnimationController : public BlendFrameController
+{
+public:
+    virtual void* vfunc_03(unsigned int flags);
+    char m_pad04[0xA8];
+    core::IRefCount* m_FieldAC;   // +0xAC
+};
+
+void* LightAnimationController::vfunc_03(unsigned int flags)
+{
+    // The vtable pointer is written back first, exactly where a destructor does it.
+    *(char**)this = DAT_0076B99C;
+
+    core::ReleaseAndClear(m_FieldAC);
+
+    sub_0066AD80();
+
+    if (flags & 1)
+    {
+        sub_006E9810(this);
+    }
+    return this;
+}
+
+}
 
 // ============================================================================
 // [VERIFIED] pure3d::LightAnimationController::vfunc_05 (0x006A2730, 81 B)

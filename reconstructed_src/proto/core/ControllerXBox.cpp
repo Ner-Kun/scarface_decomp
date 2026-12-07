@@ -1,13 +1,98 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — April 2006 prototype game.xbe, core/ControllerXBox.cpp (9 verified)
+// SCARFACE: THE WORLD IS YOURS — April 2006 prototype game.xbe, core/ControllerXBox.cpp (11 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 9 of 19 functions matched (47.37%). NOT COMPLETE YET.
-// The 10 still to do are listed in their place in Original_Binary_Order_Proto.cpp as "// [TODO] address name (size)"
+// PROGRESS: 11 of 19 functions matched (57.89%). NOT COMPLETE YET.
+// The 8 still to do are listed in their place in Original_Binary_Order_Proto.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
 // ============================================================================
+
+// ============================================================================
+// [VERIFIED] core::ControllerXBox::vfunc_19 (0x00204E80, 59 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: Polls the Xbox controller's device, then passes a value to each of its input entries.
+// ============================================================================
+// bin: proto
+// va: 0x00204E80
+// what: Polls the Xbox controller's device, then passes a value to each of its input entries.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+struct VObject {
+    virtual void Unk_00();
+    virtual void Unk_01();
+    virtual void Unk_02();
+    virtual void Unk_03();
+    virtual void Unk_04();
+    virtual void Unk_05();
+    virtual void Unk_06();
+    virtual void Unk_07();
+    virtual void Unk_08();
+    virtual void Unk_09();
+};
+struct VObject2 {
+    virtual void Unk_00();
+    virtual void Unk_01();
+    virtual void Unk_02();
+    virtual void Unk_03();
+    virtual void Unk_04();
+    virtual void Unk_05();
+    virtual void Unk_06();
+    virtual void Unk_07();
+    virtual void Unk_08();
+    virtual void Unk_09();
+    virtual void Unk_0A();
+    virtual void Unk_0B();
+    virtual void Unk_0C();
+    virtual void Unk_0D();
+    virtual void Unk_0E(int);
+};
+
+extern "C" int __fastcall sub_00204E80(char* value, int unused, int value2)
+{
+    int cursor;
+    ((VObject*)*(int*)((char*)(int)value + 0x454))->Unk_09();
+    int result = *(int*)((char*)(int)value + 0x14);
+    int index = 0;
+    if ((unsigned int)result > 0) {
+        cursor = (int)value + 24;
+        do {
+            ((VObject2*)cursor)->Unk_0E(value2);
+            result = *(int*)((char*)(int)value + 0x14);
+            ++index;
+            cursor += 52;
+        } while ((unsigned int)index < (unsigned int)result);
+    }
+    return result;
+}
+
+// ============================================================================
+// [VERIFIED] core::ControllerXBox::vfunc_21 (0x00204F50, 30 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: Passes a scaled value, one number divided by another plus two, to the Xbox controller's device.
+// ============================================================================
+// bin: proto
+// va: 0x00204F50
+// what: Passes a scaled value, one number divided by another plus two, to the Xbox controller's device.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+struct VObject {
+    virtual void Unk_00();
+    virtual void Unk_01();
+    virtual void Unk_02();
+    virtual void Unk_03();
+    virtual void Unk_04();
+    virtual int Unk_05(int);
+};
+
+extern "C" void __fastcall sub_00204F50(char* value, int unused, int value2, int value3)
+{
+    ((VObject*)*(int*)((char*)(int)value + 0x454))->Unk_05((int)(value2 / (unsigned int)value3) + 2);
+    return;
+}
 
 // ============================================================================
 // [VERIFIED] core::ControllerXBox::vfunc_22 (0x00204F70, 38 B)

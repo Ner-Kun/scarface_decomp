@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/FETextObject.cpp (6 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/FETextObject.cpp (8 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 6 of 12 functions matched (50.00%). NOT COMPLETE YET.
-// The 6 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 8 of 12 functions matched (66.67%). NOT COMPLETE YET.
+// The 4 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -30,6 +30,39 @@ public:
 void* FETextObject::vfunc_00()
 {
     return DAT_0080C3DC;
+}
+
+// ============================================================================
+// [VERIFIED] FETextObject::vfunc_33 (0x00437BE0, 35 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as FEObject::vfunc_31 (Proto 0x000209E0), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: proto
+// va: 0x00437BE0
+// what: Sets a pair of coordinates on the menu object's drawable and refreshes it.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+struct VObject {
+    virtual void Unk_00();
+    virtual void Unk_01();
+    virtual void Unk_02();
+    virtual void Unk_03();
+    virtual void Unk_04();
+    virtual void Unk_05();
+    virtual void Unk_06();
+    virtual void Unk_07();
+    virtual int Unk_08();
+};
+
+struct C_00673720 { void sub_00673720(unsigned int, unsigned int); };
+
+extern "C" void __fastcall sub_00437BE0(char* value, int unused, int value2, int value3)
+{
+    ((C_00673720*)*(int*)((char*)(int)value + 0x20))->sub_00673720((unsigned int)(int)(short)value2, (unsigned int)(int)(short)value3);
+    ((VObject*)*(int*)((char*)(int)value + 0x20))->Unk_08();
+    return;
 }
 
 // ============================================================================
@@ -107,6 +140,39 @@ public:
 void FETextObject::vfunc_45()
 {
     m_Field28->sub_006735F0();
+}
+
+// ============================================================================
+// [VERIFIED] FETextObject::vfunc_35 (0x00437C20, 35 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as FETextObject::vfunc_35 (0x00022D90), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: xb
+// va: 0x00437C20
+// what: Sets two values (such as a size) on the menu text object's second child element and refreshes that element.
+// how: lifted from the Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+struct VObject {
+    virtual void Unk_00();
+    virtual void Unk_01();
+    virtual void Unk_02();
+    virtual void Unk_03();
+    virtual void Unk_04();
+    virtual void Unk_05();
+    virtual void Unk_06();
+    virtual void Unk_07();
+    virtual int Unk_08();
+};
+
+struct C_006736a0 { void sub_006736A0(unsigned int, unsigned int); };
+
+extern "C" void __fastcall sub_00437C20(char* value, int unused, int value2, int value3)
+{
+    ((C_006736a0*)*(int*)((char*)(int)value + 0x28))->sub_006736A0((unsigned int)(int)(short)value2, (unsigned int)(int)(short)value3);
+    ((VObject*)*(int*)((char*)(int)value + 0x28))->Unk_08();
+    return;
 }
 
 // ============================================================================

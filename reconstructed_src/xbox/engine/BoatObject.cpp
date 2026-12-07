@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail Xbox default.xbe, engine/BoatObject.cpp (3 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail Xbox default.xbe, engine/BoatObject.cpp (5 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 3 of 5 functions matched (60.00%). NOT COMPLETE YET.
-// The 2 still to do are listed in their place in Original_Binary_Order_Xbox.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 5 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -63,6 +61,73 @@ BoatObject* BoatObject::vfunc_01(int a1)
         sub_00027600((int)this);
     }
     return this;
+}
+
+// ============================================================================
+// [VERIFIED] BoatObject::vfunc_73 (0x00214E30, 23 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: Calls a method of the boat's physics object with a temporary 12-byte buffer.
+// ============================================================================
+// bin: xb
+// va: 0x00214E30
+// what: Calls a method of the boat's physics object with a temporary 12-byte buffer.
+// how: lifted from the Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+struct VObject {
+    virtual void Unk_00();
+    virtual void Unk_01();
+    virtual void Unk_02();
+    virtual void Unk_03();
+    virtual int Unk_04(int);
+};
+
+extern "C" int __cdecl sub_00217380(...);
+
+extern "C" void __cdecl sub_00214E30(void)
+{
+    int v_l12[3];
+    ((VObject*)(int)sub_00217380())->Unk_04((int)&v_l12);
+    return;
+}
+
+// ============================================================================
+// [VERIFIED] BoatObject::vfunc_58 (0x00214E50, 56 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4 /arch:SSE
+// What it does: Returns true when the boat has a physics object whose reading is at or below a threshold and its own value is below a second one.
+// ============================================================================
+// bin: xb
+// va: 0x00214E50
+// what: Returns true when the boat has a physics object whose reading is at or below a threshold and its own value is below a second one.
+// how: lifted from the Xbox machine code by c2scope's il2c_lift (cl 13.10.3052); calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+extern "C" unsigned char DAT_0039D584[];
+extern "C" unsigned char DAT_003CA880[];
+struct C_00217300 { double sub_00217300(); };
+struct C_00217380 { int sub_00217380(); };
+
+extern "C" int __fastcall sub_00214E50(char* self, int edx_unused)
+{
+    int t1002;
+    int t1003;
+    int t1006;
+    double t4;
+    float t1010;
+    int t1011;
+    int t1013;
+    t1002 = (int)((int)(self));
+    t1003 = (int)((C_00217380*)((int)(self)))->sub_00217380();
+    if (t1003 != (int)0) {
+        t1006 = (int)(t1003);
+        t4 = (double)((C_00217300*)(t1006))->sub_00217300();
+        if (!((float)(*(float*)DAT_0039D584) >= (float)(t4)) || (t1010 = (float)((float)(*(float*)DAT_003CA880)), !(t1010 > (float)*(float*)((char*)(t1002) + 104)))) {
+            t1011 = (int)((int)0);
+            return (int)(t1011);
+        }
+    }
+    t1013 = (int)((int)1);
+    return (int)(t1013);
 }
 
 // ============================================================================

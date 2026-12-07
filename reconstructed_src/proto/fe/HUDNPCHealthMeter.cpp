@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — April 2006 prototype game.xbe, fe/HUDNPCHealthMeter.cpp (2 verified)
+// SCARFACE: THE WORLD IS YOURS — April 2006 prototype game.xbe, fe/HUDNPCHealthMeter.cpp (3 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 2 of 8 functions matched (25.00%). NOT COMPLETE YET.
-// The 6 still to do are listed in their place in Original_Binary_Order_Proto.cpp as "// [TODO] address name (size)"
+// PROGRESS: 3 of 8 functions matched (37.50%). NOT COMPLETE YET.
+// The 5 still to do are listed in their place in Original_Binary_Order_Proto.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -111,6 +111,37 @@ void HUDNPCHealthMeter::vfunc_44()
     ((Object*)r_esi)->vfunc_11(m_Field68, m_Field6C, m_Field70);
     ((Object*)r_esi)->vfunc_10(m_Field64);
     m_Field44 = r_esi;
+}
+
+// ============================================================================
+// [VERIFIED] HUDNPCHealthMeter::vfunc_39 (0x00171980, 57 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: Passes input to the subtitle base first; if it is not handled, calls a global input routine for this health meter and returns false.
+// ============================================================================
+// bin: proto
+// va: 0x00171980
+// what: Passes input to the subtitle base first; if it is not handled, calls a global input routine for this health meter and returns false.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+struct C_000d8fa0 { int sub_000D8FA0(unsigned int, unsigned int); };
+struct C_000d9310 { int sub_000D9310(); };
+struct C_0016e890 { int sub_0016E890(unsigned int); };
+
+extern "C" bool __fastcall sub_00171980(char* value, int unused, int value2)
+{
+    int value3;
+    if ((unsigned char)(int)((C_0016e890*)(int)value)->sub_0016E890((unsigned int)value2) != 0) {
+        return (bool)true;
+    }
+    if ((int)value != 0) {
+        value3 = (int)value + 64;
+    } else {
+        value3 = 0;
+    }
+    int ptr = *(int*)((char*)(int)value + 0x5c);
+    ((C_000d9310*)(int)((C_000d8fa0*)ptr)->sub_000D8FA0((unsigned int)ptr, (unsigned int)value3))->sub_000D9310();
+    return (bool)false;
 }
 
 // ============================================================================

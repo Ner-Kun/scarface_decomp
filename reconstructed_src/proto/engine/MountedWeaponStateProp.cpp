@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — April 2006 prototype game.xbe, engine/MountedWeaponStateProp.cpp (4 verified)
+// SCARFACE: THE WORLD IS YOURS — April 2006 prototype game.xbe, engine/MountedWeaponStateProp.cpp (5 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 4 of 8 functions matched (50.00%). NOT COMPLETE YET.
-// The 4 still to do are listed in their place in Original_Binary_Order_Proto.cpp as "// [TODO] address name (size)"
+// PROGRESS: 5 of 8 functions matched (62.50%). NOT COMPLETE YET.
+// The 3 still to do are listed in their place in Original_Binary_Order_Proto.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -176,5 +176,36 @@ MountedWeaponStateProp* MountedWeaponStateProp::vfunc_01(int a1)
         sub_00025160((int)this);
     }
     return this;
+}
+
+// ============================================================================
+// [VERIFIED] MountedWeaponStateProp::vfunc_53 (0x001BADA0, 64 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: When a target is set, passes the looked-up owner and the target to a helper; otherwise calls another method with the given value.
+// ============================================================================
+// bin: proto
+// va: 0x001BADA0
+// what: When a target is set, passes the looked-up owner and the target to a helper; otherwise calls another method with the given value.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+extern "C" int __cdecl sub_00028120(...);
+struct C_001ba580 { int sub_001BA580(unsigned int, unsigned int); };
+extern "C" int __cdecl sub_001BA640(...);
+
+extern "C" void __fastcall sub_001BADA0(char* value, int unused, int value2)
+{
+    int value3;
+    int value4;
+    int value5;
+    if (*(int*)((char*)(int)value + 0x15c) != 0) {
+        value3 = *(int*)((char*)(int)value + 0x130);
+        value4 = (int)sub_00028120((unsigned int)value3);
+        value5 = *(int*)((char*)(int)value + 0x15c);
+        sub_001BA640((unsigned int)value4, (unsigned int)(int)value, (unsigned int)value5);
+        return;
+    }
+    ((C_001ba580*)(int)value)->sub_001BA580((unsigned int)value2, (unsigned int)0);
+    return;
 }
 

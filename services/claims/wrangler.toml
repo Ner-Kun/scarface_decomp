@@ -1,0 +1,10 @@
+# The shared claim list for the Scarface decomp portal: a Cloudflare Worker with a D1 database.
+# Deploy steps: services/claims/README.md
+name = "scarface-claims"
+main = "src/worker.js"
+compatibility_date = "2026-11-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "scarface-claims"
+database_id = "5354ff06-ccd6-4a26-9077-7322045f5597"

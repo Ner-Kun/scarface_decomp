@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail Xbox default.xbe, engine/AirplaneObject.cpp (19 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail Xbox default.xbe, engine/AirplaneObject.cpp (23 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 19 of 41 functions matched (46.34%). NOT COMPLETE YET.
-// The 22 still to do are listed in their place in Original_Binary_Order_Xbox.cpp as "// [TODO] address name (size)"
+// PROGRESS: 23 of 41 functions matched (56.10%). NOT COMPLETE YET.
+// The 18 still to do are listed in their place in Original_Binary_Order_Xbox.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -494,6 +494,60 @@ void AirplaneObject::vfunc_04(int a1)
 }
 
 // ============================================================================
+// [VERIFIED] AirplaneObject::vfunc_39 (0x00217590, 32 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: Returns a value from the airplane's physics object, or 0 when it has none.
+// ============================================================================
+// bin: xb
+// va: 0x00217590
+// what: Returns a value from the airplane's physics object, or 0 when it has none.
+// how: lifted from the Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+extern "C" int __fastcall sub_00217590(char* value, int unused)
+{
+    int ptr;
+    int ptr2;
+    if (*(int*)((char*)(int)value + 0xac) != 0) {
+        ptr = *(int*)((char*)(int)value + 0xc4);
+        if (ptr != 0) {
+            ptr2 = ptr + 72;
+            if (ptr2 != 0) {
+                return *(int*)((char*)ptr2 + 0x14);
+            }
+        }
+    }
+    return 0;
+}
+
+// ============================================================================
+// [VERIFIED] AirplaneObject::vfunc_40 (0x002175B0, 32 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: Returns a second value from the airplane's physics object, or 0 when it has none.
+// ============================================================================
+// bin: xb
+// va: 0x002175B0
+// what: Returns a second value from the airplane's physics object, or 0 when it has none.
+// how: lifted from the Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+extern "C" int __fastcall sub_002175B0(char* value, int unused)
+{
+    int ptr;
+    int ptr2;
+    if (*(int*)((char*)(int)value + 0xac) != 0) {
+        ptr = *(int*)((char*)(int)value + 0xc4);
+        if (ptr != 0) {
+            ptr2 = ptr + 72;
+            if (ptr2 != 0) {
+                return *(int*)((char*)ptr2 + 0x20);
+            }
+        }
+    }
+    return 0;
+}
+
+// ============================================================================
 // [VERIFIED] AirplaneObject::vfunc_14 (0x00218190, 57 B)
 // By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -596,6 +650,71 @@ void AirplaneObject::vfunc_14()
         ((Object*)sub_0002A170())->vfunc_40((int)this, *(int*)(m_FieldC4 + 1604));
     }
     vfunc_33(0);
+}
+
+// ============================================================================
+// [VERIFIED] AirplaneObject::vfunc_55 (0x002184A0, 52 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: Passes the given object's first entry to the airplane's physics object, or with no object when it has no physics.
+// ============================================================================
+// bin: xb
+// va: 0x002184A0
+// what: Passes the given object's first entry to the airplane's physics object, or with no object when it has no physics.
+// how: lifted from the Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+struct C_000aebb0 { void sub_000AEBB0(unsigned int); };
+
+extern "C" void __fastcall sub_002184A0(char* value, int unused, int obj)
+{
+    int ptr2;
+    int ptr3;
+    int ptr = *(int*)*(int*)((char*)obj + 0x24);
+    if (*(int*)((char*)(int)value + 0xac) != 0) {
+        ptr2 = *(int*)((char*)(int)value + 0xc4);
+        if (ptr2 != 0) {
+            ptr3 = ptr2 + 72;
+            obj = ptr;
+            ((C_000aebb0*)ptr3)->sub_000AEBB0((unsigned int)obj);
+            return;
+        }
+    }
+    obj = ptr;
+    ((C_000aebb0*)0)->sub_000AEBB0((unsigned int)obj);
+    return;
+}
+
+// ============================================================================
+// [VERIFIED] AirplaneObject::vfunc_56 (0x002184E0, 52 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as AirplaneObject::vfunc_55 (0x002184A0), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: xb
+// va: 0x002184E0
+// what: Passes the given object's first entry to the airplane's physics object, or with no object when it has no physics.
+// how: lifted from the Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+struct C_000ad5e0 { void sub_000AD5E0(unsigned int); };
+
+extern "C" void __fastcall sub_002184E0(char* value, int unused, int obj)
+{
+    int ptr2;
+    int ptr3;
+    int ptr = *(int*)*(int*)((char*)obj + 0x24);
+    if (*(int*)((char*)(int)value + 0xac) != 0) {
+        ptr2 = *(int*)((char*)(int)value + 0xc4);
+        if (ptr2 != 0) {
+            ptr3 = ptr2 + 72;
+            obj = ptr;
+            ((C_000ad5e0*)ptr3)->sub_000AD5E0((unsigned int)obj);
+            return;
+        }
+    }
+    obj = ptr;
+    ((C_000ad5e0*)0)->sub_000AD5E0((unsigned int)obj);
+    return;
 }
 
 // ============================================================================

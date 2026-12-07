@@ -188,6 +188,7 @@ def test_what_it_does(page):
     page.click("#btn-step1-claim")
     page.wait_for_function("document.getElementById('btn-step1-claim').textContent.includes('Claimed by You')")
     assert page.is_hidden("#wb-what-save") and "when it verifies" in page.text_content("#wb-what-note")
+    page.click("#wb-what-open")                                         # optional until the function matches
     page.fill("#wb-what", "  Turns the   headlights on ")
     page.fill("#wb-editor", "void f() { /* MATCH_ALL */ }")
     page.click("#btn-step3-verify")
@@ -601,6 +602,7 @@ def test_ai_run_stops_at_the_persons_limit(page):
     page.route("**/api/verify", lambda r: r.fulfill(json={"ok": True, "is_exact": False, "matched_bytes": 2, "total_bytes": 12,
                                                            "match_percent": 16.7, "diff_details": [], "compiled_hex": "90"}))
     page.fill("#ai-key", "test-key")
+    page.evaluate("document.getElementById('ai-fold').open = true")    # folded away once a key is in
     page.fill("#ai-max-tries", "2")
     page.click("#btn-step2-ai")
     page.wait_for_function("document.getElementById('verify-status').textContent.includes('your limit')", timeout=30000)
@@ -608,6 +610,7 @@ def test_ai_run_stops_at_the_persons_limit(page):
     assert "Best after 2 tries (your limit)" in status(page)
     page.reload()
     assert page.input_value("#ai-max-tries") == "2"            # kept for next time
+    page.evaluate("document.getElementById('ai-fold').open = true")
     page.fill("#ai-max-tries", "")
 
 
@@ -1352,7 +1355,7 @@ def test_the_dashboard_lists_what_is_set_up_and_what_is_missing(page):
 
 
 def test_functions_the_specs_describe_have_their_own_list(page):
-    page.click(".side-btn:has-text('Workbench')")
+    page.click("#nav-versions")              # the specs describe the Xbox game's functions
     page.select_option("#lane-filter", "IN_GUIDE")
     end = time.monotonic() + 5.0                              # the list's own refresh may still be on its way
     while calls("/api/queue")[-1:] and calls("/api/queue")[-1][1].get("lane") != "IN_GUIDE" and time.monotonic() < end:
@@ -1667,3 +1670,230 @@ def test_wrong_reference_is_only_reported_when_the_rest_lines_up(page):
       buildDiffFeedback({matched_bytes: 37, total_bytes: 41, reloc_mismatch: ['+0x6: named for 0x003FD9D8'], diff_details: []}, 'Your code').includes('Wrong references'),
     ]""")
     assert got == [True, False, False, False, False, True]
+
+
+REPORT = {"id": "a1b2c3d4", "when": "2026-12-05T21:00:00", "where": "POST /api/verify",
+          "summary": "ValueError: bad size", "setup": "portal abc12345 · Python 3.12.0 · Windows 11",
+          "detail": "Traceback (most recent call last):\n  File \"<project>/portal/x.py\"\nValueError: bad size",
+          "issue_url": "https://github.com/scarface-decomp/scarface_decomp/issues/new?title=%5Bportal+a1b2c3d4%5D",
+          "search_url": "https://github.com/scarface-decomp/scarface_decomp/issues?q=is%3Aissue+a1b2c3d4",
+          "times": 1, "source": "server"}
+
+
+def test_a_server_error_offers_a_report_and_sends_nothing_itself(page):
+    """When the portal answers with an error report, the page shows it with a ready-made GitHub issue and a
+    search for duplicates. It opens nothing and sends nothing until the person presses a button."""
+    import json as _json
+    page.wait_for_function("document.getElementById('wb-title').textContent.includes('Func')")
+    assert page.is_hidden("#err-report")
+    page.route("**/api/zz-broken", lambda r: r.fulfill(status=500, content_type="application/json",
+               body=_json.dumps({"ok": False, "error": "Server error: ValueError: bad size", "report": REPORT})))
+    page.evaluate("apiFetchJson('/api/zz-broken')")
+    page.wait_for_selector("#err-report:not([hidden])")
+    assert page.text_content("#err-report-what") == "ValueError: bad size"
+    assert "a1b2c3d4" in page.text_content("#err-report-meta") and "POST /api/verify" in page.text_content("#err-report-meta")
+    assert page.get_attribute("#err-report-send", "href") == REPORT["issue_url"]
+    assert page.get_attribute("#err-report-search", "href") == REPORT["search_url"]
+    assert page.get_attribute("#err-report-send", "target") == "_blank"
+    assert "Nothing is sent unless you press Report" in page.text_content("#err-report .err-note")
+    assert "<project>/portal/x.py" in page.text_content("#err-report-detail")
+    assert len(page.context.pages) == 1                                 # no tab was opened for them
+    page.click("#err-report >> text=Dismiss")
+    assert page.is_hidden("#err-report")
+    page.evaluate("apiFetchJson('/api/zz-broken')")                     # the same bug again: don't nag
+    page.wait_for_timeout(300)
+    assert page.is_hidden("#err-report")
+
+
+def test_a_script_error_on_the_page_is_reported_the_same_way(page):
+    import json as _json
+    page.wait_for_function("document.getElementById('wb-title').textContent.includes('Func')")
+    sent = []
+    rep = dict(REPORT, id="0badc0de", where="the page: view-workbench", source="page")
+
+    def answer(route):
+        sent.append(_json.loads(route.request.post_data))
+        route.fulfill(status=200, content_type="application/json", body=_json.dumps({"ok": True, "report": rep}))
+    page.route("**/api/client-error", answer)
+    page.evaluate("setTimeout(() => { throw new Error('queue row has no id'); }, 0)")
+    page.wait_for_selector("#err-report:not([hidden])")
+    assert "0badc0de" in page.text_content("#err-report-meta")
+    assert len(sent) == 1 and "queue row has no id" in sent[0]["message"] and "pin" not in sent[0]
+    # a request that was cancelled, or one the portal could not be reached for, is not a script error
+    page.click("#err-report >> text=Dismiss")
+    page.evaluate("(() => { Promise.reject(Object.assign(new Error('gone'), {name: 'AbortError'})); })()")
+    page.evaluate("(() => { Promise.reject(Object.assign(new Error('cannot reach'), {status: 0})); })()")
+    page.wait_for_timeout(300)
+    assert len(sent) == 1
+    page.errors.clear()                                                 # the three errors above were the test's own
+
+
+def test_ai_run_starts_from_a_matched_twins_code(page):
+    """A PC function that opened with its matched Xbox version's code: Auto-Decompile compiles that code, then
+    the code written from this function's own bytes. On a tie the AI starts from the Xbox code."""
+    sign_in(page)
+    twin = "// from the Xbox version\nint twin() { return 7; }"
+    page.evaluate("(code) => { currentTask.starter_kind = 'counterpart'; currentTask.best_matched_bytes = 0;"
+                  " editorEl().value = code; }", twin)
+    prompts, compiled, synth = [], [], []
+
+    def ai(route):
+        prompts.append(json.loads(route.request.post_data)["prompt"])
+        route.fulfill(json={"ok": True, "reply": "GIVE UP: done.", "used_model": "m"})
+
+    def verify(route):
+        code = json.loads(route.request.post_data)["cpp_code"]
+        compiled.append(code)
+        route.fulfill(json={"ok": True, "is_exact": False, "matched_bytes": 3, "total_bytes": 12, "match_percent": 25,
+                            "diff_details": [{"idx": 3, "status": "diff", "target": "C3", "compiled": "90"}],
+                            "compiled_hex": "90"})
+
+    page.route("**/api/fast-synthesize", lambda r: (synth.append(1), r.fulfill(json={"ok": True, "cpp_code": "int synth() { }"})))
+    page.route("**/api/ai-proxy", ai)
+    page.route("**/api/verify", verify)
+    page.fill("#ai-key", "test-key")
+    page.click("#btn-step2-ai")
+    page.wait_for_function("document.getElementById('verify-status').textContent.includes('The AI stopped')", timeout=30000)
+    assert synth == [1] and compiled and compiled[0].strip() == twin.strip() and len(compiled) == 2
+    assert "matched Xbox version of this function" in prompts[0] and "int twin() { return 7; }" in prompts[0]
+    assert "FOR REFERENCE ONLY" not in prompts[0]                       # it is the starting code already
+    assert "int twin() { return 7; }" in page.input_value("#wb-editor")
+
+
+def test_an_xbox_version_is_a_reference_when_this_functions_own_code_does_better(page):
+    """When the code written from the PC function's own bytes matches more, the AI starts from that, and the
+    Xbox version's code is in the prompt as a reference."""
+    sign_in(page)
+    twin = "// from the Xbox version\nint twin() { return 7; }"
+    page.evaluate("(code) => { currentTask.starter_kind = 'counterpart'; currentTask.best_matched_bytes = 0;"
+                  " editorEl().value = code; }", twin)
+    prompts = []
+
+    def ai(route):
+        prompts.append(json.loads(route.request.post_data)["prompt"])
+        route.fulfill(json={"ok": True, "reply": "GIVE UP: done.", "used_model": "m"})
+
+    def verify(route):
+        code = json.loads(route.request.post_data)["cpp_code"]
+        n = 9 if "synth" in code else 3
+        route.fulfill(json={"ok": True, "is_exact": False, "matched_bytes": n, "total_bytes": 12, "match_percent": n * 8,
+                            "diff_details": [{"idx": 11, "status": "diff", "target": "C3", "compiled": "90"}],
+                            "compiled_hex": "90"})
+
+    page.route("**/api/fast-synthesize", lambda r: r.fulfill(json={"ok": True, "cpp_code": "int synth() { }"}))
+    page.route("**/api/ai-proxy", ai)
+    page.route("**/api/verify", verify)
+    page.fill("#ai-key", "test-key")
+    page.click("#btn-step2-ai")
+    page.wait_for_function("document.getElementById('verify-status').textContent.includes('The AI stopped')", timeout=30000)
+    assert "Current best C++ (9/" in prompts[0] and "int synth() { }" in prompts[0]
+    assert "FOR REFERENCE ONLY" in prompts[0] and "int twin() { return 7; }" in prompts[0]
+
+
+def test_a_tip_for_the_ai_goes_into_its_prompt_for_that_function(page):
+    """The person's tip for a function is sent with every try on it, and stays with that function."""
+    sign_in(page)
+    page.fill("#ai-tip", "It's one field registered per call, in order.")
+    prompt = page.evaluate("() => buildAiPrompt(currentTask, 'int f();', 0, [], '')")
+    assert "A TIP FROM THE PERSON WORKING ON THIS FUNCTION" in prompt and "one field registered per call" in prompt
+    other = page.evaluate("() => buildAiPrompt(Object.assign({}, currentTask, {id: 'pc_00000000'}), 'int f();', 0, [], '')")
+    assert "A TIP FROM THE PERSON" not in other
+
+
+def test_workbench_is_the_pc_game_and_other_versions_have_their_own_page(page):
+    """The Workbench asks for the PC game's functions; "Other versions" is the same page for the rest, with its own
+    list of views."""
+    page.wait_for_function("document.getElementById('wb-title').textContent.includes('Func')")
+    page.evaluate("switchView('workbench')")
+    page.wait_for_function("document.querySelector('#view-workbench .card-title').textContent === 'PC functions'")
+    pc_lanes = page.eval_on_selector_all("#lane-filter option", "els => els.map(e => e.value)")
+    assert "XB_TWIN_DONE" in pc_lanes and "PS2" not in pc_lanes and "Shared Engine" not in pc_lanes
+    page.select_option("#lane-filter", "ALL")
+    page.wait_for_function("() => true")
+    assert calls("/api/queue")[-1][1]["game"] == "pc"
+    page.click("#nav-versions")
+    page.wait_for_function("document.querySelector('#view-workbench .card-title').textContent === 'Other versions'")
+    other = page.eval_on_selector_all("#lane-filter option", "els => els.map(e => e.value)")
+    assert "Shared Engine" in other and "PS2" in other and "XB_TWIN_DONE" not in other
+    page.wait_for_function("() => true")
+    page.wait_for_timeout(500)
+    assert calls("/api/queue")[-1][1]["game"] == "other"
+    assert page.get_attribute("#nav-versions", "aria-current") == "page"
+
+
+def test_someone_new_starts_on_the_smallest_pc_functions_and_a_returning_list_is_kept(page):
+    """No saved list: the PC page starts on the smallest first. Change it, and it is what comes back next time."""
+    page.evaluate("Object.keys(localStorage).filter(k => k.startsWith('sf_wb_prefs_')).forEach(k => localStorage.removeItem(k))")
+    page.evaluate("fillLaneMenu()")
+    assert page.input_value("#sort-filter") == "SIZE_ASC"
+    page.select_option("#sort-filter", "SIZE_DESC")
+    page.evaluate("fillLaneMenu()")
+    assert page.input_value("#sort-filter") == "SIZE_DESC"
+
+
+def test_the_ai_settings_fold_into_one_line_once_a_key_is_in(page):
+    page.evaluate("document.getElementById('ai-key').value = ''; updateAiFold(true)")
+    assert page.evaluate("document.getElementById('ai-fold').open") is True
+    assert "no key yet" in page.text_content("#ai-fold-status")
+    page.evaluate("document.getElementById('ai-key').value = 'k-123'; saveAiSettings(); updateAiFold(true)")
+    assert page.evaluate("document.getElementById('ai-fold').open") is False
+    assert "key ready" in page.text_content("#ai-fold-status")
+
+
+def test_the_dashboard_says_how_to_start_or_where_you_left_off(page):
+    page.evaluate("signOutContributor && signOutContributor()")
+    page.evaluate("renderYouCard()")
+    page.wait_for_function("document.getElementById('you-title').textContent === 'New here?'")
+    assert "Start with a quick one" in page.text_content("#you-body")
+    sign_in(page)
+    page.evaluate("renderYouCard()")
+    page.wait_for_function("document.getElementById('you-title').textContent === 'Your work'")
+
+
+def test_the_buttons_that_work_through_a_list_sit_with_the_list(page):
+    assert page.evaluate("!!document.querySelector('.run-many #btn-autopilot') && !!document.querySelector('.run-many #btn-easy')"
+                         " && !!document.querySelector('.run-many #btn-names-batch')")
+    assert page.evaluate("!document.querySelector('.step-bar #btn-autopilot')")
+
+
+def test_batch_run_is_in_the_step_bar_too(page):
+    """The step bar has its own Batch Run, the same as the list's: both show the same state."""
+    sign_in(page)
+    assert page.inner_text("#btn-step-batch") == "Batch Run" == page.inner_text("#btn-autopilot")
+    page.evaluate("() => { isBusy = true; syncWorkflowButtons(); }")
+    assert page.is_disabled("#btn-step-batch") and page.is_disabled("#btn-autopilot")
+    page.evaluate("() => { isBusy = false; autopilotRunning = true; syncWorkflowButtons(); }")
+    assert page.inner_text("#btn-step-batch") == "Stop Batch" and not page.is_disabled("#btn-step-batch")
+    page.evaluate("() => { autopilotRunning = false; syncWorkflowButtons(); }")
+
+
+def test_the_patch_note_is_shown_and_sent_to_the_ai(page):
+    sign_in(page)
+    note = page.evaluate("() => { currentTask.patch_note = 'Changed by the official 1.00.2 patch: x.'; return lookalikeNote(currentTask); }")
+    assert "Changed by the official 1.00.2 patch" in note
+    prompt = page.evaluate("() => buildAiPrompt(currentTask, 'int f();', 0, [], '')")
+    assert "History of this function: Changed by the official 1.00.2 patch" in prompt
+
+
+def test_a_name_one_letter_off_asks_did_you_mean(page):
+    """Signing in with a new name one letter off a contributor's asks first: OK signs in as them, Cancel starts
+    the new name."""
+    sent = []
+
+    def login(route):
+        body = json.loads(route.request.post_data)
+        sent.append(body)
+        if body["user"] == "RRutherrford (Founder)" and not body.get("confirm_new"):
+            route.fulfill(json={"ok": False, "error": "did you mean", "similar": "RRutherrfordd (Founder)"})
+        else:
+            route.fulfill(json={"ok": True, "message": "OK"})
+    page.route("**/api/login", login)
+    page.once("dialog", lambda d: d.accept())
+    sign_in(page, "RRutherrford (Founder)", "pin-1234")
+    assert page.inner_text("#auth-user-label") == "RRutherrfordd (Founder)"
+    assert [b["user"] for b in sent] == ["RRutherrford (Founder)", "RRutherrfordd (Founder)"]
+    page.evaluate("signOutContributor()")
+    sent.clear()
+    page.once("dialog", lambda d: d.dismiss())
+    sign_in(page, "RRutherrford (Founder)", "pin-1234")
+    assert page.inner_text("#auth-user-label") == "RRutherrford (Founder)" and sent[-1].get("confirm_new") is True

@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/CopSpawnObject.cpp (4 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/CopSpawnObject.cpp (5 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 4 of 10 functions matched (40.00%). NOT COMPLETE YET.
-// The 6 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 5 of 10 functions matched (50.00%). NOT COMPLETE YET.
+// The 5 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -57,6 +57,99 @@ public:
 void* CopSpawnObject::vfunc_00()
 {
     return DAT_0082BEEC;
+}
+
+// ============================================================================
+// [VERIFIED] CopSpawnObject::vfunc_37 (0x005F48D0, 244 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as CopSpawnObject::vfunc_37 (0x001DC440), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: xb
+// va: 0x005F48D0
+// what: Cleans up the cop spawner: lets go of each held spawned object that is finished or gone and deletes its script object.
+// how: lifted from the Xbox machine code by c2scope's il2c_lift (cl 13.10.3052); calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+struct C_00444de0 { int sub_00444DE0(); };
+struct C_005f3690 { void sub_005F3690(unsigned int); };
+struct C_005f3810 { void sub_005F3810(unsigned int); };
+struct C_005f3980 { int sub_005F3980(unsigned int); };
+struct C_005f74f0 { int sub_005F74F0(); };
+struct C_005f76a0 { int sub_005F76A0(unsigned int); };
+
+extern "C" void __fastcall sub_005F48D0(char* self, int edx_unused)
+{
+    int t1002;
+    int t1004;
+    int t1008;
+    unsigned char t4;
+    int t1009;
+    int t1012;
+    int t1016;
+    unsigned char t11;
+    int t1017;
+    int t1020;
+    int t1024;
+    unsigned char t18;
+    int t1025;
+    int t1028;
+    int t1032;
+    int t1036;
+    int t1037;
+    int t1040;
+    unsigned char t29;
+    int t1043;
+    int t1046;
+    t1002 = (int)((int)0);
+    t1004 = (int)((int)(self));
+    ((C_005f3690*)((int)(self)))->sub_005F3690((unsigned int)(t1002));
+    if ((unsigned char)*(unsigned char*)((char*)(t1004) + 144) != (unsigned char)(t1002)) {
+        t1008 = (int)(*(int*)((char*)(t1004) + 140));
+        t4 = (unsigned char)((unsigned char)*(unsigned char*)((char*)(t1008) + 22) & (unsigned char)127);
+        if (t4 != (unsigned char)0 || (t1009 = (int)((C_005f74f0*)(t1008))->sub_005F74F0(), t1009 == (int)0)) {
+            t1012 = (int)(*(int*)((char*)(t1004) + 140));
+            ((C_005f76a0*)(t1012))->sub_005F76A0((unsigned int)((int)32));
+            *(unsigned char*)((char*)(t1004) + 144) = (unsigned char)((unsigned char)(t1002));
+        }
+    }
+    if ((unsigned char)*(unsigned char*)((char*)(t1004) + 152) != (unsigned char)(t1002)) {
+        t1016 = (int)(*(int*)((char*)(t1004) + 148));
+        t11 = (unsigned char)((unsigned char)*(unsigned char*)((char*)(t1016) + 22) & (unsigned char)127);
+        if (t11 != (unsigned char)0 || (t1017 = (int)((C_005f74f0*)(t1016))->sub_005F74F0(), t1017 == (int)0)) {
+            t1020 = (int)(*(int*)((char*)(t1004) + 148));
+            ((C_005f76a0*)(t1020))->sub_005F76A0((unsigned int)((int)32));
+            *(unsigned char*)((char*)(t1004) + 152) = (unsigned char)((unsigned char)(t1002));
+        }
+    }
+    if ((unsigned char)*(unsigned char*)((char*)(t1004) + 160) != (unsigned char)(t1002)) {
+        t1024 = (int)(*(int*)((char*)(t1004) + 156));
+        t18 = (unsigned char)((unsigned char)*(unsigned char*)((char*)(t1024) + 22) & (unsigned char)127);
+        if (t18 != (unsigned char)0 || (t1025 = (int)((C_005f74f0*)(t1024))->sub_005F74F0(), t1025 == (int)0)) {
+            t1028 = (int)(*(int*)((char*)(t1004) + 156));
+            ((C_005f76a0*)(t1028))->sub_005F76A0((unsigned int)((int)32));
+            *(unsigned char*)((char*)(t1004) + 160) = (unsigned char)((unsigned char)(t1002));
+        }
+    }
+    t1032 = (int)(t1004);
+    ((C_005f3810*)(t1032))->sub_005F3810((unsigned int)(t1002));
+    t1036 = (int)(t1004);
+    t1037 = (int)((C_005f3980*)(t1036))->sub_005F3980((unsigned int)(t1002));
+    if ((unsigned char)*(unsigned char*)((char*)(t1004) + 192) != (unsigned char)(t1002)) {
+        t1040 = (int)(*(int*)((char*)(t1004) + 188));
+        t29 = (unsigned char)((unsigned char)*(unsigned char*)((char*)(t1040) + 22) & (unsigned char)127);
+        if (t29 != (unsigned char)0 || (t1037 = (int)((C_005f74f0*)(t1040))->sub_005F74F0(), t1037 == (int)0)) {
+            t1043 = (int)(*(int*)((char*)(t1004) + 188));
+            t1037 = (int)((C_005f76a0*)(t1043))->sub_005F76A0((unsigned int)((int)32));
+            *(unsigned char*)((char*)(t1004) + 192) = (unsigned char)((unsigned char)(t1002));
+        }
+    }
+    t1046 = (int)(*(int*)((char*)(t1004) + 332));
+    if (t1046 != t1002) {
+        t1037 = (int)((C_00444de0*)(t1046))->sub_00444DE0();
+        *(int*)((char*)(t1004) + 332) = (int)(t1002);
+    }
+    return;
 }
 
 // ============================================================================

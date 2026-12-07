@@ -24,7 +24,9 @@ def test_prototype_is_counted_apart():
     assert "| Verified functions | **1** | 1 | 2 |" in block and "Plus 2 in the April 2006 Xbox prototype" in block
     assert block.index("PC `Scarface.exe`") < block.index("Xbox `default.xbe`")          # the main target first
     lead = RO.status_block(reg, {"verified": 1, "functions": 4, "verified_bytes": 8, "bytes": 80})
-    assert "1 of 4 functions verified (25.0%), 10.0% of its code by size" in lead
+    assert "10.0% of its code verified by size (1 of 4 functions, 25.0%)" in lead     # size first
+    lead2 = RO.status_block(reg, {"verified": 1, "functions": 4, "verified_bytes": 8, "bytes": 80, "described": 1, "readable": 0})
+    assert "1 say in plain words what they do and 0 have no stand-in names left" in lead2
 
 
 @needs_compiler

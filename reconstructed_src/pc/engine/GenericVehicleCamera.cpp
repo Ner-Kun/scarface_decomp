@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/GenericVehicleCamera.cpp (5 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/GenericVehicleCamera.cpp (6 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 5 of 9 functions matched (55.56%). NOT COMPLETE YET.
-// The 4 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 6 of 9 functions matched (66.67%). NOT COMPLETE YET.
+// The 3 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -30,6 +30,28 @@ public:
 void* GenericVehicleCamera::vfunc_00()
 {
     return DAT_00825598;
+}
+
+// ============================================================================
+// [VERIFIED] GenericVehicleCamera::vfunc_43 (0x00566900, 40 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as GenericVehicleCamera::vfunc_43 (0x00157F80), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: xb
+// va: 0x00566900
+// what: Vehicle camera: stores two angles read from the given matrix.
+// how: lifted from the Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+extern "C" double __cdecl sub_00561FF0(...);
+extern "C" double __cdecl sub_00562040(...);
+
+extern "C" void __fastcall sub_00566900(char* value, int unused, int value2)
+{
+    *(float*)((char*)(int)value + 0xe0) = (float)(double)sub_00561FF0((unsigned int)value2);
+    *(float*)((char*)(int)value + 0xe4) = (float)(double)sub_00562040((unsigned int)value2);
+    return;
 }
 
 // ============================================================================

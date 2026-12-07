@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — April 2006 prototype game.xbe, engine/BehaviourAnimPulse.cpp (3 verified)
+// SCARFACE: THE WORLD IS YOURS — April 2006 prototype game.xbe, engine/BehaviourAnimPulse.cpp (4 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 3 of 5 functions matched (60.00%). NOT COMPLETE YET.
-// The 2 still to do are listed in their place in Original_Binary_Order_Proto.cpp as "// [TODO] address name (size)"
+// PROGRESS: 4 of 5 functions matched (80.00%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_Proto.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -34,6 +34,29 @@ bool BehaviourAnimPulse::vfunc_00(int a1)
         vfunc_04();
     }
     return true;
+}
+
+// ============================================================================
+// [VERIFIED] BehaviourAnimPulse::vfunc_01 (0x0018F910, 39 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4 /arch:SSE
+// What it does: Returns 1 when the animation pulse is active and both its counters and its two floats have reached their targets.
+// ============================================================================
+// bin: proto
+// va: 0x0018F910
+// what: Returns 1 when the animation pulse is active and both its counters and its two floats have reached their targets.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+extern "C" int __fastcall sub_0018F910(char* value, int unused)
+{
+    if (*(unsigned char*)((char*)(int)value + 0x20) != 0) {
+        if (*(int*)((char*)(int)value + 0x24) == *(int*)((char*)(int)value + 0x28)) {
+            if (!(*(float*)((char*)(int)value + 0x30) != *(float*)((char*)(int)value + 0x34))) {
+                return 1;
+            }
+        }
+    }
+    return 0;
 }
 
 // ============================================================================

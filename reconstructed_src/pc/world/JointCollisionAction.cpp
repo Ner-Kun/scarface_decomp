@@ -1,13 +1,54 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, world/JointCollisionAction.cpp (1 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, world/JointCollisionAction.cpp (2 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 1 of 3 functions matched (33.33%). NOT COMPLETE YET.
-// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 2 of 3 functions matched (66.67%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
 // ============================================================================
+
+// ============================================================================
+// [VERIFIED] JointCollisionAction::vfunc_12 (0x004180B0, 69 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as JointCollisionAction::vfunc_11 (Proto 0x000D2150), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: proto
+// va: 0x004180B0
+// what: Applies the given joint's matrix from the linked skeleton to the action's drawable, or resets the drawable without a skeleton; returns true.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+extern "C" int __cdecl sub_00420760(...);
+extern "C" int __cdecl sub_00420870(...);
+struct C_00402d80 { int sub_00402D80(unsigned int); };
+
+extern "C" bool __fastcall sub_004180B0(char* value, int unused, int unused2)
+{
+    int ptr2;
+    int value2;
+    int value3;
+    int value4;
+    int ptr = *(int*)((char*)(int)value + 0xc);
+    if (ptr != 0) {
+        ptr2 = *(int*)((char*)ptr + 8);
+        value2 = *(int*)((char*)(int)value + 0x14);
+        ptr = (int)((C_00402d80*)ptr2)->sub_00402D80((unsigned int)value2);
+        value3 = *(int*)((char*)(int)value + 0x18);
+        if (value3 != 0) {
+            sub_00420870((unsigned int)value3, (unsigned int)ptr);
+            return (bool)true;
+        }
+    } else {
+        value4 = *(int*)((char*)(int)value + 0x18);
+        if (value4 != 0) {
+            ptr = (int)sub_00420760((unsigned int)value4, (unsigned int)0);
+        }
+    }
+    return (bool)true;
+}
 
 // ============================================================================
 // [VERIFIED] JointCollisionAction::vfunc_03 (0x00418220, 30 B)

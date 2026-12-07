@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — April 2006 prototype game.xbe, core/TextureAnimationController.cpp (2 verified)
+// SCARFACE: THE WORLD IS YOURS — April 2006 prototype game.xbe, core/TextureAnimationController.cpp (3 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 2 of 4 functions matched (50.00%). NOT COMPLETE YET.
-// The 2 still to do are listed in their place in Original_Binary_Order_Proto.cpp as "// [TODO] address name (size)"
+// PROGRESS: 3 of 4 functions matched (75.00%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_Proto.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -61,6 +61,62 @@ bool TextureAnimationController::vfunc_28(int a1)
     }
 L_22:
     return false;
+}
+
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::TextureAnimationController::vfunc_03 (0x0025C520, 57 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as pure3d::VertexAnimController::vfunc_03 (PC 0x006A1830), which was matched first;
+// its addresses and names were swapped for this function's.
+// pure3d::TextureAnimationController::vfunc_03 (PC 0x0025C520, 57 bytes)
+// Scalar deleting destructor: releases the ref-counted object at +0x34, runs the base
+// destructor, and frees the memory when bit 0 of the flags is set.
+
+struct RefCounted
+{
+    virtual void AddRef();
+    virtual void Release();
+};
+
+// Releases a ref-counted pointer and clears it.
+template <class T>
+inline void ReleaseAndClear(T*& ptr)
+{
+    if (ptr) {
+        ptr->Release();
+        ptr = 0;
+    }
+}
+
+extern "C" char DAT_003B2D1C[];
+extern "C" void __cdecl sub_001FCF60(int);
+
+namespace pure3d {
+
+class TextureAnimationController
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual TextureAnimationController* vfunc_03(int flags);
+    void sub_002258E0();
+    char m_pad04[0x30];
+    RefCounted* m_Field34; // +0x34
+};
+
+TextureAnimationController* TextureAnimationController::vfunc_03(int flags)
+{
+    *(int*)this = (int)DAT_003B2D1C;
+    ReleaseAndClear(m_Field34);
+    sub_002258E0();
+    if (flags & 1) {
+        sub_001FCF60((int)this);
+    }
+    return this;
 }
 
 }

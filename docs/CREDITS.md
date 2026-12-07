@@ -84,17 +84,21 @@ authors are credited in the commit history. Thank you.
   21 November 2026 traced a stall after the opening credits drive to the game's own streaming code
   ([GAME_BUGS.md](GAME_BUGS.md)). What it says the functions do is carried to thirteen Xbox functions as
   leads (`reports/recomp_leads_xb.json`). No code was copied.
-* [Scarface Fusion Fix](https://github.com/ThirteenAG/WidescreenFixesPack) by ThirteenAG (MIT), which fixes
+* [Scarface Fusion Fix](https://github.com/ThirteenAG/WidescreenFixesPack) by ThirteenAG (GPL-3.0, per the repository's licence file), which fixes
   the PC game's mouse, controller, menus and display. Where it hooks the game says what those places are
   for: fifteen Xbox functions and six variables carry such a lead (`reports/fusionfix_leads_xb.json`),
   found by looking for the same instructions in the Xbox game or through a function's PC twin. One lead,
   `findObject`, lands on the function this project had already named `FindObjectByName`. No code was
   copied, and the file holds none of the game's instructions.
+  On the PC, four functions Fusion Fix names in its comments carry those names in `reports/names.json`,
+  each checked against the game's type information or call sites (`pure3d::PrimGroupSkinnedOptimized::Display`,
+  `pure3d::d3dExtHardwareSkinning::Draw`, `pure3d::d3dTexture::SetTexture`, `Con::evaluate`).
 * For a second opinion on the scripts' names: Gangsta Team's
   [natives list](https://gangsta-team.github.io/website/#/documentation/game/natives) (public domain)
   and the word list of their [RCF explorer](https://gangsta-team.github.io/web-rcf-explorer/). The
   natives list confirmed all 820 script commands read from the Xbox program and showed the 34 only the
-  PC game has; the word list agreed with every hashed name both sides have. No name was taken from the
+  PC game has (OrgLance's [natives](https://github.com/OrgLance/natives), public domain, agrees with 848 of the 853
+  registrations read from the PC program; the other five are the debug-print commands, where its addresses are not code); the word list agreed with every hashed name both sides have. No name was taken from the
   word list ([SCRIPTS.md](SCRIPTS.md#names)).
 * For compiling TorqueScript the way the game does: the code generator of
   [Torque2D](https://github.com/TorqueGameEngines/Torque2D) (`astNodes.cc`, `compiler.cc`, MIT

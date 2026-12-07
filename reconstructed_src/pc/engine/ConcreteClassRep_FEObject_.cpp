@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/ConcreteClassRep_FEObject_.cpp (1 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/ConcreteClassRep_FEObject_.cpp (2 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 1 of 2 functions matched (50.00%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 2 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -46,5 +44,73 @@ template <> int ConcreteClassRep<FEObject>::vfunc_01()
         return ((Object*)t2)->sub_0043A050(0, m_Field28);
     }
     return 0;
+}
+
+// ============================================================================
+// [VERIFIED] ConcreteClassRep<FEObject>::vfunc_02 (0x0043AB50, 89 B)
+// By: RRutherrfordd (Founder) | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// ConcreteClassRep<FEObject>::vfunc_02 (0x0043AB50, 89 bytes)
+// Names and types are guesses taken from the disassembly. Calls and globals use their real addresses.
+//
+// What the code shows:
+//   1. sub_00492600 is called with two globals read from memory.
+//   2. The address of DAT_0080F3E0 is stored into DAT_0080C2F8.
+//   3. A 16-byte block is requested from sub_0043CE20; if that succeeds,
+//      sub_0043AAC0 is run on it with the address of sub_00438D90.
+//   4. The result (or 0) goes to sub_00491A30 with two data addresses
+//      (DAT_0072FC64 is passed twice) and two constants 2.
+// The purpose of the callees and globals cannot be read from this function,
+// so they keep their address-based stand-in names.
+
+// Stand-in type for the 16-byte block (kept as "Object", as in vfunc_01).
+struct Object
+{
+    // Runs on the freshly obtained block with a code address; its return value
+    // is used as the finished object, i.e. it behaves like a constructor.
+    // Purpose unknown, so the address name stays.
+    int sub_0043AAC0(int);
+};
+
+extern "C" char DAT_0072FC64[];
+extern "C" char DAT_007BE114[];
+extern "C" int DAT_0080C2F4;
+extern "C" int DAT_0080C2F8;
+extern "C" char DAT_0080F3E0[];
+extern "C" int DAT_0080F400;
+extern "C" char sub_00438D90[];   // only its address is taken (pushed at +2C)
+// First parameter named "size": here it is 16 and the result is then initialised
+// as an object; in vfunc_01 it is 40 for an object whose fields reach +36.
+// The meaning of the second parameter is not visible (4 here, m_Field28 in vfunc_01).
+extern "C" int __cdecl sub_0043CE20(int size, int);
+extern "C" void __cdecl sub_00492600(int, int);
+extern "C" void __cdecl sub_00491A30(int, int, int, int, int, int);
+
+class FEObject;
+
+template <class T0> class ConcreteClassRep
+{
+public:
+    virtual void vfunc_00();
+    virtual int vfunc_01();
+    virtual void vfunc_02();
+    char m_pad04[0x24];
+    char m_Field28; // +0x28 (not used here; name kept from vfunc_01)
+};
+
+template <> void ConcreteClassRep<FEObject>::vfunc_02()
+{
+    // "block": the raw 16-byte result of sub_0043CE20, null-checked before use.
+    Object* block;
+    int creator;
+
+    sub_00492600(DAT_0080F400, DAT_0080C2F4);
+    DAT_0080C2F8 = (int)DAT_0080F3E0;
+
+    // Allocate-then-initialise: skipped when the allocation returns null.
+    block = (Object*)sub_0043CE20(16, 4);
+    creator = block ? block->sub_0043AAC0((int)sub_00438D90) : 0;
+
+    sub_00491A30((int)DAT_007BE114, (int)DAT_0072FC64, creator, (int)DAT_0072FC64, 2, 2);
 }
 

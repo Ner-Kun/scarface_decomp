@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — April 2006 prototype game.xbe, engine/NumericTextField.cpp (2 verified)
+// SCARFACE: THE WORLD IS YOURS — April 2006 prototype game.xbe, engine/NumericTextField.cpp (3 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 2 of 5 functions matched (40.00%). NOT COMPLETE YET.
-// The 3 still to do are listed in their place in Original_Binary_Order_Proto.cpp as "// [TODO] address name (size)"
+// PROGRESS: 3 of 5 functions matched (60.00%). NOT COMPLETE YET.
+// The 2 still to do are listed in their place in Original_Binary_Order_Proto.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -74,5 +74,42 @@ NumericTextField* NumericTextField::vfunc_00(int a1)
         sub_00025160((int)this);
     }
     return this;
+}
+
+// ============================================================================
+// [VERIFIED] NumericTextField::vfunc_04 (0x001734F0, 63 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: Sets the number shown in the numeric text field, clears a flag and redraws its text when it has a text item.
+// ============================================================================
+// bin: proto
+// va: 0x001734F0
+// what: Sets the number shown in the numeric text field, clears a flag and redraws its text when it has a text item.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052); calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+struct il2c_gm0 { int m(unsigned int, unsigned int, unsigned int); };
+typedef int (il2c_gm0::*il2c_gp0)(unsigned int, unsigned int, unsigned int);
+
+extern "C" int __cdecl sub_00020860(...);
+
+extern "C" int __fastcall sub_001734F0(char* self, int edx_unused, int a4)
+{
+    int t1000;
+    int t1003;
+    int t1004;
+    int t1005;
+    int t1007;
+    t1000 = (int)((int)(a4));
+    t1003 = (int)((int)(self));
+    t1004 = (int)(*(int*)((char*)(t1003) + 4));
+    *(int*)((char*)(t1003) + 16) = (int)(t1000);
+    *(int*)((char*)(t1003) + 8) = (int)(t1000);
+    *(unsigned char*)((char*)(t1003) + 20) = (unsigned char)((int)0);
+    if (t1004 != (int)0) {
+        t1005 = (int)(*(int*)((char*)(t1003) + 24));
+        t1007 = (int)(*(int*)((char*)(t1004)));
+        t1000 = (int)(((il2c_gm0*)((int)(*(int*)((char*)(t1003) + 4))))->*(*(il2c_gp0*)&(*(int*)((char*)(t1007) + 144))))((unsigned int)((int)sub_00020860((unsigned int)(t1000), (unsigned int)(t1005), (unsigned int)((int)(*(int*)((char*)(t1003) + 28))))), (unsigned int)((int)0), (unsigned int)((int)1));
+    }
+    return (int)(t1000);
 }
 

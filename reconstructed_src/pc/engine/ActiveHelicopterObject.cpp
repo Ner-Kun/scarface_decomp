@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/ActiveHelicopterObject.cpp (4 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/ActiveHelicopterObject.cpp (5 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 4 of 12 functions matched (33.33%). NOT COMPLETE YET.
-// The 8 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 5 of 12 functions matched (41.67%). NOT COMPLETE YET.
+// The 7 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -132,5 +132,40 @@ ActiveHelicopterObject* ActiveHelicopterObject::vfunc_00(int a1)
         sub_0043CE70((int)this);
     }
     return this;
+}
+
+// ============================================================================
+// [VERIFIED] ActiveHelicopterObject::vfunc_07 (0x00634920, 59 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as ActiveHelicopterObject::vfunc_07 (0x00215880), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: xb
+// va: 0x00634920
+// what: Runs the base airplane step and sets a flag, clearing it again and notifying the handled object when its physics state bits are set.
+// how: lifted from the Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+struct C_00443e60 { void sub_00443E60(); };
+struct C_004d1690 { int sub_004D1690(); };
+struct C_0063a030 { void sub_0063A030(); };
+
+extern "C" void __fastcall sub_00634920(char* value, int unused)
+{
+    int ptr2;
+    ((C_0063a030*)(int)value)->sub_0063A030();
+    *(unsigned char*)((char*)(int)value + 0x6e8) = 1;
+    int ptr = (int)((C_004d1690*)(int)value)->sub_004D1690();
+    if (ptr != 0) {
+        ptr2 = (int)value + 72;
+        if (ptr2 != 0) {
+            if ((*(unsigned char*)((char*)ptr2 + 0x100) & 3) != 0) {
+                *(unsigned char*)((char*)(int)value + 0x6e8) = 0;
+                ((C_00443e60*)ptr)->sub_00443E60();
+                return;
+            }
+        }
+    }
+    return;
 }
 

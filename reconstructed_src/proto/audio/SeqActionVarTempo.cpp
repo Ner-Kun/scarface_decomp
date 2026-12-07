@@ -1,9 +1,7 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — April 2006 prototype game.xbe, audio/SeqActionVarTempo.cpp (1 verified)
+// SCARFACE: THE WORLD IS YOURS — April 2006 prototype game.xbe, audio/SeqActionVarTempo.cpp (2 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 1 of 2 functions matched (50.00%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_Proto.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 2 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
@@ -40,5 +38,26 @@ SeqActionVarTempo* SeqActionVarTempo::vfunc_00(int a1)
     return this;
 }
 
+}
+
+// ============================================================================
+// [VERIFIED] audio::SeqActionVarTempo::vfunc_06 (0x002A76F0, 41 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: Points the sequence player's tempo inputs at this action's variable data and then finishes the action.
+// ============================================================================
+// bin: proto
+// va: 0x002A76F0
+// what: Points the sequence player's tempo inputs at this action's variable data and then finishes the action.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+struct C_0029e790 { int sub_0029E790(unsigned int, unsigned int); };
+
+extern "C" void __fastcall sub_002A76F0(char* value, int unused, int obj)
+{
+    *(int*)((char*)*(int*)((char*)obj + 4) + 0x34) = *(int*)((char*)(int)value + 4) + 56;
+    *(int*)((char*)*(int*)((char*)obj + 4) + 0x3c) = *(int*)((char*)(int)value + 4) + 48;
+    ((C_0029e790*)(int)value)->sub_0029E790((unsigned int)0, (unsigned int)obj);
+    return;
 }
 

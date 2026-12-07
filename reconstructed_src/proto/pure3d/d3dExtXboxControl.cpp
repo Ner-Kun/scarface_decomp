@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — April 2006 prototype game.xbe, pure3d/d3dExtXboxControl.cpp (15 verified)
+// SCARFACE: THE WORLD IS YOURS — April 2006 prototype game.xbe, pure3d/d3dExtXboxControl.cpp (17 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 15 of 24 functions matched (62.50%). NOT COMPLETE YET.
-// The 9 still to do are listed in their place in Original_Binary_Order_Proto.cpp as "// [TODO] address name (size)"
+// PROGRESS: 17 of 24 functions matched (70.83%). NOT COMPLETE YET.
+// The 7 still to do are listed in their place in Original_Binary_Order_Proto.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -748,5 +748,53 @@ int d3dExtXboxControl::vfunc_02()
     return ((Object*)*(int*)(m_Field0C + 536))->vfunc_07() == 720;
 }
 
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::d3dExtXboxControl::vfunc_19 (0x00264BA0, 31 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: Switches on two global Xbox rendering flags and reapplies a setting from the graphics device.
+// ============================================================================
+// bin: proto
+// va: 0x00264BA0
+// what: Switches on two global Xbox rendering flags and reapplies a setting from the graphics device.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+extern "C" unsigned char DAT_0042D0F0;
+extern "C" unsigned char DAT_0048E131;
+struct C_00264af0 { int sub_00264AF0(unsigned int); };
+
+extern "C" void __fastcall sub_00264BA0(char* value, int unused)
+{
+    DAT_0042D0F0 = 1;
+    DAT_0048E131 = 1;
+    ((C_00264af0*)(int)value)->sub_00264AF0((unsigned int)*(int*)((char*)*(int*)((char*)*(int*)((char*)(int)value + 0xc) + 0x218) + 0x10));
+    return;
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::d3dExtXboxControl::vfunc_23 (0x00264C30, 38 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: Switches off two global Xbox rendering flags, sets a third, and reapplies a setting from the graphics device.
+// ============================================================================
+// bin: proto
+// va: 0x00264C30
+// what: Switches off two global Xbox rendering flags, sets a third, and reapplies a setting from the graphics device.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+extern "C" unsigned char DAT_0042D0F0;
+extern "C" unsigned char DAT_0048E131;
+extern "C" unsigned char DAT_0048E138;
+struct C_00264af0 { int sub_00264AF0(unsigned int); };
+
+extern "C" void __fastcall sub_00264C30(char* value, int unused)
+{
+    DAT_0042D0F0 = 0;
+    DAT_0048E138 = 0;
+    DAT_0048E131 = 1;
+    ((C_00264af0*)(int)value)->sub_00264AF0((unsigned int)*(int*)((char*)*(int*)((char*)*(int*)((char*)(int)value + 0xc) + 0x218) + 0x10));
+    return;
 }
 

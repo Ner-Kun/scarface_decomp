@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail Xbox default.xbe, engine/ActiveHelicopterObject.cpp (5 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail Xbox default.xbe, engine/ActiveHelicopterObject.cpp (6 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 5 of 12 functions matched (41.67%). NOT COMPLETE YET.
-// The 7 still to do are listed in their place in Original_Binary_Order_Xbox.cpp as "// [TODO] address name (size)"
+// PROGRESS: 6 of 12 functions matched (50.00%). NOT COMPLETE YET.
+// The 6 still to do are listed in their place in Original_Binary_Order_Xbox.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -223,5 +223,39 @@ ActiveHelicopterObject* ActiveHelicopterObject::vfunc_00(int a1)
         sub_00027600((int)this);
     }
     return this;
+}
+
+// ============================================================================
+// [VERIFIED] ActiveHelicopterObject::vfunc_07 (0x00215880, 59 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: Runs the base airplane step and sets a flag, clearing it again and notifying the handled object when its physics state bits are set.
+// ============================================================================
+// bin: xb
+// va: 0x00215880
+// what: Runs the base airplane step and sets a flag, clearing it again and notifying the handled object when its physics state bits are set.
+// how: lifted from the Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+struct C_0002b060 { void sub_0002B060(); };
+struct C_000abc70 { int sub_000ABC70(); };
+struct C_0021ad60 { void sub_0021AD60(); };
+
+extern "C" void __fastcall sub_00215880(char* value, int unused)
+{
+    int ptr2;
+    ((C_0021ad60*)(int)value)->sub_0021AD60();
+    *(unsigned char*)((char*)(int)value + 0x6e8) = 1;
+    int ptr = (int)((C_000abc70*)(int)value)->sub_000ABC70();
+    if (ptr != 0) {
+        ptr2 = (int)value + 72;
+        if (ptr2 != 0) {
+            if ((*(unsigned char*)((char*)ptr2 + 0x100) & 3) != 0) {
+                *(unsigned char*)((char*)(int)value + 0x6e8) = 0;
+                ((C_0002b060*)ptr)->sub_0002B060();
+                return;
+            }
+        }
+    }
+    return;
 }
 

@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — April 2006 prototype game.xbe, core/SimpleFrameController.cpp (7 verified)
+// SCARFACE: THE WORLD IS YOURS — April 2006 prototype game.xbe, core/SimpleFrameController.cpp (10 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 7 of 14 functions matched (50.00%). NOT COMPLETE YET.
-// The 7 still to do are listed in their place in Original_Binary_Order_Proto.cpp as "// [TODO] address name (size)"
+// PROGRESS: 10 of 14 functions matched (71.43%). NOT COMPLETE YET.
+// The 4 still to do are listed in their place in Original_Binary_Order_Proto.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -177,6 +177,152 @@ int SimpleFrameController::vfunc_17(int a1, int a2)
     return t1;
 }
 
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::SimpleFrameController::vfunc_18 (0x002251E0, 87 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: Sets the frame controller's play mode and, when it changes, refreshes its frame and whether it is playing.
+// ============================================================================
+// bin: proto
+// va: 0x002251E0
+// what: Sets the frame controller's play mode and, when it changes, refreshes its frame and whether it is playing.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+struct VObject {
+    virtual void Unk_00();
+    virtual void Unk_01();
+    virtual void Unk_02();
+    virtual void Unk_03();
+    virtual void Unk_04();
+    virtual void Unk_05();
+    virtual void Unk_06();
+    virtual void Unk_07();
+    virtual void Unk_08();
+    virtual void Unk_09();
+    virtual void Unk_0A();
+    virtual void Unk_0B();
+    virtual void Unk_0C();
+    virtual void Unk_0D();
+    virtual void Unk_0E();
+    virtual void Unk_0F();
+    virtual void Unk_10();
+    virtual void Unk_11();
+    virtual void Unk_12();
+    virtual void Unk_13();
+    virtual void Unk_14();
+    virtual void Unk_15();
+    virtual double Unk_16();
+};
+
+extern "C" unsigned char DAT_003AFAD0[];
+
+extern "C" int __fastcall sub_002251E0(char* value, int unused, int value2)
+{
+    int result;
+    int ptr;
+    int ptr2;
+    double f;
+    int value3;
+    int result2;
+    result = value2;
+    ptr = (int)value;
+    if (result != *(int*)((char*)ptr + 0x14)) {
+        *(int*)((char*)ptr + 0x14) = result;
+        ptr2 = ptr;
+        f = ((VObject*)ptr2)->Unk_16();
+        *(float*)((char*)ptr + 0x1c) = (float)f;
+        value3 = *(int*)((char*)ptr + 0x14);
+        if (value3 == 0) {
+            if (!(f != *(float*)DAT_003AFAD0)) {
+                *(int*)((char*)ptr + 0x18) = value3;
+            }
+        }
+        if (value3 != 3) {
+            if (value3 != 5) {
+                result2 = 1;
+                *(unsigned char*)((char*)ptr + 0x2c) = (unsigned char)result2;
+                return result2;
+            }
+        }
+        result = 0;
+        *(unsigned char*)((char*)ptr + 0x2c) = (unsigned char)result;
+    }
+    return result;
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::SimpleFrameController::vfunc_20 (0x00225240, 87 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: Sets the frame controller's second mode value and, when it changes, refreshes its frame and whether it is playing.
+// ============================================================================
+// bin: proto
+// va: 0x00225240
+// what: Sets the frame controller's second mode value and, when it changes, refreshes its frame and whether it is playing.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+struct VObject {
+    virtual void Unk_00();
+    virtual void Unk_01();
+    virtual void Unk_02();
+    virtual void Unk_03();
+    virtual void Unk_04();
+    virtual void Unk_05();
+    virtual void Unk_06();
+    virtual void Unk_07();
+    virtual void Unk_08();
+    virtual void Unk_09();
+    virtual void Unk_0A();
+    virtual void Unk_0B();
+    virtual void Unk_0C();
+    virtual void Unk_0D();
+    virtual void Unk_0E();
+    virtual void Unk_0F();
+    virtual void Unk_10();
+    virtual void Unk_11();
+    virtual void Unk_12();
+    virtual void Unk_13();
+    virtual void Unk_14();
+    virtual void Unk_15();
+    virtual double Unk_16();
+};
+
+extern "C" unsigned char DAT_003AFAD0[];
+
+extern "C" int __fastcall sub_00225240(char* value, int unused, int value2)
+{
+    int result;
+    int ptr;
+    int ptr2;
+    double f;
+    int value3;
+    int result2;
+    result = value2;
+    ptr = (int)value;
+    if (*(int*)((char*)ptr + 0x18) != result) {
+        *(int*)((char*)ptr + 0x18) = result;
+        ptr2 = ptr;
+        f = ((VObject*)ptr2)->Unk_16();
+        *(float*)((char*)ptr + 0x1c) = (float)f;
+        value3 = *(int*)((char*)ptr + 0x14);
+        if (value3 == 0) {
+            if (!(f != *(float*)DAT_003AFAD0)) {
+                *(int*)((char*)ptr + 0x18) = value3;
+            }
+        }
+        if (value3 != 3) {
+            if (value3 != 5) {
+                result2 = 1;
+                *(unsigned char*)((char*)ptr + 0x2c) = (unsigned char)result2;
+                return result2;
+            }
+        }
+        result = 0;
+        *(unsigned char*)((char*)ptr + 0x2c) = (unsigned char)result;
+    }
+    return result;
 }
 
 // ============================================================================
@@ -405,6 +551,77 @@ void SimpleFrameController::vfunc_25()
     m_Frame = 3.402823466e+38f;
     m_Field2C = true;
     m_Field10 = 1.0f;
+}
+
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::SimpleFrameController::vfunc_03 (0x00226390, 63 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as pure3d::SimpleFrameController::vfunc_03 (PC 0x0066B430), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: pc
+// va: 0x00226390
+// what: Destroys a frame controller: lets go of the object it holds, runs the base cleanup, and frees its memory when asked.
+// tool: Claude Opus 5.5
+
+// pure3d::SimpleFrameController::vfunc_03 (PC 0x00226390, 63 bytes)
+// Scalar deleting destructor: releases the ref-counted object at +0x30, puts back the base
+// class's vtable, runs the base destructor, and frees the memory when bit 0 of the flags is set.
+
+// Interface of the object held at +0x30: slot 1 drops a reference (as in
+// VertexAnimController::vfunc_03).
+struct RefCounted
+{
+    virtual void AddRef();
+    virtual void Release();
+};
+
+// Releases a ref-counted pointer and clears it.
+template <class T>
+inline void ReleaseAndClear(T*& ptr)
+{
+    if (ptr) {
+        ptr->Release();
+        ptr = 0;
+    }
+}
+
+// Vtable of SimpleFrameController, then of its base class. Names kept (address-checked).
+extern "C" char DAT_003AFBC4[];
+extern "C" char DAT_003AFADC[];
+
+// Frees the object's memory; called only when the delete flag is set. Name kept (address-checked).
+extern "C" void __cdecl sub_001FCF60(int);
+
+namespace pure3d {
+
+class SimpleFrameController
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual SimpleFrameController* vfunc_03(int flags);
+
+    // Base-class teardown. Name kept (address-checked).
+    void sub_001F7E30();
+
+    char m_pad04[0x2C];
+    RefCounted* m_OwnedRef; // +0x30: Release()d and cleared when the controller is destroyed
+};
+
+SimpleFrameController* SimpleFrameController::vfunc_03(int flags)
+{
+    *(int*)this = (int)DAT_003AFBC4;   // this class's vtable
+    ReleaseAndClear(m_OwnedRef);
+    *(int*)this = (int)DAT_003AFADC;   // the base class's vtable, for its destructor
+    sub_001F7E30();
+    if (flags & 1) {
+        sub_001FCF60((int)this);
+    }
+    return this;
 }
 
 }

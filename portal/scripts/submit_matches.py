@@ -18,12 +18,17 @@ then the C++ itself. With the portal running:
 It asks for your handle and PIN (the PIN isn't shown, stored or printed), claims each function, has the
 portal verify it, and deletes the files the portal accepted. A file the portal doesn't accept is left
 where it is, with the reason. Standard library only.
+
+Better text for a function that is already matched (real names in place of sub_..., m_Field08, same bytes)
+goes in reports/to_revise/ with the same header. The same run sends those too: the portal compiles each
+one again and keeps it in place of the stored text only when it still matches with no more unchecked
+addresses and leaves fewer things to name. Credit for the match stays with whoever matched it first.
 """
 
 from __future__ import annotations
 
 import argparse
-import getpass
+from pin_prompt import ask_pin
 import json
 import re
 import shlex
@@ -35,6 +40,9 @@ from typing import Dict, Optional, Tuple
 
 ROOT = Path(__file__).resolve().parents[2]
 FOLDER = ROOT / "reports" / "to_submit"
+REVISE_FOLDER = (
+    ROOT / "reports" / "to_revise"
+)  # better text for functions already matched
 QUEUE = ROOT / "reports" / "full_remaining_queue.json"
 HEADER = re.compile(r"^//\s*(bin|va|what|how|spec|tool)\s*:\s*(.*?)\s*$", re.I)
 
@@ -140,6 +148,52 @@ def submit(base: str, user: str, pin: str, path: Path) -> Tuple[bool, str]:
     ) or f"not a match: {res.get('matched_bytes')} of {res.get('total_bytes')} bytes"
 
 
+def revise(base: str, user: str, pin: str, path: Path) -> Tuple[bool, str]:
+    """Sends better text for an already matched function. (kept or nothing more to do, what happened)."""
+    text = path.read_text(encoding="utf-8")
+    fields, code = read_proposal(text)
+    tid = task_id(fields)
+    if not tid:
+        return False, "no '// bin:' and '// va:' lines at the top"
+    task = call(base, "/api/task?id=" + tid)
+    if not task.get("task"):
+        return (
+            False,
+            f"the portal doesn't know {tid}: {task.get('error', 'no such function')}",
+        )
+    if task["task"].get("status") != "VERIFIED":
+        return (
+            False,
+            "not matched yet: put it in reports/to_submit/ to send it as a new match",
+        )
+    res = call(
+        base,
+        "/api/verify",
+        {
+            "user": user,
+            "pin": pin,
+            "id": tid,
+            "cpp_code": code,
+            "keep_revision": True,
+            "only_if_clearer": True,
+            "batch": True,
+            **verify_options(text),
+        },
+    )
+    if res.get("revised"):
+        return True, "kept in place of the stored text"
+    if res.get("ok") is False or not res.get("verified"):
+        return (
+            False,
+            res.get("error")
+            or res.get("compiler_error")
+            or f"no longer matches: {res.get('matched_bytes')} of {res.get('total_bytes')} bytes",
+        )
+    why = res.get("not_kept") or "not kept"
+    # the same text, or a text that names no more than the stored one: nothing to gain, so the file can go
+    return (why == "Nothing changed." or why.startswith("It leaves")), why
+
+
 def recorded_meanwhile(base: str, tid: str) -> bool:
     """Whether the function is rebuilt now. While this script works through a folder, the portal matches the
     look-alikes of each function it records in the background (the same code at other addresses); one of
@@ -190,16 +244,66 @@ def another_portal(base: str, files, here: set, root: Path = ROOT) -> Optional[s
     return None
 
 
+def check_name(portal: str, user: str, pin: str) -> str:
+    """Sign in first, so a typo in the name is caught before anything is credited to it: the portal answers
+    "did you mean ...?" for a new name one or two letters off a contributor's. The name to use, "" to stop."""
+    import json as _json
+    import urllib.error as _ue
+
+    for confirm in (False, True):
+        body = {"user": user, "pin": pin}
+        if confirm:
+            body["confirm_new"] = True
+        req = urllib.request.Request(
+            portal.rstrip("/") + "/api/login",
+            data=_json.dumps(body).encode(),
+            headers={"Content-Type": "application/json"},
+            method="POST",
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=60) as r:
+                out = _json.loads(r.read() or b"{}")
+        except _ue.HTTPError as e:
+            try:
+                out = _json.loads(e.read() or b"{}")
+            except ValueError:
+                out = {}
+        except OSError:
+            return user  # an older portal without /api/login: carry on as before
+        if out.get("ok"):
+            return user
+        if out.get("similar") and not confirm:
+            print(f"Nobody is called '{user}' yet, but '{out['similar']}' is.")
+            if input(f"Did you mean '{out['similar']}'? [Y/n] ").strip().lower() in (
+                "",
+                "y",
+                "yes",
+            ):
+                return check_name(portal, out["similar"], pin)
+            continue  # a new name after all: confirm it
+        print("Sign-in failed: " + str(out.get("error") or "the portal said no."))
+        return ""
+    return ""
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument(
         "--portal", default="http://127.0.0.1:8085", help="where your portal is running"
     )
     ap.add_argument("--folder", default=str(FOLDER))
+    ap.add_argument(
+        "--revise-folder",
+        default=str(REVISE_FOLDER),
+        help="better text for functions already matched",
+    )
     args = ap.parse_args()
     files = sorted(Path(args.folder).glob("*.cpp"))
-    if not files:
-        print("Nothing to send: no .cpp files in", args.folder)
+    better = sorted(Path(args.revise_folder).glob("*.cpp"))
+    if not files and not better:
+        print(
+            "Nothing to send: no .cpp files in", args.folder, "or", args.revise_folder
+        )
         return 0
     try:
         call(args.portal, "/api/queue?limit=10")
@@ -210,12 +314,15 @@ def main() -> int:
             "- start it (START_PORTAL.bat) and try again.",
         )
         return 1
-    wrong = another_portal(args.portal, files, queued_here())
+    wrong = another_portal(args.portal, files or better, queued_here())
     if wrong:
         print(wrong)
         return 1
     user = input("Your handle: ").strip()
-    pin = getpass.getpass("Your PIN (not shown): ")
+    pin = ask_pin("Your PIN: ")
+    user = check_name(args.portal, user, pin)
+    if not user:
+        return 1
     failed = 0
     for path in files:
         ok, said = submit(args.portal, user, pin, path)
@@ -224,6 +331,20 @@ def main() -> int:
             path.unlink()
         else:
             failed += 1
+    if better:
+        print(f"Better text for {len(better)} function(s) already matched:")
+    kept = 0
+    for path in better:
+        ok, said = revise(args.portal, user, pin, path)
+        print(("  ok   " if ok else "  NO   ") + path.name + ": " + said)
+        if ok:
+            kept += said.startswith("kept")
+            path.unlink()
+        else:
+            failed += 1
+    if better:
+        print(f"{kept} of {len(better)} kept in place of the stored text.")
+    files = files + better
     print(
         f"{len(files) - failed} of {len(files)} recorded. Wait half a minute (the portal writes its lists a moment after the last match), then commit reports/ and reconstructed_src/ as the portal left them."
     )

@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — April 2006 prototype game.xbe, core/MemoryPool.cpp (6 verified)
+// SCARFACE: THE WORLD IS YOURS — April 2006 prototype game.xbe, core/MemoryPool.cpp (7 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 6 of 12 functions matched (50.00%). NOT COMPLETE YET.
-// The 6 still to do are listed in their place in Original_Binary_Order_Proto.cpp as "// [TODO] address name (size)"
+// PROGRESS: 7 of 12 functions matched (58.33%). NOT COMPLETE YET.
+// The 5 still to do are listed in their place in Original_Binary_Order_Proto.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -84,6 +84,25 @@ int MemoryPool::vfunc_12()
     return m_Field20 * m_Field1C;
 }
 
+}
+
+// ============================================================================
+// [VERIFIED] core::MemoryPool::vfunc_18 (0x0020E490, 17 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: Returns which block of the memory pool an address falls in, from its offset and the block size.
+// ============================================================================
+// bin: proto
+// va: 0x0020E490
+// what: Returns which block of the memory pool an address falls in, from its offset and the block size.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+extern "C" int __fastcall sub_0020E490(char* value, int unused, int value2)
+{
+    int value3 = value2 - *(int*)((char*)(int)value + 0x18);
+    unsigned int value4 = value3 / *(unsigned int*)((char*)(int)value + 0x1c);
+    value3 % *(unsigned int*)((char*)(int)value + 0x1c);
+    return (int)value4;
 }
 
 // ============================================================================

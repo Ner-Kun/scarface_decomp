@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/TargetHUD.cpp (3 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/TargetHUD.cpp (4 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 3 of 9 functions matched (33.33%). NOT COMPLETE YET.
-// The 6 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 4 of 9 functions matched (44.44%). NOT COMPLETE YET.
+// The 5 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -59,6 +59,54 @@ TargetHUD* TargetHUD::vfunc_01(int a1)
         sub_0043CE70((int)this);
     }
     return this;
+}
+
+// ============================================================================
+// [VERIFIED] TargetHUD::vfunc_45 (0x005D4E90, 113 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as TargetHUD::vfunc_45 (0x001C15D0), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: xb
+// va: 0x005D4E90
+// what: Deactivates the target HUD, stops it listening for three game events and resets it.
+// how: lifted from the Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+extern "C" int __cdecl sub_00430570(...);
+struct C_004309d0 { void sub_004309D0(unsigned int, unsigned int); };
+struct C_005a44f0 { int sub_005A44F0(unsigned int); };
+struct C_005d4930 { int sub_005D4930(unsigned int); };
+
+extern "C" bool __fastcall sub_005D4E90(char* value, int unused, int value2)
+{
+    int value3;
+    int value4;
+    int value5;
+    if ((unsigned char)(int)((C_005a44f0*)(int)value)->sub_005A44F0((unsigned int)value2) != 0) {
+        return (bool)true;
+    }
+    int ptr = (int)sub_00430570();
+    if ((int)value != 0) {
+        value3 = (int)value + 100;
+    } else {
+        value3 = 0;
+    }
+    ((C_004309d0*)ptr)->sub_004309D0((unsigned int)222, (unsigned int)value3);
+    if ((int)value != 0) {
+        value4 = (int)value + 100;
+    } else {
+        value4 = 0;
+    }
+    ((C_004309d0*)ptr)->sub_004309D0((unsigned int)122, (unsigned int)value4);
+    if ((int)value != 0) {
+        value5 = (int)value + 100;
+    } else {
+        value5 = 0;
+    }
+    ((C_004309d0*)ptr)->sub_004309D0((unsigned int)124, (unsigned int)value5);
+    ((C_005d4930*)(int)value)->sub_005D4930((unsigned int)0);
+    return (bool)false;
 }
 
 // ============================================================================

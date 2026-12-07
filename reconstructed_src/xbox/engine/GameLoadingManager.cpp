@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail Xbox default.xbe, engine/GameLoadingManager.cpp (2 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail Xbox default.xbe, engine/GameLoadingManager.cpp (3 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 2 of 4 functions matched (50.00%). NOT COMPLETE YET.
-// The 2 still to do are listed in their place in Original_Binary_Order_Xbox.cpp as "// [TODO] address name (size)"
+// PROGRESS: 3 of 4 functions matched (75.00%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_Xbox.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -86,5 +86,49 @@ int GameLoadingManager::vfunc_01(int a1, int a2)
     }
 L_57:
     return r_eax;
+}
+
+// ============================================================================
+// [VERIFIED] GameLoadingManager::vfunc_03 (0x0022B3D0, 67 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// bin: xb
+// va: 0x0022B3D0
+// tool: the portal's starter code (no AI)
+// GameLoadingManager::vfunc_03 (0x0022B3D0, 67 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Object
+{
+    void sub_0022B280();
+};
+
+extern "C" char DAT_003D2080[];
+extern "C" int DAT_00491F98;
+extern "C" bool DAT_00492006;
+extern "C" void __cdecl sub_000702E0(int, int, int, int, int);
+extern "C" void __cdecl sub_0022D890(void);
+extern "C" void __cdecl sub_002A9290(void);
+
+class GameLoadingManager
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual int vfunc_03(int a1, int a2);
+};
+
+int GameLoadingManager::vfunc_03(int a1, int a2)
+{
+    sub_002A9290();
+    if (DAT_00492006) {
+        sub_0022D890();
+        return 1;
+    }
+    ((Object*)DAT_00491F98)->sub_0022B280();
+    sub_000702E0((int)DAT_003D2080, 0, 0, 0, -1);
+    return 1;
 }
 

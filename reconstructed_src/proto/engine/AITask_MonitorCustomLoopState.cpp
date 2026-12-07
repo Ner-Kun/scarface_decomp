@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — April 2006 prototype game.xbe, engine/AITask_MonitorCustomLoopState.cpp (5 verified)
+// SCARFACE: THE WORLD IS YOURS — April 2006 prototype game.xbe, engine/AITask_MonitorCustomLoopState.cpp (6 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 5 of 8 functions matched (62.50%). NOT COMPLETE YET.
-// The 3 still to do are listed in their place in Original_Binary_Order_Proto.cpp as "// [TODO] address name (size)"
+// PROGRESS: 6 of 8 functions matched (75.00%). NOT COMPLETE YET.
+// The 2 still to do are listed in their place in Original_Binary_Order_Proto.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -131,6 +131,33 @@ public:
 int AITask_MonitorCustomLoopState::vfunc_44()
 {
     return 10000;
+}
+
+// ============================================================================
+// [VERIFIED] AITask_MonitorCustomLoopState::vfunc_35 (0x0010B610, 77 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: Copies two 3-float vectors from the task's owner (at +96 and +80) into the AI task's own fields at +0xEC and +0xF8.
+// ============================================================================
+// bin: proto
+// va: 0x0010B610
+// what: Copies two 3-float vectors from the task's owner (at +96 and +80) into the AI task's own fields at +0xEC and +0xF8.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+struct C_000eeaa0 { int sub_000EEAA0(); };
+
+extern "C" int __fastcall sub_0010B610(char* value, int unused)
+{
+    int ptr = (int)((C_000eeaa0*)(int)value)->sub_000EEAA0() + 96;
+    *(int*)((char*)(int)value + 0xec) = *(int*)ptr;
+    *(int*)((char*)(int)value + 0xf0) = *(int*)((char*)ptr + 4);
+    *(int*)((char*)(int)value + 0xf4) = *(int*)((char*)ptr + 8);
+    int ptr2 = (int)((C_000eeaa0*)(int)value)->sub_000EEAA0() + 80;
+    *(int*)((char*)(int)value + 0xf8) = *(int*)ptr2;
+    *(int*)((char*)(int)value + 0xfc) = *(int*)((char*)ptr2 + 4);
+    int result = *(int*)((char*)ptr2 + 8);
+    *(int*)((char*)(int)value + 0x100) = result;
+    return result;
 }
 
 // ============================================================================

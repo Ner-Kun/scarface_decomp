@@ -18,8 +18,11 @@ starts. The registering is a tiny piece of start-up code per command:
 
 So the program itself says which function is DBChangeDirtyCash and which is CharacterObject's
 AddHealth: no guessing, and nothing from outside the game. This reads those pieces out of your own
-default.xbe or game.xbe (the PC's copy of this start-up code isn't readable on disk) and writes the
-names into reports/names.json for the functions the work queue still calls sub_XXXXXXXX.
+default.xbe, game.xbe or Scarface.exe and writes the
+names into reports/names.json for the functions the work queue still calls sub_XXXXXXXX. The PC's
+Scarface.exe is read too, through the accepted protection-removed copy the portal already uses for
+checking PC matches (binaries/Scarface_unprotected.exe, by hash): its 853 registrations sit in the
+start-up code at 0x00719xxx-0x0072xxxx.
 
     python portal/tools/script_commands.py                 what it finds in binaries/
     python portal/tools/script_commands.py --write         add the names to reports/names.json
@@ -59,8 +62,8 @@ import registry_outputs as RO  # noqa: E402
 from sf_binaries import BinaryImage  # noqa: E402
 
 ROOT = HERE.parent.parent
-FILES = {"xb": "default.xbe", "proto": "game.xbe"}
-LABELS = {"xb": "the Xbox game", "proto": "the April 2006 prototype"}
+FILES = {"xb": "default.xbe", "proto": "game.xbe", "pc": "Scarface.exe"}
+LABELS = {"xb": "the Xbox game", "proto": "the April 2006 prototype", "pc": "the PC game"}
 BY = "the game's own script command table (portal/tools/script_commands.py)"
 IDENT = re.compile(r"[A-Za-z_][A-Za-z0-9_]*\Z")
 DEFAULT = re.compile(r"(sub|func|FUN|thunk)_[0-9A-Fa-f]+\Z")

@@ -1,30 +1,30 @@
 {
   "schema": "scarface_progress_v1",
-  "updated_at": "2026-12-04 16:47:36",
+  "updated_at": "2026-12-07 02:07:00",
   "compiler": "Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86",
   "verified": {
-    "pc": 12843,
-    "xb": 13172,
-    "proto": 11808,
+    "pc": 13344,
+    "xb": 13805,
+    "proto": 12776,
     "ps2": 3793,
-    "total": 26015,
-    "bytes": 1204884,
+    "total": 27149,
+    "bytes": 1300677,
     "ps2_bytes": 36032,
-    "stubs": 2217
+    "stubs": 2230
   },
   "readable": {
-    "pc": 180,
+    "pc": 184,
     "xb": 153,
-    "proto": 29,
+    "proto": 30,
     "ps2": 866,
-    "total": 333
+    "total": 337
   },
   "source": {
     "member_functions": {
-      "pc": 4567,
-      "xb": 4817,
-      "proto": 4527,
-      "total": 9384
+      "pc": 4720,
+      "xb": 4996,
+      "proto": 4801,
+      "total": 9716
     },
     "shared_class": {
       "pc": 159,
@@ -33,54 +33,53 @@
       "total": 3032
     },
     "named": {
-      "pc": 318,
-      "xb": 2839,
-      "proto": 2334,
-      "total": 3157
+      "pc": 3005,
+      "xb": 2928,
+      "proto": 2395,
+      "total": 5933
     }
   },
   "described": {
-    "pc": 2435,
-    "xb": 3732,
-    "proto": 1207,
+    "pc": 2440,
+    "xb": 4056,
+    "proto": 2121,
     "ps2": 0,
-    "total": 6167,
+    "total": 6496,
     "how": {
-      "human": 2748,
+      "human": 3151,
       "read": 169,
       "bound": 0,
-      "shape": 2106,
-      "twin": 1144
+      "shape": 2030,
+      "twin": 1146
     }
   },
   "size_buckets": {
-    "1-9 B": 3718,
-    "10-19 B": 4164,
-    "20-39 B": 9677,
-    "40-79 B": 5469,
-    "80+ B": 2987
+    "1-9 B": 3637,
+    "10-19 B": 4186,
+    "20-39 B": 9892,
+    "40-79 B": 6075,
+    "80+ B": 3359
   },
   "contributors": {
-    "RRutherrfordd (Founder)": 35275,
+    "RRutherrfordd (Founder)": 37398,
     "NoahBPeterson": 6198,
-    "lemiur": 122,
-    "RRutherrford (Founder)": 21
+    "lemiur": 122
   },
   "unattributed": 0,
   "queue": {
-    "pc": 11023,
-    "xb": 9176,
-    "proto": 10026,
+    "pc": 10453,
+    "xb": 8398,
+    "proto": 8784,
     "ps2": 20504,
-    "total": 20199,
+    "total": 18851,
     "tiers": {
-      "TIER_1_QUICK": 195,
-      "TIER_2_SMALL": 1291,
-      "TIER_3_MEDIUM": 4136,
-      "TIER_4_LARGE": 14577
+      "TIER_1_QUICK": 158,
+      "TIER_2_SMALL": 1071,
+      "TIER_3_MEDIUM": 3503,
+      "TIER_4_LARGE": 14119
     },
-    "bytes": 4887166,
-    "stubs": 92
+    "bytes": 4747930,
+    "stubs": 78
   },
   "good_first": [
     {
@@ -102,11 +101,11 @@
       "kind": "group"
     },
     {
-      "id": "xb_002FD289",
+      "id": "xb_002E0600",
       "bin": "xb",
-      "va": "0x002FD289",
-      "symbol": "sub_002FD289",
-      "size": 8,
+      "va": "0x002E0600",
+      "symbol": "sub_002E0600",
+      "size": 9,
       "why": "matching it also matches its 3 look-alikes",
       "kind": "group"
     },
@@ -115,36 +114,27 @@
       "bin": "xb",
       "va": "0x001B73A0",
       "symbol": "LockerWeaponHUD::vfunc_04",
-      "size": 14,
-      "why": "the game's class information names it",
-      "kind": "named"
-    },
-    {
-      "id": "xb_001B7C00",
-      "bin": "xb",
-      "va": "0x001B7C00",
-      "symbol": "HUDTapePlayer::vfunc_00",
       "size": 15,
       "why": "the game's class information names it",
       "kind": "named"
     },
     {
-      "id": "xb_001B7C10",
+      "id": "xb_0023E880",
       "bin": "xb",
-      "va": "0x001B7C10",
-      "symbol": "HUDTapePlayer::vfunc_01",
+      "va": "0x0023E880",
+      "symbol": "fight::ParamBranch<fight::SequenceTrack>::vfunc_05",
       "size": 15,
       "why": "the game's class information names it",
       "kind": "named"
     },
     {
-      "id": "xb_002E0600",
+      "id": "xb_00108BE0",
       "bin": "xb",
-      "va": "0x002E0600",
-      "symbol": "sub_002E0600",
-      "size": 9,
-      "why": "matching it also matches its 3 look-alikes",
-      "kind": "group"
+      "va": "0x00108BE0",
+      "symbol": "AITask_PedTraffic::vfunc_39",
+      "size": 16,
+      "why": "the game's class information names it",
+      "kind": "named"
     },
     {
       "id": "xb_0015C6C0",
@@ -165,19 +155,30 @@
       "kind": "group"
     },
     {
-      "id": "xb_002E2EE0",
+      "id": "xb_00104790",
       "bin": "xb",
-      "va": "0x002E2EE0",
-      "symbol": "sub_002E2EE0",
-      "size": 16,
+      "va": "0x00104790",
+      "symbol": "sub_00104790",
+      "size": 17,
+      "why": "matching it also matches its 2 look-alikes",
+      "kind": "group"
+    },
+    {
+      "id": "xb_0031CE10",
+      "bin": "xb",
+      "va": "0x0031CE10",
+      "symbol": "sub_0031CE10",
+      "size": 17,
       "why": "matching it also matches its 2 look-alikes",
       "kind": "group"
     }
   ],
   "pc_game": {
-    "verified": 12843,
-    "functions": 23866,
-    "verified_bytes": 567375,
-    "bytes": 3106391
+    "verified": 13344,
+    "functions": 23797,
+    "verified_bytes": 605559,
+    "bytes": 3087613,
+    "described": 2440,
+    "readable": 184
   }
 }

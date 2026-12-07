@@ -17,6 +17,10 @@ sys.path.insert(0, str(PORTAL / "scripts"))
 
 import msvc_verify as MV  # noqa: E402
 
+# Test portals never use the real shared claim list (portal/claims_service.json): tests that want one start
+# their own stand-in and set SCARFACE_CLAIMS_URL themselves.
+os.environ["SCARFACE_CLAIMS_URL"] = "off"
+
 
 def have_compiler() -> bool:
     """cl.exe is installed AND runs here (on Linux that needs wibo or Wine, on macOS Wine)."""

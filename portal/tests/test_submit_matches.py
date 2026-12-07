@@ -199,3 +199,25 @@ def test_a_verify_line_says_which_function_and_flags():
         "flags": "/O2 /Ot /Oy /G6 /Gd /GR /Zp4",
     }
     assert S.verify_options("// bin: xb\nint x;\n") == {}
+
+
+def test_better_text_for_a_matched_function_is_kept_only_when_clearer(tmp_path, monkeypatch):
+    path = tmp_path / "xb_00243FA0.cpp"
+    path.write_text(FILE, encoding="utf-8")
+    asked = []
+    answers = {"/api/task?id=xb_00243FA0": {"ok": True, "task": {"status": "VERIFIED"}},
+               "/api/verify": {"ok": True, "verified": True, "revised": True}}
+
+    def call(base, where, body=None):
+        asked.append((where, body))
+        return answers[where]
+    monkeypatch.setattr(S, "call", call)
+    assert S.revise("http://x", "me", "1234", path) == (True, "kept in place of the stored text")
+    body = asked[-1][1]
+    assert body["keep_revision"] is True and body["only_if_clearer"] is True and "/api/claim" not in [a[0] for a in asked]
+    answers["/api/verify"] = {"ok": True, "verified": True, "revised": False, "not_kept": "It leaves 3 thing(s) to name; the stored text leaves 2."}
+    assert S.revise("http://x", "me", "1234", path)[0] is True                     # nothing to gain: the file can go
+    answers["/api/verify"] = {"ok": True, "verified": False, "matched_bytes": 70, "total_bytes": 75}
+    assert S.revise("http://x", "me", "1234", path) == (False, "no longer matches: 70 of 75 bytes")
+    answers["/api/task?id=xb_00243FA0"] = {"ok": True, "task": {"status": "UNCLAIMED"}}
+    assert "not matched yet" in S.revise("http://x", "me", "1234", path)[1]

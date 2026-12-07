@@ -1,13 +1,64 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail Xbox default.xbe, audio/WmaDecoderStream.cpp (7 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail Xbox default.xbe, audio/WmaDecoderStream.cpp (10 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 7 of 12 functions matched (58.33%). NOT COMPLETE YET.
-// The 5 still to do are listed in their place in Original_Binary_Order_Xbox.cpp as "// [TODO] address name (size)"
+// PROGRESS: 10 of 12 functions matched (83.33%). NOT COMPLETE YET.
+// The 2 still to do are listed in their place in Original_Binary_Order_Xbox.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
 // ============================================================================
+
+// ============================================================================
+// [VERIFIED] audio::WmaDecoderStream::vfunc_12 (0x002D7AD0, 15 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: Destroys the inner object embedded in the WMA decoder stream, when the stream is not null.
+// ============================================================================
+// bin: xb
+// va: 0x002D7AD0
+// what: Destroys the inner object embedded in the WMA decoder stream, when the stream is not null.
+// how: lifted from the Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+struct VObject {
+    virtual int Unk_00(int);
+};
+
+extern "C" void __fastcall sub_002D7AD0(char* value, int unused)
+{
+    if ((int)value != 0) {
+        ((VObject*)((int)value + 4))->Unk_00(1);
+    }
+    return;
+}
+
+// ============================================================================
+// [VERIFIED] audio::WmaDecoderStream::vfunc_01 (0x002D7AE0, 56 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: Returns the WMA decoder stream's status (1, 2 or 3) according to its decoding state.
+// ============================================================================
+// bin: xb
+// va: 0x002D7AE0
+// what: Returns the WMA decoder stream's status (1, 2 or 3) according to its decoding state.
+// how: lifted from the Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+extern "C" int __fastcall sub_002D7AE0(char* value, int unused)
+{
+    switch ((unsigned int)*(int*)((char*)(int)value + 0x10)) {
+      case 5:
+      case 6:
+      case 7:
+        return 2;
+      case 0:
+      case 1:
+      case 2:
+      case 3:
+      case 4:
+        return 1;
+    }
+    return 3;
+}
 
 // ============================================================================
 // [VERIFIED] audio::WmaDecoderStream::vfunc_02 (0x002D80D0, 4 B)
@@ -211,6 +262,33 @@ public:
 };
 
 WmaDecoderStream::WmaDecoderStream() {}                  // building one is what makes the compiler write its tables and the thunk
+}
+
+// ============================================================================
+// [VERIFIED] audio::WmaDecoderStream::vfunc_08 (0x002D8180, 42 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: Writes the WMA stream's available amount into the output and returns true when decoding has finished or the data is ready.
+// ============================================================================
+// bin: xb
+// va: 0x002D8180
+// what: Writes the WMA stream's available amount into the output and returns true when decoding has finished or the data is ready.
+// how: lifted from the Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+extern "C" bool __fastcall sub_002D8180(char* value, int unused, int obj)
+{
+    int value2;
+    bool result;
+    if (*(int*)((char*)(int)value + 0x10) == 7) {
+        value2 = *(int*)((char*)(int)value + 0x104);
+        *(int*)obj = value2;
+        result = true;
+        return result;
+    }
+    int value3 = *(int*)((char*)(int)value + 0x20);
+    *(int*)obj = value3;
+    bool result2 = *(int*)((char*)(int)value + 0x38) == 3;
+    return result2;
 }
 
 // ============================================================================

@@ -1,13 +1,119 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail Xbox default.xbe, audio/HalRsdFileStream.cpp (6 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail Xbox default.xbe, audio/HalRsdFileStream.cpp (9 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 6 of 12 functions matched (50.00%). NOT COMPLETE YET.
-// The 6 still to do are listed in their place in Original_Binary_Order_Xbox.cpp as "// [TODO] address name (size)"
+// PROGRESS: 9 of 12 functions matched (75.00%). NOT COMPLETE YET.
+// The 3 still to do are listed in their place in Original_Binary_Order_Xbox.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
 // ============================================================================
+
+// ============================================================================
+// [VERIFIED] audio::HalRsdFileStream::vfunc_05 (0x002D6400, 65 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: Moves its position by the given amount, keeping it within range, and passes the new position on.
+// ============================================================================
+// bin: xb
+// va: 0x002D6400
+// what: Moves its position by the given amount, keeping it within range, and passes the new position on.
+// tool: c2scope il2c_lift + tidy64 (programs, no AI), run by Claude Opus 5.5
+
+struct VObject {
+    virtual void Unk_00();
+    virtual void Unk_01();
+    virtual void Unk_02();
+    virtual void Unk_03();
+    virtual void Unk_04();
+    virtual void Unk_05();
+    virtual void Unk_06();
+    virtual void Unk_07();
+    virtual void Unk_08();
+    virtual void Unk_09();
+    virtual void Unk_0A();
+    virtual void Unk_0B();
+    virtual void Unk_0C();
+    virtual void Unk_0D();
+    virtual void Unk_0E();
+    virtual void Unk_0F();
+    virtual int Unk_10();
+};
+struct VObject2 {
+    virtual void Unk_00();
+    virtual void Unk_01();
+    virtual void Unk_02();
+    virtual void Unk_03();
+    virtual void Unk_04();
+    virtual void Unk_05();
+    virtual void Unk_06();
+    virtual void Unk_07();
+    virtual void Unk_08();
+    virtual void Unk_09();
+    virtual void Unk_0A();
+    virtual void Unk_0B();
+    virtual void Unk_0C();
+    virtual void Unk_0D();
+    virtual void Unk_0E();
+    virtual void Unk_0F(int);
+};
+struct VObject3 {
+    virtual void Unk_00();
+    virtual void Unk_01();
+    virtual void Unk_02();
+    virtual void Unk_03();
+    virtual void Unk_04();
+    virtual void Unk_05();
+    virtual void Unk_06(int);
+};
+
+extern "C" void __fastcall sub_002D6400(char* value, int unused, int value2)
+{
+    int value3 = *(int*)((char*)(int)value + 0x34);
+    if (value3 == 0) {
+        value3 = ((VObject*)*(int*)((char*)(int)value + 0x20))->Unk_10();
+    }
+    int value4 = value3 - *(int*)((char*)(int)value + 0x2c) + value2;
+    *(int*)((char*)(int)value + 0x2c) = value3 - value4;
+    ((VObject2*)(int)value)->Unk_0F(3);
+    int value5 = *(int*)((char*)(int)value + 0x30);
+    int ptr = *(int*)((char*)(int)value + 0x20);
+    value2 = value5 + value4;
+    ((VObject3*)ptr)->Unk_06(value2);
+    return;
+}
+
+// ============================================================================
+// [VERIFIED] audio::HalRsdFileStream::vfunc_01 (0x002D6450, 68 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: Returns the audio file stream's status (0 to 3) according to its internal state.
+// ============================================================================
+// bin: xb
+// va: 0x002D6450
+// what: Returns the audio file stream's status (0 to 3) according to its internal state.
+// how: lifted from the Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+extern "C" int __fastcall sub_002D6450(char* value, int unused)
+{
+    int result;
+    switch ((unsigned int)(int)*(short*)((char*)(int)value + 0x44)) {
+      case 2:
+        result = 3;
+        return result;
+      case 0:
+        return 0;
+      case 1:
+      case 3:
+        return 1;
+      case 4:
+      case 5:
+      case 6:
+        return 2;
+      default:
+        result = 3;
+        return result;
+    }
+}
 
 // ============================================================================
 // [VERIFIED] audio::HalRsdFileStream::vfunc_03 (0x002D64B0, 41 B)
@@ -118,6 +224,89 @@ void HalRsdFileStream::vfunc_10()
     ((Object*)(int)this + 16)->sub_002CE4D0();
 }
 
+}
+
+// ============================================================================
+// [VERIFIED] audio::HalRsdFileStream::vfunc_07 (0x002D6520, 118 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: Starts reading up to the requested number of bytes from the audio file, capped by what is left, and returns the amount asked for.
+// ============================================================================
+// bin: xb
+// va: 0x002D6520
+// what: Starts reading up to the requested number of bytes from the audio file, capped by what is left, and returns the amount asked for.
+// how: lifted from the Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+struct VObject {
+    virtual void Unk_00();
+    virtual void Unk_01();
+    virtual void Unk_02();
+    virtual void Unk_03();
+    virtual void Unk_04();
+    virtual void Unk_05();
+    virtual void Unk_06();
+    virtual void Unk_07();
+    virtual void Unk_08();
+    virtual void Unk_09();
+    virtual void Unk_0A();
+    virtual void Unk_0B();
+    virtual void Unk_0C();
+    virtual void Unk_0D();
+    virtual void Unk_0E();
+    virtual void Unk_0F(int);
+};
+struct VObject2 {
+    virtual void Unk_00();
+    virtual void Unk_01();
+    virtual void Unk_02();
+    virtual void Unk_03();
+    virtual void Unk_04(int, int, int);
+};
+struct VObject3 {
+    virtual void Unk_00();
+    virtual void Unk_01();
+    virtual void Unk_02();
+    virtual void Unk_03();
+    virtual void Unk_04();
+    virtual void Unk_05();
+    virtual void Unk_06();
+    virtual void Unk_07();
+    virtual void Unk_08();
+    virtual void Unk_09();
+    virtual void Unk_0A();
+    virtual void Unk_0B();
+    virtual void Unk_0C();
+    virtual void Unk_0D();
+    virtual void Unk_0E();
+    virtual void Unk_0F();
+    virtual void Unk_10();
+    virtual void Unk_11();
+    virtual void Unk_12();
+    virtual void Unk_13();
+    virtual void Unk_14(int);
+};
+
+extern "C" void __cdecl sub_00283B90(...);
+extern "C" void __cdecl sub_00283BB0(...);
+extern "C" void __cdecl sub_00283BC0(...);
+
+extern "C" int __fastcall sub_002D6520(char* value, int unused, int value2, int value3, int value4)
+{
+    int value5 = *(int*)((char*)(int)value + 0x2c);
+    if ((unsigned int)value5 < (unsigned int)value4) {
+        *(int*)((char*)(int)value + 0x3c) = value5;
+    } else {
+        *(int*)((char*)(int)value + 0x3c) = value4;
+    }
+    if ((unsigned int)*(int*)((char*)(int)value + 0x3c) > 0) {
+        sub_00283B90((unsigned int)(int)&value4, (unsigned int)0);
+        ((VObject*)(int)value)->Unk_0F(2);
+        ((VObject2*)*(int*)((char*)(int)value + 0x20))->Unk_04(value2, *(int*)((char*)(int)value + 0x3c), value3);
+        ((VObject3*)*(int*)((char*)(int)value + 0x20))->Unk_14((int)&value4);
+        sub_00283BC0((unsigned int)(int)&value4);
+        sub_00283BB0((unsigned int)(int)&value4);
+    }
+    return *(int*)((char*)(int)value + 0x3c);
 }
 
 // ============================================================================

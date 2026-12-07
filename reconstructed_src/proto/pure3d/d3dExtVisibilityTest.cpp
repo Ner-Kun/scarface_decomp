@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — April 2006 prototype game.xbe, pure3d/d3dExtVisibilityTest.cpp (4 verified)
+// SCARFACE: THE WORLD IS YOURS — April 2006 prototype game.xbe, pure3d/d3dExtVisibilityTest.cpp (6 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 4 of 7 functions matched (57.14%). NOT COMPLETE YET.
-// The 3 still to do are listed in their place in Original_Binary_Order_Proto.cpp as "// [TODO] address name (size)"
+// PROGRESS: 6 of 7 functions matched (85.71%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_Proto.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -65,6 +65,34 @@ void d3dExtVisibilityTest::vfunc_02()
 }
 
 // ============================================================================
+// [VERIFIED] pure3d::d3dExtVisibilityTest::vfunc_04 (0x00237150, 33 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: Waits until the graphics card has the result of a visibility test and returns it.
+// ============================================================================
+// bin: proto
+// va: 0x00237150
+// what: Waits until the graphics card has the result of a visibility test and returns it.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+extern "C" int __stdcall sub_00314760(unsigned int, unsigned int, unsigned int);
+
+extern "C" int __stdcall sub_00237150(int value)
+{
+    int value2;
+    int value3;
+    int value4;
+    int result;
+    value2 = value;
+    do {
+        value3 = (int)&value;
+        value4 = (int)sub_00314760(value2, value3, 0);
+    } while (value4 == -2005530584);
+    result = value;
+    return result;
+}
+
+// ============================================================================
 // [VERIFIED] pure3d::d3dExtVisibilityTest::vfunc_05 (0x00237180, 17 B)
 // By: NoahBPeterson | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
 // ============================================================================
@@ -97,6 +125,45 @@ int d3dExtVisibilityTest::vfunc_05(int a1)
     return t1;
 }
 
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::d3dExtVisibilityTest::vfunc_06 (0x002371A0, 56 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: Collects the results of every pending visibility test and clears their pending flags.
+// ============================================================================
+// bin: proto
+// va: 0x002371A0
+// what: Collects the results of every pending visibility test and clears their pending flags.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+struct VObject {
+    virtual void Unk_00();
+    virtual void Unk_01();
+    virtual void Unk_02();
+    virtual void Unk_03();
+    virtual int Unk_04(int);
+};
+
+extern "C" int __fastcall sub_002371A0(char* value, int unused)
+{
+    int cursor;
+    int result = *(int*)((char*)(int)value + 0x60);
+    int index = 0;
+    if ((unsigned int)result > 0) {
+        cursor = (int)value + 56;
+        do {
+            if (*(unsigned char*)((char*)(int)value + index + 44) != 0) {
+                *(int*)cursor = ((VObject*)(int)value)->Unk_04(index);
+                *(unsigned char*)((char*)(int)value + index + 44) = 0;
+            }
+            result = *(int*)((char*)(int)value + 0x60);
+            ++index;
+            cursor += 4;
+        } while ((unsigned int)index < (unsigned int)result);
+    }
+    return result;
 }
 
 // ============================================================================

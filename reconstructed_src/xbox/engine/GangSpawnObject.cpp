@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail Xbox default.xbe, engine/GangSpawnObject.cpp (5 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail Xbox default.xbe, engine/GangSpawnObject.cpp (6 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 5 of 9 functions matched (55.56%). NOT COMPLETE YET.
-// The 4 still to do are listed in their place in Original_Binary_Order_Xbox.cpp as "// [TODO] address name (size)"
+// PROGRESS: 6 of 9 functions matched (66.67%). NOT COMPLETE YET.
+// The 3 still to do are listed in their place in Original_Binary_Order_Xbox.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -220,6 +220,51 @@ L_29:
     }
 L_4E:
     ;
+}
+
+// ============================================================================
+// [VERIFIED] GangSpawnObject::vfunc_42 (0x001E0230, 98 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: Returns true when any of the gang spawner's three enabled entries points to an object whose status bits are set.
+// ============================================================================
+// bin: xb
+// va: 0x001E0230
+// what: Returns true when any of the gang spawner's three enabled entries points to an object whose status bits are set.
+// how: lifted from the Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+extern "C" bool __fastcall sub_001E0230(char* value, int unused)
+{
+    int index2;
+    int cursor2;
+    bool result = false;
+    int index = 0;
+    int cursor = (int)value + 120;
+    do {
+        if (*(unsigned char*)((char*)(int)value + index + 129) != 0) {
+            result = (*(unsigned char*)((char*)*(int*)cursor + 0x16) & 127) != 0;
+            if (result != 0) {
+                return result;
+            }
+        }
+        ++index;
+        cursor += 4;
+    } while (index < 2);
+    if (result == 0) {
+        index2 = 0;
+        cursor2 = (int)value + 140;
+        do {
+            if (*(unsigned char*)((char*)(int)value + index2 + 144) != 0) {
+                result = (*(unsigned char*)((char*)*(int*)cursor2 + 0x16) & 127) != 0;
+                if (result != 0) {
+                    return result;
+                }
+            }
+            ++index2;
+            cursor2 += 4;
+        } while (index2 < 1);
+    }
+    return result;
 }
 
 // ============================================================================

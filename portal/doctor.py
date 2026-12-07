@@ -150,7 +150,7 @@ def check_game_files(r: Report, bin_dir: Path) -> None:
                   "Put the US Xbox disc, or the .7z / .zip / .iso download it came in, in the binaries folder. "
                   "See docs/GAME_VERSIONS.md for the accepted copy.")
         else:
-            extra = {"Scarface.exe": "Put the official 1.00.2 patch (or an installed, patched Scarface.exe) in binaries/.",
+            extra = {"Scarface.exe": "Put the official US 1.00.2 patch (or an installed Scarface.exe updated with it: PC, US version 1.00.2) in binaries/.",
                      "SLUS_211.11": "Put the US PS2 disc download (with \"ps2\" in its name) in binaries/.",
                      "game.xbe": "Put the April 2006 prototype's .zip in binaries/."}[name]
             r.add("note", f"{label} ({name}): not there (optional)", extra)
@@ -160,7 +160,7 @@ def check_game_files(r: Report, bin_dir: Path) -> None:
             r.add("ok", f"{name}: {what} (accepted): all of the PC game's code can be read")
         elif state == "ok":
             r.add("note", f"{name} is there, but the official Scarface.exe 1.00.2 is not",
-                  "It is only used beside the official file. Put the official 1.00.2 patch in binaries/.")
+                  "It is only used beside the official file. Put the official US 1.00.2 patch in binaries/.")
         elif state == "different":
             r.add("note", f"{name} is not the accepted copy, so it is ignored", GF.refusal(bin_dir / name) or "")
         elif GF.check(bin_dir / "Scarface.exe") == "ok":
@@ -178,7 +178,8 @@ def check_compiler(r: Report, compile_test: bool = True) -> None:
     bin_dir = MV.find_msvc71_bin()
     if bin_dir is None:
         r.add("fix", "The compiler (Visual C++ Toolkit 2003) isn't set up",
-              "Download VCToolkitSetup.exe (see docs/CONTRIBUTING.md), put it in the project folder and start the portal again: "
+              "Get VCToolkitSetup.exe (Microsoft no longer offers it; the Internet Archive keeps a copy: https://archive.org/details/microsoft-visual-c-toolkit-2003), "
+              "put it in the project folder and start the portal again: "
               "it sets the compiler up by itself (or run: python portal/scripts/setup_msvc71.py VCToolkitSetup.exe)",
               "Until then you can still work on decomp.me (the decomp.me button in the portal).")
         return

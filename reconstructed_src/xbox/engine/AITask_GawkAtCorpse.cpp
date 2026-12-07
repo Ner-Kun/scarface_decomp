@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail Xbox default.xbe, engine/AITask_GawkAtCorpse.cpp (4 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail Xbox default.xbe, engine/AITask_GawkAtCorpse.cpp (5 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 4 of 8 functions matched (50.00%). NOT COMPLETE YET.
-// The 4 still to do are listed in their place in Original_Binary_Order_Xbox.cpp as "// [TODO] address name (size)"
+// PROGRESS: 5 of 8 functions matched (62.50%). NOT COMPLETE YET.
+// The 3 still to do are listed in their place in Original_Binary_Order_Xbox.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -81,6 +81,37 @@ int AITask_GawkAtCorpse::vfunc_47()
         return t1;
     }
     return DAT_00489D80;
+}
+
+// ============================================================================
+// [VERIFIED] AITask_GawkAtCorpse::vfunc_50 (0x00124110, 55 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// Same machine code as AITask_GawkAtCorpse::vfunc_47 (Proto 0x001088E0), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: proto
+// va: 0x00124110
+// what: Runs a cleanup and sets the next gawk time to a random 20 to 40 seconds from now.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+extern "C" int DAT_004879E8;
+extern "C" int __cdecl sub_00107B00(...);
+extern "C" void __cdecl sub_00109480(...);
+
+extern "C" int __fastcall sub_00124110(char* value, int unused)
+{
+    int value2;
+    if ((int)value != 0) {
+        value2 = (int)value + 84;
+    } else {
+        value2 = 0;
+    }
+    sub_00109480((unsigned int)value2);
+    int value3 = *(int*)((char*)DAT_004879E8 + 0x2c);
+    int result = (int)sub_00107B00((unsigned int)20000, (unsigned int)40000) + value3;
+    *(int*)((char*)(int)value + 0x60) = result;
+    return result;
 }
 
 // ============================================================================

@@ -1,13 +1,50 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — April 2006 prototype game.xbe, ai/AIActionRepeatIndefinite.cpp (1 verified)
+// SCARFACE: THE WORLD IS YOURS — April 2006 prototype game.xbe, ai/AIActionRepeatIndefinite.cpp (2 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 1 of 2 functions matched (50.00%). NOT COMPLETE YET.
-// The 1 still to do are listed in their place in Original_Binary_Order_Proto.cpp as "// [TODO] address name (size)"
-// lines, so you can see what is missing and where; matched ones are the C++ itself.
+// PROGRESS: COMPLETE. All 2 functions are matched.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
 // ============================================================================
+
+// ============================================================================
+// [VERIFIED] AIActionRepeatIndefinite::vfunc_01 (0x00104920, 74 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: Runs the child action and restarts it whenever it finishes or fails, so the repeat never ends; always reports still running.
+// ============================================================================
+// bin: proto
+// va: 0x00104920
+// what: Runs the child action and restarts it whenever it finishes or fails, so the repeat never ends; always reports still running.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+struct VObject {
+    virtual void Unk_00();
+    virtual int Unk_01();
+};
+struct VObject2 {
+    virtual void Unk_00();
+    virtual int Unk_01();
+};
+
+struct C_00102f90 { void sub_00102F90(); };
+
+extern "C" int __fastcall sub_00104920(char* value, int unused)
+{
+    int ptr = *(int*)((char*)(int)value + 8);
+    *(unsigned char*)((char*)(int)value + 0xc) = 0;
+    int value2 = ((VObject*)ptr)->Unk_01();
+    if (value2 == 0) {
+        ((C_00102f90*)*(int*)((char*)(int)value + 8))->sub_00102F90();
+        *(unsigned char*)((char*)(int)value + 0xc) = 1;
+        return 1;
+    }
+    if (value2 == 2) {
+        ((C_00102f90*)*(int*)((char*)(int)value + 8))->sub_00102F90();
+        *(unsigned char*)((char*)(int)value + 0xc) = ((VObject2*)*(int*)((char*)(int)value + 8))->Unk_01() == 2;
+    }
+    return 1;
+}
 
 // ============================================================================
 // [VERIFIED] AIActionRepeatIndefinite::vfunc_03 (0x00104970, 38 B)

@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/MissionFailHUD.cpp (5 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, fe/MissionFailHUD.cpp (7 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 5 of 11 functions matched (45.45%). NOT COMPLETE YET.
-// The 6 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 7 of 11 functions matched (63.64%). NOT COMPLETE YET.
+// The 4 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -76,6 +76,45 @@ public:
 void MissionFailHUD::vfunc_46()
 {
     sub_005A4400();
+}
+
+// ============================================================================
+// [VERIFIED] MissionFailHUD::vfunc_47 (0x005AF780, 53 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as MissionFailHUD::vfunc_47 (0x001ACE80), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: xb
+// va: 0x005AF780
+// what: Destroys the mission-failed HUD's two child objects and then runs the base cleanup.
+// how: lifted from the Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+struct VObject {
+    virtual void Unk_00();
+    virtual void Unk_01(int);
+};
+struct VObject2 {
+    virtual void Unk_00();
+    virtual void Unk_01(int);
+};
+
+struct C_005A3C00 { void sub_005A3C00(); };
+
+extern "C" void __fastcall sub_005AF780(char* value, int unused)
+{
+    int ptr = *(int*)((char*)(int)value + 0x78);
+    if (ptr != 0) {
+        ((VObject*)ptr)->Unk_01(1);
+        *(int*)((char*)(int)value + 0x78) = 0;
+    }
+    int ptr2 = *(int*)((char*)(int)value + 0x7c);
+    if (ptr2 != 0) {
+        ((VObject2*)ptr2)->Unk_01(1);
+        *(int*)((char*)(int)value + 0x7c) = 0;
+    }
+    ((C_005A3C00*)(int)value)->sub_005A3C00();
+    return;
 }
 
 // ============================================================================
@@ -256,6 +295,145 @@ public:
 void* MissionFailHUD::vfunc_00()
 {
     return DAT_008284AC;
+}
+
+// ============================================================================
+// [VERIFIED] MissionFailHUD::vfunc_44 (0x005AFCC0, 252 B)
+// By: RRutherrfordd (Founder) | Cleaned up by: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G7 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// MissionFailHUD::vfunc_44 (0x005AFCC0, 252 bytes, the PC game)
+// Based on the matched Xbox version (0x001AD320), with the PC build's differences applied.
+//
+// What the code shows: the argument is first handed to sub_005A3D20; if that
+// returns true this function returns true and does nothing else. Otherwise it
+// runs a fixed sequence of calls, stores three values in the object, clears
+// two flag bits and returns false.
+
+// Stand-in for several unrelated objects that are only reached through pointers here.
+struct Object
+{
+    void sub_004366C0(int, const char*);
+    int sub_00430580();
+    void sub_005D7DB0(int);
+    void sub_005A5B60(int, int);
+};
+
+// Character data only ever passed by address; contents not visible here.
+extern "C" char DAT_0074D9D4[];
+extern "C" char DAT_0074FAFC[];
+extern "C" char DAT_0074FB18[];
+extern "C" char DAT_0074FB38[];
+
+// Globals loaded into ecx as the 'this' of a member call, so they hold object pointers.
+extern "C" Object* DAT_0080AC04;
+extern "C" Object* DAT_00829E88;
+extern "C" Object* DAT_00827508;
+
+// Only tested against zero.
+extern "C" int DAT_008251AC;
+
+extern "C" void __cdecl sub_00491A70(const char*, int);
+extern "C" void __cdecl sub_004922D0(const char*, int, int, int, int);
+extern "C" int __cdecl sub_0049BE20(const char*);
+extern "C" void __cdecl sub_0049BF00(int, int, int, int, int);
+extern "C" Object* __stdcall sub_00430570(int, int); // result is used as 'this' for sub_00430580
+extern "C" int __cdecl sub_00431600(void);
+extern "C" bool __stdcall sub_005A3D20(int);
+extern "C" void __cdecl sub_004F2510(int);
+
+class MissionFailHUD
+{
+public:
+    virtual void vfunc_00();
+    // Slot 1: the matched body of this slot runs sub_005AFB80 and then frees
+    // 'this' when bit 0 of its argument is set, i.e. the scalar deleting destructor.
+    virtual void ScalarDeletingDtor();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39();
+    virtual void vfunc_40();
+    virtual void vfunc_41();
+    virtual void vfunc_42();
+    virtual void vfunc_43();
+    virtual bool vfunc_44(int forwardedArg);
+    void sub_005AF920(int);
+
+    char m_pad04[0x90];         // +0x04 (the matched vfunc_47 shows two owned object pointers at +0x78 and +0x7C)
+    int m_Field94;              // +0x94  receives the return value of sub_00431600()
+    int m_ResultFor18;          // +0x98  sub_00430570(18, 0)->sub_00430580(), named after the call that fills it
+    int m_ResultFor22;          // +0x9C  sub_00430570(22, 0)->sub_00430580(), named after the call that fills it
+    unsigned char m_Flags;      // +0xA0  bit 4 is read here, bits 3 and 6 are cleared here
+};
+
+// forwardedArg: its only use is being passed unchanged to sub_005A3D20.
+bool MissionFailHUD::vfunc_44(int forwardedArg)
+{
+    int resultFor22;
+    unsigned char flags;
+
+    // Early out: sub_005A3D20 returning true means nothing below runs.
+    if (sub_005A3D20(forwardedArg)) {
+        return true;
+    }
+
+    DAT_00829E88->sub_005D7DB0(-1);
+    DAT_00827508->sub_005A5B60(70, 0);
+    sub_004922D0(DAT_0074FB38, 0, 0, 0, -1);
+    DAT_0080AC04->sub_004366C0(1, DAT_0074FB18);
+
+    // Store three values in the object.
+    m_Field94 = sub_00431600();
+    m_ResultFor18 = sub_00430570(18, 0)->sub_00430580();
+    resultFor22 = sub_00430570(22, 0)->sub_00430580();
+    flags = m_Flags;
+    m_ResultFor22 = resultFor22;
+
+    // Bit 4 of the flags goes out as a 0/1 value.
+    sub_00491A70(DAT_0074FAFC, (flags >> 4) & 1);
+    sub_0049BF00(sub_0049BE20(DAT_0074D9D4), 500, 0, 3, 0);
+
+    if (DAT_008251AC) {
+        m_Flags &= 0xF7; // clear bit 3
+    }
+    sub_004F2510(1);
+    sub_005AF920(1);
+    m_Flags &= 0xBF; // clear bit 6
+    return false;
 }
 
 // ============================================================================

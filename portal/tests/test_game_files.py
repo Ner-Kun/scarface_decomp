@@ -253,6 +253,29 @@ def test_a_wrong_scarface_exe_is_moved_aside_when_the_patch_has_the_right_one(tm
     assert (b / "Scarface.exe.not-used").read_bytes() == b"MZ unpatched 1.00"   # kept, never deleted
 
 
+def test_the_protection_removed_copy_named_scarface_exe_is_kept_under_its_own_name(tmp_path, monkeypatch):
+    """The copy people usually have, still called Scarface.exe, with the official patch beside it: the portal keeps
+    it as Scarface_unprotected.exe and takes the official Scarface.exe out of the patch. Nothing to rename by hand."""
+    b = tmp_path / "binaries"
+    b.mkdir()
+    good, cracked = b"MZ the 1.00.2 game", b"MZ the same build, protection removed"
+    monkeypatch.setitem(gf.EXPECTED, "Scarface.exe", ((hashlib.sha256(good).hexdigest(),), "PC 1.00.2"))
+    monkeypatch.setattr(gf, "_installed_pc_exe", lambda: None)
+    monkeypatch.setattr(gf, "is_unprotected_copy", lambda p: Path(p).is_file() and Path(p).read_bytes() == cracked)
+    (b / "Scarface.exe").write_bytes(cracked)
+    fake_patch(b / "Scarface 1.00.2 US Patch.exe", good)
+    logs = []
+    gf.startup(b, logs.append)
+    assert (b / "Scarface.exe").read_bytes() == good
+    assert (b / "Scarface_unprotected.exe").read_bytes() == cracked
+    assert not (b / "Scarface.exe.not-used").exists()
+    assert any("kept as Scarface_unprotected.exe" in m for m in logs)
+    # one already in place is never overwritten: a second copy under the official name is moved aside as before
+    (b / "Scarface.exe").write_bytes(cracked)
+    gf.prepare(b, lambda m: None)
+    assert (b / "Scarface_unprotected.exe").read_bytes() == cracked and (b / "Scarface.exe.not-used").exists()
+
+
 def test_xbox_disc_in_a_7z_needs_nothing_installed(tmp_path, monkeypatch):
     """The .7z is read by our own reader: no py7zr, no 7-Zip program."""
     import shutil

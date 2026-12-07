@@ -720,14 +720,17 @@ def test_the_setup_checklist_says_what_is_missing_and_how_to_fix_it(S, monkeypat
     monkeypatch.setattr(S.MOVIES, "find_ffmpeg", lambda d: None)
     monkeypatch.setattr(S.BX, "find_blender", lambda d: None)
     rows = {r["key"]: r for r in S.setup_checklist()}
-    assert list(rows) == [
-        "game",
-        "compiler",
-        "shared_claims",
-        "copied",
-        "ffmpeg",
-        "blender",
-    ]
+    assert (
+        [k for k in rows if k not in ("claims", "pc_whole")]
+        == [
+            "game",
+            "compiler",
+            "shared_claims",
+            "copied",
+            "ffmpeg",
+            "blender",
+        ]
+    )  # claims: only with its address set (rejected: our claims live in the store); pc_whole: only with the PC file here
     assert rows["shared_claims"]["needed"] == "For agents to share functions"
     assert (
         rows["game"]["ok"]
@@ -750,6 +753,59 @@ def test_the_setup_checklist_says_what_is_missing_and_how_to_fix_it(S, monkeypat
     rows = {r["key"]: r for r in S.setup_checklist()}
     assert rows["compiler"]["ok"] and "13.10.3052" in rows["compiler"]["note"]
     assert rows["blender"]["ok"] and "blender.exe" in rows["blender"]["note"]
+
+
+def test_the_checklist_says_when_most_of_the_pc_code_is_out_of_reach(S, monkeypatch):
+    """Someone with only the official Scarface.exe can check about a tenth of the PC code: the checklist says so
+    and points at the Xbox disc, which has the whole game; with the Xbox disc or the full PC reference it's fine."""
+
+    class Img:
+        def __init__(self, reference=None):
+            self.reference = reference
+
+    for k, v in (("compiler_build", lambda: ""),):
+        monkeypatch.setattr(S, k, v)
+    monkeypatch.setattr(S.GAME_FILES, "index", lambda: None)
+    monkeypatch.setattr(S.MOVIES, "find_ffmpeg", lambda d: None)
+    monkeypatch.setattr(S.BX, "find_blender", lambda d: None)
+
+    def rows_with(images):
+        monkeypatch.setattr(S, "image_for", lambda b: images.get(b))
+        return {r["key"]: r for r in S.setup_checklist()}
+
+    assert "pc_whole" not in rows_with({"xb": Img()})
+    only_pc = rows_with({"pc": Img()})["pc_whole"]
+    assert (
+        not only_pc["ok"]
+        and "Xbox disc" in only_pc["fix"]
+        and "1,500" in only_pc["fix"]
+    )
+    assert rows_with({"pc": Img(), "xb": Img()})["pc_whole"]["ok"]
+    assert (
+        rows_with({"pc": Img(reference=object())})["pc_whole"]["note"]
+        == "Every PC function can be checked"
+    )
+
+
+def test_the_portal_knows_when_it_has_only_the_protected_pc_file(S, monkeypatch):
+    """The page shows a banner when only the official, protected Scarface.exe is there: most of the PC code is hidden."""
+
+    class Img:
+        def __init__(self, reference=None):
+            self.reference = reference
+
+    monkeypatch.setattr(S, "image_for", lambda b: None)
+    assert S.pc_view() == "none"
+    monkeypatch.setattr(S, "image_for", lambda b: Img() if b == "pc" else None)
+    assert S.pc_view() == "protected"
+    monkeypatch.setattr(
+        S, "image_for", lambda b: Img(reference=object()) if b == "pc" else None
+    )
+    assert S.pc_view() == "whole"
+    page = (S.Path(S.__file__).parent / "website_kit" / "index.html").read_text(
+        encoding="utf-8"
+    )
+    assert 'id="pc-protected"' in page and "STATE.pc_view !== 'protected'" in page
 
 
 def test_a_wrong_pin_says_where_pins_are_kept_and_how_to_start_over(
@@ -1175,6 +1231,29 @@ def test_a_submission_can_pick_its_function_and_drop_flags(S):
     )
 
 
+def test_the_verify_line_in_the_code_picks_the_function_from_the_verify_button(S):
+    """The Verify button sends only the code: a template instantiation says in its '// verify:' line which
+    compiled function is the target, and that line counts as if the match had been sent with it."""
+    t = {"flags": "/O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4", "match_substr": "sub_00436E80"}
+    code = (
+        "// bin: pc\n// va: 0x00436E80\n"
+        "// verify: python portal/verify.py x.cpp --va 0x00436E80 --bin pc --match '?$_Sort@'\n#include <algorithm>\n"
+    )
+    t2, bad = S.submission_task(t, {"cpp_code": code})
+    assert not bad and t2["match_substr"] == "?$_Sort@" and t2["flags"] == t["flags"]
+    # what the request sends wins over the line; a line asking for flags of its own is refused as before
+    assert (
+        S.submission_task(t, {"cpp_code": code, "match": "?$_Rotate@"})[0][
+            "match_substr"
+        ]
+        == "?$_Rotate@"
+    )
+    assert S.submission_task(
+        t, {"cpp_code": code.replace("--match", "--flags '/FI evil.h' --match")}
+    )[1]
+    assert S.submission_task(t, {"cpp_code": "void f() {}\n"}) == (t, "")
+
+
 def test_cmov_and_fcomi_also_mean_arch_sse():
     """The 2003 compiler writes conditional moves and fcomi-style compares only under /arch:SSE."""
     sys.path.insert(0, str(conftest.PORTAL / "tools"))
@@ -1376,9 +1455,8 @@ def test_withdrawn_matches_are_out_of_the_registry_and_stay_out():
     real = json.loads(
         (root / "reports" / "verified_registry.json").read_text(encoding="utf-8")
     )["entries"]
-    assert (
-        len(out) == 37 and "pc:0x006DED30" in out
-    )  # 17 withdrawn + 27 listed, 7 in both
+    # 17 withdrawn + 27 listed, 7 in both; then 85 one-to-six-byte function endings withdrawn (December 2026)
+    assert len(out) == 122 and "pc:0x006DED30" in out
     # one of them is in the registry only when it was matched again with the protection-removed copy, which
     # has the game's own bytes where the official file has the protection's jump (docs/GAME_VERSIONS.md)
     back = set(out) & set(real)
@@ -1596,3 +1674,141 @@ def test_the_token_route_checks_the_pin_and_shows_the_key_once(
     )
     S.Handler.post_token(h, {"user": "KeyHolder", "pin": "right-pin-1234"})
     assert h.sent[-1][1]["token"] != raw
+
+
+def test_a_twin_of_another_class_starts_with_this_functions_class():
+    import decomp_portal_server as S
+
+    t = {"symbol": "pure3d::d3dExtWin32Control::vfunc_22"}
+    m = {"symbol": "pure3d::d3dExtXboxControl::vfunc_21"}
+    code = (
+        "namespace pure3d {\nclass d3dExtXboxControl { public: virtual void vfunc_21(); };\n"
+        "void d3dExtXboxControl::vfunc_21() {}\n}\n"
+    )
+    new, head = S.own_class(t, m, code, "")
+    assert "d3dExtXboxControl" not in new and "d3dExtWin32Control::vfunc_22()" in new
+    assert "renamed pure3d::d3dExtWin32Control" in head
+    t = {"symbol": "pure3d::SimpleFrameController::vfunc_03"}
+    m = {"symbol": "NISResourceLoaderAction::vfunc_03"}
+    new, head = S.own_class(t, m, "class NISResourceLoaderAction {};\n", "")
+    assert new == "class SimpleFrameController {};\n" and "fix the namespace" in head
+    assert S.own_class(t, t, "x", "") == ("x", "")
+
+
+def test_batch_runs_skip_functions_held_by_someone_else():
+    """Batch runs (the starter-code pass, look-alike porting) skip what someone else holds locally.
+
+    Merged behavior: holds live in this portal (local CLAIMED) and in the shared store the
+    server itself keeps (portal/tests/test_shared_claims.py); the Cloudflare claim list is not
+    consulted (its holder check was replaced by the store precheck in post_claim)."""
+    import decomp_portal_server as S
+
+    held = {
+        "id": "pc_00401000",
+        "status": "CLAIMED",
+        "claimed_by": "Bob",
+        "claim_expires_at": S.now_ts() + 600,
+    }
+    assert S._held_by_someone_else(held, "Alice")
+    assert not S._held_by_someone_else(held, "Bob")  # your own claim
+    free = {
+        "id": "pc_00401000",
+        "status": "UNCLAIMED",
+        "claimed_by": "",
+        "claim_expires_at": 0,
+    }
+    assert not S._held_by_someone_else(free, "Alice")
+    expired = {
+        "id": "pc_00401000",
+        "status": "CLAIMED",
+        "claimed_by": "Bob",
+        "claim_expires_at": 1,
+    }
+    assert not S._held_by_someone_else(
+        expired, "Alice"
+    )  # an expired claim holds nothing
+
+
+def test_a_function_the_patch_changed_says_so():
+    import decomp_portal_server as S
+
+    assert "sound-card crash fix" in S.patch_note({"bin": "pc", "fva_int": 0x006EFFC0})
+    assert S.patch_note({"bin": "pc", "fva_int": 0x0049B410}).startswith(
+        "New in the official 1.00.2 patch"
+    )
+    assert S.patch_note({"bin": "pc", "fva_int": 0x00401000}) == ""
+    assert S.patch_note({"bin": "xb", "fva_int": 0x006EFFC0}) == ""
+
+
+def test_stand_ins_dressed_up_as_names_still_count():
+    import readability as R
+
+    for c in (
+        "Base_sub_00444D00 x;",
+        "int m_flag1C;",
+        "char m_BufferC0[4];",
+        "int m_ResultFor18;",
+        "short m_wordInitFFFF;",
+        "void VirtualSlot0();",
+    ):
+        assert R.grade(c)["stand_ins"], c
+    for c in (
+        "char m_pad04[0x1C];",
+        "float m_Pos2D;",
+        "int m_Matrix44;",
+        "int m_slotCount;",
+        "int m_Health;",
+    ):
+        assert not R.grade(c)["stand_ins"], c
+
+
+def test_a_name_one_letter_off_a_contributors_asks_did_you_mean(
+    S, monkeypatch, tmp_path
+):
+    monkeypatch.setattr(S, "AUTH_JSON", tmp_path / "contributor_tokens.json")
+    monkeypatch.setattr(S, "LEGACY_AUTH_JSON", tmp_path / "none.json")
+    monkeypatch.setattr(
+        S,
+        "known_contributors",
+        lambda: {"RRutherrfordd (Founder)", "NoahBPeterson", "Sam"},
+    )
+    assert S.similar_contributor("RRutherrford (Founder)") == "RRutherrfordd (Founder)"
+    assert S.similar_contributor("NoahBPetersen") == "NoahBPeterson"
+    assert S.similar_contributor("Sam2") == ""  # short names are left alone
+    assert S.similar_contributor("Completely New") == ""
+    ok, why = S.authenticate("RRutherrford (Founder)", "pin-12345678")
+    assert not ok and "did you mean 'RRutherrfordd (Founder)'" in why
+    assert S.authenticate("RRutherrford (Founder)", "pin-12345678", confirm_new=True)[0]
+    assert S.authenticate("Completely New", "pin-12345678")[0]
+
+
+def test_the_protection_removed_copy_under_the_official_name_is_explained(
+    tmp_path, monkeypatch
+):
+    """A download often holds the protection-removed copy named Scarface.exe: the portal says what it is and what
+    is still needed (the official US 1.00.2 patch) instead of only "not accepted". Explaining renames nothing:
+    the rename happens when the patch is there (test_game_files)."""
+    import game_files as GF
+
+    exe = tmp_path / "Scarface.exe"
+    exe.write_bytes(b"MZ" + b"\0" * 64)
+    monkeypatch.setattr(
+        GF, "is_unprotected_copy", lambda p: str(p).endswith("Scarface.exe")
+    )
+    why = GF.refusal(exe)
+    assert (
+        "copy protection removed" in why
+        and "official US 1.00.2 patch" in why
+        and "Scarface_unprotected.exe" in why
+    )
+    lines = []
+    GF._report(
+        {n: ("different" if n == "Scarface.exe" else "ok") for n in GF.EXPECTED},
+        tmp_path,
+        None,
+        None,
+        lines.append,
+    )
+    text = "\n".join(lines)
+    assert "NOT USED on its own" in text and "another region's patch won't do" in text
+    assert exe.exists() and not (tmp_path / "Scarface_unprotected.exe").exists()

@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail Xbox default.xbe, engine/GenericCharacterCamera.cpp (5 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail Xbox default.xbe, engine/GenericCharacterCamera.cpp (7 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 5 of 11 functions matched (45.45%). NOT COMPLETE YET.
-// The 6 still to do are listed in their place in Original_Binary_Order_Xbox.cpp as "// [TODO] address name (size)"
+// PROGRESS: 7 of 11 functions matched (63.64%). NOT COMPLETE YET.
+// The 4 still to do are listed in their place in Original_Binary_Order_Xbox.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -175,5 +175,184 @@ public:
 int Class_00155690::sub_00155690()
 {
     return sub_0002AC90(m_Field28C) != 0;
+}
+
+// ============================================================================
+// [VERIFIED] GenericCharacterCamera::vfunc_39 (0x00155DA0, 175 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// bin: xb
+// va: 0x00155DA0
+// tool: zillithegreat (gemini-3.8-flash)
+// verify: python portal/verify.py xb_00155DA0.cpp --bin xb --va 0x00155DA0 --match "vfunc_39@GenericCharacterCamera@@"
+// GenericCharacterCamera::vfunc_39 (0x00155DA0, 175 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+struct Field28C
+{
+    void sub_00098B90(int);
+};
+
+extern "C" char DAT_004195CC[];
+extern "C" char DAT_00419D60[];
+extern "C" int __cdecl sub_0002AC90(int);
+extern "C" int __cdecl sub_002FC034(int, int, int, int, int);
+
+class GenericCharacterCamera
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual void vfunc_12();
+    virtual void vfunc_13();
+    virtual void vfunc_14();
+    virtual void vfunc_15();
+    virtual void vfunc_16();
+    virtual void vfunc_17();
+    virtual void vfunc_18();
+    virtual void vfunc_19();
+    virtual void vfunc_20();
+    virtual void vfunc_21();
+    virtual void vfunc_22();
+    virtual void vfunc_23();
+    virtual void vfunc_24();
+    virtual void vfunc_25();
+    virtual void vfunc_26();
+    virtual void vfunc_27();
+    virtual void vfunc_28();
+    virtual void vfunc_29();
+    virtual void vfunc_30();
+    virtual void vfunc_31();
+    virtual void vfunc_32();
+    virtual void vfunc_33();
+    virtual void vfunc_34();
+    virtual void vfunc_35();
+    virtual void vfunc_36();
+    virtual void vfunc_37();
+    virtual void vfunc_38();
+    virtual void vfunc_39(int a1);
+    char m_pad04[0xC];
+    int m_Field10; // +0x10
+    char m_pad14[0x221];
+    bool m_Field235; // +0x235
+    char m_pad236[0x1];
+    bool m_Field237; // +0x237
+    int m_Field238; // +0x238
+    int m_Field23C; // +0x23C
+    int m_Field240; // +0x240
+    char m_pad244[0x44];
+    int m_Field288; // +0x288
+    Field28C m_Field28C; // +0x28C
+    char m_pad28D[0x16];
+    bool m_Field2A3; // +0x2A3
+};
+
+void GenericCharacterCamera::vfunc_39(int a1)
+{
+    int t1, t5;
+
+    t1 = sub_0002AC90(a1);
+    if (t1) {
+        if (a1 == m_Field10) goto L_4C;
+        if (!sub_002FC034(t1, 0, (int)DAT_004195CC, (int)DAT_00419D60, 0)) goto L_4C;
+        m_Field288 = a1;
+        m_Field28C.sub_00098B90(t1);
+        goto L_56;
+    }
+L_4C:
+    m_Field288 = 0;
+L_56:
+    t5 = sub_0002AC90(*(int*)((char*)this + 0x28C));
+    if (!m_Field237) {
+        if (!t5) goto L_A2;
+        m_Field235 = true;
+        m_Field238 = *(int*)(t5 + 84);
+        m_Field23C = *(int*)(t5 + 88);
+        m_Field240 = *(int*)(t5 + 92);
+        { bool* q = &m_Field2A3; *q = true; }
+        return;
+    }
+L_A2:
+    m_Field2A3 = true;
+}
+
+// ============================================================================
+// [VERIFIED] GenericCharacterCamera::vfunc_04 (0x00157140, 79 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4 /arch:SSE
+// What it does: Character camera: starts the blend camera, resets a helper, applies its stored setting and sets two values from a scaled field.
+// ============================================================================
+// bin: xb
+// va: 0x00157140
+// what: Character camera: starts the blend camera, resets a helper, applies its stored setting and sets two values from a scaled field.
+// how: lifted from the Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+struct VObject {
+    virtual void Unk_00();
+    virtual void Unk_01();
+    virtual void Unk_02();
+    virtual void Unk_03();
+    virtual void Unk_04();
+    virtual void Unk_05();
+    virtual void Unk_06();
+    virtual void Unk_07();
+    virtual void Unk_08();
+    virtual void Unk_09();
+    virtual void Unk_0A();
+    virtual void Unk_0B();
+    virtual void Unk_0C();
+    virtual void Unk_0D();
+    virtual void Unk_0E();
+    virtual void Unk_0F();
+    virtual void Unk_10();
+    virtual void Unk_11();
+    virtual void Unk_12();
+    virtual void Unk_13();
+    virtual void Unk_14();
+    virtual void Unk_15();
+    virtual void Unk_16();
+    virtual void Unk_17();
+    virtual void Unk_18();
+    virtual void Unk_19();
+    virtual void Unk_1A();
+    virtual void Unk_1B();
+    virtual void Unk_1C();
+    virtual void Unk_1D();
+    virtual void Unk_1E();
+    virtual void Unk_1F();
+    virtual void Unk_20();
+    virtual void Unk_21();
+    virtual void Unk_22();
+    virtual void Unk_23();
+    virtual void Unk_24();
+    virtual void Unk_25();
+    virtual void Unk_26();
+    virtual int Unk_27(int);
+};
+
+extern "C" float DAT_003A00FC;
+struct C_00098b90 { void sub_00098B90(unsigned int); };
+struct C_001525e0 { void sub_001525E0(unsigned int); };
+
+extern "C" void __fastcall sub_00157140(char* value, int unused, int value2)
+{
+    ((C_001525e0*)(int)value)->sub_001525E0((unsigned int)value2);
+    ((C_00098b90*)((int)value + 652))->sub_00098B90((unsigned int)0);
+    ((VObject*)(int)value)->Unk_27(*(int*)((char*)(int)value + 0x288));
+    float f = *(float*)((char*)(int)value + 0xd4) * DAT_003A00FC;
+    *(float*)((char*)(int)value + 0x248) = f;
+    *(float*)((char*)(int)value + 0x1ec) = f;
+    return;
 }
 

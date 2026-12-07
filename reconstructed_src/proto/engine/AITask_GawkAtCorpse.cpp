@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — April 2006 prototype game.xbe, engine/AITask_GawkAtCorpse.cpp (4 verified)
+// SCARFACE: THE WORLD IS YOURS — April 2006 prototype game.xbe, engine/AITask_GawkAtCorpse.cpp (6 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 4 of 8 functions matched (50.00%). NOT COMPLETE YET.
-// The 4 still to do are listed in their place in Original_Binary_Order_Proto.cpp as "// [TODO] address name (size)"
+// PROGRESS: 6 of 8 functions matched (75.00%). NOT COMPLETE YET.
+// The 2 still to do are listed in their place in Original_Binary_Order_Proto.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -81,6 +81,62 @@ int AITask_GawkAtCorpse::vfunc_44()
         return t1;
     }
     return DAT_0045BFD4;
+}
+
+// ============================================================================
+// [VERIFIED] AITask_GawkAtCorpse::vfunc_45 (0x00108890, 70 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: Gives the character an action to stare at the corpse for a random 5 to 15 seconds.
+// ============================================================================
+// bin: proto
+// va: 0x00108890
+// what: Gives the character an action to stare at the corpse for a random 5 to 15 seconds.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+extern "C" int __cdecl sub_000F10E0(...);
+struct C_00103090 { int sub_00103090(unsigned int, unsigned int, unsigned int); };
+struct C_00103180 { int sub_00103180(unsigned int); };
+struct C_001032b0 { int sub_001032B0(unsigned int); };
+
+extern "C" void __fastcall sub_00108890(char* value, int unused, int obj)
+{
+    int value2 = (int)sub_000F10E0((unsigned int)5000, (unsigned int)15000);
+    int value3 = *(int*)((char*)(int)value + 0x58) + 4;
+    int value4 = (int)((C_00103180*)obj)->sub_00103180((unsigned int)value3);
+    int value5 = (int)((C_001032b0*)obj)->sub_001032B0((unsigned int)value2);
+    ((C_00103090*)obj)->sub_00103090((unsigned int)value5, (unsigned int)value4, (unsigned int)2);
+    return;
+}
+
+// ============================================================================
+// [VERIFIED] AITask_GawkAtCorpse::vfunc_47 (0x001088E0, 55 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: Runs a cleanup and sets the next gawk time to a random 20 to 40 seconds from now.
+// ============================================================================
+// bin: proto
+// va: 0x001088E0
+// what: Runs a cleanup and sets the next gawk time to a random 20 to 40 seconds from now.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+extern "C" int DAT_0045A0EC;
+extern "C" int __cdecl sub_000F10E0(...);
+extern "C" void __cdecl sub_000F2770(...);
+
+extern "C" int __fastcall sub_001088E0(char* value, int unused)
+{
+    int value2;
+    if ((int)value != 0) {
+        value2 = (int)value + 84;
+    } else {
+        value2 = 0;
+    }
+    sub_000F2770((unsigned int)value2);
+    int value3 = *(int*)((char*)DAT_0045A0EC + 0x2c);
+    int result = (int)sub_000F10E0((unsigned int)20000, (unsigned int)40000) + value3;
+    *(int*)((char*)(int)value + 0x60) = result;
+    return result;
 }
 
 // ============================================================================

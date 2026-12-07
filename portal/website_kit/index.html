@@ -422,12 +422,39 @@
     .w-key { width: 165px; }
     .tool-input { flex: 1; max-width: 420px; }
     .hint-small { font-size: 0.8rem; color: var(--muted); }
+    .ai-free { margin: 6px 0 2px; line-height: 1.45; }
 
     .wb-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
     .wb-title { font-family: var(--mono); font-size: 1rem; font-weight: 600; color: var(--text); word-break: break-all; }
     .wb-meta { font-size: 0.82rem; color: var(--muted); margin-top: 2px; }
     .q-why { font-size: 0.76rem; color: var(--green); margin-top: 2px; }
     .wb-what { margin-top: 8px; max-width: 640px; }
+    .link-btn { background: none; border: none; padding: 0; margin-top: 6px; color: var(--muted); font: inherit; font-size: 0.82rem; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+    .link-btn:hover { color: var(--text); }
+    .ai-fold > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .ai-fold > summary::-webkit-details-marker { display: none; }
+    .ai-fold-status { font-size: 0.86rem; color: var(--text); }
+    .ai-fold-status.warn { color: #e0a84a; }
+    .ai-fold-more { margin-left: auto; white-space: nowrap; font-size: 0.8rem; color: var(--muted); border: 1px solid var(--border, #333); padding: 3px 10px; border-radius: 4px; }
+    .ai-fold-more::after { content: 'Settings ▾'; }
+    .ai-fold[open] .ai-fold-more::after { content: 'Hide ▴'; }
+    .ai-fold[open] > summary { margin-bottom: 10px; }
+    .ai-fold:not([open]) { padding-top: 10px; padding-bottom: 10px; }
+    .tip-row { margin: 10px 0 4px; }
+    .run-many { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border, #2a2a2a); }
+    .run-many .step-lbl { display: block; margin-bottom: 8px; }
+    .run-many-btns { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    .run-many-btns .btn { padding: 8px 6px; font-size: 0.8rem; white-space: normal; line-height: 1.2; text-transform: none; letter-spacing: 0.02em; }
+    .you-steps { margin: 4px 0 0 18px; padding: 0; display: grid; gap: 10px; }
+    .you-steps li { line-height: 1.5; }
+    .you-steps .btn-sm { margin-left: 6px; }
+    .you-h { margin: 14px 0 6px; font-size: 0.82rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+    .you-row { display: flex; justify-content: space-between; gap: 12px; width: 100%; text-align: left; background: var(--panel-2, #161616); border: 1px solid var(--border, #2a2a2a); border-left: 3px solid var(--accent, #b3171d); color: var(--text); padding: 8px 12px; margin-bottom: 6px; cursor: pointer; border-radius: 3px; }
+    .you-row:hover { border-color: var(--accent, #b3171d); }
+    .you-sym { font-family: var(--mono, monospace); font-size: 0.86rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .you-meta { color: var(--muted); font-size: 0.8rem; white-space: nowrap; }
+    .you-last { margin-bottom: 6px; }
+    .you-empty .btn-sm { margin-left: 6px; }
     .wb-what label { display: block; font-size: 0.78rem; color: var(--muted); margin-bottom: 3px; }
     .wb-what-line { display: flex; gap: 8px; }
     .wb-what-line .input-box { flex: 1; min-width: 0; font-size: 0.86rem; padding: 6px 10px; }
@@ -448,7 +475,7 @@
     .chip.gold { color: var(--gold); }
     .chip.blue { color: var(--text); }
 
-    .step-bar { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; border: 1px solid var(--border); padding: 14px; border-radius: 2px; margin: 14px 0; }
+    .step-bar { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px; border: 1px solid var(--border); padding: 14px; border-radius: 2px; margin: 14px 0; }
     .step-col { display: flex; flex-direction: column; gap: 6px; }
     .step-lbl { font-size: 0.72rem; color: var(--muted); font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; }
     .step-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
@@ -524,6 +551,9 @@
     .binary-problems { border: 1px solid rgba(234, 68, 77, 0.55); background: rgba(181, 18, 27, 0.12); color: #FFD9DB; border-radius: 2px; padding: 12px 16px; margin-bottom: 18px; font-size: 0.92rem; line-height: 1.5; }
     .binary-problems strong { color: var(--error); display: block; margin-bottom: 4px; }
     .binary-problems p { margin: 4px 0 0; }
+    .pc-protected { border: 1px solid rgba(217, 164, 65, 0.55); background: rgba(217, 164, 65, 0.10); color: #F3E2BD; border-radius: 2px; padding: 12px 16px; margin-bottom: 18px; font-size: 0.92rem; line-height: 1.5; }
+    .pc-protected strong { color: var(--gold); display: block; margin-bottom: 4px; }
+    .pc-protected p { margin: 4px 0 0; }
 
     /* ---------- Game scripts ---------- */
     #view-gamefiles [hidden] { display: none; }
@@ -547,6 +577,9 @@
     .gf-mode b { display: block; font-size: 0.95rem; }
     .gf-rec { font-style: normal; font-weight: 600; font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent, #EA444D); border: 1px solid currentColor; border-radius: 2px; padding: 1px 6px; margin-left: 8px; vertical-align: 1px; }
     .setup-list { list-style: none; margin: 0; padding: 0; }
+    .setup-summary { margin: 0; font-size: 0.92rem; }
+    .setup-summary .mark-ok { color: var(--ok, #3fb37f); font-weight: 700; margin-right: 6px; }
+    .setup-summary .btn-sm { margin-left: 8px; }
     .setup-list li { display: grid; grid-template-columns: 22px 1fr; gap: 2px 10px; padding: 10px 0; border-top: 1px solid var(--line, #2a2a2a); font-size: 0.92rem; }
     .setup-list li:first-child { border-top: 0; }
     .setup-list .mark { font-weight: 700; }
@@ -719,6 +752,24 @@
     .toast[data-kind="warn"] { border-left-color: var(--gold); }
     .toast[data-kind="err"] { border-left-color: var(--blood); }
 
+    /* ---------- Error report (nothing is sent until the person presses Report) ---------- */
+    .err-report {
+      position: fixed; left: 18px; bottom: 18px; z-index: 210;
+      width: min(520px, calc(100vw - 36px));
+      background: var(--bg-card); border: 1px solid var(--border); border-left: 3px solid var(--blood);
+      border-radius: 2px; padding: 14px 16px 12px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+      font-size: 0.9rem; color: var(--text);
+    }
+    .err-report[hidden] { display: none; }
+    .err-report h4 { margin: 0 0 6px; font-size: 0.98rem; }
+    .err-report .err-what { margin: 0 0 4px; overflow-wrap: anywhere; }
+    .err-report .err-meta { margin: 0 0 10px; color: var(--text-secondary); font-size: 0.8rem; }
+    .err-report .err-note { margin: 10px 0 0; color: var(--text-secondary); font-size: 0.78rem; }
+    .err-report .err-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .err-report details { margin-top: 8px; }
+    .err-report pre { max-height: 160px; overflow: auto; margin: 6px 0 0; padding: 8px; font-size: 0.74rem;
+      background: rgba(0, 0, 0, 0.35); border: 1px solid var(--border); white-space: pre-wrap; overflow-wrap: anywhere; }
+
     /* ---------- Startup screen: covers the page until its first data is in ---------- */
     .boot-screen {
       position: fixed;
@@ -861,25 +912,29 @@
           </button>
           <button type="button" id="nav-workbench" class="side-btn view-nav" onclick="switchView('workbench')">
             <span class="side-btn-left"><span class="n" aria-hidden="true">02</span>Workbench</span>
-            <span class="side-badge" id="total-rem-count" title="Functions left to match">—</span>
+            <span class="side-badge" id="total-rem-count" title="PC functions left to match">—</span>
+          </button>
+          <button type="button" id="nav-versions" class="side-btn view-nav" onclick="switchView('versions')" title="The Xbox game, the April 2006 prototype and the PS2 game">
+            <span class="side-btn-left"><span class="n" aria-hidden="true">03</span>Other versions</span>
+            <span class="side-badge" id="versions-rem-count" title="Xbox, prototype and PS2 functions left to match">—</span>
           </button>
           <button type="button" id="nav-scripts" class="side-btn view-nav" onclick="switchView('scripts')">
-            <span class="side-btn-left"><span class="n" aria-hidden="true">03</span>Game scripts</span>
+            <span class="side-btn-left"><span class="n" aria-hidden="true">04</span>Game scripts</span>
             <span class="side-badge" id="side-scripts-count" title="Script files">—</span>
           </button>
           <button type="button" id="nav-sources" class="side-btn view-nav" onclick="switchView('sources')">
-            <span class="side-btn-left"><span class="n" aria-hidden="true">04</span>Source files</span>
+            <span class="side-btn-left"><span class="n" aria-hidden="true">05</span>Source files</span>
             <span class="side-badge" id="side-files-count" title="C++ files">—</span>
           </button>
           <button type="button" id="nav-gamefiles" class="side-btn view-nav" onclick="switchView('gamefiles')">
-            <span class="side-btn-left"><span class="n" aria-hidden="true">05</span>Game files</span>
+            <span class="side-btn-left"><span class="n" aria-hidden="true">06</span>Game files</span>
             <span class="side-badge" id="side-gamefiles-badge" title="Versions of the game found" hidden></span>
           </button>
           <button type="button" id="nav-leaderboard" class="side-btn view-nav" onclick="switchView('leaderboard')">
-            <span class="side-btn-left"><span class="n" aria-hidden="true">06</span>Leaderboard</span>
+            <span class="side-btn-left"><span class="n" aria-hidden="true">07</span>Leaderboard</span>
           </button>
           <button type="button" id="nav-how" class="side-btn view-nav" onclick="switchView('how')">
-            <span class="side-btn-left"><span class="n" aria-hidden="true">07</span>How it works</span>
+            <span class="side-btn-left"><span class="n" aria-hidden="true">08</span>How it works</span>
           </button>
         </nav>
       </div>
@@ -893,6 +948,7 @@
         </div>
         <a href="https://github.com/scarface-decomp/scarface_decomp" data-repo-link="" target="_blank" rel="noopener noreferrer" class="gh-side-link">GitHub</a>
         <a href="https://discord.gg/azvrtGBvau" target="_blank" rel="noopener noreferrer" class="gh-side-link">Discord</a>
+        <a href="https://www.reddit.com/r/ScarfaceTheGame/" target="_blank" rel="noopener noreferrer" class="gh-side-link" title="r/ScarfaceTheGame: the game's community and the project's news">Reddit</a>
         <a href="https://scarface-decomp.pages.dev/explore.html" target="_blank" rel="noopener noreferrer" class="gh-side-link" title="The website's map of every function, rebuilt or not">Map of the code</a>
       </div>
     </aside>
@@ -944,20 +1000,36 @@
       <main class="view-container">
         <h1 class="sr-only">Scarface decomp portal</h1>
         <div id="binary-problems" class="binary-problems" role="alert" hidden></div>
+        <div id="pc-protected" class="pc-protected" role="status" hidden>
+          <strong>This is the protected PC version: most of the PC game's code is hidden.</strong>
+          <p>The official <code>Scarface.exe</code> keeps nine tenths of its code encrypted, so only about 1,500 PC
+            functions can be worked on here. To see all of the game: put your US Xbox disc image (<code>.iso</code>,
+            <code>.zip</code> or <code>.7z</code>) in <code>binaries</code> (the whole game, and its matches carry over to
+            the PC), or, if you already have the same 1.00.2 build with its copy protection removed, put it in
+            <code>binaries</code> beside the official patch. Then start the portal again.</p>
+        </div>
         <!-- VIEW 1: DASHBOARD -->
         <section id="view-dashboard" class="view-pane active" aria-label="Dashboard">
           <div class="dash-hero">
             <h2 class="dash-title">Scarface: The World Is Yours</h2>
             <p class="dash-lede">Rebuild the game's code one function at a time, as C++ that compiles back to the exact original bytes.</p>
             <p class="dash-claim" aria-hidden="true">The world is <span class="pct" id="claim-pct">0%</span> yours.</p>
-            <div class="progress-bar-outer" role="progressbar" aria-label="Verified functions" aria-valuemin="0" aria-valuemax="100" id="live-bar-outer"><div id="live-bar" class="progress-bar-inner"></div></div>
+            <div class="progress-bar-outer" role="progressbar" aria-label="The PC game's code matched, by size" aria-valuemin="0" aria-valuemax="100" id="live-bar-outer"><div id="live-bar" class="progress-bar-inner"></div></div>
             <p class="dash-count" id="live-badge">—</p>
             <p class="dash-sub" id="live-by-binary"></p>
             <div class="hero-actions">
               <button type="button" class="btn primary" onclick="switchView('workbench')">Open the workbench</button>
-              <button type="button" class="btn" onclick="switchView('scripts')">Game scripts</button>
+              <button type="button" class="btn" onclick="startQuickOne()">Start with a quick one</button>
               <button type="button" class="btn" onclick="switchView('how')">How it works</button>
             </div>
+          </div>
+
+          <div class="card" id="you-card">
+            <div class="card-hdr">
+              <h3 class="card-title" id="you-title">New here?</h3>
+              <span class="hdr-note" id="you-note"></span>
+            </div>
+            <div id="you-body"></div>
           </div>
 
           <div class="card" id="setup-card" hidden>
@@ -965,6 +1037,7 @@
               <h3 class="card-title">Setup</h3>
               <span id="setup-stat" class="hdr-stat">—</span>
             </div>
+            <p class="setup-summary" id="setup-summary" hidden></p>
             <ul class="setup-list" id="setup-list"></ul>
           </div>
 
@@ -975,9 +1048,12 @@
                 <span id="live-pct-label" class="hdr-stat">—</span>
               </div>
               <div class="stat-row">
-                <span class="name">Readable game code</span><span class="val">Xbox 100% · PC ~10%</span>
-                <div class="feed-bar"><div class="feed-bar-fill ok" style="width:100%;"></div></div>
-                <span class="sub">The rest of the PC file is encrypted; the Xbox version runs the same game code.</span>
+                <span class="name">PC game <span>its code, by size</span></span><span class="val" id="feed-pc">—</span>
+                <div class="feed-bar"><div class="feed-bar-fill" id="feed-pc-bar" style="width:0%;"></div></div>
+              </div>
+              <div class="stat-row">
+                <span class="name">Other versions <span>Xbox, prototype and PS2</span></span><span class="val" id="feed-other">—</span>
+                <div class="feed-bar"><div class="feed-bar-fill ok" id="feed-other-bar" style="width:0%;"></div></div>
               </div>
               <div class="stat-row">
                 <span class="name">Look-alikes <span>one match covers them all</span></span><span class="val" id="feed-lookalikes">—</span>
@@ -991,7 +1067,7 @@
 
             <div class="card">
               <div class="card-hdr">
-                <h3 class="card-title">Pick a function</h3>
+                <h3 class="card-title">Pick a PC function</h3>
                 <span class="hdr-note">Smaller ones are quicker</span>
               </div>
               <div class="tier-grid-2x2">
@@ -1056,25 +1132,9 @@
 
               <div class="filter-row">
                 <label class="sr-only" for="lane-filter">Category</label>
-                <select id="lane-filter" class="input-box" onchange="resetPageAndLoadQueue(true)">
-                  <option value="ALL">Everything</option>
-                  <option value="GOOD_FIRST" title="Small Xbox and PC functions with a head start: a matched look-alike, matched before, or named">Good first functions</option>
-                  <option value="IN_GUIDE" title="Functions the project's specs describe: what each one does is already written down, with a link to the spec">Described by the specs</option>
-                  <option value="NEEDS_NAMES" title="Functions that already match byte for byte but still use stand-in names (sub_..., DAT_..., m_Field08) or raw addresses: work out what things are and name them. No assembly needed. Nearest to finished first.">Matched, names still to work out</option>
-                  <option value="Shared Engine">Xbox game (most of the work)</option>
-                  <option value="PC Scarface.exe">PC game</option>
-                  <option value="PS2 SLUS_211.11">PS2 game (its own compiler, checked through decomp.me)</option>
-                  <option value="PS2 overlay" title="Code the PS2 game loads when it needs it: the pause menu, the exotics shop, the business, empire and weapon screens, and the gambling mini-games">PS2 menus (overlays loaded when needed)</option>
-                  <option value="Xbox Prototype">Prototype: code not in the released game</option>
-                  <option value="class not in retail">Prototype: classes cut from the game</option>
-                  <option value="PROTO_IN_RETAIL" title="Left out of the other lists: the same code is matched along with retail, and the rest are older versions of retail functions">Prototype: also in the released game</option>
-                  <option value="PARTIAL">Partly done (resume)</option>
-                  <option value="UNCLAIMED">Not claimed</option>
-                  <option value="CLAIMED">Claimed</option>
-                  <option value="VERIFIED">Verified</option>
-                </select>
+                <select id="lane-filter" class="input-box" onchange="saveWbPrefs(); resetPageAndLoadQueue(true)"></select>
                 <label class="sr-only" for="tier-filter">Size tier</label>
-                <select id="tier-filter" class="input-box" onchange="syncTierCards(); resetPageAndLoadQueue(true)">
+                <select id="tier-filter" class="input-box" onchange="saveWbPrefs(); syncTierCards(); resetPageAndLoadQueue(true)">
                   <option value="ALL">Any size</option>
                   <option value="TIER_1_QUICK">Quick (under 20 bytes)</option>
                   <option value="TIER_2_SMALL">Small (20 to 39 bytes)</option>
@@ -1085,12 +1145,10 @@
 
               <div class="filter-row">
                 <label class="sr-only" for="sort-filter">Sort</label>
-                <select id="sort-filter" class="input-box" onchange="resetPageAndLoadQueue(true)">
-                  <option value="DEFAULT">Most look-alikes first</option>
-                  <option value="PARTIAL_FIRST">Partly done first</option>
+                <select id="sort-filter" class="input-box" onchange="saveWbPrefs(); resetPageAndLoadQueue(true)">
+                  <option value="DEFAULT" title="One function of each look-alike group first, biggest group first: matching it also matches the rest">Most look-alikes first</option>
                   <option value="SIZE_ASC">Smallest first</option>
                   <option value="SIZE_DESC">Largest first</option>
-                  <option value="VERIFIED_FIRST">Verified first</option>
                 </select>
                 <label class="sr-only" for="search-filter">Search</label>
                 <input id="search-filter" type="search" class="input-box" placeholder="Search name or address" autocomplete="off" oninput="syncSubFilterButtons(); resetPageAndLoadQueue()" />
@@ -1103,13 +1161,30 @@
                 <span id="page-info">Page —</span>
                 <button type="button" class="btn-sm" id="btn-next-page" onclick="changePage(1)">Next &rarr;</button>
               </div>
+
+              <div class="run-many">
+                <span class="step-lbl">Work through this list</span>
+                <div class="run-many-btns">
+                  <button type="button" id="btn-autopilot" class="btn btn-autopilot" onclick="toggleAutopilot()"
+                          title="Uses your AI key. Claims each function on this page in turn and runs Auto-Decompile on it.">Batch Run</button>
+                  <button type="button" id="btn-easy" class="btn btn-autopilot" onclick="toggleEasyPass()"
+                          title="No AI and no key: the portal compiles its own starter code for every open function, smallest first, and records the ones that match byte for byte. It runs in the background; you can keep working.">Match the easy ones</button>
+                  <button type="button" id="btn-names-batch" class="btn btn-autopilot" onclick="toggleNamesBatch()"
+                          title="Uses your AI key. Goes through the functions that are matched but not yet named, the nearest to finished first, and asks the AI for names. The bytes stay fixed: a version is kept only if it still matches exactly and is clearer.">Name the matched ones</button>
+                </div>
+              </div>
             </div>
 
             <!-- Editor -->
             <div class="card">
-              <div class="ai-workbench-bar">
-                <div class="ai-row">
+              <details class="ai-workbench-bar ai-fold" id="ai-fold">
+                <summary class="ai-fold-sum">
                   <span class="bar-label">AI helper</span>
+                  <span class="ai-fold-status" id="ai-fold-status">—</span>
+                  <span class="ai-meter" id="ai-meter" role="status" hidden></span>
+                  <span class="ai-fold-more" aria-hidden="true"></span>
+                </summary>
+                <div class="ai-row">
                   <label class="sr-only" for="ai-provider">AI provider</label>
                   <select id="ai-provider" class="input-box" onchange="onProviderChange()">
                     <option value="gemini">Google Gemini</option>
@@ -1131,9 +1206,13 @@
                   <label class="remember-key" title="Empty: no fixed limit. The AI keeps trying until it matches, says it can't get closer, or makes 12 tries in a row without getting any closer; every try is compiled and checked. Each try is one request on your key, so set a number to cap what a run can cost.">Stop after <input id="ai-max-tries" type="number" min="1" step="1" class="input-box w-tries" placeholder="no limit" inputmode="numeric" oninput="saveAiSettings()" /> tries</label>
                   <label class="remember-key" title="On: when the AI matches a function, it is asked once more for names only, so what gets saved reads as close to finished C++ as the code allows. The bytes stay fixed; a names version is kept only if it still matches exactly. Costs up to 3 more requests per match."><input type="checkbox" id="ai-names-after" checked /> Name things after a match</label>
                   <label class="remember-key" title="Optional. What your provider charges for a million tokens sent and a million received, in dollars: the portal then shows about what each run has cost. Leave empty to see tries and tokens only.">$ per million tokens: in <input id="ai-price-in" type="number" min="0" step="0.01" class="input-box w-tries" placeholder="-" inputmode="decimal" oninput="saveAiSettings(); renderAiMeter()" /> out <input id="ai-price-out" type="number" min="0" step="0.01" class="input-box w-tries" placeholder="-" inputmode="decimal" oninput="saveAiSettings(); renderAiMeter()" /></label>
-                  <span class="ai-meter" id="ai-meter" role="status" hidden></span>
                   <button type="button" id="btn-test-api" class="btn-sm gold" onclick="testAiConnection()">Test</button>
                 </div>
+                <p class="hint-small ai-free">No API key, or rather not pay? <b>Copy AI prompt</b> (above the editor) works with any free
+                  chat app (ChatGPT, Claude, Gemini, Copilot): paste the prompt there, paste its C++ back into the editor and press
+                  <b>Compile &amp; Verify</b>. <b>Match the easy ones</b> needs no AI at all. Free keys: OpenRouter's
+                  <code>openrouter/free</code> model (a small number of free requests a day) and Google AI Studio's free tier for
+                  Gemini; or run a model on your own computer with Ollama.</p>
                 <div class="ai-row attrib">
                   <div class="grow">
                     <label class="bar-label blue" for="contrib-tool-used">Made with</label>
@@ -1141,13 +1220,14 @@
                   </div>
                   <span class="hint-small">Saved with your match and its commit</span>
                 </div>
-              </div>
+              </details>
 
               <div class="wb-head">
                 <div style="min-width:0;">
                   <div id="wb-title" class="wb-title">Loading function...</div>
                   <div id="wb-meta" class="wb-meta"></div>
                   <div id="wb-name" class="wb-meta"></div>
+                  <button type="button" class="link-btn" id="wb-what-open" onclick="openWhat()" hidden>+ Say what it does (optional)</button>
                   <div class="wb-what" id="wb-what-row">
                     <label for="wb-what">What it does, in plain English (one line)</label>
                     <div class="wb-what-line">
@@ -1165,6 +1245,14 @@
                   <span id="wb-lease-info" class="chip gold">Unclaimed</span>
                   <span id="wb-best-checkpoint" class="chip blue">Saved: 0 B</span>
                 </div>
+              </div>
+
+              <div class="ai-row attrib tip-row">
+                <div class="grow">
+                  <label class="bar-label blue" for="ai-tip">Tip for the AI</label>
+                  <input id="ai-tip" type="text" class="input-box tool-input" placeholder="Optional: what you know about this function, e.g. it's a long list of the same call, one per field" maxlength="600" oninput="saveAiTip()" />
+                </div>
+                <span class="hint-small">Sent with every AI try on this function</span>
               </div>
 
               <div class="step-bar">
@@ -1185,15 +1273,14 @@
                   <button type="button" id="btn-step3-verify" class="btn btn-verify" onclick="verifyCurrentFunction()" disabled>3. Compile &amp; Verify</button>
                 </div>
                 <div class="step-col">
-                  <span class="step-lbl">Save or run many</span>
-                  <div class="step-pair">
-                    <button type="button" id="btn-step4-cancel" class="btn btn-cancel" onclick="cancelAndSavePartial()" disabled>Cancel &amp; Save</button>
-                    <button type="button" id="btn-autopilot" class="btn btn-autopilot" onclick="toggleAutopilot()">Batch Run</button>
-                    <button type="button" id="btn-names-batch" class="btn btn-autopilot" onclick="toggleNamesBatch()"
-                            title="Uses your AI key. Goes through the functions that are matched but not yet named, the nearest to finished first, and asks the AI for names. The bytes stay fixed: a version is kept only if it still matches exactly and is clearer.">Name the matched ones</button>
-                    <button type="button" id="btn-easy" class="btn btn-autopilot" onclick="toggleEasyPass()"
-                            title="No AI and no key: the portal compiles its own starter code for every open function, smallest first, and records the ones that match byte for byte. It runs in the background; you can keep working.">Match the easy ones</button>
-                  </div>
+                  <span class="step-lbl">Stop for now</span>
+                  <button type="button" id="btn-step4-cancel" class="btn btn-cancel" onclick="cancelAndSavePartial()" disabled
+                          title="Keeps your best code so far and lets the function go, so you or someone else can pick it up later">Cancel &amp; Save</button>
+                </div>
+                <div class="step-col">
+                  <span class="step-lbl">Or do many</span>
+                  <button type="button" id="btn-step-batch" class="btn btn-autopilot" onclick="toggleAutopilot()"
+                          title="Uses your AI key. Claims each function on this page of the list in turn and runs Auto-Decompile on it.">Batch Run</button>
                 </div>
               </div>
 
@@ -1618,6 +1705,19 @@
   </div>
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <aside id="err-report" class="err-report" role="alertdialog" aria-labelledby="err-report-title" hidden>
+    <h4 id="err-report-title">Something went wrong in the portal</h4>
+    <p class="err-what" id="err-report-what"></p>
+    <p class="err-meta" id="err-report-meta"></p>
+    <div class="err-actions">
+      <a class="btn-sm" id="err-report-search" href="#" target="_blank" rel="noopener noreferrer" title="Opens GitHub's list of issues with this error's id">1. See if it's already reported</a>
+      <a class="btn-sm" id="err-report-send" href="#" target="_blank" rel="noopener noreferrer" title="Opens a new GitHub issue with the report filled in; you press Submit there">2. Report it on GitHub</a>
+      <button type="button" class="btn-sm" id="err-report-copy" onclick="copyErrorReport()" title="Copies the report, to paste in #help on Discord">Copy the report</button>
+      <button type="button" class="btn-sm" onclick="hideErrorReport()">Dismiss</button>
+    </div>
+    <details><summary>What the report says</summary><pre id="err-report-detail"></pre></details>
+    <p class="err-note">Nothing is sent unless you press Report and then Submit on GitHub. Folder names and your user name have already been taken out. Your work is not affected: matches are saved as you go.</p>
+  </aside>
 
   <dialog id="submit-dialog" class="sd-dialog" aria-labelledby="sd-title">
     <h2 id="sd-title" class="sd-title"></h2>
@@ -1854,7 +1954,74 @@
    * =================================================================== */
   const NL = '\n';
   const FENCE = String.fromCharCode(96).repeat(3);
-  const VIEWS = ['dashboard', 'workbench', 'scripts', 'sources', 'gamefiles', 'leaderboard', 'how'];
+  const VIEWS = ['dashboard', 'workbench', 'versions', 'scripts', 'sources', 'gamefiles', 'leaderboard', 'how'];
+  // The Workbench lists the PC game, the main target; "Other versions" is the same page for the Xbox game,
+  // the prototype and the PS2 game. Each has its own list of views.
+  let WB_GAME = 'pc';
+  let PICK_FIRST = false;              // open the list's first function once it loads (the page's game changed)
+  const LANES = {
+    pc: [
+      ['ALL', 'All PC functions', 'Every PC function still to match'],
+      ['XB_TWIN_DONE', 'Head start: Xbox version matched', "PC functions whose Xbox version is already matched: they open with that code, Xbox addresses already renamed to the PC's"],
+      ['GOOD_FIRST', 'Good first functions', 'Small functions with a head start: a matched look-alike, matched before, or named'],
+      ['PARTIAL', 'Partly done (resume)', 'Functions with a saved best attempt'],
+      ['NEEDS_NAMES', 'Matched, names still to work out', 'Functions that already match byte for byte but still use stand-in names (sub_..., DAT_..., m_Field08) or raw addresses: name them. No assembly needed. Nearest to finished first.'],
+      ['VERIFIED', 'Already matched', 'Matched functions, to read, tidy or try on their look-alikes'],
+    ],
+    other: [
+      ['ALL', 'Everything', 'Every function of the Xbox game, the prototype and the PS2 game still to match'],
+      ['Shared Engine', 'Xbox game', 'The released Xbox game'],
+      ['Xbox Prototype', 'Prototype: code not in the released game', 'The April 2006 prototype, including the classes cut from the game'],
+      ['PROTO_IN_RETAIL', 'Prototype: also in the released game', 'Left out of the other lists: the same code is matched along with retail, and the rest are older versions of retail functions'],
+      ['PS2', 'PS2 game (its own compiler, checked through decomp.me)', 'The PS2 game and the code it loads when needed (menus, shops, mini-games)'],
+      ['GOOD_FIRST', 'Good first functions', 'Small functions with a head start: a matched look-alike, matched before, or named'],
+      ['IN_GUIDE', 'Described by the specs', "What each one does is already written down, with a link to the spec"],
+      ['PARTIAL', 'Partly done (resume)', 'Functions with a saved best attempt'],
+      ['NEEDS_NAMES', 'Matched, names still to work out', 'Functions that already match byte for byte but still use stand-in names: name them. No assembly needed.'],
+      ['VERIFIED', 'Already matched', 'Matched functions, to read, tidy or try on their look-alikes'],
+    ],
+  };
+  function saveWbPrefs() {
+    const lane = $('lane-filter') && $('lane-filter').value;
+    if (!lane) return;
+    LS.set('sf_wb_prefs_' + WB_GAME, JSON.stringify({ lane, tier: $('tier-filter').value, sort: $('sort-filter').value }));
+  }
+  function startQuickOne() {
+    switchView('workbench');
+    $('lane-filter').value = 'ALL';
+    $('tier-filter').value = 'TIER_1_QUICK';
+    $('sort-filter').value = 'SIZE_ASC';
+    $('search-filter').value = '';
+    PICK_FIRST = true;
+    syncTierCards();
+    resetPageAndLoadQueue(true);
+  }
+  function fillLaneMenu() {
+    const sel = $('lane-filter');
+    if (!sel) return;
+    const keep = sel.value;
+    sel.innerHTML = '';
+    LANES[WB_GAME].forEach(([v, label, tip]) => {
+      const o = document.createElement('option');
+      o.value = v; o.textContent = label; if (tip) o.title = tip;
+      sel.appendChild(o);
+    });
+    sel.value = LANES[WB_GAME].some((l) => l[0] === keep) ? keep : 'ALL';
+    // Each page remembers the list, size and order you last used; someone new starts on the smallest first.
+    const pref = LS.get('sf_wb_prefs_' + WB_GAME, null);
+    let saved = null;
+    try { saved = pref ? JSON.parse(pref) : null; } catch (e) { saved = null; }
+    if (saved) {
+      if (LANES[WB_GAME].some((l) => l[0] === saved.lane)) sel.value = saved.lane;
+      if ([...$('tier-filter').options].some((o) => o.value === saved.tier)) $('tier-filter').value = saved.tier;
+      if ([...$('sort-filter').options].some((o) => o.value === saved.sort)) $('sort-filter').value = saved.sort;
+    } else {
+      $('tier-filter').value = 'ALL';
+      $('sort-filter').value = WB_GAME === 'pc' ? 'SIZE_ASC' : 'DEFAULT';
+    }
+    const title = document.querySelector('#view-workbench .card-title');
+    if (title) title.textContent = WB_GAME === 'pc' ? 'PC functions' : 'Other versions';
+  }
   const STATUS_CLASSES = new Set(['UNCLAIMED', 'CLAIMED', 'PARTIAL', 'VERIFIED']);
   const DIFF_CLASSES = new Set(['match', 'linked', 'reloc', 'diff']);
   const MAX_SCRIPT_BYTES = 32 * 1024 * 1024;
@@ -1867,7 +2034,7 @@
     gemini: ['gemini-3.8-flash', 'gemini-4-argon', 'gemini-3.6-flash', 'gemini-3.5-flash-lite', 'gemini-flash-latest', 'CUSTOM'],
     openai: ['gpt-6.1-sol', 'gpt-6-astra', 'gpt-6.1-terra', 'gpt-6-luna', 'CUSTOM'],
     anthropic: ['claude-sonnet-5-5', 'claude-fable-5-2', 'claude-opus-5-5', 'claude-fable-5-1', 'claude-haiku-5-5', 'CUSTOM'],
-    argon: ['openrouter/auto', 'anthropic/claude-fable-5.2', 'openai/gpt-6-astra', 'openai/gpt-6.1-sol', 'google/gemini-4-argon',
+    argon: ['openrouter/auto', 'openrouter/free', 'anthropic/claude-fable-5.2', 'openai/gpt-6-astra', 'openai/gpt-6.1-sol', 'google/gemini-4-argon',
             'google/gemini-3.8-flash', 'anthropic/claude-opus-5.5', 'anthropic/claude-sonnet-5.5', 'x-ai/grok-4.7',
             'deepseek/deepseek-v4-pro', 'moonshotai/kimi-k3.1-pro', 'qwen/qwen3-coder-next',
             '~anthropic/claude-fable-latest', '~openai/gpt-astra-latest', 'CUSTOM'],
@@ -1976,7 +2143,9 @@
     try { window.__lastReqId = res.headers.get('X-Request-ID') || window.__lastReqId || ''; } catch (e) { /* headers are a bonus */ }
     const text = await res.text();
     try {
-      return JSON.parse(text);
+      const data = JSON.parse(text);
+      if (data && data.report && data.report.id) showErrorReport(data.report);   // the server could not finish: offer a report
+      return data;
     } catch (e) {
       const err = new Error(res.status === 404
         ? 'this server has no ' + url.split('?')[0] + ' endpoint (HTTP 404)'
@@ -2021,6 +2190,68 @@
     st.textContent = text || '';
     st.dataset.kind = kind || 'muted';
   }
+
+  /* ---------- Error reports: a ready-made GitHub issue, sent only if the person chooses to ---------- */
+  let ERR_REPORT = null;               // the report on show
+  const ERR_SEEN = new Set();          // ids already shown and dismissed this session: don't nag
+  let ERR_BUSY = false;                // one page-error report at a time (an error while reporting must not loop)
+
+  function errorReportText(rep) {
+    return 'Portal error ' + rep.id + '\n' + rep.summary + '\nWhere: ' + rep.where + '\nSetup: ' + rep.setup +
+      '\n\n' + rep.detail;
+  }
+
+  function showErrorReport(rep) {
+    const box = $('err-report');
+    if (!box || !rep || !rep.id || ERR_SEEN.has(rep.id)) return;
+    ERR_REPORT = rep;
+    $('err-report-what').textContent = rep.summary;
+    $('err-report-meta').textContent = 'Error ' + rep.id + ' · ' + rep.where +
+      (rep.times > 1 ? ' · ' + rep.times + ' times this session' : '');
+    $('err-report-search').href = rep.search_url;
+    $('err-report-send').href = rep.issue_url;
+    $('err-report-detail').textContent = errorReportText(rep);
+    box.hidden = false;
+  }
+
+  function hideErrorReport() {
+    if (ERR_REPORT) ERR_SEEN.add(ERR_REPORT.id);
+    ERR_REPORT = null;
+    const box = $('err-report');
+    if (box) box.hidden = true;
+  }
+
+  function copyErrorReport() {
+    if (ERR_REPORT) copyText(errorReportText(ERR_REPORT), 'Report copied. Paste it in #help on Discord.');
+  }
+
+  /** A script error on the page: the portal keeps a report of it (on this computer) and offers to send it. */
+  async function reportPageError(message, stack) {
+    if (ERR_BUSY) return;
+    ERR_BUSY = true;
+    try {
+      const view = (document.querySelector('.view-pane.active') || {}).id || '';
+      const res = await fetch('/api/client-error', {
+        method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ message: String(message || 'Script error').slice(0, 400), stack: String(stack || '').slice(0, 6000), where: view })
+      });
+      const data = await res.json();
+      if (data && data.report) showErrorReport(data.report);
+    } catch (e) { /* the portal is not there to tell: nothing to do */ }
+    finally { ERR_BUSY = false; }
+  }
+
+  window.addEventListener('error', (ev) => {
+    if (!ev || !ev.message || /ResizeObserver loop/.test(ev.message)) return;
+    if (ev.filename && !ev.filename.startsWith(location.origin)) return;       // a browser extension's script, not ours
+    reportPageError(ev.message, ev.error && ev.error.stack);
+  });
+  window.addEventListener('unhandledrejection', (ev) => {
+    const r = ev && ev.reason;
+    // not errors of the page: a cancelled request, or one the portal already answered or could not be reached for
+    if (!r || r.name === 'AbortError' || typeof r.status === 'number' || !(r instanceof Error)) return;
+    reportPageError(r.name + ': ' + r.message, r.stack);
+  });
 
   function toast(msg, kind) {
     const el = $('toast');
@@ -2073,7 +2304,19 @@
   function switchView(viewName, opts) {
     opts = opts || {};
     if (!VIEWS.includes(viewName)) viewName = 'dashboard';
-    document.querySelectorAll('.view-pane').forEach((el) => el.classList.toggle('active', el.id === 'view-' + viewName));
+    const pane = viewName === 'versions' ? 'workbench' : viewName;
+    if (viewName === 'dashboard' && typeof renderYouCard === 'function') renderYouCard();
+    if (pane === 'workbench') {
+      const game = viewName === 'versions' ? 'other' : 'pc';
+      const changed = game !== WB_GAME || !$('lane-filter').options.length;
+      WB_GAME = game;
+      if (changed) {
+        fillLaneMenu();
+        if (currentTask && (currentTask.bin === 'pc') !== (game === 'pc')) PICK_FIRST = true;
+        if (queueLoadedOnce && !opts.keepQueue) resetPageAndLoadQueue(true);
+      }
+    }
+    document.querySelectorAll('.view-pane').forEach((el) => el.classList.toggle('active', el.id === 'view-' + pane));
     document.querySelectorAll('.side-btn.view-nav').forEach((el) => {
       const on = el.id === 'nav-' + viewName;
       el.classList.toggle('active', on);
@@ -2135,7 +2378,7 @@
 
   function quickFilterTier(tierVal) {
     switchView('workbench');
-    $('lane-filter').value = 'UNCLAIMED';
+    $('lane-filter').value = 'ALL';
     $('search-filter').value = '';
     syncSubFilterButtons();
     $('tier-filter').value = tierVal;
@@ -2177,20 +2420,36 @@
     const hasCounts = Number.isFinite(m) && Number.isFinite(t);
     const label = hasCounts ? fmtInt(m) + ' / ' + fmtInt(t) + ' (' + fmtPct(p) + '%)' : '—';
 
-    $('live-badge').textContent = hasCounts
-      ? fmtInt(m) + ' of ' + fmtInt(t) + ' functions of the released game matched so far.'
-        + (prog.no_game ? ' Your game isn’t here yet: put the US Xbox disc image in the binaries folder and start the portal again to get functions to work on.' : '')
-      : '—';
-    $('claim-pct').textContent = Number.isFinite(p) ? fmtPct(p) + '%' : '0%';
-    $('live-pct-label').textContent = label;
-    $('top-verified-value').textContent = label;
-    $('side-pct-badge').textContent = Number.isFinite(p) ? fmtPct(p) + '%' : '—';
-    const width = Number.isFinite(p) ? Math.max(0, Math.min(100, p)) : 0;
+    // The PC game is the main target: the headline is its code matched, by size (the honest measure; a few
+    // giant functions weigh as much as hundreds of small ones). All versions follow on the line below.
+    const pc = prog.pc && Number(prog.pc.total_bytes) > 0 ? prog.pc : null;
+    const pp = pc ? Number(pc.percent_bytes) : p;
+    $('live-badge').textContent = pc
+      ? 'PC game: ' + fmtInt(pc.matched) + ' of ' + fmtInt(pc.total) + ' functions matched, ' + fmtPct(pp) + '% of its code by size.'
+        + (prog.no_game ? ' Your game isn’t here yet: put the game files in the binaries folder and start the portal again to get functions to work on.' : '')
+      : hasCounts ? fmtInt(m) + ' of ' + fmtInt(t) + ' functions of the released game matched so far.' : '—';
+    $('claim-pct').textContent = Number.isFinite(pp) ? fmtPct(pp) + '%' : '0%';
+    $('live-pct-label').textContent = pc ? 'PC ' + fmtPct(pp) + '% by size' : label;
+    $('top-verified-value').textContent = pc ? 'PC ' + fmtPct(pp) + '% by size · ' + fmtInt(m) + ' functions in all' : label;
+    $('side-pct-badge').textContent = Number.isFinite(pp) ? fmtPct(pp) + '%' : '—';
+    const width = Number.isFinite(pp) ? Math.max(0, Math.min(100, pp)) : 0;
     $('live-bar').style.width = width + '%';
     $('live-bar-outer').setAttribute('aria-valuenow', String(width));
+    if (pc) {
+      $('feed-pc').textContent = fmtInt(pc.matched_bytes) + ' of ' + fmtInt(pc.total_bytes) + ' bytes (' + fmtPct(pp) + '%)';
+      $('feed-pc-bar').style.width = width + '%';
+    }
     const bb = prog.by_binary;
+    if (bb) {
+      const odone = Number(bb.xbox || 0) + Number((prog.prototype || {}).matched || 0) + Number((prog.ps2 || {}).matched || 0);
+      const otot = odone + Number((STATE.remaining_by_game || {}).other || 0);
+      if (otot > 0) {
+        $('feed-other').textContent = fmtInt(odone) + ' of ' + fmtInt(otot) + ' functions';
+        $('feed-other-bar').style.width = Math.min(100, odone / otot * 100) + '%';
+      }
+    }
     $('live-by-binary').textContent = bb
-      ? 'PC ' + fmtInt(bb.pc) + ' · Xbox ' + fmtInt(bb.xbox) +
+      ? 'All versions: ' + fmtInt(m) + ' of ' + fmtInt(t) + ' released-game functions · PC ' + fmtInt(bb.pc) + ' · Xbox ' + fmtInt(bb.xbox) +
         (prog.ps2 && Number(prog.ps2.total) > 0 ? ' · PS2 ' + fmtInt(prog.ps2.matched) + '/' + fmtInt(prog.ps2.total) : '') +
         (prog.prototype && Number(prog.prototype.total) > 0 ? ' · Prototype ' + fmtInt(prog.prototype.matched) + '/' + fmtInt(prog.prototype.total) + ' (unreleased code)' : '') +
         (prog.matched_bytes ? ' · ' + fmtInt(prog.matched_bytes) + ' bytes' : '') + (prog.compiler ? ' · ' + compilerLabel(prog.compiler) : '')
@@ -2199,10 +2458,13 @@
 
   function applyCounts(s) {
     if (!s) return;
-    if (s.total_remaining_indexed !== undefined && s.total_remaining_indexed !== null) {
+    if (s.remaining_by_game) {
+      $('total-rem-count').textContent = fmtInt(s.remaining_by_game.pc);
+      $('versions-rem-count').textContent = fmtInt(s.remaining_by_game.other);
+    } else if (s.total_remaining_indexed !== undefined && s.total_remaining_indexed !== null) {
       $('total-rem-count').textContent = fmtInt(s.total_remaining_indexed);
     }
-    const tc = s.tier_counts;
+    const tc = s.tier_counts_pc || s.tier_counts;
     if (tc) {
       $('cnt-t1').textContent = fmtInt(tc.TIER_1_QUICK ?? 0);
       $('cnt-t2').textContent = fmtInt(tc.TIER_2_SMALL ?? 0);
@@ -2285,6 +2547,7 @@
     } else if (t.starter_from) {
       note += ' The starting code below is the matched code of ' + t.starter_from + ', with this function\'s addresses and names swapped in. Try Verify first.';
     }
+    if (t.patch_note) note += ' ' + t.patch_note;
     return note.trim();
   }
 
@@ -2357,12 +2620,80 @@
     msg.dataset.kind = kind || '';
   }
 
+  /* The dashboard's first card: for someone new, how to start; for someone back, where they left off. */
+  let YOU_SEQ = 0;
+  function youRow(item, tag) {
+    const sym = item.name || item.symbol || item.id;
+    return '<button type="button" class="you-row" onclick="resumeTask(\'' + escHtml(item.id) + '\')">' +
+      '<span class="you-sym">' + escHtml(sym) + '</span>' +
+      '<span class="you-meta">' + escHtml(item.va || '') + ' · ' + fmtInt(item.size || 0) + ' B' +
+      (item.best_matched_bytes ? ' · saved ' + fmtInt(item.best_matched_bytes) + '/' + fmtInt(item.size || 0) : '') +
+      (tag ? ' · ' + tag : '') + '</span></button>';
+  }
+  function resumeTask(id) {
+    const pc = /^pc_/.test(id);
+    switchView(pc ? 'workbench' : 'versions', { keepQueue: true });
+    PICK_FIRST = false;
+    selectTaskById(id);
+  }
+  async function renderYouCard() {
+    const body = $('you-body');
+    if (!body) return;
+    const seq = ++YOU_SEQ;
+    if (!session.signedIn) {
+      $('you-title').textContent = 'New here?';
+      $('you-note').textContent = 'Four steps';
+      body.innerHTML =
+        '<ol class="you-steps">' +
+        '<li><strong>Sign in</strong> at the top right. Pick a name and a PIN: that is your account, made the first time you use it.</li>' +
+        '<li><strong>Start with a quick one.</strong> A small PC function, with C++ already written from its machine code for you to fix.' +
+        ' <button type="button" class="btn-sm" onclick="startQuickOne()">Start with a quick one</button></li>' +
+        '<li><strong>Read how it works</strong> when you want the whole picture. <button type="button" class="btn-sm" onclick="switchView(\'how\')">How it works</button></li>' +
+        '<li><strong>Say hi.</strong> Questions go in #help on the <a href="' + DISCORD_URL + '" target="_blank" rel="noopener noreferrer">Discord</a>; news and clips on <a href="https://www.reddit.com/r/ScarfaceTheGame/" target="_blank" rel="noopener noreferrer">r/ScarfaceTheGame</a>.</li>' +
+        '</ol>';
+      return;
+    }
+    $('you-title').textContent = 'Your work';
+    $('you-note').textContent = '';
+    body.innerHTML = '<p class="hint-small">Looking for your functions...</p>';
+    const me = session.user.toLowerCase();
+    let claimed = [], partial = [];
+    try {
+      const [c, pa] = await Promise.all([
+        apiFetchJson(apiUrl('/api/queue?game=all&lane=CLAIMED&limit=200')),
+        apiFetchJson(apiUrl('/api/queue?game=all&lane=PARTIAL&limit=200')),
+      ]);
+      claimed = (c.items || []).filter((i) => String(i.claimed_by || '').toLowerCase() === me);
+      partial = (pa.items || []).filter((i) => String(i.best_by || '').toLowerCase() === me && !claimed.some((x) => x.id === i.id));
+    } catch (e) { /* the card still offers the last function and the buttons */ }
+    if (seq !== YOU_SEQ) return;
+    const last = LS.get('sf_last_task', '');
+    let html = '';
+    if (last) {
+      html += '<div class="you-last">Last opened: <code>' + escHtml(LS.get('sf_last_task_label', '') || last) + '</code> ' +
+        '<button type="button" class="btn-sm" onclick="resumeTask(\'' + escHtml(last) + '\')">Resume</button></div>';
+    }
+    if (claimed.length) {
+      html += '<h4 class="you-h">Claimed by you (' + claimed.length + ')</h4>' + claimed.slice(0, 5).map((i) => youRow(i, 'claimed')).join('');
+    }
+    if (partial.length) {
+      html += '<h4 class="you-h">Partly done by you (' + partial.length + ')</h4>' + partial.slice(0, 5).map((i) => youRow(i, '')).join('');
+      if (partial.length > 5) html += '<p class="hint-small">The rest are in the Workbench under "Partly done (resume)".</p>';
+    }
+    if (!claimed.length && !partial.length) {
+      html += '<p class="you-empty">Nothing in progress. <button type="button" class="btn-sm" onclick="switchView(\'workbench\')">Open the workbench</button> ' +
+        '<button type="button" class="btn-sm" onclick="startQuickOne()">Start with a quick one</button></p>';
+    }
+    body.innerHTML = html;
+  }
+
   function updateAuthUI() {
     $('auth-form-row').style.display = session.signedIn ? 'none' : 'flex';
     $('auth-signed-in-row').style.display = session.signedIn ? 'flex' : 'none';
     $('contrib-label').hidden = session.signedIn;
     $('auth-user-label').textContent = session.signedIn ? session.user : '';
     updateSubmitUI();
+    renderYouCard();
   }
 
   async function signInContributor() {
@@ -2375,6 +2706,15 @@
       let serverChecked = true;
       try {
         data = await postJson(apiUrl('/api/login'), { user: user, pin: pin });
+        if (data && !data.ok && data.similar) {
+          // A new name one or two letters off someone's: most likely a typo.
+          if (window.confirm('Nobody is called "' + user + '" yet, but "' + data.similar + '" is.\n\n' +
+              'OK: sign in as ' + data.similar + '\nCancel: start the new name "' + user + '"')) {
+            $('contrib-name').value = data.similar;
+            return signInContributor();
+          }
+          data = await postJson(apiUrl('/api/login'), { user: user, pin: pin, confirm_new: true });
+        }
       } catch (e) {
         if (e.status !== 404) throw e;
         // Older servers have no /api/login; they check the handle + PIN on every claim/verify/cancel instead.
@@ -2598,8 +2938,22 @@
     $('ai-max-tries').value = LS.get('sf_ai_max_tries', '');
     $('ai-price-in').value = LS.get('sf_ai_price_in', '');
     $('ai-price-out').value = LS.get('sf_ai_price_out', '');
+    updateAiFold(true);
   }
 
+  // The AI settings fold away into one line once a key is in; the line says what is set.
+  function updateAiFold(init) {
+    const fold = $('ai-fold');
+    if (!fold) return;
+    const prov = $('ai-provider');
+    const name = prov.options[prov.selectedIndex] ? prov.options[prov.selectedIndex].textContent : prov.value;
+    const keyless = prov.value === 'ollama';
+    const hasKey = keyless || !!$('ai-key').value.trim();
+    $('ai-fold-status').textContent = name + ' · ' + getActiveModelName() + ' · ' +
+      (hasKey ? (keyless ? 'no key needed' : 'key ready') : 'no key yet: open to paste one');
+    $('ai-fold-status').classList.toggle('warn', !hasKey);
+    if (init) fold.open = !hasKey;
+  }
   function saveAiSettings() {
     LS.set('sf_ai_provider', $('ai-provider').value);
     LS.set('sf_ai_model', getActiveModelName());
@@ -2615,6 +2969,7 @@
       LS.del('sf_ai_key');
       SS.set('sf_ai_key', key);
     }
+    updateAiFold(false);
   }
 
   function getAiConfig() {
@@ -2641,6 +2996,15 @@
     return m ? m[1].replace(/\*+$/, '').trim().slice(0, 200) : null;
   }
 
+  // A tip for the AI, kept per function in this browser and sent with every prompt for it.
+  function aiTipKey(t) { return 'sf_ai_tip_' + ((t || currentTask || {}).id || ''); }
+  function saveAiTip() { if (currentTask) LS.set(aiTipKey(), ($('ai-tip').value || '').trim()); }
+  function aiTip(t) { return String(LS.get(aiTipKey(t), '') || '').trim(); }
+  function showAiTip() { const el = $('ai-tip'); if (el) el.value = currentTask ? aiTip(currentTask) : ''; }
+  function aiTipLine(t) {
+    const tip = aiTip(t);
+    return tip ? 'A TIP FROM THE PERSON WORKING ON THIS FUNCTION (use it; the bytes still decide): ' + tip : '';
+  }
   function saveToolUsed() { LS.set('sf_tool_used', $('contrib-tool-used').value); }
 
   function getToolUsed() {
@@ -2748,9 +3112,11 @@
     const bAuto = $('btn-autopilot');
     const t = currentTask;
 
-    bAuto.disabled = isBusy && !autopilotRunning;
-    bAuto.textContent = autopilotRunning ? 'Stop Batch' : 'Batch Run';
-    bAuto.classList.toggle('running', autopilotRunning);
+    [bAuto, $('btn-step-batch')].forEach((b) => {        // the list's Batch Run and the step bar's are one button
+      b.disabled = isBusy && !autopilotRunning;
+      b.textContent = autopilotRunning ? 'Stop Batch' : 'Batch Run';
+      b.classList.toggle('running', autopilotRunning);
+    });
     [bClaim, bAi, bVerify, bCancel].forEach((b) => b.removeAttribute('title'));
 
     if (isBusy || autopilotRunning) {
@@ -2863,7 +3229,8 @@
     list.setAttribute('aria-busy', 'true');
     const url = apiUrl('/api/queue') + '?page=' + currentPage +
       '&limit=' + pageSize +
-      '&lane=' + encodeURIComponent($('lane-filter').value) +
+      '&game=' + WB_GAME +
+      '&lane=' + encodeURIComponent($('lane-filter').value || 'ALL') +
       '&tier=' + encodeURIComponent($('tier-filter').value) +
       '&sort=' + encodeURIComponent($('sort-filter').value) +
       '&q=' + encodeURIComponent($('search-filter').value || '');
@@ -2873,6 +3240,10 @@
       totalMatching = Number(data.total) || 0;
       PAGE_ITEMS = Array.isArray(data.items) ? data.items : [];
       queueLoadedOnce = true;
+      if (PICK_FIRST && PAGE_ITEMS.length && !isBusy && !autopilotRunning && !editorDirty()) {
+        PICK_FIRST = false;
+        selectTaskById(PAGE_ITEMS[0].id, { quiet: true });
+      }
       $('queue-count').textContent = fmtInt(totalMatching);
       const maxPage = Math.max(1, Math.ceil(totalMatching / pageSize));
       if (currentPage > maxPage) currentPage = maxPage;
@@ -2950,7 +3321,9 @@
       const pill = formatItemPill(item);
       div.innerHTML =
         '<div class="q-top-row">' +
-          '<div class="q-sym-text" title="' + escHtml(item.symbol) + '">' + escHtml(item.symbol) + '</div>' +
+          // A name from reports/names.json shows in place of an address-only symbol (sub_00616100).
+          '<div class="q-sym-text" title="' + escHtml(item.name ? item.name + ' (' + item.symbol + ')' : item.symbol) + '">' +
+            escHtml(item.name || item.symbol) + '</div>' +
           '<span class="status-pill st-' + pill.stClass + '">' + escHtml(pill.pillLabel) + '</span>' +
         '</div>' +
         '<div class="q-meta">' + escHtml(item.va) + ' • <strong>' + escHtml(item.size) + ' B</strong>' +
@@ -3059,8 +3432,10 @@
     currentTask = t;
     selectedId = t.id;
     LS.set('sf_last_task', t.id);
+    LS.set('sf_last_task_label', (t.known_name && t.known_name.name) || t.symbol || t.id);
+    if (!same) showAiTip();
 
-    $('wb-title').textContent = t.symbol + ' (' + t.va + ', ' + t.size + ' B) — [' + t.status + ']';
+    $('wb-title').textContent = (t.known_name && t.known_name.name && /^(sub|func|FUN|thunk)_[0-9A-Fa-f]+$/.test(t.symbol) ? t.known_name.name : t.symbol) + ' (' + t.va + ', ' + t.size + ' B) — [' + t.status + ']';
     $('wb-meta').textContent = [t.tier_label, t.est_label ? 'Est: ' + t.est_label : '',
       t.compiler_label ? 'Compiler: ' + t.compiler_label : (t.flags ? 'Compiler Flags: ' + t.flags : '')]
       .filter(Boolean).join(' • ');
@@ -3573,6 +3948,15 @@
     return String(t.symbol).indexOf('::') > 0 && /\w+::~?\w+\s*\(/.test(bare) && !/\b(class|struct)\b/.test(bare);
   }
 
+  /* The same function's matched code from another build: a help to read, not the answer. */
+  function aiReference(run, code) {
+    const ref = run && run.reference;
+    if (!ref || !(ref.code || '').trim() || ref.code === code) return '';
+    return 'FOR REFERENCE ONLY: the matched code of this function\'s ' + ref.label + ' (another build). Its machine code ' +
+      'differs from this one, so don\'t copy it as it is: use it for what the function does, its class layout, names ' +
+      'and types, and follow THIS function\'s disassembly where they disagree.' + NL + ref.code;
+  }
+
   function buildAiPrompt(t, code, bestScore, history, feedback, run) {
     const disasmText = (Array.isArray(t.disasm_lines) ? t.disasm_lines : []).join(NL);
     const past = history.length > AI_HISTORY_SHOWN
@@ -3591,6 +3975,7 @@
         'Compiler flags: ' + (t.flags || '-O3 -lang c++ -str readonly -Cpp_exceptions off'),
         'Name every called function and global after its address: extern "C" void func_XXXXXXXX(); extern int D_XXXXXXXX;',
         'Target disassembly:' + NL + disasmText,
+        aiTipLine(t),
         'Current best C++ (' + bestScore + '/' + t.size + ' bytes matched):' + NL + code,
         past.length ? 'Previous attempts:' + NL + past.join(NL) : '',
         feedback || '',
@@ -3606,6 +3991,8 @@
       aiGuideLine(t),
       aiNeighbours(t),
       'Target disassembly:' + NL + disasmText,
+      aiTipLine(t),
+      aiReference(run, code),
       'Current best C++ (' + bestScore + '/' + t.size + ' bytes matched):' + NL + code,
       past.length ? 'Previous attempts:' + NL + past.join(NL) : '',
       feedback || '',
@@ -3619,7 +4006,9 @@
   const AI_NAMES_RULE = 'NAMES: the byte-for-byte match always comes first; never change what the code compiles to for the sake of a name. ' +
     'Within that, give each function, global, member and local a real name wherever you can tell what it is (from the notes above, the class\'s name, ' +
     'a string it uses, or how the value is used). Keep an address name (sub_XXXXXXXX, DAT_XXXXXXXX) or an offset name (m_Field08) only for a thing you ' +
-    'can\'t identify: a guessed name that sounds sure is worse than an honest stand-in. A called function or a global must still be declared so that ' +
+    'can\'t identify: a guessed name that sounds sure is worse than an honest stand-in. A name that only restates where a thing is or what ' +
+    'number was stored in it is not a name (m_flag1C, m_BufferC0, m_ResultFor18, m_wordInitFFFF, Base_sub_00444D00, VirtualSlot0): the ' +
+    'portal still counts those as stand-ins, so leave m_Field1C or sub_00444D00 there. A called function or a global must still be declared so that ' +
     'it resolves to the same address.';
 
   /* Matched functions of the same class: its layout, member names and types are already worked out in them. */
@@ -3634,10 +4023,11 @@
   /* What the project's specs say this function does, for the AI's prompt ('' when they say nothing). */
   function aiGuideLine(t) {
     const g = t && t.guide;
-    if (!g || !g.what_it_does) return '';
+    const patch = t && t.patch_note ? 'History of this function: ' + t.patch_note : '';
+    if (!g || !g.what_it_does) return patch;
     return (g.low_confidence
       ? 'The project\'s notes suggest what this function does (a map from the specs, NOT checked against this code; trust the disassembly over it): '
-      : 'What this function does, from the project\'s specs (checked on the game): ') + g.what_it_does;
+      : 'What this function does, from the project\'s specs (checked on the game): ') + g.what_it_does + (patch ? NL + patch : '');
   }
 
   /* What is still wrong with a compiled result. `who` names the code, e.g. "The current best C++ (attempt 2)". */
@@ -3733,7 +4123,7 @@
     if (namesBatchRunning) { namesBatchGen++; stopAllRuns(); return; }
     if (!requireSignIn('name the matched ones')) return;
     const cfg = getAiConfig();
-    if (cfg.provider !== 'ollama' && !cfg.api_key) { setStatus('Paste an API key in the AI settings first: naming uses your own AI.', 'warn'); return; }
+    if (cfg.provider !== 'ollama' && !cfg.api_key) { setStatus('Paste an API key in the AI settings first: naming uses your own AI. No key? Copy AI prompt works with any free chat app.', 'warn'); return; }
     if (isBusy || autopilotRunning) { setStatus('Wait for the current run to finish first.', 'warn'); return; }
     let list;
     try { list = await apiFetchJson(apiUrl('/api/names-queue')); } catch (e) { setStatus('Could not load the list: ' + e.message, 'err'); return; }
@@ -3850,7 +4240,9 @@
         ? 'the function is on record as ' + t.known_name.name + ': define it under that name (the portal finds it by it)'
         : 'the function\'s own name (' + String(t.symbol).split('::').pop() + '): a new name for it goes on the FUNCTION NAME line, not into the code') +
         '; the order and sizes of members; every called function or global that is not in the list above keeps its sub_XXXXXXXX or DAT_XXXXXXXX name, because that name is how its address is checked.',
-      'Name only what the code, the notes above or a string it uses shows. Say in a short comment what each new name rests on. A guessed name that sounds sure is worse than an honest stand-in: leave those as they are.',
+      'Name only what the code, the notes above or a string it uses shows: what a thing is FOR (m_Health, m_OwnerVehicle, LoadTexture), not where it is or what number is stored in it. ' +
+        'm_flag1C, m_BufferC0, m_ResultFor18, m_wordInitFFFF, Base_sub_00444D00 and VirtualSlot0 are stand-ins in disguise: the portal counts them as unnamed and keeps nothing for them. ' +
+        'Say in a short comment what each new name rests on. A guessed name that sounds sure is worse than an honest stand-in: leave those as they are.',
       feedback || '',
       t.known_name ? '' : 'THE FUNCTION\'S OWN NAME: if the code shows what this function does, put one line before the code block, exactly in this form:' + NL +
         'FUNCTION NAME: ' + (String(t.symbol).indexOf('::') > 0 ? String(t.symbol).split('::').slice(0, -1).join('::') + '::' : '') + 'NameItDeserves | one sentence saying what in the code shows it' + NL +
@@ -3874,7 +4266,7 @@
     if (opts.quiet ? !session.signedIn : !requireSignIn('ask the AI for names')) return false;
     const cfg = getAiConfig();
     if (cfg.provider !== 'ollama' && !cfg.api_key) {
-      if (!opts.quiet) setStatus('Paste an API key in the AI settings first: the names pass uses your own AI.', 'warn');
+      if (!opts.quiet) setStatus('Paste an API key in the AI settings first: the names pass uses your own AI. No key? Copy AI prompt works with any free chat app.', 'warn');
       return false;
     }
     const myGen = ++runGen;
@@ -3979,6 +4371,11 @@
     let keepMonitor = false;
     let mon;
 
+    // Read before claiming: the claim's answer replaces currentTask with a version that doesn't say where
+    // the editor's starter code came from.
+    const twinKind = ['counterpart', 'lookalike'].includes(t.starter_kind) && !!(editorEl().value || '').trim() &&
+      !(Number(t.best_matched_bytes) > 0) ? t.starter_kind : '';
+
     try {
       if (t.status !== 'VERIFIED' && !isMine(t)) {
         const claimed = await claimCurrentFunction({ internal: true });
@@ -3991,8 +4388,37 @@
       mon = startActivityMonitor('Step 1/2: Running local x86 → C++ synthesizer...', 35);
       updateActivityMonitor(null, 'Synthesizing C++ for ' + t.size + ' B function...', 35);
 
+      // A matched look-alike has this very machine code, so its code is this function's own source: the AI starts
+      // from it. A matched Xbox version is another build's code: compiled first, then compared with the code
+      // written from this function's own bytes, and kept in the prompt as a reference.
+      const fromTwin = !!twinKind;
+      const twinWord = twinKind === 'lookalike' ? 'look-alike' : 'Xbox version';
+      if (fromTwin) {
+        updateActivityMonitor('Step 1/2: Compiling the matched ' + twinWord + "'s code...",
+          'Checking byte parity...', 60);
+        const r = await verifyCurrentFunction({ fromLoop: true, gen: myGen });
+        if (cancelled()) return false;
+        if (r && r.is_exact) {
+          updateActivityMonitor('100% match verified!', 'The matched twin\'s code matched ' + r.matched_bytes + '/' + r.total_bytes + ' B.', 100);
+          keepMonitor = true;
+          setTimeout(() => stopActivityMonitor(mon), 1200);
+          return true;
+        }
+        if (r && r.ok) {
+          bestScore = Math.max(bestScore, Number(r.matched_bytes) || 0);
+          activeRun.bestVerified = true;
+          bestFeedback = buildDiffFeedback(r, 'The current best C++ (the matched ' + twinWord + ' of this function, addresses renamed for it)');
+        }
+        updateActivityMonitor(null, 'Matched twin\'s code: ' + (r && r.ok ? r.matched_bytes + '/' + r.total_bytes + ' B' : 'did not compile') +
+          '. Now the code written from this function\'s own bytes, to compare.');
+      }
+
       // --- Local structural synthesizer ---
-      try {
+      // Skipped only after a matched look-alike. After an Xbox version it runs too: whichever matches more
+      // bytes is the AI's starting point (the Xbox code on a tie), and the Xbox code goes in the prompt as a
+      // reference either way.
+      const reference = twinKind === 'counterpart' ? { label: twinWord, code: activeRun.bestCode } : null;
+      if (twinKind !== 'lookalike') try {
         const fast = await postJson(apiUrl('/api/fast-synthesize'), { id: t.id }, signal);
         if (cancelled()) return false;
         if (fast.ok && fast.cpp_code) {
@@ -4007,7 +4433,7 @@
             setTimeout(() => stopActivityMonitor(mon), 1200);
             return true;
           }
-          if (r && r.ok && Number(r.matched_bytes) >= bestScore) {
+          if (r && r.ok && (fromTwin && activeRun.bestVerified ? Number(r.matched_bytes) > bestScore : Number(r.matched_bytes) >= bestScore)) {
             bestScore = Number(r.matched_bytes);
             activeRun.bestCode = fast.cpp_code;
             activeRun.bestVerified = true;
@@ -4065,7 +4491,7 @@
 
         let reply;
         try {
-          reply = await callUserAiApi(buildAiPrompt(t, activeRun.bestCode, bestScore, history, feedback, { attempt: attempt, cap: cap, flat: flat }), signal, tiny);
+          reply = await callUserAiApi(buildAiPrompt(t, activeRun.bestCode, bestScore, history, feedback, { attempt: attempt, cap: cap, flat: flat, reference: reference }), signal, tiny);
         } catch (err) {
           if (cancelled() || err.name === 'AbortError') return false;
           editorEl().value = activeRun.bestCode;
@@ -4210,7 +4636,7 @@
         if (!loaded || !currentTask) continue;
         if (currentTask.status === 'VERIFIED' || (currentTask.status === 'CLAIMED' && !isMine(currentTask))) continue;
         processed++;
-        $('btn-autopilot').textContent = 'Stop Batch (' + processed + '/' + queue.length + ')';
+        $('btn-autopilot').textContent = $('btn-step-batch').textContent = 'Stop Batch (' + processed + '/' + queue.length + ')';
         const res = await runAiAutoSolve({ fromAutopilot: true });
         if (myAuto !== autoGen) break;
         if (res === true) {
@@ -4768,6 +5194,7 @@
 
   /* The cutscenes, one entry each: PAL copies left out, the ones the game plays back to back joined. */
   /* The Dashboard's checklist: what is in place, and for what is missing, what to do about it. */
+  let SETUP_OPEN = false;
   async function loadSetup() {
     let d;
     try { d = await apiFetchJson(apiUrl('/api/setup')); } catch (e) { return; }
@@ -4787,6 +5214,23 @@
     });
     const ready = items.filter((it) => it.ok).length;
     $('setup-stat').textContent = ready === items.length ? 'All set' : ready + ' of ' + items.length + ' ready';
+    // What matching needs (the game's program file and the compiler) decides how much room the card takes:
+    // once those are in place the rest are extras for the game's files, folded into one line.
+    const core = items.filter((it) => /check functions/i.test(it.needed || ''));
+    const coreOk = core.length > 0 && core.every((it) => it.ok);
+    const extras = items.filter((it) => !it.ok && !core.includes(it));
+    const sum = $('setup-summary');
+    if (coreOk && !SETUP_OPEN) {
+      list.hidden = true;
+      sum.hidden = false;
+      sum.innerHTML = '<span class="mark-ok">✓</span> Ready to match functions.' +
+        (extras.length ? ' ' + extras.length + ' extra' + (extras.length === 1 ? '' : 's') + ' (' +
+          extras.map((it) => escHtml(it.title)).join(', ') + ') not set up yet.' : '') +
+        ' <button type="button" class="btn-sm" onclick="SETUP_OPEN = true; loadSetup()">Show the checklist</button>';
+    } else {
+      list.hidden = false;
+      sum.hidden = true;
+    }
     $('setup-card').hidden = false;
   }
 
@@ -6065,7 +6509,7 @@
     const form = el('form', undefined, 'dl-form');
     form.addEventListener('submit', (e) => e.preventDefault());
     if (kind === 'functions') {
-      form.appendChild(picker('Game file', 'build', [['all', 'All game files'], ['xb', 'Xbox (most of the game)'], ['pc', 'PC'], ['ps2', 'PS2 (with its overlays)'], ['proto', 'Xbox prototype (April 2006)']]));
+      form.appendChild(picker('Game file', 'build', [['all', 'All game files'], ['pc', 'PC (the main target)'], ['xb', 'Xbox'], ['ps2', 'PS2 (with its overlays)'], ['proto', 'Xbox prototype (April 2006)']]));
     } else if (kind === 'scripts') {
       form.appendChild(picker('Version', 'version', [['all', 'All versions']].concat((SCRIPT_VERSIONS || []).map((v) => [v.id, v.label]))));
     }
@@ -6110,6 +6554,14 @@
   /* What a function does, in one plain-English line. For a function being worked on it is kept here and saved
      with the match; for a rebuilt one, Save stores it (credited to you) and Submit your work sends it on. */
   const WHAT_DRAFTS = {};
+  let WHAT_OPEN = '';
+  function openWhat() {
+    if (!currentTask) return;
+    WHAT_OPEN = currentTask.id;
+    $('wb-what-row').hidden = false;
+    $('wb-what-open').hidden = true;
+    $('wb-what').focus();
+  }
   function renderWhat(t) {
     const box = $('wb-what'), note = $('wb-what-note'), save = $('wb-what-save');
     const verified = t.status === 'VERIFIED';
@@ -6121,6 +6573,10 @@
     renderReadable(t);
     save.hidden = !verified;
     save.disabled = !verified || box.value.trim() === (t.what || '');
+    // For a function still to match the line is optional: behind a link unless something is already written.
+    const show = verified || !!box.value.trim() || WHAT_OPEN === t.id;
+    $('wb-what-row').hidden = !show;
+    $('wb-what-open').hidden = show;
     note.textContent = verified
       ? (t.what ? 'Written by ' + (t.what_by || 'whoever rebuilt it') + '. Shown on the function\'s page on the website.' : 'Not described yet: say what it does, then Save.')
       : 'Saved with your match when it verifies, and shown on the website.';
@@ -6772,6 +7228,7 @@
     loadSession();
     loadAiSettings();
     selectedId = LS.get('sf_last_task', '') || null;
+    fillLaneMenu();
     switchView(viewFromHash(), { fromHash: true, noScroll: true, skipLoad: true });
     syncWorkflowButtons();
     renderLeaderboard();
@@ -6786,6 +7243,7 @@
       applyCounts(STATE);
       if (STATE.repo_url) applyRepoUrl(STATE.repo_url);
       showBinaryProblems(STATE.binary_problems || {});
+      $('pc-protected').hidden = STATE.pc_view !== 'protected';
       loadSetup();
       watchEasyPass(false);        // a pass started earlier keeps going: show it
       markSourcesDirty();

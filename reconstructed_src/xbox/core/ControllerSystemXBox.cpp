@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail Xbox default.xbe, core/ControllerSystemXBox.cpp (10 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail Xbox default.xbe, core/ControllerSystemXBox.cpp (11 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 10 of 13 functions matched (76.92%). NOT COMPLETE YET.
-// The 3 still to do are listed in their place in Original_Binary_Order_Xbox.cpp as "// [TODO] address name (size)"
+// PROGRESS: 11 of 13 functions matched (84.62%). NOT COMPLETE YET.
+// The 2 still to do are listed in their place in Original_Binary_Order_Xbox.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -467,6 +467,54 @@ void ControllerSystemXBox::vfunc_09(int a1)
         r_esi += 1184;
         r_edi -= 1;
     } while (r_edi);
+}
+
+}
+
+// ============================================================================
+// [VERIFIED] core::ControllerSystemXBox::vfunc_12 (0x002487F0, 19 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// ============================================================================
+// bin: xb
+// va: 0x002487F0
+// tool: the portal's starter code (no AI)
+// core::ControllerSystemXBox::vfunc_12 is already matched in the April 2006 prototype (Proto 0x00205BB0); this is
+// that code. This build's machine code is different, so expect to change a few things.
+// core::ControllerSystemXBox::vfunc_12 (Proto 0x00205BB0, 19 bytes)
+// Starter code written from the disassembly. Names and types are guesses; rename and
+// retype them as you work it out. Calls and globals already use their real addresses.
+
+namespace core {
+
+class ControllerSystemXBox
+{
+public:
+    virtual void vfunc_00();
+    virtual void vfunc_01();
+    virtual void vfunc_02();
+    virtual void vfunc_03();
+    virtual void vfunc_04();
+    virtual void vfunc_05();
+    virtual void vfunc_06();
+    virtual void vfunc_07();
+    virtual void vfunc_08();
+    virtual void vfunc_09();
+    virtual void vfunc_10();
+    virtual void vfunc_11();
+    virtual int vfunc_12(int a1);
+    char m_pad04[0x18];
+    int m_Field1C; // +0x1C
+};
+
+int ControllerSystemXBox::vfunc_12(int a1)
+{
+    int r_eax;
+
+    r_eax = m_Field1C;
+    if (r_eax == a1) {
+        m_Field1C = 0;
+    }
+    return r_eax;
 }
 
 }

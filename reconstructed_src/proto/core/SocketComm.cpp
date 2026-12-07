@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — April 2006 prototype game.xbe, core/SocketComm.cpp (4 verified)
+// SCARFACE: THE WORLD IS YOURS — April 2006 prototype game.xbe, core/SocketComm.cpp (5 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 4 of 8 functions matched (50.00%). NOT COMPLETE YET.
-// The 4 still to do are listed in their place in Original_Binary_Order_Proto.cpp as "// [TODO] address name (size)"
+// PROGRESS: 5 of 8 functions matched (62.50%). NOT COMPLETE YET.
+// The 3 still to do are listed in their place in Original_Binary_Order_Proto.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -83,6 +83,29 @@ bool SocketComm::vfunc_01()
     return true;
 }
 
+}
+
+// ============================================================================
+// [VERIFIED] core::SocketComm::vfunc_04 (0x00280A30, 35 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: Under its lock, clears one of the socket connection's status flags.
+// ============================================================================
+// bin: proto
+// va: 0x00280A30
+// what: Under its lock, clears one of the socket connection's status flags.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+extern "C" int __cdecl sub_0023F180(...);
+extern "C" void __cdecl sub_0023F190(...);
+
+extern "C" void __fastcall sub_00280A30(char* value, int unused)
+{
+    int value2 = (int)value + 67752;
+    sub_0023F190((unsigned int)value2);
+    *(unsigned char*)((char*)(int)value + 0x10892) = 0;
+    sub_0023F180((unsigned int)value2);
+    return;
 }
 
 // ============================================================================

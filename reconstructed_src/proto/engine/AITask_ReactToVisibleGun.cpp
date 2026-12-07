@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — April 2006 prototype game.xbe, engine/AITask_ReactToVisibleGun.cpp (5 verified)
+// SCARFACE: THE WORLD IS YOURS — April 2006 prototype game.xbe, engine/AITask_ReactToVisibleGun.cpp (6 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 5 of 8 functions matched (62.50%). NOT COMPLETE YET.
-// The 3 still to do are listed in their place in Original_Binary_Order_Proto.cpp as "// [TODO] address name (size)"
+// PROGRESS: 6 of 8 functions matched (75.00%). NOT COMPLETE YET.
+// The 2 still to do are listed in their place in Original_Binary_Order_Proto.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -109,6 +109,35 @@ int AITask_ReactToVisibleGun::vfunc_02(int a1)
 {
     ((Object*)(int)this + 12)->sub_000ED8F0(a1);
     return a1;
+}
+
+// ============================================================================
+// [VERIFIED] AITask_ReactToVisibleGun::vfunc_46 (0x0010BD20, 62 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: Starts the react-to-visible-gun AI task: resets its base part, arms a 60-second timer and sets its state to 2.
+// ============================================================================
+// bin: proto
+// va: 0x0010BD20
+// what: Starts the react-to-visible-gun AI task: resets its base part, arms a 60-second timer and sets its state to 2.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+struct C_000bae60 { int sub_000BAE60(unsigned int); };
+extern "C" int __cdecl sub_000F1DD0(...);
+extern "C" void __cdecl sub_000F2750(...);
+
+extern "C" void __fastcall sub_0010BD20(char* value, int unused)
+{
+    int value2;
+    if ((int)value != 0) {
+        value2 = (int)value + 84;
+    } else {
+        value2 = 0;
+    }
+    sub_000F2750((unsigned int)value2);
+    ((C_000bae60*)((int)value + 196))->sub_000BAE60((unsigned int)(int)sub_000F1DD0((unsigned int)60000, (unsigned int)1056964608));
+    *(int*)((char*)(int)value + 0xb0) = 2;
+    return;
 }
 
 // ============================================================================

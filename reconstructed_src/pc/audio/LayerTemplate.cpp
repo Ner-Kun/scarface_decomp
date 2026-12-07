@@ -1,13 +1,37 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, audio/LayerTemplate.cpp (1 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, audio/LayerTemplate.cpp (2 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 1 of 3 functions matched (33.33%). NOT COMPLETE YET.
-// The 2 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 2 of 3 functions matched (66.67%). NOT COMPLETE YET.
+// The 1 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
 // every other block compiles on its own. The file as a whole is not one translation unit.
 // ============================================================================
+
+// ============================================================================
+// [VERIFIED] audio::LayerTemplate::vfunc_06 (0x006F0400, 45 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as audio::LayerTemplate::vfunc_06 (0x002D1CF0), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: xb
+// va: 0x006F0400
+// what: Loads the audio layer template's data, then stores the name key of its name string.
+// how: lifted from the Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+extern "C" int __cdecl sub_006DC190(...);
+struct C_006eb6d0 { int sub_006EB6D0(); };
+struct C_006eccf0 { bool sub_006ECCF0(unsigned int); };
+
+extern "C" bool __fastcall sub_006F0400(char* value, int unused, int value2)
+{
+    bool result = ((C_006eccf0*)(int)value)->sub_006ECCF0((unsigned int)value2);
+    int value3 = (int)((C_006eb6d0*)((int)value + 60))->sub_006EB6D0();
+    *(int*)((char*)(int)value + 0x6c) = (int)sub_006DC190((unsigned int)value3, (unsigned int)0);
+    return result;
+}
 
 // ============================================================================
 // [VERIFIED] audio::LayerTemplate::vfunc_12 (0x006F04A0, 6 B)

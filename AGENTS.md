@@ -34,7 +34,8 @@ A person can start you with one sentence: **"Read AGENTS.md in this repository a
 6. **Don't commit, push or open pull requests** unless the person asks you to.
 7. **Say what you are.** In `// tool:` put the model that wrote the code. Names you choose come from what
    the code does, a string it uses, or the game's own class information; a guessed name is worse than
-   `m_Field08`. Leave stand-ins where you don't know.
+   `m_Field08`, and a name that only restates the offset or the stored value (`m_flag1C`, `m_wordInitFFFF`)
+   is not a name: the portal counts it as a stand-in. Leave stand-ins where you don't know.
 8. **A match is the compiler's verdict, not yours.** Never report a function as matched unless
    `portal/agent.py check` printed `MATCH`.
 
@@ -102,6 +103,14 @@ the work that needs neither: **writing descriptions** (below).
 - `// what:` is one plain sentence a player could understand ("Turns the car's headlights on or off").
   If you can't say what it does, say what it returns or changes, not a guess at its purpose.
 
+## Through MCP
+
+If the person set up `portal/mcp_server.py` in your MCP client ([docs/MCP.md](docs/MCP.md)), the same loop is a set
+of tools: `next_function`, `get_function`, `claim`, `compile` (until it says MATCH), `save_and_release`. The portal
+must be running. A match through `compile` is recorded under the person's name on their computer, so there is
+no `keep` step; claims are checked with everyone else's, so a function claimed "(elsewhere)" is someone
+else's: take another. The rules above still apply.
+
 ## When you have a batch
 
 Tell the person how many files are in `reports/to_submit/` and that they record them with
@@ -138,7 +147,10 @@ code, or is for a function that is already described. The person posts the kept 
 A matched function can be improved without changing its bytes: better member names, parameters, types.
 `python portal/agent.py packet` on a matched function writes its current text to `work/`; `check` tells
 you it still matches and what is left to name. Keeping a better version of a function that is already
-recorded is done in the portal (open the function, paste, **Compile & Verify**), by the person.
+recorded is done in the portal (open the function, paste, **Compile & Verify**), by the person, or
+in a batch: `agent.py keep` on a function that is already matched puts it in `reports/to_revise/`, and
+`submit_matches.py` sends those after the new matches. The portal keeps a revision only when it still
+matches and leaves fewer things to name.
 
 ## Other work
 

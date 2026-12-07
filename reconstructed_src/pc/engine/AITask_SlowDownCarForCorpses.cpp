@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AITask_SlowDownCarForCorpses.cpp (7 verified)
+// SCARFACE: THE WORLD IS YOURS — Retail PC Scarface.exe v1.00.2, engine/AITask_SlowDownCarForCorpses.cpp (8 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 7 of 12 functions matched (58.33%). NOT COMPLETE YET.
-// The 5 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
+// PROGRESS: 8 of 12 functions matched (66.67%). NOT COMPLETE YET.
+// The 4 still to do are listed in their place in Original_Binary_Order_PC_1002.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -156,6 +156,41 @@ int AITask_SlowDownCarForCorpses::vfunc_47()
 {
     static int id = sub_004920B0("gAITW_SlowDownCarForCorpses", 0);
     return id;
+}
+
+// ============================================================================
+// [VERIFIED] AITask_SlowDownCarForCorpses::vfunc_45 (0x00515FE0, 73 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /EHsc /Zp4
+// ============================================================================
+// Same machine code as AITask_SlowDownCarForCorpses::vfunc_45 (0x0010D160), which was matched first;
+// its addresses and names were swapped for this function's.
+// bin: xb
+// va: 0x00515FE0
+// what: Slow-down-for-corpses task: finds the vehicle the character is in and, when there is one, stores it and flags the character; returns whether found.
+// how: lifted from the Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+extern "C" int __cdecl sub_00443A00(...);
+struct C_0050d6c0 { int sub_0050D6C0(); };
+struct C_00531380 { int sub_00531380(); };
+extern "C" int __stdcall sub_00531DC0(unsigned int);
+struct C_005755d0 { int sub_005755D0(); };
+
+extern "C" bool __fastcall sub_00515FE0(char* value, int unused)
+{
+    int value2 = *(int*)((char*)(int)value + 0x20);
+    bool result = false;
+    int ptr = (int)((C_005755d0*)(int)sub_00443A00((unsigned int)value2))->sub_005755D0();
+    if (ptr != 0) {
+        ptr = (int)((C_00531380*)(int)sub_00531DC0(ptr))->sub_00531380();
+        result = ptr != 0;
+        *(int*)((char*)(int)value + 0x58) = ptr;
+        if (result != 0) {
+            ptr = (int)((C_0050d6c0*)(int)value)->sub_0050D6C0();
+            *(unsigned char*)((char*)ptr + 0x572) = 1;
+        }
+    }
+    return result;
 }
 
 // ============================================================================

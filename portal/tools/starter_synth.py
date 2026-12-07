@@ -2647,7 +2647,10 @@ def render_body(lf: Lifter, stmts: List[S], rt: str) -> List[str]:
                 lines.append(f"{ind}goto {s.label};")
             elif isinstance(s, SLabel):
                 lines.append(f"{s.name}:")
-                if k + 1 == len(ss):
+                # A label needs a statement after it: comments are none, and neither is the closing return of
+                # a void function, which is left out (MSVC: "missing ';' before '}'").
+                if all(isinstance(x, SComment) or (isinstance(x, SRet) and last_level and rt == "void" and x is ss[-1])
+                       for x in ss[k + 1:]):
                     lines.append(f"{ind};")
             elif isinstance(s, SRet):
                 if last_level and k + 1 == len(ss) and rt == "void":

@@ -1,8 +1,8 @@
 // ============================================================================
-// SCARFACE: THE WORLD IS YOURS — April 2006 prototype game.xbe, pure3d/TextMenuItem.cpp (8 verified)
+// SCARFACE: THE WORLD IS YOURS — April 2006 prototype game.xbe, pure3d/TextMenuItem.cpp (11 verified)
 // GENERATED from reports/verified_registry.json by portal/tools/registry_outputs.py. Do not edit.
-// PROGRESS: 8 of 13 functions matched (61.54%). NOT COMPLETE YET.
-// The 5 still to do are listed in their place in Original_Binary_Order_Proto.cpp as "// [TODO] address name (size)"
+// PROGRESS: 11 of 13 functions matched (84.62%). NOT COMPLETE YET.
+// The 2 still to do are listed in their place in Original_Binary_Order_Proto.cpp as "// [TODO] address name (size)"
 // lines, so you can see what is missing and where; matched ones are the C++ itself.
 // Every [VERIFIED] block compiled byte-for-byte with Microsoft (R) 32-bit C/C++ Optimizing Compiler Version 13.10.3052 for 80x86.
 // Blocks marked 'excerpt' are cut from the named source file and are built from that file;
@@ -94,6 +94,39 @@ int TextMenuItem::vfunc_16()
 }
 
 } }
+
+// ============================================================================
+// [VERIFIED] pure3d::frontend::TextMenuItem::vfunc_20 (0x00249650, 50 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: Moves a text menu item to its next choice, wrapping around when that option is on.
+// ============================================================================
+// bin: proto
+// va: 0x00249650
+// what: Moves a text menu item to its next choice, wrapping around when that option is on.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+struct C_00206370 { int sub_00206370(unsigned int); };
+
+extern "C" void __fastcall sub_00249650(char* value, int unused)
+{
+    int value2;
+    unsigned char flag;
+    int value3;
+    int ptr = *(int*)((char*)(int)value + 0x34);
+    if (ptr != 0) {
+        value2 = *(short*)((char*)ptr + 0x50);
+        flag = *(unsigned char*)((char*)(int)value + 0x2d);
+        value3 = value2 + 1;
+        if ((flag & 4) != 0) {
+            value3 = value3 % *((char*)(int)value + 0x2c);
+        }
+        if (value3 < *((char*)(int)value + 0x2c)) {
+            value3 = (int)((C_00206370*)ptr)->sub_00206370((unsigned int)value3);
+        }
+    }
+    return;
+}
 
 // ============================================================================
 // [VERIFIED] pure3d::frontend::TextMenuItem::vfunc_21 (0x00249690, 45 B)
@@ -197,6 +230,104 @@ void TextMenuItem::vfunc_22(bool value)
     m_Flag3 = value;
 }
 }
+}
+
+// ============================================================================
+// [VERIFIED] pure3d::frontend::TextMenuItem::vfunc_11 (0x00249750, 79 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: Calls a method on each of the menu item's four parts that has a particular flag set.
+// ============================================================================
+// bin: proto
+// va: 0x00249750
+// what: Calls a method on each of the menu item's four parts that has a particular flag set.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+struct VObject {
+    virtual void Unk_00();
+    virtual void Unk_01();
+    virtual void Unk_02();
+    virtual void Unk_03();
+    virtual void Unk_04();
+    virtual void Unk_05();
+    virtual void Unk_06();
+    virtual void Unk_07();
+    virtual void Unk_08();
+    virtual void Unk_09();
+    virtual void Unk_0A();
+    virtual int Unk_0B();
+};
+struct VObject2 {
+    virtual void Unk_00();
+    virtual void Unk_01();
+    virtual void Unk_02();
+    virtual void Unk_03();
+    virtual void Unk_04();
+    virtual void Unk_05();
+    virtual void Unk_06();
+    virtual void Unk_07();
+    virtual void Unk_08();
+    virtual void Unk_09();
+    virtual void Unk_0A();
+    virtual int Unk_0B();
+};
+struct VObject3 {
+    virtual void Unk_00();
+    virtual void Unk_01();
+    virtual void Unk_02();
+    virtual void Unk_03();
+    virtual void Unk_04();
+    virtual void Unk_05();
+    virtual void Unk_06();
+    virtual void Unk_07();
+    virtual void Unk_08();
+    virtual void Unk_09();
+    virtual void Unk_0A();
+    virtual int Unk_0B();
+};
+struct VObject4 {
+    virtual void Unk_00();
+    virtual void Unk_01();
+    virtual void Unk_02();
+    virtual void Unk_03();
+    virtual void Unk_04();
+    virtual void Unk_05();
+    virtual void Unk_06();
+    virtual void Unk_07();
+    virtual void Unk_08();
+    virtual void Unk_09();
+    virtual void Unk_0A();
+    virtual void Unk_0B();
+};
+
+extern "C" void __fastcall sub_00249750(char* value, int unused)
+{
+    int ptr = *(int*)((char*)(int)value + 0x30);
+    if (ptr != 0) {
+        if ((*(unsigned char*)((char*)ptr + 0x2c) & 64) != 0) {
+            ((VObject*)ptr)->Unk_0B();
+        }
+    }
+    int ptr2 = *(int*)((char*)(int)value + 0x34);
+    if (ptr2 != 0) {
+        if ((*(unsigned char*)((char*)ptr2 + 0x2c) & 64) != 0) {
+            ((VObject2*)ptr2)->Unk_0B();
+        }
+    }
+    int ptr3 = *(int*)((char*)(int)value + 0x24);
+    if (ptr3 != 0) {
+        if ((*(unsigned char*)((char*)ptr3 + 0x2c) & 64) != 0) {
+            ((VObject3*)ptr3)->Unk_0B();
+        }
+    }
+    int ptr4 = *(int*)((char*)(int)value + 0x28);
+    if (ptr4 != 0) {
+        if ((*(unsigned char*)((char*)ptr4 + 0x2c) & 64) != 0) {
+            ((VObject4*)ptr4)->Unk_0B();
+            return;
+        }
+    }
+    return;
 }
 
 // ============================================================================
@@ -384,6 +515,31 @@ int TextMenuItem::vfunc_17()
 }
 
 } }
+
+// ============================================================================
+// [VERIFIED] pure3d::frontend::TextMenuItem::vfunc_14 (0x00249BC0, 42 B)
+// By: RRutherrfordd (Founder) | Flags: /O2 /Ot /Oy /G6 /Gd /GR /Zp4
+// What it does: Sets the text menu item's number of choices, limited to how many its text holds.
+// ============================================================================
+// bin: proto
+// va: 0x00249BC0
+// what: Sets the text menu item's number of choices, limited to how many its text holds.
+// how: lifted from the prototype Xbox machine code by c2scope's il2c_lift (cl 13.10.3052) and made readable by its tidy64; calls and globals renamed to sub_/DAT_; checked by the compiler
+// tool: c2scope il2c_lift + tidy64 (programs, no AI); what line by claude-opus-5-5
+
+extern "C" int __fastcall sub_00249BC0(char* value, int unused, int value2)
+{
+    int ptr = *(int*)((char*)(int)value + 0x34) + 56;
+    int result = (*(int*)((char*)ptr + 4) - *(int*)ptr) >> 2;
+    if (value2 > 0) {
+        if (value2 < result) {
+            *(unsigned char*)((char*)(int)value + 0x2c) = (unsigned char)value2;
+            return result;
+        }
+    }
+    *(unsigned char*)((char*)(int)value + 0x2c) = (unsigned char)result;
+    return result;
+}
 
 // ============================================================================
 // [VERIFIED] pure3d::frontend::TextMenuItem::vfunc_03 (0x00249DC0, 30 B)
