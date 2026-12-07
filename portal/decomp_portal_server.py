@@ -2063,6 +2063,7 @@ def expire_leases() -> None:
             )
     for t in expired:
         save_overlay(t)
+    expired_eps = 0
     try:
         store = tool_store()
         now = now_ts()

@@ -390,9 +390,32 @@ class Store:
     def __init__(self, path: Path):
         self.path = Path(path)
         self.path.parent.mkdir(parents=True, exist_ok=True)
-        self.conn = _connect(self.path)
-        self.writer = WriterQueue(self.conn)
+        # One dedicated connection for the single writer thread. Readers
+        # never touch it: Store.conn is a per-thread connection (see the
+        # property below), because sharing one sqlite3 connection across
+        # waitress threads corrupts cursors (fetchall() returning empty
+        # rows -> "not enough values to unpack" 500s under concurrency).
+        # WAL mode lets the thread-local readers run in parallel with the
+        # writer; busy_timeout covers the rare checkpoint contention.
+        self._writer_conn = _connect(self.path)
+        self.writer = WriterQueue(self._writer_conn)
+        self._local = threading.local()
         self._init_schema()
+
+    @property
+    def conn(self) -> sqlite3.Connection:
+        """This thread's private read connection (created on demand).
+
+        Keeps the `store.conn.execute(...)` call sites unchanged: every
+        thread transparently gets its own connection, so no cursor is ever
+        shared between threads. The writer thread never uses this; it owns
+        _writer_conn via WriterQueue.
+        """
+        c = getattr(self._local, "conn", None)
+        if c is None:
+            c = _connect(self.path)
+            self._local.conn = c
+        return c
 
     def _init_schema(self) -> None:
         def _do(conn: sqlite3.Connection):
