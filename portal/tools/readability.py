@@ -7,6 +7,9 @@ grade(code) counts what is left to name or retype:
 
   * stand-in names: sub_/func_/FUN_ and an address, DAT_/D_ and an address, m_Field08, Field08, vfunc_12,
     local t1/v3/a2 the starter makes up, Object for a class nobody has named
+  * the same dressed up as names: an address glued to a word (Base_sub_00444D00), an offset after a
+    word (m_flag1C, m_BufferC0, m_ResultFor18), the value a constructor stores (m_wordInitFFFF), a slot
+    number (VirtualSlot0). They say where a thing is, not what it is for.
   * raw address work: (int)this, *(int*)(... + 8) and the like, where a named member or a proper type belongs
 
 A function with neither is "readable"; any other is "matched". Padding members (m_pad04) are not counted:
@@ -24,7 +27,15 @@ STAND_INS = re.compile(
     r"|(?:DAT|D|unk|byte|dword|word|flt|off)_[0-9A-Fa-f]{4,}"  # a global known only by its address
     r"|m_[Ff]ield_?[0-9A-Fa-f]{1,4}|[Ff]ield_?[0-9A-Fa-f]{2,4}"  # a member known only by its offset
     r"|vfunc_\d{1,3}"                                         # a virtual known only by its slot
-    r"|Object)\b")                                            # the starter's name for an unnamed class
+    r"|Object)\b"                                             # the starter's name for an unnamed class
+    # The same stand-ins dressed up as names: they say where a thing is or what number was stored in it,
+    # not what it is for (Base_sub_00444D00, m_flag1C, m_BufferC0, m_ResultFor18, m_wordInitFFFF, VirtualSlot0).
+    r"|\b[A-Za-z]\w*?_(?:sub|func|DAT|FUN)_[0-9A-Fa-f]{6,8}\w*"
+    r"|\bm_(?:[Ff]lag|[Bb]uffer|[Rr]esult|[Vv]alue|[Vv]al|[Ww]ord|[Dd]?[Ww]ord|[Bb]yte|[Pp]tr|[Dd]ata|[Uu]nk|[Mm]ember|[Oo]ffset"
+    r"|[Ii]nt|[Ff]loat|[Bb]ool|[Ss]hort|[Cc]har|[Hh]andle|[Oo]bj|[Oo]bject|[Vv]ar|[Ss]lot|[Ee]ntry|[Ii]tem)"
+    r"(?:For|At|Off)?_?(?:0x)?(?=[0-9A-Fa-f]*[0-9])[0-9A-Fa-f]{2,3}\b"
+    r"|\bm_\w*?[Ii]nit(?:FFFF|FF|Minus1|False|True|Zero|Null|0x[0-9A-Fa-f]+|\d+)\b"
+    r"|\b(?:[Vv]irtual[Ss]lot|[Vv][Ff]unc|[Ss]lot)_?\d{1,3}\b")
 MADE_UP_LOCALS = re.compile(r"\b(?:int|float|char|bool|short|unsigned|long|void\s*\*)\s+([tva]\d{1,2})\b")
 RAW_ADDRESS = re.compile(
     r"\(\s*(?:unsigned\s+)?(?:int|long|char\s*\*)\s*\)\s*\(?\s*this\b"       # (int)this, (char*)this

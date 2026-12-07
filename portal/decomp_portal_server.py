@@ -1206,11 +1206,49 @@ def add_name(t: dict, name: str, why: str, user: str, mine: bool = True) -> str:
     return ""
 
 
+PATCH_AREAS = {
+    "controller": "the controller fixes (\"added additional safety checks for unknown controllers\")",
+    "sound": "the sound-card crash fix",
+    "renderer": "the renderer changes that likely fixed \"a DirectX resource crash with certain video card drivers\"",
+    "hud_and_menus": "a change to a menu or the HUD",
+    "cutscene_input_blocking": "the cut-scene input blocking, perhaps the tutorial keyboard lock-up fix (a lead, not proven)",
+    "resources": "loading the patch's own archive, patch01.rcf",
+    "other": "a change no patch note is tied to yet",
+}
+_PATCH_NOTES: Optional[Dict[int, str]] = None
+
+
+def patch_note(t: dict) -> str:
+    """For a PC function the official 1.00.2 patch changed or added (reports/patch_1002_changes.json,
+    docs/PATCH_1002.md): one sentence saying so. "" for every other function."""
+    global _PATCH_NOTES
+    if t.get("bin") != "pc":
+        return ""
+    if _PATCH_NOTES is None:
+        _PATCH_NOTES = {}
+        try:
+            rep = json.loads((REPORTS_DIR / "patch_1002_changes.json").read_text(encoding="utf-8"))
+            cols = rep["columns"]
+            for row in rep.get("changed", []):
+                r = dict(zip(cols, row))
+                _PATCH_NOTES[int(r["pc"], 16)] = (
+                    f"Changed by the official 1.00.2 patch: {PATCH_AREAS.get(r['area'], r['area'])}. Its 1.00 version is at "
+                    f"{r['v100']} ({r['size_100']} bytes, now {r['size_1002']}); docs/PATCH_1002.md.")
+            for r in rep.get("new_in_1002", []):
+                _PATCH_NOTES[int(r["pc"], 16)] = f"New in the official 1.00.2 patch: {r['what']} (docs/PATCH_1002.md)."
+        except (OSError, ValueError, KeyError, TypeError):
+            pass
+    return _PATCH_NOTES.get(int(t.get("fva_int") or 0), "")
+
+
 def live_task(t: dict) -> dict:
     out = {k: v for k, v in t.items() if k not in ("best_cpp",)}
     note = guide_note(t)
     if note:
         out["guide"] = note
+    pn = patch_note(t)
+    if pn:
+        out["patch_note"] = pn
     entry = REGISTRY["entries"].get(task_key(t)) if t.get("status") == "VERIFIED" else None
     if entry and entry.get("code"):
         out["readable"] = readable_grade(task_key(t), entry["code"])

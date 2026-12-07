@@ -34,7 +34,8 @@ A person can start you with one sentence: **"Read AGENTS.md in this repository a
 6. **Don't commit, push or open pull requests** unless the person asks you to.
 7. **Say what you are.** In `// tool:` put the model that wrote the code. Names you choose come from what
    the code does, a string it uses, or the game's own class information; a guessed name is worse than
-   `m_Field08`. Leave stand-ins where you don't know.
+   `m_Field08`, and a name that only restates the offset or the stored value (`m_flag1C`, `m_wordInitFFFF`)
+   is not a name: the portal counts it as a stand-in. Leave stand-ins where you don't know.
 8. **A match is the compiler's verdict, not yours.** Never report a function as matched unless
    `portal/agent.py check` printed `MATCH`.
 
