@@ -41,6 +41,11 @@ may come from and how AI tools may be used.
      portal. Later clicks reopen the same scratch.
    * **AI**: you can also draft it with your own AI key. The key goes from your browser through the portal to the provider; the portal never
      stores or logs it, and the browser keeps it only for the session unless you tick "Remember key".
+     **No key, or rather not pay?** **Copy AI prompt** (above the editor) works with any free chat app (ChatGPT,
+     Claude, Gemini, Copilot): paste the prompt there, paste the C++ it gives back into the editor and press
+     **Compile & Verify**. **Match the easy ones** needs no AI at all. Free keys exist too: OpenRouter's
+     `openrouter/free` model (a small number of free requests a day) and Google AI Studio's free tier for Gemini,
+     or run a model on your own computer with Ollama.
    * **What it does**: under the function's name, say in one plain-English line what the function does
      ("Turns the car's headlights on or off"). It is saved with your match and leads the function's page on
      the website, so people who don't read C++ can follow along. A careful guess is fine; say so. You can

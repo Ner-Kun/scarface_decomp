@@ -407,6 +407,26 @@ def test_the_setup_checklist_says_what_is_missing_and_how_to_fix_it(S, monkeypat
     assert rows["blender"]["ok"] and "blender.exe" in rows["blender"]["note"]
 
 
+def test_the_checklist_says_when_most_of_the_pc_code_is_out_of_reach(S, monkeypatch):
+    """Someone with only the official Scarface.exe can check about a tenth of the PC code: the checklist says so
+    and points at the Xbox disc, which has the whole game; with the Xbox disc or the full PC reference it's fine."""
+    class Img:
+        def __init__(self, reference=None): self.reference = reference
+    for k, v in (("compiler_build", lambda: ""),):
+        monkeypatch.setattr(S, k, v)
+    monkeypatch.setattr(S.GAME_FILES, "index", lambda: None)
+    monkeypatch.setattr(S.MOVIES, "find_ffmpeg", lambda d: None)
+    monkeypatch.setattr(S.BX, "find_blender", lambda d: None)
+    def rows_with(images):
+        monkeypatch.setattr(S, "image_for", lambda b: images.get(b))
+        return {r["key"]: r for r in S.setup_checklist()}
+    assert "pc_whole" not in rows_with({"xb": Img()})
+    only_pc = rows_with({"pc": Img()})["pc_whole"]
+    assert not only_pc["ok"] and "Xbox disc" in only_pc["fix"] and "1,500" in only_pc["fix"]
+    assert rows_with({"pc": Img(), "xb": Img()})["pc_whole"]["ok"]
+    assert rows_with({"pc": Img(reference=object())})["pc_whole"]["note"] == "Every PC function can be checked"
+
+
 def test_a_wrong_pin_says_where_pins_are_kept_and_how_to_start_over(S, monkeypatch, tmp_path):
     monkeypatch.setattr(S, "AUTH_JSON", tmp_path / "contributor_tokens.json")
     monkeypatch.setattr(S, "LEGACY_AUTH_JSON", tmp_path / "none.json")
